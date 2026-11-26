@@ -1,0 +1,62 @@
+{
+  "task": "M0.53.r02",
+  "story": "1-037",
+  "attempt": 25,
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r2-plugin-success/storage-worktree-v232/prompt-binding-attempt25.json",
+    "bytes": 1062,
+    "sha256": "b9527dc44f174b09815ccc0679d0104844d2277cbfede70714cad266ecab4fbf"
+  },
+  "bun": {
+    "path": "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "bytes": 107339768,
+    "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/plugin/optimize.test.ts",
+        "bytes": 17313,
+        "sha256": "722ae7e796d21814ce66aa5f656e1da594332bf0792dca2d7735224cafdd1835"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/optimize.test.ts",
+        "--test-name-pattern",
+        ".*"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-_x6qu3ct",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 7.004,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/storage-worktree-v232/runtime-attempt25-gate1.log",
+        "bytes": 439,
+        "sha256": "316fc2d456640b50cd745fe7730dff75bd75b14f28853c7eb3e0bec2f367ab58"
+      },
+      "asserted": [
+        "The 12 unchanged optimization tests observe enabled built-in prompt plugins, provider/model-specific prompt and tool selection, and a single model list call in the shared fixture."
+      ]
+    }
+  ],
+  "result": "passed"
+}

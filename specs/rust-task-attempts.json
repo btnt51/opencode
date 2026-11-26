@@ -8651,9 +8651,9 @@
     "M0.53.r02": {
       "budget_id": "M0.53.r02",
       "limit": 28,
-      "attempts_used": 21,
+      "attempts_used": 28,
       "active_attempt": null,
-      "state": "in_progress",
+      "state": "exhausted",
       "accepted": false,
       "history_basis": "No exact authored or normalized M0.53.r02. M0.53.r01 accepted14. Runtime CLI plugin-management applies only at its previously accepted scope.",
       "attempts": [
@@ -8880,14 +8880,98 @@
           "evidence": [
             "specs/evidence/rust-m0r4-plugin-effects/activation-registries-v232/partial-checkpoint-attempt12.json"
           ]
+        },
+        {
+          "number": 22,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T07:08:23.898605+00:00",
+          "scope": "Verify current 2.3.2 session.log through an actual loaded TUI plugin with ordered fixture SSE events and explicit cursor, then retain the existing unmodified positive Promise client and loaded plugin fixture assertions. Distinguish input/output observed from prior-version declarations.",
+          "ended_at": "2026-11-26T07:14:31.821854+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/sdk-tui-success-v232/unchanged-run22/result.json"
+          ],
+          "outcome": "35 unchanged tests passed. Before dispatch the new TUI fixture failed public contract inspection: typed RPC unwraps output and its staged script extension/dependency did not match the harness. No run of the incorrect fixture."
+        },
+        {
+          "number": 23,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T07:14:31.821854+00:00",
+          "scope": "Correct the new loaded-plugin fixture, preserving all previous passing gates. Verify actual session.log and RPC success on the TUI host and review combined receipts.",
+          "ended_at": "2026-11-26T07:17:23.386293+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/sdk-tui-success-v232/loaded-run23/result.json"
+          ],
+          "outcome": "TUI test failed with AbortError after 5 expect calls. Last assertion attempted to read the cloned HTTP request body after the response had finished. No passing loaded-plugin observation claimed."
+        },
+        {
+          "number": 24,
+          "status": "completed_stage",
+          "started_at": "2026-11-26T07:17:23.386293+00:00",
+          "scope": "Capture matching RPC body before replying, retain only plain request projections. Verify ordered stream/RPC results, frame and cleanup.",
+          "ended_at": "2026-11-26T07:20:46.651059+00:00",
+          "outcome": "35 unchanged tests and one additional actual loaded plugin case verified across retained runs. Confirmed exact session.log/RPC calls, displayed results, cleanup and independent review.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/sdk-tui-success-v232/partial-checkpoint.json"
+          ]
+        },
+        {
+          "number": 25,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T07:20:46.651059+00:00",
+          "scope": "Qualify successful storage and worktree plugin state operations using real SQLite and owned filesystem through both Effect/Promise plugin APIs. Also verify existing unchanged prompt-plugin fixtures.",
+          "ended_at": "2026-11-26T07:27:30.627171+00:00",
+          "outcome": "12 unchanged optimize tests passed. Staging preflight caught an absolute package argument being joined to owned root, a directory copy of a single file, the incorrect plugin definition import and misplaced Promise callbacks. Staging was never executed.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/storage-worktree-v232/projection.json",
+            "specs/evidence/rust-m0r2-plugin-success/storage-worktree-v232/stage.py.a25.gz",
+            "specs/evidence/rust-m0r2-plugin-success/storage-worktree-v232/state.test.ts.a25.gz"
+          ]
+        },
+        {
+          "number": 26,
+          "status": "completed_stage",
+          "started_at": "2026-11-26T07:27:30.627171+00:00",
+          "scope": "Correct staging and observable bridge use, verify owned staging layout, capture both storage and worktree cases. Reconcile full per-method acceptance against frozen inventory.",
+          "ended_at": "2026-11-26T07:36:43.887253+00:00",
+          "outcome": "Independent review clear for two real bridge/storage/worktree cases, 60 TUI cases and earlier 12 optimize cases. No backend restart or historical-version credit.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/storage-worktree-v232/partial-checkpoint.json"
+          ]
+        },
+        {
+          "number": 27,
+          "started_at": "2026-11-26T07:36:43.887253+00:00",
+          "status": "unsuccessful",
+          "scope": "Current 2.3.2: call 93 distinct success methods through one loaded TUI plug-in, verifying observed requests, schema-valid fixture responses and exact returned values. Complete per-ID acceptance reconciliation.",
+          "ended_at": "2026-11-26T07:40:11.867908+00:00",
+          "outcome": "93 distinct success cases selected and schema checked. Preflight found callback-only plug-in definition instead of the required exported definition object, RequestOptions merged into input, and staging lacked the returned test path and plugin directory. No HTTP execution credited.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/public-cases.json",
+            "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/stage.py.a27.gz",
+            "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/positive.test.ts.a27.gz",
+            "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/tui.tsx.a27.gz"
+          ]
+        },
+        {
+          "number": 28,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T07:40:11.867908+00:00",
+          "scope": "Correct the loaded HTTP success fixture, run its selected 93 methods, exercise available unchanged provider/session/tool fixtures and evaluate full success coverage at budget boundary.",
+          "ended_at": "2026-11-26T07:46:11.181234+00:00",
+          "outcome": "Bun found one test in the staged file, but the anchored name selector matched zero. The 93 schema-validated HTTP success cases did not execute. Root lint also rejected Reflect.apply in the unaccepted fixture. Full per-method runtime evidence on the current fork remains incomplete.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/success-coverage/attempt28.json",
+            "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/runtime28/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/projection.json"
+          ]
         }
       ],
       "local_checkpoint": "specs/evidence/rust-m0r2-plugin-success/sdk-echo-checkpoint.json",
-      "observed_success_facades": 4,
-      "remaining_callable_facades": 2065,
-      "partial_checkpoint": "specs/evidence/rust-m0r2-plugin-success/tool-registration-partial-checkpoint-attempt5.json",
+      "observed_success_facades": 21,
+      "remaining_callable_facades": 2048,
+      "partial_checkpoint": "specs/evidence/rust-m0r2-plugin-success/success-coverage/attempt28.json",
       "v232_direnv_partial_checkpoint": "specs/evidence/rust-epic1-v232-reference/direnv-fork-partial-checkpoint-attempt13.json",
-      "exhaustion_cause": "Attempt 14 stopped at npm configuration before Magic Context installation. Direnv fork source shell remains reviewed partial evidence.",
+      "exhaustion_cause": "Bun found one test in the staged file, but the anchored name selector matched zero. The 93 schema-validated HTTP success cases did not execute. Root lint also rejected Reflect.apply in the unaccepted fixture. Full per-method runtime evidence on the current fork remains incomplete.",
       "budget_changes": [
         {
           "at": "2026-11-25T14:29:26.622088+00:00",
@@ -12742,5 +12826,5 @@
       "qualification": "specs/rust-m0r4-legacy-reconciliation-qualification.json"
     }
   },
-  "updated_at": "2026-11-25T15:28:06.472466+00:00"
+  "updated_at": "2026-11-26T07:46:11.181234+00:00"
 }

@@ -1,0 +1,1821 @@
+{
+  "task": "M0.53.r02",
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "openapiSha256": "bc152825b9b65224bfc56bddefcdd8f44b50e7f1d1541f741ae017aa791478ba",
+  "requestCardsSha256": "28a164c558a0dbc2836dfc48c6a8fc498c0ba21d63bf7a4f6126b9003fbe1490",
+  "responseValidation": "Each declared 200 fixture validated with Draft202012Validator and FormatChecker against its operation response schema. Each declared 204 verified to have no content.",
+  "cases": [
+    {
+      "sdkPath": "location.reload",
+      "operationId": "location.reload",
+      "input": null,
+      "hasInput": false,
+      "verb": "POST",
+      "path": "/api/location/reload",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "agent.list",
+      "operationId": "agent.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/agent",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "plugin.list",
+      "operationId": "plugin.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/plugin",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "plugin.check",
+      "operationId": "plugin.check",
+      "input": {},
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/plugin/check",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {},
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "plugin.update",
+      "operationId": "plugin.update",
+      "input": {
+        "targets": []
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/plugin/update",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "targets": []
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.list",
+      "operationId": "session.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/session",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "cursor": {}
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "session.active",
+      "operationId": "session.active",
+      "input": null,
+      "hasInput": false,
+      "verb": "GET",
+      "path": "/api/session/active",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": {}
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "session.remove",
+      "operationId": "session.remove",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/session/ses",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.switchAgent",
+      "operationId": "session.switchAgent",
+      "input": {
+        "agent": "",
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/agent",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "agent": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.switchModel",
+      "operationId": "session.switchModel",
+      "input": {
+        "model": {
+          "id": "",
+          "providerID": ""
+        },
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/model",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "model": {
+          "id": "",
+          "providerID": ""
+        }
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.update",
+      "operationId": "session.update",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "PATCH",
+      "path": "/api/session/ses",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {},
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.move",
+      "operationId": "session.move",
+      "input": {
+        "directory": "",
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/move",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "directory": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.command",
+      "operationId": "session.command",
+      "input": {
+        "name": "",
+        "sessionID": "ses",
+        "text": ""
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/command",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "name": "",
+        "text": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.shell",
+      "operationId": "session.shell",
+      "input": {
+        "command": "",
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/shell",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "command": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.revert.clear",
+      "operationId": "session.revert.clear",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/session/ses/revert",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.revert.commit",
+      "operationId": "session.revert.commit",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/revert/commit",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.context",
+      "operationId": "session.context",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/session/ses/context",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "session.diff",
+      "operationId": "session.diff",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/session/ses/diff",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "session.inbox.list",
+      "operationId": "session.inbox.list",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/session/ses/inbox",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "session.inbox.cancel",
+      "operationId": "session.inbox.cancel",
+      "input": {
+        "inboxID": "msg_",
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/session/ses/inbox/msg_",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.inbox.update",
+      "operationId": "session.inbox.update",
+      "input": {
+        "delivery": "steer",
+        "inboxID": "msg_",
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "PATCH",
+      "path": "/api/session/ses/inbox/msg_",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "delivery": "steer"
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.interrupt",
+      "operationId": "session.interrupt",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/interrupt",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "interrupted": false
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "session.background",
+      "operationId": "session.background",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/background",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.form.list",
+      "operationId": "session.form.list",
+      "input": {
+        "sessionID": "x"
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/session/x/form",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "session.form.reply",
+      "operationId": "session.form.reply",
+      "input": {
+        "answer": {},
+        "formID": "frm_",
+        "sessionID": "x"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/x/form/frm_/reply",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "answer": {}
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.form.cancel",
+      "operationId": "session.form.cancel",
+      "input": {
+        "formID": "frm_",
+        "sessionID": "x"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/session/x/form/frm_",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.environment",
+      "operationId": "session.environment",
+      "input": {
+        "sessionID": "ses",
+        "variables": {}
+      },
+      "hasInput": true,
+      "verb": "PUT",
+      "path": "/api/session/ses/environment",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "variables": {}
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "session.view",
+      "operationId": "session.view",
+      "input": {
+        "idle": 0,
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/view",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "idle": 0
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.session.skill",
+      "operationId": "experimental.session.skill",
+      "input": {
+        "id": "",
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/experimental/session/ses/skill",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "id": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.session.wait",
+      "operationId": "experimental.session.wait",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/experimental/session/ses/wait",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.session.instructions.entry.list",
+      "operationId": "experimental.session.instructions.entry.list",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/experimental/session/ses/instructions/entries",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "experimental.session.instructions.entry.put",
+      "operationId": "experimental.session.instructions.entry.put",
+      "input": {
+        "key": "x",
+        "sessionID": "ses",
+        "value": null
+      },
+      "hasInput": true,
+      "verb": "PUT",
+      "path": "/api/experimental/session/ses/instructions/entries/x",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "value": null
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.session.instructions.entry.remove",
+      "operationId": "experimental.session.instructions.entry.remove",
+      "input": {
+        "key": "x",
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/experimental/session/ses/instructions/entries/x",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.integration.wellknown.add",
+      "operationId": "experimental.integration.wellknown.add",
+      "input": {
+        "url": ""
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/experimental/integration/wellknown",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "url": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.mcp.add",
+      "operationId": "experimental.mcp.add",
+      "input": {
+        "config": {
+          "command": [],
+          "type": "local"
+        },
+        "server": "x"
+      },
+      "hasInput": true,
+      "verb": "PUT",
+      "path": "/api/experimental/mcp/x",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "config": {
+          "command": [],
+          "type": "local"
+        }
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.mcp.remove",
+      "operationId": "experimental.mcp.remove",
+      "input": {
+        "server": "x"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/experimental/mcp/x",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.mcp.connect",
+      "operationId": "experimental.mcp.connect",
+      "input": {
+        "server": "x"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/experimental/mcp/x/connect",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.mcp.disconnect",
+      "operationId": "experimental.mcp.disconnect",
+      "input": {
+        "server": "x"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/experimental/mcp/x/disconnect",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.file.watch",
+      "operationId": "experimental.fs.watch",
+      "input": {
+        "path": ""
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/experimental/fs/watch",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "path": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.file.unwatch",
+      "operationId": "experimental.fs.unwatch",
+      "input": {
+        "path": ""
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/experimental/fs/watch",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "path": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.persistentPty.list",
+      "operationId": "experimental.persistentPty.list",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/experimental/session/ses/terminal",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "experimental.persistentPty.shutdown",
+      "operationId": "experimental.persistentPty.shutdown",
+      "input": null,
+      "hasInput": false,
+      "verb": "POST",
+      "path": "/api/experimental/persistent-pty/shutdown",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.persistentPty.handoff",
+      "operationId": "experimental.persistentPty.handoff",
+      "input": null,
+      "hasInput": false,
+      "verb": "POST",
+      "path": "/api/experimental/persistent-pty/handoff",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "handoff": null
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "experimental.persistentPty.remove",
+      "operationId": "experimental.persistentPty.remove",
+      "input": {
+        "ptyID": "pty"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/experimental/persistent-pty/pty",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.automation.list",
+      "operationId": "experimental.automation.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/experimental/automation",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "experimental.automation.delete",
+      "operationId": "experimental.automation.delete",
+      "input": {
+        "automationID": "aut_"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/experimental/automation/aut_",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.artifacts.providers",
+      "operationId": "experimental.artifacts.providers",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/experimental/artifacts/providers",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "experimental.artifacts.list",
+      "operationId": "experimental.artifacts.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/experimental/artifacts",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "experimental.artifacts.delete",
+      "operationId": "experimental.artifacts.delete",
+      "input": {
+        "artifactID": "art_"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/experimental/artifacts/art_",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "experimental.job.list",
+      "operationId": "experimental.job.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/experimental/job",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "experimental.config.update",
+      "operationId": "experimental.config.update",
+      "input": {
+        "shell": ""
+      },
+      "hasInput": true,
+      "verb": "PATCH",
+      "path": "/api/experimental/config",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "shell": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "message.list",
+      "operationId": "session.message.list",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/session/ses/message",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "cursor": {}
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "model.list",
+      "operationId": "model.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/model",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "provider.list",
+      "operationId": "provider.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/provider",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "integration.list",
+      "operationId": "integration.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/integration",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "integration.connect.key",
+      "operationId": "integration.connect.key",
+      "input": {
+        "integrationID": "x",
+        "key": ""
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/integration/x/connect/key",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "key": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "integration.connect.external",
+      "operationId": "integration.connect.external",
+      "input": {
+        "integrationID": "x",
+        "methodID": ""
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/integration/x/connect/external",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "methodID": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "integration.oauth.complete",
+      "operationId": "integration.oauth.complete",
+      "input": {
+        "attemptID": "x",
+        "integrationID": "x"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/integration/x/connect/oauth/x/complete",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {},
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "integration.oauth.cancel",
+      "operationId": "integration.oauth.cancel",
+      "input": {
+        "attemptID": "x",
+        "integrationID": "x"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/integration/x/connect/oauth/x",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "integration.command.cancel",
+      "operationId": "integration.command.cancel",
+      "input": {
+        "attemptID": "x",
+        "integrationID": "x"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/integration/x/connect/command/x",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "mcp.list",
+      "operationId": "mcp.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/mcp",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "credential.list",
+      "operationId": "credential.list",
+      "input": null,
+      "hasInput": false,
+      "verb": "GET",
+      "path": "/api/credential",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "credential.update",
+      "operationId": "credential.update",
+      "input": {
+        "credentialID": "x",
+        "label": ""
+      },
+      "hasInput": true,
+      "verb": "PATCH",
+      "path": "/api/credential/x",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "label": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "credential.activate",
+      "operationId": "credential.activate",
+      "input": {
+        "credentialID": "x"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/credential/x/activate",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "credential.remove",
+      "operationId": "credential.remove",
+      "input": {
+        "credentialID": "x"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/credential/x",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "project.list",
+      "operationId": "project.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/project",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": [],
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "form.list",
+      "operationId": "form.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/form",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "permission.request.list",
+      "operationId": "permission.request.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/permission/request",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "permission.saved.list",
+      "operationId": "permission.saved.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/permission/saved",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "permission.saved.remove",
+      "operationId": "permission.saved.remove",
+      "input": {
+        "id": "x"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/permission/saved/x",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "permission.list",
+      "operationId": "session.permission.list",
+      "input": {
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/session/ses/permission",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": []
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "permission.reply",
+      "operationId": "session.permission.reply",
+      "input": {
+        "decision": "once",
+        "requestID": "per",
+        "sessionID": "ses"
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/session/ses/permission/per/reply",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "decision": "once"
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "file.list",
+      "operationId": "fs.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/fs/list",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "file.find",
+      "operationId": "fs.find",
+      "input": {
+        "query": ""
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/fs/find",
+      "query": [
+        [
+          "query",
+          ""
+        ]
+      ],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "command.list",
+      "operationId": "command.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/command",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "skill.list",
+      "operationId": "skill.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/skill",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "pty.list",
+      "operationId": "pty.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/pty",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "pty.remove",
+      "operationId": "pty.remove",
+      "input": {
+        "ptyID": "pty"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/pty/pty",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "shell.list",
+      "operationId": "shell.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/shell",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "shell.remove",
+      "operationId": "shell.remove",
+      "input": {
+        "id": "sh_"
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/shell/sh_",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "reference.list",
+      "operationId": "reference.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/reference",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "worktree.list",
+      "operationId": "worktree.list",
+      "input": {
+        "projectID": ""
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/worktree",
+      "query": [
+        [
+          "projectID",
+          ""
+        ]
+      ],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": [],
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "worktree.remove",
+      "operationId": "worktree.remove",
+      "input": {
+        "directory": "",
+        "force": false,
+        "projectID": ""
+      },
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/worktree",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "directory": "",
+        "force": false,
+        "projectID": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "worktree.refresh",
+      "operationId": "worktree.refresh",
+      "input": {
+        "projectID": ""
+      },
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/worktree/refresh",
+      "query": [],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyKind": "json",
+      "body": {
+        "projectID": ""
+      },
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "vcs.init",
+      "operationId": "vcs.init",
+      "input": {},
+      "hasInput": true,
+      "verb": "POST",
+      "path": "/api/vcs/init",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "vcs.status",
+      "operationId": "vcs.status",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/vcs/status",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "vcs.branch.list",
+      "operationId": "vcs.branch.list",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/vcs/branch",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "vcs.diff",
+      "operationId": "vcs.diff",
+      "input": {
+        "mode": "working"
+      },
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/vcs/diff",
+      "query": [
+        [
+          "mode",
+          "working"
+        ]
+      ],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "debug.location.list",
+      "operationId": "debug.location.list",
+      "input": null,
+      "hasInput": false,
+      "verb": "GET",
+      "path": "/api/debug/location",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": [],
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "debug.location.evict",
+      "operationId": "debug.location.evict",
+      "input": {},
+      "hasInput": true,
+      "verb": "DELETE",
+      "path": "/api/debug/location",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 204,
+      "response": null,
+      "expectedResult": "undefined"
+    },
+    {
+      "sdkPath": "websearch.providers",
+      "operationId": "websearch.providers",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/websearch/provider",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": {
+        "data": [],
+        "location": {
+          "directory": "/tmp/fixture"
+        }
+      },
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "config.get",
+      "operationId": "config.get",
+      "input": {},
+      "hasInput": true,
+      "verb": "GET",
+      "path": "/api/config",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": [],
+      "expectedResult": "response"
+    },
+    {
+      "sdkPath": "config.shells",
+      "operationId": "config.shells",
+      "input": null,
+      "hasInput": false,
+      "verb": "GET",
+      "path": "/api/config/shell",
+      "query": [],
+      "headers": {},
+      "bodyKind": "none",
+      "body": null,
+      "status": 200,
+      "response": [],
+      "expectedResult": "response"
+    }
+  ]
+}

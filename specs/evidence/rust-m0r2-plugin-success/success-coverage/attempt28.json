@@ -1,0 +1,70 @@
+{
+  "story": "1-037",
+  "task": "M0.53.r02",
+  "status": "exhausted",
+  "used": 28,
+  "limit": 28,
+  "wholeStoryAccepted": false,
+  "platform": "Linux ARM64",
+  "currentVersion": "OpenCode 2.3.2",
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "historicalInventory": {
+    "version": "2.0.16",
+    "callables": 2069,
+    "callableObjects": 10,
+    "scopedSuccessCallables": 21,
+    "callablesWithoutScopedSuccess": 2048,
+    "index": "specs/evidence/rust-m0r2-plugin-success/success-coverage/historical-index.json.gz",
+    "checkpoint": "specs/evidence/rust-m0r2-plugin-success/session-credential/partial-checkpoint-attempt6.json"
+  },
+  "currentRuns": [
+    {
+      "passed": 36,
+      "scope": "33 SDK client + 2 unchanged TUI plugin tests + 1 newly authored loaded TUI plugin calling session.log and typed RPC",
+      "source": "specs/evidence/rust-m0r2-plugin-success/sdk-tui-success-v232/partial-checkpoint.json"
+    },
+    {
+      "passed": 74,
+      "scope": "12 optimize + 2 storage/worktree + 60 model/keymap/select/data checks",
+      "source": "specs/evidence/rust-m0r2-plugin-success/storage-worktree-v232/partial-checkpoint.json"
+    },
+    {
+      "passed": 24,
+      "scope": "8 unchanged core suites: 6 websearch, 6 OpenAI, 3 xAI, 3 tool-input repair, 1 vLLM, 1 Ollama, 2 session pagination and 2 compaction admission",
+      "source": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/projection.json"
+    }
+  ],
+  "successesCountedAsTestCases": 134,
+  "distinctMethodsFromCaseCount": null,
+  "tuiDataNameCandidates": "specs/evidence/rust-m0r2-plugin-success/tui-data-v232/method-index.json",
+  "httpFixture": {
+    "plannedCases": 93,
+    "empty204": 50,
+    "json200": 43,
+    "groupedTestsSelected": 0,
+    "provenCalls": 0,
+    "otherOrdinaryOperationsOutsideSelectedBatch": 74,
+    "coverage": "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/coverage.json.gz",
+    "binding": "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/binding28.json",
+    "receipt": "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/runtime28/result.json",
+    "cleanup": "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/runtime28/launch-exit.json",
+    "archivedBoundFiles": "specs/evidence/rust-m0r2-plugin-success/http-positive-v232/fixture-attempt28.tar.gz"
+  },
+  "remaining": [
+    "Bun found one test in the staged file, but the anchored name selector matched zero. The 93 schema-validated HTTP success cases did not execute. Root lint also rejected Reflect.apply in the unaccepted fixture. Full per-method runtime evidence on the current fork remains incomplete.",
+    "Current generated client has 167 ordinary methods. The 93 selected cases and 74 outside that batch are enumerated in coverage.json.gz. Some have narrower earlier observations. Each still needs an applicable unchanged success witness or a justified evidence link for its claimed scope.",
+    "Client transport observations do not qualify backend effects or Effect/Promise callback invocations. Check loaded-plugin coverage for session.generate, experimental artifacts.view and generation operations among outstanding facets.",
+    "Credit existing successful Direnv, Magic Context and AFT smoke tests within their individual recorded scopes."
+  ],
+  "review": "Independent reviews validated 36 + 74 + 24 scoped cases, the old inventory joins, and zero HTTP runtime credit for attempt 28.",
+  "canonicalWithFailedFixture": {
+    "exit": 1,
+    "firstError": "eslint(no-restricted-globals) rejects Reflect at rust/e2e/tests/plugin-tui-http-positive/plugin/tui.tsx:38"
+  },
+  "canonicalAfterCleanup": {
+    "command": "bun run check",
+    "exit": 0,
+    "tasksPassed": 35,
+    "scope": "Active tree after moving the previously unaccepted HTTP fixture to its byte-exact archive. No new HTTP execution."
+  }
+}

@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "gates": [
+    {
+      "index": 0,
+      "status": "passed",
+      "package": "client",
+      "titles": [
+        "exposes every standard HTTP API group",
+        "nests a method under client.experimental exactly when its route is experimental",
+        "config.get returns ordered config entries for a location",
+        "requests keep a path prefix on baseUrl",
+        "requests join against the base URL pathname",
+        "vcs.base and committed diffs preserve location and explicit base on the wire",
+        "project.update uses the global project contract",
+        "generate.text uses the locationless public contract",
+        "websearch.query uses the public HTTP contract",
+        "server.info uses the public HTTP contract",
+        "experimental wellknown integration add uses the public HTTP contract",
+        "credential.activate uses the public HTTP contract",
+        "integration connections optionally submit a form answer",
+        "MCP resource catalog uses the public HTTP contract",
+        "file.read returns binary content from the public HTTP contract",
+        "all worktree operations require a project ID",
+        "worktree operations use the explicit project even with default location headers",
+        "shell list and remove use the public HTTP contract",
+        "session.get returns the wire projection",
+        "session instructions methods use the public HTTP contract",
+        "session.inbox.list uses the public HTTP contract",
+        "session.inbox mutations use the public HTTP contract",
+        "event.subscribe exposes the Promise event stream wire projection",
+        "event.subscribe keeps one request open while delivering multiple events",
+        "event.subscribe delivers every event from one stream chunk",
+        "event.subscribe parses split JSON and a split multibyte code point",
+        "event.subscribe ignores server heartbeat comments",
+        "event.subscribe reports heartbeat comments as stream activity",
+        "event transport passes through ordinary info requests",
+        "native event signals cancel only their listener and close transport after the last listener",
+        "native pre-aborted event signals do not open a transport",
+        "event.subscribe accepts a fragmented SSE event below the size limit",
+        "session methods use the public HTTP contract"
+      ],
+      "process": {
+        "pid": 32,
+        "exitCode": 0,
+        "reaped": true,
+        "timedOut": false,
+        "elapsedSeconds": 2.424990957020782
+      },
+      "diagnostics": {
+        "stdout": {
+          "bytes": 28,
+          "sha256": "bbe6a94c29cc8d3ff5a1792a5abae1f1122aed0642111b52036ab7e0b2b2ca47",
+          "tail": "bun test v1.4.4 (38afee6c8)\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        },
+        "stderr": {
+          "bytes": 2524,
+          "sha256": "0b992e8691aba98fceed1972b9b891c3e33e50dae33e9d77248a334fc0605857",
+          "tail": "\ntest/promise.test.ts:\n(pass) exposes every standard HTTP API group [2.98ms]\n(pass) nests a method under client.experimental exactly when its route is experimental [56.02ms]\n(pass) config.get returns ordered config entries for a location [2.06ms]\n(pass) requests keep a path prefix on baseUrl [1.00ms]\n(pass) requests join against the base URL pathname [0.97ms]\n(pass) vcs.base and committed diffs preserve location and explicit base on the wire [1.37ms]\n(pass) project.update uses the global project contract [1.03ms]\n(pass) generate.text uses the locationless public contract [0.84ms]\n(pass) websearch.query uses the public HTTP contract [1.25ms]\n(pass) server.info uses the public HTTP contract [0.92ms]\n(pass) experimental wellknown integration add uses the public HTTP contract [0.80ms]\n(pass) credential.activate uses the public HTTP contract [0.64ms]\n(pass) integration connections optionally submit a form answer [1.38ms]\n(pass) MCP resource catalog uses the public HTTP contract [0.94ms]\n(pass) file.read returns binary content from the public HTTP contract [1.58ms]\n(pass) all worktree operations require a project ID [1.67ms]\n(pass) worktree operations use the explicit project even with default location headers [1.47ms]\n(pass) shell list and remove use the public HTTP contract [1.15ms]\n(pass) session.get returns the wire projection [0.99ms]\n(pass) session instructions methods use the public HTTP contract [1.42ms]\n(pass) session.inbox.list uses the public HTTP contract [0.88ms]\n(pass) session.inbox mutations use the public HTTP contract [0.91ms]\n(pass) event.subscribe exposes the Promise event stream wire projection [2.62ms]\n(pass) event.subscribe keeps one request open while delivering multiple events [1.80ms]\n(pass) event.subscribe delivers every event from one stream chunk [1.92ms]\n(pass) event.subscribe parses split JSON and a split multibyte code point [1.95ms]\n(pass) event.subscribe ignores server heartbeat comments [1.78ms]\n(pass) event.subscribe reports heartbeat comments as stream activity [1.91ms]\n(pass) event transport passes through ordinary info requests [2.02ms]\n(pass) native event signals cancel only their listener and close transport after the last listener [2.48ms]\n(pass) native pre-aborted event signals do not open a transport [0.96ms]\n(pass) event.subscribe accepts a fragmented SSE event below the size limit [2231.62ms]\n(pass) session methods use the public HTTP contract [7.13ms]\n\n 33 pass\n 8 filtered out\n 0 fail\n 132 expect() calls\nRan 33 tests across 1 file. [2.38s]\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        }
+      },
+      "argv": [
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "test",
+        "--timeout",
+        "30000",
+        "--test-name-pattern",
+        "^(?:.* > )?(?:exposes\\ every\\ standard\\ HTTP\\ API\\ group|nests\\ a\\ method\\ under\\ client\\.experimental\\ exactly\\ when\\ its\\ route\\ is\\ experimental|config\\.get\\ returns\\ ordered\\ config\\ entries\\ for\\ a\\ location|requests\\ keep\\ a\\ path\\ prefix\\ on\\ baseUrl|requests\\ join\\ against\\ the\\ base\\ URL\\ pathname|vcs\\.base\\ and\\ committed\\ diffs\\ preserve\\ location\\ and\\ explicit\\ base\\ on\\ the\\ wire|project\\.update\\ uses\\ the\\ global\\ project\\ contract|generate\\.text\\ uses\\ the\\ locationless\\ public\\ contract|websearch\\.query\\ uses\\ the\\ public\\ HTTP\\ contract|server\\.info\\ uses\\ the\\ public\\ HTTP\\ contract|experimental\\ wellknown\\ integration\\ add\\ uses\\ the\\ public\\ HTTP\\ contract|credential\\.activate\\ uses\\ the\\ public\\ HTTP\\ contract|integration\\ connections\\ optionally\\ submit\\ a\\ form\\ answer|MCP\\ resource\\ catalog\\ uses\\ the\\ public\\ HTTP\\ contract|file\\.read\\ returns\\ binary\\ content\\ from\\ the\\ public\\ HTTP\\ contract|all\\ worktree\\ operations\\ require\\ a\\ project\\ ID|worktree\\ operations\\ use\\ the\\ explicit\\ project\\ even\\ with\\ default\\ location\\ headers|shell\\ list\\ and\\ remove\\ use\\ the\\ public\\ HTTP\\ contract|session\\.get\\ returns\\ the\\ wire\\ projection|session\\ instructions\\ methods\\ use\\ the\\ public\\ HTTP\\ contract|session\\.inbox\\.list\\ uses\\ the\\ public\\ HTTP\\ contract|session\\.inbox\\ mutations\\ use\\ the\\ public\\ HTTP\\ contract|event\\.subscribe\\ exposes\\ the\\ Promise\\ event\\ stream\\ wire\\ projection|event\\.subscribe\\ keeps\\ one\\ request\\ open\\ while\\ delivering\\ multiple\\ events|event\\.subscribe\\ delivers\\ every\\ event\\ from\\ one\\ stream\\ chunk|event\\.subscribe\\ parses\\ split\\ JSON\\ and\\ a\\ split\\ multibyte\\ code\\ point|event\\.subscribe\\ ignores\\ server\\ heartbeat\\ comments|event\\.subscribe\\ reports\\ heartbeat\\ comments\\ as\\ stream\\ activity|event\\ transport\\ passes\\ through\\ ordinary\\ info\\ requests|native\\ event\\ signals\\ cancel\\ only\\ their\\ listener\\ and\\ close\\ transport\\ after\\ the\\ last\\ listener|native\\ pre\\-aborted\\ event\\ signals\\ do\\ not\\ open\\ a\\ transport|event\\.subscribe\\ accepts\\ a\\ fragmented\\ SSE\\ event\\ below\\ the\\ size\\ limit|session\\ methods\\ use\\ the\\ public\\ HTTP\\ contract)$",
+        "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/test/promise.test.ts"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client",
+      "file": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/test/promise.test.ts",
+      "summary": {
+        "expected": 33,
+        "totals": {
+          "passed": [
+            33
+          ],
+          "failed": [
+            0
+          ]
+        },
+        "caseResults": [
+          {
+            "status": "pass",
+            "name": "exposes every standard HTTP API group"
+          },
+          {
+            "status": "pass",
+            "name": "nests a method under client.experimental exactly when its route is experimental"
+          },
+          {
+            "status": "pass",
+            "name": "config.get returns ordered config entries for a location"
+          },
+          {
+            "status": "pass",
+            "name": "requests keep a path prefix on baseUrl"
+          },
+          {
+            "status": "pass",
+            "name": "requests join against the base URL pathname"
+          },
+          {
+            "status": "pass",
+            "name": "vcs.base and committed diffs preserve location and explicit base on the wire"
+          },
+          {
+            "status": "pass",
+            "name": "project.update uses the global project contract"
+          },
+          {
+            "status": "pass",
+            "name": "generate.text uses the locationless public contract"
+          },
+          {
+            "status": "pass",
+            "name": "websearch.query uses the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "server.info uses the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "experimental wellknown integration add uses the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "credential.activate uses the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "integration connections optionally submit a form answer"
+          },
+          {
+            "status": "pass",
+            "name": "MCP resource catalog uses the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "file.read returns binary content from the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "all worktree operations require a project ID"
+          },
+          {
+            "status": "pass",
+            "name": "worktree operations use the explicit project even with default location headers"
+          },
+          {
+            "status": "pass",
+            "name": "shell list and remove use the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "session.get returns the wire projection"
+          },
+          {
+            "status": "pass",
+            "name": "session instructions methods use the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "session.inbox.list uses the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "session.inbox mutations use the public HTTP contract"
+          },
+          {
+            "status": "pass",
+            "name": "event.subscribe exposes the Promise event stream wire projection"
+          },
+          {
+            "status": "pass",
+            "name": "event.subscribe keeps one request open while delivering multiple events"
+          },
+          {
+            "status": "pass",
+            "name": "event.subscribe delivers every event from one stream chunk"
+          },
+          {
+            "status": "pass",
+            "name": "event.subscribe parses split JSON and a split multibyte code point"
+          },
+          {
+            "status": "pass",
+            "name": "event.subscribe ignores server heartbeat comments"
+          },
+          {
+            "status": "pass",
+            "name": "event.subscribe reports heartbeat comments as stream activity"
+          },
+          {
+            "status": "pass",
+            "name": "event transport passes through ordinary info requests"
+          },
+          {
+            "status": "pass",
+            "name": "native event signals cancel only their listener and close transport after the last listener"
+          },
+          {
+            "status": "pass",
+            "name": "native pre-aborted event signals do not open a transport"
+          },
+          {
+            "status": "pass",
+            "name": "event.subscribe accepts a fragmented SSE event below the size limit"
+          },
+          {
+            "status": "pass",
+            "name": "session methods use the public HTTP contract"
+          }
+        ],
+        "matches": {
+          "exposes every standard HTTP API group": 1,
+          "nests a method under client.experimental exactly when its route is experimental": 1,
+          "config.get returns ordered config entries for a location": 1,
+          "requests keep a path prefix on baseUrl": 1,
+          "requests join against the base URL pathname": 1,
+          "vcs.base and committed diffs preserve location and explicit base on the wire": 1,
+          "project.update uses the global project contract": 1,
+          "generate.text uses the locationless public contract": 1,
+          "websearch.query uses the public HTTP contract": 1,
+          "server.info uses the public HTTP contract": 1,
+          "experimental wellknown integration add uses the public HTTP contract": 1,
+          "credential.activate uses the public HTTP contract": 1,
+          "integration connections optionally submit a form answer": 1,
+          "MCP resource catalog uses the public HTTP contract": 1,
+          "file.read returns binary content from the public HTTP contract": 1,
+          "all worktree operations require a project ID": 1,
+          "worktree operations use the explicit project even with default location headers": 1,
+          "shell list and remove use the public HTTP contract": 1,
+          "session.get returns the wire projection": 1,
+          "session instructions methods use the public HTTP contract": 1,
+          "session.inbox.list uses the public HTTP contract": 1,
+          "session.inbox mutations use the public HTTP contract": 1,
+          "event.subscribe exposes the Promise event stream wire projection": 1,
+          "event.subscribe keeps one request open while delivering multiple events": 1,
+          "event.subscribe delivers every event from one stream chunk": 1,
+          "event.subscribe parses split JSON and a split multibyte code point": 1,
+          "event.subscribe ignores server heartbeat comments": 1,
+          "event.subscribe reports heartbeat comments as stream activity": 1,
+          "event transport passes through ordinary info requests": 1,
+          "native event signals cancel only their listener and close transport after the last listener": 1,
+          "native pre-aborted event signals do not open a transport": 1,
+          "event.subscribe accepts a fragmented SSE event below the size limit": 1,
+          "session methods use the public HTTP contract": 1
+        }
+      },
+      "inputsUnchanged": true
+    },
+    {
+      "index": 1,
+      "status": "passed",
+      "package": "tui",
+      "titles": [
+        "setup layers before and after await reach keyboard, palette, and slash across disable and enable"
+      ],
+      "process": {
+        "pid": 46,
+        "exitCode": 0,
+        "reaped": true,
+        "timedOut": false,
+        "elapsedSeconds": 23.373831124976277
+      },
+      "diagnostics": {
+        "stdout": {
+          "bytes": 28,
+          "sha256": "bbe6a94c29cc8d3ff5a1792a5abae1f1122aed0642111b52036ab7e0b2b2ca47",
+          "tail": "bun test v1.4.4 (38afee6c8)\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        },
+        "stderr": {
+          "bytes": 233,
+          "sha256": "d4917d4850aca895b1701fac3639b7938b7e8ad1159808290640bf3a25bbf1e5",
+          "tail": "\ntest/plugin-keymap.test.tsx:\n(pass) setup layers before and after await reach keyboard, palette, and slash across disable and enable [20194.65ms]\n\n 1 pass\n 3 filtered out\n 0 fail\n 2 expect() calls\nRan 1 test across 1 file. [23.28s]\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        }
+      },
+      "argv": [
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "test",
+        "--timeout",
+        "30000",
+        "--test-name-pattern",
+        "^(?:.* > )?(?:setup\\ layers\\ before\\ and\\ after\\ await\\ reach\\ keyboard,\\ palette,\\ and\\ slash\\ across\\ disable\\ and\\ enable)$",
+        "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/plugin-keymap.test.tsx"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui",
+      "file": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/plugin-keymap.test.tsx",
+      "summary": {
+        "expected": 1,
+        "totals": {
+          "passed": [
+            1
+          ],
+          "failed": [
+            0
+          ]
+        },
+        "caseResults": [
+          {
+            "status": "pass",
+            "name": "setup layers before and after await reach keyboard, palette, and slash across disable and enable"
+          }
+        ],
+        "matches": {
+          "setup layers before and after await reach keyboard, palette, and slash across disable and enable": 1
+        }
+      },
+      "inputsUnchanged": true
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "package": "tui",
+      "titles": [
+        "a plugin draws Markdown with a syntax style that the renderer owns and reads a declared layout style"
+      ],
+      "process": {
+        "pid": 61,
+        "exitCode": 0,
+        "reaped": true,
+        "timedOut": false,
+        "elapsedSeconds": 17.988631568965502
+      },
+      "diagnostics": {
+        "stdout": {
+          "bytes": 28,
+          "sha256": "bbe6a94c29cc8d3ff5a1792a5abae1f1122aed0642111b52036ab7e0b2b2ca47",
+          "tail": "bun test v1.4.4 (38afee6c8)\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        },
+        "stderr": {
+          "bytes": 213,
+          "sha256": "ad14d29f582c4cd6529cddda3edf9eca014a925029b547550717869ca07652d8",
+          "tail": "\ntest/plugin-native-resources.test.tsx:\n(pass) a plugin draws Markdown with a syntax style that the renderer owns and reads a declared layout style [16014.20ms]\n\n 1 pass\n 0 fail\nRan 1 test across 1 file. [17.93s]\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        }
+      },
+      "argv": [
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "test",
+        "--timeout",
+        "30000",
+        "--test-name-pattern",
+        "^(?:.* > )?(?:a\\ plugin\\ draws\\ Markdown\\ with\\ a\\ syntax\\ style\\ that\\ the\\ renderer\\ owns\\ and\\ reads\\ a\\ declared\\ layout\\ style)$",
+        "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/plugin-native-resources.test.tsx"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui",
+      "file": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/plugin-native-resources.test.tsx",
+      "summary": {
+        "expected": 1,
+        "totals": {
+          "passed": [
+            1
+          ],
+          "failed": [
+            0
+          ]
+        },
+        "caseResults": [
+          {
+            "status": "pass",
+            "name": "a plugin draws Markdown with a syntax style that the renderer owns and reads a declared layout style"
+          }
+        ],
+        "matches": {
+          "a plugin draws Markdown with a syntax style that the renderer owns and reads a declared layout style": 1
+        }
+      },
+      "inputsUnchanged": true
+    }
+  ],
+  "inputIdentities": {
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/sdk-tui-success-v232/binding-unchanged-22.json": {
+      "bytes": 7814,
+      "sha256": "c13eed155368b6132fcd2dc6d8f35cb32e5becf1c3f15658377b65ed833384a6"
+    },
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/sdk-tui-success-v232/launch.py": {
+      "bytes": 10380,
+      "sha256": "c38761bf59fd07ea3cd423bc067405dd93bbfd61642a5a95ce1a764fa4d3061f"
+    },
+    "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun": {
+      "bytes": 107339768,
+      "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/bun.lock": {
+      "bytes": 596680,
+      "sha256": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/package.json": {
+      "bytes": 1774,
+      "sha256": "b94d5a783d0abe43dcdf34d26e0ed49c6889b5ff0b0b694033147b569038b63a"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/client.ts": {
+      "bytes": 613,
+      "sha256": "c620e44cd671a0e9d92aa6c32f531c6f740dfb26e54285dca07f5f851c899f43"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/generated/client.ts": {
+      "bytes": 107021,
+      "sha256": "e7145b0a77d415b1ee0f82102f65b248d18b54510444e3016d4888c03b193528"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/generated/index.ts": {
+      "bytes": 139,
+      "sha256": "fa5c41f0c441e55063cf353a4789e5a30716a0fe1b96f39b39c0ee1cf8204dd9"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/index.ts": {
+      "bytes": 744,
+      "sha256": "911618cb652faf03a7305a4047f9c18ca52ef2c930e5e81cbff3df06d66789f0"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/rpc.ts": {
+      "bytes": 5903,
+      "sha256": "51ff52259d1416e9b0c2e02aa4ae04de3b587c391110eb3fab10b6758d2de339"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/test/promise.test.ts": {
+      "bytes": 47938,
+      "sha256": "7754af5de1c530da3281b6a955de64f27e9991cc7e400b1051a6a6da130f7eae"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/bunfig.toml": {
+      "bytes": 103,
+      "sha256": "3c27a01d4bf860e2b418e6c580bacf1bef0e62c1e831c0acdc0d316cfc2b761c"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/package.json": {
+      "bytes": 2663,
+      "sha256": "ceb5b722b55d73f7abef8bfc6ff30a5afc031f60bf60a0772cf275eb66d5686a"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/src/plugin/api.tsx": {
+      "bytes": 16829,
+      "sha256": "742d77cec23afb0b9c4ca37bfa10e9a494ea81e63496b0ca18742b25e8894bac"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/app.ts": {
+      "bytes": 3009,
+      "sha256": "66ce0d97112a8e12b03bf117f6a5a0abf6a4760355cd460e61cb454716ffcacd"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/fixture.ts": {
+      "bytes": 1128,
+      "sha256": "4f0484243b8fa3b9fcb05964654424f76e7ac5b8180e166041a0661283cad1b4"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/plugin/native-resources/tui.tsx": {
+      "bytes": 1017,
+      "sha256": "fba6519b1768640b6c339810eeffe5b6e5b2b12cb8ce112711e4575dc6d7960b"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/plugin/setup-keymap/tui.tsx": {
+      "bytes": 2106,
+      "sha256": "85bbbe69ba0d31f61a007cf5a0f99cea03d3317ca281644e58ecff9c44ddb644"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/tui-client.ts": {
+      "bytes": 7933,
+      "sha256": "ecc9600e57467dcddbe8866f0034156aa59e28a224a286a6619be61758170788"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/plugin-keymap.test.tsx": {
+      "bytes": 6566,
+      "sha256": "75a2c0824538e207103b23c633dfe257510e2c8ba04a21d2773147ccab2c0d1a"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/plugin-native-resources.test.tsx": {
+      "bytes": 623,
+      "sha256": "d50e9ec47e05443085bf5c3c90a60f31096bd8e2418e1e71c25b309bbfe410ca"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/preload.ts": {
+      "bytes": 854,
+      "sha256": "bb711e4f2f46f191de1c6058ad2e38d43d0fdbba267ed0c747a7a1baf99ecf76"
+    }
+  },
+  "setup": {
+    "status": "passed",
+    "checkout": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade",
+    "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "bunVersion": "1.4.4"
+  },
+  "cleanup": {
+    "owner": "outer isolated launcher",
+    "receipt": "launch-exit.json"
+  },
+  "task": "M0.53.r02",
+  "elapsedSeconds": 54.6180870590033
+}

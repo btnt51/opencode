@@ -1,0 +1,356 @@
+{
+  "task": "M0.53.r02",
+  "story": "1-037",
+  "attempt": 28,
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/binding28.json",
+    "bytes": 4138,
+    "sha256": "2f43fad7b9199f4cfa3b204644d6567fff104e4ea2111fadfffc29a593524137"
+  },
+  "bun": {
+    "path": "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "bytes": 107339768,
+    "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/plugin/websearch.test.ts",
+        "bytes": 12841,
+        "sha256": "5b879c674e21d2773801b5be98e274dd113b039180e70c3ae0a1cab404f8e4b0"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/websearch.test.ts",
+        "--test-name-pattern",
+        "registers "
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-wpkaq_kd",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.679,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/runtime-attempt28-gate1.log",
+        "bytes": 462,
+        "sha256": "57640d8bc90199dbf8e3748cbc970c2212b3b915f1acb79ac22c9f264f9419c9"
+      },
+      "asserted": [
+        "Registration and deterministic provider request/results in the built-in web-search plugin fixtures."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/provider-openai.test.ts",
+        "bytes": 17415,
+        "sha256": "d76bcade71b3d7faa3ccc259fe6f4e844ed9b509e6a626cc1c512ef5f992a394"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/provider-openai.test.ts",
+        "--test-name-pattern",
+        ".*"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-g8e8hpzb",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 6.987,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/runtime-attempt28-gate2.log",
+        "bytes": 444,
+        "sha256": "dadb5e261514611a4508015a1eb2b26a4c46924d584912d2c9e9625c39e61ca0"
+      },
+      "asserted": [
+        "Plugin integration registration, model catalog, credential switching, output limits and transport selection in pinned offline fixtures."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/provider-xai.test.ts",
+        "bytes": 3098,
+        "sha256": "798212ed3d15ad402009c8ce0cb20a2f3f0d2e684da3a17fc39209627ce38365"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/provider-xai.test.ts",
+        "--test-name-pattern",
+        ".*"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-ly46twin",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.945,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/runtime-attempt28-gate3.log",
+        "bytes": 440,
+        "sha256": "3d7d3939f4af241e1d67c3bd2ee0b375b4ad63493413e1c3c0b56562b9258ee3"
+      },
+      "asserted": [
+        "Plugin OAuth/API key registration, credential migration and transport choice in the stock fixture."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/tool-input-repair-integration.test.ts",
+        "bytes": 5405,
+        "sha256": "5c9b46adc8731ff07f56b49a450b1595258d89a8042f1b945c5f30b199175ffd"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/tool-input-repair-integration.test.ts",
+        "--test-name-pattern",
+        ".*"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-63l5b4qh",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 6.92,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/runtime-attempt28-gate4.log",
+        "bytes": 457,
+        "sha256": "2e9c3e0b0c85e0eb0a013c07579c705a7b0dbcf66369e355cf0738a14802b512"
+      },
+      "asserted": [
+        "Tool input repair via the actual registered callbacks, including namespaced tools."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/provider-vllm.test.ts",
+        "bytes": 15808,
+        "sha256": "b570d25a12daa38043dd4034f97ca2fe023326a153ed6fcccacdabd4b6fea2de"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/provider-vllm.test.ts",
+        "--test-name-pattern",
+        "waits for readiness and discovers official vLLM model metadata"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-ocjwuxqb",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.887,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/runtime-attempt28-gate5.log",
+        "bytes": 516,
+        "sha256": "bc2c11d5f9e599d92e91da8c10bc848460972d3f6aee6a6b4c2d56862d38259f"
+      },
+      "asserted": [
+        "Discover models from a loopback provider with real HTTP metadata readback."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/provider-ollama.test.ts",
+        "bytes": 16050,
+        "sha256": "c167f07ef1dc2096c10be9a952e1473b4b620dbae255d6d81b6ee4c7605caa8c"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/provider-ollama.test.ts",
+        "--test-name-pattern",
+        "discovers local completion models and native metadata"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-3u1x_d8b",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.647,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/runtime-attempt28-gate6.log",
+        "bytes": 510,
+        "sha256": "a574cea8b721b42e69f94b503d860da0105994117b31aeb32c185d5014131ba4"
+      },
+      "asserted": [
+        "Discover models from the controlled local Ollama endpoint."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/session-list.test.ts",
+        "bytes": 2401,
+        "sha256": "3469d558c54528e2311304fa08ec22453b188c5c2e54152b5b98e42d5b5f1b62"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/session-list.test.ts",
+        "--test-name-pattern",
+        ".*"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-obz0lrtl",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 6.393,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/runtime-attempt28-gate7.log",
+        "bytes": 440,
+        "sha256": "1e61d6f864b4f8a72257057dfc4994c1d8ea8946fdfeb936e2069d0530de85ce"
+      },
+      "asserted": [
+        "Actual Effect and Promise session API pages including cursor readback."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/session-compact.test.ts",
+        "bytes": 2220,
+        "sha256": "2da49ef05e7aad19776b6b5e3eb5dc36009803acba947486e67e8f6b6837df97"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/session-compact.test.ts",
+        "--test-name-pattern",
+        ".*"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-66pe9rol",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 6.045,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/stock-domain-v232/runtime-attempt28-gate8.log",
+        "bytes": 443,
+        "sha256": "33f3feb83bb8ec78fd6bc96f2bca64d0d82d8c40b63f81a4578f3d83204ec878"
+      },
+      "asserted": [
+        "Effect and Promise API compaction admission."
+      ]
+    }
+  ],
+  "result": "passed"
+}
