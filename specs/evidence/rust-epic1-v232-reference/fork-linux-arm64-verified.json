@@ -1,0 +1,59 @@
+{
+  "release": "2.3.2",
+  "platform": "linux-arm64-gnu",
+  "sourceRevision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "originalForkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "bun": "1.4.4",
+  "binary": {
+    "path": "rust/target/opencode-232-linux-arm64-verified/cli-linux-arm64/bin/opencode",
+    "bytes": 257346552,
+    "sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f"
+  },
+  "build": {
+    "package": "packages/cli",
+    "arguments": [
+      "bun",
+      "run",
+      "build",
+      "--single",
+      "--skip-install",
+      "--outdir=<fresh-output>"
+    ],
+    "environment": {
+      "OPENCODE_CHANNEL": "latest",
+      "OPENCODE_VERSION": "2.3.2",
+      "OPENCODE_TARGET": "linux-arm64"
+    },
+    "includesWebUI": true,
+    "exitCode": 0,
+    "log": {
+      "path": "specs/evidence/rust-m0r4-workerd-limits/cli-build.log.gz",
+      "sha256": "f4302c49f90d3543086d4358fb6260a5e8e11981eb086c2cc9ec1895778240ca"
+    }
+  },
+  "productVerification": "specs/evidence/rust-m0r4-workerd-limits/candidate-verification.json",
+  "cliSmoke": {
+    "version": {
+      "exitCode": 0
+    },
+    "help": {
+      "exitCode": 0
+    },
+    "serveHelp": {
+      "exitCode": 0
+    }
+  },
+  "serverSmoke": {
+    "infoHTTP": 200,
+    "htmlHTTP": 200,
+    "htmlBytes": 9156,
+    "assetHTTP": 200,
+    "assetMIME": "text/javascript",
+    "assetBytes": 1028130,
+    "assetSHA256": "d673f6296c1081e622a7f89cdf123a09b2fdf94abae495d2f79a8de3928f2415",
+    "network": "private loopback",
+    "version": "2.3.2",
+    "reaped": true,
+    "temporaryProfileRemoved": true
+  }
+}
