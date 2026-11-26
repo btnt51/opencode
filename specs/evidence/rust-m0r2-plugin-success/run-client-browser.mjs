@@ -4,7 +4,11 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 
 const [checkout, stage, result, suite] = process.argv.slice(2)
-const key = { client: "__pluginGuiClientSuccessResult", stream: "__pluginGuiStreamResult" }[suite]
+const key = {
+  client: "__pluginGuiClientSuccessResult",
+  stream: "__pluginGuiStreamResult",
+  helpers: "__pluginGuiHelpersResult",
+}[suite]
 if (!key) throw Error("Unknown client suite")
 const app = path.join(checkout, "packages/app")
 const stories = path.join(checkout, "packages/stories")

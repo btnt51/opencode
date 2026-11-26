@@ -201,6 +201,16 @@ for member, scope in [('ui.tabs.list', 'Empty tabs on home'), ('ui.model.current
                       ('attention.notify', 'Disabled notification result'), ('markdown.registerCodeBlockRenderer', 'Registration, disposal and re-registration after activation')]:
     reviewed['tui.' + member] = dict(mechanism='N-loaded-TUI-display', witnesses=[receipt(display_file, '/gates/0')],
         sourceTest=dict(file='rust/e2e/tests/plugin-tui-display/display.test.ts'), scope=scope)
+backed_file = 'tui-backed-v232/runtime64/result.json'
+backed_run = load(backed_file)
+backed_gate, = backed_run['gates']
+assert backed_run['baseline'] == REV and backed_run['status'] == backed_gate['status'] == 'passed' and backed_gate['inputsUnchanged']
+for member in ['data.session.family', 'data.session.root', 'data.session.permission.list', 'data.session.pending.sync',
+               'data.session.pending.invalidate', 'data.session.form.list', 'data.session.form.sync', 'data.session.form.invalidate',
+               'ui.model.variant.list', 'ui.model.variant.set']:
+    reviewed['tui.' + member] = dict(mechanism='N-loaded-TUI-data-model', witnesses=[receipt(backed_file, '/gates/0')],
+        sourceTest=dict(file='rust/e2e/tests/plugin-tui-backed/backed.test.ts'),
+        scope='Loaded plugin verifies root/child family, empty collections, refetch after invalidation, and visible variant selection/clear/rejection.')
 
 data_file = 'tui-remaining-v232/runtime52/result.json'
 data_run = load(data_file)

@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && exec \"$@\"",
+    "opencode-scenario-namespace",
+    "/usr/bin/python3",
+    "-B",
+    "/home/btnt51/ai/opencode/specs/evidence/loopback-scenario/run-isolated.py",
+    "isolated",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/rpc-controls-v232/runtime65",
+    "/tmp/opencode-loopback-case-73uggt0w",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/rpc-controls-v232/binding65.json",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/storage-worktree-v232/run-staged.py"
+  ],
+  "namespaceBindings": {
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "DR_HOST_NS_USER": "user:[4026531837]",
+    "DR_HOST_NS_MNT": "mnt:[4026531832]",
+    "DR_HOST_NS_PID": "pid:[4026531836]",
+    "DR_HOST_NS_NET": "net:[4026531833]"
+  },
+  "capSeconds": 180
+}

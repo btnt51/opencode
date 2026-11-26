@@ -18,7 +18,7 @@ REVISION = "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=["client", "window", "remaining", "stream"])
+    parser.add_argument("case", choices=["client", "window", "remaining", "stream", "helpers"])
     parser.add_argument("--checkout", type=Path, default=ROOT / "rust/target/v2-base-upgrade")
     args = parser.parse_args()
     checkout = args.checkout.resolve()
@@ -37,7 +37,7 @@ def main():
         cards = HERE / "http-complete-v232"
         files.extend([cards / "public-cases.json", cards / "sdk-projections.json"])
     runner = HERE / f"gui-{args.case}-v232/run.mjs"
-    if args.case in ("client", "stream"):
+    if args.case in ("client", "stream", "helpers"):
         runner = HERE / "run-client-browser.mjs"
     inputs = [*files, runner, Path(__file__).resolve(), checkout / "packages/app/component-tests/plugin-host.fixture.tsx"]
     hashes = {str(file): hashlib.sha256(file.read_bytes()).hexdigest() for file in inputs}
