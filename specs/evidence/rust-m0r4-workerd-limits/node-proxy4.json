@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "exitCode": 0,
+  "loopbackOnly": true,
+  "rootRemoved": true,
+  "candidate": {
+    "path": "packages/core/src/notification.ts",
+    "sha256": "efa1c67bec6cc5fbe013091963581d0e6fbc52f38cdc1ae7bc23ad2f69d08376"
+  },
+  "source": {
+    "path": "rust/e2e/tests/notification/proxy.ts",
+    "sha256": "7f0886f6c66db96e5d3cb5d4a528901a2a6bb35d06b9e6f50b7fd791451b30ef"
+  },
+  "adapter": {
+    "path": "rust/e2e/tests/workerd-v232/notification-proxy.ts",
+    "sha256": "24fbb2a4aaa222949dbab2a4b8de1ce60f5a2d044fbdf69d86c03909bd922bd3"
+  },
+  "stagedSha256": "fdf639352afded687b6258c4dd3c6776ce51e769d298daa9d1a4d1a799facac8",
+  "publicResults": {
+    "requirementIds": [
+      "NP01",
+      "NP02",
+      "NP03",
+      "NP04"
+    ],
+    "gates": {
+      "NP01": true,
+      "NP02": true,
+      "NP03": true,
+      "NP04": true
+    },
+    "caseCounts": {
+      "direct": 2,
+      "connect": 2,
+      "noProxy": 1,
+      "matching": 7
+    },
+    "proxyObservations": [
+      {
+        "caseLabel": "explicit-url-A",
+        "authorities": [
+          "api.telegram.org:443"
+        ],
+        "directRequests": 0,
+        "closedBeforeShutdown": true,
+        "refusalAfterStop": {
+          "selected": "ECONNREFUSED",
+          "alternate": "ECONNREFUSED"
+        },
+        "redaction": true
+      },
+      {
+        "caseLabel": "environment-B",
+        "authorities": [
+          "api.telegram.org:443"
+        ],
+        "directRequests": 0,
+        "closedBeforeShutdown": true,
+        "refusalAfterStop": {
+          "selected": "ECONNREFUSED",
+          "alternate": "ECONNREFUSED"
+        },
+        "redaction": true
+      },
+      {
+        "caseLabel": "environment-excluded",
+        "authorities": [],
+        "directRequests": 1,
+        "closedBeforeShutdown": null,
+        "refusalAfterStop": {
+          "selected": "ECONNREFUSED",
+          "alternate": "not-created"
+        },
+        "redaction": true
+      }
+    ]
+  },
+  "log": {
+    "path": "specs/evidence/rust-m0r4-workerd-limits/node-proxy4.log.gz",
+    "sha256": "48f0534438bcae11fbaf79eb8773e9da6bfe58064efe650c8ab28b0f254eece4"
+  }
+}

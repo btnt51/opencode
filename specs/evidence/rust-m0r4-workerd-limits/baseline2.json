@@ -1,0 +1,66 @@
+{
+  "story": "1-107",
+  "task": "M0.56.r04",
+  "attempt": 2,
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "platform": "Linux ARM64, emulated guest",
+  "toolchain": {
+    "path": "specs/evidence/rust-m0r1-workerd-runtime/runtime-binding-attempt8.json",
+    "bytes": 7401,
+    "sha256": "ea19d0e97b92e2625419483d4fbb58718d960489f12ca43446337460d868c33b"
+  },
+  "fixture": {
+    "path": "specs/evidence/rust-m0r1-workerd-runtime/guest-worker-v1.1.ts",
+    "bytes": 5373,
+    "sha256": "77392be0e27da4849e4c219dd0ffeb1f90ac12c98e007a779e4eb522c5160633"
+  },
+  "inputGuestConfig": {
+    "path": "specs/evidence/rust-m0r1-workerd-runtime/guest-wrangler-config-attempt7.capnp",
+    "bytes": 3014,
+    "sha256": "3a402d98ece6c3f6e373adb7c890f9d6a1a6fee5b33e6080f9631a0cea10f636"
+  },
+  "guestEntrypoint": {
+    "path": "specs/evidence/rust-m0r1-workerd-runtime/run-inside-guest-attempt7.sh",
+    "bytes": 1888,
+    "sha256": "0f781b29b01c842d07000f8e317e19037e46b50b231fb072cecdea8d7117d855"
+  },
+  "wranglerConfig": {
+    "name": "wrangler.jsonc",
+    "bytes": 550,
+    "sha256": "4cd4529d53447d81ef00f7a099da52b30f15a5d4064832fbb587974551e49331"
+  },
+  "bundle": {
+    "name": "guest-worker.js",
+    "bytes": 8909881,
+    "sha256": "1a73d28b68938111e2370e9c6dbe22cacdfe17bee9e6ae39104d8549d7c18ca6"
+  },
+  "sourceMap": {
+    "name": "guest-worker.js.map",
+    "bytes": 46548720,
+    "sha256": "95ec585960881c5ef2ef9d54d794a2419525c215715e24a3fbfc868c40eff93a"
+  },
+  "build": {
+    "path": "specs/evidence/rust-m0r4-workerd-limits/wrangler-attempt2.log.gz",
+    "bytes": 270,
+    "sha256": "b6970b5e883289da335cdb713647b0453924b5ded61636073e0b8b765abb0d75"
+  },
+  "boot": {
+    "path": "specs/evidence/rust-m0r4-workerd-limits/guest-attempt2.log.gz",
+    "bytes": 6750,
+    "sha256": "2f86620c1fe9b5dee57c5605c917360e6d1f2e9ff7cb4530d0b8d64147b6ddd7"
+  },
+  "result": {
+    "wranglerDryRun": "success",
+    "controlledGuestNetwork": "no external NIC; guest loopback",
+    "ready": false,
+    "workerdExit": 1,
+    "caseRequestsExecuted": 0,
+    "sqliteFiles": 0,
+    "listenerRefused": true,
+    "poweroff": true,
+    "effect": "Top-level module initialization failed before route serving in the combined four-entrypoint worker.",
+    "throwSite": "@effect/platform-node/src/internal/http.ts:8",
+    "call": "createRequire(typeof __filename === \"string\" ? __filename : import.meta.url)",
+    "workerdVersion": "1.20260708.1"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "story": "1-107",
+  "task": "M0.56.r04",
+  "attempt": 4,
+  "title": "Record unsupported runtime limits and reconcile.",
+  "status": "accepted",
+  "baseline": {
+    "release": "2.3.2",
+    "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "linux-arm64"
+  },
+  "decision": "Reconciled existing Promise/Effect embedded entrypoints, real Durable Object executions, and the observed 2.3.2 combined-worker startup limitation.",
+  "evidence": {
+    "promise": {
+      "path": "specs/rust-m0-56-r01-promise-embed-qualification.json",
+      "bytes": 2495,
+      "sha256": "293afa1b1d25df40e4c2e77698304c2c02117187283100f69ec0f741f2e39047"
+    },
+    "effect": {
+      "path": "specs/rust-m0-56-r02-effect-embed-qualification.json",
+      "bytes": 3371,
+      "sha256": "96cc1666c27daf98a9ad7306f34b5f4bfd37e832e98b975f6f008c3114afb3ce"
+    },
+    "historicalWorkerd": {
+      "path": "specs/rust-m0r1-workerd-runtime-qualification.json",
+      "bytes": 5523,
+      "sha256": "31087f766f76b78fb004b488d634d8a0c17db9c25d8009a547645177b40cc5ea"
+    },
+    "currentOriginalWorkerd": {
+      "path": "specs/evidence/rust-m0r4-workerd-limits/baseline2.json",
+      "bytes": 2442,
+      "sha256": "3610109416eb1d9aa19bfbacd1884c93ffa22e817e6d6b7d9d369b01f5bac2ba"
+    }
+  },
+  "observed": {
+    "nodeCompatibleHost": {
+      "release": "2.3.2",
+      "runtime": "Bun 1.4.4 on Linux ARM64",
+      "promise": "Create/get/list, errors, streaming cancellation, host close.",
+      "effect": "Scoped OpenCode Layer, embedded handlers, independent notifications and owned-resource release."
+    },
+    "workerdHistorical": {
+      "release": "2.0.16",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "runtime": "Workerd 1.20260708.1 in a Linux ARM64 QEMU guest with real localDisk-backed Durable Objects.",
+      "cases": [
+        "promise-create",
+        "effect-create",
+        "effect-layer",
+        "server-create"
+      ],
+      "scope": "Four public factories returned expected versions; server authentication, real SQLite and cleanup qualified in that run."
+    },
+    "workerdCurrentOriginal": {
+      "release": "2.3.2",
+      "runtime": "Same Workerd toolchain/profile",
+      "observation": "Unchanged combined four-entrypoint worker bundles successfully but fails during module initialization before readiness. No public factory case ran.",
+      "limitation": "Static inclusion of the Node notification proxy transport reaches createRequire(undefined) in the current combined worker.",
+      "nativeOnly": [
+        "OS processes, native PTY and host filesystem tools are outside this Durable Object profile."
+      ],
+      "additionalScopes": [
+        "Managed Cloudflare deployment, eviction and production platform were not observed."
+      ]
+    }
+  },
+  "sourceContracts": [
+    {
+      "path": "packages/sdk/src/workerd.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "2c851557c3dc0346cdfa7c177dfdffe1a7627029faed0beb8aaa0d373bb1ba56",
+      "symbol": "OpenCodeWorkerd.create"
+    },
+    {
+      "path": "packages/sdk/src/effect/workerd.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "7e33798f8a93797d2ec8807ede4e89d83b51909e5c19dc693861948a9e2b5d3f",
+      "symbol": "OpenCodeWorkerd.create and layer"
+    },
+    {
+      "path": "packages/server/src/workerd.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "85eda9226aa4919556a070d410aaf288ed224eb4cfe6c36b47c4c8c66131a19f",
+      "symbol": "ServerWorkerd.create"
+    }
+  ],
+  "scope": "This reference card records working and unsupported runtime profiles at their actual revisions. The historical Workerd success does not qualify the new revision. Product repair and verification of a patched build are separate observations.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-embedded-goal.md",
+    "bytes": 4532,
+    "sha256": "0bf0d5f4c4d68ffdc6a04f939b1ad0959a82874f8e33d00a22c94e9aae905e74"
+  },
+  "accepted_at": "2026-11-26T21:01:14.322602+00:00",
+  "verification": {
+    "review": "GO for original-reference runtime reconciliation only; 40 bindings inspected. The real current combined worker failed before any factory call. Product-fix acceptance is tracked against its own candidate evidence.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/canonical.log.gz",
+      "sha256": "245d98023611ed3357a539505bb0c619304716405592a7825752de6a64d7ecce",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}

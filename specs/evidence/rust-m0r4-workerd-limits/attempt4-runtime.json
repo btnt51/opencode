@@ -1,0 +1,164 @@
+{
+  "attempt": 4,
+  "candidateSourceReceipt": "specs/evidence/rust-m0r4-workerd-limits/attempt3-receipt.json",
+  "candidateBundle": {
+    "path": "rust/target/epic1-workerd-v232-attempt3/dist/guest-worker.js",
+    "bytes": 9798989,
+    "sha256": "c3692c70ac2b105e71e3830387857681c9f87a1f31216e2c2d13e9176122cf76"
+  },
+  "candidateBundleMap": {
+    "path": "rust/target/epic1-workerd-v232-attempt3/dist/guest-worker.js.map",
+    "bytes": 50312488,
+    "sha256": "0d51830d7ebcacb1c8f37a068ca7526052136628450e542ae72fa372ce22ef7c"
+  },
+  "initrd": {
+    "path": "rust/target/epic1-workerd-v232-attempt4/evidence/initrd.cpio.gz",
+    "bytes": 46304436,
+    "sha256": "3faf08f655b3a24112300f21614f5a68dab623bb26ab033d4bbf73dcbd59ed16"
+  },
+  "runtimeLog": {
+    "path": "specs/evidence/rust-m0r4-workerd-limits/guest-attempt4.log.gz",
+    "bytes": 9326,
+    "sha256": "19e5affd70ac8763abfeb39a836364b7f7f698b1cc612729b147a8846fe871b1"
+  },
+  "qemuCommand": [
+    "qemu-system-aarch64",
+    "-machine",
+    "virt",
+    "-cpu",
+    "max",
+    "-accel",
+    "tcg",
+    "-smp",
+    "2",
+    "-m",
+    "2048",
+    "-display",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-nodefaults",
+    "-nic",
+    "none",
+    "-no-reboot",
+    "-kernel",
+    "vmlinuz-6.12.117+deb13-arm64",
+    "-initrd",
+    "attempt4-initrd.cpio.gz",
+    "-append",
+    "console=ttyAMA0 rdinit=/init panic=-1"
+  ],
+  "outerTimeoutSeconds": 1100,
+  "guestReadinessPolls": 360,
+  "guestHttpCaseTimeoutSeconds": 90,
+  "guestExitCode": 0,
+  "guestUptimeSeconds": 256.153309,
+  "readiness": true,
+  "diagnosticPolls": [
+    30,
+    60,
+    90
+  ],
+  "casesPassed": 4,
+  "cases": [
+    {
+      "case": "promise-create",
+      "calls": 2,
+      "versions": [
+        "workerd-promise",
+        "workerd-promise"
+      ],
+      "sqlite": {
+        "rows": [
+          {
+            "entry": "runtime",
+            "value": "sqlite-backed"
+          }
+        ],
+        "ok": true
+      },
+      "session": {
+        "createdID": "ses_de654ebc5ffexQuIwJCo31XN6N",
+        "readID": "ses_de654ebc5ffexQuIwJCo31XN6N",
+        "title": "Workerd fixture"
+      },
+      "cleanup": {
+        "hostReleased": true
+      }
+    },
+    {
+      "case": "effect-create",
+      "calls": 2,
+      "versions": [
+        "workerd-effect-create",
+        "workerd-effect-create"
+      ],
+      "sqlite": {
+        "rows": [
+          {
+            "entry": "runtime",
+            "value": "sqlite-backed"
+          }
+        ],
+        "ok": true
+      },
+      "cleanup": {
+        "scopeClosed": true
+      }
+    },
+    {
+      "case": "effect-layer",
+      "calls": 2,
+      "versions": [
+        "workerd-effect-layer",
+        "workerd-effect-layer"
+      ],
+      "sqlite": {
+        "rows": [
+          {
+            "entry": "runtime",
+            "value": "sqlite-backed"
+          }
+        ],
+        "ok": true
+      },
+      "cleanup": {
+        "scopeClosed": true
+      }
+    },
+    {
+      "case": "server-create",
+      "calls": 2,
+      "versions": [
+        "workerd-server",
+        "workerd-server"
+      ],
+      "sqlite": {
+        "rows": [
+          {
+            "entry": "runtime",
+            "value": "sqlite-backed"
+          }
+        ],
+        "ok": true
+      },
+      "statuses": [
+        401,
+        200,
+        200
+      ],
+      "cleanup": {
+        "handlerScopeClosed": true
+      }
+    }
+  ],
+  "shutdown": {
+    "workerExit": 0,
+    "listenerRefused": true,
+    "sqliteFiles": 8,
+    "guestPowerDown": true
+  },
+  "network": "QEMU -nic none; worker bound to guest loopback 127.0.0.1 only"
+}

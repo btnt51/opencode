@@ -1,0 +1,61 @@
+{
+  "status": "accepted",
+  "baselineRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "change": "Defer loading Node HTTP and proxy agents until a proxied notification is actually sent.",
+  "source": {
+    "path": "packages/core/src/notification.ts",
+    "sha256": "efa1c67bec6cc5fbe013091963581d0e6fbc52f38cdc1ae7bc23ad2f69d08376",
+    "bytes": 9006
+  },
+  "requirements": [
+    "WF01",
+    "WF02",
+    "WF03"
+  ],
+  "evidence": {
+    "original": {
+      "path": "specs/evidence/rust-m0r4-workerd-limits/baseline2.json",
+      "sha256": "3610109416eb1d9aa19bfbacd1884c93ffa22e817e6d6b7d9d369b01f5bac2ba",
+      "bytes": 2442
+    },
+    "guest": {
+      "path": "specs/evidence/rust-m0r4-workerd-limits/attempt4-runtime.json",
+      "sha256": "8fcde51dff385c0638af378c8f7ed7d835b57affa0894aafea9048cf9f400e8c",
+      "bytes": 3603
+    },
+    "nodeOriginalTests": {
+      "path": "specs/evidence/rust-m0r4-workerd-limits/node-notification4.json",
+      "sha256": "deecec23c66d8869c4a9c31b9f26dd8707a67558593589bb6cb54f9fb522648f",
+      "bytes": 1837
+    },
+    "realProxy": {
+      "path": "specs/evidence/rust-m0r4-workerd-limits/node-proxy4.json",
+      "sha256": "750fd980c1c6c93a68ebdf5d9cd8c56ea5bce69548b9bcf71fdeb66a42e8694a",
+      "bytes": 2134
+    },
+    "canonical": {
+      "path": "specs/evidence/rust-m0r4-workerd-limits/candidate-canonical.log.gz",
+      "sha256": "7e7782cfebbd0e98e8d449a9f53c24e49b89e8ba2436f9e29dd465a45684abc2",
+      "bytes": 8507
+    }
+  },
+  "observations": {
+    "factoriesPassed": 4,
+    "applicationSQLite": "The Workerd Promise factory created and fetched the same Session with the expected title.",
+    "serverHTTP": [
+      401,
+      200,
+      200
+    ],
+    "nodeNotificationTestsPassed": 10,
+    "nodeProxyGates": {
+      "NP01": true,
+      "NP02": true,
+      "NP03": true,
+      "NP04": true
+    },
+    "canonicalTasks": "35/35"
+  },
+  "scope": "Local ARM64 Workerd guest and actual Node-compatible network regressions in isolated loopback. Managed Cloudflare deployment is outside this run.",
+  "independentReview": "GO for WF01\u2013WF03. Source content present in candidate source map; real guest 4/4, verified SQL session and shutdown, direct and proxied Node regressions; scoped to the recorded environments."
+}

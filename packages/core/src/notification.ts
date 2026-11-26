@@ -2,9 +2,6 @@ export * as Notification from "./notification.js"
 
 import { ConfigNotification } from "@opencode/schema/config/notification"
 import type { Session } from "@opencode/schema/session"
-import { NodeHttpClient } from "@effect/platform-node"
-import { HttpProxyAgent } from "http-proxy-agent"
-import { HttpsProxyAgent } from "https-proxy-agent"
 import { Duration, Effect, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 
@@ -149,24 +146,26 @@ function proxy(destination: string, config: ConfigNotification.Proxy | undefined
 }
 
 function proxyClient(proxy: URL) {
-  return Effect.acquireRelease(
-    Effect.sync(() => {
-      const value = proxy.toString()
-      return {
-        http: new HttpProxyAgent(value),
-        https: new HttpsProxyAgent(value),
-      }
-    }),
-    (agents) =>
+  return Effect.gen(function* () {
+    const { NodeHttpClient } = yield* Effect.tryPromise(() => import("@effect/platform-node"))
+    const { HttpProxyAgent } = yield* Effect.tryPromise(() => import("http-proxy-agent"))
+    const { HttpsProxyAgent } = yield* Effect.tryPromise(() => import("https-proxy-agent"))
+    const agents = yield* Effect.acquireRelease(
       Effect.sync(() => {
-        agents.http.destroy()
-        agents.https.destroy()
+        const value = proxy.toString()
+        return {
+          http: new HttpProxyAgent(value),
+          https: new HttpsProxyAgent(value),
+        }
       }),
-  ).pipe(
-    Effect.flatMap((agents) =>
-      NodeHttpClient.makeNodeHttp.pipe(Effect.provideService(NodeHttpClient.HttpAgent, agents)),
-    ),
-  )
+      (agents) =>
+        Effect.sync(() => {
+          agents.http.destroy()
+          agents.https.destroy()
+        }),
+    )
+    return yield* NodeHttpClient.makeNodeHttp.pipe(Effect.provideService(NodeHttpClient.HttpAgent, agents))
+  })
 }
 
 function environmentValue(environment: Environment, lower: string, upper: string) {
