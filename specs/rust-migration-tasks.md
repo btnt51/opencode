@@ -358,7 +358,7 @@ M0.03 принят в конечном reference-профиле A–J. Девя�
 | M0.34 | Открыто | Зафиксировать media-профили | Для inline/stream/queued протоколов перечислены body/decoder/model-specific варианты и подтверждены submit/poll/resume/cancel/errors Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
 | M0.35 | Частично | Выделить legacy-контракты | Зафиксирован источник прежней `dev`, отдельные IDs API/plugin/import/auth/shell контрактов и целевые адаптеры; V2 и legacy не смешаны Эталон: [источники и условие запуска — Legacy](rust-original-evidence-policy.md#legacy). |
 | M0.36 | Открыто | Зафиксировать платформенную матрицу | Для каждого поддерживаемого OS/arch/runtime указаны требуемые возможности, средства проверки и известные ограничения Эталон: [источники и условие запуска — Платформы](rust-original-evidence-policy.md#platform). |
-| M0.37 | Частично | Завершить каталог возможностей | У каждого capability ID есть точная операция, current/target owner, этап и публичный сценарий; 4 773 unresolved записи разобраны, enumeration_complete подтверждён полнотой, а не сменой флага Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
+| M0.37 | [Эталон принят на Linux ARM64](rust-m0-37-versioned-enumeration-qualification.json) | Завершить каталог возможностей | У каждого capability ID есть точная операция, current/target owner, этап и публичный сценарий; 4 773 unresolved записи разобраны, enumeration_complete подтверждён полнотой, а не сменой флага Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
 
 ### M0-R2: публичные транспорты; после инвентаря
 

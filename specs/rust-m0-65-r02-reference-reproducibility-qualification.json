@@ -1,0 +1,48 @@
+{
+  "story": "1-172",
+  "task": "M0.65.r02",
+  "attempt": 3,
+  "status": "accepted",
+  "title": "Проверить воспроизводимость обязательного эталона К/Н и численных gates; переиспользовать принятые наблюдения, новые Original-запуски только для выявленных пробелов.",
+  "decision": "Validated the selected contract and observation evidence and recomputed all 23 numeric gates from the retained controlled cohorts.",
+  "platform": "linux-arm64",
+  "evidence": {
+    "replay": {
+      "path": "specs/evidence/rust-m0r2-epic-reproducibility/report.json.gz",
+      "bytes": 183291,
+      "sha256": "72bdeb77f24a807c84a8365f74358e7579d72ae43ac41d8f855090cdac6ed719"
+    },
+    "program": {
+      "path": "specs/evidence/rust-m0r2-epic-reproducibility/verify.py",
+      "bytes": 18418,
+      "sha256": "d1ecaa81c0b01987f25e271a29edfed1989858f2bfba02d48070612bd6a06ebe"
+    }
+  },
+  "counts": {
+    "sourceOrEvidenceReferences": 21222,
+    "distinctPaths": 1330,
+    "metricGates": 23,
+    "numericControls": 9,
+    "referenceGroups": 7
+  },
+  "scope": "Reference measurement and declared limits apply to the recorded Linux ARM64 workload. Historical source pins, archive-member metadata, separately measured repaired Workerd/CLI and future Rust benchmarks retain separate status.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-final-audit.md",
+    "bytes": 4130,
+    "sha256": "721bb8fd47d153e5ad311b1a9fb9cb11385c42a05e61dd52ee00359aaa585bb7"
+  },
+  "payloadSha256": "448b23d35ca4b4317e36896a34b4f95d1e30f2a74fa7b76f09d6ca440175bb5f",
+  "accepted_at": "2026-11-26T21:58:48.902791+00:00",
+  "verification": {
+    "review": "GO. Independent review of the pinned sources, exact passing test cases, scope and stored results.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-m0r4-workerd-limits/candidate-canonical.log.gz",
+      "sha256": "7e7782cfebbd0e98e8d449a9f53c24e49b89e8ba2436f9e29dd465a45684abc2",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}

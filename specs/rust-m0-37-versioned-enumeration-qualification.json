@@ -1,0 +1,80 @@
+{
+  "task": "M0.37",
+  "status": "accepted",
+  "attempt": 18,
+  "platform": "linux-arm64",
+  "release": "2.3.2",
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "decision": "The current scenario catalog accounts for all 954 historical identities, all 4,773 historical facet slots, and separately enumerated current public surfaces. Every applicable slot has an explicit scoped contract, observation or structural/platform disposition.",
+  "catalogCounts": {
+    "originalFeatures": 954,
+    "facetSlots": 4773,
+    "httpHistorical": 136,
+    "httpCurrent": 173,
+    "nonHTTPHistoricalFeatures": 818,
+    "currentPluginRows": 1144,
+    "shippedPluginExports": 579,
+    "historicalCLI": 45,
+    "currentCanonicalCLI": 48,
+    "historicalPackages": 41,
+    "currentWorkspaces": 37
+  },
+  "evidence": {
+    "index": {
+      "path": "specs/evidence/rust-m0-37-enumeration-v232/map.json.gz",
+      "sha256": "2cfe3b30ae735915a0d0ece14ec2ba87d76c449f66d1e7a889f960974695dafa",
+      "bytes": 42104
+    },
+    "http": {
+      "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+      "sha256": "b225a679d3c453b93bd0a77d12844fc21a9a52622c78eb796f699f9db89d9d7d",
+      "bytes": 163800
+    },
+    "surfaces": {
+      "path": "specs/evidence/rust-m0-37-enumeration-v232/surfaces.json.gz",
+      "sha256": "213dc7a068cb0f802acd350683ebe97eebc547d8bbe1a0c97ae257f040116bc7",
+      "bytes": 605307
+    },
+    "integration": {
+      "path": "specs/evidence/rust-m0-37-enumeration-v232/reconcile.py",
+      "sha256": "6f6b58c75d8a4c0f577db54a4dce7ff873ea349fb86be534182d91a9b3eb40a1",
+      "bytes": 4720
+    },
+    "httpProducer": {
+      "path": "specs/evidence/rust-m0-37-enumeration-v232/http.py",
+      "sha256": "1527868a779e31214d9748dfa73a63aa26e239fe971d8cbd7a1f2b5608f1a7b6",
+      "bytes": 29678
+    },
+    "surfaceProducer": {
+      "path": "specs/evidence/rust-m0-37-enumeration-v232/surfaces.py",
+      "sha256": "e2c674251f3c446d19effc78610fc98d118fd0d02fbec96b6587ef2790118904",
+      "bytes": 33652
+    },
+    "scopeBrief": {
+      "path": "_bmad-output/implementation-artifacts/spec-m0-37-versioned-enumeration.md",
+      "sha256": "fd74262ec973e8752c376f238f5ef6acf03cba5231c9c791804959123d16c4f8",
+      "bytes": 4064
+    }
+  },
+  "historicalParent": {
+    "path": "specs/rust-m0r4-capability-reconciliation-qualification.json",
+    "historicalEnumerationComplete": false,
+    "historicalExplicitBlockers": 4747
+  },
+  "currentScenarioCatalogComplete": true,
+  "remainingMandatoryCatalogQuestions": [],
+  "scope": "Reference catalog for the approved Linux ARM64 rollout. Each scenario distinguishes source-established rules, actual execution at its specified boundary, and independent facet nonapplicability. An old lookup or a newer runtime observation does not replace historical behavior. Rust implementation/parity remains separately gated.",
+  "payloadSha256": "d2b83e9ec46266387cb677d5269f62147122015b54963843de0c2df779a31541",
+  "accepted_at": "2026-11-26T22:02:28.189845+00:00",
+  "verification": {
+    "independentReview": "GO for CE01–CE04. Independent review found no blocking defects. All 954 identities and 4,773 facets reconcile; all four retained outputs regenerate and 15,965 distinct JSON references resolve. 136 historical and 173 current HTTP operations retain scoped dispositions. The server suites reported 74 passed, one explicit skip and zero failures. Historical and current scopes, structural contracts and observations remain distinct.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-m0r4-workerd-limits/candidate-canonical.log.gz",
+      "sha256": "7e7782cfebbd0e98e8d449a9f53c24e49b89e8ba2436f9e29dd465a45684abc2"
+    }
+  }
+}
