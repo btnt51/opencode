@@ -555,8 +555,8 @@
       "id": "1-037",
       "legacy_task_id": "M0.53.r02",
       "title": "Per method: unchanged fixture success.",
-      "status": "in_progress",
-      "qualification": null,
+      "status": "accepted",
+      "qualification": "specs/rust-m0r2-plugin-success-qualification.json",
       "plugin_success_status": {
         "historicalVersion": "2.0.16",
         "historicalCheckpoint": "specs/evidence/rust-m0r2-plugin-success/session-credential/partial-checkpoint-attempt6.json",
@@ -564,13 +564,13 @@
         "callableFacades": 2069,
         "remainingCallableFacades": 2048,
         "currentVersion": "2.3.2",
-        "currentAttemptRange": "22-28",
+        "currentAttemptRange": "22-71",
         "actualPassingCases": 134,
         "plannedHttpSuccesses": 93,
         "attempt28HttpSuccesses": 0,
-        "budgetState": "in_progress",
-        "checkpoint": "specs/evidence/rust-m0r2-plugin-success/success-coverage/attempt28.json",
-        "limit": 56,
+        "budgetState": "accepted",
+        "checkpoint": "specs/rust-m0r2-plugin-success-qualification.json",
+        "limit": 84,
         "currentHttpSuccesses": 167,
         "currentHttpTotal": 167,
         "currentHttpEvidence": "specs/evidence/rust-m0r2-plugin-success/http-complete-v232/qualification.json",
@@ -584,8 +584,8 @@
         "tuiControlsEvidence": "specs/evidence/rust-m0r2-plugin-success/tui-controls-v232/runtime43/result.json",
         "windowApiEvidence": "specs/evidence/rust-m0r2-plugin-success/gui-window-v232/run43.json.gz",
         "directContextMethods": 794,
-        "directMethodSuccesses": 732,
-        "sharedMethodWitnesses": 62,
+        "directMethodSuccesses": 742,
+        "sharedMethodWitnesses": 52,
         "unresolvedDirectMethods": 0,
         "serverCallbackEvidence": "specs/evidence/rust-m0r2-plugin-success/server-callbacks-v232/runtime55/result.json",
         "promiseEventEvidence": "specs/evidence/rust-m0r2-plugin-success/promise-event-v232/runtime55/result.json",
@@ -593,9 +593,19 @@
         "serverRegistryEvidence": "specs/evidence/rust-m0r2-plugin-success/server-registry-v232/runtime50/result.json",
         "guiStreamingEvidence": "specs/evidence/rust-m0r2-plugin-success/gui-stream-v232/run52.json.gz",
         "tuiFormEvidence": "specs/evidence/rust-m0r2-plugin-success/tui-remaining-v232/runtime52/result.json",
-        "windowAdditionalEvidence": "specs/evidence/rust-m0r2-plugin-success/gui-remaining-v232/run49.json.gz"
+        "windowAdditionalEvidence": "specs/evidence/rust-m0r2-plugin-success/gui-remaining-v232/run49.json.gz",
+        "editorMethods": 120,
+        "editorDirectSuccesses": 120,
+        "editorEvidence": "specs/evidence/rust-m0r2-plugin-success/editor-public-v232/summary.json",
+        "typedEventControlsEvidence": "specs/evidence/rust-m0r2-plugin-success/rpc-controls-v232/runtime67/result.json",
+        "guiHelperEvidence": "specs/evidence/rust-m0r2-plugin-success/gui-helpers-v232/run69.json.gz",
+        "tuiDataBackedEvidence": "specs/evidence/rust-m0r2-plugin-success/tui-backed-v232/runtime64/result.json",
+        "consumerHelpers": 19,
+        "consumerHelperSuccesses": 19,
+        "publicExportDispositions": "specs/evidence/rust-m0r2-plugin-success/current-public-v232/export-dispositions.json",
+        "desktopMainEvidence": "specs/evidence/rust-m0r2-plugin-success/desktop-main-v232/run71.json.gz"
       },
-      "partial_checkpoint": "specs/evidence/rust-m0r2-plugin-success/current-public-v232/success-summary.json"
+      "accepted_attempt": 71
     },
     {
       "id": "1-038",
@@ -603,7 +613,15 @@
       "title": "Per method: rejection/error and ordering.",
       "status": "in_progress",
       "qualification": null,
-      "partial_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/tool-interruption-partial-checkpoint-attempt3.json"
+      "partial_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/tool-interruption-partial-checkpoint-attempt3.json",
+      "sdk_error_status": {
+        "operations": 167,
+        "outcomes": 501,
+        "attempt": 16,
+        "limit": 28,
+        "evidence": "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/run16.json.gz",
+        "scope": "Public Promise client: 401, unforeseen HTTP status, controlled transport rejection and exact request per card."
+      }
     },
     {
       "id": "1-039",
@@ -1624,19 +1642,19 @@
       "qualification": null
     }
   ],
-  "completed": 151,
+  "completed": 152,
   "total": 174,
-  "current_story": "1-037",
+  "current_story": "1-038",
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-26T18:00:25.407706+00:00",
+  "updated_at": "2026-11-26T18:53:25.148857+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": null,
-  "next_atomic_reason": "Legacy scope accepted (1-078, 1-106). Three remaining V2 roots require method-level success, rejection and effect coverage. M0.53.r03 reached 14/14 during request-card validation. Current corpus is verified separately on fork and release.",
-  "current_atomic": "M0.53.r02",
+  "next_atomic_reason": "1-037 accepted on 2.3.2 Linux ARM64. Method-level rejection/ordering (1-038) and side effects (1-039) remain in progress.",
+  "current_atomic": "M0.53.r03",
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1655,32 +1673,14 @@
     ]
   },
   "current_phase": "in_progress",
-  "current_attempt": 56,
+  "current_attempt": 16,
   "blockers": [
-    {
-      "story": "1-037",
-      "task": "M0.53.r02",
-      "reason": "unchanged_plugin_success_coverage",
-      "detail": "732/794 public paths in the four plugin contexts have direct positive outcomes; 62 have source-equivalent or backing-only outcomes. GUI main process, callback editors and returned/public helper contracts are outside this denominator. Current work continues on these separately.",
-      "evidence": "specs/evidence/rust-m0r2-plugin-success/current-public-v232/success-summary.json",
-      "additionalDependentStories": 20,
-      "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json",
-      "lastFailure": "specs/evidence/rust-m0r2-plugin-success/promise-event-v232/runtime54/result.json",
-      "v231PartialEvidence": "specs/evidence/rust-epic1-v231-reference/direnv-partial-checkpoint-attempt9.json",
-      "v232PartialEvidence": "specs/evidence/rust-epic1-v232-reference/direnv-fork-partial-checkpoint-attempt13.json",
-      "v232MagicContextSetupFailure": "specs/evidence/rust-epic1-v232-reference/magic-context-setup-failure-attempt14.json",
-      "v232MagicContextEvidence": "specs/evidence/rust-epic1-v232-reference/magic-context-checkpoint-attempt15.json",
-      "v232AftEvidence": "specs/evidence/rust-epic1-v232-reference/aft-checkpoint-attempt16.json",
-      "tuiHttpClientEvidence": "specs/evidence/rust-m0r2-plugin-success/tui-http-client-15/partial-checkpoint.json",
-      "activationRegistryEvidence": "specs/evidence/rust-m0r4-plugin-effects/activation-registries-v232/partial-checkpoint-attempt12.json",
-      "sdkTuiSuccessEvidence": "specs/evidence/rust-m0r2-plugin-success/sdk-tui-success-v232/partial-checkpoint.json"
-    },
     {
       "story": "1-038",
       "task": "M0.53.r03",
       "reason": "unchanged_plugin_error_and_ordering_coverage",
-      "detail": "Reviewed two RPC invocation errors, Promise command failure/rollback, controlled tool interruption and exact Host.resolve precedence. Remaining rejection/ordering cases and runtime qualification of the selected unchanged plugins are required. Four exact invocation errors on the root Promise RPC facades added. Adjacent route errors, registration rejection and alias coverage remain distinct. Four exact pinned V2 Effect tests passed. Observed cross-registry rollback, failure attribution, runtime reload redaction and failed generation retry/order. Two additional pinned 2.3.2 cases qualified failure persistence through unrelated revisions, reordering and sibling removal within their exact assertion boundaries. Four pinned 2.3.2 cases additionally observed failed-replacement behavior and Effect/Promise session instruction preparation and rejection.",
-      "evidence": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/partial-checkpoint-attempt5.json",
+      "detail": "The controlled SDK returned the expected errors in all 501 ordinary HTTP cases. Reconcile remaining error and ordering mechanisms for callbacks, lifecycle, streams and native consumers.",
+      "evidence": "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/run16.json.gz",
       "additionalDependentStories": 20,
       "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json",
       "v232PartialEvidence": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/partial-checkpoint-attempt8.json",

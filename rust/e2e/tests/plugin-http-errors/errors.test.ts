@@ -98,12 +98,12 @@ async function invoke(client: Client, card: Card) {
   const methodName = segments.pop()
   if (!methodName) throw new Error(`Invalid sdkPath: ${card.sdkPath}`)
   const owner = segments.reduce<unknown>((value, segment) => {
-    if (value === null || typeof value !== "object" || !(segment in value)) {
+    if (value === null || (typeof value !== "object" && typeof value !== "function") || !(segment in value)) {
       throw new Error(`Cannot resolve public SDK path: ${card.sdkPath}`)
     }
     return (value as Record<string, unknown>)[segment]
   }, client)
-  if (owner === null || typeof owner !== "object" || !(methodName in owner)) {
+  if (owner === null || (typeof owner !== "object" && typeof owner !== "function") || !(methodName in owner)) {
     throw new Error(`Cannot resolve public SDK method: ${card.sdkPath}`)
   }
   const method = (owner as Record<string, unknown>)[methodName]
@@ -138,7 +138,10 @@ function verifyRequest(card: Card, recorded: RequestRecord) {
     return
   }
   if (card.bodyKind === "json") {
-    expect(recorded.init?.body).toBe(JSON.stringify(card.body))
+    const actualBody = recorded.init?.body
+    expect(typeof actualBody).toBe("string")
+    if (typeof actualBody !== "string") throw new Error(`Expected JSON request body for ${card.sdkPath}`)
+    expect(JSON.parse(actualBody)).toEqual(card.body)
     return
   }
   if (!Array.isArray(card.body)) throw new Error(`Invalid binary body: ${card.sdkPath}`)

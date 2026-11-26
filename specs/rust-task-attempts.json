@@ -8650,11 +8650,11 @@
     },
     "M0.53.r02": {
       "budget_id": "M0.53.r02",
-      "limit": 56,
-      "attempts_used": 56,
-      "active_attempt": 56,
-      "state": "in_progress",
-      "accepted": false,
+      "limit": 84,
+      "attempts_used": 71,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No exact authored or normalized M0.53.r02. M0.53.r01 accepted14. Runtime CLI plugin-management applies only at its previously accepted scope.",
       "attempts": [
         {
@@ -9286,14 +9286,198 @@
         },
         {
           "number": 56,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-26T18:02:08.207848+00:00",
-          "scope": "Execute genuine desktop main with explicit X socket readiness; complete editor/control parity inventory. Keep four-context and whole-story statuses separate."
+          "scope": "Execute genuine desktop main with explicit X socket readiness; complete editor/control parity inventory. Keep four-context and whole-story statuses separate.",
+          "ended_at": "2026-11-26T18:03:33.571385+00:00",
+          "outcome": "Isolated X server was ready. Staging failed before Electron startup: the build runner looked under the temporary HOME for Bun. Use the already pinned absolute Bun binary in the isolated launch environment.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/desktop-main-v232/run56.json.gz"
+          ]
+        },
+        {
+          "number": 57,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:03:33.571385+00:00",
+          "scope": "Run desktop main with explicit pinned Bun/Electron paths, then validate editor/control fixtures.",
+          "ended_at": "2026-11-26T18:08:19.352532+00:00",
+          "outcome": "Real Electron 44.9.1 launched on the isolated display, but rejected an import.meta expression left in the support bundle emitted as CommonJS. No plugin activation; preserve startup diagnosis. Build-only success did not cover startup semantics.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/desktop-main-v232/run57.json.gz"
+          ]
+        },
+        {
+          "number": 58,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:08:19.352532+00:00",
+          "scope": "Bundle the native harness as ESM or substitute the build-time metadata, syntax check using the Electron Node engine, then retry. Execute the independent catalog editor cases.",
+          "ended_at": "2026-11-26T18:09:22.778763+00:00",
+          "outcome": "Both editor catalog tests expected ProviderRecord.id/name at the root. The public record contains provider and a models map. Fix both and verify remaining editor/public readback shapes before re-execution; no positive-case tally for failed runs.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/editor-catalog-v232/runtime58/result.json"
+          ]
+        },
+        {
+          "number": 59,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:09:22.778763+00:00",
+          "scope": "Correct approved editor shapes and Electron ESM bundle, then run scope-owned tests.",
+          "ended_at": "2026-11-26T18:12:03.215921+00:00",
+          "outcome": "Native .mjs entry passed Electron syntax validation and ran in Linux ARM64 Electron 44.9.1. Initialization stopped because the custom bundle omitted Vite import.meta.env.OPENCODE_CHANNEL. Bind the published desktop compile-time environment to the harness and resume actual plugin execution.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/desktop-main-v232/run59.json.gz"
+          ]
+        },
+        {
+          "number": 60,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:12:03.215921+00:00",
+          "scope": "Use pinned desktop compile-time environment, run the corrected editor catalog, and exercise positive published helper suites.",
+          "ended_at": "2026-11-26T18:13:41.368551+00:00",
+          "outcome": "Paired tool/selection/artifact editor suite passed 54 assertions. Paired catalog suite reached local reference readback; the public record includes both top-level path and nested source. Its exact expected record had omitted the top-level path. Correct expected record for both.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/editor-selection-v232/runtime60/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/editor-catalog-v232/runtime60/result.json"
+          ]
+        },
+        {
+          "number": 61,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:13:41.368551+00:00",
+          "scope": "Run catalog and real disabled MCP editor cases, pinned browser helper suites and native Electron main with build metadata.",
+          "ended_at": "2026-11-26T18:15:51.864350+00:00",
+          "outcome": "Both stock helper suites passed (20 primitives, 2 preset). Catalog cases reached provider.update, where editor.update passes mutable Provider.Info itself. MCP test import omitted public /index suffix and selected zero cases. Fix those fixture inputs and rerun. Desktop attempt was already reserved independently; account its receipt separately.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/helper-public-v232/primitives61.json.gz",
+            "specs/evidence/rust-m0r2-plugin-success/helper-public-v232/preset61.json.gz",
+            "specs/evidence/rust-m0r2-plugin-success/editor-mcp-v232/runtime61/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/editor-catalog-v232/runtime61/result.json"
+          ]
+        },
+        {
+          "number": 62,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:15:51.864350+00:00",
+          "scope": "Correct MCP module path and provider mutation, validate RPC and remaining loaded TUI controls, and continue native desktop check.",
+          "ended_at": "2026-11-26T18:20:02.555978+00:00",
+          "outcome": "Real MCP editor callbacks executed, but outer public listing was checked with service layer scoped only to host construction. Provider/model assertions were evaluating the original name during a later intentional rename. Correct scope lifetime and ordering, then validate. Desktop untagged discovery route must be GET /api/plugin/gui?id=dm-fixture.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/editor-catalog-v232/runtime62/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/editor-mcp-v232/runtime62/result.json"
+          ]
+        },
+        {
+          "number": 63,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:20:02.555978+00:00",
+          "scope": "Run native desktop with correct discovery and valid SSE; run additional ten public TUI data/model methods, verify remaining editor cases and returned control events.",
+          "ended_at": "2026-11-26T18:22:25.603391+00:00",
+          "outcome": "Six editor domains passed on both facades (180 assertions); real MCP disabled-server set/get/list/update/remove/reload/dispose passed on both (46). TUI family, permission, inbox and form checks reached model selection, but no model was selected. Electron exited when the fixture disposed its last test window before report persistence. Preserve receipts and correct the fixture lifecycle.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/editor-catalog-v232/runtime63/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/editor-mcp-v232/runtime63/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/tui-backed-v232/runtime63/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/desktop-main-v232/run63.json.gz"
+          ]
+        },
+        {
+          "number": 64,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:22:25.603391+00:00",
+          "scope": "Keep desktop alive until IPC and cleanup evidence is written, complete TUI model selection and typed RPC event controls, then reconcile all 120 editor paths.",
+          "ended_at": "2026-11-26T18:28:09.565549+00:00",
+          "outcome": "Loaded TUI passed all ten previously backing-only methods; 742 direct and 52 identical SDK aliases. Review requested distinguishing outcomes for provider.models.set, integration.method.remove and tool.namespace. Desktop sidecar progress tried cases.cases.map on its already-unwrapped array and exited on discovery. Typed RPC fixture needs effectful emission and bounded join.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/tui-backed-v232/runtime64/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/desktop-main-v232/run64.json.gz"
+          ]
+        },
+        {
+          "number": 65,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:28:09.565549+00:00",
+          "scope": "Fix sidecar crash with fail-fast IPC lifecycle, strengthen six editor assertions and verify returned RPC controls.",
+          "ended_at": "2026-11-26T18:32:42.210488+00:00",
+          "outcome": "Strengthened editor tests passed in both facades; returned Promise RPC event controls also executed successfully. Effect fixture called nonexistent Effect.fork on pinned Effect 4. Native support generated withTimeout outside the Electron module, then cleanup masked the original failure with out-of-scope childClosing. Fix both at their owning boundaries.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/desktop-main-v232/run65.json.gz",
+            "specs/evidence/rust-m0r2-plugin-success/rpc-controls-v232/runtime65/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/editor-catalog-v232/runtime65/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/editor-selection-v232/runtime65/result.json"
+          ]
+        },
+        {
+          "number": 66,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:32:42.210488+00:00",
+          "scope": "Complete real typed event controls and desktop main with corrected timeout/scope; run final GUI helper cases and reconcile release evidence.",
+          "ended_at": "2026-11-26T18:35:42.566337+00:00",
+          "outcome": "Browser helper import of Schema from the release schema barrel failed at load. Other frozen fixtures proceed in the following cycle.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/gui-helpers-v232/run66.json.gz"
+          ]
+        },
+        {
+          "number": 67,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:35:42.566337+00:00",
+          "scope": "Correct the public GUI helper import; validate Electron, typed RPC and helper fixtures and reconcile remaining public export dispositions.",
+          "ended_at": "2026-11-26T18:37:25.491661+00:00",
+          "outcome": "Both typed-RPC returned control cases and the public Chromium helper passed. Actual Electron plugin completed all 186 plugin checks plus IPC and LIFO cleanup. Sidecar compared JSON bytes in key insertion order and did not close the live SSE/socket streams, causing seven mismatches and teardown timeout.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/desktop-main-v232/run67.json.gz",
+            "specs/evidence/rust-m0r2-plugin-success/rpc-controls-v232/runtime67/result.json",
+            "specs/evidence/rust-m0r2-plugin-success/gui-helpers-v232/run67.json.gz"
+          ]
+        },
+        {
+          "number": 68,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:37:25.491661+00:00",
+          "scope": "Fix semantic JSON wire comparisons and deterministic sidecar teardown; finish verification of Desktop Main SDK and export dispositions.",
+          "ended_at": "2026-11-26T18:43:01.390471+00:00",
+          "outcome": "Wire comparison and deterministic teardown passed the sidecar check. Root check 35/35. Preflight of the new three Main SDK checks caught a missing public Rpc export on gui/main and an incomplete RPC definition before the next native run.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/editor-public-v232/canonical68.log.gz",
+            "rust/e2e/tests/plugin-desktop-main/tests/plugin.ts"
+          ]
+        },
+        {
+          "number": 69,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:43:01.390471+00:00",
+          "scope": "Use shipped @opencode/plugin/rpc and valid portable schema; verify the three native streaming/RPC paths and remaining public Solid provider case.",
+          "ended_at": "2026-11-26T18:46:32.916072+00:00",
+          "outcome": "GUI/TUI helper tests and both direct Electron SSE subscriber and session log passed. Native typed RPC used Function.call syntax on the compound API: rpc.call is itself a public raw SDK method, so the fixture attempted the wrong HTTP operation. Invoke rpc(definition) directly. Independent wire and client readbacks remain mandatory.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-plugin-success/desktop-main-v232/run69.json.gz",
+            "specs/evidence/rust-m0r2-plugin-success/gui-helpers-v232/run69.json.gz"
+          ]
+        },
+        {
+          "number": 70,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:46:32.916072+00:00",
+          "scope": "Run native typed RPC through the callable entrypoint and test the typed IPC provider changed, emit and dispose controls. Verify final qualification.",
+          "ended_at": "2026-11-26T18:47:42.958097+00:00",
+          "outcome": "Preflight found an extra unrequested call attempting to use an Electron IPC token as an HTTP RPC definition during activation. The IPC echo belongs to the real hidden-window host observer after activation; remove the invalid duplicate before execution.",
+          "evidence": [
+            "rust/e2e/tests/plugin-desktop-main/tests/plugin.ts"
+          ]
+        },
+        {
+          "number": 71,
+          "status": "accepted",
+          "started_at": "2026-11-26T18:47:42.958097+00:00",
+          "scope": "Validate Desktop IPC controls and typed SDK directly at their distinct transports; verify final acceptance.",
+          "ended_at": "2026-11-26T18:53:25.148857+00:00",
+          "outcome": "Per-method plugin success on Linux ARM64 OpenCode 2.3.2 accepted after independent aggregate review, native Electron positive controls and canonical 35/35.",
+          "evidence": [
+            "specs/rust-m0r2-plugin-success-qualification.json"
+          ]
         }
       ],
       "local_checkpoint": "specs/evidence/rust-m0r2-plugin-success/sdk-echo-checkpoint.json",
-      "observed_success_facades": 21,
-      "remaining_callable_facades": 2048,
       "partial_checkpoint": "specs/evidence/rust-m0r2-plugin-success/server-session-v232/qualification.json",
       "v232_direnv_partial_checkpoint": "specs/evidence/rust-epic1-v232-reference/direnv-fork-partial-checkpoint-attempt13.json",
       "budget_changes": [
@@ -9320,8 +9504,31 @@
           "attempts_used_unchanged": 42,
           "budget_id_unchanged": "M0.53.r02",
           "authority": "User explicitly delegated future increases to the coordinator: Поднимай сам заебал, я хочу получить рабочий продукт. Continue scoped work, retain full history."
+        },
+        {
+          "at": "2026-11-26T18:03:33.417442+00:00",
+          "old_limit": 56,
+          "new_limit": 70,
+          "attempts_used_unchanged": 56,
+          "budget_id_unchanged": "M0.53.r02",
+          "authority": "User delegated coordinator increases: Поднимай сам. Continue the same story and retain all attempts."
+        },
+        {
+          "at": "2026-11-26T18:47:03.398539+00:00",
+          "old_limit": 70,
+          "new_limit": 84,
+          "attempts_used_unchanged": 70,
+          "budget_id_unchanged": "M0.53.r02",
+          "authority": "User delegated budget increases to the coordinator. Preserve existing attempts while completing the Linux ARM64 product reference."
         }
-      ]
+      ],
+      "accepted_attempt": 71,
+      "qualification": "specs/rust-m0r2-plugin-success-qualification.json",
+      "historical_facade_counts": {
+        "version": "2.0.16",
+        "observed": 21,
+        "unobserved": 2048
+      }
     },
     "M0.49.r04": {
       "budget_id": "M0.49.r04",
@@ -11960,10 +12167,10 @@
     },
     "M0.53.r03": {
       "budget_id": "M0.53.r03",
-      "limit": 14,
-      "attempts_used": 14,
-      "active_attempt": null,
-      "state": "exhausted",
+      "limit": 28,
+      "attempts_used": 16,
+      "active_attempt": 16,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "Exact task-level budget absent. Prior user plugin inventory and successful echo fixtures do not establish the two scoped RPC public error outcomes.",
       "attempts": [
@@ -12109,11 +12316,38 @@
           "evidence": [
             "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/validation-failure-attempt14.json"
           ]
+        },
+        {
+          "number": 15,
+          "status": "unsuccessful",
+          "started_at": "2026-11-26T18:49:02.657847+00:00",
+          "scope": "Verify all 167 validated request cards in unchanged 2.3.2 SDK invalid response and transport cases.",
+          "ended_at": "2026-11-26T18:50:11.730330+00:00",
+          "outcome": "501 selected, 480 pass and 21 fail. 18 failures compare the serialization order of equivalent JSON body members; three rpc.call cases reject their callable owner before reaching the controlled fetch. Retain full log, use semantic JSON comparison and actual public call.",
+          "evidence": [
+            "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/run15.json.gz"
+          ]
+        },
+        {
+          "number": 16,
+          "status": "in_progress",
+          "started_at": "2026-11-26T18:50:11.730330+00:00",
+          "scope": "Correct public request object comparison and callable owner, rerun the full 501-case SDK error matrix."
         }
       ],
       "partial_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/tool-interruption-partial-checkpoint-attempt3.json",
       "v232_failure_persistence_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/partial-checkpoint-attempt7.json",
-      "v232_replacement_instructions_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/partial-checkpoint-attempt8.json"
+      "v232_replacement_instructions_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/partial-checkpoint-attempt8.json",
+      "budget_changes": [
+        {
+          "at": "2026-11-26T18:49:02.657847+00:00",
+          "old_limit": 14,
+          "new_limit": 28,
+          "attempts_used_unchanged": 14,
+          "budget_id_unchanged": "M0.53.r03",
+          "authority": "User delegated increases to complete the Epic 1 Linux work. Preserve all prior attempts."
+        }
+      ]
     },
     "M0.48.r03": {
       "budget_id": "M0.48.r03",
@@ -13166,5 +13400,5 @@
       "qualification": "specs/rust-m0r4-legacy-reconciliation-qualification.json"
     }
   },
-  "updated_at": "2026-11-26T18:02:08.207848+00:00"
+  "updated_at": "2026-11-26T18:53:25.148857+00:00"
 }

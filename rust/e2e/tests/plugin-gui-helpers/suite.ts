@@ -1,5 +1,6 @@
 import { Contract, Ipc, Plugin, Registry, Store, useDrawer, usePanel } from "@opencode/plugin/gui"
 import { DrawerContext, PanelContext } from "@opencode/plugin/gui/host"
+import { PluginContextProvider, usePlugin } from "@opencode/plugin/tui"
 import { Int, String, Struct } from "effect/Schema"
 import { createComponent, createSignal } from "solid-js"
 import { render } from "solid-js/web"
@@ -50,6 +51,8 @@ function publish() {
 
 function main() {
   let dispose: (() => void) | undefined
+  let pluginDispose: (() => void) | undefined
+  let outsidePluginDispose: (() => void) | undefined
   const fixture = document.querySelector<HTMLElement>("#fixture")
   if (!fixture) {
     fail("fixture mount node was missing")
@@ -192,6 +195,56 @@ function main() {
     same(plugin, pluginInput, "Plugin.define declaration")
     same(plugin.setup, setup, "Plugin.define setup")
     result.observations.push({ helper: "Plugin.define", setup: plugin.setup === setup })
+
+    const location = { id: "gp-plugin-context-location" }
+    const outerContext = { location: { default: () => location } } as ReturnType<typeof usePlugin>
+    const innerLocation = { id: "gp-nested-plugin-context-location" }
+    const innerContext = { location: { default: () => innerLocation } } as ReturnType<typeof usePlugin>
+    pluginDispose = render(
+      () =>
+        createComponent(PluginContextProvider, {
+          value: outerContext,
+          get children() {
+            return [
+              createComponent(() => {
+                const context = usePlugin()
+                same(context, outerContext, "outer plugin context")
+                same(context.location.default(), location, "outer plugin location")
+                return createComponent(PluginContextProvider, {
+                  value: innerContext,
+                  get children() {
+                    return createComponent(() => {
+                      const nested = usePlugin()
+                      same(nested, innerContext, "nested plugin context")
+                      same(nested.location.default(), innerLocation, "nested plugin location")
+                      result.observations.push({ pluginContext: "nested" })
+                      return null
+                    }, {})
+                  },
+                })
+              }, {}),
+              createComponent(() => {
+                const restored = usePlugin()
+                same(restored, outerContext, "restored outer plugin context")
+                same(restored.location.default(), location, "restored outer plugin location")
+                result.observations.push({ pluginContext: "outer-restored" })
+                return null
+              }, {}),
+            ]
+          },
+        }),
+      fixture,
+    )
+    outsidePluginDispose = render(() => {
+      try {
+        usePlugin()
+        fail("usePlugin outside its provider did not throw")
+      } catch (error) {
+        equal(error instanceof Error ? error.message : String(error), "PluginContextProvider is missing", "outside plugin context error")
+        result.observations.push({ pluginContext: "outside-provider-threw" })
+      }
+      return null
+    }, fixture)
   } catch (error) {
     fail(`public helper behavior: ${error instanceof Error ? error.message : String(error)}`)
   } finally {
@@ -199,6 +252,12 @@ function main() {
       dispose?.()
     } catch (error) {
       fail(`Solid owner cleanup: ${error instanceof Error ? error.message : String(error)}`)
+    }
+    try {
+      pluginDispose?.()
+      outsidePluginDispose?.()
+    } catch (error) {
+      fail(`plugin context owner cleanup: ${error instanceof Error ? error.message : String(error)}`)
     }
     fixture.replaceChildren()
     result.cleaned = fixture.childNodes.length === 0
