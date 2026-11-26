@@ -20,6 +20,7 @@ REVISION = "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--suite", choices=["errors", "malformed", "body"], default="errors")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("supply a new output path")
@@ -31,7 +32,7 @@ def main():
         parser.error("tracked reference files have changed")
     cards = HERE / "cards.json"
     suite = ROOT / "rust/e2e/tests/plugin-http-errors"
-    files = [cards, suite / "errors.test.ts", suite / "stage.py", Path(__file__).resolve()]
+    files = [cards, suite / f"{args.suite}.test.ts", suite / "stage.py", Path(__file__).resolve()]
     hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     approved = json.loads((ROOT / "specs/evidence/rust-m0r2-plugin-success/http-complete-v232/public-cases.json").read_text())
     assert approved["requestCardsSha256"] == hashes[str(cards.relative_to(ROOT))]
@@ -39,6 +40,12 @@ def main():
     assert manifest["baseline"] == REVISION and not manifest["issues"]
     names = {f"{card['sdkPath']} {case}" for card in manifest["cases"] for case in ("unauthorized", "unexpected", "transport")}
     assert len(names) == 501
+    if args.suite == "malformed":
+        names = {f"server.info malformed JSON at {status}" for status in (200, 401)}
+    if args.suite == "body":
+        names = set(re.findall(r'^it\("([^"]+)"', files[1].read_text(), re.MULTILINE))
+        if len(names) != 4:
+            parser.error("expected four named body read and cancellation cases")
     bun = ROOT / "rust/target/opencode-231-tools/bun"
     assert subprocess.check_output([bun, "--version"], text=True).strip() == "1.4.4"
     with tempfile.TemporaryDirectory(prefix="opencode-sdk-errors-") as temp:

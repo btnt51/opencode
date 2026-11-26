@@ -1,0 +1,1468 @@
+{
+  "HE04MandatoryComplete": true,
+  "acceptanceDecision": "HE04 mandatory mechanisms reconciled; whole-story acceptance remains coordinator-owned",
+  "completedScenarios": [
+    {
+      "alreadyObserved": "malformed text at200 and401 in malformed17; unsupported media type in client17",
+      "cases": [
+        "application/json 200 empty body -> MalformedResponse",
+        "response.text rejects -> Transport with retained cause"
+      ],
+      "id": "HE-JSON-01",
+      "owner": "SDK boundary tester",
+      "priority": 1,
+      "scope": "one representative ordinary JSON operation using shared decoder; no per-operation/status Cartesian product",
+      "sources": [
+        {
+          "file": "packages/client/src/promise/generated/client.ts",
+          "line": 2866,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ],
+      "status": "observed-attempt18"
+    },
+    {
+      "cases": [
+        "unexpected status cancels owned response body",
+        "unsupported JSON content type cancels owned response body"
+      ],
+      "id": "HE-CANCEL-01",
+      "owner": "SDK control tester",
+      "priority": 2,
+      "scope": "explicit cancel counter/completion; error-reason tests and runner cleanup alone do not assert this effect",
+      "sources": [
+        {
+          "file": "packages/client/src/promise/generated/client.ts",
+          "line": 401,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        },
+        {
+          "file": "packages/client/src/promise/generated/client.ts",
+          "line": 2866,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ],
+      "status": "observed-attempt18"
+    },
+    {
+      "cases": [
+        "actual trigger records AB and fails; after disposing B, records AC with expected mutation; no executor claim"
+      ],
+      "id": "HE-HOOK-ORDER-01",
+      "owner": "Core callback tester",
+      "priority": 3,
+      "scope": "one shared ordered trigger mechanism, no test per hook name; parallel17 proves independent failures but uses one registered callback",
+      "sources": [
+        {
+          "file": "packages/core/src/plugin/hooks.ts",
+          "line": 88,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        },
+        {
+          "file": "packages/core/src/plugin/hooks.ts",
+          "line": 69,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ],
+      "status": "observed-attempt18"
+    }
+  ],
+  "compoundSupplementCount": 3,
+  "contract": "HE1.0",
+  "cumulativeStockCasesVerified": 819,
+  "currentStockCases": 23,
+  "denominators": {
+    "editors": 120,
+    "fourContexts": 794,
+    "mainOwnedMethods": 15,
+    "mainSharedSDK": 195,
+    "total": 1124
+  },
+  "http": {
+    "observedErrors": 501,
+    "scope": "Promise SDK only",
+    "validatedMethods": 167
+  },
+  "implementationAuditPendingGroups": {},
+  "implementationAuditPendingMethods": [],
+  "implementationSourceAudit": {
+    "counts": {
+      "joined": 419,
+      "total": 419,
+      "unresolved": 0
+    },
+    "file": "specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/implementation-source.json.gz",
+    "scope": "419 owned targets include all 390 previously pending joins; exact source locations replace generic wrappers, without blanket rejection or temporal claims"
+  },
+  "mandatoryOutstanding": [],
+  "mandatoryScenarios": [
+    {
+      "cases": [
+        "Contract token rejected",
+        "foreign IPC ownership rejected",
+        "conflicting provider rejected",
+        "missing implementation method rejected",
+        "unavailable target",
+        "missing method",
+        "input codec failure",
+        "provider withdrawn while awaiting input decode",
+        "output codec failure"
+      ],
+      "evidence": [
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/provisionErrors",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/contractTokenUnavailable",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/foreignIpcUnavailable",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/missingImplementationUnavailable",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/childCollision",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/parentOwnedChildIpc",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/missingMethod",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/invalidInput",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/invalidInputHandlerCount",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/invalidOutput",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/withdrawnWhileInputDecoding",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/withdrawalDuringDecode",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/withdrawnUnavailable",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/withdrawnSnapshot",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        }
+      ],
+      "id": "HE-MAIN-IPC-GUARDS",
+      "mandatoryOutstanding": [],
+      "owner": "Main IPC fixture owner",
+      "priority": 1,
+      "scope": "one owned provider/client fixture with exact error reasons and no retained provider after invalid registration; post-await withdrawal is distinct temporal control",
+      "status": "closed-at-reviewed-HE1.0-scope"
+    },
+    {
+      "cases": [
+        "missing/duplicate markdown renderer language",
+        "duplicate route preserves original",
+        "invalid slot placement arity"
+      ],
+      "evidence": [
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/blankLanguage",
+          "scope": "actual blank/normalized duplicate rejection and rendered original/replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx21\u201354; guards.test.ts boot A"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/duplicateLanguage",
+          "scope": "actual blank/normalized duplicate rejection and rendered original/replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx21\u201354; guards.test.ts boot A"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/matchingFence",
+          "scope": "actual blank/normalized duplicate rejection and rendered original/replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx21\u201354; guards.test.ts boot A"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/releasedRenderer",
+          "scope": "actual blank/normalized duplicate rejection and rendered original/replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx21\u201354; guards.test.ts boot A"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/duplicateRoute",
+          "scope": "actual duplicate route rejection, rendered original retained, disposal permits rendered replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx56\u201371"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/originalRoute",
+          "scope": "actual duplicate route rejection, rendered original retained, disposal permits rendered replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx56\u201371"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/replacementRoute",
+          "scope": "actual duplicate route rejection, rendered original retained, disposal permits rendered replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx56\u201371"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/emptySlotClaim",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/multipleSlotClaim",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/slotVisible",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/slotDisposed",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/invalidSlotContent",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        }
+      ],
+      "id": "HE-TUI-REGISTRATION-GUARDS",
+      "mandatoryOutstanding": [],
+      "owner": "TUI fixture owner",
+      "priority": 2,
+      "scope": "one loaded plugin fixture; bare-text render isolation already observed separately",
+      "status": "closed-at-reviewed-HE1.0-scope"
+    },
+    {
+      "cases": [
+        "419 owned receiver declarations resolved; 390 prior generic joins replaced",
+        "153 exact service receivers need mechanism-specific reuse rather than per-method tests",
+        "214 local method sources retain precise call sites; attached/native/reactive capability outcomes not proved by no throw syntax",
+        "23 owned guard paths require scoped existing witness reconciliation; a source-only path is not automatically a new mandatory runtime test"
+      ],
+      "id": "HE-LOCAL-SOURCE-AUDIT",
+      "mandatoryOutstanding": [],
+      "owner": "source/evidence reconciler",
+      "priority": 3,
+      "scope": "Exact IDs and locations are in sourceOnlyMechanismGroups and implementationSource; two concrete fixture groups above remain prioritized. No per-method hypothetical failure matrix.",
+      "status": "closed-at-reviewed-HE1.0-scope"
+    }
+  ],
+  "optionalKBoundaries": [
+    "Direct runtime rejection execution of every source-only method is not claimed or required by HE1.0.",
+    "Attached/native/reactive capability defects remain exact source/channel boundaries, not universal error parity.",
+    "Provider unknown event, encode drop and stale emission retain K only; no unobserved delivery effects claimed."
+  ],
+  "orderingCounts": {
+    "enclosing-transform-shared-replay-and-disposal-N": 120,
+    "matching-listener-control-N": 9,
+    "matching-storage-order-N-at-distinct-host-boundaries": 7,
+    "no-additional-order-contract": 919,
+    "sequential-trigger-K-plus-parallel-and-disposal-N": 10,
+    "shared-lifetime-and-local-control-N": 7,
+    "shared-replay-registration-and-disposal-N": 52
+  },
+  "rejectionCounts": {
+    "editor-no-separate-declared-error-channel": 114,
+    "exact-SDK-boundary-N-with-shared-implementation": 573,
+    "matching-current-guard-and-preservation-N": 4,
+    "matching-service-N-with-exact-facade-delegation-K": 18,
+    "matching-service-editor-normal-skip-N": 6,
+    "matching-stream-decoder-and-cleanup-N": 9,
+    "owned-guard-source-K-optional-observation-boundary": 23,
+    "owned-implementation-source-K-optional-observation-boundary": 214,
+    "paired-current-ordered-hook-trigger-N": 2,
+    "resolved-service-receiver-source-K-optional-observation-boundary": 153,
+    "shared-typed-rpc-current-N": 3,
+    "specific-guard-K-runtime-scope-explicit": 5
+  },
+  "reviewedGuardReceipts24": {
+    "native": {
+      "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+      "pointer": "/observations",
+      "scope": "native23 reviewed matching concrete guard outcomes"
+    },
+    "tui": {
+      "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+      "pointer": "/boots",
+      "scope": "three actual passed/reaped TUI child tests; boot A guards and B/C storage restart scopes"
+    }
+  },
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "serviceErrorCases18": 12,
+  "sha256": "814a2828898bdb8dfaf35687eb68a7ceabfd962bf98f7d6f0da2c83faffa120a",
+  "sourceOnlyMechanismGroups": {
+    "owned-guard-source-K-optional-observation-boundary": [
+      "effect.agent.get",
+      "effect.integration.get",
+      "effect.integration.transform",
+      "effect.mcp.transform",
+      "effect.permission.get",
+      "effect.provider.get",
+      "effect.reference.transform",
+      "effect.session.instructions.entry.put",
+      "effect.session.instructions.entry.remove",
+      "effect.skill.transform",
+      "gui.main",
+      "promise.agent.get",
+      "promise.integration.get",
+      "promise.integration.transform",
+      "promise.mcp.transform",
+      "promise.permission.get",
+      "promise.provider.get",
+      "promise.reference.transform",
+      "promise.rpc.register",
+      "promise.session.instructions.entry.put",
+      "promise.session.instructions.entry.remove",
+      "promise.skill.transform",
+      "main.storage.store"
+    ],
+    "owned-implementation-source-K-optional-observation-boundary": [
+      "effect.plugin.list",
+      "effect.storage.get",
+      "effect.storage.remove",
+      "effect.storage.scan",
+      "effect.storage.set",
+      "effect.worktree.reload",
+      "effect.worktree.transform",
+      "gui.add",
+      "gui.appearance.font",
+      "gui.appearance.mode",
+      "gui.attention.notify",
+      "gui.commands.run",
+      "gui.desktop.installed",
+      "gui.desktop.launch",
+      "gui.desktop.reveal",
+      "gui.desktop.zoom",
+      "gui.dialogs.active",
+      "gui.dialogs.alert",
+      "gui.dialogs.confirm",
+      "gui.dialogs.open",
+      "gui.dialogs.prompt",
+      "gui.dialogs.select",
+      "gui.embeds.capture",
+      "gui.embeds.View",
+      "gui.keybinds.keybind",
+      "gui.keybinds.keys",
+      "gui.keybinds.matches",
+      "gui.layout.close",
+      "gui.layout.draft",
+      "gui.layout.hide",
+      "gui.layout.narrow",
+      "gui.layout.open",
+      "gui.layout.project",
+      "gui.layout.ready",
+      "gui.layout.scroll.get",
+      "gui.layout.scroll.set",
+      "gui.layout.settings",
+      "gui.layout.side.menu",
+      "gui.layout.side.opened",
+      "gui.layout.side.resize",
+      "gui.layout.side.toggle",
+      "gui.layout.side.width",
+      "gui.layout.sidebar.opened",
+      "gui.layout.state",
+      "gui.layout.stored",
+      "gui.layout.toggle",
+      "gui.links.exists",
+      "gui.links.open",
+      "gui.list",
+      "gui.locale.direction",
+      "gui.locale.locale",
+      "gui.plural",
+      "gui.router.path",
+      "gui.router.routing",
+      "gui.screen.current",
+      "gui.servers.get",
+      "gui.servers.list",
+      "gui.sessions.current",
+      "gui.sessions.list",
+      "gui.storage.memory",
+      "gui.storage.remove",
+      "gui.system.openExternal",
+      "gui.system.save",
+      "gui.t",
+      "gui.tabs.close",
+      "gui.tabs.focus",
+      "gui.tabs.list",
+      "gui.tabs.move",
+      "gui.toast.show",
+      "gui.ui.Button",
+      "gui.ui.Code",
+      "gui.ui.Dialog",
+      "gui.ui.Icon",
+      "gui.ui.IconButton",
+      "gui.ui.Keybind",
+      "gui.ui.Loader",
+      "gui.ui.Markdown",
+      "gui.ui.Menu",
+      "gui.ui.MenuGroup",
+      "gui.ui.MenuItem",
+      "gui.ui.MenuSeparator",
+      "gui.ui.MenuSub",
+      "gui.ui.Select",
+      "gui.ui.SettingsLayout",
+      "gui.ui.SettingsRow",
+      "gui.ui.SettingsSection",
+      "gui.ui.Switch",
+      "gui.ui.TextInput",
+      "gui.ui.Tooltip",
+      "gui.use",
+      "gui.workspaces.on",
+      "promise.plugin.list",
+      "promise.storage.get",
+      "promise.storage.remove",
+      "promise.storage.scan",
+      "promise.storage.set",
+      "promise.worktree.reload",
+      "promise.worktree.transform",
+      "tui.attention.notify",
+      "tui.data.listen",
+      "tui.data.location.agent.invalidate",
+      "tui.data.location.agent.list",
+      "tui.data.location.agent.sync",
+      "tui.data.location.command.invalidate",
+      "tui.data.location.command.list",
+      "tui.data.location.command.sync",
+      "tui.data.location.default",
+      "tui.data.location.integration.invalidate",
+      "tui.data.location.integration.list",
+      "tui.data.location.integration.sync",
+      "tui.data.location.invalidate",
+      "tui.data.location.mcp.resource.invalidate",
+      "tui.data.location.mcp.resource.list",
+      "tui.data.location.mcp.resource.sync",
+      "tui.data.location.mcp.server.invalidate",
+      "tui.data.location.mcp.server.list",
+      "tui.data.location.mcp.server.sync",
+      "tui.data.location.model.invalidate",
+      "tui.data.location.model.list",
+      "tui.data.location.model.sync",
+      "tui.data.location.provider.invalidate",
+      "tui.data.location.provider.list",
+      "tui.data.location.provider.sync",
+      "tui.data.location.reference.invalidate",
+      "tui.data.location.reference.list",
+      "tui.data.location.reference.sync",
+      "tui.data.location.skill.invalidate",
+      "tui.data.location.skill.list",
+      "tui.data.location.skill.sync",
+      "tui.data.location.sync",
+      "tui.data.location.vcs.info",
+      "tui.data.location.vcs.invalidate",
+      "tui.data.location.vcs.sync",
+      "tui.data.on",
+      "tui.data.project.get",
+      "tui.data.project.invalidate",
+      "tui.data.project.list",
+      "tui.data.project.permission.invalidate",
+      "tui.data.project.permission.list",
+      "tui.data.project.permission.sync",
+      "tui.data.project.sync",
+      "tui.data.session.cost",
+      "tui.data.session.family",
+      "tui.data.session.form.cancel",
+      "tui.data.session.form.invalidate",
+      "tui.data.session.form.list",
+      "tui.data.session.form.reply",
+      "tui.data.session.form.sync",
+      "tui.data.session.get",
+      "tui.data.session.invalidate",
+      "tui.data.session.list",
+      "tui.data.session.message.get",
+      "tui.data.session.message.invalidate",
+      "tui.data.session.message.list",
+      "tui.data.session.message.sync",
+      "tui.data.session.pending.invalidate",
+      "tui.data.session.pending.list",
+      "tui.data.session.pending.sync",
+      "tui.data.session.permission.invalidate",
+      "tui.data.session.permission.list",
+      "tui.data.session.permission.sync",
+      "tui.data.session.root",
+      "tui.data.session.status",
+      "tui.data.session.sync",
+      "tui.data.shell.get",
+      "tui.data.shell.invalidate",
+      "tui.data.shell.list",
+      "tui.data.shell.sync",
+      "tui.keymap.active",
+      "tui.keymap.commands",
+      "tui.keymap.dispatch",
+      "tui.keymap.layer",
+      "tui.keymap.mode.current",
+      "tui.keymap.mode.push",
+      "tui.keymap.pending",
+      "tui.keymap.shortcuts",
+      "tui.storage.memory",
+      "tui.storage.store",
+      "tui.ui.dialog.alert",
+      "tui.ui.dialog.clear",
+      "tui.ui.dialog.confirm",
+      "tui.ui.dialog.prompt",
+      "tui.ui.dialog.select",
+      "tui.ui.dialog.set",
+      "tui.ui.dialog.show",
+      "tui.ui.format.path",
+      "tui.ui.model.current",
+      "tui.ui.model.variant.list",
+      "tui.ui.model.variant.set",
+      "tui.ui.panel.close",
+      "tui.ui.panel.current",
+      "tui.ui.panel.open",
+      "tui.ui.router.current",
+      "tui.ui.router.navigate",
+      "tui.ui.tabs.close",
+      "tui.ui.tabs.enabled",
+      "tui.ui.tabs.focus",
+      "tui.ui.tabs.list",
+      "tui.ui.tabs.move",
+      "tui.ui.tabs.open",
+      "tui.ui.toast.show",
+      "main.onCleanup",
+      "main.storage.remove",
+      "main.log.write",
+      "main.serverEndpoints.get",
+      "main.windows.get",
+      "main.windows.list",
+      "main.windows.focused",
+      "main.windows.on",
+      "main.embeds.create",
+      "main.add",
+      "main.list",
+      "main.t",
+      "main.plural"
+    ],
+    "resolved-service-receiver-source-K-optional-observation-boundary": [
+      "effect.agent.list",
+      "effect.agent.reload",
+      "effect.agent.transform",
+      "effect.aisdk.hook",
+      "effect.command.list",
+      "effect.command.reload",
+      "effect.command.transform",
+      "effect.credential.activate",
+      "effect.event.subscribe",
+      "effect.experimental.artifact.reload",
+      "effect.experimental.artifact.transform",
+      "effect.experimental.generate.decisions",
+      "effect.experimental.generate.image",
+      "effect.experimental.generate.text",
+      "effect.experimental.terminal.read",
+      "effect.generate.text",
+      "effect.integration.command.cancel",
+      "effect.integration.command.connect",
+      "effect.integration.command.status",
+      "effect.integration.connect.external",
+      "effect.integration.connect.key",
+      "effect.integration.connection.active",
+      "effect.integration.connection.resolve",
+      "effect.integration.connection.status",
+      "effect.integration.list",
+      "effect.integration.oauth.cancel",
+      "effect.integration.oauth.complete",
+      "effect.integration.oauth.connect",
+      "effect.integration.oauth.status",
+      "effect.integration.reload",
+      "effect.mcp.list",
+      "effect.mcp.reload",
+      "effect.model.default",
+      "effect.model.list",
+      "effect.model.reload",
+      "effect.model.transform",
+      "effect.permission.hook",
+      "effect.permission.list",
+      "effect.permission.reply",
+      "effect.provider.list",
+      "effect.provider.reload",
+      "effect.provider.transform",
+      "effect.reference.list",
+      "effect.reference.reload",
+      "effect.rpc",
+      "effect.rpc.register",
+      "effect.session.command",
+      "effect.session.compact",
+      "effect.session.context",
+      "effect.session.generate",
+      "effect.session.get",
+      "effect.session.hook",
+      "effect.session.instructions.entry.list",
+      "effect.session.interrupt",
+      "effect.session.move",
+      "effect.session.prompt",
+      "effect.session.remove",
+      "effect.session.synthetic",
+      "effect.session.update",
+      "effect.session.wait",
+      "effect.shell.hook",
+      "effect.skill.list",
+      "effect.skill.reload",
+      "effect.tool.list",
+      "effect.tool.reload",
+      "effect.tool.transform",
+      "effect.vcs.branch.list",
+      "effect.vcs.get",
+      "effect.vcs.reload",
+      "effect.vcs.status",
+      "effect.vcs.transform",
+      "effect.websearch.providers",
+      "effect.websearch.query",
+      "effect.websearch.reload",
+      "effect.websearch.transform",
+      "effect.worktree.create",
+      "effect.worktree.remove",
+      "promise.agent.list",
+      "promise.agent.reload",
+      "promise.agent.transform",
+      "promise.aisdk.hook",
+      "promise.command.list",
+      "promise.command.reload",
+      "promise.command.transform",
+      "promise.credential.activate",
+      "promise.event.subscribe",
+      "promise.experimental.artifact.reload",
+      "promise.experimental.artifact.transform",
+      "promise.experimental.generate.decisions",
+      "promise.experimental.generate.image",
+      "promise.experimental.generate.text",
+      "promise.experimental.terminal.read",
+      "promise.generate.text",
+      "promise.integration.command.cancel",
+      "promise.integration.command.connect",
+      "promise.integration.command.status",
+      "promise.integration.connect.external",
+      "promise.integration.connect.key",
+      "promise.integration.connection.active",
+      "promise.integration.connection.resolve",
+      "promise.integration.connection.status",
+      "promise.integration.list",
+      "promise.integration.oauth.cancel",
+      "promise.integration.oauth.complete",
+      "promise.integration.oauth.connect",
+      "promise.integration.oauth.status",
+      "promise.integration.reload",
+      "promise.mcp.list",
+      "promise.mcp.reload",
+      "promise.model.default",
+      "promise.model.list",
+      "promise.model.reload",
+      "promise.model.transform",
+      "promise.permission.hook",
+      "promise.permission.list",
+      "promise.permission.reply",
+      "promise.provider.list",
+      "promise.provider.reload",
+      "promise.provider.transform",
+      "promise.reference.list",
+      "promise.reference.reload",
+      "promise.rpc",
+      "promise.session.command",
+      "promise.session.compact",
+      "promise.session.context",
+      "promise.session.generate",
+      "promise.session.get",
+      "promise.session.hook",
+      "promise.session.instructions.entry.list",
+      "promise.session.interrupt",
+      "promise.session.move",
+      "promise.session.prompt",
+      "promise.session.remove",
+      "promise.session.synthetic",
+      "promise.session.update",
+      "promise.session.wait",
+      "promise.shell.hook",
+      "promise.skill.list",
+      "promise.skill.reload",
+      "promise.tool.list",
+      "promise.tool.reload",
+      "promise.tool.transform",
+      "promise.vcs.branch.list",
+      "promise.vcs.get",
+      "promise.vcs.reload",
+      "promise.vcs.status",
+      "promise.vcs.transform",
+      "promise.websearch.providers",
+      "promise.websearch.query",
+      "promise.websearch.reload",
+      "promise.websearch.transform",
+      "promise.worktree.create",
+      "promise.worktree.remove"
+    ]
+  },
+  "sourceOrRelatedOnlyMethods": [
+    "effect.agent.get",
+    "effect.agent.list",
+    "effect.agent.reload",
+    "effect.agent.transform",
+    "effect.aisdk.hook",
+    "effect.command.list",
+    "effect.command.reload",
+    "effect.command.transform",
+    "effect.credential.activate",
+    "effect.event.subscribe",
+    "effect.experimental.artifact.reload",
+    "effect.experimental.artifact.transform",
+    "effect.experimental.generate.decisions",
+    "effect.experimental.generate.image",
+    "effect.experimental.generate.text",
+    "effect.experimental.terminal.read",
+    "effect.generate.text",
+    "effect.integration.command.cancel",
+    "effect.integration.command.connect",
+    "effect.integration.command.status",
+    "effect.integration.connect.external",
+    "effect.integration.connect.key",
+    "effect.integration.connection.active",
+    "effect.integration.connection.resolve",
+    "effect.integration.connection.status",
+    "effect.integration.get",
+    "effect.integration.list",
+    "effect.integration.oauth.cancel",
+    "effect.integration.oauth.complete",
+    "effect.integration.oauth.connect",
+    "effect.integration.oauth.status",
+    "effect.integration.reload",
+    "effect.integration.transform",
+    "effect.mcp.list",
+    "effect.mcp.reload",
+    "effect.mcp.transform",
+    "effect.model.default",
+    "effect.model.list",
+    "effect.model.reload",
+    "effect.model.transform",
+    "effect.permission.get",
+    "effect.permission.hook",
+    "effect.permission.list",
+    "effect.permission.reply",
+    "effect.plugin.list",
+    "effect.provider.get",
+    "effect.provider.list",
+    "effect.provider.reload",
+    "effect.provider.transform",
+    "effect.reference.list",
+    "effect.reference.reload",
+    "effect.reference.transform",
+    "effect.rpc",
+    "effect.rpc.register",
+    "effect.session.command",
+    "effect.session.compact",
+    "effect.session.context",
+    "effect.session.generate",
+    "effect.session.get",
+    "effect.session.hook",
+    "effect.session.instructions.entry.list",
+    "effect.session.instructions.entry.put",
+    "effect.session.instructions.entry.remove",
+    "effect.session.interrupt",
+    "effect.session.move",
+    "effect.session.prompt",
+    "effect.session.remove",
+    "effect.session.synthetic",
+    "effect.session.update",
+    "effect.session.wait",
+    "effect.shell.hook",
+    "effect.skill.list",
+    "effect.skill.reload",
+    "effect.skill.transform",
+    "effect.storage.get",
+    "effect.storage.remove",
+    "effect.storage.scan",
+    "effect.storage.set",
+    "effect.tool.list",
+    "effect.tool.reload",
+    "effect.tool.transform",
+    "effect.vcs.branch.list",
+    "effect.vcs.get",
+    "effect.vcs.reload",
+    "effect.vcs.status",
+    "effect.vcs.transform",
+    "effect.websearch.providers",
+    "effect.websearch.query",
+    "effect.websearch.reload",
+    "effect.websearch.transform",
+    "effect.worktree.create",
+    "effect.worktree.reload",
+    "effect.worktree.remove",
+    "effect.worktree.transform",
+    "gui.add",
+    "gui.appearance.font",
+    "gui.appearance.mode",
+    "gui.attention.notify",
+    "gui.commands.run",
+    "gui.desktop.installed",
+    "gui.desktop.launch",
+    "gui.desktop.reveal",
+    "gui.desktop.zoom",
+    "gui.dialogs.active",
+    "gui.dialogs.alert",
+    "gui.dialogs.confirm",
+    "gui.dialogs.open",
+    "gui.dialogs.prompt",
+    "gui.dialogs.select",
+    "gui.embeds.capture",
+    "gui.embeds.View",
+    "gui.keybinds.keybind",
+    "gui.keybinds.keys",
+    "gui.keybinds.matches",
+    "gui.layout.close",
+    "gui.layout.draft",
+    "gui.layout.hide",
+    "gui.layout.narrow",
+    "gui.layout.open",
+    "gui.layout.project",
+    "gui.layout.ready",
+    "gui.layout.scroll.get",
+    "gui.layout.scroll.set",
+    "gui.layout.settings",
+    "gui.layout.side.menu",
+    "gui.layout.side.opened",
+    "gui.layout.side.resize",
+    "gui.layout.side.toggle",
+    "gui.layout.side.width",
+    "gui.layout.sidebar.opened",
+    "gui.layout.state",
+    "gui.layout.stored",
+    "gui.layout.toggle",
+    "gui.links.exists",
+    "gui.links.open",
+    "gui.list",
+    "gui.locale.direction",
+    "gui.locale.locale",
+    "gui.main",
+    "gui.plural",
+    "gui.router.path",
+    "gui.router.routing",
+    "gui.screen.current",
+    "gui.servers.get",
+    "gui.servers.list",
+    "gui.sessions.current",
+    "gui.sessions.list",
+    "gui.storage.memory",
+    "gui.storage.remove",
+    "gui.system.openExternal",
+    "gui.system.save",
+    "gui.t",
+    "gui.tabs.close",
+    "gui.tabs.focus",
+    "gui.tabs.list",
+    "gui.tabs.move",
+    "gui.toast.show",
+    "gui.ui.Button",
+    "gui.ui.Code",
+    "gui.ui.Dialog",
+    "gui.ui.Icon",
+    "gui.ui.IconButton",
+    "gui.ui.Keybind",
+    "gui.ui.Loader",
+    "gui.ui.Markdown",
+    "gui.ui.Menu",
+    "gui.ui.MenuGroup",
+    "gui.ui.MenuItem",
+    "gui.ui.MenuSeparator",
+    "gui.ui.MenuSub",
+    "gui.ui.Select",
+    "gui.ui.SettingsLayout",
+    "gui.ui.SettingsRow",
+    "gui.ui.SettingsSection",
+    "gui.ui.Switch",
+    "gui.ui.TextInput",
+    "gui.ui.Tooltip",
+    "gui.use",
+    "gui.workspaces.on",
+    "promise.agent.get",
+    "promise.agent.list",
+    "promise.agent.reload",
+    "promise.agent.transform",
+    "promise.aisdk.hook",
+    "promise.command.list",
+    "promise.command.reload",
+    "promise.command.transform",
+    "promise.credential.activate",
+    "promise.event.subscribe",
+    "promise.experimental.artifact.reload",
+    "promise.experimental.artifact.transform",
+    "promise.experimental.generate.decisions",
+    "promise.experimental.generate.image",
+    "promise.experimental.generate.text",
+    "promise.experimental.terminal.read",
+    "promise.generate.text",
+    "promise.integration.command.cancel",
+    "promise.integration.command.connect",
+    "promise.integration.command.status",
+    "promise.integration.connect.external",
+    "promise.integration.connect.key",
+    "promise.integration.connection.active",
+    "promise.integration.connection.resolve",
+    "promise.integration.connection.status",
+    "promise.integration.get",
+    "promise.integration.list",
+    "promise.integration.oauth.cancel",
+    "promise.integration.oauth.complete",
+    "promise.integration.oauth.connect",
+    "promise.integration.oauth.status",
+    "promise.integration.reload",
+    "promise.integration.transform",
+    "promise.mcp.list",
+    "promise.mcp.reload",
+    "promise.mcp.transform",
+    "promise.model.default",
+    "promise.model.list",
+    "promise.model.reload",
+    "promise.model.transform",
+    "promise.permission.get",
+    "promise.permission.hook",
+    "promise.permission.list",
+    "promise.permission.reply",
+    "promise.plugin.list",
+    "promise.provider.get",
+    "promise.provider.list",
+    "promise.provider.reload",
+    "promise.provider.transform",
+    "promise.reference.list",
+    "promise.reference.reload",
+    "promise.reference.transform",
+    "promise.rpc",
+    "promise.rpc.register",
+    "promise.session.command",
+    "promise.session.compact",
+    "promise.session.context",
+    "promise.session.generate",
+    "promise.session.get",
+    "promise.session.hook",
+    "promise.session.instructions.entry.list",
+    "promise.session.instructions.entry.put",
+    "promise.session.instructions.entry.remove",
+    "promise.session.interrupt",
+    "promise.session.move",
+    "promise.session.prompt",
+    "promise.session.remove",
+    "promise.session.synthetic",
+    "promise.session.update",
+    "promise.session.wait",
+    "promise.shell.hook",
+    "promise.skill.list",
+    "promise.skill.reload",
+    "promise.skill.transform",
+    "promise.storage.get",
+    "promise.storage.remove",
+    "promise.storage.scan",
+    "promise.storage.set",
+    "promise.tool.list",
+    "promise.tool.reload",
+    "promise.tool.transform",
+    "promise.vcs.branch.list",
+    "promise.vcs.get",
+    "promise.vcs.reload",
+    "promise.vcs.status",
+    "promise.vcs.transform",
+    "promise.websearch.providers",
+    "promise.websearch.query",
+    "promise.websearch.reload",
+    "promise.websearch.transform",
+    "promise.worktree.create",
+    "promise.worktree.reload",
+    "promise.worktree.remove",
+    "promise.worktree.transform",
+    "tui.attention.notify",
+    "tui.data.listen",
+    "tui.data.location.agent.invalidate",
+    "tui.data.location.agent.list",
+    "tui.data.location.agent.sync",
+    "tui.data.location.command.invalidate",
+    "tui.data.location.command.list",
+    "tui.data.location.command.sync",
+    "tui.data.location.default",
+    "tui.data.location.integration.invalidate",
+    "tui.data.location.integration.list",
+    "tui.data.location.integration.sync",
+    "tui.data.location.invalidate",
+    "tui.data.location.mcp.resource.invalidate",
+    "tui.data.location.mcp.resource.list",
+    "tui.data.location.mcp.resource.sync",
+    "tui.data.location.mcp.server.invalidate",
+    "tui.data.location.mcp.server.list",
+    "tui.data.location.mcp.server.sync",
+    "tui.data.location.model.invalidate",
+    "tui.data.location.model.list",
+    "tui.data.location.model.sync",
+    "tui.data.location.provider.invalidate",
+    "tui.data.location.provider.list",
+    "tui.data.location.provider.sync",
+    "tui.data.location.reference.invalidate",
+    "tui.data.location.reference.list",
+    "tui.data.location.reference.sync",
+    "tui.data.location.skill.invalidate",
+    "tui.data.location.skill.list",
+    "tui.data.location.skill.sync",
+    "tui.data.location.sync",
+    "tui.data.location.vcs.info",
+    "tui.data.location.vcs.invalidate",
+    "tui.data.location.vcs.sync",
+    "tui.data.on",
+    "tui.data.project.get",
+    "tui.data.project.invalidate",
+    "tui.data.project.list",
+    "tui.data.project.permission.invalidate",
+    "tui.data.project.permission.list",
+    "tui.data.project.permission.sync",
+    "tui.data.project.sync",
+    "tui.data.session.cost",
+    "tui.data.session.family",
+    "tui.data.session.form.cancel",
+    "tui.data.session.form.invalidate",
+    "tui.data.session.form.list",
+    "tui.data.session.form.reply",
+    "tui.data.session.form.sync",
+    "tui.data.session.get",
+    "tui.data.session.invalidate",
+    "tui.data.session.list",
+    "tui.data.session.message.get",
+    "tui.data.session.message.invalidate",
+    "tui.data.session.message.list",
+    "tui.data.session.message.sync",
+    "tui.data.session.pending.invalidate",
+    "tui.data.session.pending.list",
+    "tui.data.session.pending.sync",
+    "tui.data.session.permission.invalidate",
+    "tui.data.session.permission.list",
+    "tui.data.session.permission.sync",
+    "tui.data.session.root",
+    "tui.data.session.status",
+    "tui.data.session.sync",
+    "tui.data.shell.get",
+    "tui.data.shell.invalidate",
+    "tui.data.shell.list",
+    "tui.data.shell.sync",
+    "tui.keymap.active",
+    "tui.keymap.commands",
+    "tui.keymap.dispatch",
+    "tui.keymap.layer",
+    "tui.keymap.mode.current",
+    "tui.keymap.mode.push",
+    "tui.keymap.pending",
+    "tui.keymap.shortcuts",
+    "tui.storage.memory",
+    "tui.storage.store",
+    "tui.ui.dialog.alert",
+    "tui.ui.dialog.clear",
+    "tui.ui.dialog.confirm",
+    "tui.ui.dialog.prompt",
+    "tui.ui.dialog.select",
+    "tui.ui.dialog.set",
+    "tui.ui.dialog.show",
+    "tui.ui.format.path",
+    "tui.ui.model.current",
+    "tui.ui.model.variant.list",
+    "tui.ui.model.variant.set",
+    "tui.ui.panel.close",
+    "tui.ui.panel.current",
+    "tui.ui.panel.open",
+    "tui.ui.router.current",
+    "tui.ui.router.navigate",
+    "tui.ui.tabs.close",
+    "tui.ui.tabs.enabled",
+    "tui.ui.tabs.focus",
+    "tui.ui.tabs.list",
+    "tui.ui.tabs.move",
+    "tui.ui.tabs.open",
+    "tui.ui.toast.show",
+    "main.onCleanup",
+    "main.storage.store",
+    "main.storage.remove",
+    "main.log.write",
+    "main.serverEndpoints.get",
+    "main.windows.get",
+    "main.windows.list",
+    "main.windows.focused",
+    "main.windows.on",
+    "main.embeds.create",
+    "main.add",
+    "main.list",
+    "main.t",
+    "main.plural"
+  ],
+  "sourceOrRelatedOnlyScope": "Listed methods have typed/source applicability plus related representative observations, not an exact per-method rejection run. Editors and local normal-outcome rows separately retain justified declared-contract scope; shared SDK aliases have SDK evidence only.",
+  "specificGuardGroups": {
+    "gui.desktop.pick": {
+      "disposition": "deterministic capability guard; cancelled selection is normal empty result, not this rejection",
+      "guards": [
+        "file picker capability absent"
+      ],
+      "sources": [
+        {
+          "file": "packages/app/src/runtime/plugin/host-apis.tsx",
+          "line": 339,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "gui.provide": {
+      "disposition": "foreign contract failure/retained provider observed in component34 case1103; token-kind guard exact K only",
+      "evidence": {
+        "file": "specs/evidence/rust-m0r2-plugin-success/current-gui-browser-v232/run34.json",
+        "pointer": "/returncode",
+        "scope": "plugin-host.spec.ts1103\u20131178: thief fails once, legitimate provider retained"
+      },
+      "guards": [
+        "IPC token belongs in main",
+        "foreign contract ownership"
+      ],
+      "sources": [
+        {
+          "file": "packages/app/src/runtime/plugin/host.tsx",
+          "line": 838,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        },
+        {
+          "file": "packages/app/src/runtime/plugin/host.tsx",
+          "line": 701,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "gui.setup": {
+      "disposition": "component34 actually observes both generated setup cases; no new async-setup test",
+      "evidence": {
+        "file": "specs/evidence/rust-m0r2-plugin-success/current-gui-browser-v232/run34.json",
+        "pointer": "/returncode",
+        "scope": "plugin-host.spec.ts1454+"
+      },
+      "guards": [
+        "Promise setup rejected",
+        "thenable setup rejected",
+        "pre-failure and late contributions removed"
+      ],
+      "sources": [
+        {
+          "file": "packages/app/src/runtime/plugin/host.tsx",
+          "line": 590,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "gui.storage.store": {
+      "disposition": "guard is in target resolver; deferred-store path must be traced before asserting it reaches public call",
+      "guards": [
+        "session scope lacks location"
+      ],
+      "sources": [
+        {
+          "file": "packages/app/src/runtime/plugin/host-apis.tsx",
+          "line": 209,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "gui.system.copy": {
+      "disposition": "deterministic source error branch; successful clipboard roundtrip is not its failure witness",
+      "guards": [
+        "clipboard fallback returns false"
+      ],
+      "sources": [
+        {
+          "file": "packages/app/src/runtime/plugin/host-apis.tsx",
+          "line": 301,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "gui.tabs.open": {
+      "disposition": "target guard; deferred write exception is isolated by write queue, so exact public outcome requires tracing attachment wrapper",
+      "guards": [
+        "attached server unavailable"
+      ],
+      "sources": [
+        {
+          "file": "packages/app/src/runtime/plugin/host-apis.tsx",
+          "line": 647,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "main.provide": {
+      "disposition": "reviewed current matching N with exact deterministic implementation K; scope restricted to listed assertions",
+      "evidence": [
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/provisionErrors",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/contractTokenUnavailable",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/foreignIpcUnavailable",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/missingImplementationUnavailable",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/childCollision",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/parentOwnedChildIpc",
+          "scope": "actual Main provision failures leave invalid targets unavailable; real parent/child collision preserves original provider; observer.ts49\u201356,90\u2013106"
+        }
+      ],
+      "guards": [
+        "Contract token rejected",
+        "foreign IPC ownership rejected",
+        "conflicting provider rejected",
+        "missing implementation method rejected"
+      ],
+      "sources": [
+        {
+          "file": "packages/desktop/src/main/plugin/host.ts",
+          "line": 743,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        },
+        {
+          "file": "packages/desktop/src/main/plugin/host.ts",
+          "line": 758,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "main.returned-ipc-call": {
+      "disposition": "reviewed current matching N with exact deterministic implementation K; scope restricted to listed assertions",
+      "evidence": [
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/missingMethod",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/invalidInput",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/invalidInputHandlerCount",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/invalidOutput",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/withdrawnWhileInputDecoding",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/withdrawalDuringDecode",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/withdrawnUnavailable",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+          "pointer": "/observations/withdrawnSnapshot",
+          "scope": "actual bridge method/input/output/unavailable outcomes; entered async decode then withdraw then release prevents handler execution; observer.ts57\u201373,88\u2013112"
+        }
+      ],
+      "guards": [
+        "unavailable target",
+        "missing method",
+        "input codec failure",
+        "provider withdrawn while awaiting input decode",
+        "output codec failure"
+      ],
+      "sources": [
+        {
+          "file": "packages/desktop/src/main/plugin/host.ts",
+          "line": 1029,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        },
+        {
+          "file": "packages/desktop/src/main/plugin/host.ts",
+          "line": 1033,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        },
+        {
+          "file": "packages/desktop/src/main/plugin/host.ts",
+          "line": 1042,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "main.returned-ipc-provider": {
+      "disposition": "returned control family, outside direct15; no blanket positive-provider-to-error transfer",
+      "guards": [
+        "unknown event name throws",
+        "event encode failure logged/dropped",
+        "stale provider changed/emit does nothing"
+      ],
+      "sources": [
+        {
+          "file": "packages/desktop/src/main/plugin/host.ts",
+          "line": 798,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "tui.markdown.registerCodeBlockRenderer": {
+      "disposition": "reviewed current matching N with exact deterministic implementation K; scope restricted to listed assertions",
+      "evidence": [
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/blankLanguage",
+          "scope": "actual blank/normalized duplicate rejection and rendered original/replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx21\u201354; guards.test.ts boot A"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/duplicateLanguage",
+          "scope": "actual blank/normalized duplicate rejection and rendered original/replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx21\u201354; guards.test.ts boot A"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/matchingFence",
+          "scope": "actual blank/normalized duplicate rejection and rendered original/replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx21\u201354; guards.test.ts boot A"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/releasedRenderer",
+          "scope": "actual blank/normalized duplicate rejection and rendered original/replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx21\u201354; guards.test.ts boot A"
+        }
+      ],
+      "guards": [
+        "missing language",
+        "duplicate renderer"
+      ],
+      "sources": [
+        {
+          "file": "packages/tui/src/plugin/api.tsx",
+          "line": 189,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        },
+        {
+          "file": "packages/tui/src/plugin/api.tsx",
+          "line": 191,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "tui.ui.router.register": {
+      "disposition": "reviewed current matching N with exact deterministic implementation K; scope restricted to listed assertions",
+      "evidence": [
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/duplicateRoute",
+          "scope": "actual duplicate route rejection, rendered original retained, disposal permits rendered replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx56\u201371"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/originalRoute",
+          "scope": "actual duplicate route rejection, rendered original retained, disposal permits rendered replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx56\u201371"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/replacementRoute",
+          "scope": "actual duplicate route rejection, rendered original retained, disposal permits rendered replacement; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx56\u201371"
+        }
+      ],
+      "guards": [
+        "duplicate route"
+      ],
+      "sources": [
+        {
+          "file": "packages/tui/src/plugin/api.tsx",
+          "line": 230,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    },
+    "tui.ui.slot": {
+      "disposition": "reviewed current matching N with exact deterministic implementation K; scope restricted to listed assertions",
+      "evidence": [
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/emptySlotClaim",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/multipleSlotClaim",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/slotVisible",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/slotDisposed",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        },
+        {
+          "file": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+          "pointer": "/boots/0/observations/guards/invalidSlotContent",
+          "scope": "actual invalid placement arity leaves invalid contribution absent; valid slot rendered then disposed; rust/e2e/tests/plugin-tui-guards/plugin/tui.tsx74\u201394"
+        }
+      ],
+      "guards": [
+        "invalid placement arity",
+        "bare rendered text"
+      ],
+      "sources": [
+        {
+          "file": "packages/tui/src/plugin/api.tsx",
+          "line": 322,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        },
+        {
+          "file": "packages/tui/src/plugin/api.tsx",
+          "line": 482,
+          "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+        }
+      ]
+    }
+  },
+  "story": "1-038",
+  "wholeStoryAccepted": false
+}

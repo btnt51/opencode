@@ -1,0 +1,118 @@
+{
+  "story": "1-038",
+  "task": "M0.53.r03",
+  "status": "accepted",
+  "baseline": {
+    "release": "2.3.2",
+    "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "linux-arm64"
+  },
+  "http": {
+    "canonicalOperations": 167,
+    "operationErrorCases": 501,
+    "actualErrorClasses": [
+      "UnauthorizedError (401)",
+      "UnexpectedStatus (599)",
+      "Transport"
+    ],
+    "extraBodyCases": 6,
+    "scope": "Promise SDK on controlled transports; request card and one fetch per case."
+  },
+  "runtime": {
+    "stockErrorCases": 23,
+    "additionalDomainCases": 12,
+    "facadesWithActualHookOrdering": [
+      "Effect",
+      "Promise"
+    ],
+    "nativeIPC": "Missing/invalid activation, wrong method/input/output, collision and withdrawal, including a pending decoder with zero handler calls.",
+    "tui": "Rejected blank/duplicate Markdown renderers, duplicate routes, invalid placement counts; original and re-registered content observed in real terminal frames."
+  },
+  "evidence": {
+    "httpErrors": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/run16.json.gz",
+      "sha256": "f92f8d877879c91b2be57853847f09989bf542e6132066f75d9b3e2274c20ae2"
+    },
+    "responseDecode": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/malformed17.json.gz",
+      "sha256": "87af7c701704b864a7ed478ee04d8da8917a11a2c34bf97b70152e97f4fb4a87"
+    },
+    "bodyControls": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/body18.json.gz",
+      "sha256": "825a7d865abde967efa511a7d5ecd48dc7a82fae86b211d6b50cb1e633063b6f"
+    },
+    "sameHookOrdering": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/hook-order-v232/runtime18/result.json",
+      "sha256": "eaf257a985849604d2bcd999789567301a598db79b6424b6a9f6601d8a7334c8"
+    },
+    "serviceErrors": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/service-errors-v232/projection.json",
+      "sha256": "77ef0a979d505a7f283b7ff59177c5e96aedcacbf4d30e91ae242edf9bca6622"
+    },
+    "registryRollback": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/stock-v232/registry-17.json.gz",
+      "sha256": "0c38472dd2e18416c8c46c62d03734200760227a9e9d95e0391d5b1e7cd290c0"
+    },
+    "streamAndErrors": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/stock-v232/client-17.json.gz",
+      "sha256": "773a13d1c1c83d64a213fb671f633b9cd65d6562b7e1594b8d095ed96ac6ccca"
+    },
+    "typedRpcCore": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/stock-v232/rpc-core-17.json.gz",
+      "sha256": "6c1eb6ec0667d848597d09e9d0a4b1b0280f2c282b1a116d88ca8a017b46c1b0"
+    },
+    "typedRpcServer": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/stock-v232/rpc-server-17.json.gz",
+      "sha256": "b0660b9398d80fa286fb000cd859dd0e1a18067b5cee06a99c4a16ace0f49e46"
+    },
+    "parallelHooks": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/stock-v232/parallel-hooks-17.json.gz",
+      "sha256": "e156ca3eac697ff4cc386db279e5ea9c953051b40befd5f732084257d41ad226"
+    },
+    "nativeIPC": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+      "sha256": "6375a815d250b835e3127b9136c9cb2c57598d9a1ea061390cdeac9751c1465e"
+    },
+    "tuiRegistrations": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz",
+      "sha256": "eb75338a85e1528392ed452b661cf19101e68f2168bf7f6e2d4152d72f92283a"
+    },
+    "replacementAndInstructionErrors": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/partial-checkpoint-attempt8.json",
+      "sha256": "c9009e64b60dda87ec8fe37bc85e31e15fcc88ef4b28f74d4050ddff64263f06"
+    },
+    "generationRecovery": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/partial-checkpoint-attempt7.json",
+      "sha256": "1fe19299b44d8d14f9ec105fea1b70122b2779fff238538b8c2f9933449c633d"
+    },
+    "methodCrosswalk": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/map.json.gz",
+      "sha256": "d8fba4094be43ae8b8a6e7be753e50c025a808dbfc98284dcd268a86f65a2d1d"
+    },
+    "pinnedImplementations": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/implementation-source.json.gz",
+      "sha256": "09763e3ea471f40f6c214430291726e526cf2044f7364894a8effad3047d53e5"
+    }
+  },
+  "scope": "Deterministic per-method error/ordering applicability and identical forwarding are traced to the pinned release. Executed failures, order, rollback and cleanup remain attributed to their exact witnessed mechanisms.",
+  "attempt": 24,
+  "mapSummary": {
+    "editors": 120,
+    "fourContexts": 794,
+    "mainOwnedMethods": 15,
+    "mainSharedSDK": 195,
+    "total": 1124
+  },
+  "methodMapPayloadSha256": "814a2828898bdb8dfaf35687eb68a7ceabfd962bf98f7d6f0da2c83faffa120a",
+  "mandatoryOutstanding": [],
+  "accepted_at": "2026-11-26T20:02:43.058571+00:00",
+  "verification": {
+    "command": "bun run check",
+    "exitCode": 0,
+    "tasksPassed": 35,
+    "tasksTotal": 35,
+    "log": "specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/canonical24.log.gz",
+    "logSha256": "28e906b7aa7d6e61c0f8d8e51edacd978238ddc0fb2f355b626c43445fc40952",
+    "review": "Independent review accepted the complete scoped error/ordering map and its current native/TUI guard and cleanup outcomes."
+  }
+}

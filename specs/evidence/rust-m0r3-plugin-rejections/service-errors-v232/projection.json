@@ -1,0 +1,278 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 18,
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/service-errors-v232/binding18.json",
+    "bytes": 4269,
+    "sha256": "0d442585f10e98c1b6a2da5c5c73034fe977b948e5a412f4b23ab7076d512ef1"
+  },
+  "bun": {
+    "path": "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "bytes": 107339768,
+    "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/session-create.test.ts",
+        "bytes": 67196,
+        "sha256": "a84e4b42bad70ff533a292b7f0c98ce435e5ec99832a851a080e8a9e6326161e"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/session-create.test.ts",
+        "--test-name-pattern",
+        "rejects\\ child\\ creation\\ when\\ the\\ parent\\ does\\ not\\ exist|rejects\\ an\\ agent\\ switch\\ for\\ a\\ missing\\ Session|rejects\\ a\\ model\\ switch\\ for\\ a\\ missing\\ Session|rejects\\ an\\ existing\\ session\\ ID\\ without\\ changing\\ its\\ transcript"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-sgvoy_4y",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 18.407,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/service-errors-v232/runtime-attempt18-gate1.log",
+        "bytes": 718,
+        "sha256": "f00ca211f112b3ecbdae3747421bf8a1cb80e191abfc8baec20a0784b3c09100"
+      },
+      "asserted": [
+        "rejects child creation when the parent does not exist",
+        "rejects an agent switch for a missing Session",
+        "rejects a model switch for a missing Session",
+        "rejects an existing session ID without changing its transcript"
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/session-list.test.ts",
+        "bytes": 3281,
+        "sha256": "47f4d381ed2f82293df9985fd0285c43c21ff09cee979a88efbf0abe7e50563e"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/session-list.test.ts",
+        "--test-name-pattern",
+        "rejects\\ an\\ invalid\\ cursor"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-6krfk9wg",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 9.638,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/service-errors-v232/runtime-attempt18-gate2.log",
+        "bytes": 477,
+        "sha256": "51b87b2080bcd69df790241d12712131e91fe9fea083de0392063a6a492a11d6"
+      },
+      "asserted": [
+        "rejects an invalid cursor"
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/permission.test.ts",
+        "bytes": 34046,
+        "sha256": "354e45661fcb8839bd0e6880bbf457bfa0d3352fe97332b88e8a413c636d380c"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/permission.test.ts",
+        "--test-name-pattern",
+        "defects\\ when\\ an\\ asked\\ permission\\ is\\ declined"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-se6nwalt",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 10.059,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/service-errors-v232/runtime-attempt18-gate3.log",
+        "bytes": 502,
+        "sha256": "75d9faae96013fac30db78ee889c61de3c50b5d7cbd32340e4a664a0fddb4275"
+      },
+      "asserted": [
+        "defects when an asked permission is declined"
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/worktree.test.ts",
+        "bytes": 41972,
+        "sha256": "ea831bbf3324cf7e091dfde3fec506871d4fa7ca4ca97da8917f082da0bc6da6"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/worktree.test.ts",
+        "--test-name-pattern",
+        "a\\ failed\\ strategy\\ does\\ not\\ block\\ list\\ or\\ other\\ discovery"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-vwpvvxf2",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 9.299,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/service-errors-v232/runtime-attempt18-gate4.log",
+        "bytes": 517,
+        "sha256": "434a6e57f8de545721c0ae47cc0b7b6380e678721e0d57450d4529e2350a0fec"
+      },
+      "asserted": [
+        "a failed strategy does not block list or other discovery"
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/vcs.test.ts",
+        "bytes": 62047,
+        "sha256": "ffab0d3963b54669672c591925934bdbc973d5444bc4cdc233d7736461e39e1c"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/vcs.test.ts",
+        "--test-name-pattern",
+        "reports\\ missing\\ explicit\\ bases\\ and\\ missing\\ default\\ bases\\ without\\ calling\\ them\\ clean|reports\\ provider\\ failures\\ and\\ validates\\ optional\\ base\\ metadata"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-5a95u6ut",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.846,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/service-errors-v232/runtime-attempt18-gate5.log",
+        "bytes": 621,
+        "sha256": "e1bc0e6637b244e98b9d38f9d703d541b9dae07fcab78f0cedc1ff35538906cb"
+      },
+      "asserted": [
+        "reports missing explicit bases and missing default bases without calling them clean",
+        "reports provider failures and validates optional base metadata"
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/tool-registry.test.ts",
+        "bytes": 55672,
+        "sha256": "63406032994c399062a4c200a7713850e38cefe7365891d17e798db46de1bb49"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/tool-registry.test.ts",
+        "--test-name-pattern",
+        "skips\\ invalid\\ updates\\ without\\ dropping\\ the\\ existing\\ definition|logs\\ and\\ skips\\ invalid\\ dotted\\ namespaces|keeps\\ healthy\\ tools\\ when\\ another\\ namespace\\ is\\ invalid"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-omr5wn9d",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 8.304,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/service-errors-v232/runtime-attempt18-gate6.log",
+        "bytes": 644,
+        "sha256": "4b0492dccd753754015bf445d5a6100bc1975eefb2da9bada8d19d95ab963387"
+      },
+      "asserted": [
+        "skips invalid updates without dropping the existing definition",
+        "logs and skips invalid dotted namespaces",
+        "keeps healthy tools when another namespace is invalid"
+      ]
+    }
+  ],
+  "result": "passed"
+}

@@ -611,17 +611,24 @@
       "id": "1-038",
       "legacy_task_id": "M0.53.r03",
       "title": "Per method: rejection/error and ordering.",
-      "status": "in_progress",
-      "qualification": null,
-      "partial_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/tool-interruption-partial-checkpoint-attempt3.json",
+      "status": "accepted",
+      "qualification": "specs/rust-m0r3-plugin-rejections-qualification.json",
       "sdk_error_status": {
         "operations": 167,
         "outcomes": 501,
         "attempt": 16,
         "limit": 28,
         "evidence": "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/run16.json.gz",
-        "scope": "Public Promise client: 401, unforeseen HTTP status, controlled transport rejection and exact request per card."
-      }
+        "scope": "Public Promise client: 401, unforeseen HTTP status, controlled transport rejection and exact request per card.",
+        "bodyErrorCases": 6,
+        "hookOrderingFacades": 2,
+        "unchangedFailureTests": 23,
+        "domainServiceCases": 12,
+        "currentMap": "specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/summary.json",
+        "nativeGuards": "specs/evidence/rust-m0r3-plugin-rejections/native-controls-v232/run23.json.gz",
+        "tuiGuards": "specs/evidence/rust-m0r3-plugin-rejections/tui-guards-v232/run24.json.gz"
+      },
+      "accepted_attempt": 24
     },
     {
       "id": "1-039",
@@ -629,7 +636,9 @@
       "title": "Per method: side effects; unavailable user plugin becomes blocker.",
       "status": "in_progress",
       "qualification": null,
-      "partial_checkpoint": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/partial-checkpoint-attempt3.json"
+      "partial_checkpoint": "specs/evidence/rust-m0r4-plugin-effects/current-public-v232/map.json.gz",
+      "nativeEffects": "specs/evidence/rust-m0r4-plugin-effects/native-v232/qualification.json",
+      "guiStorage": "specs/evidence/rust-m0r4-plugin-effects/visible-shell-v232/storage20.json.gz"
     },
     {
       "id": "1-040",
@@ -1642,19 +1651,19 @@
       "qualification": null
     }
   ],
-  "completed": 152,
+  "completed": 153,
   "total": 174,
-  "current_story": "1-038",
+  "current_story": "1-039",
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-26T18:53:25.148857+00:00",
+  "updated_at": "2026-11-26T20:02:43.058571+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": null,
-  "next_atomic_reason": "1-037 accepted on 2.3.2 Linux ARM64. Method-level rejection/ordering (1-038) and side effects (1-039) remain in progress.",
-  "current_atomic": "M0.53.r03",
+  "next_atomic_reason": "1-037 and 1-038 accepted on Linux ARM64. Complete the remaining actual UI effect observations for 1-039, then reconcile method counts.",
+  "current_atomic": "M0.53.r04",
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1673,26 +1682,8 @@
     ]
   },
   "current_phase": "in_progress",
-  "current_attempt": 16,
+  "current_attempt": 21,
   "blockers": [
-    {
-      "story": "1-038",
-      "task": "M0.53.r03",
-      "reason": "unchanged_plugin_error_and_ordering_coverage",
-      "detail": "The controlled SDK returned the expected errors in all 501 ordinary HTTP cases. Reconcile remaining error and ordering mechanisms for callbacks, lifecycle, streams and native consumers.",
-      "evidence": "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/run16.json.gz",
-      "additionalDependentStories": 20,
-      "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json",
-      "v232PartialEvidence": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/partial-checkpoint-attempt8.json",
-      "coverageReconciliation": "specs/evidence/rust-m0r3-plugin-rejections/coverage-reconciliation/overview.json",
-      "tuiHttpClientEvidence": "specs/evidence/rust-m0r2-plugin-success/tui-http-client-15/partial-checkpoint.json",
-      "currentBudgetBlock": {
-        "attemptsUsed": 14,
-        "limit": 14,
-        "evidence": "specs/evidence/rust-m0r3-plugin-rejections/http-errors-167/validation-failure-attempt14.json",
-        "remaining": "No current-client 167-method error packet qualification yet."
-      }
-    },
     {
       "story": "1-039",
       "task": "M0.53.r04",
@@ -1977,7 +1968,8 @@
     "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
     "bun": "1.4.4",
     "verification": "specs/evidence/rust-epic1-v232-reference/base-verification.json",
-    "integrationRevision": "693bcb2fb09be56987070d251ff9ba164eea3749"
+    "integrationRevision": "693bcb2fb09be56987070d251ff9ba164eea3749",
+    "linuxArm64Build": "specs/evidence/rust-epic1-v232-reference/fork-linux-arm64-build.json"
   },
   "v2_reference_history": [
     {
