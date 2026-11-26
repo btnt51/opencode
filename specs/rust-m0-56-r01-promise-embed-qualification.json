@@ -1,0 +1,69 @@
+{
+  "story": "1-059",
+  "task": "M0.56.r01",
+  "attempt": 1,
+  "title": "Promise embedded app entrypoint.",
+  "status": "accepted",
+  "baseline": {
+    "release": "2.3.2",
+    "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "linux-arm64"
+  },
+  "decision": "Promise embedded app entrypoint.",
+  "evidence": {
+    "stockSDK": {
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/run1.json",
+      "bytes": 3350,
+      "sha256": "3eadbc270a452a1505da223468594498affafa2c0217e182c38df05271909ee1"
+    },
+    "log": {
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/run1.log.gz",
+      "bytes": 1204,
+      "sha256": "285beb464459caa1b4a3645a645f2cc79b50b5c70ca89d991c802068ad681024"
+    }
+  },
+  "observed": {
+    "cases": [
+      {
+        "pointer": "/passingTitles/9",
+        "test": "Promise host uses the embedded router"
+      },
+      {
+        "pointer": "/passingTitles/10",
+        "test": "Promise event streams support cancellation"
+      },
+      {
+        "pointer": "/passingTitles/11",
+        "test": "closing cancels active Promise event streams"
+      }
+    ],
+    "behavior": "Create/get/list and session.created event; missing ID yields SessionNotFoundError. Iterator cancellation and closing the host interrupt the owned active event streams, and close is idempotent."
+  },
+  "sourceContracts": [
+    {
+      "path": "packages/sdk/test/promise.test.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "ada3210ad232fa36ee37e53ad157662a4f944ff7ef17766b905ac1612e75cb38",
+      "symbol": "Promise host uses the embedded router"
+    }
+  ],
+  "scope": "In-process Promise embedded router/handlers, no listening network server required.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-embedded-goal.md",
+    "bytes": 4532,
+    "sha256": "0bf0d5f4c4d68ffdc6a04f939b1ad0959a82874f8e33d00a22c94e9aae905e74"
+  },
+  "accepted_at": "2026-11-26T20:31:26.764430+00:00",
+  "verification": {
+    "review": "GO. Independent review of the pinned sources, exact passing test cases, scope and stored results.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-m0r5-plugin-reconciliation/canonical3.log.gz",
+      "sha256": "bcc0f368940d70f6c9bbde55930b1284739cdaba2f5064e018a8c614fe169faf",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}

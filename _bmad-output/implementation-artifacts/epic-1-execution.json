@@ -797,22 +797,25 @@
       "id": "1-057",
       "legacy_task_id": "M0.55.r01",
       "title": "Instance setup and selection.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0-55-r01-instance-selection-qualification.json",
+      "accepted_attempt": 1
     },
     {
       "id": "1-058",
       "legacy_task_id": "M0.55.r04",
       "title": "Reentrant SDK callback.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0-55-r04-reentrant-sdk-qualification.json",
+      "accepted_attempt": 2
     },
     {
       "id": "1-059",
       "legacy_task_id": "M0.56.r01",
       "title": "Promise embedded app entrypoint.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0-56-r01-promise-embed-qualification.json",
+      "accepted_attempt": 1
     },
     {
       "id": "1-060",
@@ -832,8 +835,9 @@
       "id": "1-062",
       "legacy_task_id": "M0.59.r01",
       "title": "Goal completion public status/instructions.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0-59-r01-goal-complete-qualification.json",
+      "accepted_attempt": 1
     },
     {
       "id": "1-063",
@@ -987,36 +991,40 @@
       "id": "1-080",
       "legacy_task_id": "M0.55.r02",
       "title": "Scope isolation/cache key.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0-55-r02-instance-cache-qualification.json",
+      "accepted_attempt": 1
     },
     {
       "id": "1-081",
       "legacy_task_id": "M0.55.r03",
       "title": "Reload/dispose/finalizers.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0-55-r03-instance-finalizers-qualification.json",
+      "accepted_attempt": 1
     },
     {
       "id": "1-082",
       "legacy_task_id": "M0.55.r05",
       "title": "Durable storage read/write/restart.",
-      "status": "pending",
+      "status": "in_progress",
       "qualification": null
     },
     {
       "id": "1-083",
       "legacy_task_id": "M0.55.r06",
       "title": "RPC calls and cleanup.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0-55-r06-instance-rpc-cleanup-qualification.json",
+      "accepted_attempt": 1
     },
     {
       "id": "1-084",
       "legacy_task_id": "M0.56.r02",
       "title": "Effect embedded app entrypoint.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0-56-r02-effect-embed-qualification.json",
+      "accepted_attempt": 1
     },
     {
       "id": "1-085",
@@ -1071,7 +1079,7 @@
       "id": "1-092",
       "legacy_task_id": "M0.59.r02",
       "title": "Sandbox-blocked public status.",
-      "status": "pending",
+      "status": "in_progress",
       "qualification": null
     },
     {
@@ -1180,7 +1188,7 @@
       "id": "1-107",
       "legacy_task_id": "M0.56.r04",
       "title": "Record unsupported runtime limits and reconcile.",
-      "status": "pending",
+      "status": "in_progress",
       "qualification": null
     },
     {
@@ -1653,19 +1661,19 @@
       "qualification": null
     }
   ],
-  "completed": 155,
+  "completed": 163,
   "total": 174,
-  "current_story": "1-057",
+  "current_story": "1-082",
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-26T20:27:38.440470+00:00",
+  "updated_at": "2026-11-26T20:35:48.169493+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": null,
-  "next_atomic_reason": "Instance setup and selection.",
-  "current_atomic": "M0.55.r01",
+  "next_atomic_reason": "Durable storage read/write/restart.",
+  "current_atomic": "M0.55.r05",
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1684,7 +1692,7 @@
     ]
   },
   "current_phase": "in_progress",
-  "current_attempt": null,
+  "current_attempt": 1,
   "blockers": [],
   "platform_rollout": {
     "decision_date": "2026-11-20",
@@ -1753,140 +1761,83 @@
     "availability_qualification": "specs/rust-m0r4-platform-availability-qualification.json"
   },
   "linux_arm64_checkpoint": {
-    "accepted": 155,
+    "accepted": 163,
     "total": 174,
-    "open": 19,
+    "open": 11,
     "rootStories": [
-      "1-057",
-      "1-058",
-      "1-059",
-      "1-062"
+      "1-082",
+      "1-092",
+      "1-107"
     ],
     "dependentStories": [
-      {
-        "story": "1-080",
-        "task": "M0.55.r02",
-        "rootStories": [
-          "1-057"
-        ]
-      },
-      {
-        "story": "1-081",
-        "task": "M0.55.r03",
-        "rootStories": [
-          "1-057"
-        ]
-      },
-      {
-        "story": "1-082",
-        "task": "M0.55.r05",
-        "rootStories": [
-          "1-057"
-        ]
-      },
-      {
-        "story": "1-083",
-        "task": "M0.55.r06",
-        "rootStories": [
-          "1-057"
-        ]
-      },
-      {
-        "story": "1-084",
-        "task": "M0.56.r02",
-        "rootStories": [
-          "1-059"
-        ]
-      },
-      {
-        "story": "1-092",
-        "task": "M0.59.r02",
-        "rootStories": [
-          "1-062"
-        ]
-      },
-      {
-        "story": "1-107",
-        "task": "M0.56.r04",
-        "rootStories": [
-          "1-059"
-        ]
-      },
       {
         "story": "1-109",
         "task": "M0.59.r03",
         "rootStories": [
-          "1-062"
+          "1-092"
         ]
       },
       {
         "story": "1-168",
         "task": "M0.64.r01",
         "rootStories": [
-          "1-057",
-          "1-058",
-          "1-059",
-          "1-062"
+          "1-082",
+          "1-092",
+          "1-107"
         ]
       },
       {
         "story": "1-169",
         "task": "M0.64.r02",
         "rootStories": [
-          "1-057",
-          "1-058",
-          "1-059",
-          "1-062"
+          "1-082",
+          "1-092",
+          "1-107"
         ]
       },
       {
         "story": "1-170",
         "task": "M0.64.r03",
         "rootStories": [
-          "1-057",
-          "1-058",
-          "1-059",
-          "1-062"
+          "1-082",
+          "1-092",
+          "1-107"
         ]
       },
       {
         "story": "1-171",
         "task": "M0.65.r01",
         "rootStories": [
-          "1-057",
-          "1-058",
-          "1-059",
-          "1-062"
+          "1-082",
+          "1-092",
+          "1-107"
         ]
       },
       {
         "story": "1-172",
         "task": "M0.65.r02",
         "rootStories": [
-          "1-057",
-          "1-058",
-          "1-059",
-          "1-062"
+          "1-082",
+          "1-092",
+          "1-107"
         ]
       },
       {
         "story": "1-173",
         "task": "M0.65.r03",
         "rootStories": [
-          "1-057",
-          "1-058",
-          "1-059",
-          "1-062"
+          "1-082",
+          "1-092",
+          "1-107"
         ]
       },
       {
         "story": "1-174",
         "task": "M0.65.r04",
         "rootStories": [
-          "1-057",
-          "1-058",
-          "1-059",
-          "1-062"
+          "1-082",
+          "1-092",
+          "1-107"
         ]
       }
     ],

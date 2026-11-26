@@ -1,0 +1,104 @@
+{
+  "story": "1-081",
+  "task": "M0.55.r03",
+  "attempt": 1,
+  "title": "Reload/dispose/finalizers.",
+  "status": "accepted",
+  "baseline": {
+    "release": "2.3.2",
+    "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "linux-arm64"
+  },
+  "decision": "Reload/dispose/finalizers.",
+  "evidence": {
+    "sdk": {
+      "receipt": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/run1.json",
+        "bytes": 3350,
+        "sha256": "3eadbc270a452a1505da223468594498affafa2c0217e182c38df05271909ee1"
+      },
+      "log": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/run1.log.gz",
+        "bytes": 1204,
+        "sha256": "285beb464459caa1b4a3645a645f2cc79b50b5c70ca89d991c802068ad681024"
+      }
+    },
+    "cancellation": {
+      "receipt": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/lifecycle1.json",
+        "bytes": 1017,
+        "sha256": "d8f521ff50397e48392db22bb93ffb42439adce7416ee51f620ca70c3130b648"
+      },
+      "log": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/lifecycle1.log.gz",
+        "bytes": 353,
+        "sha256": "b4a4820b6f3f14dee8a916012da5b66f9bf299f2af359dd300d87548e5127741"
+      }
+    }
+  },
+  "observed": {
+    "cases": [
+      {
+        "pointer": "/passingTitles/0",
+        "test": "Promise instances are lazy, share by key and Location, and stay isolated between hosts"
+      },
+      {
+        "pointer": "/passingTitles/4",
+        "test": "Promise instances reconstruct callbacks for persisted Sessions only on a cold prompt"
+      },
+      {
+        "pointer": "/passingTitles/6",
+        "test": "reconstructs configured instances before automatic recovery executes tools"
+      },
+      {
+        "pointer": "/passingTitles/7",
+        "test": "qualifies application keys by workspace and reselects a moved Session"
+      },
+      {
+        "pointer": "/passingTitles/8",
+        "test": "configures instances from services provided to the SDK layer"
+      }
+    ],
+    "cancelledConstruction": [
+      "a cancelled borrower cannot strand a later failed instance construction"
+    ],
+    "observations": [
+      "Closing both hosts released all recorded successful setups.",
+      "Cold reopen restored configured Session callbacks. A moved Session selected its current workspace key.",
+      "After borrower cancellation followed by construction failure the first acquisition was released; retry acquired a fresh instance and closing the host released it."
+    ]
+  },
+  "sourceContracts": [
+    {
+      "path": "packages/sdk/test/instances-lifecycle.test.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "34127ce737a049d7a870193f2e74630ad4523691301d965cff028938eb279c91",
+      "symbol": "a cancelled borrower cannot strand a later failed instance construction"
+    },
+    {
+      "path": "packages/sdk/test/instances.test.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "09b183537b74734bb80917dbe79ed9661337dd1a9e346137e29b8d5274d172ea",
+      "symbol": "Promise instances reconstruct callbacks for persisted Sessions only on a cold prompt"
+    }
+  ],
+  "scope": "Instance reconstruction after reopen, reselection and scoped resource finalization; no implicit hot-reload API is assumed.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-embedded-goal.md",
+    "bytes": 4532,
+    "sha256": "0bf0d5f4c4d68ffdc6a04f939b1ad0959a82874f8e33d00a22c94e9aae905e74"
+  },
+  "accepted_at": "2026-11-26T20:35:47.731094+00:00",
+  "verification": {
+    "review": "GO. Independent review of the pinned sources, exact passing test cases, scope and stored results.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-m0r5-plugin-reconciliation/canonical3.log.gz",
+      "sha256": "bcc0f368940d70f6c9bbde55930b1284739cdaba2f5064e018a8c614fe169faf",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}

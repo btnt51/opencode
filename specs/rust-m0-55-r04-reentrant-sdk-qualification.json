@@ -1,0 +1,64 @@
+{
+  "story": "1-058",
+  "task": "M0.55.r04",
+  "attempt": 2,
+  "title": "Reentrant SDK callback.",
+  "status": "accepted",
+  "baseline": {
+    "release": "2.3.2",
+    "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "linux-arm64"
+  },
+  "decision": "Reentrant SDK callback.",
+  "evidence": {
+    "receipt": {
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/reentrant2.json",
+      "bytes": 1597,
+      "sha256": "484794d1a17e022a918e8a6fb1057a619b167539a738aae5f773575e639db867"
+    },
+    "log": {
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/reentrant2.log.gz",
+      "bytes": 373,
+      "sha256": "73e4a16160f9e783699660183a39ab958cb52698edd4bb5f066f4ad2a6c07066"
+    },
+    "testFixture": {
+      "path": "rust/e2e/tests/embedded-instance-v232/reentrant.test.ts",
+      "bytes": 3305,
+      "sha256": "c6c1b24e3ae7ada9c921996b91d0a1773cf913561c49550b2e697f36de3f58ba"
+    }
+  },
+  "observed": {
+    "test": "embedded instance RPC reentrancy > a plugin RPC handler can make a nested SDK call while its outer call is pending",
+    "input": "hi",
+    "pendingBeforeRelease": true,
+    "nestedOperation": "sessions.get",
+    "output": "hi:Instance fixture"
+  },
+  "sourceContracts": [
+    {
+      "path": "packages/plugin/src/promise/rpc.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "595a6f10aed304f0474efd62062e34f081f685d5b56ec8dba7266cfd062bfb85",
+      "symbol": "RpcDomain"
+    }
+  ],
+  "scope": "Test-owned barrier held the outer typed RPC; a registered instance handler re-entered the same real embedded host and completed.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-embedded-goal.md",
+    "bytes": 4532,
+    "sha256": "0bf0d5f4c4d68ffdc6a04f939b1ad0959a82874f8e33d00a22c94e9aae905e74"
+  },
+  "accepted_at": "2026-11-26T20:35:47.728636+00:00",
+  "verification": {
+    "review": "GO. Independent review of the pinned sources, exact passing test cases, scope and stored results.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-m0r5-plugin-reconciliation/canonical3.log.gz",
+      "sha256": "bcc0f368940d70f6c9bbde55930b1284739cdaba2f5064e018a8c614fe169faf",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "story": "1-080",
+  "task": "M0.55.r02",
+  "attempt": 1,
+  "title": "Scope isolation/cache key.",
+  "status": "accepted",
+  "baseline": {
+    "release": "2.3.2",
+    "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "linux-arm64"
+  },
+  "decision": "Scope isolation/cache key.",
+  "evidence": {
+    "receipt": {
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/run1.json",
+      "bytes": 3350,
+      "sha256": "3eadbc270a452a1505da223468594498affafa2c0217e182c38df05271909ee1"
+    },
+    "log": {
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/run1.log.gz",
+      "bytes": 1204,
+      "sha256": "285beb464459caa1b4a3645a645f2cc79b50b5c70ca89d991c802068ad681024"
+    }
+  },
+  "observed": {
+    "cases": [
+      {
+        "pointer": "/passingTitles/0",
+        "test": "Promise instances are lazy, share by key and Location, and stay isolated between hosts"
+      },
+      {
+        "pointer": "/passingTitles/7",
+        "test": "qualifies application keys by workspace and reselects a moved Session"
+      }
+    ],
+    "observations": [
+      "Same application key and Location reuse the setup; different key, directory, workspace or host selects the corresponding instance.",
+      "Five concurrently admitted prompts observe the expected instance-specific transformed payload in the public inbox; moving a Session reselects it."
+    ]
+  },
+  "sourceContracts": [
+    {
+      "path": "packages/sdk/test/instances.test.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "09b183537b74734bb80917dbe79ed9661337dd1a9e346137e29b8d5274d172ea",
+      "symbol": "Promise instances are lazy, share by key and Location, and stay isolated between hosts"
+    },
+    {
+      "path": "packages/sdk/test/instances-effect.test.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "24c51afcdb8adb630b69df7a696632a8380c4347069aef4d00279e877ae6ed75",
+      "symbol": "qualifies application keys by workspace and reselects a moved Session"
+    }
+  ],
+  "scope": "Public instance setup behavior and effective routing; there is no need to expose the internal cache key representation.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-embedded-goal.md",
+    "bytes": 4532,
+    "sha256": "0bf0d5f4c4d68ffdc6a04f939b1ad0959a82874f8e33d00a22c94e9aae905e74"
+  },
+  "accepted_at": "2026-11-26T20:35:47.729900+00:00",
+  "verification": {
+    "review": "GO. Independent review of the pinned sources, exact passing test cases, scope and stored results.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-m0r5-plugin-reconciliation/canonical3.log.gz",
+      "sha256": "bcc0f368940d70f6c9bbde55930b1284739cdaba2f5064e018a8c614fe169faf",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}

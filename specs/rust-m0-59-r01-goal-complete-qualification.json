@@ -1,0 +1,96 @@
+{
+  "story": "1-062",
+  "task": "M0.59.r01",
+  "attempt": 1,
+  "title": "Goal completion public status/instructions.",
+  "status": "accepted",
+  "baseline": {
+    "release": "2.3.2",
+    "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "linux-arm64"
+  },
+  "decision": "Goal completion public status/instructions.",
+  "evidence": {
+    "stockCore": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/current-stock-v232/core-run.json",
+      "bytes": 76147,
+      "sha256": "6c97ae6d564daf2e20bcc383cf840607bae12e5e3b16185667495ddedacb9731"
+    },
+    "log": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/current-stock-v232/core.log.gz",
+      "bytes": 16844,
+      "sha256": "882aac187d4c2d0d5a0880c3a1989f2eaceb38f64e7df17c81b89c22063f6cb9"
+    }
+  },
+  "observed": {
+    "integrated": [
+      {
+        "pointer": "/testResults/6",
+        "test": "goal plugin > keeps working in one execution until the reviewer finds the goal met"
+      }
+    ],
+    "registeredRPC": [
+      {
+        "pointer": "/testResults/5",
+        "test": "goal plugin waiting > serves the goal over RPC and publishes every change"
+      }
+    ],
+    "goal": {
+      "objective": "Make the test suite pass",
+      "status": "complete",
+      "reason": "All 12 tests pass.",
+      "rounds": 1
+    },
+    "reviewCount": 2,
+    "instructions": [
+      "Goal: Make the test suite pass",
+      "<untrusted_objective>",
+      "The parser test still fails.\nNext step: Fix the date parser."
+    ]
+  },
+  "sourceContracts": [
+    {
+      "path": "packages/core/test/plugin/goal.test.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "bad179fbf890c61330f95fd5ded45d573bc660b5229ee9f52334b489afd28418",
+      "symbol": "keeps working in one execution until the reviewer finds the goal met"
+    },
+    {
+      "path": "packages/core/test/plugin/goal-watchdog.test.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "aedf742fa7e2370e1ad3fcda221b76828d5fea57c72204e1c8291d2a838b7cc5",
+      "symbol": "serves the goal over RPC and publishes every change"
+    },
+    {
+      "path": "packages/core/src/plugin/goal.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "dbe72ffbaa0bdcc1548ea1858312a44cfebdf4a083f90598555dfea5756d98ef",
+      "symbol": "Goal.Definition.get and persisted session key"
+    },
+    {
+      "path": "packages/schema/src/goal.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "b2887dc1169f1f16b7b883d9e2a12513c493ae6830dd21ca3aa229c6c0453d37",
+      "symbol": "Goal.State, Goal.Definition"
+    }
+  ],
+  "scope": "The integrated command runs through the real goal plugin with a scripted model and reads persisted Goal.State. The registered RPC handler and its changed event are checked in a separate controlled test.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-embedded-goal.md",
+    "bytes": 4532,
+    "sha256": "0bf0d5f4c4d68ffdc6a04f939b1ad0959a82874f8e33d00a22c94e9aae905e74"
+  },
+  "accepted_at": "2026-11-26T20:31:26.765367+00:00",
+  "verification": {
+    "review": "GO. Independent review of the pinned sources, exact passing test cases, scope and stored results.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-m0r5-plugin-reconciliation/canonical3.log.gz",
+      "sha256": "bcc0f368940d70f6c9bbde55930b1284739cdaba2f5064e018a8c614fe169faf",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "story": "1-083",
+  "task": "M0.55.r06",
+  "attempt": 1,
+  "title": "RPC calls and cleanup.",
+  "status": "accepted",
+  "baseline": {
+    "release": "2.3.2",
+    "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "linux-arm64"
+  },
+  "decision": "RPC calls and cleanup.",
+  "evidence": {
+    "publicPair": {
+      "receipt": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/storage-rpc1.json",
+        "bytes": 1679,
+        "sha256": "905847bf65bb12300642ba8cfd437e387469077890e58421ce7aa99718b2806f"
+      },
+      "log": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/storage-rpc1.log.gz",
+        "bytes": 410,
+        "sha256": "0864e139f96fe2a7c3c635b395f3d34e60d24564ee47996cd5c1f4f81c571968"
+      },
+      "testFixture": {
+        "path": "rust/e2e/tests/embedded-instance-v232/lifecycle.test.ts",
+        "bytes": 7237,
+        "sha256": "921f5d3e976ac699895015835d92f983ea09f7cef83beb04f2667c0af9b15284"
+      }
+    },
+    "hostCleanup": {
+      "receipt": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/run1.json",
+        "bytes": 3350,
+        "sha256": "3eadbc270a452a1505da223468594498affafa2c0217e182c38df05271909ee1"
+      },
+      "log": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/run1.log.gz",
+        "bytes": 1204,
+        "sha256": "285beb464459caa1b4a3645a645f2cc79b50b5c70ca89d991c802068ad681024"
+      }
+    }
+  },
+  "observed": {
+    "test": "embedded instance lifecycle > RPC registrations are isolated and become unavailable when disposed",
+    "before": [
+      "A:hi",
+      "B:hi"
+    ],
+    "afterDisposeA": [
+      "rpc.unavailable",
+      "B:hi"
+    ],
+    "afterDisposeB": "rpc.unavailable",
+    "automaticCleanup": [
+      {
+        "pointer": "/passingTitles/0",
+        "test": "Promise instances are lazy, share by key and Location, and stay isolated between hosts"
+      }
+    ]
+  },
+  "sourceContracts": [
+    {
+      "path": "packages/plugin/src/promise/registration.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "5f2a1b93fdd45ffbdcf2b1a5124af17e1373549b92d3c792a50f224b21b7b5d7",
+      "symbol": "Registration.dispose"
+    }
+  ],
+  "scope": "Disposal of actual plugin RPC registrations is observed explicitly. Whole-host shutdown cleanup is evidenced separately by the unchanged instance test.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-embedded-goal.md",
+    "bytes": 4532,
+    "sha256": "0bf0d5f4c4d68ffdc6a04f939b1ad0959a82874f8e33d00a22c94e9aae905e74"
+  },
+  "accepted_at": "2026-11-26T20:35:47.732275+00:00",
+  "verification": {
+    "review": "GO. Independent review of the pinned sources, exact passing test cases, scope and stored results.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-m0r5-plugin-reconciliation/canonical3.log.gz",
+      "sha256": "bcc0f368940d70f6c9bbde55930b1284739cdaba2f5064e018a8c614fe169faf",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}
