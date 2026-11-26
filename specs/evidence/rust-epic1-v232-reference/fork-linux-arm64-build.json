@@ -1,0 +1,60 @@
+{
+  "sourceRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "release": "2.3.2",
+  "platform": "linux-arm64-gnu",
+  "bun": "1.4.4",
+  "binary": {
+    "path": "rust/target/opencode-232-fork-build/cli-linux-arm64/bin/opencode",
+    "bytes": 255052792,
+    "sha256": "8159e6451418756ca0bbed88fc6e3451e49df4cf8f8d949588c3bdaff07d6c79"
+  },
+  "build": {
+    "package": "packages/cli",
+    "arguments": [
+      "bun",
+      "run",
+      "build",
+      "--single",
+      "--skip-install",
+      "--outdir=<fresh-output>"
+    ],
+    "environment": {
+      "OPENCODE_CHANNEL": "latest",
+      "OPENCODE_VERSION": "2.3.2",
+      "OPENCODE_TARGET": "linux-arm64"
+    },
+    "includesWebUI": true,
+    "exitCode": 0
+  },
+  "smoke": {
+    "--version": {
+      "exitCode": 0,
+      "bytes": 16,
+      "outputSHA256": "73b6f57b87a71d8fcf1b5dab5bd4527e736bb3d014653aa7e8ec96d15497467d",
+      "output": "opencode v2.3.2"
+    },
+    "--help": {
+      "exitCode": 0,
+      "bytes": 2323,
+      "outputSHA256": "be45a575f0ec674c7136bc42695afc5e5566de13d6d8eddc77e1e73b83b45fad"
+    },
+    "serve --help": {
+      "exitCode": 0,
+      "bytes": 1010,
+      "outputSHA256": "d96a692cc439c68c375bc580c56ba2cce9ab90f5d905ac94c5179272bc7c324b"
+    }
+  },
+  "serverSmoke": {
+    "infoHTTP": 200,
+    "htmlHTTP": 200,
+    "htmlBytes": 9156,
+    "assetHTTP": 200,
+    "assetMIME": "text/javascript",
+    "assetBytes": 1028130,
+    "assetSHA256": "d673f6296c1081e622a7f89cdf123a09b2fdf94abae495d2f79a8de3928f2415",
+    "network": "private loopback",
+    "version": "2.3.2",
+    "reaped": true,
+    "temporaryProfileRemoved": true
+  }
+}
