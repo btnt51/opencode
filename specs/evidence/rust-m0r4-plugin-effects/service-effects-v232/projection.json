@@ -1,0 +1,146 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 15,
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/service-effects-v232/binding15.json",
+    "bytes": 2616,
+    "sha256": "412077d1595740ac41dd385f5f2bfed0bbeced5fa32959ed3aedb67be2eac672"
+  },
+  "bun": {
+    "path": "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "bytes": 107339768,
+    "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/generate.test.ts",
+        "bytes": 30376,
+        "sha256": "33fc2e1111fc3c058d8fdf36c5cdc507824d4ce04bf1577a451e17bce9fead7d"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/generate.test.ts",
+        "--test-name-pattern",
+        "loads\\ dynamic\\ AI\\ SDK\\ models|generates\\ images\\ through\\ the\\ model's\\ image\\ entrypoint\\ with\\ the\\ provider\\ key|sends\\ keyless\\ local\\ decisions\\ without\\ auth,\\ with\\ images\\ at\\ the\\ body\\ root"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-gr0stftb",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 3.294,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/service-effects-v232/runtime-attempt15-gate1.log",
+        "bytes": 670,
+        "sha256": "451bde3e55a75f6068acf8dcfd4d75da9a61f6ae832b6b406eeff2c4fb922c00"
+      },
+      "asserted": [
+        "Generate.text returns controlled model output. Actual Generate service issues controlled provider requests for image and decisions; no live provider credentials."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/permission.test.ts",
+        "bytes": 34046,
+        "sha256": "354e45661fcb8839bd0e6880bbf457bfa0d3352fe97332b88e8a413c636d380c"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/permission.test.ts",
+        "--test-name-pattern",
+        "returns\\ the\\ evaluated\\ effect\\ and\\ only\\ queues\\ prompts|resolves\\ an\\ asked\\ permission\\ once|rejects\\ sibling\\ requests\\ in\\ the\\ same\\ step\\ and\\ leaves\\ another\\ step"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-4fz_6ocb",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.535,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/service-effects-v232/runtime-attempt15-gate2.log",
+        "bytes": 642,
+        "sha256": "62846939ecb73d042afc67992f4013e542f011ecdf14c0e891387df5e84873b9"
+      },
+      "asserted": [
+        "Real permission service queues prompts, consumes a reply once and preserves unrelated pending requests."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/session-generate.test.ts",
+        "bytes": 19491,
+        "sha256": "9d3f72d428f7334c994911706ab291f42b0e42bcd3d9c08289488d85585dcb72"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/session-generate.test.ts",
+        "--test-name-pattern",
+        "regenerates\\ a\\ failed\\ partial\\ answer\\ without\\ mutating\\ Session\\ history"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-cuez7_o4",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 6.489,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/service-effects-v232/runtime-attempt15-gate3.log",
+        "bytes": 534,
+        "sha256": "a6abe680406ed14a8d1cffbffb0a159bf9615f08bf004f18708958d0f3640501"
+      },
+      "asserted": [
+        "Real Session generation readback with unchanged history and controlled model."
+      ]
+    }
+  ],
+  "result": "passed"
+}

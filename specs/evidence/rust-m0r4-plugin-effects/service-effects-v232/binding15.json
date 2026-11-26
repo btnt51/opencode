@@ -1,0 +1,76 @@
+{
+  "story": "1-039",
+  "task": "M0.53.r04",
+  "attempt": 15,
+  "gates": [
+    {
+      "file": "generate.test.ts",
+      "selector": "loads\\ dynamic\\ AI\\ SDK\\ models|generates\\ images\\ through\\ the\\ model's\\ image\\ entrypoint\\ with\\ the\\ provider\\ key|sends\\ keyless\\ local\\ decisions\\ without\\ auth,\\ with\\ images\\ at\\ the\\ body\\ root",
+      "passed": 3,
+      "requirements": [
+        "PE02",
+        "PE03"
+      ],
+      "asserted": [
+        "Generate.text returns controlled model output. Actual Generate service issues controlled provider requests for image and decisions; no live provider credentials."
+      ]
+    },
+    {
+      "file": "permission.test.ts",
+      "selector": "returns\\ the\\ evaluated\\ effect\\ and\\ only\\ queues\\ prompts|resolves\\ an\\ asked\\ permission\\ once|rejects\\ sibling\\ requests\\ in\\ the\\ same\\ step\\ and\\ leaves\\ another\\ step",
+      "passed": 3,
+      "requirements": [
+        "PE02",
+        "PE03"
+      ],
+      "asserted": [
+        "Real permission service queues prompts, consumes a reply once and preserves unrelated pending requests."
+      ]
+    },
+    {
+      "file": "session-generate.test.ts",
+      "selector": "regenerates\\ a\\ failed\\ partial\\ answer\\ without\\ mutating\\ Session\\ history",
+      "passed": 1,
+      "requirements": [
+        "PE02",
+        "PE03"
+      ],
+      "asserted": [
+        "Real Session generation readback with unchanged history and controlled model."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "bun.lock",
+      "bytes": 596680,
+      "sha256": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    {
+      "path": "packages/core/package.json",
+      "bytes": 5001,
+      "sha256": "9396979687163957e58c80e37f21f0e500ae3723dc4ad615a07e353478489ee5"
+    },
+    {
+      "path": "packages/core/script/test.ts",
+      "bytes": 1862,
+      "sha256": "86a40f66ab64232d0ea5784125ea5d44bb0776f601bd68cb066f0978c717661c"
+    },
+    {
+      "path": "packages/core/test/generate.test.ts",
+      "bytes": 30376,
+      "sha256": "33fc2e1111fc3c058d8fdf36c5cdc507824d4ce04bf1577a451e17bce9fead7d"
+    },
+    {
+      "path": "packages/core/test/permission.test.ts",
+      "bytes": 34046,
+      "sha256": "354e45661fcb8839bd0e6880bbf457bfa0d3352fe97332b88e8a413c636d380c"
+    },
+    {
+      "path": "packages/core/test/session-generate.test.ts",
+      "bytes": 19491,
+      "sha256": "9d3f72d428f7334c994911706ab291f42b0e42bcd3d9c08289488d85585dcb72"
+    }
+  ],
+  "launcher": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/launcher.py"
+}

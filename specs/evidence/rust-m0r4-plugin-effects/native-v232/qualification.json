@@ -1,0 +1,91 @@
+{
+  "story": "1-039",
+  "task": "M0.53.r04",
+  "attempt": 20,
+  "status": "verified-scope",
+  "version": "2.3.2",
+  "platform": "linux-arm64",
+  "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "publishedRevision": "c0ad18b402eb2827fc1ee71c171b1177b3fc02d1",
+  "runs": [
+    {
+      "profile": "fork",
+      "receipt": "specs/evidence/rust-m0r4-plugin-effects/native-v232/fork20.json.gz",
+      "sha256": "7f1d14936d54512f53642e9df3dd9b02b8a54120ca1e760bc32cbd768d83d4fa",
+      "cliSHA256": "8159e6451418756ca0bbed88fc6e3451e49df4cf8f8d949588c3bdaff07d6c79",
+      "terminal": {
+        "cols": 80,
+        "cursor": {
+          "x": 0,
+          "y": 1
+        },
+        "cwd": "[owned-root]/project",
+        "foregroundProcessPresent": true,
+        "markerObserved": true,
+        "ptyID": "pty_persistent_603843801349776",
+        "rows": 24,
+        "title": "PE12 terminal"
+      },
+      "checks": {
+        "boot1_plugins_active": "pass",
+        "boot1_storage_isolated_and_scannable": "pass",
+        "boot2_persistence": "pass",
+        "boot3_removal_and_scope": "pass",
+        "native_daemon_shutdown": "pass",
+        "native_terminal_read_and_delete": "pass",
+        "plugin_a_remove": "pass",
+        "three_boots": "pass"
+      },
+      "serverProcesses": 3,
+      "reapedBeforeNextBoot": true,
+      "shutdownSignal": "SIGTERM",
+      "serverExitCodes": {
+        "boot1": 143,
+        "boot2": 143,
+        "boot3": 143
+      }
+    },
+    {
+      "profile": "published",
+      "receipt": "specs/evidence/rust-m0r4-plugin-effects/native-v232/published20.json.gz",
+      "sha256": "ba3e4019a79fe17720a96fc89957bb39f8486d1fa939436c884362b0fb382594",
+      "cliSHA256": "fc1ad8f2dffed8494e31265837f78d1e6ce5200f5c1c50e953cd9b63e607efdb",
+      "terminal": {
+        "cols": 80,
+        "cursor": {
+          "x": 0,
+          "y": 1
+        },
+        "cwd": "[owned-root]/project",
+        "foregroundProcessPresent": true,
+        "markerObserved": true,
+        "ptyID": "pty_persistent_41192546092993",
+        "rows": 24,
+        "title": "PE12 terminal"
+      },
+      "checks": {
+        "boot1_plugins_active": "pass",
+        "boot1_storage_isolated_and_scannable": "pass",
+        "boot2_persistence": "pass",
+        "boot3_removal_and_scope": "pass",
+        "native_daemon_shutdown": "pass",
+        "native_terminal_read_and_delete": "pass",
+        "plugin_a_remove": "pass",
+        "three_boots": "pass"
+      },
+      "serverProcesses": 3,
+      "reapedBeforeNextBoot": true,
+      "shutdownSignal": "SIGTERM",
+      "serverExitCodes": {
+        "boot1": 143,
+        "boot2": 143,
+        "boot3": 143
+      }
+    }
+  ],
+  "scope": [
+    "Unchanged fixture bytes loaded by both packaged binaries. Each independent server profile was reopened twice. Two plugin namespaces used the same storage key; replacement, scans, persistence, removal and surviving sibling data were asserted.",
+    "A shell in an owned native session printed a literal marker. After a real controlling WebSocket attachment, the plugin read the selected screen, dimensions and cursor. Removal yielded null and daemon shutdown returned HTTP 204."
+  ],
+  "reviewCorrection": "First boot previously overlapped the second. Both profiles were replayed with exit and reap checks before each subsequent launch."
+}
