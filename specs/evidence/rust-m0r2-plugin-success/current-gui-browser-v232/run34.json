@@ -1,0 +1,75 @@
+{
+  "story": "1-037",
+  "scope": "Browser fixture using real GUI plugin host and controlled host services; system Chromium, no desktop Electron process.",
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && exec \"$@\"",
+    "component-fixture",
+    "/home/btnt51/.local/bin/node",
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/app/node_modules/@playwright/test/cli.js",
+    "test",
+    "--config",
+    "/tmp/oc-pw-component-33rd29kn/playwright.config.cjs",
+    "plugin-host.spec.ts",
+    "--max-failures=1"
+  ],
+  "config": {
+    "testDir": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/app/component-tests",
+    "outputDir": "/tmp/oc-pw-component-33rd29kn/results",
+    "timeout": 60000,
+    "retries": 0,
+    "workers": 2,
+    "reporter": "line",
+    "webServer": {
+      "command": "bun run --cwd /home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/stories dev --port 6006 --strictPort",
+      "url": "http://127.0.0.1:6006",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    },
+    "use": {
+      "baseURL": "http://127.0.0.1:6006",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "headless": true,
+      "launchOptions": {
+        "executablePath": "/usr/bin/chromium"
+      }
+    }
+  },
+  "returncode": 0,
+  "rootRemoved": true,
+  "seconds": 452.34,
+  "sources": [
+    {
+      "path": "packages/app/component-tests/plugin-host.spec.ts",
+      "sha256": "0cb25751d3f3a80fdc8a4d377792598f683dcea5a221d8aa602000944547ec0e"
+    },
+    {
+      "path": "packages/app/component-tests/plugin-host.fixture.tsx",
+      "sha256": "3dff8def80b7180709c56f26ccee9684ecc2c9da533547d6b2e47e9c5f44b11b"
+    },
+    {
+      "path": "packages/stories/playwright/story.ts",
+      "sha256": "33b5b6a5f6b669f96a105538d26089e7f9fb727ec6b17421d35a96d914d6f2fb"
+    },
+    {
+      "path": "packages/stories/playwright/config.ts",
+      "sha256": "af3295c2fdd4663e1f19ffc4c53cf2f1a05960c7db11e5001c0419bb0d2dd4db"
+    }
+  ]
+}

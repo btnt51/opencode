@@ -12,7 +12,8 @@ ROOT = HERE.parents[3]
 REV = 'ec718a9f9ea590753fd6c88721eff165a9c8a7b7'
 
 def load(relative):
-    return json.loads((BASE / relative).read_text())
+    file = BASE / relative
+    return json.loads(gzip.decompress(file.read_bytes()) if relative.endswith('.gz') else file.read_text())
 
 def source(relative):
     return subprocess.check_output(['git', '-C', str(ROOT), 'show', REV + ':' + relative], text=True)
@@ -55,7 +56,7 @@ storage_runtime = load('storage-worktree-v232/runtime26/result.json')
 sse_runtime = load('sdk-tui-success-v232/loaded-run24/result.json')
 assert storage_runtime['status'] == sse_runtime['status'] == 'passed'
 stock_core = load('current-stock-v232/core-run.json')
-domain_runtime = load('domain-v232/runtime34/result.json')
+domain_runtime = load('domain-v232/runtime36/result.json')
 assert domain_runtime['status'] == 'passed'
 domain_test = ROOT / 'rust/e2e/tests/plugin-domain-success/domain.test.ts'
 domain_text = domain_test.read_text()
@@ -70,9 +71,75 @@ for line, content in enumerate(domain_text.splitlines(), 1):
             domain_witnesses.setdefault(facade + '.' + member, []).append(line)
 data_index = load('tui-data-v232/method-index.json')
 data_witnesses = {'tui.data.' + row['dataMethod']: (i, row) for i, row in enumerate(data_index['rows'])}
+gui_run = load('gui-client-v232/run38.json.gz')
+assert gui_run['status'] == 'passed' and gui_run['exitCode'] == 0 and gui_run['rootRemoved'] and not gui_run['pageErrors']
+assert gui_run['fixture']['mounted'] and gui_run['fixture']['cleaned'] and not gui_run['fixture']['errors'] and not gui_run['fixture']['escaped']
+gui_http = {}
+for index, request in enumerate(gui_run['fixture']['requests']):
+    sdk = request['tag']
+    indexes = [i for i, result in enumerate(gui_run['fixture']['results']) if result['sdkPath'] == sdk]
+    assert len(indexes) == 1
+    gui_http[sdk] = [receipt('gui-client-v232/run38.json.gz', '/fixture/requests/' + str(index)), receipt('gui-client-v232/run38.json.gz', '/fixture/results/' + str(indexes[0]))]
+assert len(gui_http) == 167
+browser_run = load('current-gui-browser-v232/run34.json')
+assert browser_run['returncode'] == 0 and browser_run['rootRemoved']
+browser_text = source('packages/app/component-tests/plugin-host.spec.ts')
+browser_log = gzip.decompress((BASE / 'current-gui-browser-v232/run34.log.gz').read_bytes()).decode()
+assert '39 passed' in browser_log
+stories = list(re.finditer(r'\bstory\(\s*"([^"]+)"', browser_text))
+gui_methods = {}
+for start_line in [142, 266, 346, 383, 705, 1103, 1181]:
+    offset = sum(len(line) for line in browser_text.splitlines(keepends=True)[:start_line - 1])
+    index = max(i for i, match in enumerate(stories) if match.start() <= offset + 10)
+    story = stories[index]
+    segment = browser_text[story.start():stories[index + 1].start() if index + 1 < len(stories) else len(browser_text)]
+    title = story[1]
+    assert title in browser_log
+    for match in re.finditer(r'ctx\.([\w.]+)\(', segment):
+        gui_methods.setdefault('gui.' + match[1], []).append(dict(title=title, line=browser_text[:story.start() + match.start()].count('\n') + 1))
+    if start_line == 266:
+        for match in re.finditer(r'dialogs\.(confirm|alert|select)\(', segment):
+            gui_methods.setdefault('gui.dialogs.' + match[1], []).append(dict(title=title, line=browser_text[:story.start() + match.start()].count('\n') + 1))
+    if start_line == 383:
+        for match in re.finditer(r'createComponent\(ui\.(\w+)', segment):
+            gui_methods.setdefault('gui.ui.' + match[1], []).append(dict(title=title, line=browser_text[:story.start() + match.start()].count('\n') + 1))
+td_run = load('tui-state-v232/runtime39/result.json')
+assert td_run['status'] == 'passed'
+td_text = (ROOT / 'rust/e2e/tests/plugin-tui-state-success/plugin/tui.tsx').read_text()
+td_methods = set(re.findall(r'ctx\.([\w.]+)\(', td_text))
+for domain in ['agent', 'command', 'integration', 'model', 'provider', 'reference', 'skill', 'mcp.server', 'mcp.resource']:
+    td_methods.update('data.location.' + domain + '.' + method for method in ['sync', 'list', 'invalidate'])
+sc_qualification = load('server-session-v232/qualification.json')
+accepted_runs = {}
+for name, relative in [('session41', 'server-session-v232/runtime41/result.json'), ('integration43', 'server-integration-v232/runtime43/result.json'), ('controls43', 'tui-controls-v232/runtime43/result.json')]:
+    accepted_runs[name] = load(relative)
+    assert accepted_runs[name]['status'] == 'passed'
+session_source = ROOT / 'rust/e2e/tests/plugin-server-success/session.test.ts'
+integration_source = ROOT / 'rust/e2e/tests/plugin-integration-success/integration.test.ts'
+controls_source = ROOT / 'rust/e2e/tests/plugin-tui-controls/plugin/tui.tsx'
+for key, file in [('session41', session_source), ('integration43', integration_source)]:
+    assert hashlib.sha256(file.read_bytes()).hexdigest() == accepted_runs[key]['gates'][0]['stagedTest']['sha256']
+integration_methods = set(re.findall(r'(?:ctx|plugin)\.([\w.]+)\(', integration_source.read_text()))
+controls_methods = set(re.findall(r'ctx\.([\w.]+)\(', controls_source.read_text()))
+gw_run = load('gui-window-v232/run43.json.gz')
+assert gw_run['status'] == 'passed' and gw_run['exitCode'] == 0 and gw_run['rootRemoved'] and not gw_run['pageErrors']
+assert gw_run['fixture']['mounted'] and gw_run['fixture']['cleaned'] and not gw_run['fixture']['errors']
+gw_source = ROOT / 'rust/e2e/tests/plugin-gui-window/suite.ts'
+gw_text = gw_source.read_text()
+assert hashlib.sha256(gw_source.read_bytes()).hexdigest() == gw_run['inputHashes'][str(gw_source.relative_to(ROOT))]
+gw_observations = {item['key']: (index, item) for index, item in enumerate(gw_run['fixture']['observations'])}
+gw_methods = {}
+checks = list(re.finditer(r'await check\(\s*"([^"]+)"', gw_text))
+for index, check in enumerate(checks):
+    observation_index, observation = gw_observations[check[1]]
+    assert observation['passed'] and observation['expected'] == observation['actual']
+    segment = gw_text[check.start():checks[index + 1].start() if index + 1 < len(checks) else len(gw_text)]
+    for match in re.finditer(r'ctx\.([\w.]+)\(', segment):
+        gw_methods.setdefault('gui.' + match[1], []).append(dict(key=check[1], observationIndex=observation_index, line=gw_text[:check.start() + match.start()].count('\n') + 1, expected=observation['expected']))
 stock_witnesses = {}
 for facade, prefix in [('effect', 'Effect'), ('promise', 'Promise')]:
     for filename, title, methods in [
+        ('permission-assert', 'plugins assert permissions and receive outcomes as tool errors' if facade == 'effect' else 'plugins assert permissions with plain input', ['permission.assert']),
         ('session-list', 'plugins list sessions with the same pages as Core' if facade == 'effect' else 'plugins list sessions and follow cursors', ['session.list']),
         ('session-compact', 'plugins can admit session compaction', ['session.compact']),
         ('session-instructions', 'plugins can put, list, and remove session instruction entries seen by the next model request', ['session.instructions.entry.put', 'session.instructions.entry.list', 'session.instructions.entry.remove']),
@@ -113,7 +180,7 @@ for method in inventory['contexts']:
     if identity in stock_witnesses:
         row.update(qualification='qualified-at-boundary', mechanism='N-backed', stockPositiveWitnesses=[stock_witnesses[identity]], scope='unchanged stock test directly invokes real host context / Promise adapter with positive assertions')
     if identity in domain_witnesses:
-        row.update(qualification='qualified-at-boundary', mechanism='N-backed', witnesses=[receipt('domain-v232/runtime34/result.json', '/gates/0', title=('Effect' if surface == 'effect' else 'Promise') + ' domain transforms reload and dispose')], sourceTest={'file': str(domain_test.relative_to(ROOT)), 'callLines': domain_witnesses[identity]}, scope='direct facade transform/reload/read with before/after assertions; registration.dispose facet observes reload no longer invoking callback')
+        row.update(qualification='qualified-at-boundary', mechanism='N-backed', witnesses=[receipt('domain-v232/runtime36/result.json', '/gates/0', title=('Effect' if surface == 'effect' else 'Promise') + ' domain transforms reload and dispose')], sourceTest={'file': str(domain_test.relative_to(ROOT)), 'callLines': domain_witnesses[identity]}, scope='direct facade transform/reload/read with before/after assertions; registration.dispose facet observes reload no longer invoking callback; command name/description and skill seed fields read back')
         row['facets'] = ['registration disposal'] if member.endswith('.transform') else []
         if member.startswith('experimental.artifact.'):
             row['scope'] = 'plugin facade transform/reload directly invoked; prompts readback is Artifact.Service.prompts outside plugin Context'
@@ -128,7 +195,32 @@ for method in inventory['contexts']:
         title = 'closing a shown dialog ends it once, whatever closes it afterwards'
         index = next(i for i, result in enumerate(app_run['testResults']) if result == ['pass', title])
         row.update(qualification='shared-behavior-only', mechanism='N-backing-dialog-machine', witnesses=[receipt('current-stock-v232/app-run.json', '/testResults/' + str(index))], sourceTest={'file': 'packages/app/src/runtime/plugin/dialog-machine.test.ts', 'line': 26}, sourceChain=[{'file': 'packages/app/src/runtime/plugin/host.tsx', 'line': 354}, {'file': 'packages/app/src/runtime/plugin/host.tsx', 'line': 378}], scope='positive shared dialog transition/ended-once facet; GUI Context invocation and mounted presentation not executed')
-    row['pendingDomainSuite'] = 'runtime34 joined; additional direct facade gaps remain' if surface in ('promise', 'effect') else None
+    if surface == 'gui' and member.startswith('client.') and row.get('canonicalSdkPath') in gui_http:
+        canonical = row['canonicalSdkPath']
+        row.update(qualification='qualified-at-boundary' if row['sdkPath'] == canonical else 'shared-behavior-only', mechanism='K-forwarding', witnesses=gui_http[canonical], guiExecuted=row['sdkPath'] == canonical, reusableSuccess=True, executionAtExactPath=row['sdkPath'] == canonical, scope='actual mounted GUI renderer plugin HTTP fixture request and result; cleaned; no page errors; aliases reuse GUI canonical same function without separate alias invocation')
+    if identity in gui_methods:
+        row.update(qualification='qualified-at-boundary', mechanism='N-GUI-component-fixture')
+        row['witnesses'] = [receipt('current-gui-browser-v232/run34.json', '/returncode')] + [receipt('current-gui-browser-v232/run34.log.gz', None, passingCaseTitle=title) for title in sorted({item['title'] for item in gui_methods[identity]})]
+        row['sourceTest'] = dict(file='packages/app/component-tests/plugin-host.spec.ts', cases=gui_methods[identity])
+        row['scope'] = 'actual GUI renderer host component story, positive DOM/state assertions; controlled host services; no Electron/platform effect claim'
+        row['guiExecuted'] = True
+    if surface == 'tui' and member in td_methods:
+        row.update(qualification='qualified-at-boundary', mechanism='N-loaded-TUI-state-fixture', witnesses=[receipt('tui-state-v232/runtime39/result.json', '/gates/0')], sourceTest={'file': 'rust/e2e/tests/plugin-tui-state-success/plugin/tui.tsx', 'assertions': 'rust/e2e/tests/plugin-tui-state-success/state.test.ts'}, scope='loaded Plugin.define TUI; finite data/read/invalidation/router/storage assertions and scope; empty and unknown getters qualify exact tested result only')
+    if surface in ('effect', 'promise') and member in sc_qualification['methodsPerFacade']:
+        row.update(qualification='qualified-at-boundary', mechanism='N-session-and-controlled-callbacks', witnesses=[receipt('server-session-v232/runtime41/result.json', '/gates/0', title=('Effect' if surface == 'effect' else 'Promise') + ' session admission and callback results')], sourceTest={'file': str(session_source.relative_to(ROOT))}, scope='real durable pending inbox; credential-free RPC fixture output and shell-hook dispatch; no model/shell execution or restart; RPC disposal completion only')
+    if surface in ('effect', 'promise') and member in integration_methods:
+        row.update(qualification='qualified-at-boundary', mechanism='N-integration-fixture', witnesses=[receipt('server-integration-v232/runtime43/result.json', '/gates/0', facade=surface)], sourceTest={'file': str(integration_source.relative_to(ROOT))}, scope='real credential storage, active connection and controlled OAuth/key/external input results; no external provider authentication')
+        if member == 'integration.oauth.cancel':
+            row['scope'] = 'direct cancel completion only; no cancellation bookkeeping effect asserted'
+    if surface == 'tui' and member in controls_methods:
+        row.update(qualification='qualified-at-boundary', mechanism='N-loaded-TUI-controls', witnesses=[receipt('tui-controls-v232/runtime43/result.json', '/gates/0')], sourceTest={'file': str(controls_source.relative_to(ROOT)), 'assertions': 'rust/e2e/tests/plugin-tui-controls/controls.test.ts'}, scope='loaded TUI control/result/event assertions; disabled tabs and missing tab/panel actions return false; panel close and alert return undefined; no successful tab/panel creation claim')
+    if identity in gw_methods:
+        row.update(qualification='qualified-at-boundary', mechanism='N-mounted-GUI-window-fixture', witnesses=[receipt('gui-window-v232/run43.json.gz', '/fixture/observations/' + str(item['observationIndex']), key=item['key']) for item in gw_methods[identity]], sourceTest={'file': str(gw_source.relative_to(ROOT)), 'calls': gw_methods[identity]}, guiExecuted=True, scope='mounted GUI renderer; exact matched default/stand-in/unhandled/browser results only; no missing callback counter or native desktop effect inferred')
+        if member in ['system.copy', 'system.save']:
+            row['scope'] = 'mounted GUI browser clipboard round-trip / download fixture; no native desktop effect claim'
+    row.setdefault('executionAtExactPath', row['qualification'] == 'qualified-at-boundary')
+    row.setdefault('reusableSuccess', row['qualification'] != 'unresolved')
+    row['pendingDomainSuite'] = 'runtime36 joined; additional direct facade gaps remain' if surface in ('promise', 'effect') else None
     if row['qualification'] == 'unresolved':
         row['gaps'].append('no exact accepted public method success witness joined')
     rows.append(row)
@@ -151,8 +243,11 @@ for identity in gaps:
     gap_groups.setdefault(owner, []).append(identity)
 actions = dict(realPlatformEffectQualification=sorted(platform.intersection(gaps)), currentHostFixturesOrServiceActions=sorted(set(gaps) - platform))
 data = dict(revision=REV, requirement='FC02', version='1.2', denominatorScope=['Promise Context', 'Effect Context', 'TUI Context', 'GUI renderer Context'], rows=rows, counts=counts, stockRuns=stock, outsideDenominator=['GUI main/host roots', 'unrelated declaration callbacks', 'typed RpcClient returned methods'], additionalAcceptedEvidence=[dict(receipt=receipt('sdk-tui-success-v232/loaded-run24/result.json', '/gates/0'), behavior='typed RPC echo:owned', scope='returned typed RPC client, not direct Context method rpc.call')], gaps=gaps, gapGroups=gap_groups, nextActions=actions)
+data['joinedDirectMethodKeys'] = dict(serverSession41=sorted(row['id'] for row in rows if row['id'].split('.')[0] in ('effect', 'promise') and row['id'].split('.', 1)[1] in sc_qualification['methodsPerFacade']), guiWindow43=sorted(gw_methods), serverIntegration43=sorted(row['id'] for row in rows if row['id'].split('.')[0] in ('effect', 'promise') and row['id'].split('.', 1)[1] in integration_methods), tuiControls43=sorted(row['id'] for row in rows if row['id'].startswith('tui.') and row['id'][4:] in controls_methods))
 payload = (json.dumps(data, indent=2, sort_keys=True) + '\n').encode()
 (HERE / 'success-map.json.gz').write_bytes(gzip.compress(payload, mtime=0))
 summary = dict(revision=REV, denominator=794, denominatorScope=data['denominatorScope'], counts=counts, uniqueCounts=dict(collections.Counter(row['qualification'] for row in rows)), stockRuns=stock, unresolvedMethods=data['gaps'], gapGroups=gap_groups, nextActionCounts={key:len(value) for key,value in actions.items()}, sha256=hashlib.sha256(payload).hexdigest(), caveat='Shared GUI SDK factory does not establish GUI execution; fixture forwarding does not establish backend effects; platform groups require actual integration effects, fixture checks can still proceed on current host.')
+summary['joinedDirectMethodKeys'] = data['joinedDirectMethodKeys']
+summary['caveat'] = 'Actual mounted GUI execution is established only for joined GUI38/component34/window43 direct witnesses. Aliases reuse source-identical canonical behavior without separate invocation. Missing/disabled/default and void-only results qualify only those exact fixture outcomes, not absent counters, native effects or full backend behavior.'
 (HERE / 'success-summary.json').write_text(json.dumps(summary, indent=2, sort_keys=True) + '\n')
 print(json.dumps({key: summary[key] for key in ['denominator', 'counts', 'uniqueCounts', 'sha256']}))
