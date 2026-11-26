@@ -1,5 +1,7 @@
 # Full M0 closure ledger — 2026-11-09
 
+**Итог M0 для Linux ARM64.** Приняты все 174 истории эпика 1. Сборка OpenCode 2.3.2 и границы приёмки приведены в [итоговом акте](rust-m0-linux-arm64-closure.md). Промежуточные отметки ниже отражают состояние на момент их записи.
+
 **Текущий checkpoint:** [M0.32.r01 source-config scope принят](rust-m0r2-config-profile-reconciliation-status.md):
 43 namespace profiles /76 provider paths /27 loading boundaries связаны с точными cases/clauses.
 Только Config/default/precedence baseline; runtime/auth/catalog остаются открытыми, M0.32 partial.

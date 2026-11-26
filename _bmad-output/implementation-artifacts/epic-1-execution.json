@@ -1,7 +1,7 @@
 {
   "epic": 1,
   "goal": "Выполнить все174истории эпика1 с исходными IDs/budgets/criteria; не останавливаться после отдельной истории.",
-  "status": "in_progress",
+  "status": "accepted",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
   "baseline_revision": "d2c74a9c6ac158927841f6f201525bb3cc3213b0",
   "stories": [
@@ -1668,23 +1668,24 @@
       "id": "1-174",
       "legacy_task_id": "M0.65.r04",
       "title": "Final M0 closure act with evidence links.",
-      "status": "in_progress",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0-65-r04-epic-closure-qualification.json",
+      "accepted_attempt": 3
     }
   ],
-  "completed": 173,
+  "completed": 174,
   "total": 174,
-  "current_story": "1-174",
+  "current_story": null,
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-26T22:28:03.508419+00:00",
+  "updated_at": "2026-11-26T22:36:42.258487+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": null,
-  "next_atomic_reason": "Final M0 closure act with evidence links.",
-  "current_atomic": "M0.65.r04",
+  "next_atomic_reason": "All Epic 1 reference stories accepted for the selected platform.",
+  "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1702,8 +1703,8 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "in_progress",
-  "current_attempt": 1,
+  "current_phase": "accepted",
+  "current_attempt": null,
   "blockers": [],
   "platform_rollout": {
     "decision_date": "2026-11-20",
@@ -1772,15 +1773,17 @@
     "availability_qualification": "specs/rust-m0r4-platform-availability-qualification.json"
   },
   "linux_arm64_checkpoint": {
-    "accepted": 173,
+    "accepted": 174,
     "total": 174,
-    "open": 1,
-    "rootStories": [
-      "1-174"
-    ],
+    "open": 0,
+    "rootStories": [],
     "dependentStories": [],
-    "epicAccepted": false,
-    "unchangedPluginCorpus": "specs/rust-epic1-unchanged-plugin-corpus.json"
+    "epicAccepted": true,
+    "unchangedPluginCorpus": "specs/rust-epic1-unchanged-plugin-corpus.json",
+    "finalQualification": "specs/rust-m0-65-r04-epic-closure-qualification.json",
+    "closureAct": "specs/rust-m0-linux-arm64-closure.md",
+    "mandatoryUnknowns": [],
+    "release": "2.3.2"
   },
   "v2_reference_update": {
     "historicalRevision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
@@ -1815,5 +1818,15 @@
       "verification": "specs/evidence/rust-epic1-v231-reference/base-verification.json",
       "direnvUpstreamPartial": "specs/evidence/rust-epic1-v231-reference/direnv-partial-checkpoint-attempt9.json"
     }
-  ]
+  ],
+  "epic_closure": {
+    "referenceStage": "M0",
+    "approvedPlatform": "Linux ARM64",
+    "status": "accepted",
+    "acceptedAt": "2026-11-26T22:36:41.787208+00:00",
+    "qualification": "specs/rust-m0-65-r04-epic-closure-qualification.json",
+    "humanReadableAct": "specs/rust-m0-linux-arm64-closure.md",
+    "verifiedProduct": "specs/evidence/rust-epic1-v232-reference/fork-linux-arm64-verified.json",
+    "productScope": "OpenCode 2.3.2 TypeScript/Bun fork with Workerd repair; future Rust port tested at its own stages."
+  }
 }

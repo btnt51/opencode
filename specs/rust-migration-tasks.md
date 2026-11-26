@@ -1,5 +1,7 @@
 # Rust migration: исполняемый план M0–M8
 
+**Итог M0 для Linux ARM64.** Приняты все 174 истории эпика 1. Сборка OpenCode 2.3.2 и границы приёмки приведены в [итоговом акте](rust-m0-linux-arm64-closure.md). Промежуточные отметки ниже отражают состояние на момент их записи.
+
 **Текущий checkpoint:** [M0.32.r01 source-config scope принят](rust-m0r2-config-profile-reconciliation-status.md):
 43 namespace profiles /76 provider paths /27 loading boundaries связаны с точными cases/clauses.
 Только Config/default/precedence baseline; runtime/auth/catalog остаются открытыми, M0.32 partial.
@@ -421,7 +423,7 @@ M0.03 принят в конечном reference-профиле A–J. Девя�
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
 | M0.64 | [Сверка принята](rust-m0-64-r03-epic-accounting-qualification.json) | Связать capability → scenario → evidence | Дополнены текущие 314 mapped/34 unmapped claims и 136 linked/818 unlinked features; relation-only links не повышают статус возможности Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
-| M0.65 | Частично | Принять полный M0 | M0.01–64 закрыты, обязательный reference corpus воспроизводим, все R1–R8 и численные gates проверены, итоговый акт перечисляет доказательства без неизвестных обязательных границ Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
+| M0.65 | [Эталон принят на Linux ARM64](rust-m0-linux-arm64-closure.md) | Принять полный M0 | M0.01–64 закрыты, обязательный reference corpus воспроизводим, все R1–R8 и численные gates проверены, итоговый акт перечисляет доказательства без неизвестных обязательных границ Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
 
 ## M1 — каркас и проверка совместимости
 

@@ -14595,20 +14595,49 @@
     "M0.65.r04": {
       "budget_id": "M0.65.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No prior task reservation in the shared ledger. The tracked story was pending with no qualification or partial work.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "failed",
           "started_at": "2026-11-26T22:28:03.508419+00:00",
-          "scope": "Final M0 closure act with evidence links."
+          "scope": "Final M0 closure act with evidence links.",
+          "ended_at": "2026-11-26T22:32:19.370229+00:00",
+          "outcome": "All 173 predecessor acts, budgets and 64 parent identities resolved. Historical audit 1-171 still contained an open M0.37 dependency endpoint. The final program stopped before applying the independently accepted 1-173 overlay.",
+          "evidence": [
+            "specs/evidence/rust-m0r4-epic-closure/verify.py"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "failed",
+          "started_at": "2026-11-26T22:32:19.370229+00:00",
+          "scope": "Resolve every dependency endpoint against its final scoped parent evidence, preserving historical states and the explicit accepted M0.37 act. Recheck the frozen input b90e2cc729 and release assets.",
+          "ended_at": "2026-11-26T22:33:20.518501+00:00",
+          "outcome": "The M0.30 ARM64 CLI qualification uses a positive overlay disposition whose label does not start with accepted. A text-prefix test rejected that accepted evidence.",
+          "evidence": [
+            "specs/evidence/rust-m0r4-epic-closure/verify.py"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-26T22:33:20.518501+00:00",
+          "scope": "Use ID-bound exact disposition and evidence, trace 98 scoped parent edges and preserve the 39 older non-unconditional records. No English label prefix is an acceptance criterion.",
+          "ended_at": "2026-11-26T22:36:42.258487+00:00",
+          "evidence": [
+            "specs/rust-m0-65-r04-epic-closure-qualification.json"
+          ],
+          "outcome": "Accept the M0 reference and all 174 stories of Epic 1 for Linux ARM64. Verified OpenCode 2.3.2 GNU ARM64 standalone product and explicitly retained version, platform and runtime limits."
         }
-      ]
+      ],
+      "accepted_attempt": 3,
+      "qualification": "specs/rust-m0-65-r04-epic-closure-qualification.json"
     }
   },
-  "updated_at": "2026-11-26T22:28:03.508419+00:00"
+  "updated_at": "2026-11-26T22:36:42.258487+00:00"
 }
