@@ -1,0 +1,136 @@
+{
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "platform": "linux-arm64",
+  "status": "passed",
+  "source": {
+    "path": "rust/e2e/tests/embedded-instance-v232/storage-restart.test.ts",
+    "sha256": "f453bf039fa4580342c329a63e645f1d9e8acf9447b59ad3cfec2fad713a0bc5"
+  },
+  "launcher": {
+    "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/replay-storage.py",
+    "sha256": "9aaa008c1ab789ef6f6f3ed10d865ba71b001dd9a608ce9b157e80d9b662028e"
+  },
+  "bunSha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6",
+  "rootRemoved": true,
+  "oneSQLitePath": true,
+  "sequentialProcessWait": true,
+  "boots": [
+    {
+      "phase": "A",
+      "instanceStorageRoot": "/tmp/oc-instance-restart-kopf_2x3/persisted",
+      "databasePath": "/tmp/oc-instance-restart-kopf_2x3/persisted/database.sqlite",
+      "databaseExistsAtEnd": true,
+      "testProcessProfile": "/tmp/oc-instance-restart-kopf_2x3/A",
+      "argv": [
+        "unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGKILL",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "storage-phase",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "test",
+        "--timeout",
+        "60000",
+        "./storage-restart.test.ts"
+      ],
+      "startedMonotonic": 713048.665586904,
+      "reapedMonotonic": 713059.728547227,
+      "networkNamespacePID": 822195,
+      "reaped": true,
+      "exitCode": 0,
+      "seconds": 11.06,
+      "loopbackOnly": true,
+      "passed": true,
+      "log": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2-A.log.gz",
+        "sha256": "bd01a88cf5fdd3b988f5d8b86ad2c0138baef63c538706fbc0a675969eaa30bc"
+      }
+    },
+    {
+      "phase": "B",
+      "instanceStorageRoot": "/tmp/oc-instance-restart-kopf_2x3/persisted",
+      "databasePath": "/tmp/oc-instance-restart-kopf_2x3/persisted/database.sqlite",
+      "databaseExistsAtEnd": true,
+      "testProcessProfile": "/tmp/oc-instance-restart-kopf_2x3/B",
+      "argv": [
+        "unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGKILL",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "storage-phase",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "test",
+        "--timeout",
+        "60000",
+        "./storage-restart.test.ts"
+      ],
+      "startedMonotonic": 713059.730380916,
+      "reapedMonotonic": 713075.483940319,
+      "networkNamespacePID": 822290,
+      "reaped": true,
+      "exitCode": 0,
+      "seconds": 15.75,
+      "loopbackOnly": true,
+      "passed": true,
+      "log": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2-B.log.gz",
+        "sha256": "09cae51ef49e7f203a3125539f27567086b1637078625c22377ba91587285a70"
+      }
+    },
+    {
+      "phase": "C",
+      "instanceStorageRoot": "/tmp/oc-instance-restart-kopf_2x3/persisted",
+      "databasePath": "/tmp/oc-instance-restart-kopf_2x3/persisted/database.sqlite",
+      "databaseExistsAtEnd": true,
+      "testProcessProfile": "/tmp/oc-instance-restart-kopf_2x3/C",
+      "argv": [
+        "unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGKILL",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "storage-phase",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "test",
+        "--timeout",
+        "60000",
+        "./storage-restart.test.ts"
+      ],
+      "startedMonotonic": 713075.48611132,
+      "reapedMonotonic": 713086.124801944,
+      "networkNamespacePID": 822408,
+      "reaped": true,
+      "exitCode": 0,
+      "seconds": 10.64,
+      "loopbackOnly": true,
+      "passed": true,
+      "log": {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2-C.log.gz",
+        "sha256": "41dd5feb46332d60063b0367a025d1633b35103eedcd68af1f043540800aa978"
+      }
+    }
+  ]
+}

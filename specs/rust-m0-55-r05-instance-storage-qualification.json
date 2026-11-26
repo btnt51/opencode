@@ -1,0 +1,101 @@
+{
+  "story": "1-082",
+  "task": "M0.55.r05",
+  "attempt": 2,
+  "title": "Durable storage read/write/restart.",
+  "status": "accepted",
+  "baseline": {
+    "release": "2.3.2",
+    "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "linux-arm64"
+  },
+  "decision": "Durable storage read/write/restart.",
+  "evidence": {
+    "processes": {
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2.json",
+      "bytes": 4390,
+      "sha256": "2e752a09985ec46725400af71d0808f604fe4bb5a08da0e03071751a7ab356c9"
+    },
+    "logs": [
+      {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2-A.log.gz",
+        "sha256": "bd01a88cf5fdd3b988f5d8b86ad2c0138baef63c538706fbc0a675969eaa30bc"
+      },
+      {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2-B.log.gz",
+        "sha256": "09cae51ef49e7f203a3125539f27567086b1637078625c22377ba91587285a70"
+      },
+      {
+        "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2-C.log.gz",
+        "sha256": "41dd5feb46332d60063b0367a025d1633b35103eedcd68af1f043540800aa978"
+      }
+    ],
+    "fixture": {
+      "path": "rust/e2e/tests/embedded-instance-v232/storage-restart.test.ts",
+      "bytes": 2065,
+      "sha256": "f453bf039fa4580342c329a63e645f1d9e8acf9447b59ad3cfec2fad713a0bc5"
+    },
+    "sameProcessHostReopen": {
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/storage-rpc1.json",
+      "bytes": 1679,
+      "sha256": "905847bf65bb12300642ba8cfd437e387469077890e58421ce7aa99718b2806f"
+    },
+    "launcher": {
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/replay-storage.py",
+      "bytes": 5539,
+      "sha256": "9aaa008c1ab789ef6f6f3ed10d865ba71b001dd9a608ce9b157e80d9b662028e"
+    }
+  },
+  "observed": {
+    "profile": "One plugin ID and SQLite database across three sequential, independently reaped Bun processes and separate SDK hosts.",
+    "A": {
+      "initial": "missing",
+      "written": {
+        "value": "saved"
+      }
+    },
+    "B": {
+      "initial": {
+        "value": "saved"
+      },
+      "afterRemove": "missing"
+    },
+    "C": {
+      "initial": "missing"
+    },
+    "rootRemoved": true,
+    "sameDatabasePath": "/tmp/oc-instance-restart-kopf_2x3/persisted/database.sqlite",
+    "processes": [
+      822195,
+      822290,
+      822408
+    ]
+  },
+  "sourceContracts": [
+    {
+      "path": "packages/plugin/src/promise/storage.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "80e481c4a02400c66b74043db14b2d2e6970d1d87975391f9f1e3337dc8413cc",
+      "symbol": "StorageDomain.get/set/remove"
+    }
+  ],
+  "scope": "Durability is bound to the same SQLite path and plugin ID. Each boot acquired a fresh instance; calls use only the storage handle created in that process.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-embedded-goal.md",
+    "bytes": 4532,
+    "sha256": "0bf0d5f4c4d68ffdc6a04f939b1ad0959a82874f8e33d00a22c94e9aae905e74"
+  },
+  "accepted_at": "2026-11-26T20:47:20.529508+00:00",
+  "verification": {
+    "review": "GO. Independent review of the pinned sources, exact passing test cases, scope and stored results.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-epic1-v232-reference/embedded-sdk/canonical.log.gz",
+      "sha256": "245d98023611ed3357a539505bb0c619304716405592a7825752de6a64d7ecce",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}

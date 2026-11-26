@@ -396,7 +396,7 @@ M0.03 принят в конечном reference-профиле A–J. Девя�
 | --- | --- | --- | --- |
 | M0.53 | [Принято на Linux ARM64](rust-m0r5-plugin-reconciliation-qualification.json) | Собрать corpus текущих плагинов | Каждый публичный V2 domain/method связан с unchanged fixture, ошибками, ordering и side effects; пользовательские плагины включены при наличии, недоступные отмечены блокерами Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
 | M0.54 | Частично | Собрать corpus legacy-плагинов | Старые package entrypoints/hooks/options/tools/auth/shell/SDK/TUI имеют неизменённые fixtures, отдельно от V2 Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
-| M0.55 | Частично | Зафиксировать instance/scope lifecycle | Setup, selected instances, reload, dispose/finalizers, reentrant SDK, storage и RPC наблюдаются вне ограниченного M1 proof Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
+| M0.55 | [Принято на Linux ARM64](rust-m0-55-r05-instance-storage-qualification.json) | Зафиксировать instance/scope lifecycle | Setup, selected instances, reload, dispose/finalizers, reentrant SDK, storage и RPC наблюдаются вне ограниченного M1 proof Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
 | M0.56 | Частично | Зафиксировать embedding/Workerd baseline | Existing Promise/Effect embedded apps и Workerd entrypoints имеют повторяемые runtime-сценарии и явно перечисленные ограничения Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
 
 ### M0-R6: security и доработки форка
@@ -405,7 +405,7 @@ M0.03 принят в конечном reference-профиле A–J. Девя�
 | --- | --- | --- | --- |
 | M0.57 | Открыто | Зафиксировать sandbox/files/process policy | Allow/deny, symlinks, cwd, env, output bounds и owned-process cleanup имеют отрицательные и положительные случаи Эталон: [источники и условие запуска — Policy, goal и уведомления](rust-original-evidence-policy.md#policy). |
 | M0.58 | Открыто | Зафиксировать network policy | Restricted relay и provider/MCP networking дают ожидаемые allow/deny/proxy результаты на controlled endpoints Эталон: [источники и условие запуска — Policy, goal и уведомления](rust-original-evidence-policy.md#policy). |
-| M0.59 | Открыто | Зафиксировать `/goal` | Complete и sandbox-blocked fixtures воспроизводят статус и инструкции; общий бесконечный scheduler не обещается Эталон: [источники и условие запуска — Policy, goal и уведомления](rust-original-evidence-policy.md#policy). |
+| M0.59 | [Принято на Linux ARM64](rust-m0-59-r03-goal-continuation-limits-qualification.json) | Зафиксировать `/goal` | Complete и sandbox-blocked fixtures воспроизводят статус и инструкции; общий бесконечный scheduler не обещается Эталон: [источники и условие запуска — Policy, goal и уведомления](rust-original-evidence-policy.md#policy). |
 | M0.60 | Открыто | Зафиксировать Telegram/proxy | Уведомления, ошибки доставки и per-destination proxy проверены с изолированным endpoint Эталон: [источники и условие запуска — Policy, goal и уведомления](rust-original-evidence-policy.md#policy). |
 
 ### M0-R7: измерения и поставка

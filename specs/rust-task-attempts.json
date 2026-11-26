@@ -13845,19 +13845,37 @@
     "M0.55.r05": {
       "budget_id": "M0.55.r05",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No prior task reservation in the shared ledger. The tracked story was pending with no qualification or partial work.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "failed",
           "started_at": "2026-11-26T20:31:30.677553+00:00",
-          "scope": "Durable storage read/write/restart."
+          "scope": "Durable storage read/write/restart.",
+          "ended_at": "2026-11-26T20:41:00.634202+00:00",
+          "outcome": "All three isolated storage boots passed, but the first runner did not retain each phase's actual shared database path or a hashed launcher for independent sequencing verification.",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-processes1.json"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-26T20:41:00.634202+00:00",
+          "scope": "Retain the launcher and exact phase root/database/argv/wait timing and repeat the three independent public SDK processes.",
+          "ended_at": "2026-11-26T20:47:20.682466+00:00",
+          "evidence": [
+            "specs/rust-m0-55-r05-instance-storage-qualification.json"
+          ],
+          "outcome": "Durable storage read/write/restart."
         }
-      ]
+      ],
+      "accepted_attempt": 2,
+      "qualification": "specs/rust-m0-55-r05-instance-storage-qualification.json"
     },
     "M0.55.r06": {
       "budget_id": "M0.55.r06",
@@ -13910,10 +13928,10 @@
     "M0.59.r02": {
       "budget_id": "M0.59.r02",
       "limit": 14,
-      "attempts_used": 3,
-      "active_attempt": 3,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No prior task reservation in the shared ledger. The tracked story was pending with no qualification or partial work.",
       "attempts": [
         {
@@ -13940,29 +13958,116 @@
         },
         {
           "number": 3,
-          "status": "in_progress",
+          "status": "failed",
           "started_at": "2026-11-26T20:37:17.008336+00:00",
-          "scope": "Inspect bounded model-observable tool result and exact source contract, then assert real denial, continuation instructions and paused readback."
+          "scope": "Inspect bounded model-observable tool result and exact source contract, then assert real denial, continuation instructions and paused readback.",
+          "ended_at": "2026-11-26T20:41:21.036423+00:00",
+          "outcome": "The revised paired fixture could not parse because it used await in a synchronous Effect generator. Product code was not executed in this round.",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/embedded-sdk/sandbox-goal3.json"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "failed",
+          "started_at": "2026-11-26T20:41:21.036423+00:00",
+          "scope": "Fix test syntax, run a package-local Bun parse precheck, and compare restricted and allowed reads of one shared owned sentinel.",
+          "ended_at": "2026-11-26T20:44:42.669888+00:00",
+          "outcome": "The restricted model request contains the exact read call ID but the fixture did not find the expected error string in that message. Only a Boolean was retained, so the public tool outcome is still unknown.",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/embedded-sdk/sandbox-goal4.json"
+          ]
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-11-26T20:44:42.669888+00:00",
+          "scope": "Retain the exact bounded model-visible tool result associated with the read call ID and its message type, with owned paths and marker redacted. Resolve actual serialized outcome before another correction.",
+          "ended_at": "2026-11-26T20:49:32.266593+00:00",
+          "evidence": [
+            "specs/rust-m0-59-r02-sandbox-blocked-goal-qualification.json"
+          ],
+          "outcome": "Sandbox-blocked public status."
         }
-      ]
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/rust-m0-59-r02-sandbox-blocked-goal-qualification.json"
     },
     "M0.56.r04": {
       "budget_id": "M0.56.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
+      "attempts_used": 4,
+      "active_attempt": 4,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "No prior task reservation in the shared ledger. The tracked story was pending with no qualification or partial work.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "failed",
           "started_at": "2026-11-26T20:35:48.169493+00:00",
-          "scope": "Record unsupported runtime limits and reconcile."
+          "scope": "Record unsupported runtime limits and reconcile.",
+          "ended_at": "2026-11-26T20:39:01.438870+00:00",
+          "outcome": "The staging worker looked for the historical binding under the new output directory. Its existing input is under rust-m0r1-workerd-runtime.",
+          "evidence": [
+            "specs/evidence/rust-m0r1-workerd-runtime/runtime-binding-attempt8.json"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "failed",
+          "started_at": "2026-11-26T20:39:01.438870+00:00",
+          "scope": "Use the explicit historical input directory and a fresh distinct 2.3.2 output; build and boot the no-NIC guest.",
+          "ended_at": "2026-11-26T20:48:21.260335+00:00",
+          "outcome": "Wrangler dry-run and no-NIC ARM64 guest boot succeeded on the current source. Workerd rejected the bundled worker before readiness: createRequire received an undefined path (guest-worker.js:3491:9436); 0/4 cases ran. Teardown succeeded.",
+          "evidence": [
+            "specs/evidence/rust-m0r4-workerd-limits/guest-attempt2.log.gz",
+            "specs/evidence/rust-m0r4-workerd-limits/wrangler-attempt2.log.gz"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "failed",
+          "started_at": "2026-11-26T20:48:21.260335+00:00",
+          "scope": "Trace failing module with current source map; establish whether a supported packaging setting or an actual product defect causes import-time failure. Verify a scoped repair on the candidate.",
+          "ended_at": "2026-11-26T20:53:20.874873+00:00",
+          "outcome": "While the candidate guest was building, independent Node regression preflight did not launch Bun: its directory glob selected zero package source paths. The candidate worktree still contains the intended notification change.",
+          "evidence": [
+            "packages/core/src/notification.ts"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "in_progress",
+          "started_at": "2026-11-26T20:53:20.874873+00:00",
+          "scope": "Correct the Git source-path match and verify Node notification/proxy regressions. Retain the already-started candidate guest outcome at its original reservation."
         }
       ]
+    },
+    "M0.59.r03": {
+      "budget_id": "M0.59.r03",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No prior task reservation in the shared ledger. The tracked story was pending with no qualification or partial work.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-26T20:49:32.520850+00:00",
+          "scope": "Verify no unbounded scheduler claim.",
+          "ended_at": "2026-11-26T20:52:22.329158+00:00",
+          "evidence": [
+            "specs/rust-m0-59-r03-goal-continuation-limits-qualification.json"
+          ],
+          "outcome": "Verify no unbounded scheduler claim."
+        }
+      ],
+      "accepted_attempt": 1,
+      "qualification": "specs/rust-m0-59-r03-goal-continuation-limits-qualification.json"
     }
   },
-  "updated_at": "2026-11-26T20:37:17.008336+00:00"
+  "updated_at": "2026-11-26T20:53:20.874873+00:00"
 }
