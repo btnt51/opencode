@@ -1,0 +1,79 @@
+{
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "binarySHA256": "8159e6451418756ca0bbed88fc6e3451e49df4cf8f8d949588c3bdaff07d6c79",
+  "network": "private loopback only",
+  "rows": [
+    {
+      "package": "@opencode/ai/providers/openai/chat",
+      "provider": "native-chat",
+      "mode": "normal",
+      "sessionCreateHTTP": 200,
+      "promptHTTP": 200,
+      "storedExactReply": true,
+      "observedHTTP": {
+        "mode": "normal",
+        "path": "/v1/chat/completions",
+        "model": "sample",
+        "stream": true,
+        "wroteFirstChunk": true,
+        "peerClosedBeforeEOF": false,
+        "normalEOF": true
+      }
+    },
+    {
+      "package": "@opencode/ai/providers/openai/chat",
+      "provider": "native-chat",
+      "mode": "cancel",
+      "sessionCreateHTTP": 200,
+      "promptHTTP": 200,
+      "interruptHTTP": 200,
+      "sessionInterrupted": true,
+      "upstreamPeerClosedBeforeEOF": true,
+      "observedHTTP": {
+        "mode": "cancel",
+        "path": "/v1/chat/completions",
+        "model": "sample",
+        "stream": true,
+        "wroteFirstChunk": true,
+        "peerClosedBeforeEOF": true
+      }
+    },
+    {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "provider": "compatible",
+      "mode": "normal",
+      "sessionCreateHTTP": 200,
+      "promptHTTP": 200,
+      "storedExactReply": true,
+      "observedHTTP": {
+        "mode": "normal",
+        "path": "/v1/chat/completions",
+        "model": "sample",
+        "stream": true,
+        "wroteFirstChunk": true,
+        "peerClosedBeforeEOF": false,
+        "normalEOF": true
+      }
+    },
+    {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "provider": "compatible",
+      "mode": "cancel",
+      "sessionCreateHTTP": 200,
+      "promptHTTP": 200,
+      "interruptHTTP": 200,
+      "sessionInterrupted": true,
+      "upstreamPeerClosedBeforeEOF": true,
+      "observedHTTP": {
+        "mode": "cancel",
+        "path": "/v1/chat/completions",
+        "model": "sample",
+        "stream": true,
+        "wroteFirstChunk": true,
+        "peerClosedBeforeEOF": true
+      }
+    }
+  ],
+  "rootRemoved": true,
+  "ownedServerReaped": true
+}
