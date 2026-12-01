@@ -601,6 +601,28 @@ async fn handle(
     {
         value["maxItems"] = json!(0);
     }
+    let fields: &[&str] = match value["op"].as_str().unwrap_or("") {
+        "session.create" => &["sessionID", "plugins", "permissions"],
+        "session.form.create" => &["sessionID", "title", "fields", "metadata", "formID"],
+        "session.form.get" | "session.form.cancel" => &["sessionID", "formID"],
+        "session.form.reply" => &["sessionID", "formID", "answer"],
+        "permission.saved.list" => &["projectID"],
+        "permission.saved.remove" => &["savedID"],
+        "session.permission.create" => &[
+            "sessionID",
+            "action",
+            "resources",
+            "save",
+            "metadata",
+            "source",
+            "message",
+        ],
+        "session.permission.get" => &["sessionID", "requestID"],
+        "session.permission.reply" => &["sessionID", "requestID", "decision", "message"],
+        _ => &[],
+    };
+    // Preserve existing control fields, including invalid retry replacements.
+    // Compound fields stay intact for validation by their owning operation.
     value
         .as_object_mut()
         .expect("command object")
@@ -616,7 +638,7 @@ async fn handle(
                     | "delivery"
                     | "scope"
                     | "awaitSettlement"
-            )
+            ) || fields.contains(&key.as_str())
         });
     let mut frame = if native {
         let mut envelope = Json::object();
