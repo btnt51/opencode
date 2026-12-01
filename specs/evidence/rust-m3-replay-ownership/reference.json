@@ -1,0 +1,20 @@
+{
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "version": "2.3.2",
+  "reason": "Earlier Session log cursor/reconnect observations did not exercise Bus.claim or strict replay owners. Run the existing owner tests and a narrow combination of actual public Session.prompt and Bus.claim using the pinned tests’ normal persistence-enabled layer.",
+  "unchanged_bus_tests": 5,
+  "unchanged_bus_assertions": 8,
+  "local_admission_after_claim": 1,
+  "local_admission_assertions": 2,
+  "scope": "Public Core replay claim A remains assigned after an ordinary local admit-only Session prompt, which produces the expected pending User. The additional harness uses noop execution, so it does not observe process lifetime or recovery of an actively held execution claim. Native qualification observes that separately.",
+  "archive": [
+    {
+      "path": "original-owner.log.gz",
+      "sha256": "cc49ced22064e6ee37a4c12c4cce159585146936c97c22ee94ff46747acd3bae"
+    },
+    {
+      "path": "original-admit.log.gz",
+      "sha256": "d791ec41e084ec9f0469205a6b61538d121d2c17b98dc1a1854ed4432decf4be"
+    }
+  ]
+}

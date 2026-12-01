@@ -18895,13 +18895,61 @@
     "M3.19.r04": {
       "budget_id": "M3.19.r04",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 5,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "New Rust Core-level replay ownership. Existing Session run coordinator and exclusive database lock do not claim replay stream owner IDs. Historical M0 Core and Bus observations were Original only; native previously had no production replay consumer, sequence-owner storage or strict-owner replay operation. M3.19.r03 must be accepted first.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T23:06:46.464674+00:00",
+          "status": "unsuccessful",
+          "scope": "Implement true local library replay/claim ownership using the same closed native Session store and accepted event/projection/log paths. Compare strict mismatch/claim transfer/duplicate behavior with pinned Original; independent receipt of an actual nonempty execution claim and normal local admission.",
+          "ended_at": "2026-12-01T23:19:54.786739+00:00",
+          "reason": "Focused cargo check E0255: old binary event_log/projection mod declarations shadow new imports from common private session_storage. Remove superseded declarations, retain single shared source and recheck."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T23:19:54.786739+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T23:26:31.018292+00:00",
+          "reason": "Independent review identified real public contract mismatch: SerializedEvent.event_type is versioned (e.g. session.inbox.enqueued.1), but validation, duplicate comparison and native projection use it as unversioned. Valid public imports would fail. Consolidate remaining review findings, verify exact normalized version and native base type before next cycle."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T23:27:35.948529+00:00",
+          "status": "unsuccessful",
+          "scope": "Correct versioned public event validation and exact comparison; remove accidental extra/unexecuted test registration; bounded failed-start cleanup, actual A-to-B transfer plus explicit genuine out-of-order N+2 before N+1, full suite and review.",
+          "ended_at": "2026-12-01T23:37:36.430510+00:00",
+          "reason": "Frozen public batch reports ERROR in native Delivered-to-User scenario; actual nonempty execution claim, existing Job-owned synthetic exact duplicate and legacy baseline passed. The batch was already running; collect final diagnostic and suffix result before reserving correction."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T23:38:46.254899+00:00",
+          "status": "unsuccessful",
+          "scope": "Fix isolated delivery fixture: have a separate bounded worker receive/check/release the controlled provider request while the primary thread awaits session.resume. Retain ack, terminal, native source history and target User readback. Four of five actual public scenarios passed, including genuine execution claim; repeat affected check and final suite.",
+          "ended_at": "2026-12-01T23:41:50.147973+00:00",
+          "reason": "Native delivery-to-User scenario now reached validation but reported FAIL on frozen product. Original owner, synthetic and legacy cases passed. Collect already running full result before further work; identify whether failure is new imported projection or public fixture."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T23:44:20.193415+00:00",
+          "status": "accepted",
+          "scope": "Compare source-only physical native delivery to cold V2 on pre-4-056 vs current product; qualify actual contiguous Delivered using an active V2 owner plus public Bearer native resume, preserving complete source views and never renumbering facts. Retain all other cases and run final checks.",
+          "ended_at": "2026-12-01T23:51:49.737731+00:00",
+          "check_result": "PASS",
+          "outcome": "Five public ownership/replay/claim cases and eight retained cases passed, Rust and canonical checks passed.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-replay-ownership/act.json",
+              "sha256": "c377a1e7d65b09fb65a2bc70de4a946c29895b106f117c11ba849e9e142f6abf"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-01T23:06:22.696232+00:00"
+  "updated_at": "2026-12-01T23:51:49.737731+00:00"
 }
