@@ -1,0 +1,872 @@
+{
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "source": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+  "http": {
+    "agent.get": {
+      "scenarioID": "http-v232:agent.get",
+      "method": "GET",
+      "path": "/api/agent/{agentID}"
+    },
+    "agent.list": {
+      "scenarioID": "http-v232:agent.list",
+      "method": "GET",
+      "path": "/api/agent"
+    },
+    "command.list": {
+      "scenarioID": "http-v232:command.list",
+      "method": "GET",
+      "path": "/api/command"
+    },
+    "config.get": {
+      "scenarioID": "http-v232:config.get",
+      "method": "GET",
+      "path": "/api/config"
+    },
+    "config.shells": {
+      "scenarioID": "http-v232:config.shells",
+      "method": "GET",
+      "path": "/api/config/shell"
+    },
+    "credential.activate": {
+      "scenarioID": "http-v232:credential.activate",
+      "method": "POST",
+      "path": "/api/credential/{credentialID}/activate"
+    },
+    "credential.create": {
+      "scenarioID": "http-v232:credential.create",
+      "method": "POST",
+      "path": "/api/credential"
+    },
+    "credential.list": {
+      "scenarioID": "http-v232:credential.list",
+      "method": "GET",
+      "path": "/api/credential"
+    },
+    "credential.remove": {
+      "scenarioID": "http-v232:credential.remove",
+      "method": "DELETE",
+      "path": "/api/credential/{credentialID}"
+    },
+    "credential.update": {
+      "scenarioID": "http-v232:credential.update",
+      "method": "PATCH",
+      "path": "/api/credential/{credentialID}"
+    },
+    "debug.heapDump": {
+      "scenarioID": "http-v232:debug.heapDump",
+      "method": "POST",
+      "path": "/api/debug/heap-dump"
+    },
+    "debug.location.evict": {
+      "scenarioID": "http-v232:debug.location.evict",
+      "method": "DELETE",
+      "path": "/api/debug/location"
+    },
+    "debug.location.list": {
+      "scenarioID": "http-v232:debug.location.list",
+      "method": "GET",
+      "path": "/api/debug/location"
+    },
+    "event.subscribe": {
+      "scenarioID": "http-v232:event.subscribe",
+      "method": "GET",
+      "path": "/api/event"
+    },
+    "experimental.artifacts.create": {
+      "scenarioID": "http-v232:experimental.artifacts.create",
+      "method": "POST",
+      "path": "/api/experimental/artifacts"
+    },
+    "experimental.artifacts.delete": {
+      "scenarioID": "http-v232:experimental.artifacts.delete",
+      "method": "DELETE",
+      "path": "/api/experimental/artifacts/{artifactID}"
+    },
+    "experimental.artifacts.get": {
+      "scenarioID": "http-v232:experimental.artifacts.get",
+      "method": "GET",
+      "path": "/api/experimental/artifacts/{artifactID}"
+    },
+    "experimental.artifacts.list": {
+      "scenarioID": "http-v232:experimental.artifacts.list",
+      "method": "GET",
+      "path": "/api/experimental/artifacts"
+    },
+    "experimental.artifacts.providers": {
+      "scenarioID": "http-v232:experimental.artifacts.providers",
+      "method": "GET",
+      "path": "/api/experimental/artifacts/providers"
+    },
+    "experimental.artifacts.update": {
+      "scenarioID": "http-v232:experimental.artifacts.update",
+      "method": "PATCH",
+      "path": "/api/experimental/artifacts/{artifactID}"
+    },
+    "experimental.artifacts.view": {
+      "scenarioID": "http-v232:experimental.artifacts.view",
+      "method": "GET",
+      "path": "/api/experimental/artifacts/{artifactID}/view/*"
+    },
+    "experimental.automation.create": {
+      "scenarioID": "http-v232:experimental.automation.create",
+      "method": "POST",
+      "path": "/api/experimental/automation"
+    },
+    "experimental.automation.delete": {
+      "scenarioID": "http-v232:experimental.automation.delete",
+      "method": "DELETE",
+      "path": "/api/experimental/automation/{automationID}"
+    },
+    "experimental.automation.get": {
+      "scenarioID": "http-v232:experimental.automation.get",
+      "method": "GET",
+      "path": "/api/experimental/automation/{automationID}"
+    },
+    "experimental.automation.list": {
+      "scenarioID": "http-v232:experimental.automation.list",
+      "method": "GET",
+      "path": "/api/experimental/automation"
+    },
+    "experimental.automation.pause": {
+      "scenarioID": "http-v232:experimental.automation.pause",
+      "method": "POST",
+      "path": "/api/experimental/automation/{automationID}/pause"
+    },
+    "experimental.automation.resume": {
+      "scenarioID": "http-v232:experimental.automation.resume",
+      "method": "POST",
+      "path": "/api/experimental/automation/{automationID}/resume"
+    },
+    "experimental.blob.get": {
+      "scenarioID": "http-v232:experimental.blob.get",
+      "method": "GET",
+      "path": "/api/experimental/blob/{id}"
+    },
+    "experimental.config.update": {
+      "scenarioID": "http-v232:experimental.config.update",
+      "method": "PATCH",
+      "path": "/api/experimental/config"
+    },
+    "experimental.fs.unwatch": {
+      "scenarioID": "http-v232:experimental.fs.unwatch",
+      "method": "DELETE",
+      "path": "/api/experimental/fs/watch"
+    },
+    "experimental.fs.watch": {
+      "scenarioID": "http-v232:experimental.fs.watch",
+      "method": "POST",
+      "path": "/api/experimental/fs/watch"
+    },
+    "experimental.fs.write": {
+      "scenarioID": "http-v232:experimental.fs.write",
+      "method": "POST",
+      "path": "/api/experimental/fs/write"
+    },
+    "experimental.generate.decisions": {
+      "scenarioID": "http-v232:experimental.generate.decisions",
+      "method": "POST",
+      "path": "/api/experimental/generate/decisions"
+    },
+    "experimental.generate.image": {
+      "scenarioID": "http-v232:experimental.generate.image",
+      "method": "POST",
+      "path": "/api/experimental/generate/image"
+    },
+    "experimental.generate.text": {
+      "scenarioID": "http-v232:experimental.generate.text",
+      "method": "POST",
+      "path": "/api/experimental/generate/text"
+    },
+    "experimental.generate.textLegacy": {
+      "scenarioID": "http-v232:experimental.generate.textLegacy",
+      "method": "POST",
+      "path": "/api/experimental/generate"
+    },
+    "experimental.generate.video.create": {
+      "scenarioID": "http-v232:experimental.generate.video.create",
+      "method": "POST",
+      "path": "/api/experimental/generate/video"
+    },
+    "experimental.generate.video.get": {
+      "scenarioID": "http-v232:experimental.generate.video.get",
+      "method": "GET",
+      "path": "/api/experimental/generate/video/{id}"
+    },
+    "experimental.integration.wellknown.add": {
+      "scenarioID": "http-v232:experimental.integration.wellknown.add",
+      "method": "POST",
+      "path": "/api/experimental/integration/wellknown"
+    },
+    "experimental.job.list": {
+      "scenarioID": "http-v232:experimental.job.list",
+      "method": "GET",
+      "path": "/api/experimental/job"
+    },
+    "experimental.mcp.add": {
+      "scenarioID": "http-v232:experimental.mcp.add",
+      "method": "PUT",
+      "path": "/api/experimental/mcp/{server}"
+    },
+    "experimental.mcp.client": {
+      "scenarioID": "http-v232:experimental.mcp.client",
+      "method": "GET",
+      "path": "/api/experimental/client-mcp"
+    },
+    "experimental.mcp.client.token": {
+      "scenarioID": "http-v232:experimental.mcp.client.token",
+      "method": "POST",
+      "path": "/api/experimental/client-mcp/token"
+    },
+    "experimental.mcp.connect": {
+      "scenarioID": "http-v232:experimental.mcp.connect",
+      "method": "POST",
+      "path": "/api/experimental/mcp/{server}/connect"
+    },
+    "experimental.mcp.disconnect": {
+      "scenarioID": "http-v232:experimental.mcp.disconnect",
+      "method": "POST",
+      "path": "/api/experimental/mcp/{server}/disconnect"
+    },
+    "experimental.mcp.remove": {
+      "scenarioID": "http-v232:experimental.mcp.remove",
+      "method": "DELETE",
+      "path": "/api/experimental/mcp/{server}"
+    },
+    "experimental.media.get": {
+      "scenarioID": "http-v232:experimental.media.get",
+      "method": "GET",
+      "path": "/api/experimental/media/{hash}"
+    },
+    "experimental.migration.v1.status": {
+      "scenarioID": "http-v232:experimental.migration.v1.status",
+      "method": "GET",
+      "path": "/api/experimental/migration/v1"
+    },
+    "experimental.persistentPty.connect": {
+      "scenarioID": "http-v232:experimental.persistentPty.connect",
+      "method": "GET",
+      "path": "/api/experimental/persistent-pty/{ptyID}/connect"
+    },
+    "experimental.persistentPty.connectToken": {
+      "scenarioID": "http-v232:experimental.persistentPty.connectToken",
+      "method": "POST",
+      "path": "/api/experimental/persistent-pty/{ptyID}/connect-token"
+    },
+    "experimental.persistentPty.create": {
+      "scenarioID": "http-v232:experimental.persistentPty.create",
+      "method": "POST",
+      "path": "/api/experimental/session/{sessionID}/terminal"
+    },
+    "experimental.persistentPty.get": {
+      "scenarioID": "http-v232:experimental.persistentPty.get",
+      "method": "GET",
+      "path": "/api/experimental/persistent-pty/{ptyID}"
+    },
+    "experimental.persistentPty.handoff": {
+      "scenarioID": "http-v232:experimental.persistentPty.handoff",
+      "method": "POST",
+      "path": "/api/experimental/persistent-pty/handoff"
+    },
+    "experimental.persistentPty.list": {
+      "scenarioID": "http-v232:experimental.persistentPty.list",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/terminal"
+    },
+    "experimental.persistentPty.read": {
+      "scenarioID": "http-v232:experimental.persistentPty.read",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/terminal/read"
+    },
+    "experimental.persistentPty.remove": {
+      "scenarioID": "http-v232:experimental.persistentPty.remove",
+      "method": "DELETE",
+      "path": "/api/experimental/persistent-pty/{ptyID}"
+    },
+    "experimental.persistentPty.shutdown": {
+      "scenarioID": "http-v232:experimental.persistentPty.shutdown",
+      "method": "POST",
+      "path": "/api/experimental/persistent-pty/shutdown"
+    },
+    "experimental.persistentPty.snapshot": {
+      "scenarioID": "http-v232:experimental.persistentPty.snapshot",
+      "method": "GET",
+      "path": "/api/experimental/persistent-pty/{ptyID}/snapshot"
+    },
+    "experimental.persistentPty.update": {
+      "scenarioID": "http-v232:experimental.persistentPty.update",
+      "method": "PUT",
+      "path": "/api/experimental/persistent-pty/{ptyID}"
+    },
+    "experimental.session.export": {
+      "scenarioID": "http-v232:experimental.session.export",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/export"
+    },
+    "experimental.session.import": {
+      "scenarioID": "http-v232:experimental.session.import",
+      "method": "POST",
+      "path": "/api/experimental/session/import"
+    },
+    "experimental.session.instructions.entry.list": {
+      "scenarioID": "http-v232:experimental.session.instructions.entry.list",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/instructions/entries"
+    },
+    "experimental.session.instructions.entry.put": {
+      "scenarioID": "http-v232:experimental.session.instructions.entry.put",
+      "method": "PUT",
+      "path": "/api/experimental/session/{sessionID}/instructions/entries/{key}"
+    },
+    "experimental.session.instructions.entry.remove": {
+      "scenarioID": "http-v232:experimental.session.instructions.entry.remove",
+      "method": "DELETE",
+      "path": "/api/experimental/session/{sessionID}/instructions/entries/{key}"
+    },
+    "experimental.session.log": {
+      "scenarioID": "http-v232:experimental.session.log",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/log"
+    },
+    "experimental.session.skill": {
+      "scenarioID": "http-v232:experimental.session.skill",
+      "method": "POST",
+      "path": "/api/experimental/session/{sessionID}/skill"
+    },
+    "experimental.session.stats": {
+      "scenarioID": "http-v232:experimental.session.stats",
+      "method": "GET",
+      "path": "/api/experimental/session/stats"
+    },
+    "experimental.session.wait": {
+      "scenarioID": "http-v232:experimental.session.wait",
+      "method": "POST",
+      "path": "/api/experimental/session/{sessionID}/wait"
+    },
+    "experimental.usage.limits": {
+      "scenarioID": "http-v232:experimental.usage.limits",
+      "method": "GET",
+      "path": "/api/experimental/usage/limits"
+    },
+    "experimental.voice.models": {
+      "scenarioID": "http-v232:experimental.voice.models",
+      "method": "GET",
+      "path": "/api/experimental/voice/models"
+    },
+    "experimental.voice.session": {
+      "scenarioID": "http-v232:experimental.voice.session",
+      "method": "POST",
+      "path": "/api/experimental/voice/session"
+    },
+    "form.list": {
+      "scenarioID": "http-v232:form.list",
+      "method": "GET",
+      "path": "/api/form"
+    },
+    "fs.find": {
+      "scenarioID": "http-v232:fs.find",
+      "method": "GET",
+      "path": "/api/fs/find"
+    },
+    "fs.list": {
+      "scenarioID": "http-v232:fs.list",
+      "method": "GET",
+      "path": "/api/fs/list"
+    },
+    "fs.read": {
+      "scenarioID": "http-v232:fs.read",
+      "method": "GET",
+      "path": "/api/fs/read/*"
+    },
+    "integration.command.cancel": {
+      "scenarioID": "http-v232:integration.command.cancel",
+      "method": "DELETE",
+      "path": "/api/integration/{integrationID}/connect/command/{attemptID}"
+    },
+    "integration.command.connect": {
+      "scenarioID": "http-v232:integration.command.connect",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/command"
+    },
+    "integration.command.status": {
+      "scenarioID": "http-v232:integration.command.status",
+      "method": "GET",
+      "path": "/api/integration/{integrationID}/connect/command/{attemptID}"
+    },
+    "integration.connect.external": {
+      "scenarioID": "http-v232:integration.connect.external",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/external"
+    },
+    "integration.connect.key": {
+      "scenarioID": "http-v232:integration.connect.key",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/key"
+    },
+    "integration.get": {
+      "scenarioID": "http-v232:integration.get",
+      "method": "GET",
+      "path": "/api/integration/{integrationID}"
+    },
+    "integration.list": {
+      "scenarioID": "http-v232:integration.list",
+      "method": "GET",
+      "path": "/api/integration"
+    },
+    "integration.oauth.cancel": {
+      "scenarioID": "http-v232:integration.oauth.cancel",
+      "method": "DELETE",
+      "path": "/api/integration/{integrationID}/connect/oauth/{attemptID}"
+    },
+    "integration.oauth.complete": {
+      "scenarioID": "http-v232:integration.oauth.complete",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/oauth/{attemptID}/complete"
+    },
+    "integration.oauth.connect": {
+      "scenarioID": "http-v232:integration.oauth.connect",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/oauth"
+    },
+    "integration.oauth.status": {
+      "scenarioID": "http-v232:integration.oauth.status",
+      "method": "GET",
+      "path": "/api/integration/{integrationID}/connect/oauth/{attemptID}"
+    },
+    "location.get": {
+      "scenarioID": "http-v232:location.get",
+      "method": "GET",
+      "path": "/api/location"
+    },
+    "location.reload": {
+      "scenarioID": "http-v232:location.reload",
+      "method": "POST",
+      "path": "/api/location/reload"
+    },
+    "mcp.list": {
+      "scenarioID": "http-v232:mcp.list",
+      "method": "GET",
+      "path": "/api/mcp"
+    },
+    "mcp.resource.catalog": {
+      "scenarioID": "http-v232:mcp.resource.catalog",
+      "method": "GET",
+      "path": "/api/mcp/resource"
+    },
+    "model.default": {
+      "scenarioID": "http-v232:model.default",
+      "method": "GET",
+      "path": "/api/model/default"
+    },
+    "model.list": {
+      "scenarioID": "http-v232:model.list",
+      "method": "GET",
+      "path": "/api/model"
+    },
+    "permission.request.list": {
+      "scenarioID": "http-v232:permission.request.list",
+      "method": "GET",
+      "path": "/api/permission/request"
+    },
+    "permission.saved.list": {
+      "scenarioID": "http-v232:permission.saved.list",
+      "method": "GET",
+      "path": "/api/permission/saved"
+    },
+    "permission.saved.remove": {
+      "scenarioID": "http-v232:permission.saved.remove",
+      "method": "DELETE",
+      "path": "/api/permission/saved/{id}"
+    },
+    "permission.saved.update": {
+      "scenarioID": "http-v232:permission.saved.update",
+      "method": "PATCH",
+      "path": "/api/permission/saved/{id}"
+    },
+    "plugin.check": {
+      "scenarioID": "http-v232:plugin.check",
+      "method": "POST",
+      "path": "/api/plugin/check"
+    },
+    "plugin.gui": {
+      "scenarioID": "http-v232:plugin.gui",
+      "method": "GET",
+      "path": "/api/plugin/gui"
+    },
+    "plugin.list": {
+      "scenarioID": "http-v232:plugin.list",
+      "method": "GET",
+      "path": "/api/plugin"
+    },
+    "plugin.update": {
+      "scenarioID": "http-v232:plugin.update",
+      "method": "POST",
+      "path": "/api/plugin/update"
+    },
+    "project.list": {
+      "scenarioID": "http-v232:project.list",
+      "method": "GET",
+      "path": "/api/project"
+    },
+    "project.update": {
+      "scenarioID": "http-v232:project.update",
+      "method": "PATCH",
+      "path": "/api/project/{projectID}"
+    },
+    "provider.get": {
+      "scenarioID": "http-v232:provider.get",
+      "method": "GET",
+      "path": "/api/provider/{providerID}"
+    },
+    "provider.list": {
+      "scenarioID": "http-v232:provider.list",
+      "method": "GET",
+      "path": "/api/provider"
+    },
+    "pty.connect": {
+      "scenarioID": "http-v232:pty.connect",
+      "method": "GET",
+      "path": "/api/pty/{ptyID}/connect"
+    },
+    "pty.connect.token": {
+      "scenarioID": "http-v232:pty.connect.token",
+      "method": "POST",
+      "path": "/api/pty/{ptyID}/connect-token"
+    },
+    "pty.create": {
+      "scenarioID": "http-v232:pty.create",
+      "method": "POST",
+      "path": "/api/pty"
+    },
+    "pty.get": {
+      "scenarioID": "http-v232:pty.get",
+      "method": "GET",
+      "path": "/api/pty/{ptyID}"
+    },
+    "pty.list": {
+      "scenarioID": "http-v232:pty.list",
+      "method": "GET",
+      "path": "/api/pty"
+    },
+    "pty.remove": {
+      "scenarioID": "http-v232:pty.remove",
+      "method": "DELETE",
+      "path": "/api/pty/{ptyID}"
+    },
+    "pty.update": {
+      "scenarioID": "http-v232:pty.update",
+      "method": "PUT",
+      "path": "/api/pty/{ptyID}"
+    },
+    "reference.list": {
+      "scenarioID": "http-v232:reference.list",
+      "method": "GET",
+      "path": "/api/reference"
+    },
+    "rpc.call": {
+      "scenarioID": "http-v232:rpc.call",
+      "method": "POST",
+      "path": "/api/rpc/{rpcID}/{method}"
+    },
+    "server.connect": {
+      "scenarioID": "http-v232:server.connect",
+      "method": "GET",
+      "path": "/auth/connect/{code}"
+    },
+    "server.info": {
+      "scenarioID": "http-v232:server.info",
+      "method": "GET",
+      "path": "/api/info"
+    },
+    "server.pair": {
+      "scenarioID": "http-v232:server.pair",
+      "method": "POST",
+      "path": "/api/pair"
+    },
+    "session.active": {
+      "scenarioID": "http-v232:session.active",
+      "method": "GET",
+      "path": "/api/session/active"
+    },
+    "session.background": {
+      "scenarioID": "http-v232:session.background",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/background"
+    },
+    "session.command": {
+      "scenarioID": "http-v232:session.command",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/command"
+    },
+    "session.compact": {
+      "scenarioID": "http-v232:session.compact",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/compact"
+    },
+    "session.context": {
+      "scenarioID": "http-v232:session.context",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/context"
+    },
+    "session.create": {
+      "scenarioID": "http-v232:session.create",
+      "method": "POST",
+      "path": "/api/session"
+    },
+    "session.diff": {
+      "scenarioID": "http-v232:session.diff",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/diff"
+    },
+    "session.environment": {
+      "scenarioID": "http-v232:session.environment",
+      "method": "PUT",
+      "path": "/api/session/{sessionID}/environment"
+    },
+    "session.fork": {
+      "scenarioID": "http-v232:session.fork",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/fork"
+    },
+    "session.form.cancel": {
+      "scenarioID": "http-v232:session.form.cancel",
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}/form/{formID}"
+    },
+    "session.form.create": {
+      "scenarioID": "http-v232:session.form.create",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/form"
+    },
+    "session.form.get": {
+      "scenarioID": "http-v232:session.form.get",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/form/{formID}"
+    },
+    "session.form.list": {
+      "scenarioID": "http-v232:session.form.list",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/form"
+    },
+    "session.form.reply": {
+      "scenarioID": "http-v232:session.form.reply",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/form/{formID}/reply"
+    },
+    "session.generate": {
+      "scenarioID": "http-v232:session.generate",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/generate"
+    },
+    "session.get": {
+      "scenarioID": "http-v232:session.get",
+      "method": "GET",
+      "path": "/api/session/{sessionID}"
+    },
+    "session.inbox.cancel": {
+      "scenarioID": "http-v232:session.inbox.cancel",
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}/inbox/{inboxID}"
+    },
+    "session.inbox.list": {
+      "scenarioID": "http-v232:session.inbox.list",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/inbox"
+    },
+    "session.inbox.update": {
+      "scenarioID": "http-v232:session.inbox.update",
+      "method": "PATCH",
+      "path": "/api/session/{sessionID}/inbox/{inboxID}"
+    },
+    "session.interrupt": {
+      "scenarioID": "http-v232:session.interrupt",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/interrupt"
+    },
+    "session.list": {
+      "scenarioID": "http-v232:session.list",
+      "method": "GET",
+      "path": "/api/session"
+    },
+    "session.message.get": {
+      "scenarioID": "http-v232:session.message.get",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/message/{messageID}"
+    },
+    "session.message.list": {
+      "scenarioID": "http-v232:session.message.list",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/message"
+    },
+    "session.move": {
+      "scenarioID": "http-v232:session.move",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/move"
+    },
+    "session.permission.create": {
+      "scenarioID": "http-v232:session.permission.create",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/permission"
+    },
+    "session.permission.get": {
+      "scenarioID": "http-v232:session.permission.get",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/permission/{requestID}"
+    },
+    "session.permission.list": {
+      "scenarioID": "http-v232:session.permission.list",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/permission"
+    },
+    "session.permission.reply": {
+      "scenarioID": "http-v232:session.permission.reply",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/permission/{requestID}/reply"
+    },
+    "session.prompt": {
+      "scenarioID": "http-v232:session.prompt",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/prompt"
+    },
+    "session.remove": {
+      "scenarioID": "http-v232:session.remove",
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}"
+    },
+    "session.revert.clear": {
+      "scenarioID": "http-v232:session.revert.clear",
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}/revert"
+    },
+    "session.revert.commit": {
+      "scenarioID": "http-v232:session.revert.commit",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/revert/commit"
+    },
+    "session.revert.stage": {
+      "scenarioID": "http-v232:session.revert.stage",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/revert/stage"
+    },
+    "session.shell": {
+      "scenarioID": "http-v232:session.shell",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/shell"
+    },
+    "session.switchAgent": {
+      "scenarioID": "http-v232:session.switchAgent",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/agent"
+    },
+    "session.switchModel": {
+      "scenarioID": "http-v232:session.switchModel",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/model"
+    },
+    "session.synthetic": {
+      "scenarioID": "http-v232:session.synthetic",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/synthetic"
+    },
+    "session.update": {
+      "scenarioID": "http-v232:session.update",
+      "method": "PATCH",
+      "path": "/api/session/{sessionID}"
+    },
+    "session.view": {
+      "scenarioID": "http-v232:session.view",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/view"
+    },
+    "shell.create": {
+      "scenarioID": "http-v232:shell.create",
+      "method": "POST",
+      "path": "/api/shell"
+    },
+    "shell.get": {
+      "scenarioID": "http-v232:shell.get",
+      "method": "GET",
+      "path": "/api/shell/{id}"
+    },
+    "shell.list": {
+      "scenarioID": "http-v232:shell.list",
+      "method": "GET",
+      "path": "/api/shell"
+    },
+    "shell.output": {
+      "scenarioID": "http-v232:shell.output",
+      "method": "GET",
+      "path": "/api/shell/{id}/output"
+    },
+    "shell.remove": {
+      "scenarioID": "http-v232:shell.remove",
+      "method": "DELETE",
+      "path": "/api/shell/{id}"
+    },
+    "skill.list": {
+      "scenarioID": "http-v232:skill.list",
+      "method": "GET",
+      "path": "/api/skill"
+    },
+    "vcs.base": {
+      "scenarioID": "http-v232:vcs.base",
+      "method": "GET",
+      "path": "/api/vcs/base"
+    },
+    "vcs.branch.list": {
+      "scenarioID": "http-v232:vcs.branch.list",
+      "method": "GET",
+      "path": "/api/vcs/branch"
+    },
+    "vcs.diff": {
+      "scenarioID": "http-v232:vcs.diff",
+      "method": "GET",
+      "path": "/api/vcs/diff"
+    },
+    "vcs.get": {
+      "scenarioID": "http-v232:vcs.get",
+      "method": "GET",
+      "path": "/api/vcs"
+    },
+    "vcs.init": {
+      "scenarioID": "http-v232:vcs.init",
+      "method": "POST",
+      "path": "/api/vcs/init"
+    },
+    "vcs.status": {
+      "scenarioID": "http-v232:vcs.status",
+      "method": "GET",
+      "path": "/api/vcs/status"
+    },
+    "websearch.providers": {
+      "scenarioID": "http-v232:websearch.providers",
+      "method": "GET",
+      "path": "/api/websearch/provider"
+    },
+    "websearch.query": {
+      "scenarioID": "http-v232:websearch.query",
+      "method": "POST",
+      "path": "/api/websearch"
+    },
+    "worktree.create": {
+      "scenarioID": "http-v232:worktree.create",
+      "method": "POST",
+      "path": "/api/worktree"
+    },
+    "worktree.list": {
+      "scenarioID": "http-v232:worktree.list",
+      "method": "GET",
+      "path": "/api/worktree"
+    },
+    "worktree.refresh": {
+      "scenarioID": "http-v232:worktree.refresh",
+      "method": "POST",
+      "path": "/api/worktree/refresh"
+    },
+    "worktree.remove": {
+      "scenarioID": "http-v232:worktree.remove",
+      "method": "DELETE",
+      "path": "/api/worktree"
+    }
+  },
+  "scope": "HTTP identity only; backend effects require separate evidence."
+}

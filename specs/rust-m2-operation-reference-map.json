@@ -1,0 +1,2673 @@
+{
+  "candidate": {
+    "native": {
+      "revision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "platform": "Linux ARM64",
+      "binaryPath": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/opencode-rust",
+      "binarySha256": "d8ad6e526ad2497f31fcfd00dab6090abe4993d9e7081f69563628d3d3226c18"
+    },
+    "reference": {
+      "release": "2.3.2",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "baselineRevision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "httpEvidence": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+      "scenarioIDPrefix": "http-v232:"
+    },
+    "scope": "MAP only; no m6Consumers and no M6 PASS assertions. SCP is deferred until MAP acceptance."
+  },
+  "bindings": [
+    {
+      "kind": "command",
+      "identity": "close",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/0",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2A v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/0",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "M2A v1.1 + addendum v1.2",
+          "path": "specs/rust-m2a-public-contract.md",
+          "scope": "native M2A public contract; not an Original runtime observation",
+          "anchor": "m2a-07-eventscleanup"
+        }
+      ],
+      "delta": "Native close terminates the agent/serve process and owned children; no Original HTTP operation closes the server. It is not the Original CLI agent-management surface.",
+      "remaining": "No direct HTTP operation exists; actor semantics and process-local ownership need Rust validation. The listed Original qualifications are bounded to their declared scope; no M6 Rust consumer lane is PASS."
+    },
+    {
+      "kind": "command",
+      "identity": "session.create",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.create"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/1",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2A v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/1",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/121/scenario",
+          "scenarioID": "http-v232:session.create",
+          "sourcePointer": "/rows/121/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.create",
+            "line": 167
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M2A v1.1 + addendum v1.2",
+          "path": "specs/rust-m2a-public-contract.md",
+          "scope": "native M2A public contract; not an Original runtime observation",
+          "anchor": "m2a-03-persistenceadmission"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Native caller supplies sessionID and may supply plugins/permissions; result is {sessionID}. Original POST /api/session accepts Session.Info creation fields (location/model/agent/etc.) and returns {data:SessionInfo}.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.prompt",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.prompt"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/2",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2A v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/2",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/144/scenario",
+          "scenarioID": "http-v232:session.prompt",
+          "sourcePointer": "/rows/144/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.prompt",
+            "line": 342
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M2A v1.1 + addendum v1.2",
+          "path": "specs/rust-m2a-public-contract.md",
+          "scope": "native M2A public contract; not an Original runtime observation",
+          "anchor": "m2a-02-jsonl"
+        },
+        {
+          "version": "M2A v1.1 + addendum v1.2",
+          "path": "specs/rust-m2a-public-contract.md",
+          "scope": "native M2A public contract; not an Original runtime observation",
+          "anchor": "m2a-03-persistenceadmission"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.44.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-durable-admission-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r01 scope: Real HTTP admit-only path and native Core admission with an explicitly passive provided scheduler observer. Fresh observer SQLite connections verify committed rows/events before wake callback returns. Scope limited to admission/order, with delivery, restart and concurrency in dedicated cases."
+        },
+        {
+          "version": "M0.44.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-durable-delivery-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r02 scope: M0.44.r02"
+        },
+        {
+          "version": "M0.44.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-admit-only-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r03 scope: Exact same-baseline real HTTP admit-only and independently observed no additional wake in passive scheduler scope. No provider execution or delivery claim."
+        },
+        {
+          "version": "M0.44.r04 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r4-first-admission-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r04 scope: For matching session, ID and type, pending return retains the full first item and delivery mode. Delivered retry uses the projected message identity, content and time, and reports the retry mode without persistent mutation. No conflict, restart, concurrency, or full-parent claim."
+        },
+        {
+          "version": "M0.44.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-input-conflicts-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r05 scope: Source-derived full Session/type rule plus three unchanged selected test executions with observed pending and delivered conflict branches and stable public Core tags. Unobserved Cartesian combinations, event-count immutability and restart are outside this evidence."
+        },
+        {
+          "version": "M0.44.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-pending-mutation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r06 scope: Fresh direct Core scope with passive scheduler, complete committed primary and sentinel snapshots for nine phase checks. No HTTP error equivalence or actual model execution."
+        },
+        {
+          "version": "M0.44.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-boundary-order-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r07 scope: Unchanged Original pinned tests validate safe/idle selection and control boundaries using a controlled in-process model service. The queued-before-move control case observes expected compaction-unavailable on empty history, not successful compaction."
+        },
+        {
+          "version": "M0.44.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-admission-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r08 scope: M0.44.r08"
+        },
+        {
+          "version": "M0.45.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-step-attempt-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r01 scope: Selected real primary request correlations and durable assistant projection. All distinct actual primary received/response pairs counted once. Title requests and duplicate readback of event IDs excluded. No new claims about agent-step allowances, projected continuation, restart or ownership. Archived provenance applies to the retained generation."
+        },
+        {
+          "version": "M0.45.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-history-reload-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r03 scope: Two passing unchanged Original Core selected assertions demonstrate refreshed durable tool-result and active-steer history on next request to controlled in-process model. No incomplete-stream/rejection/full-context/restart or external request trace."
+        }
+      ],
+      "delta": "HTTP /api/session/{sessionID}/prompt принимает обязательный text (сценарий 144) и возвращает {data: Session.Inbox.User}: результат durable admission с identity, type=user, payload, delivery и time, а не видимое сообщение и не результат/завершение модели. Принимает optional id, files, agents, skills, metadata, delivery и resume. Native требует itemID и text (1–65536 UTF-8 bytes), возвращает {sessionID,itemID}, поддерживает только optional resume (default true); при resume=true после admission регистрирует input wake.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.resume",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/3",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/3",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "M2A v1.1 + addendum v1.2",
+          "path": "specs/rust-m2a-public-contract.md",
+          "scope": "native M2A public contract; not an Original runtime observation",
+          "anchor": "m2a-03-persistenceadmission"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "1-public-rust-api-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "2-joining-wakes-and-waiting-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "6-capacity-queued-ownership-and-transport-m3c0406"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.44.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-durable-delivery-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r02 scope: M0.44.r02"
+        },
+        {
+          "version": "M0.44.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-admit-only-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r03 scope: Exact same-baseline real HTTP admit-only and independently observed no additional wake in passive scheduler scope. No provider execution or delivery claim."
+        },
+        {
+          "version": "M0.44.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-admission-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r08 scope: M0.44.r08"
+        },
+        {
+          "version": "M0.45.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-step-attempt-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r01 scope: Selected real primary request correlations and durable assistant projection. All distinct actual primary received/response pairs counted once. Title requests and duplicate readback of event IDs excluded. No new claims about agent-step allowances, projected continuation, restart or ownership. Archived provenance applies to the retained generation."
+        },
+        {
+          "version": "M0.45.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-history-reload-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r03 scope: Two passing unchanged Original Core selected assertions demonstrate refreshed durable tool-result and active-steer history on next request to controlled in-process model. No incomplete-stream/rejection/full-context/restart or external request trace."
+        },
+        {
+          "version": "M0.45.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-user-interruption-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r06 scope: Separate unchanged Original Core runner and coordinator cases, with active user interruption, projected/durable terminal state, and idle/active ownership settlement. HTTP and claim release are separate."
+        },
+        {
+          "version": "M0.45.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-claim-release-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r07 scope: Exact selected completion/shutdown/user cases plus native ordinary provider failure and user interrupt. Five-second same-state reopen with no observed pickup for these two terminal Sessions."
+        },
+        {
+          "version": "M0.45.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-retained-claim-recovery-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r08 scope: Separate accepted actual process death and graceful shutdown observations and four unchanged focused Original recovery cases. Default of ten is source-derived; an explicit limit of two was observed."
+        },
+        {
+          "version": "M0.45.r09 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r9-step-attempt-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r09 scope: Original Step, Physical Attempt, continuation and process-local ownership reconciliation over accepted archive and atomics. No new runtime scope."
+        },
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+          "path": "rust/target/continuation-worktree/rust/cli/src/session_execution.rs",
+          "pointer": "Coordinator::run",
+          "symbol": "pub async fn run(&self, key: &str)",
+          "scope": "закреплённая native SessionExecution реализация; не Original behavior evidence"
+        }
+      ],
+      "delta": "No direct Original HTTP operation. Native maps to SessionExecution.run: joins/starts a process-local period, can invoke the model from committed or empty history without inbox work, waits for settlement, and propagates the period error.",
+      "remaining": "No direct HTTP operation exists; actor semantics and process-local ownership need Rust validation. The listed Original qualifications are bounded to their declared scope; no M6 Rust consumer lane is PASS.",
+      "actorMapping": {
+        "api": "SessionExecution Coordinator",
+        "method": "run",
+        "version": "M3C v1.2",
+        "scope": "process-local Session-ID ownership; not an HTTP endpoint"
+      }
+    },
+    {
+      "kind": "command",
+      "identity": "session.history",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.message.list",
+        "http-v232:session.inbox.list",
+        "http-v232:session.get"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/4",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2A v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/4",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/138/scenario",
+          "scenarioID": "http-v232:session.message.list",
+          "sourcePointer": "/rows/138/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/message.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.messages",
+            "line": 102
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/133/scenario",
+          "scenarioID": "http-v232:session.inbox.list",
+          "sourcePointer": "/rows/133/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.inbox.list",
+            "line": 545
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/131/scenario",
+          "scenarioID": "http-v232:session.get",
+          "sourcePointer": "/rows/131/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.get",
+            "line": 237
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M2A v1.1 + addendum v1.2",
+          "path": "specs/rust-m2a-public-contract.md",
+          "scope": "native M2A public contract; not an Original runtime observation",
+          "anchor": "m2a-04-history"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "4-roots-and-period-events-m3c04"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.44.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-durable-delivery-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r02 scope: M0.44.r02"
+        },
+        {
+          "version": "M0.44.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-admission-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r08 scope: M0.44.r08"
+        },
+        {
+          "version": "M0.45.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-history-reload-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r03 scope: Two passing unchanged Original Core selected assertions demonstrate refreshed durable tool-result and active-steer history on next request to controlled in-process model. No incomplete-stream/rejection/full-context/restart or external request trace."
+        }
+      ],
+      "delta": "No single Original endpoint. Native History combines messages, inbox, lastExecution, and pluginSelection; Original composes message.list (paged/cursor), inbox.list, and session.get with separate response envelopes.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.interrupt",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.interrupt"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/5",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/5",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/135/scenario",
+          "scenarioID": "http-v232:session.interrupt",
+          "sourcePointer": "/rows/135/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.interrupt",
+            "line": 679
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M2A v1.1 + addendum v1.2",
+          "path": "specs/rust-m2a-public-contract.md",
+          "scope": "native M2A public contract; not an Original runtime observation",
+          "anchor": "m2a-07-eventscleanup"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "1-public-rust-api-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "2-joining-wakes-and-waiting-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "6-capacity-queued-ownership-and-transport-m3c0406"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.45.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-step-attempt-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r01 scope: Selected real primary request correlations and durable assistant projection. All distinct actual primary received/response pairs counted once. Title requests and duplicate readback of event IDs excluded. No new claims about agent-step allowances, projected continuation, restart or ownership. Archived provenance applies to the retained generation."
+        },
+        {
+          "version": "M0.45.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-user-interruption-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r06 scope: Separate unchanged Original Core runner and coordinator cases, with active user interruption, projected/durable terminal state, and idle/active ownership settlement. HTTP and claim release are separate."
+        },
+        {
+          "version": "M0.45.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-claim-release-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r07 scope: Exact selected completion/shutdown/user cases plus native ordinary provider failure and user interrupt. Five-second same-state reopen with no observed pickup for these two terminal Sessions."
+        },
+        {
+          "version": "M0.45.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-retained-claim-recovery-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r08 scope: Separate accepted actual process death and graceful shutdown observations and four unchanged focused Original recovery cases. Default of ten is source-derived; an explicit limit of two was observed."
+        },
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+          "path": "rust/target/continuation-worktree/rust/cli/src/session_execution.rs",
+          "pointer": "Coordinator::interrupt",
+          "symbol": "pub async fn interrupt(&self, key: &str, reason: Reason, options: InterruptOptions) -> bool",
+          "scope": "закреплённая native SessionExecution реализация; не Original behavior evidence"
+        }
+      ],
+      "delta": "Same public endpoint identity, but Native reports {interrupted:boolean} and adds awaitSettlement; Original v232 returns interruption state and may resume eligible steer/control work. Exact process ownership and event ordering remain version/scenario scoped.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.enqueue",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.prompt"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/6",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2E + M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/6",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/144/scenario",
+          "scenarioID": "http-v232:session.prompt",
+          "sourcePointer": "/rows/144/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.prompt",
+            "line": 342
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M2E durable FIFO inbox v1.1",
+          "path": "specs/rust-m2e-implementation-brief.md",
+          "scope": "native inbox extension contract; not an Original endpoint effect",
+          "anchor": "m2e-durable-fifo-inbox-v11"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.44.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-durable-admission-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r01 scope: Real HTTP admit-only path and native Core admission with an explicitly passive provided scheduler observer. Fresh observer SQLite connections verify committed rows/events before wake callback returns. Scope limited to admission/order, with delivery, restart and concurrency in dedicated cases."
+        },
+        {
+          "version": "M0.44.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-durable-delivery-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r02 scope: M0.44.r02"
+        },
+        {
+          "version": "M0.44.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-admit-only-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r03 scope: Exact same-baseline real HTTP admit-only and independently observed no additional wake in passive scheduler scope. No provider execution or delivery claim."
+        },
+        {
+          "version": "M0.44.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-input-conflicts-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r05 scope: Source-derived full Session/type rule plus three unchanged selected test executions with observed pending and delivered conflict branches and stable public Core tags. Unobserved Cartesian combinations, event-count immutability and restart are outside this evidence."
+        },
+        {
+          "version": "M0.44.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-pending-mutation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r06 scope: Fresh direct Core scope with passive scheduler, complete committed primary and sentinel snapshots for nine phase checks. No HTTP error equivalence or actual model execution."
+        },
+        {
+          "version": "M0.44.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-admission-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r08 scope: M0.44.r08"
+        }
+      ],
+      "delta": "Ближайший Original аналог — session.prompt с delivery=queue и resume=false: это durable admission без нового wake, но уже активный процесс может потребить queued item на idle boundary. HTTP результат остаётся {data: Session.Inbox.User}, то есть запись admission (identity, type=user, payload, delivery, time), не видимое сообщение/результат модели. Native enqueue требует itemID и text (1–65536 UTF-8 bytes), возвращает {sessionID,itemID}, без resume; он не создаёт execution intent или wake, хотя уже принадлежащая процессу input-scoped работа может позднее выбрать queued input.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.steer",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.prompt"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/7",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2H + M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/7",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/144/scenario",
+          "scenarioID": "http-v232:session.prompt",
+          "sourcePointer": "/rows/144/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.prompt",
+            "line": 342
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "2-joining-wakes-and-waiting-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.44.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-durable-admission-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r01 scope: Real HTTP admit-only path and native Core admission with an explicitly passive provided scheduler observer. Fresh observer SQLite connections verify committed rows/events before wake callback returns. Scope limited to admission/order, with delivery, restart and concurrency in dedicated cases."
+        },
+        {
+          "version": "M0.44.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-durable-delivery-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r02 scope: M0.44.r02"
+        },
+        {
+          "version": "M0.44.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-pending-mutation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r06 scope: Fresh direct Core scope with passive scheduler, complete committed primary and sentinel snapshots for nine phase checks. No HTTP error equivalence or actual model execution."
+        },
+        {
+          "version": "M0.44.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-boundary-order-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r07 scope: Unchanged Original pinned tests validate safe/idle selection and control boundaries using a controlled in-process model service. The queued-before-move control case observes expected compaction-unavailable on empty history, not successful compaction."
+        },
+        {
+          "version": "M0.44.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-admission-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r08 scope: M0.44.r08"
+        },
+        {
+          "version": "M0.45.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-step-attempt-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r01 scope: Selected real primary request correlations and durable assistant projection. All distinct actual primary received/response pairs counted once. Title requests and duplicate readback of event IDs excluded. No new claims about agent-step allowances, projected continuation, restart or ownership. Archived provenance applies to the retained generation."
+        },
+        {
+          "version": "M0.45.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-retry-allowance-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.45.r02 scope: One actual unchanged Original Core scripted in-process fail-before-output and recovery test validates the recorded allowance assertions. No external HTTP or wall-clock backoff claim."
+        }
+      ],
+      "delta": "Ближайший Original аналог — session.prompt с delivery=steer; его resume по умолчанию true. HTTP возвращает {data: Session.Inbox.User}, результат admission с identity, type=user, payload, delivery и time, а не видимое сообщение/завершение модели. Native steer требует itemID и text (1–65536 UTF-8 bytes), возвращает {sessionID,itemID}, создаёт steer-scoped wake и не принимает отдельный resume параметр.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.drain",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/8",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/8",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "5-bounded-drain-observers-m3c05"
+        },
+        {
+          "version": "M0.44.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-durable-delivery-qualification.json",
+          "pointer": "",
+          "scope": "adjacent one-item durable delivery only; not drain; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "M0.44.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-admit-only-qualification.json",
+          "pointer": "",
+          "scope": "adjacent admit-only behavior only; not drain; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "M0.45.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-step-attempt-qualification.json",
+          "pointer": "",
+          "scope": "adjacent root execution only; not drain; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        }
+      ],
+      "delta": "No direct Original HTTP operation. Native drain is an observer over bounded eligible inbox roots; adjacent prompt/inbox/event scenarios do not establish this drain contract.",
+      "remaining": "No direct HTTP operation exists; actor semantics and process-local ownership need Rust validation. The listed Original qualifications are bounded to their declared scope; no M6 Rust consumer lane is PASS."
+    },
+    {
+      "kind": "command",
+      "identity": "session.inbox.list",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.inbox.list"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/9",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2E"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/9",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/133/scenario",
+          "scenarioID": "http-v232:session.inbox.list",
+          "sourcePointer": "/rows/133/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.inbox.list",
+            "line": 545
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M2E durable FIFO inbox v1.1",
+          "path": "specs/rust-m2e-implementation-brief.md",
+          "scope": "native inbox extension contract; not an Original endpoint effect",
+          "anchor": "m2e-durable-fifo-inbox-v11"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.44.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-durable-admission-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r01 scope: Real HTTP admit-only path and native Core admission with an explicitly passive provided scheduler observer. Fresh observer SQLite connections verify committed rows/events before wake callback returns. Scope limited to admission/order, with delivery, restart and concurrency in dedicated cases."
+        },
+        {
+          "version": "M0.44.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-durable-delivery-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r02 scope: M0.44.r02"
+        },
+        {
+          "version": "M0.44.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-admission-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r08 scope: M0.44.r08"
+        }
+      ],
+      "delta": "Same endpoint identity, but Native returns pending [{itemID,text,delivery}] records; Original inbox has broader durable item kinds (user/synthetic/compaction/move) and its own projection/envelope.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.inbox.cancel",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.inbox.cancel"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/10",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2E + M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/10",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/132/scenario",
+          "scenarioID": "http-v232:session.inbox.cancel",
+          "sourcePointer": "/rows/132/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.inbox.cancel",
+            "line": 559
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M2E durable FIFO inbox v1.1",
+          "path": "specs/rust-m2e-implementation-brief.md",
+          "scope": "native inbox extension contract; not an Original endpoint effect",
+          "anchor": "m2e-durable-fifo-inbox-v11"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.44.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-pending-mutation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r06 scope: Fresh direct Core scope with passive scheduler, complete committed primary and sentinel snapshots for nine phase checks. No HTTP error equivalence or actual model execution."
+        },
+        {
+          "version": "M0.44.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-admission-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r08 scope: M0.44.r08"
+        }
+      ],
+      "delta": "Same endpoint identity and no-content success shape. Native idempotency/conflict rules are bounded by its item model; Original describes unavailable items as no-op and may contain more item kinds.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.inbox.update",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.inbox.update"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/11",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2H + M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/11",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/134/scenario",
+          "scenarioID": "http-v232:session.inbox.update",
+          "sourcePointer": "/rows/134/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.inbox.update",
+            "line": 572
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "2-joining-wakes-and-waiting-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.44.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-pending-mutation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r06 scope: Fresh direct Core scope with passive scheduler, complete committed primary and sentinel snapshots for nine phase checks. No HTTP error equivalence or actual model execution."
+        },
+        {
+          "version": "M0.44.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-boundary-order-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r07 scope: Unchanged Original pinned tests validate safe/idle selection and control boundaries using a controlled in-process model service. The queued-before-move control case observes expected compaction-unavailable on empty history, not successful compaction."
+        },
+        {
+          "version": "M0.44.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-admission-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.44.r08 scope: M0.44.r08"
+        }
+      ],
+      "delta": "Same endpoint identity and queue|steer surface. Native wake/scheduling is process-local; Original mutates broader durable inbox delivery records and schedules its Session loop.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.wake",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/12",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/12",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "1-public-rust-api-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "2-joining-wakes-and-waiting-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "6-capacity-queued-ownership-and-transport-m3c0406"
+        },
+        {
+          "version": "M0.44.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-durable-admission-qualification.json",
+          "pointer": "",
+          "scope": "wake/steer starts from durable admission boundary; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "M0.44.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-pending-mutation-qualification.json",
+          "pointer": "",
+          "scope": "pending mutation changes steering eligibility; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "M0.44.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-boundary-order-qualification.json",
+          "pointer": "",
+          "scope": "input/steer boundary ordering; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "M0.45.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-step-attempt-qualification.json",
+          "pointer": "",
+          "scope": "execution ownership and step start; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "M0.45.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-claim-release-qualification.json",
+          "pointer": "",
+          "scope": "claim release at terminal boundaries; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+          "path": "rust/target/continuation-worktree/rust/cli/src/session_execution.rs",
+          "pointer": "Coordinator::wake",
+          "symbol": "pub async fn wake(&self, key: &str, scope: Scope)",
+          "scope": "закреплённая native SessionExecution реализация; не Original behavior evidence"
+        }
+      ],
+      "delta": "No direct Original HTTP operation. Native calls SessionExecution.wake with input/steer scope; this process-local intent can start a period but is not a durable inbox fact.",
+      "remaining": "No direct HTTP operation exists; actor semantics and process-local ownership need Rust validation. The listed Original qualifications are bounded to their declared scope; no M6 Rust consumer lane is PASS.",
+      "actorMapping": {
+        "api": "SessionExecution Coordinator",
+        "method": "wake",
+        "version": "M3C v1.2",
+        "scope": "process-local Session-ID ownership; not an HTTP endpoint"
+      }
+    },
+    {
+      "kind": "command",
+      "identity": "session.awaitIdle",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/13",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/13",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "1-public-rust-api-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "2-joining-wakes-and-waiting-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "6-capacity-queued-ownership-and-transport-m3c0406"
+        },
+        {
+          "version": "M0.45.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-step-attempt-qualification.json",
+          "pointer": "",
+          "scope": "period/run lifecycle surrounding idle settlement; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "M0.45.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-claim-release-qualification.json",
+          "pointer": "",
+          "scope": "claim release at terminal boundaries; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "M0.45.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-retained-claim-recovery-qualification.json",
+          "pointer": "",
+          "scope": "retained claims and restart settlement; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+          "path": "rust/target/continuation-worktree/rust/cli/src/session_execution.rs",
+          "pointer": "Coordinator::await_idle",
+          "symbol": "pub async fn await_idle(&self, key: &str)",
+          "scope": "закреплённая native SessionExecution реализация; не Original behavior evidence"
+        }
+      ],
+      "delta": "No direct Original HTTP operation. Native waits across selected/queued ownership and successors per M3C; it is an execution actor, not a provider request or inbox admission.",
+      "remaining": "No direct HTTP operation exists; actor semantics and process-local ownership need Rust validation. The listed Original qualifications are bounded to their declared scope; no M6 Rust consumer lane is PASS.",
+      "actorMapping": {
+        "api": "SessionExecution Coordinator",
+        "method": "await_idle",
+        "version": "M3C v1.2",
+        "scope": "process-local Session-ID ownership; not an HTTP endpoint"
+      }
+    },
+    {
+      "kind": "command",
+      "identity": "session.execution.active",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.active"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/14",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/14",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/116/scenario",
+          "scenarioID": "http-v232:session.active",
+          "sourcePointer": "/rows/116/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.active",
+            "line": 225
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "1-public-rust-api-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "6-capacity-queued-ownership-and-transport-m3c0406"
+        },
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+          "path": "rust/target/continuation-worktree/rust/cli/src/session_execution.rs",
+          "pointer": "Coordinator::active",
+          "symbol": "pub async fn active(&self) -> BTreeSet<String>",
+          "scope": "закреплённая native SessionExecution реализация; не Original behavior evidence"
+        }
+      ],
+      "delta": "Nearest Original endpoint is session.active. Original returns a map of active session IDs to {type:running}; Native returns an array and its M3C contract includes selected periods and queued reservations.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map.",
+      "actorMapping": {
+        "api": "SessionExecution Coordinator",
+        "method": "active",
+        "version": "M3C v1.2",
+        "scope": "process-local Session-ID ownership; not an HTTP endpoint"
+      }
+    },
+    {
+      "kind": "command",
+      "identity": "session.execution.isActive",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/15",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M3C v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/15",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "1-public-rust-api-m3c0103"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "3-native-commands-and-versions-m3c04"
+        },
+        {
+          "version": "M3C Public Contract v1.2",
+          "path": "specs/rust-m3c-public-contract.md",
+          "scope": "process-local SessionExecution/API contract, not Original HTTP operation",
+          "anchor": "6-capacity-queued-ownership-and-transport-m3c0406"
+        },
+        {
+          "version": "M0.45.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-step-attempt-qualification.json",
+          "pointer": "",
+          "scope": "active period start; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "M0.45.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-claim-release-qualification.json",
+          "pointer": "",
+          "scope": "claim release and inactive boundary; adjacent accepted observation only, not a direct HTTP operation or actor-equivalence result"
+        },
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+          "path": "rust/target/continuation-worktree/rust/cli/src/session_execution.rs",
+          "pointer": "Coordinator::is_active",
+          "symbol": "pub async fn is_active(&self, key: &str) -> bool",
+          "scope": "закреплённая native SessionExecution реализация; не Original behavior evidence"
+        }
+      ],
+      "delta": "No direct Original HTTP operation. Native reports actor ownership for one Session key, including queued reservations per M3C; do not infer this from a single Original active map snapshot.",
+      "remaining": "No direct HTTP operation exists; actor semantics and process-local ownership need Rust validation. The listed Original qualifications are bounded to their declared scope; no M6 Rust consumer lane is PASS.",
+      "actorMapping": {
+        "api": "SessionExecution Coordinator",
+        "method": "is_active",
+        "version": "M3C v1.2",
+        "scope": "process-local Session-ID ownership; not an HTTP endpoint"
+      }
+    },
+    {
+      "kind": "command",
+      "identity": "form.list",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:form.list"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/16",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.b form public contract"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/16",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/71/scenario",
+          "scenarioID": "http-v232:form.list",
+          "sourcePointer": "/rows/71/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/form.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "form.list",
+            "line": 12
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.b public contract v1.0.4",
+          "path": "specs/rust-native-form-public-contract.md",
+          "scope": "Original/native form operation schema and transport mapping",
+          "anchor": "jsonl-and-http"
+        },
+        {
+          "version": "M0.41.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-form-recipient-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r01 scope: Observed fixed/generated creation and pending recipient visibility for two string-field forms. Answer and cancellation operations were not invoked."
+        },
+        {
+          "version": "M0.41.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-form-durability-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r05 scope: Direct authenticated Form HTTP profile, same owned SQLite and two distinct server processes. Tool/MCP-mediated history belongs to its own scope."
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path. Original HTTP returns {location,data:Info[]}; Native command returns Info[] directly. Both list pending forms, but process lifetime/durability scope must stay explicit.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.form.list",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.form.list"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/17",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.b form public contract"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/17",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/128/scenario",
+          "scenarioID": "http-v232:session.form.list",
+          "sourcePointer": "/rows/128/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.form.list",
+            "line": 725
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.b public contract v1.0.4",
+          "path": "specs/rust-native-form-public-contract.md",
+          "scope": "Original/native form operation schema and transport mapping",
+          "anchor": "jsonl-and-http"
+        },
+        {
+          "version": "M0.41.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-form-recipient-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r01 scope: Observed fixed/generated creation and pending recipient visibility for two string-field forms. Answer and cancellation operations were not invoked."
+        },
+        {
+          "version": "M0.41.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-form-durability-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r05 scope: Direct authenticated Form HTTP profile, same owned SQLite and two distinct server processes. Tool/MCP-mediated history belongs to its own scope."
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path and pending Info[] meaning; HTTP wraps data and requires session path identity, while Native JSONL returns raw array.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.form.create",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.form.create"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/18",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.b form public contract"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/18",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/126/scenario",
+          "scenarioID": "http-v232:session.form.create",
+          "sourcePointer": "/rows/126/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.form.create",
+            "line": 740
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.b public contract v1.0.4",
+          "path": "specs/rust-native-form-public-contract.md",
+          "scope": "Original/native form operation schema and transport mapping",
+          "anchor": "jsonl-and-http"
+        },
+        {
+          "version": "M4.07.b public contract v1.0.4",
+          "path": "specs/rust-native-form-public-contract.md",
+          "scope": "field and answer contract; bounded form behavior",
+          "anchor": "fields-and-answers"
+        },
+        {
+          "version": "M0.41.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-form-recipient-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r01 scope: Observed fixed/generated creation and pending recipient visibility for two string-field forms. Answer and cancellation operations were not invoked."
+        },
+        {
+          "version": "M0.41.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-form-durability-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r05 scope: Direct authenticated Form HTTP profile, same owned SQLite and two distinct server processes. Tool/MCP-mediated history belongs to its own scope."
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation family. Original HTTP carries sessionID in path and may use body id; Native command uses sessionID/formID and returns raw Info, while HTTP wraps {data:Info}.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.form.get",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.form.get"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/19",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.b form public contract"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/19",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/127/scenario",
+          "scenarioID": "http-v232:session.form.get",
+          "sourcePointer": "/rows/127/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.form.get",
+            "line": 756
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.b public contract v1.0.4",
+          "path": "specs/rust-native-form-public-contract.md",
+          "scope": "Original/native form operation schema and transport mapping",
+          "anchor": "jsonl-and-http"
+        },
+        {
+          "version": "M0.41.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-form-recipient-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r01 scope: Observed fixed/generated creation and pending recipient visibility for two string-field forms. Answer and cancellation operations were not invoked."
+        },
+        {
+          "version": "M0.41.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-form-durability-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r05 scope: Direct authenticated Form HTTP profile, same owned SQLite and two distinct server processes. Tool/MCP-mediated history belongs to its own scope."
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path and Info+state meaning; Original wraps {data:Detail}, Native returns Detail directly.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.form.reply",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.form.reply"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/20",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.b form public contract"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/20",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/129/scenario",
+          "scenarioID": "http-v232:session.form.reply",
+          "sourcePointer": "/rows/129/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.form.reply",
+            "line": 771
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.b public contract v1.0.4",
+          "path": "specs/rust-native-form-public-contract.md",
+          "scope": "Original/native form operation schema and transport mapping",
+          "anchor": "jsonl-and-http"
+        },
+        {
+          "version": "M4.07.b public contract v1.0.4",
+          "path": "specs/rust-native-form-public-contract.md",
+          "scope": "field and answer contract; bounded form behavior",
+          "anchor": "fields-and-answers"
+        },
+        {
+          "version": "M0.41.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-form-answer-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r02 scope: One selected valid HTTP answer and a separate actual exported pending consumer joined to the same complete terminal result."
+        },
+        {
+          "version": "M0.41.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-form-rejected-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r03 scope: Eight exact invalid HTTP answer cases and one direct exported requester rejection/recovery. Counts are bounded by observed public barriers."
+        },
+        {
+          "version": "M0.41.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-form-durability-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r05 scope: Direct authenticated Form HTTP profile, same owned SQLite and two distinct server processes. Tool/MCP-mediated history belongs to its own scope."
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path and no-content success; Native returns null in command envelope, Original HTTP returns 204. Form validation, exact error variants and requester settlement remain scope-specific.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.form.cancel",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.form.cancel"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/21",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.b form public contract"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/21",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/125/scenario",
+          "scenarioID": "http-v232:session.form.cancel",
+          "sourcePointer": "/rows/125/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.form.cancel",
+            "line": 787
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.b public contract v1.0.4",
+          "path": "specs/rust-native-form-public-contract.md",
+          "scope": "Original/native form operation schema and transport mapping",
+          "anchor": "jsonl-and-http"
+        },
+        {
+          "version": "M0.41.r04 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r4-form-cancel-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r04 scope: Explicit HTTP and direct exported service cancellation, plus interruption of a genuine waiting local Form.ask requester. No remote consumer transport exercise."
+        },
+        {
+          "version": "M0.41.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-form-durability-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.41.r05 scope: Direct authenticated Form HTTP profile, same owned SQLite and two distinct server processes. Tool/MCP-mediated history belongs to its own scope."
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path and no-content success; Native returns null in command envelope, Original HTTP returns 204 and accepts cancellation message query.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "permission.saved.list",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:permission.saved.list"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/22",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.a permission operations"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/22",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/93/scenario",
+          "scenarioID": "http-v232:permission.saved.list",
+          "sourcePointer": "/rows/93/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/permission.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "permission.saved.list",
+            "line": 44
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.a public operations/corpus v1.0.9",
+          "path": "specs/rust-native-permission-public-corpus.md",
+          "scope": "permission command schemas; Original behavior scope remains limited to cited M0 consumer/form acts and HTTP scenario declarations",
+          "anchor": "jsonl-operations"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path family. Original defaults projectID from the active Location and wraps {data}; Native defaults from configured permission profile and returns Saved[] directly. Disabled-profile behavior differs by transport, as recorded in operation inventory.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "permission.saved.remove",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:permission.saved.remove"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/23",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.a permission operations"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/23",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/94/scenario",
+          "scenarioID": "http-v232:permission.saved.remove",
+          "sourcePointer": "/rows/94/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/permission.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "permission.saved.remove",
+            "line": 76
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.a public operations/corpus v1.0.9",
+          "path": "specs/rust-native-permission-public-corpus.md",
+          "scope": "permission command schemas; Original behavior scope remains limited to cited M0 consumer/form acts and HTTP scenario declarations",
+          "anchor": "jsonl-operations"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path and 204/no-content outcome. Native uses savedID and null command result; Original uses path id and HTTP 204.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "permission.request.list",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:permission.request.list"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/24",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.a permission operations"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/24",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/92/scenario",
+          "scenarioID": "http-v232:permission.request.list",
+          "sourcePointer": "/rows/92/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/permission.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "permission.request.list",
+            "line": 29
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.a public operations/corpus v1.0.9",
+          "path": "specs/rust-native-permission-public-corpus.md",
+          "scope": "permission command schemas; Original behavior scope remains limited to cited M0 consumer/form acts and HTTP scenario declarations",
+          "anchor": "jsonl-operations"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path and pending Request[] meaning; Original wraps location/data, Native returns raw array. Pending requests are in-memory in both scoped observations.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.permission.list",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.permission.list"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/25",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.a permission operations"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/25",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/142/scenario",
+          "scenarioID": "http-v232:session.permission.list",
+          "sourcePointer": "/rows/142/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/permission.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.permission.list",
+            "line": 114
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.a public operations/corpus v1.0.9",
+          "path": "specs/rust-native-permission-public-corpus.md",
+          "scope": "permission command schemas; Original behavior scope remains limited to cited M0 consumer/form acts and HTTP scenario declarations",
+          "anchor": "jsonl-operations"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path and Request[] meaning; Original validates Session then returns {data}; Native command returns array and its disabled-profile path has its own documented behavior.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.permission.create",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.permission.create"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/26",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.a permission operations"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/26",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/140/scenario",
+          "scenarioID": "http-v232:session.permission.create",
+          "sourcePointer": "/rows/140/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/permission.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.permission.create",
+            "line": 88
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.a public operations/corpus v1.0.9",
+          "path": "specs/rust-native-permission-public-corpus.md",
+          "scope": "permission command schemas; Original behavior scope remains limited to cited M0 consumer/form acts and HTTP scenario declarations",
+          "anchor": "jsonl-operations"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path family. Native requires sessionID/action/resources and returns {id,effect}; Original wraps data and applies its Location/Session permission policy. Do not equate profile namespaces or effect result with a particular decision unless the case says so.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.permission.get",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.permission.get"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/27",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.a permission operations"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/27",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/141/scenario",
+          "scenarioID": "http-v232:session.permission.get",
+          "sourcePointer": "/rows/141/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/permission.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.permission.get",
+            "line": 127
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.a public operations/corpus v1.0.9",
+          "path": "specs/rust-native-permission-public-corpus.md",
+          "scope": "permission command schemas; Original behavior scope remains limited to cited M0 consumer/form acts and HTTP scenario declarations",
+          "anchor": "jsonl-operations"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path and request record meaning; HTTP wraps {data}, Native returns raw Request. Native pending request IDs are process-local and stale/wrong-session requests are PERMISSION_NOT_FOUND.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.permission.reply",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:session.permission.reply"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/28",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M4.07.a permission operations"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/28",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/143/scenario",
+          "scenarioID": "http-v232:session.permission.reply",
+          "sourcePointer": "/rows/143/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/permission.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.permission.reply",
+            "line": 142
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "M4.07.a public operations/corpus v1.0.9",
+          "path": "specs/rust-native-permission-public-corpus.md",
+          "scope": "permission command schemas; Original behavior scope remains limited to cited M0 consumer/form acts and HTTP scenario declarations",
+          "anchor": "jsonl-operations"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        }
+      ],
+      "delta": "Same operation/path and no-content success; HTTP 204, Native null command result. Decisions release native pending work under its profile; exact effects and message content are separately scoped.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.instructions.entry.list",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:experimental.session.instructions.entry.list"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/29",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "Native Instructions v1.4"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/29",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/61/scenario",
+          "scenarioID": "http-v232:experimental.session.instructions.entry.list",
+          "sourcePointer": "/rows/61/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.instructions.entry.list",
+            "line": 586
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "Native Instructions public contract v1.4",
+          "path": "specs/rust-native-instructions-public-contract.md",
+          "scope": "Instructions activation, API shapes, defaults and errors",
+          "anchor": "ni01-activation-and-api"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.46.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-instruction-assembly-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r01 scope: One accepted Original selected primary request with built-ins, project-file discovery, skill guidance and explicit session entry. No claim for all alternative guidance, later source chronology, platform capability or Rust."
+        },
+        {
+          "version": "M0.46.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-instruction-blobs-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r02 scope: Accepted exact canonical hash observation plus two unchanged Original Core tests of durable blob hash/value and initial/current state, read-free commit and same-value no-op deduplication. Cross-source global behavior is source-derived, no new epoch or restart evidence."
+        },
+        {
+          "version": "M0.46.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-frozen-instruction-updates-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r03 scope: Selected observed same-epoch initial/change/repeat/remove and preserved frozen exact text through one accepted reopen. Other source transitions and target parity are separate."
+        },
+        {
+          "version": "M0.46.r04 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r4-unavailable-instructions-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r04 scope: Established-value retention at public library boundary and first-initialization recovery on the owned Linux permission fixture."
+        },
+        {
+          "version": "M0.46.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-instruction-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r08 scope: Original Instructions source-to-request and epoch reconciliation. Historical and focused scopes retained separately from Rust parity."
+        }
+      ],
+      "delta": "Same experimental operation identity. Original HTTP path includes /api/experimental/session/{sessionID}/instructions/entries and wraps {data}; Native command returns sorted [{key,value}] directly and requires --instructions v2.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.instructions.entry.put",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:experimental.session.instructions.entry.put"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/30",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "Native Instructions v1.4"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/30",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/62/scenario",
+          "scenarioID": "http-v232:experimental.session.instructions.entry.put",
+          "sourcePointer": "/rows/62/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.instructions.entry.put",
+            "line": 603
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "Native Instructions public contract v1.4",
+          "path": "specs/rust-native-instructions-public-contract.md",
+          "scope": "Instructions activation, API shapes, defaults and errors",
+          "anchor": "ni01-activation-and-api"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.46.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-instruction-assembly-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r01 scope: One accepted Original selected primary request with built-ins, project-file discovery, skill guidance and explicit session entry. No claim for all alternative guidance, later source chronology, platform capability or Rust."
+        },
+        {
+          "version": "M0.46.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-instruction-blobs-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r02 scope: Accepted exact canonical hash observation plus two unchanged Original Core tests of durable blob hash/value and initial/current state, read-free commit and same-value no-op deduplication. Cross-source global behavior is source-derived, no new epoch or restart evidence."
+        },
+        {
+          "version": "M0.46.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-frozen-instruction-updates-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r03 scope: Selected observed same-epoch initial/change/repeat/remove and preserved frozen exact text through one accepted reopen. Other source transitions and target parity are separate."
+        },
+        {
+          "version": "M0.46.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-instruction-fork-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r05 scope: Early cutoff and independent entry changes come from the accepted M0F05 archive. Copied frozen text and retained newest value after event replay come from the selected unchanged focused case."
+        },
+        {
+          "version": "M0.46.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-instruction-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r08 scope: Original Instructions source-to-request and epoch reconciliation. Historical and focused scopes retained separately from Rust parity."
+        }
+      ],
+      "delta": "Same experimental operation family but HTTP uses PUT with key in path and returns 204; Native command uses {sessionID,key,value} and returns null. Native opt-in/storage and M0.46 instruction epoch effects must not be inferred from declaration alone.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "command",
+      "identity": "session.instructions.entry.remove",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:experimental.session.instructions.entry.remove"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2,m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/commands/31",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "Native Instructions v1.4"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/commands/31",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/63/scenario",
+          "scenarioID": "http-v232:experimental.session.instructions.entry.remove",
+          "sourcePointer": "/rows/63/sourceContract/endpoint",
+          "declaration": {
+            "path": "packages/protocol/src/groups/session.ts",
+            "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+            "symbol": "session.instructions.entry.remove",
+            "line": 622
+          },
+          "scope": "versioned HTTP declaration plus exact scenario fixture; backend execution is not proven by this row"
+        },
+        {
+          "version": "Native Instructions public contract v1.4",
+          "path": "specs/rust-native-instructions-public-contract.md",
+          "scope": "Instructions activation, API shapes, defaults and errors",
+          "anchor": "ni01-activation-and-api"
+        },
+        {
+          "version": "M0.43.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.43.r06 scope: Original consumer call reconciliation with qualified runtime proof and remaining gaps. Declaration context preserved; no additional runtime or Rust parity claim."
+        },
+        {
+          "version": "M0.46.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-frozen-instruction-updates-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r03 scope: Selected observed same-epoch initial/change/repeat/remove and preserved frozen exact text through one accepted reopen. Other source transitions and target parity are separate."
+        },
+        {
+          "version": "M0.46.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-move-instruction-epoch-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r06 scope: One archived Original M0F06 owned Move and reopen, covering the public request baseline and chronological destination discovery."
+        },
+        {
+          "version": "M0.46.r07 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r7-instruction-epoch-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r07 scope: Archived Original M0F04 and M0F07. Epoch behavior derived from public provider requests and durable events for the selected transitions."
+        },
+        {
+          "version": "M0.46.r08 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r8-instruction-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.46.r08 scope: Original Instructions source-to-request and epoch reconciliation. Historical and focused scopes retained separately from Rust parity."
+        }
+      ],
+      "delta": "Same experimental operation family but HTTP uses DELETE with key in path and returns 204; Native command returns null. Removal semantics are visible at the appropriate instruction update/step boundary, not equivalent to immediate provider context mutation.",
+      "remaining": "HTTP scenario identity/schema and cited Original acts do not establish Rust parity. Verify this operation through its Rust M6 consumers (Web, TUI, Desktop, SDK Promise, SDK Effect, ACP); none is marked PASS by this map."
+    },
+    {
+      "kind": "launch",
+      "identity": "agent",
+      "referenceVersion": "Original baseline 2.0.16 at 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a; HTTP v2.3.2 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/launches/0",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2A v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/launches/0",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "M0.37 HTTP/CLI enumeration, release 2.3.2",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/map.json.gz",
+          "pointer": "/partitions",
+          "scope": "Original CLI agent-management surfaces are not equivalent to native agent launch"
+        },
+        {
+          "version": "M2A v1.1 + addendum v1.2",
+          "path": "specs/rust-m2a-public-contract.md",
+          "scope": "native agent runner launch; Original CLI agent-management is not an equivalent launch",
+          "anchor": "m2a-01-launch"
+        }
+      ],
+      "delta": "Новый native agent JSONL runner, а не Original CLI-команда управления агентами (/api/agent). Нет прямого Original launch эквивалента; M2A readiness и operation stream квалифицируются отдельно.",
+      "remaining": "HTTP scenario mapping is empty because a launch is not an HTTP operation. Original launch cases establish only their exact reference lifecycle; Rust parity and all M6 consumer lanes remain unqualified."
+    },
+    {
+      "kind": "launch",
+      "identity": "serve",
+      "referenceVersion": "Original baseline 2.0.16 at 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a; HTTP v2.3.2 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/launches/1",
+        "contractVersions": [
+          "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "M2A v1.2"
+        ]
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/launches/1",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows",
+          "scope": "the enumerated V2 HTTP surface is broader than native M2 serve"
+        },
+        {
+          "version": "M2B v1.0 + addendum v1.1",
+          "path": "specs/rust-m2b-public-contract.md",
+          "scope": "native experimental loopback server launch",
+          "anchor": "m2b-01-launch"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/requirements/0",
+          "scope": "SERVE01 finite source requirement; no Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/requirements/1",
+          "scope": "SERVE02 finite source requirement; no Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/requirements/2",
+          "scope": "SERVE03 finite source requirement; no Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/requirements/3",
+          "scope": "SERVE04 finite source requirement; no Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/requirements/4",
+          "scope": "SERVE05 finite source requirement; no Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/requirements/5",
+          "scope": "SERVE06 finite source requirement; no Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/cases/0",
+          "originalCase": "foreground",
+          "scope": "observed Original serve case; exact captured lifecycle only, not native Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/cases/1",
+          "originalCase": "stdio",
+          "scope": "observed Original serve case; exact captured lifecycle only, not native Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/cases/2",
+          "originalCase": "service",
+          "scope": "observed Original serve case; exact captured lifecycle only, not native Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/cases/3",
+          "originalCase": "occupied_port",
+          "scope": "observed Original serve case; exact captured lifecycle only, not native Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/cases/4",
+          "originalCase": "conflict",
+          "scope": "observed Original serve case; exact captured lifecycle only, not native Rust parity"
+        },
+        {
+          "version": "M0.14 brief v1.0.4 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-serve-qualification.json",
+          "pointer": "/HTTP_summary",
+          "scope": "aggregate HTTP observations for the accepted serve profile"
+        }
+      ],
+      "delta": "Native serve — экспериментальный loopback adapter с двумя M2 маршрутами; Original M0.14 serve acceptance covers foreground/stdio/service/occupied-port/conflicting-mode lifecycle, not Rust parity or full V2 HTTP surface.",
+      "remaining": "HTTP scenario mapping is empty because a launch is not an HTTP operation. Original launch cases establish only their exact reference lifecycle; Rust parity and all M6 consumer lanes remain unqualified."
+    },
+    {
+      "kind": "route",
+      "identity": "POST /experimental/m2/command",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/routes/0"
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/routes/0",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows",
+          "scenarioID": null,
+          "scope": "universal M2 command adapter has no V2 endpoint identity"
+        },
+        {
+          "version": "M2B v1.0 + addendum v1.1",
+          "path": "specs/rust-m2b-public-contract.md",
+          "scope": "experimental command transport/auth; universal dispatcher has no direct V2 endpoint",
+          "anchor": "m2b-02-httpauthentication"
+        },
+        {
+          "version": "M2B v1.0 + addendum v1.1",
+          "path": "specs/rust-m2b-public-contract.md",
+          "scope": "command correlation and forwarding limits",
+          "anchor": "m2b-03-durabilitycorrelation"
+        }
+      ],
+      "delta": "Универсальный диспетчер native command envelopes; у самого пути нет прямого V2 endpoint/сценария. Каждая операция отдельно сопоставлена в operation bindings; experimental error/status/auth/body limits не тождественны V2 route envelopes.",
+      "dispatchesTo": [
+        "close",
+        "session.create",
+        "session.prompt",
+        "session.resume",
+        "session.history",
+        "session.interrupt",
+        "session.enqueue",
+        "session.steer",
+        "session.drain",
+        "session.inbox.list",
+        "session.inbox.cancel",
+        "session.inbox.update",
+        "session.wake",
+        "session.awaitIdle",
+        "session.execution.active",
+        "session.execution.isActive",
+        "form.list",
+        "session.form.list",
+        "session.form.create",
+        "session.form.get",
+        "session.form.reply",
+        "session.form.cancel",
+        "permission.saved.list",
+        "permission.saved.remove",
+        "permission.request.list",
+        "session.permission.list",
+        "session.permission.create",
+        "session.permission.get",
+        "session.permission.reply",
+        "session.instructions.entry.list",
+        "session.instructions.entry.put",
+        "session.instructions.entry.remove"
+      ],
+      "remaining": "Universal M2 dispatcher has no direct V2 endpoint. Operation-specific HTTP references are in command bindings; verify adapter transport and each Rust consumer operation separately. No M6 lane is marked PASS."
+    },
+    {
+      "kind": "route",
+      "identity": "GET /experimental/m2/events",
+      "referenceVersion": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "httpScenarios": [
+        "http-v232:event.subscribe"
+      ],
+      "nativeContract": {
+        "version": "candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2b/2",
+        "path": "specs/rust-m2-operation-inventory.json",
+        "pointer": "/routes/1"
+      },
+      "sources": [
+        {
+          "version": "Rust candidate 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; m2a/2 and m2b/2",
+          "path": "specs/rust-m2-operation-inventory.json",
+          "pointer": "/routes/1",
+          "scope": "документированный интерфейс кандидата; не является M6 consumer pass"
+        },
+        {
+          "version": "HTTP v2.3.2 / M0.37 CE1.1 at ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+          "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+          "pointer": "/rows/13/scenario",
+          "scenarioID": "http-v232:event.subscribe",
+          "scope": "Original general event feed scenario; native M2 stream is narrowed to execution events"
+        },
+        {
+          "version": "M2B v1.0 + addendum v1.1",
+          "path": "specs/rust-m2b-public-contract.md",
+          "scope": "M2 execution event stream contract",
+          "anchor": "m2b-04-sse"
+        },
+        {
+          "version": "M2B v1.0 + addendum v1.1",
+          "path": "specs/rust-m2b-public-contract.md",
+          "scope": "subscriber disconnect behavior",
+          "anchor": "m2b-05-disconnectioninterruption"
+        },
+        {
+          "version": "M0.39.r01 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r1-sse-cursor-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.39.r01 scope: M0.39.r01"
+        },
+        {
+          "version": "M0.39.r02 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r2-sse-live-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.39.r02 scope: One authenticated real loopback durable follow scenario with explicit event persistence; client-triggered barriers, no server scheduling or reconnect claim."
+        },
+        {
+          "version": "M0.39.r03 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r3-sse-framing-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.39.r03 scope: Two exact HTTP entity-body prefixes and their matching Unicode event. Independent byte partitions test decoding without claiming packet timing."
+        },
+        {
+          "version": "M0.39.r04 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r4-sse-reconnect-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.39.r04 scope: Client response and connection closure, re-subscription and continued live delivery through observed sequence3."
+        },
+        {
+          "version": "M0.39.r05 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r5-sse-backpressure-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.39.r05 scope: Configured native public volatile SSE, one bounded staged receiver-pressure run with explicit client cancellation and healthy fresh attachment. Durable reconnect linked to M0.39.r04; no durable pressure or wire error type claim."
+        },
+        {
+          "version": "M0.39.r06 accepted on Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "specs/rust-m0r6-sse-reconciliation-qualification.json",
+          "pointer": "",
+          "scope": "Accepted Original M0.39.r06 scope: ['Durable aggregate sequence and watermark on session log', 'Volatile application delivery and explicit client replacement at captured boundary', 'No hidden subscription retry within the exact hash-bound exercised direct HTTP scenarios; per-case call-site proof is distinct from any server-side accept counter']"
+        }
+      ],
+      "delta": "Подписывает только live execution events для M2; Original event.subscribe покрывает общий server/plugin event feed и accepted SSE cursor/replay/framing behavior. Разрыв/повторная подписка и отсутствие общего feed отмечены отдельно.",
+      "remaining": "The adapter route itself is not a V2-equivalent operation. Verify transport/auth/body limits and each dispatched behavior in Rust consumer lanes; no M6 lane is marked PASS."
+    }
+  ]
+}
