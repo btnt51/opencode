@@ -54,9 +54,26 @@ struct Engine {
     waits: BTreeMap<u64, Wait>,
     seq: u64,
 }
+// V2 releases cancelled identities; native JSONL keeps its existing tombstone.
+// A newer admission consumes the release without removing the cancellation fact.
+fn v2_cancelled(db: &Connection, item: &str) -> Result<bool> {
+    db.query_row(
+        "SELECT EXISTS(SELECT 1 FROM items WHERE id=?1 AND pending=-1 AND EXISTS(SELECT 1 FROM inbox_events cancelled WHERE cancelled.item=?1 AND cancelled.session=items.session AND cancelled.kind='session.inbox.cancelled' AND cancelled.seq>COALESCE((SELECT seq FROM admission_events WHERE item=?1),0)))",
+        [item], |row| row.get(0),
+    ).map_err(|_| "STORAGE_FAILED")
+}
+fn inbox_sequence(db: &Connection, session: &str, minimum: u64) -> Result<u64> {
+    db.query_row(
+        "SELECT COALESCE(MAX(seq),0)+1 FROM (SELECT seq FROM admission_events WHERE session=?1 UNION ALL SELECT seq FROM inbox_events WHERE session=?1)",
+        [session], |row| row.get::<_, u64>(0),
+    ).map(|seq| seq.max(minimum)).map_err(|_| "STORAGE_FAILED")
+}
 // Legacy profiles retained the native item but not the original admission
 // timestamp/delivery. Persist recovery metadata once, without inventing an event.
 fn stored_admission(db: &Connection, session: &str, item: &str) -> Result<Value> {
+    if v2_cancelled(db, item)? {
+        return Ok(Value::Null);
+    }
     let event = db
         .query_row(
             "SELECT session,event FROM admission_events WHERE item=?",
@@ -1050,7 +1067,8 @@ impl Engine {
             .optional()
             .map_err(|_| "STORAGE_FAILED")?;
         if ["session.prompt", "session.enqueue", "session.steer"].contains(&op) {
-            if let Some((old, _)) = old {
+            let released = admission && v2_cancelled(&self.adapter.db.lock().unwrap(), item)?;
+            if let Some((old, _)) = old.filter(|_| !released) {
                 if old != s {
                     return Err("CONFLICT");
                 }
@@ -1106,24 +1124,35 @@ impl Engine {
             let event = {
                 let mut db = self.adapter.db.lock().unwrap();
                 let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+                if released {
+                    // Move the old admission intact before replacing its current
+                    // read model. Cancellation and every old envelope remain durable.
+                    transaction.execute(
+                        "INSERT INTO inbox_events SELECT item,session,seq,'session.inbox.enqueued',event FROM admission_events WHERE item=?",
+                        [item],
+                    ).map_err(|_| "STORAGE_FAILED")?;
+                    transaction
+                        .execute("DELETE FROM admission_events WHERE item=?", [item])
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    transaction
+                        .execute("DELETE FROM items WHERE id=?", [item])
+                        .map_err(|_| "STORAGE_FAILED")?;
+                }
                 transaction
                     .execute(
                         "INSERT INTO items VALUES (?,?,?,?)",
                         params![item, s, text, if op == "session.enqueue" { 1 } else { 2 }],
                     )
                     .map_err(|_| "STORAGE_FAILED")?;
-                let high_water: u64 = transaction
-                    .query_row(
-                        "SELECT COALESCE(MAX(seq),0)+1 FROM admission_events WHERE session=?",
-                        [s],
-                        |row| row.get(0),
-                    )
-                    .map_err(|_| "STORAGE_FAILED")?;
-                let seq = high_water.max(if admission {
-                    r["admissionSeq"].as_u64().unwrap_or(0)
-                } else {
-                    0
-                });
+                let seq = inbox_sequence(
+                    &transaction,
+                    s,
+                    if admission {
+                        r["admissionSeq"].as_u64().unwrap_or(0)
+                    } else {
+                        0
+                    },
+                )?;
                 let event_id: String = transaction
                     .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
                         row.get(0)
@@ -1184,6 +1213,37 @@ impl Engine {
         }
         if old.1 <= 0 {
             return Err("CONFLICT");
+        }
+        if op == "session.inbox.cancel" && adapter {
+            let mut db = self.adapter.db.lock().unwrap();
+            let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+            // Retain a legacy item's recoverable payload before its ID can be
+            // reused, even when this profile predates admission_events.
+            stored_admission(&transaction, s, item)?;
+            let seq = inbox_sequence(&transaction, s, r["cancelSeq"].as_u64().unwrap_or(0))?;
+            let event_id: String = transaction
+                .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
+                    row.get(0)
+                })
+                .map_err(|_| "STORAGE_FAILED")?;
+            let created = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_millis() as u64;
+            let event = json!({"id":event_id,"created":created,"type":"session.inbox.cancelled",
+                "data":{"sessionID":s,"inboxID":item},"location":{"directory":self.adapter.c.directory},
+                "durable":{"aggregateID":s,"seq":seq,"version":1}});
+            transaction
+                .execute("UPDATE items SET pending=-1 WHERE id=?", [item])
+                .map_err(|_| "STORAGE_FAILED")?;
+            transaction
+                .execute(
+                    "INSERT INTO inbox_events VALUES (?,?,?,?,?)",
+                    params![item, s, seq, "session.inbox.cancelled", event.to_string()],
+                )
+                .map_err(|_| "STORAGE_FAILED")?;
+            transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+            return Ok(Some(event));
         }
         let mode = if op == "session.inbox.cancel" {
             -1

@@ -334,9 +334,25 @@ async fn admission(
     if let Some(seq) = event["durable"]["seq"].as_u64() {
         api.advance_sequence(seq);
     }
-    let item = admission_value(&event);
+    let item = if event.get("legacy").is_some() {
+        api.db
+            .lock()
+            .unwrap()
+            .query_row(
+                "SELECT data FROM tui_items WHERE id=? AND session=?",
+                params![id, sid],
+                |row| row.get::<_, String>(0),
+            )
+            .optional()
+            .ok()
+            .flatten()
+            .and_then(|raw| serde_json::from_str::<Value>(&raw).ok())
+            .unwrap_or_else(|| admission_value(&event))
+    } else {
+        admission_value(&event)
+    };
     let _ = api.db.lock().unwrap().execute(
-        "INSERT OR IGNORE INTO tui_items VALUES (?,?,?)",
+        "INSERT INTO tui_items VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET session=excluded.session,data=excluded.data",
         params![id, sid, item.to_string()],
     );
     Ok(Some(item))
@@ -420,10 +436,12 @@ fn reconcile_history(
                     .ok_or(())?;
                 let text = message["content"].as_str().ok_or(())?;
                 let existing = projected.iter().find(|value| value["id"] == id);
-                if existing.is_some_and(|value| value["type"] != "user" || value["text"] != text) {
+                let admission = admissions.iter().find(|value| value["id"] == id);
+                if existing.is_some_and(|value| value["type"] != "user")
+                    || admission.is_none() && existing.is_some_and(|value| value["text"] != text)
+                {
                     return Err(());
                 }
-                let admission = admissions.iter().find(|value| value["id"] == id);
                 if admission.is_some_and(|value| {
                     value["sessionID"] != session["id"]
                         || value["type"] != "user"
@@ -431,10 +449,12 @@ fn reconcile_history(
                 }) {
                     return Err(());
                 }
-                let created = existing
+                // A failed sidecar write may retain the prior generation of a
+                // released ID. The current native admission supplies its identity.
+                let created = admission
                     .and_then(|value| preserved_time(&value["time"]["created"]))
                     .or_else(|| {
-                        admission.and_then(|value| preserved_time(&value["time"]["created"]))
+                        existing.and_then(|value| preserved_time(&value["time"]["created"]))
                     })
                     .or_else(|| {
                         assistants
@@ -444,6 +464,7 @@ fn reconcile_history(
                     .or_else(|| preserved_time(&session["time"]["created"]))
                     .ok_or(())?;
                 let mut value = existing
+                    .filter(|value| value["text"] == text)
                     .cloned()
                     .unwrap_or_else(|| json!({"id":id,"type":"user","text":text}));
                 value["time"]["created"] = created;
@@ -1006,6 +1027,36 @@ async fn session_route(
     let Some(session) = api.session(sid) else {
         return failure(404, "Unknown session");
     };
+    if method == "DELETE" {
+        if let Some(item) = action.strip_prefix("inbox/") {
+            let event = match rpc(
+                state,
+                json!({"op":"session.inbox.cancel","sessionID":sid,
+                "itemID":item,"cancelSeq":api.sequence.fetch_add(1, Ordering::SeqCst)}),
+            )
+            .await
+            {
+                Ok(event) => event,
+                // The public V2 endpoint treats unavailable items as a no-op.
+                Err(409) => Value::Null,
+                Err(status) => return failure(status, "Cancellation unavailable"),
+            };
+            if !event.is_null() {
+                let seq = event["durable"]["seq"].as_u64().unwrap();
+                api.advance_sequence(seq);
+                api.save_sequence(seq);
+                let _ = api.db.lock().unwrap().execute(
+                    "DELETE FROM tui_items WHERE id=? AND session=?",
+                    params![item, sid],
+                );
+                let _ = api.events.send(event.to_string());
+            }
+            return Response::builder()
+                .status(204)
+                .body(Full::new(Bytes::new()).boxed_unsync())
+                .unwrap();
+        }
+    }
     match (method, action) {
         ("GET", "") => reply(200, json!({"data":session})),
         ("POST", "agent") | ("POST", "model") => {
@@ -1059,11 +1110,11 @@ async fn session_route(
                 let Some(id) = message["itemID"].as_str() else {
                     continue;
                 };
-                if admissions.iter().any(|item| item["id"] == id) {
-                    continue;
-                }
                 match admission(state, api, sid, id).await {
-                    Ok(Some(item)) => admissions.push(item),
+                    Ok(Some(item)) => {
+                        admissions.retain(|stored| stored["id"] != id);
+                        admissions.push(item);
+                    }
                     Ok(None) => {}
                     Err(status) => return failure(status, "History unavailable"),
                 }
@@ -1086,26 +1137,10 @@ async fn session_route(
             let mut data = Vec::new();
             for item in native.as_array().into_iter().flatten() {
                 let id = item["itemID"].as_str().unwrap_or("");
-                let projected = api
-                    .db
-                    .lock()
-                    .unwrap()
-                    .query_row(
-                        "SELECT data FROM tui_items WHERE id=? AND session=?",
-                        params![id, sid],
-                        |row| row.get::<_, String>(0),
-                    )
-                    .optional()
-                    .ok()
-                    .flatten()
-                    .and_then(|raw| serde_json::from_str::<Value>(&raw).ok());
-                match projected {
-                    Some(item) => data.push(item),
-                    None => match admission(state, api, sid, id).await {
-                        Ok(Some(item)) => data.push(item),
-                        Ok(None) => {}
-                        Err(status) => return failure(status, "Inbox unavailable"),
-                    },
+                match admission(state, api, sid, id).await {
+                    Ok(Some(item)) => data.push(item),
+                    Ok(None) => {}
+                    Err(status) => return failure(status, "Inbox unavailable"),
                 }
             }
             reply(200, json!({"data":data}))
@@ -1137,27 +1172,6 @@ async fn session_route(
                 Some(_) => return failure(400, "Invalid item ID"),
                 None => api.id("msg"),
             };
-            let old = api
-                .db
-                .lock()
-                .unwrap()
-                .query_row(
-                    "SELECT session,data FROM tui_items WHERE id=?",
-                    [&item],
-                    |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)),
-                )
-                .optional()
-                .ok()
-                .flatten();
-            if let Some((owner, raw)) = old {
-                if owner != sid {
-                    return failure(409, "Item identity conflict");
-                }
-                return reply(
-                    200,
-                    json!({"data":serde_json::from_str::<Value>(&raw).unwrap_or(Value::Null)}),
-                );
-            }
             match admission(state, api, sid, &item).await {
                 Ok(Some(value)) => return reply(200, json!({"data":value})),
                 Ok(None) => {}
@@ -1204,7 +1218,7 @@ async fn session_route(
             // This sidecar is only a projection. Its failure cannot undo or reject
             // the committed native admission; reads recover from the native event.
             let _ = api.db.lock().unwrap().execute(
-                "INSERT INTO tui_items VALUES (?,?,?)",
+                "INSERT INTO tui_items VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET session=excluded.session,data=excluded.data",
                 params![item, sid, value.to_string()],
             );
             if event.get("legacy").is_some() {
