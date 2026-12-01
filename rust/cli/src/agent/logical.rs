@@ -866,8 +866,20 @@ impl Driver for Native {
                 }
             };
             match result {
-                Ok(span) => match self.settle(span, &input, None, &cancel).await {
-                    Ok(needs_continuation) => Ok(AttemptResult::Completed { needs_continuation }),
+                Ok((content, calls, usage)) => match self
+                    .settle((content, calls), &input, None, &cancel)
+                    .await
+                {
+                    Ok(needs_continuation) => {
+                        if !cancel.is_cancelled() {
+                            if let (Some(assistant), Some(usage)) =
+                                (self.messages.first_mut(), usage)
+                            {
+                                assistant["usage"] = usage;
+                            }
+                        }
+                        Ok(AttemptResult::Completed { needs_continuation })
+                    }
                     Err("INTERRUPTED") => Err("INTERRUPTED"),
                     Err(error) => {
                         if let Some(assistant) = self.messages.first_mut() {

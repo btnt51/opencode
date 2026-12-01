@@ -681,7 +681,7 @@ fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Ve
         let instructions = message
             .get("type")
             .is_some_and(|kind| kind.is("instructions"));
-        for key in ["seq", "itemID"] {
+        for key in ["seq", "itemID", "usage"] {
             message.remove(key);
         }
         if logical || instructions {
@@ -1030,6 +1030,7 @@ mod read;
 mod search;
 mod shell;
 mod shell_parse;
+mod usage;
 mod write;
 use execution::run_ready;
 
@@ -1107,7 +1108,7 @@ async fn execute(
             saved?;
         }
         progress.0.store(step, Ordering::SeqCst);
-        let (content, calls) = tokio::time::timeout(
+        let (content, calls, usage) = tokio::time::timeout(
             Duration::from_millis(c.timeout),
             provider(request, s, item, step, (&mut bytes, None), &db, false),
         )
@@ -1120,14 +1121,12 @@ async fn execute(
         {
             return Err("PROVIDER_PROTOCOL");
         }
+        let mut assistant = json!({"role":"assistant","content":content,"tool_calls":calls});
+        if let Some(usage) = usage {
+            assistant["usage"] = usage;
+        }
         if calls.is_empty() {
-            let promoted = commit_span(
-                &db,
-                s,
-                &mut promotions,
-                vec![json!({"role":"assistant","content":content,"tool_calls":[]})],
-                true,
-            )?;
+            let promoted = commit_span(&db, s, &mut promotions, vec![assistant], true)?;
             if !promoted.is_empty() {
                 promoted_event(s, item, &promoted, step);
                 epoch_steps = 0;
@@ -1165,7 +1164,7 @@ async fn execute(
             s,
             &mut promotions,
             vec![
-                json!({"role":"assistant","content":content,"tool_calls":calls}),
+                assistant,
                 json!({"role":"tool","content":output,"tool_call_id":call["id"],"name":"echo"}),
             ],
             false,
@@ -1232,7 +1231,7 @@ async fn provider(
     progress: (&mut usize, Option<&mut (String, Vec<Value>)>),
     db: &Arc<Mutex<Connection>>,
     logical: bool,
-) -> std::result::Result<(String, Vec<Value>), Failure> {
+) -> std::result::Result<(String, Vec<Value>, Option<Value>), Failure> {
     let (bytes, mut partial) = progress;
     let mut response = request.send().await.map_err(|_| {
         Failure::new(
@@ -1285,6 +1284,7 @@ async fn provider(
     let mut calls = Vec::<Value>::new();
     let mut finish: Option<String> = None;
     let mut accounting = false;
+    let mut usage = None;
     let mut done = false;
     let mut data = Vec::<String>::new();
     let mut event_bytes = 0;
@@ -1355,6 +1355,18 @@ async fn provider(
                 return Err(failure);
             }
             let choices = v["choices"].as_array().ok_or("PROVIDER_PROTOCOL")?;
+            if let Some(snapshot) = v
+                .get("usage")
+                .filter(|value| value.is_object())
+                .or_else(|| {
+                    choices
+                        .first()
+                        .and_then(|choice| choice.get("usage"))
+                        .filter(|value| value.is_object())
+                })
+            {
+                usage = Some(usage::normalize(snapshot));
+            }
             if choices.is_empty() {
                 continue;
             }
@@ -1537,7 +1549,7 @@ async fn provider(
     {
         return Err(Failure::terminal("PROVIDER_PROTOCOL"));
     }
-    Ok((content, calls))
+    Ok((content, calls, usage))
 }
 
 fn tool_started(calls: &[Value]) -> bool {
