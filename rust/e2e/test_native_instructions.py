@@ -1151,8 +1151,6 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             project.mkdir()
             config = root / "instruction-config"
             config.mkdir()
-            runtime_tmp = root / "tmp"
-            (runtime_tmp / "opencode").mkdir(parents=True)
             home = root / "home"
             home.mkdir()
             xdg = root / "xdg"
@@ -1377,6 +1375,8 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             home.mkdir()
             config = root / "instruction-config"
             config.mkdir()
+            runtime_tmp = root / "tmp"
+            (runtime_tmp / "opencode").mkdir(parents=True)
             xdg = root / "xdg"
             xdg.mkdir()
             global_file = config / "AGENTS.md"
