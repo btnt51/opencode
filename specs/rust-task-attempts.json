@@ -8951,10 +8951,10 @@
     "M3.01.r02": {
       "budget_id": "M3.01.r02",
       "limit": 14,
-      "attempts_used": 7,
-      "active_attempt": 7,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Четыре общих цикла M2A, как для M2.02.r01. Исходный публичный контракт M2A в разделе Persistence/admission включает atomic delivery и сохранение admit-only до explicit resume. Позднейшие прогоны без коррекции того же результата не считаются отдельной попыткой. Два эквивалентных цикла исправления initial delivery в M2G.",
       "attempts": [
         {
@@ -9020,18 +9020,35 @@
         {
           "number": 7,
           "started_at": "2026-12-01T19:03:27.477349+00:00",
-          "status": "in_progress",
-          "scope": "DL-R01–03: fault внутри delivery, независимый committed readback и успешная delivery после снятия отказа."
+          "status": "unsuccessful",
+          "scope": "DL-R01–03: fault внутри delivery, независимый committed readback и успешная delivery после снятия отказа.",
+          "ended_at": "2026-12-01T19:08:01.562449+00:00",
+          "reason": "3 retained PASS. При fault владелец native перестал обслуживать историю, но HTTP frontend ещё жил; тест потребовал 200 и получил 503 до независимой квитанции. Ревью также выявило незакрытый внешний fixture provider. Требуется исправление только теста."
+        },
+        {
+          "number": 8,
+          "started_at": "2026-12-01T19:08:01.562449+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T19:10:49.828069+00:00",
+          "check_result": "PASS",
+          "outcome": "Одинаковая admission после отказа: pending=1/message=0, после recovery — 0/1; один запрос модели. Три retained и независимое ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-atomic-delivery/act.json",
+              "sha256": "de70933a80468632d26024b8fdbfce5f2c0645e2678c4dbf0749aec3d115db79"
+            }
+          ]
         }
       ]
     },
     "M3.01.r03": {
       "budget_id": "M3.01.r03",
       "limit": 14,
-      "attempts_used": 4,
+      "attempts_used": 5,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Четыре общих цикла M2A, как для M2.02.r01. Исходный публичный контракт M2A в разделе Persistence/admission включает atomic delivery и сохранение admit-only до explicit resume. Позднейшие прогоны без коррекции того же результата не считаются отдельной попыткой.",
       "attempts": [
         {
@@ -9072,9 +9089,247 @@
             "logs/m2a-e2e-final.log",
             "specs/rust-m2a-status.md"
           ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T19:13:05.307268+00:00",
+          "status": "accepted",
+          "scope": "Admit-only on idle JSONL/native HTTP/V2, reopen, explicit resume and original provider payload",
+          "ended_at": "2026-12-01T19:18:12.099640+00:00",
+          "check_result": "PASS",
+          "outcome": "Четыре публичных случая прошли за 64.437 с, явный resume после reopen передал исходный user content. Ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-admit-only/act.json",
+              "sha256": "65f08d919810e2ba8f764cda60487996e47741cc315bba54cf25243570b411ed"
+            }
+          ]
+        }
+      ]
+    },
+    "M3.05.r03": {
+      "budget_id": "M3.05.r03",
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Два общих цикла M2H для перекрывающихся исполнений. Пустой first.log не содержит отдельного наблюдаемого отказа; последующие сохранённые регрессии повторяют принятый результат без исправления.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "M2H: ошибки fixture и расхождения публичной проверки одновременных исполнений потребовали повторного цикла.",
+          "evidence": [
+            "logs/m2h-parallel-pre-recheck.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Исправленные 12 публичных случаев M2H приняты.",
+          "evidence": [
+            "logs/m2h-parallel-qualified.log",
+            "specs/rust-m2h-status.md"
+          ]
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T19:18:33.526616+00:00",
+          "status": "unsuccessful",
+          "scope": "Удерживаемые provider-запросы двух Session и независимое завершение, отдельно наблюсти существующий different-key test Original 2.3.2: прежние акты M0 не устанавливают этот runtime факт.",
+          "ended_at": "2026-12-01T19:21:58.398785+00:00",
+          "reason": "Ревью PS-R04: зелёный сценарий для default 1 не наблюдал ожидание второго запроса у провайдера до освобождения первой сессии. Производственного расхождения не обнаружено."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T19:21:58.398785+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T19:25:20.418032+00:00",
+          "reason": "PS-R04 исправлен; ревью обнаружило отдельную потерю прежних проверок active IDs и ACK повторного prompt в этом же тесте."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T19:25:20.418032+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T19:26:54.842355+00:00",
+          "check_result": "PASS",
+          "outcome": "Два provider request одновременно при ёмкости 2, B завершилась при удерживаемой A; default 1 подтверждён pending и последующим автоматическим запуском B. CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-parallel-sessions/act.json",
+              "sha256": "7b4c7983b155703d5b1fb6414b850f164ab51bd69edca89958e4abafdddad74d"
+            }
+          ]
+        }
+      ]
+    },
+    "M3.05.r02": {
+      "budget_id": "M3.05.r02",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M3C включает совместные циклы join, cleanup, wake и steering; подробные логи, позволяющие отделить число коррекций coalescing, не найдены. specs/rust-m3c-status.md.",
+      "attempts": []
+    },
+    "M3.05.r04": {
+      "budget_id": "M3.05.r04",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "В M3C наблюдали keyed coordinator в одном Location. История циклов выбора Location при запуске drain и их привязка к общему результату не восстановлена. specs/rust-m3c-status.md.",
+      "attempts": []
+    },
+    "M3.06.r02": {
+      "budget_id": "M3.06.r02",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "Исторический M3B объединяет classifier, provider fixture и logical retry accounting, а по сохранённым отчётам нельзя определить число коррекций этого результата. specs/rust-m3b-status.md.",
+      "attempts": []
+    },
+    "M3.06.r03": {
+      "budget_id": "M3.06.r03",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2G/M2H и M3C содержат общие циклы steer-batch, delivery и allowance. Число циклов отдельного результата reset при новом user input не установлено. specs/rust-m2h-status.md, specs/rust-m3c-status.md.",
+      "attempts": []
+    },
+    "M3.12.r02": {
+      "budget_id": "M3.12.r02",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "В Native NI наблюдались retry/restart r1 2/2, discovery r4 1/1, affected 3/3 и общий 20/20. Коррекции смешаны с другими NI результатами; их точное число для blob/state/epoch не восстанавливается. specs/rust-native-instructions-status.md. M0.46.r02/r03 содержат Original-наблюдения.",
+      "attempts": []
+    },
+    "M3.02.r01": {
+      "budget_id": "M3.02.r01",
+      "limit": 14,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Четыре общих M2A цикла, один M2E и один M2G по pending identity. TUI MVP имел public duplicate case, но дальнейшие исправления касались запуска и reopen. Не выявлено отдельных циклов исправления pending duplicate там. M3.01.r01 исправляла durable admission, а не семантику duplicate. Старые регрессии не считаются отдельной доработкой.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "M2E durable enqueue и pending ID retry в общей поставке.",
+          "evidence": [
+            "specs/rust-m2e-status.md"
+          ]
+        },
+        {
+          "number": 6,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "M2G extension: inert pending user identity при различном delivery.",
+          "evidence": [
+            "specs/rust-m2g-status.md"
+          ]
+        },
+        {
+          "number": 7,
+          "started_at": "2026-12-01T19:27:16.694172+00:00",
+          "status": "unsuccessful",
+          "scope": "PW-R01–03: авторитетное сохранение optional V2 metadata, первый pending item при повторном ID и самостоятельный explicit resume.",
+          "ended_at": "2026-12-01T19:37:30.115111+00:00",
+          "reason": "Ошибка настройки legacy fixture: выбрана 4-001 со своим durable inbox вместо M2 c35a133. Из 6 запущенных retained 1 отказал на проверке до обновления. Product checks 3/3, TUI 10/10, Rust 36/36 и независимый durable receipt прошли."
+        },
+        {
+          "number": 8,
+          "started_at": "2026-12-01T19:37:30.115111+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T19:42:40.153164+00:00",
+          "check_result": "PASS",
+          "outcome": "Три целевых проверки, 10 TUI, 11 retained, 36 Rust, 35 canonical. Холодная SQLite содержит единственное первое событие с вложенной metadata. Ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-pending-identity/act.json",
+              "sha256": "23a1817338b73fae58fb7e2cdc5c30aa0eb291b12b093d13f1927371ca04e26d"
+            }
+          ]
+        }
+      ]
+    },
+    "M3.03.r01": {
+      "budget_id": "M3.03.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "В M2E одна поставка queue cancel; M2G сохранила её контракт в сценариях steer. Исправление bc44bd32f5 отдельно касается никогда не принятого ID и не меняло cancel ожидающего. TUI MVP имел прерывание исполнения; V2 item cancel в нём отсутствовал. M0.44.r06 — история Original.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "M2E: отмена ожидающего input, FIFO и native retained ID, публичные JSONL/HTTP проверки.",
+          "evidence": [
+            "specs/rust-m2e-status.md",
+            "logs/m2e-retained.log"
+          ]
         }
       ]
     }
   },
-  "updated_at": "2026-12-01T19:03:27.477349+00:00"
+  "updated_at": "2026-12-01T19:42:40.153164+00:00"
 }
