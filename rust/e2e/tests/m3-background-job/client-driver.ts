@@ -19,7 +19,7 @@ try {
   const baseUrl = process.env.OPENCODE_M3_BASE_URL
   const status = process.env.OPENCODE_M3_JOB_STATUS
   if (!entry || !token || !sessionID || !baseUrl ||
-      (status !== "running" && status !== "completed" && status !== "error")) {
+      (status !== "running" && status !== "completed" && status !== "error" && status !== "cancelled")) {
     throw new Error("missing public client input")
   }
   const { OpenCode } = await import(pathToFileURL(entry).href)

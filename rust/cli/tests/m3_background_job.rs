@@ -5,6 +5,7 @@ use std::error::Error;
 use std::fs;
 use std::future::Future;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::task::{Context, Poll, Wake, Waker};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -49,6 +50,161 @@ async fn process_local_job_waits_for_work_and_records_its_output() -> Result<(),
         "done"
     );
     Ok(())
+}
+
+#[tokio::test]
+async fn cancellation_releases_owned_work_and_replacement_keeps_its_generation(
+) -> Result<(), Box<dyn Error>> {
+    let temp = TempProfile::new()?;
+    let runtime = JobRuntime::open(&temp.profile)?;
+    let id = format!("cancel-generation-{}", unique_suffix());
+    let old_resources = Arc::new(AtomicUsize::new(0));
+    let replacement_resources = Arc::new(AtomicUsize::new(0));
+    let callback_calls = Arc::new(AtomicUsize::new(0));
+    let callback_saw_resource = Arc::new(AtomicUsize::new(0));
+    let (old_release, old_gate) = tokio::sync::oneshot::channel::<String>();
+    let old_guard = ResourceGuard::new(old_resources.clone());
+    let old_work: Work = Box::pin(async move {
+        let _guard = old_guard;
+        let output = old_gate.await.map_err(|_| "old gate closed".to_string())?;
+        Ok(output)
+    });
+    let cancel_calls = callback_calls.clone();
+    let cancel_resource = old_resources.clone();
+    let cancel_saw_resource = callback_saw_resource.clone();
+    let started = runtime
+        .start_with_cancel(
+            StartInput {
+                id: id.clone(),
+                job_type: "test".into(),
+                title: None,
+                metadata: None,
+                recovery: None,
+            },
+            old_work,
+            Box::pin(async move {
+                cancel_calls.fetch_add(1, Ordering::SeqCst);
+                cancel_saw_resource.store(cancel_resource.load(Ordering::SeqCst), Ordering::SeqCst);
+            }),
+        )
+        .await?;
+    assert_eq!(started.status, Status::Running);
+    assert_eq!(old_resources.load(Ordering::SeqCst), 1);
+
+    let waiter_runtime = runtime.clone();
+    let waiter_id = id.clone();
+    let waiter_replacement_resources = replacement_resources.clone();
+    let (replacement_started_tx, replacement_started_rx) = tokio::sync::oneshot::channel();
+    let (waiter_ready_tx, waiter_ready_rx) = tokio::sync::oneshot::channel();
+    let (replacement_release, replacement_gate) = tokio::sync::oneshot::channel::<()>();
+    let waiter = tokio::spawn(async move {
+        let mut wait_future = Box::pin(waiter_runtime.wait(&waiter_id, None));
+        {
+            let waker = Waker::from(Arc::new(NoopWake));
+            let mut context = Context::from_waker(&waker);
+            assert!(matches!(
+                wait_future.as_mut().poll(&mut context),
+                Poll::Pending
+            ));
+        }
+        waiter_ready_tx
+            .send(())
+            .expect("test observes waiter readiness");
+        let result = wait_future.await?;
+        let cancelled = result
+            .info
+            .as_ref()
+            .expect("waiter observes cancelled work");
+        assert_eq!(cancelled.status, Status::Cancelled);
+        assert_eq!(cancelled.output, None);
+
+        let replacement_guard = ResourceGuard::new(waiter_replacement_resources);
+        let replacement: Work = Box::pin(async move {
+            let _guard = replacement_guard;
+            replacement_gate
+                .await
+                .map_err(|_| "replacement gate closed".to_string())?;
+            Ok("replacement output".to_string())
+        });
+        let replacement_started = waiter_runtime
+            .start_with_cancel(
+                StartInput {
+                    id: waiter_id.clone(),
+                    job_type: "test".into(),
+                    title: None,
+                    metadata: None,
+                    recovery: None,
+                },
+                replacement,
+                Box::pin(async {}),
+            )
+            .await?;
+        replacement_started_tx
+            .send(replacement_started)
+            .expect("test still observes replacement");
+        Ok::<_, JobError>(result)
+    });
+
+    waiter_ready_rx.await?;
+    let cancelled = runtime.cancel(&id).await?.expect("known running job");
+    assert_eq!(cancelled.status, Status::Cancelled);
+    assert_eq!(cancelled.output, None);
+    assert_eq!(callback_calls.load(Ordering::SeqCst), 1);
+    assert_eq!(callback_saw_resource.load(Ordering::SeqCst), 1);
+    assert_eq!(old_resources.load(Ordering::SeqCst), 0);
+
+    let replacement = replacement_started_rx.await?;
+    assert_eq!(replacement.id, id);
+    assert_eq!(replacement.status, Status::Running);
+    assert_eq!(old_resources.load(Ordering::SeqCst), 0);
+    assert_eq!(replacement_resources.load(Ordering::SeqCst), 1);
+    assert!(old_release.send("obsolete output".into()).is_err());
+    let still_running = runtime.wait(&replacement.id, Some(Duration::ZERO)).await?;
+    assert!(still_running.timed_out);
+    assert_eq!(
+        still_running
+            .info
+            .expect("replacement remains visible")
+            .status,
+        Status::Running
+    );
+    assert_eq!(replacement_resources.load(Ordering::SeqCst), 1);
+
+    replacement_release
+        .send(())
+        .expect("replacement waits at its gate");
+    let completed = runtime
+        .wait(&replacement.id, None)
+        .await?
+        .info
+        .expect("replacement completes");
+    assert_eq!(completed.status, Status::Completed);
+    assert_eq!(completed.output.as_deref(), Some("replacement output"));
+    assert_eq!(replacement_resources.load(Ordering::SeqCst), 0);
+    if let Some(after_terminal_cancel) = runtime.cancel(&replacement.id).await? {
+        assert_eq!(after_terminal_cancel.status, Status::Completed);
+    }
+    assert!(runtime
+        .cancel(&format!("unknown-{}", unique_suffix()))
+        .await?
+        .is_none());
+    let _ = waiter.await??;
+    Ok(())
+}
+
+struct ResourceGuard(Arc<AtomicUsize>);
+
+impl ResourceGuard {
+    fn new(live: Arc<AtomicUsize>) -> Self {
+        live.fetch_add(1, Ordering::SeqCst);
+        Self(live)
+    }
+}
+
+impl Drop for ResourceGuard {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::SeqCst);
+    }
 }
 
 #[tokio::test]
@@ -132,6 +288,102 @@ async fn background_job_remains_visible_until_explicit_acknowledgment() -> Resul
     wait_for_gate(&gate_dir.join("acknowledge")).await?;
     runtime.complete_background(&notification_id).await?;
     assert!(runtime
+        .pending_background()
+        .await?
+        .iter()
+        .all(|item| item.notification_id != notification_id));
+    write_marker(&gate_dir, "owner.acknowledged")?;
+    Ok(())
+}
+
+#[tokio::test]
+#[ignore = "coordinated with the temporary HTTP server and unchanged client by the Rust e2e test"]
+async fn cancelled_background_job_remains_visible_until_explicit_acknowledgment(
+) -> Result<(), Box<dyn Error>> {
+    let profile = required_path("OPENCODE_M3_PROFILE")?;
+    let session_id = required_env("OPENCODE_M3_SESSION_ID")?;
+    let shell_id = required_env("OPENCODE_M3_SHELL_ID")?;
+    let job_id = required_env("OPENCODE_M3_JOB_ID")?;
+    let gate_dir = required_path("OPENCODE_M3_GATE_DIR")?;
+    assert!(profile.is_absolute());
+    assert!(gate_dir.is_absolute());
+    let runtime = JobRuntime::open(&profile)?;
+    let cleanup_calls = Arc::new(AtomicUsize::new(0));
+    let cancel_cleanup_calls = cleanup_calls.clone();
+    let work_gate = gate_dir.join("release-work");
+    let work: Work = Box::pin(async move {
+        wait_for_gate(&work_gate).await?;
+        Ok("obsolete output".to_string())
+    });
+    let started = runtime
+        .start_with_cancel(
+            StartInput {
+                id: job_id.clone(),
+                job_type: "shell".into(),
+                title: Some("cancelled background gate test".into()),
+                metadata: None,
+                recovery: Some(Recovery::Shell {
+                    session_id: session_id.clone(),
+                    shell_id,
+                    command: "echo done".into(),
+                }),
+            },
+            work,
+            Box::pin(async move {
+                cancel_cleanup_calls.fetch_add(1, Ordering::SeqCst);
+            }),
+        )
+        .await?;
+    assert_eq!(started.status, Status::Running);
+    let background = runtime.background(&job_id).await?.expect("background job");
+    let notification_id = background
+        .notification_id
+        .clone()
+        .expect("background notification identity");
+    write_marker(&gate_dir, "owner.ready")?;
+    wait_for_gate(&gate_dir.join("cancel-job")).await?;
+
+    let cancelled = runtime
+        .cancel(&job_id)
+        .await?
+        .expect("running background job");
+    assert_eq!(cancelled.status, Status::Cancelled);
+    assert_eq!(cancelled.output, None);
+    assert_eq!(cleanup_calls.load(Ordering::SeqCst), 1);
+    assert_eq!(
+        cancelled.notification_id.as_deref(),
+        Some(notification_id.as_str())
+    );
+    let pending = runtime.pending_background().await?;
+    let receipt = pending
+        .iter()
+        .find(|item| item.id == job_id)
+        .expect("cancelled background receipt remains pending");
+    assert_eq!(receipt.notification_id, notification_id);
+    assert_eq!(receipt.status, Status::Cancelled);
+    assert_eq!(receipt.output, None);
+    if let Some(repeated_cancel) = runtime.cancel(&job_id).await? {
+        assert_eq!(repeated_cancel.status, Status::Cancelled);
+        assert_eq!(
+            repeated_cancel.notification_id.as_deref(),
+            Some(notification_id.as_str())
+        );
+    }
+    assert_eq!(cleanup_calls.load(Ordering::SeqCst), 1);
+
+    let reopened = JobRuntime::open(&profile)?;
+    let reopened_pending = reopened.pending_background().await?;
+    let reopened_receipt = reopened_pending
+        .iter()
+        .find(|item| item.id == job_id)
+        .expect("cancelled receipt survives opening a second runtime");
+    assert_eq!(reopened_receipt.notification_id, notification_id);
+    assert_eq!(reopened_receipt.status, Status::Cancelled);
+    write_marker(&gate_dir, "owner.cancelled")?;
+
+    wait_for_gate(&gate_dir.join("acknowledge")).await?;
+    reopened.complete_background(&notification_id).await?;
+    assert!(reopened
         .pending_background()
         .await?
         .iter()

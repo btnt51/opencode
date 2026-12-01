@@ -116,6 +116,48 @@ class M3BackgroundJob(unittest.TestCase):
         self.assertEqual(self.client_list(session_id, "completed")["jobs"], [])
         self.assertEqual(owner.wait(timeout=5), 0)
 
+    def test_cancelled_background_stays_visible_until_acknowledged(self):
+        app = self.app
+        session_id = app.create()["id"]
+        job_id = "m3-job-" + uuid.uuid4().hex
+        shell_id = "m3-shell-" + uuid.uuid4().hex
+        gate_dir = app.root / "job-gates" / uuid.uuid4().hex
+        gate_dir.mkdir(parents=True)
+        owner = self.start_owner(
+            "cancelled_background_job_remains_visible_until_explicit_acknowledgment",
+            session_id,
+            job_id,
+            shell_id,
+            gate_dir,
+            {"OPENCODE_M3_CLIENT_ENTRY": os.environ["OPENCODE_M3_CLIENT_ENTRY"]},
+        )
+
+        self.wait_for_marker(owner, gate_dir / "owner.ready")
+        (gate_dir / "cancel-job").touch()
+        self.wait_for_marker(owner, gate_dir / "owner.cancelled")
+        cancelled = self.observe(app.db, job_id)
+        self.assertEqual(cancelled["found"], True)
+        self.assertEqual(cancelled["jobID"], job_id)
+        self.assertEqual(cancelled["sessionID"], session_id)
+        self.assertEqual(cancelled["shellID"], shell_id)
+        self.assertTrue(cancelled["notificationID"])
+        self.assertEqual(cancelled["status"], "cancelled")
+        self.assertIsNone(cancelled["output"])
+        self.assert_job(
+            self.client_list(session_id, "cancelled")["jobs"][0],
+            job_id,
+            session_id,
+            shell_id,
+            "cancelled",
+        )
+        self.assertEqual(self.observe(app.db, job_id), cancelled, "reads must not acknowledge cancellation")
+
+        (gate_dir / "acknowledge").touch()
+        self.wait_for_marker(owner, gate_dir / "owner.acknowledged")
+        self.assertEqual(self.observe(app.db, job_id), {"found": False})
+        self.assertEqual(self.client_list(session_id, "cancelled")["jobs"], [])
+        self.assertEqual(owner.wait(timeout=5), 0)
+
     def test_completed_background_recovers_after_storage_fault(self):
         self.run_fault_case("success")
 
@@ -341,7 +383,7 @@ class M3BackgroundJob(unittest.TestCase):
         self.assertEqual(item["command"], "echo done")
         self.assertEqual(item["status"], status)
         self.assertIsInstance(item["time"]["started"], int)
-        if status in ("completed", "error"):
+        if status in ("completed", "error", "cancelled"):
             self.assertIsInstance(item["time"]["completed"], int)
 
     def stop_owner(self, owner, gate_dir):
