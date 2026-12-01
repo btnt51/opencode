@@ -54,6 +54,71 @@ struct Engine {
     waits: BTreeMap<u64, Wait>,
     seq: u64,
 }
+// Legacy profiles retained the native item but not the original admission
+// timestamp/delivery. Persist recovery metadata once, without inventing an event.
+fn stored_admission(db: &Connection, session: &str, item: &str) -> Result<Value> {
+    let event = db
+        .query_row(
+            "SELECT session,event FROM admission_events WHERE item=?",
+            [item],
+            |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)),
+        )
+        .optional()
+        .map_err(|_| "STORAGE_FAILED")?;
+    if let Some((owner, raw)) = event {
+        if owner != session {
+            return Err("CONFLICT");
+        }
+        return serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED");
+    }
+    let stored = db
+        .query_row(
+            "SELECT session,text,pending FROM items WHERE id=?",
+            [item],
+            |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, i64>(2)?,
+                ))
+            },
+        )
+        .optional()
+        .map_err(|_| "STORAGE_FAILED")?;
+    let Some((owner, text, pending)) = stored else {
+        return Ok(Value::Null);
+    };
+    if owner != session {
+        return Err("CONFLICT");
+    }
+    let raw = db
+        .query_row(
+            "SELECT data FROM legacy_admissions WHERE item=?",
+            [item],
+            |row| row.get::<_, String>(0),
+        )
+        .optional()
+        .map_err(|_| "STORAGE_FAILED")?;
+    if let Some(raw) = raw {
+        return serde_json::from_str(&raw)
+            .map(|value: Value| json!({"legacy":value}))
+            .map_err(|_| "STORAGE_FAILED");
+    }
+    let created = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis() as u64;
+    // Use surviving native delivery state; historical V2 steer/queue cannot be
+    // recovered from a legacy enqueue, and this timestamp is recovery time.
+    let value = json!({"id":item,"sessionID":session,"type":"user","payload":{"text":text},
+        "delivery":if pending == 2 { "steer" } else { "queue" },"time":{"created":created}});
+    db.execute(
+        "INSERT INTO legacy_admissions VALUES (?,?)",
+        params![item, value.to_string()],
+    )
+    .map_err(|_| "STORAGE_FAILED")?;
+    Ok(json!({"legacy":value}))
+}
 fn widen(a: Option<Scope>, b: Scope) -> Option<Scope> {
     Some(if a == Some(Scope::Input) {
         Scope::Input
@@ -760,25 +825,12 @@ impl Engine {
             if !identifier(&r["itemID"]) {
                 return Err("INVALID_REQUEST");
             }
-            let raw = self
-                .adapter
-                .db
-                .lock()
-                .unwrap()
-                .query_row(
-                    "SELECT session,event FROM admission_events WHERE item=?",
-                    [r["itemID"].as_str().unwrap()],
-                    |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)),
-                )
-                .optional()
-                .map_err(|_| "STORAGE_FAILED")?;
-            return match raw {
-                Some((owner, _)) if owner != s => Err("CONFLICT"),
-                Some((_, raw)) => Ok(Some(
-                    serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?,
-                )),
-                None => Ok(Some(Value::Null)),
-            };
+            return stored_admission(
+                &self.adapter.db.lock().unwrap(),
+                s,
+                r["itemID"].as_str().unwrap(),
+            )
+            .map(Some);
         }
         let h = history(&self.adapter.db.lock().unwrap(), s)?;
         if op == "session.history" {
@@ -991,20 +1043,7 @@ impl Engine {
                     return Err("CONFLICT");
                 }
                 if admission {
-                    let raw: String = self
-                        .adapter
-                        .db
-                        .lock()
-                        .unwrap()
-                        .query_row(
-                            "SELECT event FROM admission_events WHERE item=?",
-                            [item],
-                            |row| row.get(0),
-                        )
-                        .map_err(|_| "STORAGE_FAILED")?;
-                    return Ok(Some(
-                        serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?,
-                    ));
+                    return stored_admission(&self.adapter.db.lock().unwrap(), s, item).map(Some);
                 }
                 return Ok(Some(json!({"sessionID":s,"itemID":item})));
             }

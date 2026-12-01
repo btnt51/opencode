@@ -9,12 +9,14 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 
 E2E = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(E2E))
 
-from test_tui_mvp import App, EventWatch, Provider
+from test_tui_mvp import App, EventWatch, Provider, TOKEN
 from test_m2b_http import JSONLReader, Provider as M2BProvider, Server
 
 
@@ -448,6 +450,208 @@ class DurableEnqueueTests(unittest.TestCase):
             )
         finally:
             watch.close()
+
+    def test_legacy_enqueue_duplicate_after_upgrade_is_inert(self):
+        legacy_binary = os.environ.get("OPENCODE_M3_LEGACY_BIN")
+        self.assertTrue(legacy_binary, "OPENCODE_M3_LEGACY_BIN is required for legacy admission coverage")
+        configured_binary = os.environ.get("OPENCODE_RUST_BIN")
+        self.assertTrue(configured_binary, "OPENCODE_RUST_BIN is required for upgrade admission coverage")
+        previous_binary = os.environ.get("OPENCODE_RUST_BIN")
+        os.environ["OPENCODE_RUST_BIN"] = legacy_binary
+        try:
+            app = self.app()
+        finally:
+            if previous_binary is None:
+                os.environ.pop("OPENCODE_RUST_BIN", None)
+            else:
+                os.environ["OPENCODE_RUST_BIN"] = previous_binary
+        watch = None
+        try:
+            session = app.create()
+            session_id = session["id"]
+            item_id = "legacy-item-A"
+            accepted = self.experimental_command(
+                app,
+                "session.enqueue",
+                "old-enqueue",
+                sessionID=session_id,
+                itemID=item_id,
+                text="legacy original text",
+            )
+            self.assertEqual(accepted["id"], "old-enqueue")
+            self.assertTrue(accepted["ok"])
+            self.assertEqual(
+                accepted["result"],
+                {"sessionID": session_id, "itemID": item_id},
+            )
+            history = self.experimental_command(
+                app,
+                "session.history",
+                "history-before-upgrade",
+                sessionID=session_id,
+            )
+            self.assertEqual(
+                history["result"]["inbox"],
+                [{"itemID": item_id, "text": "legacy original text"}],
+            )
+            inbox_status, inbox = app.call("GET", f"/api/session/{session_id}/inbox")
+            self.assertEqual(inbox_status, 200)
+            entry = next(item for item in inbox["data"] if item["id"] == item_id)
+            self.assertEqual(entry["payload"]["text"], "legacy original text")
+
+            root = app.root
+            provider = app.provider
+            app.stop()
+            calls_before_upgrade = len(provider.requests)
+            app = self.app(provider=provider, root=root)
+            watch = app.watch()
+            watch.collect(lambda event: event.get("type") == "server.connected", timeout=3)
+            status, repeated = app.call(
+                "POST",
+                f"/api/session/{session_id}/prompt",
+                {"id": item_id, "text": "changed duplicate text", "resume": True},
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(repeated["data"]["id"], item_id)
+            self.assertEqual(repeated["data"]["payload"]["text"], "legacy original text")
+            history = self.experimental_command(
+                app,
+                "session.history",
+                "history-after-upgrade",
+                sessionID=session_id,
+            )
+            self.assertTrue(
+                any(item["itemID"] == item_id and item["text"] == "legacy original text"
+                    for item in history["result"]["inbox"])
+            )
+            inbox_status, inbox = app.call("GET", f"/api/session/{session_id}/inbox")
+            self.assertEqual(inbox_status, 200)
+            entry = next(item for item in inbox["data"] if item["id"] == item_id)
+            self.assertEqual(entry["payload"]["text"], "legacy original text")
+            self.assertEqual(len(provider.requests), calls_before_upgrade)
+
+            control_session = app.create()
+            control_session_id = control_session["id"]
+            control_id = "control-after-legacy-A"
+            status, control = app.call(
+                "POST",
+                f"/api/session/{control_session_id}/prompt",
+                {"id": control_id, "text": "control after legacy", "resume": True},
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(control["data"]["id"], control_id)
+            control_events = watch.collect(
+                lambda event: event.get("type") == "session.execution.succeeded",
+                timeout=10,
+            )
+            self.assertTrue(any(event.get("type") == "session.execution.succeeded" for event in control_events))
+            self.assertFalse(
+                any(
+                    event.get("type") in ("session.execution.started", "session.execution.succeeded")
+                    and event.get("data", {}).get("sessionID") == session_id
+                    for event in control_events
+                )
+            )
+            self.assertEqual(len(provider.requests), calls_before_upgrade + 1)
+            control_request = json.dumps(provider.requests[-1])
+            self.assertIn("control after legacy", control_request)
+            self.assertNotIn("changed duplicate text", control_request)
+            self.assertNotIn("legacy original text", control_request)
+        finally:
+            if watch is not None:
+                watch.close()
+
+    def test_projection_fault_keeps_admission_readable_and_deduplicated(self):
+        app = self.app()
+        session_id = app.create()["id"]
+        item_id = "projection-fault-A"
+        root = app.root
+        provider = app.provider
+        watch = None
+        try:
+            app.stop()
+            self.observer("projection-fail-on", app, session_id, item_id)
+            app = self.app(provider=provider, root=root)
+            watch = app.watch()
+            watch.collect(lambda event: event.get("type") == "server.connected", timeout=3)
+            status, accepted = app.call(
+                "POST",
+                f"/api/session/{session_id}/prompt",
+                {"id": item_id, "text": "projection original text"},
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(accepted["data"]["id"], item_id)
+            self.assertEqual(accepted["data"]["payload"]["text"], "projection original text")
+            events = watch.collect(
+                lambda event: event.get("type") == "session.execution.succeeded",
+                timeout=10,
+            )
+            self.assertTrue(any(event.get("type") == "session.execution.succeeded" for event in events))
+            enqueued = [event for event in events if event.get("type") == "session.inbox.enqueued"]
+            self.assertEqual(len(enqueued), 1)
+            self.assertEqual(enqueued[0]["data"]["sessionID"], session_id)
+            self.assertEqual(enqueued[0]["data"]["inboxID"], item_id)
+            receipt = self.observer("receipt", app, session_id, item_id)
+            self.assertTrue(receipt["committed"])
+            self.assertEqual(receipt["enqueueCount"], 1)
+            self.assertEqual(enqueued[0]["id"], receipt["eventID"])
+            self.assertEqual(enqueued[0]["durable"]["seq"], receipt["seq"])
+            self.assertEqual(len(provider.requests), 1)
+            self.assertIn("projection original text", json.dumps(provider.requests[0]))
+            self.assert_user_message(app, session_id, item_id, "projection original text")
+
+            watch.close()
+            watch = None
+            app.stop()
+            self.observer("projection-fail-off", app, session_id, item_id)
+            app = self.app(provider=provider, root=root)
+            duplicate_status, duplicate = app.call(
+                "POST",
+                f"/api/session/{session_id}/prompt",
+                {"id": item_id, "text": "changed projection text", "resume": True},
+            )
+            self.assertEqual(duplicate_status, 200)
+            self.assertEqual(duplicate["data"]["id"], item_id)
+            self.assertEqual(duplicate["data"]["payload"]["text"], "projection original text")
+            self.assert_user_message(app, session_id, item_id, "projection original text")
+            reopened_receipt = self.observer("receipt", app, session_id, item_id)
+            self.assertTrue(reopened_receipt["committed"])
+            self.assertEqual(reopened_receipt["enqueueCount"], 1)
+            self.assertEqual(reopened_receipt["eventID"], receipt["eventID"])
+            self.assertEqual(reopened_receipt["seq"], receipt["seq"])
+            self.assertEqual(reopened_receipt["text"], receipt["text"])
+            self.assertEqual(len(provider.requests), 1)
+        finally:
+            if watch is not None:
+                watch.close()
+            if app.process.poll() is None:
+                app.stop()
+            self.observer("projection-fail-off", app, session_id, item_id)
+
+    def assert_user_message(self, app, session_id, item_id, text):
+        status, response = app.call(
+            "GET",
+            f"/api/session/{session_id}/message?limit=50&order=asc",
+        )
+        self.assertEqual(status, 200)
+        message = next(item for item in response["data"] if item.get("id") == item_id)
+        self.assertEqual(message["type"], "user")
+        self.assertEqual("".join(part.get("text", "") for part in message["content"]), text)
+
+    def experimental_command(self, app, operation, request_id, **fields):
+        request = Request(
+            app.base + "/experimental/m2/command",
+            data=json.dumps({"id": request_id, "op": operation, **fields}).encode(),
+            headers={
+                "Authorization": "Bearer " + TOKEN,
+                "Content-Type": "application/json",
+            },
+        )
+        try:
+            with urlopen(request, timeout=5) as response:
+                return json.loads(response.read())
+        except HTTPError as error:
+            self.fail(f"experimental command returned HTTP {error.code}")
 
 
 def drain(items):

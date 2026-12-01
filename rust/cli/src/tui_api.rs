@@ -310,6 +310,9 @@ async fn rpc(state: &Arc<State>, value: Value) -> Result<Value, u16> {
 }
 
 fn admission_value(event: &Value) -> Value {
+    if let Some(value) = event.get("legacy") {
+        return value.clone();
+    }
     json!({"id":event["data"]["inboxID"],"sessionID":event["data"]["sessionID"],
         "time":{"created":event["created"]},"type":event["data"]["item"]["type"],
         "payload":event["data"]["item"]["payload"],"delivery":event["data"]["item"]["delivery"]})
@@ -328,7 +331,9 @@ async fn admission(
     if event.is_null() {
         return Ok(None);
     }
-    api.advance_sequence(event["durable"]["seq"].as_u64().unwrap());
+    if let Some(seq) = event["durable"]["seq"].as_u64() {
+        api.advance_sequence(seq);
+    }
     let item = admission_value(&event);
     let _ = api.db.lock().unwrap().execute(
         "INSERT OR IGNORE INTO tui_items VALUES (?,?,?)",
@@ -1189,8 +1194,10 @@ async fn session_route(
                 Ok(event) => event,
                 Err(status) => return failure(status, "Admission failed"),
             };
-            api.advance_sequence(event["durable"]["seq"].as_u64().unwrap());
-            api.save_sequence(event["durable"]["seq"].as_u64().unwrap());
+            if let Some(seq) = event["durable"]["seq"].as_u64() {
+                api.advance_sequence(seq);
+                api.save_sequence(seq);
+            }
             let value = admission_value(&event);
             // This sidecar is only a projection. Its failure cannot undo or reject
             // the committed native admission; reads recover from the native event.
@@ -1198,6 +1205,9 @@ async fn session_route(
                 "INSERT INTO tui_items VALUES (?,?,?)",
                 params![item, sid, value.to_string()],
             );
+            if event.get("legacy").is_some() {
+                return reply(200, json!({"data":value}));
+            }
             let _ = api.events.send(event.to_string());
             if body["resume"] != false
                 && rpc(state, json!({"op":"session.wake","sessionID":sid}))
