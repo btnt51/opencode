@@ -1,5 +1,6 @@
 use super::*;
 use rusqlite::{params, Connection, OptionalExtension};
+use std::collections::BTreeMap;
 use std::sync::atomic::AtomicU64;
 
 pub(super) struct Api {
@@ -1246,4 +1247,79 @@ async fn session_route(
         }
         _ => failure(501, "Unsupported operation"),
     }
+}
+
+pub(super) async fn job_route(state: &Arc<State>, request: Request<Incoming>) -> Response<Body> {
+    let auth = if state.tui.is_some() {
+        basic(&state.token)
+    } else {
+        format!("Bearer {}", state.token)
+    };
+    if request.headers().get_all("authorization").iter().count() != 1
+        || request
+            .headers()
+            .get("authorization")
+            .and_then(|value| value.to_str().ok())
+            != Some(auth.as_str())
+    {
+        return failure(401, "Unauthorized");
+    }
+    if request.headers().contains_key("origin") {
+        return failure(403, "Forbidden");
+    }
+    if request.method() != "GET" {
+        return failure(405, "Method not allowed");
+    }
+    let query = reqwest::Url::parse(&format!(
+        "http://localhost/?{}",
+        request.uri().query().unwrap_or("")
+    ))
+    .unwrap();
+    let mut filters = BTreeMap::new();
+    for (key, value) in query.query_pairs() {
+        if !matches!(
+            key.as_ref(),
+            "sessionID" | "kind" | "status" | "descendants"
+        ) || filters.insert(key.to_string(), value.to_string()).is_some()
+        {
+            return failure(400, "Invalid input");
+        }
+    }
+    if filters
+        .get("descendants")
+        .is_some_and(|value| value == "true")
+    {
+        return failure(501, "Descendant jobs are not supported");
+    }
+    if filters
+        .get("descendants")
+        .is_some_and(|value| value != "false")
+        || filters.get("kind").is_some_and(|value| {
+            !matches!(value.as_str(), "shell" | "subagent" | "image" | "codemode")
+        })
+        || filters.get("status").is_some_and(|value| {
+            !matches!(
+                value.as_str(),
+                "running" | "completed" | "error" | "cancelled"
+            )
+        })
+    {
+        return failure(400, "Invalid input");
+    }
+    if let Some(session) = filters.get("sessionID") {
+        if session.is_empty() {
+            return failure(400, "Invalid input");
+        }
+        if let Err(status) = rpc(state, json!({"op":"session.history","sessionID":session})).await {
+            return failure(status, "Unknown session");
+        }
+    }
+    let items = match opencode_rust::job::list(&state.profile) {
+        Ok(items) => items,
+        Err(_) => return failure(503, "Job storage failed"),
+    };
+    reply(
+        200,
+        json!({"data":items.into_iter().filter(|item| filters.iter().all(|(key,value)| key == "descendants" || item[key].as_str() == Some(value.as_str()))).collect::<Vec<_>>()}),
+    )
 }

@@ -67,6 +67,7 @@ struct Subscriber {
 struct State {
     token: String,
     directory: String,
+    profile: std::path::PathBuf,
     tui: Option<tui_api::Api>,
     input: std::sync::mpsc::SyncSender<Vec<u8>>,
     pending: Mutex<HashMap<u64, Pending>>,
@@ -128,6 +129,12 @@ pub fn main(args: &[OsString]) -> ExitCode {
         .unwrap()[1]
         .to_string_lossy()
         .into_owned();
+    let profile = std::path::PathBuf::from(
+        &agent_args
+            .chunks_exact(2)
+            .find(|pair| pair[0] == "--db")
+            .unwrap()[1],
+    );
     let tui = if tui {
         if !agent_args
             .chunks_exact(2)
@@ -210,7 +217,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 let Ok(address) = listener.local_addr() else { return false };
                 let tui = match tui { Some(args) => match tui_api::Api::new(&args) { Ok(api) => Some(api), Err(_) => return false }, None => None };
                 let state = Arc::new(State {
-                    token, directory, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
+                    token, directory, profile, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
                     dispatch: Arc::new(Semaphore::new(10)), commands: Arc::new(Semaphore::new(16)),
                     stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false), sequence: std::sync::atomic::AtomicU64::new(1),
                 });
@@ -401,6 +408,9 @@ async fn handle(
     request: Request<Incoming>,
     mut disconnect: tokio::sync::watch::Receiver<bool>,
 ) -> Result<Response<Body>, Infallible> {
+    if request.uri().path() == "/api/experimental/job" {
+        return Ok(tui_api::job_route(&state, request).await);
+    }
     if request.uri().path().starts_with("/api") {
         return Ok(tui_api::handle(state, request).await);
     }
