@@ -496,8 +496,7 @@ class DurableEnqueueTests(unittest.TestCase):
             )
             inbox_status, inbox = app.call("GET", f"/api/session/{session_id}/inbox")
             self.assertEqual(inbox_status, 200)
-            entry = next(item for item in inbox["data"] if item["id"] == item_id)
-            self.assertEqual(entry["payload"]["text"], "legacy original text")
+            self.assertEqual(inbox["data"], [])
 
             root = app.root
             provider = app.provider
@@ -529,6 +528,18 @@ class DurableEnqueueTests(unittest.TestCase):
             entry = next(item for item in inbox["data"] if item["id"] == item_id)
             self.assertEqual(entry["payload"]["text"], "legacy original text")
             self.assertEqual(len(provider.requests), calls_before_upgrade)
+
+            watch.close()
+            watch = None
+            app.stop()
+            app = self.app(provider=provider, root=root)
+            inbox_status, inbox = app.call("GET", f"/api/session/{session_id}/inbox")
+            self.assertEqual(inbox_status, 200)
+            entry = next(item for item in inbox["data"] if item["id"] == item_id)
+            self.assertEqual(entry["payload"]["text"], "legacy original text")
+            self.assertEqual(len(provider.requests), calls_before_upgrade)
+            watch = app.watch()
+            watch.collect(lambda event: event.get("type") == "server.connected", timeout=3)
 
             control_session = app.create()
             control_session_id = control_session["id"]
@@ -636,7 +647,7 @@ class DurableEnqueueTests(unittest.TestCase):
         self.assertEqual(status, 200)
         message = next(item for item in response["data"] if item.get("id") == item_id)
         self.assertEqual(message["type"], "user")
-        self.assertEqual("".join(part.get("text", "") for part in message["content"]), text)
+        self.assertEqual(message["text"], text)
 
     def experimental_command(self, app, operation, request_id, **fields):
         request = Request(
