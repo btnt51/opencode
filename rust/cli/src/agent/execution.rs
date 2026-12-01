@@ -307,6 +307,18 @@ impl Adapter {
             if request.cancel.is_cancelled() {
                 return Ok(());
             }
+            let skills = if self.c.instructions.is_some() {
+                let selected = selection(&self.db.lock().unwrap(), s)?;
+                let mut bridge = self.bridge.lock().await;
+                let instance = bridge.instance(&self.c, &selected).await?;
+                let mut request = json!({"op":"skills.list"});
+                if let Some(instance) = instance {
+                    request["instance"] = json!(instance);
+                }
+                bridge.call(request).await.map_err(|_| "BRIDGE_FAILED")?
+            } else {
+                Value::Null
+            };
             let root = {
                 let mut p = self.placement.lock().unwrap();
                 let e = p.entries.get_mut(s).unwrap();
@@ -349,7 +361,7 @@ impl Adapter {
                 );
                 if recovered.is_none() {
                     if let Some(profile) = &self.c.instructions {
-                        instructions::observe(&db, s, profile)?;
+                        instructions::observe(&db, s, profile, &skills)?;
                     }
                     if !batch.is_empty() {
                         if let Some(o) = &mut e.observer {

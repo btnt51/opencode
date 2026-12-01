@@ -18,6 +18,7 @@ type EffectPlugin = {
 export type Active = {
   close: () => Promise<void>
   list: () => Promise<unknown>
+  skills?: (signal: AbortSignal) => Promise<unknown>
   modelRequest?: (event: SessionModelRequest, signal: AbortSignal) => Promise<unknown>
   retry: (event: SessionRetry, signal: AbortSignal) => Promise<unknown>
   call: (rpcID: string, method: string, input: unknown, signal: AbortSignal) => Promise<unknown>
@@ -204,6 +205,16 @@ export async function createSDK(
       return {
         close,
         list: () => sdk.agent.list({ location }),
+        skills: async (signal) => {
+          await ready(
+            async () => ({
+              data: (await sdk.plugin.list({ location })).data.filter((plugin) => plugin.id === "opencode.skill"),
+            }),
+            ["opencode.skill"],
+            signal,
+          )
+          return skillSummaries(await sdk.skill.list({ location }))
+        },
         async retry(event, signal) {
           try {
             return retryResult(await track(sdk.bridge.retry(event, { location, signal })))
@@ -330,6 +341,18 @@ export async function createSDK(
     return {
       close,
       list: () => Effect.runPromise(sdk.agent.list({ location })),
+      skills: async (signal) => {
+        await ready(
+          async () => ({
+            data: (await Effect.runPromise(sdk.plugin.list({ location }))).data.filter(
+              (plugin) => plugin.id === "opencode.skill",
+            ),
+          }),
+          ["opencode.skill"],
+          signal,
+        )
+        return skillSummaries(await Effect.runPromise(sdk.skill.list({ location })))
+      },
       modelRequest: (event, signal) => track(Effect.runPromise(sdk.bridge.modelRequest(event, { location }), { signal })),
       async retry(event, signal) {
         return retryResult(await track(Effect.runPromise(sdk.bridge.retry(event, { location }), { signal })))
@@ -375,4 +398,23 @@ function echoExecution(method: string, input: unknown) {
 function echoResult(result: { readonly content: readonly Tool.Content[]; readonly metadata?: Tool.Metadata }) {
   if (result.content.some((part) => part.type !== "text")) throw new Error("Unsupported echo content")
   return { content: result.content.flatMap((part) => part.type === "text" ? [part.text] : []).join(""), metadata: result.metadata ?? {} }
+}
+
+function skillSummaries(result: {
+  readonly data: readonly {
+    readonly id: string
+    readonly name: string
+    readonly description?: string
+    readonly autoinvoke?: boolean
+  }[]
+}) {
+  return {
+    data: result.data
+      .flatMap((skill) =>
+        skill.description === undefined || skill.autoinvoke === false
+          ? []
+          : [{ id: skill.id, name: skill.name, description: skill.description }],
+      )
+      .toSorted((a, b) => a.id.localeCompare(b.id)),
+  }
 }

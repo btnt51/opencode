@@ -487,7 +487,12 @@ fn blob(db: &Connection, hash: &str) -> Result<Json> {
         .map_err(|_| "STORAGE_FAILED")?;
     instruction_json::parse(raw.as_bytes()).map_err(|_| "STORAGE_FAILED")
 }
-pub(super) fn observe(db: &Connection, session: &str, profile: &Profile) -> Result<()> {
+pub(super) fn observe(
+    db: &Connection,
+    session: &str,
+    profile: &Profile,
+    skills: &Value,
+) -> Result<()> {
     let previous = state(db, session)?;
     let tmp = std::env::temp_dir().join("opencode");
     std::fs::create_dir_all(&tmp).map_err(|_| "INSTRUCTIONS_UNAVAILABLE")?;
@@ -496,7 +501,7 @@ pub(super) fn observe(db: &Connection, session: &str, profile: &Profile) -> Resu
         "windows" => "win32",
         other => other,
     };
-    let environment = format!("<env>\n  Current conversation session ID: {}\n  Working directory: {}\n  Workspace root folder: {}\n  Is directory a git repo: {}\n  Platform: {}\n  Prefer {} over generic system temporary directories such as /tmp; it is pre-created and approved for external access.\n</env>",session,profile.directory.display(),profile.root.display(),if profile.git {"yes"} else {"no"},platform,tmp.display());
+    let environment = format!("<env>\n  Working directory: {}\n  Workspace root folder: {}\n  Is directory a git repo: {}\n  Platform: {}\n  Prefer {} over generic system temporary directories such as /tmp; it is pre-created and approved for external access.\n</env>",profile.directory.display(),profile.root.display(),if profile.git {"yes"} else {"no"},platform,tmp.display());
     let discovered = discovery(profile);
     if discovered.is_err() && previous.is_none() {
         super::emit(
@@ -504,7 +509,15 @@ pub(super) fn observe(db: &Connection, session: &str, profile: &Profile) -> Resu
         );
         return Err("INSTRUCTIONS_UNAVAILABLE");
     }
+    let available = skills["data"].as_array().ok_or("BRIDGE_FAILED")?
+        .iter().filter(|skill| skill["description"].is_string() && skill["autoinvoke"] != false)
+        .map(|skill| json!({"id":skill["id"],"name":skill["name"],"description":skill["description"]}))
+        .collect::<Vec<_>>();
     let mut sources = vec![
+        (
+            "core/skill-guidance".into(),
+            Json::from_value(&json!(available)),
+        ),
         ("core/environment".into(), Json::string(&environment)),
         ("core/date".into(), Json::string(&date()?)),
     ];
@@ -521,6 +534,15 @@ pub(super) fn observe(db: &Connection, session: &str, profile: &Profile) -> Resu
             .into_iter()
             .map(|(key, value)| (format!("api/{key}"), value)),
     );
+    sources.retain(|(key, value)| {
+        key != "core/skill-guidance"
+            || value
+                .value()
+                .ok()
+                .and_then(|v| v.as_array().map(|a| !a.is_empty()))
+                .unwrap_or(false)
+    });
+    sources.sort_by(|a, b| order(&a.0).cmp(&order(&b.0)));
     let mut current = serde_json::Map::new();
     let mut candidates = std::collections::BTreeMap::new();
     for (key, value) in sources {
@@ -629,6 +651,18 @@ pub(super) fn baseline(db: &Connection, session: &str) -> Result<Option<Json>> {
     message.set("content", Json::String(join(blocks)));
     Ok(Some(message))
 }
+fn order(key: &str) -> (u8, &str) {
+    (
+        match key {
+            "core/skill-guidance" => 0,
+            "core/instructions" => 1,
+            "core/date" => 2,
+            "core/environment" => 3,
+            _ => 4,
+        },
+        key,
+    )
+}
 fn text(value: &str) -> Vec<u16> {
     value.encode_utf16().collect()
 }
@@ -648,6 +682,7 @@ fn join(blocks: Vec<Vec<u16>>) -> Vec<u16> {
 }
 fn render_initial(key: &str, value: &Json) -> Result<Vec<u16>> {
     Ok(match key {
+        "core/skill-guidance" => text(&guidance(value)?),
         "core/environment" => text(&format!(
             "Here is some useful information about the environment you are running in:\n{}",
             value.text().ok_or("STORAGE_FAILED")?
@@ -711,4 +746,29 @@ fn render(key: &str, value: &Json, prior: Option<&Json>) -> Result<Vec<u16>> {
         .concat(),
         _ => render_initial(key, value)?,
     })
+}
+
+fn guidance(value: &Json) -> Result<String> {
+    let value = value.value()?;
+    let mut skills = value
+        .as_array()
+        .ok_or("STORAGE_FAILED")?
+        .iter()
+        .collect::<Vec<_>>();
+    skills.sort_by(|a, b| a["id"].as_str().cmp(&b["id"].as_str()));
+    let mut lines = vec![
+        "Skills provide specialized instructions and workflows for specific tasks.".to_owned(),
+        "Use the skill tool to load a skill when a task matches its description.".to_owned(),
+        "The user may also invoke a skill directly. When that happens, its instructions appear in the conversation as a <skill_content> block, the same shape the skill tool returns. A skill that is already present this way does not need to be invoked again.".to_owned(),
+    ];
+    if skills.is_empty() {
+        lines.push("No skills are currently available.".to_owned());
+    } else {
+        lines.push("<available_skills>".to_owned());
+        for skill in skills {
+            lines.push(format!("  <skill>\n    <id>{}</id>\n    <name>{}</name>\n    <description>{}</description>\n  </skill>", skill["id"].as_str().ok_or("BRIDGE_FAILED")?, skill["name"].as_str().ok_or("BRIDGE_FAILED")?, skill["description"].as_str().ok_or("BRIDGE_FAILED")?));
+        }
+        lines.push("</available_skills>".to_owned());
+    }
+    Ok(lines.join("\n"))
 }

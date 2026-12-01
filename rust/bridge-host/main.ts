@@ -247,6 +247,8 @@ async function dispatch(request: Envelope, job: Job) {
     const result =
       request.op === "agents.list"
         ? await selected.list()
+        : request.op === "skills.list"
+          ? await invoke(selected.skills ? selected.skills(job.abort.signal) : Promise.reject(new Error("Unsupported skill registry")))
         : request.op === "model.request"
           ? await invoke(selected.modelRequest ? selected.modelRequest(request.event as SessionModelRequest, job.abort.signal) : Promise.reject(new Error("Unsupported model hook")))
         : request.op === "session.retry"
@@ -409,7 +411,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "rpc.call", "session.retry", "model.request", "form.scalar", "close"].includes(
+    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "form.scalar", "close"].includes(
       request.op,
     ) &&
     !model
@@ -461,7 +463,7 @@ async function execute(request: Envelope, explicit: boolean) {
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }
-  if ((["agents.list", "rpc.call", "session.retry", "model.request"].includes(request.op)) && request.instance === undefined && !active) {
+  if ((["agents.list", "skills.list", "rpc.call", "session.retry", "model.request"].includes(request.op)) && request.instance === undefined && !active) {
     await failure(request.id, "INVALID_STATE", "SDK is not open")
     return
   }
@@ -554,7 +556,7 @@ async function receive(line: string) {
   const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
   const explicit =
     request.op === "instance.open" || request.op === "session.retry" || request.op === "model.request" ||
-    (["rpc.call", "agents.list"].includes(request.op) && Object.hasOwn(request, "instance"))
+    (["rpc.call", "agents.list", "skills.list"].includes(request.op) && Object.hasOwn(request, "instance"))
   if (controlOp) {
     const work = execute(request, false)
     controls.add(work)

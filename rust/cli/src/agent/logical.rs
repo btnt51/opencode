@@ -722,7 +722,23 @@ impl Driver for Native {
                 return Ok(());
             }
             if let Some(profile) = &self.c.instructions {
-                super::instructions::observe(&self.db.lock().unwrap(), &self.session, profile)?;
+                let mut request = json!({"op":"skills.list"});
+                if let Some(instance) = &self.instance {
+                    request["instance"] = json!(instance);
+                }
+                let skills = self
+                    .bridge
+                    .lock()
+                    .await
+                    .call(request)
+                    .await
+                    .map_err(|_| "BRIDGE_FAILED")?;
+                super::instructions::observe(
+                    &self.db.lock().unwrap(),
+                    &self.session,
+                    profile,
+                    &skills,
+                )?;
             }
             let mut messages =
                 super::provider_messages(&self.db.lock().unwrap(), &self.session, true)?;
