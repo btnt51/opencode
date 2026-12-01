@@ -635,8 +635,17 @@ impl Engine {
             instructions::command(&db, &session, &op, request)
         })())
     }
-    async fn command(&mut self, r: &Value, id: Value, public_id: Value) -> Result<Option<Value>> {
+    async fn command(
+        &mut self,
+        r: &Value,
+        id: Value,
+        public_id: Value,
+        adapter: bool,
+    ) -> Result<Option<Value>> {
         let op = r["op"].as_str().ok_or("INVALID_REQUEST")?;
+        // The adapter capability comes from the private transport envelope,
+        // never from public JSONL or HTTP request fields.
+        let admission = adapter && r["admission"] == true;
         if op == "form.list" || op.starts_with("session.form.") {
             match form::control(
                 &self.adapter.c.forms,
@@ -728,6 +737,48 @@ impl Engine {
                 saved?;
             }
             return Ok(Some(json!({"sessionID":s})));
+        }
+        // Adapter-only bounded recovery read; not forwarded by the HTTP router.
+        if op == "session.admission.get" {
+            if !adapter {
+                return Err("INVALID_REQUEST");
+            }
+            let exists: bool = self
+                .adapter
+                .db
+                .lock()
+                .unwrap()
+                .query_row(
+                    "SELECT EXISTS(SELECT 1 FROM sessions WHERE id=?)",
+                    [s],
+                    |row| row.get(0),
+                )
+                .map_err(|_| "STORAGE_FAILED")?;
+            if !exists {
+                return Err("NOT_FOUND");
+            }
+            if !identifier(&r["itemID"]) {
+                return Err("INVALID_REQUEST");
+            }
+            let raw = self
+                .adapter
+                .db
+                .lock()
+                .unwrap()
+                .query_row(
+                    "SELECT session,event FROM admission_events WHERE item=?",
+                    [r["itemID"].as_str().unwrap()],
+                    |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)),
+                )
+                .optional()
+                .map_err(|_| "STORAGE_FAILED")?;
+            return match raw {
+                Some((owner, _)) if owner != s => Err("CONFLICT"),
+                Some((_, raw)) => Ok(Some(
+                    serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?,
+                )),
+                None => Ok(Some(Value::Null)),
+            };
         }
         let h = history(&self.adapter.db.lock().unwrap(), s)?;
         if op == "session.history" {
@@ -939,6 +990,22 @@ impl Engine {
                 if old != s {
                     return Err("CONFLICT");
                 }
+                if admission {
+                    let raw: String = self
+                        .adapter
+                        .db
+                        .lock()
+                        .unwrap()
+                        .query_row(
+                            "SELECT event FROM admission_events WHERE item=?",
+                            [item],
+                            |row| row.get(0),
+                        )
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    return Ok(Some(
+                        serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?,
+                    ));
+                }
                 return Ok(Some(json!({"sessionID":s,"itemID":item})));
             }
             let text = r["text"]
@@ -953,6 +1020,22 @@ impl Engine {
             if text.len() > 65536 {
                 return Err("LIMIT_EXCEEDED");
             }
+            let delivery = if admission {
+                if op != "session.enqueue"
+                    || r.get("delivery")
+                        .is_some_and(|v| v != "steer" && v != "queue")
+                {
+                    return Err("INVALID_REQUEST");
+                }
+                if !self.coordinator.active().await.is_empty() {
+                    return Err("BUSY");
+                }
+                r["delivery"].as_str().unwrap_or("steer")
+            } else if op == "session.enqueue" {
+                "queue"
+            } else {
+                "steer"
+            };
             let pending = h["inbox"].as_array().ok_or("STORAGE_FAILED")?;
             if pending.len() >= 32
                 || pending
@@ -969,25 +1052,66 @@ impl Engine {
                 items.push(json!({"itemID":item,"text":text,"delivery":"steer"}));
                 preflight_batch(&self.adapter.db.lock().unwrap(), s, &initial_batch(&items))?;
             }
-            self.adapter
-                .db
-                .lock()
-                .unwrap()
-                .execute(
-                    "INSERT INTO items VALUES (?,?,?,?)",
-                    params![item, s, text, if op == "session.enqueue" { 1 } else { 2 }],
-                )
-                .map_err(|_| "STORAGE_FAILED")?;
+            let event = {
+                let mut db = self.adapter.db.lock().unwrap();
+                let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+                transaction
+                    .execute(
+                        "INSERT INTO items VALUES (?,?,?,?)",
+                        params![item, s, text, if op == "session.enqueue" { 1 } else { 2 }],
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                let high_water: u64 = transaction
+                    .query_row(
+                        "SELECT COALESCE(MAX(seq),0)+1 FROM admission_events WHERE session=?",
+                        [s],
+                        |row| row.get(0),
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                let seq = high_water.max(if admission {
+                    r["admissionSeq"].as_u64().unwrap_or(0)
+                } else {
+                    0
+                });
+                let event_id: String = transaction
+                    .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
+                        row.get(0)
+                    })
+                    .map_err(|_| "STORAGE_FAILED")?;
+                let created = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap_or_default()
+                    .as_millis() as u64;
+                let event = json!({"id":event_id,"created":created,"type":"session.inbox.enqueued",
+                    "data":{"sessionID":s,"inboxID":item,"item":{"type":"user","payload":{"text":text},"delivery":delivery}},
+                    "location":{"directory":self.adapter.c.directory},
+                    "durable":{"aggregateID":s,"seq":seq,"version":1}});
+                transaction
+                    .execute(
+                        "INSERT INTO admission_events VALUES (?,?,?,?)",
+                        params![item, s, seq, event.to_string()],
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+                event
+            };
             if op == "session.steer" || op == "session.prompt" && r["resume"] != false {
-                self.wake(
-                    s,
-                    if op == "session.prompt" {
-                        Scope::Input
-                    } else {
-                        Scope::Steer
-                    },
-                )
-                .await?;
+                if let Err(code) = self
+                    .wake(
+                        s,
+                        if op == "session.prompt" {
+                            Scope::Input
+                        } else {
+                            Scope::Steer
+                        },
+                    )
+                    .await
+                {
+                    eprintln!("warning: committed prompt advisory wake failed: {code}");
+                }
+            }
+            if admission {
+                return Ok(Some(event));
             }
             return Ok(Some(json!({"sessionID":s,"itemID":item})));
         }
@@ -1256,7 +1380,15 @@ pub(super) async fn run_ready(
                 ExitCode::FAILURE
             };
         }
-        match engine.command(r, id.clone(), public_id).await {
+        match engine
+            .command(
+                r,
+                id.clone(),
+                public_id,
+                transport && envelope["_tui"] == true,
+            )
+            .await
+        {
             Ok(Some(value)) => reply(id, Ok(value)),
             Ok(None) => {}
             Err(code) => {

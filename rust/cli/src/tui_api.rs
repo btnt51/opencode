@@ -9,6 +9,7 @@ pub(super) struct Api {
     pub(super) url: Mutex<String>,
     events: tokio::sync::broadcast::Sender<String>,
     active: Mutex<HashMap<String, Value>>,
+    watermark: Mutex<Connection>,
     admission: tokio::sync::Mutex<()>,
     sequence: AtomicU64,
 }
@@ -39,6 +40,19 @@ impl Api {
         let db = Connection::open(format!("{}.tui.sqlite", get("--db")?)).map_err(|_| ())?;
         db.busy_timeout(Duration::from_secs(5)).map_err(|_| ())?;
         db.execute_batch("CREATE TABLE IF NOT EXISTS tui_sessions(id TEXT PRIMARY KEY, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS tui_items(id TEXT PRIMARY KEY, session TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS tui_messages(id TEXT PRIMARY KEY, session TEXT NOT NULL, data TEXT NOT NULL);").map_err(|_| ())?;
+        db.execute_batch("CREATE TABLE IF NOT EXISTS tui_sequence(id INTEGER PRIMARY KEY CHECK(id=1), seq INTEGER NOT NULL); INSERT OR IGNORE INTO tui_sequence VALUES (1,0);").map_err(|_| ())?;
+        let saved: u64 = db
+            .query_row("SELECT seq FROM tui_sequence WHERE id=1", [], |row| {
+                row.get(0)
+            })
+            .map_err(|_| ())?;
+        let watermark = Connection::open(format!("{}.tui.sqlite", get("--db")?)).map_err(|_| ())?;
+        // Time seeds profiles created before the watermark existed, and keeps
+        // progress when a temporarily unwritable projection is later reopened.
+        let seed = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_micros() as u64;
         Ok(Self {
             db: Mutex::new(db),
             directory: get("--directory")?.into(),
@@ -46,8 +60,9 @@ impl Api {
             url: Mutex::new(String::new()),
             events: tokio::sync::broadcast::channel(256).0,
             active: Mutex::new(HashMap::new()),
+            watermark: Mutex::new(watermark),
             admission: tokio::sync::Mutex::new(()),
-            sequence: AtomicU64::new(1),
+            sequence: AtomicU64::new(saved.max(seed) + 1),
         })
     }
     fn id(&self, prefix: &str) -> String {
@@ -69,7 +84,27 @@ impl Api {
     fn event(&self, kind: &str, data: Value) {
         let sid = data["sessionID"].as_str().unwrap_or("server");
         let seq = self.sequence.fetch_add(1, Ordering::SeqCst);
+        self.advance_sequence(seq);
+        if matches!(
+            kind,
+            "session.created"
+                | "session.execution.succeeded"
+                | "session.execution.failed"
+                | "session.execution.interrupted"
+        ) {
+            self.save_sequence(seq);
+        }
         let _=self.events.send(json!({"id":format!("evt_{}_{}",now(),seq),"created":now(),"type":kind,"data":data,"location":{"directory":self.directory},"durable":{"aggregateID":sid,"seq":seq,"version":1}}).to_string());
+    }
+    fn advance_sequence(&self, seq: u64) {
+        self.sequence.fetch_max(seq + 1, Ordering::SeqCst);
+    }
+    fn save_sequence(&self, seq: u64) {
+        let _ = self
+            .watermark
+            .lock()
+            .unwrap()
+            .execute("UPDATE tui_sequence SET seq=MAX(seq,?) WHERE id=1", [seq]);
     }
     fn save_message(&self, sid: &str, message: Value) -> bool {
         self.db
@@ -248,7 +283,13 @@ async fn rpc_frame(state: &Arc<State>, mut value: Value) -> Result<Value, u16> {
     };
     state
         .input
-        .try_send(format!("{}\n", json!({"correlationID":private,"request":value})).into_bytes())
+        .try_send(
+            format!(
+                "{}\n",
+                json!({"correlationID":private,"request":value,"_tui":true})
+            )
+            .into_bytes(),
+        )
         .map_err(|_| 503u16)?;
     let result = receive.await.map_err(|_| 503u16)?;
     let result: Value = serde_json::from_str(&result.compact()).map_err(|_| 503u16)?;
@@ -263,8 +304,37 @@ async fn rpc(state: &Arc<State>, value: Value) -> Result<Value, u16> {
         "NOT_FOUND" | "PERMISSION_NOT_FOUND" => 404,
         "PERMISSION_DISABLED" => 501,
         "CONFLICT" | "BUSY" => 409,
+        "STORAGE_FAILED" | "DB_BUSY" => 503,
         _ => 400,
     })
+}
+
+fn admission_value(event: &Value) -> Value {
+    json!({"id":event["data"]["inboxID"],"sessionID":event["data"]["sessionID"],
+        "time":{"created":event["created"]},"type":event["data"]["item"]["type"],
+        "payload":event["data"]["item"]["payload"],"delivery":event["data"]["item"]["delivery"]})
+}
+async fn admission(
+    state: &Arc<State>,
+    api: &Api,
+    sid: &str,
+    id: &str,
+) -> Result<Option<Value>, u16> {
+    let event = rpc(
+        state,
+        json!({"op":"session.admission.get","sessionID":sid,"itemID":id}),
+    )
+    .await?;
+    if event.is_null() {
+        return Ok(None);
+    }
+    api.advance_sequence(event["durable"]["seq"].as_u64().unwrap());
+    let item = admission_value(&event);
+    let _ = api.db.lock().unwrap().execute(
+        "INSERT OR IGNORE INTO tui_items VALUES (?,?,?)",
+        params![id, sid, item.to_string()],
+    );
+    Ok(Some(item))
 }
 
 fn projection_rows(db: &Connection, sql: &str, sid: &str) -> Result<Vec<Value>, ()> {
@@ -971,9 +1041,29 @@ async fn session_route(
                     .map(|admissions| (messages, admissions))
                 })
             };
-            let data = snapshot.and_then(|(messages, admissions)| {
-                reconcile_history(&native, &messages, &admissions, &session)
-            });
+            let (messages, mut admissions) = match snapshot {
+                Ok(snapshot) => snapshot,
+                Err(()) => return failure(503, "History unavailable"),
+            };
+            for message in native["messages"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter(|message| message["role"] == "user")
+            {
+                let Some(id) = message["itemID"].as_str() else {
+                    continue;
+                };
+                if admissions.iter().any(|item| item["id"] == id) {
+                    continue;
+                }
+                match admission(state, api, sid, id).await {
+                    Ok(Some(item)) => admissions.push(item),
+                    Ok(None) => {}
+                    Err(status) => return failure(status, "History unavailable"),
+                }
+            }
+            let data = reconcile_history(&native, &messages, &admissions, &session);
             let Ok(mut data) = data else {
                 return failure(503, "History unavailable");
             };
@@ -988,23 +1078,31 @@ async fn session_route(
                 Ok(v) => v,
                 Err(status) => return failure(status, "Inbox unavailable"),
             };
-            let data = native
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter_map(|v| {
-                    api.db
-                        .lock()
-                        .unwrap()
-                        .query_row(
-                            "SELECT data FROM tui_items WHERE id=?",
-                            [v["itemID"].as_str().unwrap_or("")],
-                            |r| r.get::<_, String>(0),
-                        )
-                        .ok()
-                        .and_then(|r| serde_json::from_str::<Value>(&r).ok())
-                })
-                .collect::<Vec<_>>();
+            let mut data = Vec::new();
+            for item in native.as_array().into_iter().flatten() {
+                let id = item["itemID"].as_str().unwrap_or("");
+                let projected = api
+                    .db
+                    .lock()
+                    .unwrap()
+                    .query_row(
+                        "SELECT data FROM tui_items WHERE id=? AND session=?",
+                        params![id, sid],
+                        |row| row.get::<_, String>(0),
+                    )
+                    .optional()
+                    .ok()
+                    .flatten()
+                    .and_then(|raw| serde_json::from_str::<Value>(&raw).ok());
+                match projected {
+                    Some(item) => data.push(item),
+                    None => match admission(state, api, sid, id).await {
+                        Ok(Some(item)) => data.push(item),
+                        Ok(None) => {}
+                        Err(status) => return failure(status, "Inbox unavailable"),
+                    },
+                }
+            }
             reply(200, json!({"data":data}))
         }
         ("POST", "interrupt") => match rpc(
@@ -1052,6 +1150,11 @@ async fn session_route(
                     json!({"data":serde_json::from_str::<Value>(&raw).unwrap_or(Value::Null)}),
                 );
             }
+            match admission(state, api, sid, &item).await {
+                Ok(Some(value)) => return reply(200, json!({"data":value})),
+                Ok(None) => {}
+                Err(status) => return failure(status, "Admission storage unavailable"),
+            }
             let Some(text) = body["text"]
                 .as_str()
                 .filter(|v| !v.is_empty() && v.len() <= 65536)
@@ -1073,33 +1176,35 @@ async fn session_route(
             if active.as_array().is_some_and(|a| !a.is_empty()) {
                 return failure(409, "Native execution already active");
             }
-            let value = json!({"id":item,"sessionID":sid,"time":{"created":now()},"type":"user","payload":{"text":text},"delivery":delivery});
-            if let Err(status) = rpc(
+            // The native admission is authoritative. A retry after projection failure
+            // returns its original payload and event identity, without admitting again.
+            let event = match rpc(
                 state,
-                json!({"op":"session.enqueue","sessionID":sid,"itemID":item,"text":text}),
+                json!({"op":"session.enqueue","sessionID":sid,"itemID":item,
+                    "text":text,"admission":true,"delivery":delivery,
+                    "admissionSeq":api.sequence.fetch_add(1, Ordering::SeqCst)}),
             )
             .await
             {
-                return failure(status, "Admission failed");
-            }
-            if api
-                .db
-                .lock()
-                .unwrap()
-                .execute(
-                    "INSERT INTO tui_items VALUES (?,?,?)",
-                    params![item, sid, value.to_string()],
-                )
-                .is_err()
+                Ok(event) => event,
+                Err(status) => return failure(status, "Admission failed"),
+            };
+            api.advance_sequence(event["durable"]["seq"].as_u64().unwrap());
+            api.save_sequence(event["durable"]["seq"].as_u64().unwrap());
+            let value = admission_value(&event);
+            // This sidecar is only a projection. Its failure cannot undo or reject
+            // the committed native admission; reads recover from the native event.
+            let _ = api.db.lock().unwrap().execute(
+                "INSERT INTO tui_items VALUES (?,?,?)",
+                params![item, sid, value.to_string()],
+            );
+            let _ = api.events.send(event.to_string());
+            if body["resume"] != false
+                && rpc(state, json!({"op":"session.wake","sessionID":sid}))
+                    .await
+                    .is_err()
             {
-                return failure(503, "Storage unavailable");
-            }
-            api.event("session.inbox.enqueued",json!({"sessionID":sid,"inboxID":item,"item":{"type":"user","payload":{"text":text},"delivery":delivery}}));
-            if body["resume"] != false {
-                if let Err(status) = rpc(state, json!({"op":"session.wake","sessionID":sid})).await
-                {
-                    return failure(status, "Execution unavailable");
-                }
+                eprintln!("warning: committed prompt advisory wake unavailable");
             }
             reply(200, json!({"data":value}))
         }
