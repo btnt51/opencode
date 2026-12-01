@@ -1158,7 +1158,7 @@ pub(super) async fn execute(
         };
         let promoted = commit_span(&db, s, &mut promotions, Vec::new(), !needs_continuation)?;
         if !promoted.is_empty() {
-            promoted_event(s, item, &promoted, step);
+            promoted_event(&db.lock().unwrap(), c.transport, s, item, &promoted, step)?;
             epoch = 0;
         }
         if !needs_continuation && promoted.is_empty() {

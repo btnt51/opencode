@@ -121,7 +121,24 @@ impl Api {
             )
             .is_ok()
     }
-    fn deliver_user(&self, sid: &str, id: &str) -> bool {
+    fn deliver_user(&self, sid: &str, id: &str, view: Option<&Value>) -> bool {
+        if let Some(view) = view {
+            let saved = self.db.lock().unwrap().execute(
+                "INSERT INTO tui_messages VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET session=excluded.session,data=excluded.data WHERE tui_messages.session!=excluded.session OR tui_messages.data!=excluded.data",
+                params![id,sid,view["user"].to_string()],
+            );
+            return match saved {
+                Ok(0) => true,
+                Ok(_) => {
+                    self.event(
+                        "session.inbox.delivered",
+                        json!({"sessionID":sid,"inboxID":id}),
+                    );
+                    true
+                }
+                Err(_) => false,
+            };
+        }
         let raw = self
             .db
             .lock()
@@ -166,7 +183,7 @@ impl Api {
                 if let Some(items) = event["itemIDs"].as_array() {
                     for item in items {
                         if let Some(id) = item.as_str() {
-                            if !self.deliver_user(sid, id) {
+                            if !self.deliver_user(sid, id, event["_users"].get(id)) {
                                 self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
                                 return;
                             }
@@ -176,7 +193,7 @@ impl Api {
             }
             "execution.started" => {
                 if let Some(id) = event["itemID"].as_str() {
-                    if !self.deliver_user(sid, id) {
+                    if !self.deliver_user(sid, id, event["_users"].get(id)) {
                         self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
                         return;
                     }
@@ -470,9 +487,10 @@ fn reconcile_history(
                     })
                     .or_else(|| preserved_time(&session["time"]["created"]))
                     .ok_or(())?;
-                let mut value = existing
-                    .filter(|value| value["text"] == text)
+                let mut value = current
+                    .and_then(|value| value.get("_user"))
                     .cloned()
+                    .or_else(|| existing.filter(|value| value["text"] == text).cloned())
                     .unwrap_or_else(|| json!({"id":id,"type":"user","text":text}));
                 value["time"]["created"] = created;
                 value
@@ -1131,7 +1149,14 @@ async fn session_route(
                 )
                 .await
                 {
-                    Ok(event) if !event.is_null() => authoritative.push(admission_value(&event)),
+                    Ok(event) if !event.is_null() => {
+                        let mut admission = admission_value(&event);
+                        if let Some(user) = event.get("_delivered_user") {
+                            admission["time"] = user["time"].clone();
+                            admission["_user"] = user.clone();
+                        }
+                        authoritative.push(admission);
+                    }
                     Ok(_) => {}
                     Err(status) => return failure(status, "History unavailable"),
                 }

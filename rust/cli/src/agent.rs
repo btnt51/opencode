@@ -3,6 +3,8 @@ pub(super) mod instruction_json;
 use instruction_json::Json;
 #[path = "instructions.rs"]
 mod instructions;
+#[path = "agent/projection.rs"]
+mod projection;
 use super::retry::{self, Class, Failure};
 use reqwest::{Client, Url};
 use rusqlite::{params, Connection};
@@ -18,6 +20,7 @@ use tokio::sync::mpsc;
 
 pub(super) type Result<T> = std::result::Result<T, &'static str>;
 struct Config {
+    transport: bool,
     db: String,
     directory: String,
     url: Url,
@@ -275,6 +278,7 @@ fn config(args: &[OsString]) -> Result<Config> {
     };
     let references = super::reference::load(&directory);
     Ok(Config {
+        transport: false,
         db: required("--db")?.into(),
         directory,
         url,
@@ -375,6 +379,7 @@ fn database(c: &Config) -> Result<Connection> {
     db.execute_batch("PRAGMA locking_mode=EXCLUSIVE; BEGIN EXCLUSIVE;")
         .map_err(|_| "DB_BUSY")?;
     db.execute_batch("CREATE TABLE IF NOT EXISTS plugin_selections(session TEXT PRIMARY KEY, selection TEXT NOT NULL); CREATE TABLE IF NOT EXISTS claims(session TEXT PRIMARY KEY, state TEXT NOT NULL); CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS admission_events(item TEXT PRIMARY KEY, session TEXT NOT NULL, seq INTEGER NOT NULL, event TEXT NOT NULL, UNIQUE(session,seq)); CREATE TABLE IF NOT EXISTS legacy_admissions(item TEXT PRIMARY KEY, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS inbox_events(item TEXT NOT NULL, session TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL, event TEXT NOT NULL, PRIMARY KEY(session,seq)); CREATE INDEX IF NOT EXISTS inbox_events_item ON inbox_events(item,seq); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
+    projection::initialize(&db)?;
     if c.permission.is_some() {
         permission::initialize(&db)?;
     }
@@ -392,6 +397,7 @@ fn database(c: &Config) -> Result<Connection> {
         db.execute("INSERT INTO identity VALUES (?)", [&c.directory])
             .map_err(|_| "STORAGE_FAILED")?;
     }
+    projection::recover(&db, &c.db)?;
     if db.execute_batch("COMMIT;").is_err() {
         let _ = db.execute_batch("ROLLBACK;");
         return Err("STORAGE_FAILED");
@@ -614,6 +620,7 @@ fn promote(db: &Connection, s: &str, batch: &[Value], initial_root: Option<&str>
     )
     .and_then(|()| {
         for item in batch {
+            projection::delivered(db, s, item["itemID"].as_str().ok_or("STORAGE_FAILED")?)?;
             db.execute(
                 "UPDATE items SET pending=0 WHERE id=?",
                 [item["itemID"].as_str().ok_or("STORAGE_FAILED")?],
@@ -635,10 +642,24 @@ fn promote(db: &Connection, s: &str, batch: &[Value], initial_root: Option<&str>
     }
     result
 }
-fn promoted_event(s: &str, root: &Value, batch: &[Value], step: u64) {
-    emit(
-        json!({"event":"inbox.promoted","sessionID":s,"itemID":root,"itemIDs":batch.iter().map(|v| &v["itemID"]).collect::<Vec<_>>(),"afterStep":step}),
-    );
+fn promoted_event(
+    db: &Connection,
+    transport: bool,
+    s: &str,
+    root: &Value,
+    batch: &[Value],
+    step: u64,
+) -> Result<()> {
+    let items = batch
+        .iter()
+        .map(|item| item["itemID"].clone())
+        .collect::<Vec<_>>();
+    let mut event = json!({"event":"inbox.promoted","sessionID":s,"itemID":root,"itemIDs":items,"afterStep":step});
+    if transport {
+        event["_users"] = projection::users(db, s, &items)?;
+    }
+    emit(event);
+    Ok(())
 }
 fn raw_messages(db: &Connection, session: &str) -> Result<Vec<Json>> {
     let raw = db
@@ -918,7 +939,10 @@ pub(super) fn transport_main(args: &[OsString]) -> ExitCode {
 }
 fn start(args: &[OsString], transport: bool) -> ExitCode {
     let c = match config(args) {
-        Ok(c) => Arc::new(c),
+        Ok(mut c) => {
+            c.transport = transport;
+            Arc::new(c)
+        }
         Err(code) => {
             eprintln!("error: {code}");
             return ExitCode::from(2);
@@ -1159,7 +1183,7 @@ async fn execute(
         if calls.is_empty() {
             let promoted = commit_span(&db, s, &mut promotions, vec![assistant], true)?;
             if !promoted.is_empty() {
-                promoted_event(s, item, &promoted, step);
+                promoted_event(&db.lock().unwrap(), c.transport, s, item, &promoted, step)?;
                 epoch_steps = 0;
                 continue;
             }
@@ -1202,7 +1226,7 @@ async fn execute(
             json!({"event":"tool.completed","sessionID":s,"itemID":item,"step":step,"callID":call["id"],"name":"echo","content":output}),
         );
         if !promoted.is_empty() {
-            promoted_event(s, item, &promoted, step);
+            promoted_event(&db.lock().unwrap(), c.transport, s, item, &promoted, step)?;
             epoch_steps = 0;
         }
         if epoch_steps >= c.max_steps {

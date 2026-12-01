@@ -317,6 +317,8 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
                 api.native_event(&event);
             }
         }
+        // Committed User views are private to the adapter; preserve public native frames.
+        value.remove("_users");
         if let Some(event) = value.get("event").and_then(Json::text).filter(|event| {
             event.starts_with("execution.")
                 || event.starts_with("recovery.")

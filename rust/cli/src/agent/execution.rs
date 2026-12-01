@@ -62,12 +62,6 @@ fn v2_cancelled(db: &Connection, item: &str) -> Result<bool> {
         [item], |row| row.get(0),
     ).map_err(|_| "STORAGE_FAILED")
 }
-fn inbox_sequence(db: &Connection, session: &str, minimum: u64) -> Result<u64> {
-    db.query_row(
-        "SELECT COALESCE(MAX(seq),0)+1 FROM (SELECT seq FROM admission_events WHERE session=?1 UNION ALL SELECT seq FROM inbox_events WHERE session=?1)",
-        [session], |row| row.get::<_, u64>(0),
-    ).map(|seq| seq.max(minimum)).map_err(|_| "STORAGE_FAILED")
-}
 // Legacy profiles retained the native item but not the original admission
 // timestamp/delivery. Persist recovery metadata once, without inventing an event.
 fn stored_admission(
@@ -91,7 +85,11 @@ fn stored_admission(
         if owner != session {
             return Err("CONFLICT");
         }
-        return serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED");
+        let mut event: Value = serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?;
+        if let Some(view) = projection::view(db, session, item)? {
+            event["_delivered_user"] = view["user"].clone();
+        }
+        return Ok(event);
     }
     let stored = db
         .query_row(
@@ -434,9 +432,13 @@ impl Adapter {
                     }
                     saved?;
                 }
-                emit(json!({"event":"execution.started","sessionID":s,"itemID":item}));
+                let mut started = json!({"event":"execution.started","sessionID":s,"itemID":item});
+                if self.c.transport {
+                    started["_users"] = projection::users(&db, s, std::slice::from_ref(&item))?;
+                }
+                emit(started);
                 if recovered.is_none() && batch.first().is_some_and(|v| v["delivery"] == "steer") {
-                    promoted_event(s, &item, &batch, 0);
+                    promoted_event(&db, self.c.transport, s, &item, &batch, 0)?;
                 }
                 item
             };
@@ -1165,7 +1167,7 @@ impl Engine {
                         params![item, s, text, if op == "session.enqueue" { 1 } else { 2 }],
                     )
                     .map_err(|_| "STORAGE_FAILED")?;
-                let seq = inbox_sequence(
+                let seq = projection::sequence(
                     &transaction,
                     s,
                     if admission {
@@ -1199,6 +1201,12 @@ impl Engine {
                         params![item, s, seq, event.to_string()],
                     )
                     .map_err(|_| "STORAGE_FAILED")?;
+                projection::admitted(
+                    &transaction,
+                    s,
+                    item,
+                    event["id"].as_str().ok_or("STORAGE_FAILED")?,
+                )?;
                 transaction.commit().map_err(|_| "STORAGE_FAILED")?;
                 event
             };
@@ -1241,7 +1249,7 @@ impl Engine {
             // Retain a legacy item's recoverable payload before its ID can be
             // reused, even when this profile predates admission_events.
             stored_admission(&transaction, s, item, true)?;
-            let seq = inbox_sequence(&transaction, s, r["cancelSeq"].as_u64().unwrap_or(0))?;
+            let seq = projection::sequence(&transaction, s, r["cancelSeq"].as_u64().unwrap_or(0))?;
             let event_id: String = transaction
                 .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
                     row.get(0)
@@ -1263,6 +1271,7 @@ impl Engine {
                     params![item, s, seq, "session.inbox.cancelled", event.to_string()],
                 )
                 .map_err(|_| "STORAGE_FAILED")?;
+            projection::terminal(&transaction, s, item, &event)?;
             transaction.commit().map_err(|_| "STORAGE_FAILED")?;
             return Ok(Some(event));
         }
@@ -1287,12 +1296,15 @@ impl Engine {
                 .collect::<Vec<_>>();
             preflight_batch(&self.adapter.db.lock().unwrap(), s, &initial_batch(&items))?;
         }
-        self.adapter
-            .db
-            .lock()
-            .unwrap()
-            .execute("UPDATE items SET pending=? WHERE id=?", params![mode, item])
-            .map_err(|_| "STORAGE_FAILED")?;
+        {
+            let mut db = self.adapter.db.lock().unwrap();
+            let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+            projection::baseline(&transaction, s, item)?;
+            transaction
+                .execute("UPDATE items SET pending=? WHERE id=?", params![mode, item])
+                .map_err(|_| "STORAGE_FAILED")?;
+            transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+        }
         if mode == 2 {
             self.wake(s, Scope::Steer).await?;
         }
