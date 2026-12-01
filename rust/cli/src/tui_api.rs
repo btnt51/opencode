@@ -1,4 +1,5 @@
 use super::*;
+use base64::{engine::general_purpose::STANDARD, Engine};
 use rusqlite::{params, Connection, OptionalExtension};
 use std::collections::BTreeMap;
 use std::sync::atomic::AtomicU64;
@@ -1360,4 +1361,222 @@ pub(super) async fn job_route(state: &Arc<State>, request: Request<Incoming>) ->
         200,
         json!({"data":items.into_iter().filter(|item| filters.iter().all(|(key,value)| key == "descendants" || item[key].as_str() == Some(value.as_str()))).collect::<Vec<_>>()}),
     )
+}
+
+// NumberFromString uses JavaScript Number, followed by Event.Seq's safe integer
+// constraint. Keep its numeric spellings (including empty, exponent and radix).
+fn log_cursor(input: &str) -> Option<u64> {
+    let input = input.trim_matches(|ch| matches!(ch, '\u{0009}'..='\u{000d}' | '\u{0020}' | '\u{00a0}' | '\u{1680}' | '\u{2000}'..='\u{200a}' | '\u{2028}' | '\u{2029}' | '\u{202f}' | '\u{205f}' | '\u{3000}' | '\u{feff}'));
+    let number = if input.is_empty() {
+        0.0
+    } else if let Some((digits, radix)) =
+        [("0x", 16), ("0b", 2), ("0o", 8)]
+            .iter()
+            .find_map(|(prefix, radix)| {
+                input
+                    .to_ascii_lowercase()
+                    .strip_prefix(prefix)
+                    .map(|digits| (digits.to_owned(), *radix))
+            })
+    {
+        if digits.is_empty() {
+            return None;
+        }
+        digits.chars().try_fold(0.0, |value, digit| {
+            digit
+                .to_digit(radix)
+                .map(|digit| value * f64::from(radix) + f64::from(digit))
+        })?
+    } else {
+        input.parse::<f64>().ok()?
+    };
+    (number.is_finite()
+        && number.fract() == 0.0
+        && (0.0..=9_007_199_254_740_991.0).contains(&number))
+    .then_some(number as u64)
+}
+
+async fn log_page(
+    state: &Arc<State>,
+    session: &str,
+    after: Option<u64>,
+    through: Option<u64>,
+    fragment: Option<(u64, u64)>,
+) -> Result<Value, u16> {
+    let mut request = json!({"op":"session.log.page","sessionID":session});
+    if let Some(after) = after {
+        request["after"] = json!(after);
+    }
+    if let Some(through) = through {
+        request["through"] = json!(through);
+    }
+    if let Some((seq, offset)) = fragment {
+        request["fragmentSeq"] = json!(seq);
+        request["offset"] = json!(offset);
+    }
+    rpc(state, request).await
+}
+
+struct LogRead {
+    state: Arc<State>,
+    session: String,
+    after: Option<u64>,
+    watermark: Option<u64>,
+    follow: bool,
+    replay: bool,
+    more: bool,
+    events: std::collections::VecDeque<Value>,
+    fragment: Option<Value>,
+    offset: Option<(u64, u64)>,
+}
+
+pub(super) async fn session_log_route(
+    state: &Arc<State>,
+    request: Request<Incoming>,
+) -> Response<Body> {
+    let auth = if state.tui.is_some() {
+        basic(&state.token)
+    } else {
+        format!("Bearer {}", state.token)
+    };
+    if request.headers().get_all("authorization").iter().count() != 1
+        || request
+            .headers()
+            .get("authorization")
+            .and_then(|value| value.to_str().ok())
+            != Some(auth.as_str())
+    {
+        return failure(401, "Unauthorized");
+    }
+    if request.headers().contains_key("origin") {
+        return failure(403, "Forbidden");
+    }
+    if request.method() != "GET" {
+        return failure(405, "Method not allowed");
+    }
+    let Some(session) = request
+        .uri()
+        .path()
+        .strip_prefix("/api/experimental/session/")
+        .and_then(|path| path.strip_suffix("/log"))
+        .filter(|session| !session.is_empty() && !session.contains('/'))
+    else {
+        return failure(404, "Unknown route");
+    };
+    let query = reqwest::Url::parse(&format!(
+        "http://localhost/?{}",
+        request.uri().query().unwrap_or("")
+    ))
+    .unwrap();
+    let mut params = BTreeMap::new();
+    for (key, value) in query.query_pairs() {
+        if !matches!(key.as_ref(), "after" | "follow")
+            || params.insert(key.to_string(), value.to_string()).is_some()
+        {
+            return failure(400, "Invalid log query");
+        }
+    }
+    let after = match params.get("after") {
+        Some(value) => match log_cursor(value) {
+            Some(value) => Some(value),
+            None => return failure(400, "Invalid log cursor"),
+        },
+        None => None,
+    };
+    let follow = match params.get("follow").map(String::as_str) {
+        None | Some("false") => false,
+        Some("true") => true,
+        _ => return failure(400, "Invalid log follow"),
+    };
+    let page = match log_page(state, session, after, None, None).await {
+        Ok(page) => page,
+        Err(status) => return failure(status, "Session log unavailable"),
+    };
+    let read = LogRead {
+        state: state.clone(),
+        session: session.to_owned(),
+        after,
+        follow,
+        replay: true,
+        watermark: page["watermark"].as_u64(),
+        more: page["more"] == true,
+        fragment: page.get("fragment").cloned(),
+        offset: None,
+        events: page["events"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default()
+            .into(),
+    };
+    // No producer task or volatile subscription: backpressure retains one bounded
+    // page. Dropping this body also drops its timer/RPC and PendingWait resources.
+    let body = stream::unfold(read, |mut read| async move {
+        loop {
+            if read.state.stopping.load(Ordering::SeqCst) {
+                return None;
+            }
+            if let Some(event) = read.events.pop_front() {
+                read.after = event["seq"].as_u64();
+                let mut bytes = b"data: ".to_vec();
+                bytes.extend(STANDARD.decode(event["body"].as_str()?).ok()?);
+                bytes.extend_from_slice(b"\n\n");
+                return Some((Ok::<_, Infallible>(Frame::data(Bytes::from(bytes))), read));
+            }
+            if let Some(fragment) = read.fragment.take() {
+                let seq = fragment["seq"].as_u64()?;
+                let mut bytes = if fragment["start"] == 0 {
+                    b"data: ".to_vec()
+                } else {
+                    Vec::new()
+                };
+                bytes.extend(STANDARD.decode(fragment["body"].as_str()?).ok()?);
+                if fragment["last"] == true {
+                    bytes.extend_from_slice(b"\n\n");
+                    read.after = Some(seq);
+                    read.offset = None;
+                } else {
+                    read.offset = Some((seq, fragment["offset"].as_u64()?));
+                }
+                return Some((Ok(Frame::data(Bytes::from(bytes))), read));
+            }
+            if read.replay && !read.more {
+                read.replay = false;
+                let mut marker = json!({"type":"log.synced","aggregateID":read.session});
+                if let Some(seq) = read.watermark {
+                    marker["seq"] = json!(seq);
+                }
+                return Some((
+                    Ok(Frame::data(Bytes::from(format!("data: {marker}\n\n")))),
+                    read,
+                ));
+            }
+            if !read.replay && !read.follow {
+                return None;
+            }
+            // Durable polling starts strictly after the last emitted seq, even
+            // when a commit occurred during replay or while the client was slow.
+            let through = if read.replay { read.watermark } else { None };
+            match log_page(&read.state, &read.session, read.after, through, read.offset).await {
+                Ok(page) => {
+                    read.more = page["more"] == true;
+                    read.fragment = page.get("fragment").cloned();
+                    read.events = page["events"]
+                        .as_array()
+                        .cloned()
+                        .unwrap_or_default()
+                        .into();
+                    if read.events.is_empty() && read.fragment.is_none() && !read.replay {
+                        tokio::time::sleep(Duration::from_millis(100)).await;
+                    }
+                }
+                Err(409) => tokio::time::sleep(Duration::from_millis(100)).await,
+                Err(_) => return None,
+            }
+        }
+    });
+    Response::builder()
+        .header("content-type", "text/event-stream")
+        .header("cache-control", "no-cache")
+        .body(StreamBody::new(body).boxed_unsync())
+        .unwrap()
 }

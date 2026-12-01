@@ -853,6 +853,37 @@ impl Engine {
             }
             return Ok(Some(json!({"sessionID":s})));
         }
+        if op == "session.log.page" {
+            if !adapter
+                || ["after", "through", "fragmentSeq", "offset"]
+                    .iter()
+                    .any(|key| {
+                        r.get(*key).is_some_and(|value| {
+                            value
+                                .as_u64()
+                                .is_none_or(|value| value > 9_007_199_254_740_991)
+                        })
+                    })
+            {
+                return Err("INVALID_REQUEST");
+            }
+            let fragment = match (r.get("fragmentSeq"), r.get("offset")) {
+                (Some(seq), Some(offset)) => Some((
+                    seq.as_u64().ok_or("INVALID_REQUEST")?,
+                    offset.as_u64().ok_or("INVALID_REQUEST")?,
+                )),
+                (None, None) => None,
+                _ => return Err("INVALID_REQUEST"),
+            };
+            return event_log::page(
+                &self.adapter.db.lock().unwrap(),
+                s,
+                r.get("after").and_then(Value::as_u64),
+                r.get("through").and_then(Value::as_u64),
+                fragment,
+            )
+            .map(Some);
+        }
         // Adapter-only bounded recovery read; not forwarded by the HTTP router.
         if op == "session.admission.get" {
             if !adapter {

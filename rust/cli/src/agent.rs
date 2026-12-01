@@ -1,6 +1,8 @@
 #[path = "instruction_json.rs"]
 pub(super) mod instruction_json;
 use instruction_json::Json;
+#[path = "agent/event_log.rs"]
+mod event_log;
 #[path = "instructions.rs"]
 mod instructions;
 #[path = "agent/projection.rs"]

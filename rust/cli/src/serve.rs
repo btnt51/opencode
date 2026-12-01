@@ -410,6 +410,14 @@ async fn handle(
     request: Request<Incoming>,
     mut disconnect: tokio::sync::watch::Receiver<bool>,
 ) -> Result<Response<Body>, Infallible> {
+    if request
+        .uri()
+        .path()
+        .starts_with("/api/experimental/session/")
+        && request.uri().path().ends_with("/log")
+    {
+        return Ok(tui_api::session_log_route(&state, request).await);
+    }
     if request.uri().path() == "/api/experimental/job" {
         return Ok(tui_api::job_route(&state, request).await);
     }
