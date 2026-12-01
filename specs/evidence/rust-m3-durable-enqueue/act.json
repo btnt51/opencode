@@ -1,0 +1,91 @@
+{
+  "story": "4-001",
+  "task": "M3.01.r01",
+  "accepted": true,
+  "attempt": 8,
+  "platform": "Linux ARM64",
+  "candidate": "6de1c82a46d54f9685fa7fbd97a5b67a2fd0970d",
+  "binary_sha256": "45672b779369c774395c80f1e472b7290989608fecbdaad7a35d46d570d3dd81",
+  "requirements": [
+    "DA-R01",
+    "DA-R02",
+    "DA-R03",
+    "DA-R04"
+  ],
+  "checks": {
+    "public": 10,
+    "rust": 36,
+    "agent_http_inbox": 101,
+    "bridge": 130,
+    "tui": 10,
+    "bun_check_foundation": 35,
+    "bun_check_continuation": 35
+  },
+  "review": "Independent DA-R01..04 review CLEAR on final test revision, corrected legacy v1 readback and stable event identity. SQL transaction order reviewed statically. Public tests observed provider, event and storage outcomes, distinct from measuring the native wake entry.",
+  "limits": [
+    "For legacy v1 items without projection or stored event the original admission time is not available. First recovery time and surviving native delivery state are persisted. No historical event is fabricated.",
+    "Delivery/replay belongs to subsequent tasks. Earlier PTY demo and bootstrap timing failures are retained; isolated unchanged full TUI suite passed without increasing timeouts."
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/attempt4-public.log",
+      "sha256": "d3723f931360d74377dc254a1dfc4c0b30601304606d4ecac518fd3164684089"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/attempt5-results.json",
+      "sha256": "ba4111d192c8111202e90a0abf63ce6295273b4f8033b9e5fb5185817d015130"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/attempt6-tui.log.gz",
+      "sha256": "c16afa2729535bf74a2ce11d16eb1572e4c2dce8d2a89f1043998cf045ff11b4"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/attempt7-demo.log.gz",
+      "sha256": "2b59d96ff7322ebde21da8709cb8d747a8df7a9e2bc3e31857736ae0560b8900"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/attempt7-tui.log.gz",
+      "sha256": "0f3be6462fcddcb5d783d9c9d1c02982a700186f51de8b771c3e32fa16779266"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/bootstrap-repeat.log.gz",
+      "sha256": "a72106361174797c623aafd20e25b355ebcf66c8d46ffe21419317d5183bbcce"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/build.json",
+      "sha256": "7c1f953c4d7a0aae01bec8a8a5f46285cc0d7d96372f49d50ad33f379251d9e4"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/continuation-check.log.gz",
+      "sha256": "3414dc522df70e5eda103982f26652e44a8bd95aef0ba1541101df9de90d84fc"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/foundation-check.log.gz",
+      "sha256": "67270752ed8a9d0c5e1813da980a7c80fd9c7208ecafde4422b80693ca125204"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/observer.py",
+      "sha256": "2eae8d6fb781974a82bfd8328a11ef70fdf2e2a20f89d4fb491812b24c9aa75f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/public.log.gz",
+      "sha256": "60ad708496a8723dd51a34655f6a7be0bf8de0353e3c839821aa949c6334ed1d"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/retained-agent-http-inbox.log.gz",
+      "sha256": "68aac0d1f21d9ce0313bbc69a0c73a984f786275047fc64c8b6e46d13dac659c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/retained-bridge.log.gz",
+      "sha256": "71da9933266c45703aaf9eb9c4257e10e09e069edd6b682baf7c40f962d0e749"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/retained-tui.log.gz",
+      "sha256": "7ec0a0656041a4e895fccf48292902ff39f76048888d6a816283f1cabbdd8edc"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-enqueue/rust-tests.log.gz",
+      "sha256": "4c980ba2c9fd85fc411eb701b3c596a2b1bf5fa1397ac00b62890dad6316c827"
+    }
+  ]
+}

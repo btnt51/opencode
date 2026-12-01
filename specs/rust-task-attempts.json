@@ -17707,10 +17707,10 @@
     "M3.01.r01": {
       "budget_id": "M3.01.r01",
       "limit": 14,
-      "attempts_used": 7,
-      "active_attempt": 7,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "V2 prompt публиковал SSE до wake. Прежняя квалификация TUI смешивает исправления запуска, хранения, SSE и терминала; для проверки долговременного события счёт по циклам не установлен.",
       "history_evidence": [
         "rust/target/continuation-worktree/specs/rust-tui-mvp-status.md",
@@ -17784,8 +17784,31 @@
         {
           "number": 7,
           "started_at": "2026-12-01T17:56:09.960447+00:00",
-          "status": "in_progress",
-          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки."
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T18:01:32.114502+00:00",
+          "reason": "PTY demo прошёл без изменений, 51.547s. Полный TUI-повтор: 7/8 passed, bootstrap не достиг запросов agent/model за 30s во время параллельных регрессий, до отправки prompt.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-durable-enqueue/attempt7-tui.log.gz",
+              "sha256": "0f3be6462fcddcb5d783d9c9d1c02982a700186f51de8b771c3e32fa16779266"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "started_at": "2026-12-01T18:03:20.673229+00:00",
+          "status": "accepted",
+          "scope": "После независимого разбора: дождаться завершения M1/M2, проверить обычный TUI на свободном хосте с исходными критериями и таймаутами. Бинарник и тестовый контракт не изменены.",
+          "ended_at": "2026-12-01T18:15:51.479602+00:00",
+          "check_result": "PASS",
+          "outcome": "Транзакционный commit до wake подтверждён: 10 public, 36 Rust, 101 agent/HTTP/inbox, 130 bridge, 10 TUI, обе canonical 35/35; независимое ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-durable-enqueue/act.json",
+              "sha256": "29df001178f61243f64a15db783471aa6a41ba211404fcbbb2ba220e4183e941"
+            }
+          ]
         }
       ],
       "reset": {
@@ -17855,7 +17878,128 @@
         "to": 0,
         "authority": "Явное указание пользователя для 4-001–4-004, лимит 14."
       }
+    },
+    "M3.01.r02": {
+      "budget_id": "M3.01.r02",
+      "limit": 14,
+      "attempts_used": 6,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "Четыре общих цикла M2A, как для M2.02.r01. Исходный публичный контракт M2A в разделе Persistence/admission включает atomic delivery и сохранение admit-only до explicit resume. Позднейшие прогоны без коррекции того же результата не считаются отдельной попыткой. Два эквивалентных цикла исправления initial delivery в M2G.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "M2G review выявило дефект атомарности первоначальной доставки; ранний прогон до исправления.",
+          "evidence": [
+            "specs/rust-m2g-status.md",
+            "logs/m2g-retained.log"
+          ]
+        },
+        {
+          "number": 6,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Исправленный initial-delivery commit принят в том же M2G профиле. Это не приёмка текущего M3 leaf.",
+          "evidence": [
+            "specs/rust-m2g-status.md",
+            "logs/m2g-report.json",
+            "logs/m2g-retained-qualified.log"
+          ]
+        }
+      ]
+    },
+    "M3.01.r03": {
+      "budget_id": "M3.01.r03",
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "Четыре общих цикла M2A, как для M2.02.r01. Исходный публичный контракт M2A в разделе Persistence/admission включает atomic delivery и сохранение admit-only до explicit resume. Позднейшие прогоны без коррекции того же результата не считаются отдельной попыткой.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-01T17:56:09.960447+00:00"
+  "updated_at": "2026-12-01T18:15:51.479602+00:00"
 }
