@@ -1,0 +1,33 @@
+{
+  "story": "4-008",
+  "task": "M3.05.r03",
+  "accepted": true,
+  "attempt": 5,
+  "platform": "Linux ARM64",
+  "candidate": "52eb28838021717ab0ab455dcb736de5065fc6a0",
+  "binary_sha256": "c1a515fc3c55612c7acea6bb7dbb0e26d92004cb7cd2d7a2bb5c9f6e4808f7e7",
+  "build": "specs/evidence/rust-m3-instruction-assembly/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-parallel-sessions/original.json",
+    "sha256": "f216d5b883ed6d4241392dfbbcea17f146dfc4a4fc5372e207e02681363e4f33"
+  },
+  "review": "CLEAR PS-R01–04. Two held provider requests on distinct Sessions overlap, B completes while A remains running, per-session identities/serial history retained. Default 1 leaves B pending until A releases. Original observation is limited to different-key callbacks in one process.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-parallel-sessions/008-r3-parallel.log.gz",
+      "sha256": "1b98e46c6edcf747fc5e5a74fe678183044c7abe3ddca1a9ef954beb8a656a25"
+    },
+    {
+      "path": "specs/evidence/rust-m3-parallel-sessions/008-r3-coordinator.log.gz",
+      "sha256": "dea0ce0d519c5ffc5f91640220646146aa3fe93972de253980633cad82a39f63"
+    },
+    {
+      "path": "specs/evidence/rust-m3-parallel-sessions/008-r4-default.log.gz",
+      "sha256": "a58cf36445be9ca46aa5b964c2d16e8aa4626c2e7dc0648b4310530b791fe4b4"
+    },
+    {
+      "path": "specs/evidence/rust-m3-parallel-sessions/008-r5-default.log.gz",
+      "sha256": "dcc34e83ccd4ac5d39a56665e4130bac3e3feff739657d96c006a2a6cd247ec5"
+    }
+  ]
+}

@@ -18131,7 +18131,118 @@
           ]
         }
       ]
+    },
+    "M3.05.r03": {
+      "budget_id": "M3.05.r03",
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Два общих цикла M2H для перекрывающихся исполнений. Пустой first.log не содержит отдельного наблюдаемого отказа; последующие сохранённые регрессии повторяют принятый результат без исправления.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "M2H: ошибки fixture и расхождения публичной проверки одновременных исполнений потребовали повторного цикла.",
+          "evidence": [
+            "logs/m2h-parallel-pre-recheck.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Исправленные 12 публичных случаев M2H приняты.",
+          "evidence": [
+            "logs/m2h-parallel-qualified.log",
+            "specs/rust-m2h-status.md"
+          ]
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T19:18:33.526616+00:00",
+          "status": "unsuccessful",
+          "scope": "Удерживаемые provider-запросы двух Session и независимое завершение, отдельно наблюсти существующий different-key test Original 2.3.2: прежние акты M0 не устанавливают этот runtime факт.",
+          "ended_at": "2026-12-01T19:21:58.398785+00:00",
+          "reason": "Ревью PS-R04: зелёный сценарий для default 1 не наблюдал ожидание второго запроса у провайдера до освобождения первой сессии. Производственного расхождения не обнаружено."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T19:21:58.398785+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T19:25:20.418032+00:00",
+          "reason": "PS-R04 исправлен; ревью обнаружило отдельную потерю прежних проверок active IDs и ACK повторного prompt в этом же тесте."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T19:25:20.418032+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T19:26:54.842355+00:00",
+          "check_result": "PASS",
+          "outcome": "Два provider request одновременно при ёмкости 2, B завершилась при удерживаемой A; default 1 подтверждён pending и последующим автоматическим запуском B. CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-parallel-sessions/act.json",
+              "sha256": "7b4c7983b155703d5b1fb6414b850f164ab51bd69edca89958e4abafdddad74d"
+            }
+          ]
+        }
+      ]
+    },
+    "M3.05.r02": {
+      "budget_id": "M3.05.r02",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M3C включает совместные циклы join, cleanup, wake и steering; подробные логи, позволяющие отделить число коррекций coalescing, не найдены. specs/rust-m3c-status.md.",
+      "attempts": []
+    },
+    "M3.05.r04": {
+      "budget_id": "M3.05.r04",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "В M3C наблюдали keyed coordinator в одном Location. История циклов выбора Location при запуске drain и их привязка к общему результату не восстановлена. specs/rust-m3c-status.md.",
+      "attempts": []
+    },
+    "M3.06.r02": {
+      "budget_id": "M3.06.r02",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "Исторический M3B объединяет classifier, provider fixture и logical retry accounting, а по сохранённым отчётам нельзя определить число коррекций этого результата. specs/rust-m3b-status.md.",
+      "attempts": []
+    },
+    "M3.06.r03": {
+      "budget_id": "M3.06.r03",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2G/M2H и M3C содержат общие циклы steer-batch, delivery и allowance. Число циклов отдельного результата reset при новом user input не установлено. specs/rust-m2h-status.md, specs/rust-m3c-status.md.",
+      "attempts": []
+    },
+    "M3.12.r02": {
+      "budget_id": "M3.12.r02",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "В Native NI наблюдались retry/restart r1 2/2, discovery r4 1/1, affected 3/3 и общий 20/20. Коррекции смешаны с другими NI результатами; их точное число для blob/state/epoch не восстанавливается. specs/rust-native-instructions-status.md. M0.46.r02/r03 содержат Original-наблюдения.",
+      "attempts": []
     }
   },
-  "updated_at": "2026-12-01T19:18:12.099640+00:00"
+  "updated_at": "2026-12-01T19:26:54.842355+00:00"
 }
