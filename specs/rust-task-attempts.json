@@ -9312,10 +9312,10 @@
     "M3.03.r01": {
       "budget_id": "M3.03.r01",
       "limit": 14,
-      "attempts_used": 1,
+      "attempts_used": 4,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "В M2E одна поставка queue cancel; M2G сохранила её контракт в сценариях steer. Исправление bc44bd32f5 отдельно касается никогда не принятого ID и не меняло cancel ожидающего. TUI MVP имел прерывание исполнения; V2 item cancel в нём отсутствовал. M0.44.r06 — история Original.",
       "attempts": [
         {
@@ -9327,9 +9327,211 @@
             "specs/rust-m2e-status.md",
             "logs/m2e-retained.log"
           ]
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T19:43:07.610898+00:00",
+          "status": "unsuccessful",
+          "scope": "QC-R01–04: native cancel retained ID и V2 client cancel pending/reuse, нередактированная версия client 2.3.2.",
+          "ended_at": "2026-12-01T19:56:55.818153+00:00",
+          "reason": "10 TUI PASS; first history-repair fixture setup failed before launch because OPENCODE_RUST_OLD_BIN was omitted. Historical executable verified SHA256 27224934c0121dc2be2748cad36b602c703f87b43c19d6cb20d9d1d906aef16f. 4 targeted public, 36 Rust, 35 canonical, stale-projection durable receipt passed."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T19:56:55.818153+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T19:58:01.535114+00:00",
+          "reason": "Проверка исторического исполняемого файла обнаружила нарушение публичного старого формата: ранее отсутствующая user-проекция после reopen получает время восстановления вместо исторического времени следующего assistant. test_tui_history_repair.py:393, 1796155064013 != 1796155050861."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T19:58:01.535114+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T20:08:24.485941+00:00",
+          "check_result": "PASS",
+          "outcome": "Реальный клиент 2.3.2, ожидающий sentinel, прочитанный native tombstone и исправленная историческая дата. В холодной БД четыре события с разными ID на один повторно принятый item. CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-queued-cancel/act.json",
+              "sha256": "b849bb77b74934066d9625c64a4cd504dcfb514c7026bc438113eb41d324d576"
+            }
+          ]
         }
       ]
+    },
+    "M3.02.r02": {
+      "budget_id": "M3.02.r02",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2A/E/G/TUI и M3A содержат повторы ID, однако известные квалификации наблюдали pending item (включая lost-ack session.history с lastExecution=null). Native также удерживал delivered IDs. Сохранившиеся данные не выделяют число прежних циклов именно reconciliation delivered duplicate из projection. M0.44.r04 относится к Original.",
+      "attempts": []
+    },
+    "M3.02.r03": {
+      "budget_id": "M3.02.r03",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2A, M2E и TUI имели cross-session user ID cases в общих поставках. Для synthetic и cross-type отдельные native циклы не наблюдались, число затронутых общих циклов для этого результата не установлено. M0.44.r04/r05 — история Original.",
+      "attempts": []
+    },
+    "M3.18.r01": {
+      "budget_id": "M3.18.r01",
+      "limit": 14,
+      "attempts_used": 6,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новый native результат. На 9fb8b12d1d публичного Rust JobRuntime, durable registry фоновой библиотечной работы и job.list нет. Прежние M0.48.r04–r06 исполняли unchanged Original. Предыдущий native foreground shell не реализовывал background Job lifecycle и не проверял этот результат.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T20:08:46.885970+00:00",
+          "status": "unsuccessful",
+          "scope": "BJ-R01–05: controlled in-process public Rust Job API, durable background registry and unchanged read-only 2.3.2 Job client.",
+          "ended_at": "2026-12-01T20:12:05.638016+00:00",
+          "reason": "Setup failure before formatting: исполнитель указал отсутствующий ~/.cargo/bin/cargo. Черновик был невалидирован. Для цикла 2 использовать cargo из PATH и реализовать owner-local foreground state + watch, companion только для background."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T20:12:05.638016+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T20:23:29.391453+00:00",
+          "reason": "Ревью BJ-R03: terminal UPDATE при временном отказе мог потерять уже полученный output/error; после снятия отказа owner не имел пути сохранить исходный результат без повторного callback. Позитивные Rust/E2E, read-only client, guards, receipts и 35 canonical прошли."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T20:23:29.391453+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T20:31:55.223779+00:00",
+          "reason": "production fmt/check/strict Clippy scoped PASS, итоговый all-targets остановлен до runtime: тестовые строки assert_eq!(fs::read(...)?, []) для Vec<u8> и [] имеют неоднозначный PartialEq/тип. E0282/E0283, только новый integration test. Нужна проверка корня двух коррекционных циклов."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T20:32:52.237351+00:00",
+          "status": "unsuccessful",
+          "scope": "После независимого разбора: починить только две неоднозначные проверки пустого marker-файла, повторить all-targets и все 4 Job e2e включая временный отказ/early ack. Контракт v1.2 прежний.",
+          "ended_at": "2026-12-01T20:34:09.210366+00:00",
+          "reason": "All-target compilation reached E0382 in the early-ack public integration test: release_gate moved into the callback and later borrowed by owner. Pre-run audit also found this test subscribed its waiter only after releasing a pre-acknowledged job and required get to retain consumed result, exceeding v1.2. No production failure; no runtime qualification for v1.2 yet."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T20:34:45.231402+00:00",
+          "status": "unsuccessful",
+          "scope": "После повторного разбора исправить lifetime и раннюю регистрацию waiter в публичном test, подтвердить обе поверхности recovery get-first/wait-first. Public API и производственная сборка не меняются.",
+          "ended_at": "2026-12-01T20:38:45.246909+00:00",
+          "reason": "Static workspace/Clippy and Rust suite passed. Fault recovery реально сохранил Completed/done со старой identity; публичный тест ошибочно требовал error:null в квитанции success. По контракту оператор добавляет error исключительно для Error. Остановлено после первого расхождения, остальные fault cases ещё не квалифицированы."
+        },
+        {
+          "number": 6,
+          "started_at": "2026-12-01T20:38:45.246909+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T20:41:10.661297+00:00",
+          "check_result": "PASS",
+          "outcome": "Проверены конечный local callback, durable running/terminal до ack, recovery настоящего success/error без повторного callback. 4 клиентских E2E, 37 Rust, 35 canonical, CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-background-job/act.json",
+              "sha256": "21476821de2e931a0ea70697f7a70022f69f79505135f0faceb481ca3ac8a199"
+            }
+          ]
+        }
+      ]
+    },
+    "M3.19.r01": {
+      "budget_id": "M3.19.r01",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая поинвентарная квалификация irreducible business facts/prefix в Rust. M3.01.r01 доказывал admission-before-wake; M3.03.r01 добавляет cancel/readmit. Эти непосредственные предшественники проверялись под своими ID; проверок/циклов целевого результата отбора irreducible fields до них не было.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T20:41:32.503929+00:00",
+          "status": "unsuccessful",
+          "scope": "EF-R01–04 exact business payload and immutable durable prefix across pending retries/cancel/readmit; targeted runtime verification of the currently supported durable Session event inventory.",
+          "ended_at": "2026-12-01T20:44:44.502407+00:00",
+          "reason": "Public fixture удалил TemporaryDirectory со state.db при первом checkpoint до запуска независимого оператора. Observer не смог открыть профиль; ни один ожидаемый факт не был проверен."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T20:44:44.502407+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T20:48:01.581622+00:00",
+          "check_result": "PASS",
+          "outcome": "Одна проверка через 8 снимков закрытой основной БД за 53.095 с. Подтверждены только сохраняемые enqueue/cancel. CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-session-facts/act.json",
+              "sha256": "284e7b0d725f8e6431917150429695c434fca70629290020eb295dfff70d25ee"
+            }
+          ]
+        }
+      ]
+    },
+    "M3.20.r01": {
+      "budget_id": "M3.20.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "Одна подтверждённая native квалификация прерывания незавершённой записи admission (M2.02.r02 attempt 5); финальный store replay повторяет этот механизм без отдельной коррекции. M3.01.r01 относится к durable order, а не новым crash cut points.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Реальная SIGXFSZ во время неподтверждённой admission на M2, сохранённый sentinel и холодный reopen.",
+          "evidence": [
+            "specs/evidence/rust-m2-operations/interrupted-write.json",
+            "specs/evidence/rust-m2-final/store-replay.json"
+          ]
+        }
+      ]
+    },
+    "M3.03.r02": {
+      "budget_id": "M3.03.r02",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2G native update до delivery реально проверялся в общем наборе 20/20. В M3C зафиксированы 8 отказов steering и последующие исправления без доступного перечня конкретных случаев в m3c-steering-adapted-r2.log/m3c-steering-affected-r3.log. Точное число циклов этого результата не установлено (specs/rust-m2g-status.md и specs/rust-m3c-status.md).",
+      "attempts": []
+    },
+    "M3.03.r03": {
+      "budget_id": "M3.03.r03",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2G проверял оба изменения delivery mode. Коррекции M3C в specs/rust-m3c-steering-tester-brief.md сохраняли demotion и idle-steer, но m3c-steering-adapted-r2.log/m3c-steering-affected-r3.log отсутствуют. Определить распределение совместных failed/corrected cycles отдельно для promotion невозможно.",
+      "attempts": []
+    },
+    "M3.18.r02": {
+      "budget_id": "M3.18.r02",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "Прежние M0.48.r05 отменяли Job Original. До 4-020 в Rust отсутствовал Native JobRuntime и отмена его принадлежащего владельцу callback. Foreground shell interrupt и native Session interrupt относятся к самостоятельным результатам. Новый leaf cancellation начинает собственный бюджет.",
+      "attempts": []
     }
   },
-  "updated_at": "2026-12-01T19:42:40.153164+00:00"
+  "updated_at": "2026-12-01T20:48:01.581622+00:00"
 }
