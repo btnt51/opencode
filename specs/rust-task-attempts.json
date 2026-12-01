@@ -17821,16 +17821,32 @@
     "M3.05.r01": {
       "budget_id": "M3.05.r01",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 1,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Координатор и native M3C уже проверяли присоединение к активной сессии. Серии исправлений объединяют join, изменение capacity, отмену, фикстуры и recovery; точное число циклов для join не установлено.",
       "history_evidence": [
         "specs/rust-m3c-status.md",
         "specs/rust-m3c-public-contract.md"
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T18:16:10.997611+00:00",
+          "status": "accepted",
+          "scope": "SJ-R01–03: проверить release-кандидат 4-001, добавить недостающие assertions correlation и history в существующий public HTTP case.",
+          "ended_at": "2026-12-01T18:21:11.771937+00:00",
+          "check_result": "PASS",
+          "outcome": "Три целевые проверки прошли на неизменном продукте, 7.474s для HTTP. Независимое ревью CLEAR SJ-R01–03.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-joined-resume/act.json",
+              "sha256": "da10a05d5239f352f2278db36a991d766635cb2ba59e677e3543c6198f4d3454"
+            }
+          ]
+        }
+      ],
       "reset": {
         "at": "2026-12-01T17:16:01.925353+00:00",
         "from": "history_unreconciled",
@@ -18001,5 +18017,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-01T18:15:51.479602+00:00"
+  "updated_at": "2026-12-01T18:21:11.771937+00:00"
 }
