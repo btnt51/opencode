@@ -6,7 +6,7 @@ import type { Agent } from "@opencode/schema/agent"
 import type { Tool } from "@opencode/schema/tool"
 import type { ToolCallID } from "@opencode/ai/schema/ids"
 import { legacy } from "./legacy"
-import type { SessionRetry } from "@opencode/plugin/effect/session"
+import type { SessionModelRequest, SessionRetry } from "@opencode/plugin/effect/session"
 import type { Plugin } from "@opencode/plugin/promise/plugin"
 import type { Context } from "@opencode/plugin/effect/plugin"
 import type { Effect, Scope } from "effect"
@@ -18,6 +18,7 @@ type EffectPlugin = {
 export type Active = {
   close: () => Promise<void>
   list: () => Promise<unknown>
+  modelRequest?: (event: SessionModelRequest, signal: AbortSignal) => Promise<unknown>
   retry: (event: SessionRetry, signal: AbortSignal) => Promise<unknown>
   call: (rpcID: string, method: string, input: unknown, signal: AbortSignal) => Promise<unknown>
 }
@@ -329,6 +330,7 @@ export async function createSDK(
     return {
       close,
       list: () => Effect.runPromise(sdk.agent.list({ location })),
+      modelRequest: (event, signal) => track(Effect.runPromise(sdk.bridge.modelRequest(event, { location }), { signal })),
       async retry(event, signal) {
         return retryResult(await track(Effect.runPromise(sdk.bridge.retry(event, { location }), { signal })))
       },

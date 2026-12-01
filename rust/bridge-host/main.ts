@@ -2,7 +2,7 @@ import { mkdtemp, rm } from "node:fs/promises"
 import { statSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { isAbsolute, join } from "node:path"
-import type { SessionRetry } from "@opencode/plugin/effect/session"
+import type { SessionModelRequest, SessionRetry } from "@opencode/plugin/effect/session"
 import { validRetry } from "./retry"
 import { generation } from "./generation"
 import { Console } from "node:console"
@@ -247,6 +247,8 @@ async function dispatch(request: Envelope, job: Job) {
     const result =
       request.op === "agents.list"
         ? await selected.list()
+        : request.op === "model.request"
+          ? await invoke(selected.modelRequest ? selected.modelRequest(request.event as SessionModelRequest, job.abort.signal) : Promise.reject(new Error("Unsupported model hook")))
         : request.op === "session.retry"
           ? await invoke(selected.retry(request.event as SessionRetry, job.abort.signal))
           : await invoke(selected.call(request.rpcID as string, request.method as string, request.input, job.abort.signal))
@@ -311,7 +313,7 @@ async function control(request: Envelope, eof = false) {
   const deadline = setTimeout(() => process.exit(1), 4500)
   const cancelled =
     ordinary &&
-    ["rpc.call", "session.retry"].includes(ordinary.request.op) &&
+    ["rpc.call", "session.retry", "model.request"].includes(ordinary.request.op) &&
     (typeof ordinary.request.instance === "string" || ordinary.request.op === "session.retry") &&
     (request.op === "close" || ordinary.request.instance === request.instance)
       ? ordinary
@@ -389,7 +391,7 @@ async function drain() {
   try {
     while (queue.length) {
       const entry = queue[0]
-      if (!entry.barrier || !ordinary || !["rpc.call", "session.retry"].includes(ordinary.request.op) ||
+      if (!entry.barrier || !ordinary || !["rpc.call", "session.retry", "model.request"].includes(ordinary.request.op) ||
         (ordinary.request.instance === undefined && ordinary.request.op !== "session.retry"))
         await ordinary?.done
       queue.shift()
@@ -403,7 +405,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "rpc.call", "session.retry", "form.scalar", "close"].includes(
+    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "rpc.call", "session.retry", "model.request", "form.scalar", "close"].includes(
       request.op,
     ) &&
     !model
@@ -414,6 +416,7 @@ async function execute(request: Envelope, explicit: boolean) {
   if (
     (model && Object.hasOwn(request, "instance")) ||
     (Object.hasOwn(request, "instance") && (typeof request.instance !== "string" || !request.instance.length)) ||
+    (request.op === "model.request" && !validModelRequest(request.event)) ||
     (request.op === "session.retry" && (!validRetry(request.event) ||
       (request.timeoutMs !== undefined && (!Number.isInteger(request.timeoutMs) ||
         Number(request.timeoutMs) < 1 || Number(request.timeoutMs) > 45000)))) ||
@@ -454,7 +457,7 @@ async function execute(request: Envelope, explicit: boolean) {
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }
-  if ((["agents.list", "rpc.call", "session.retry"].includes(request.op)) && request.instance === undefined && !active) {
+  if ((["agents.list", "rpc.call", "session.retry", "model.request"].includes(request.op)) && request.instance === undefined && !active) {
     await failure(request.id, "INVALID_STATE", "SDK is not open")
     return
   }
@@ -546,7 +549,7 @@ async function receive(line: string) {
   }
   const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
   const explicit =
-    request.op === "instance.open" || request.op === "session.retry" ||
+    request.op === "instance.open" || request.op === "session.retry" || request.op === "model.request" ||
     (["rpc.call", "agents.list"].includes(request.op) && Object.hasOwn(request, "instance"))
   if (controlOp) {
     const work = execute(request, false)
@@ -580,3 +583,14 @@ try {
 }
 await writing
 process.exit(status)
+
+function validModelRequest(value: unknown): value is SessionModelRequest {
+  if (value === null || typeof value !== "object") return false
+  const event = value as Record<string, unknown>
+  if (typeof event.sessionID !== "string" || !event.sessionID.length || event.agent !== "m2a" || event.kind !== "primary") return false
+  if (event.model === null || typeof event.model !== "object") return false
+  const model = event.model as Record<string, unknown>
+  if (typeof model.id !== "string" || !model.id.length || model.providerID !== "native") return false
+  if (event.baseURL !== undefined && typeof event.baseURL !== "string") return false
+  return event.headers !== null && typeof event.headers === "object" && !Array.isArray(event.headers) && Object.values(event.headers).every((value) => typeof value === "string")
+}

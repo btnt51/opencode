@@ -67,6 +67,11 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
       sessions: Context.get(services, Session.Service),
       workspace: Context.get(services, Workspace.Service),
       bridge: {
+        modelRequest: (event: PluginHooks.Domains["session"]["model.request"], input: { readonly location: Location.Ref }) =>
+          Effect.gen(function* () {
+            const hooks = yield* PluginHooks.Service
+            return yield* hooks.trigger("session", "model.request", event)
+          }).pipe(Effect.provide(LocationServiceMap.Service.get(input.location)), Effect.provide(services)),
         retry: (event: PluginHooks.Domains["session"]["retry"], input: { readonly location: Location.Ref }) =>
           Effect.gen(function* () {
             const plugins = yield* Plugin.Service

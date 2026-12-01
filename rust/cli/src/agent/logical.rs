@@ -770,14 +770,73 @@ impl Driver for Native {
             }
             let mut body = super::Json::from_value(&body);
             body.set("messages", super::Json::Array(messages));
-            let mut request = self
-                .client
-                .post(self.c.url.clone())
-                .header("content-type", "application/json")
-                .body(body.well_formed().compact());
+            let mut url = self.c.url.clone();
+            let mut headers = reqwest::header::HeaderMap::new();
+            headers.insert(
+                "content-type",
+                reqwest::header::HeaderValue::from_static("application/json"),
+            );
             if let Some(key) = &self.c.key {
-                request = request.bearer_auth(key);
+                headers.insert(
+                    "authorization",
+                    reqwest::header::HeaderValue::from_str(&format!("Bearer {key}"))
+                        .map_err(|_| "BRIDGE_FAILED")?,
+                );
             }
+            if let Some(instance) = self
+                .instance
+                .as_ref()
+                .filter(|_| selected["mode"] == "effect")
+            {
+                let mut base = self.c.url.clone();
+                let path = base
+                    .path()
+                    .strip_suffix("/chat/completions")
+                    .ok_or("BRIDGE_FAILED")?
+                    .to_owned();
+                base.set_path(&path);
+                let values = headers
+                    .iter()
+                    .map(|(name, value)| {
+                        value
+                            .to_str()
+                            .map(|value| (name.as_str().to_owned(), json!(value)))
+                            .map_err(|_| "BRIDGE_FAILED")
+                    })
+                    .collect::<Result<serde_json::Map<String, Value>>>()?;
+                let result = self.bridge.lock().await.call(json!({"op":"model.request","instance":instance,"event":{"sessionID":self.session,"agent":"m2a","model":{"id":self.c.model,"providerID":"native"},"kind":"primary","headers":values,"baseURL":base.as_str()}})).await.map_err(|_| "BRIDGE_FAILED")?;
+                let base = result["baseURL"].as_str().ok_or("BRIDGE_FAILED")?;
+                url = reqwest::Url::parse(base).map_err(|_| "BRIDGE_FAILED")?;
+                if !["http", "https"].contains(&url.scheme())
+                    || url.host_str().is_none()
+                    || !url.username().is_empty()
+                    || url.password().is_some()
+                    || url.query().is_some()
+                    || url.fragment().is_some()
+                {
+                    return Err("BRIDGE_FAILED");
+                }
+                url.set_path(&format!(
+                    "{}/chat/completions",
+                    url.path().trim_end_matches('/')
+                ));
+                headers.clear();
+                for (name, value) in result["headers"].as_object().ok_or("BRIDGE_FAILED")? {
+                    headers.insert(
+                        reqwest::header::HeaderName::from_bytes(name.as_bytes())
+                            .map_err(|_| "BRIDGE_FAILED")?,
+                        reqwest::header::HeaderValue::from_str(
+                            value.as_str().ok_or("BRIDGE_FAILED")?,
+                        )
+                        .map_err(|_| "BRIDGE_FAILED")?,
+                    );
+                }
+            }
+            let request = self
+                .client
+                .post(url)
+                .headers(headers)
+                .body(body.well_formed().compact());
             self.request = Some(request);
             Ok(())
         })
