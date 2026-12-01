@@ -107,7 +107,13 @@ impl ReplayRuntime {
         event: SerializedEvent,
         options: ReplayOptions,
     ) -> Result<(), ReplayError> {
-        let item = validate(&event)?;
+        let (event_type, version) = match event.event_type.as_str() {
+            "session.inbox.enqueued.1" => ("session.inbox.enqueued", 1),
+            "session.inbox.cancelled.1" => ("session.inbox.cancelled", 1),
+            "session.inbox.delivered.1" => ("session.inbox.delivered", 1),
+            _ => return Err(ReplayError::InvalidInput),
+        };
+        let item = validate(&event, event_type)?;
         if options.owner_id.as_ref().is_some_and(String::is_empty) {
             return Err(ReplayError::InvalidInput);
         }
@@ -133,7 +139,10 @@ impl ReplayRuntime {
         if latest.is_some_and(|latest| event.seq <= latest) {
             let stored =
                 event_log::stored(&transaction, &event.aggregate_id, event.seq).map_err(storage)?;
-            if !stored.as_ref().is_some_and(|stored| exact(&event, stored)) {
+            if !stored
+                .as_ref()
+                .is_some_and(|stored| exact(&event, event_type, version, stored))
+            {
                 return Err(ReplayError::DivergentReplay);
             }
             if owner.is_none() {
@@ -154,8 +163,8 @@ impl ReplayRuntime {
         if occupied {
             return Err(ReplayError::DivergentReplay);
         }
-        let envelope = json!({"id":event.id,"created":event.created,"type":event.event_type,"data":event.data,
-            "location":{"directory":directory},"durable":{"aggregateID":event.aggregate_id,"seq":event.seq,"version":1}});
+        let envelope = json!({"id":event.id,"created":event.created,"type":event_type,"data":event.data,
+            "location":{"directory":directory},"durable":{"aggregateID":event.aggregate_id,"seq":event.seq,"version":version}});
         apply(&transaction, sidecar, &event.aggregate_id, &item, &envelope)?;
         if owner.is_none() {
             if let Some(owner) = &options.owner_id {
@@ -192,16 +201,16 @@ fn set_owner(db: &Connection, session: &str, owner: &str) -> Result<(), ReplayEr
     db.execute("INSERT INTO session_replay_owners VALUES (?,?) ON CONFLICT(aggregate_id) DO UPDATE SET owner_id=excluded.owner_id", params![session,owner])?;
     Ok(())
 }
-fn exact(event: &SerializedEvent, stored: &Value) -> bool {
+fn exact(event: &SerializedEvent, event_type: &str, version: u64, stored: &Value) -> bool {
     stored["id"] == event.id
-        && stored["type"] == event.event_type
+        && stored["type"] == event_type
         && stored["created"].as_u64() == Some(event.created)
         && stored["durable"]["aggregateID"] == event.aggregate_id
         && stored["durable"]["seq"].as_u64() == Some(event.seq)
-        && stored["durable"]["version"] == 1
+        && stored["durable"]["version"] == version
         && stored["data"] == event.data
 }
-fn validate(event: &SerializedEvent) -> Result<String, ReplayError> {
+fn validate(event: &SerializedEvent, event_type: &str) -> Result<String, ReplayError> {
     if !identifier(&event.aggregate_id)
         || !event.id.starts_with("evt_")
         || event.seq > 9_007_199_254_740_991
@@ -215,7 +224,7 @@ fn validate(event: &SerializedEvent) -> Result<String, ReplayError> {
         .filter(|item| identifier(item))
         .ok_or(ReplayError::InvalidInput)?;
     let data = event.data.as_object().ok_or(ReplayError::InvalidInput)?;
-    match event.event_type.as_str() {
+    match event_type {
         "session.inbox.enqueued" => {
             let value = &event.data["item"];
             let payload = value["payload"]
@@ -348,9 +357,10 @@ fn apply(
             .ok_or(ReplayError::InvalidInput)?,
         data: enqueue["data"].clone(),
     };
-    if validate(&original)? != item
+    if validate(&original, &original.event_type)? != item
         || original.aggregate_id != session
         || original.event_type != "session.inbox.enqueued"
+        || enqueue["durable"]["version"] != 1
         || original.seq
             >= event["durable"]["seq"]
                 .as_u64()
