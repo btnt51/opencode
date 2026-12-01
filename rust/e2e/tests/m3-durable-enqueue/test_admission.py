@@ -460,7 +460,11 @@ class DurableEnqueueTests(unittest.TestCase):
         configured_binary = os.environ.get("OPENCODE_RUST_BIN")
         self.assertTrue(configured_binary, "OPENCODE_RUST_BIN is required for upgrade admission coverage")
         previous_binary = os.environ.get("OPENCODE_RUST_BIN")
+        previous_host = os.environ.get("OPENCODE_BRIDGE_HOST")
+        legacy_host = os.environ.get("OPENCODE_M3_LEGACY_HOST")
         os.environ["OPENCODE_RUST_BIN"] = legacy_binary
+        if legacy_host is not None:
+            os.environ["OPENCODE_BRIDGE_HOST"] = legacy_host
         try:
             app = self.app()
         finally:
@@ -468,6 +472,10 @@ class DurableEnqueueTests(unittest.TestCase):
                 os.environ.pop("OPENCODE_RUST_BIN", None)
             else:
                 os.environ["OPENCODE_RUST_BIN"] = previous_binary
+            if previous_host is None:
+                os.environ.pop("OPENCODE_BRIDGE_HOST", None)
+            else:
+                os.environ["OPENCODE_BRIDGE_HOST"] = previous_host
         watch = None
         try:
             session = app.create()

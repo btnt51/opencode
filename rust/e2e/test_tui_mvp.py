@@ -497,12 +497,64 @@ class TuiMvpTests(unittest.TestCase):
         self.assertEqual(app.call("POST", f"/api/session/{first['id']}/prompt", {"text": ""})[0], 400)
         self.assertEqual(app.call("POST", f"/api/session/{first['id']}/prompt", {"text": "x" * 65537})[0], 400)
         self.assertIn(app.call("POST", f"/api/session/{first['id']}/prompt", {"text": "ok", "attachments": [{"type": "file"}]})[0], (400, 501))
-        admitted_id = "same-public-admission-id"
-        code, admitted = app.call("POST", f"/api/session/{first['id']}/prompt", {"id": admitted_id, "text": "first", "resume": False})
+        admitted_id = "pending-A"
+        code, admitted = app.call("POST", f"/api/session/{first['id']}/prompt", {
+            "id": admitted_id, "text": "first", "metadata": {"source": "first"},
+            "delivery": "steer", "resume": False,
+        })
         self.assertEqual(code, 200)
-        duplicate_status, duplicate = app.call("POST", f"/api/session/{first['id']}/prompt", {"id": admitted_id, "text": "second", "resume": False})
+        duplicate_status, duplicate = app.call("POST", f"/api/session/{first['id']}/prompt", {
+            "id": admitted_id, "text": "replacement", "metadata": {"source": "retry"},
+            "delivery": "queue", "resume": True,
+        })
         self.assertEqual(duplicate_status, 200)
+        self.assertEqual(admitted["data"]["payload"]["metadata"], {"source": "first"})
+        self.assertEqual(duplicate["data"], admitted["data"])
         self.assertEqual(duplicate["data"]["payload"]["text"], "first")
+
+        inbox_status, inbox = app.call("GET", f"/api/session/{first['id']}/inbox")
+        self.assertEqual(inbox_status, 200)
+        self.assertEqual(len(inbox["data"]), 1)
+        self.assertEqual(len([item for item in inbox["data"] if item["id"] == admitted_id]), 1)
+        item = next(item for item in inbox["data"] if item["id"] == admitted_id)
+        self.assertEqual(item["payload"]["text"], "first")
+        self.assertEqual(item["payload"]["metadata"], {"source": "first"})
+        self.assertEqual(item["delivery"], "steer")
+
+        message_status, messages = app.call("GET", f"/api/session/{first['id']}/message")
+        self.assertEqual(message_status, 200)
+        self.assertFalse(any(message["id"] == admitted_id for message in messages["data"]))
+        self.assertEqual(app.provider.requests, [])
+
+        def native_command(ident, operation):
+            request = Request(
+                app.base + "/experimental/m2/command",
+                data=json.dumps({"id": ident, "op": operation, "sessionID": first["id"]}).encode(),
+                headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"},
+            )
+            with urlopen(request, timeout=5) as response:
+                return response.status, json.loads(response.read())
+
+        active_status, active = native_command("active-before-resume", "session.execution.isActive")
+        self.assertEqual(active_status, 200)
+        self.assertEqual(active, {"id": "active-before-resume", "ok": True, "result": False})
+
+        watch = app.watch()
+        try:
+            watch.collect(lambda event: event.get("type") == "server.connected", timeout=3)
+            resume_status, resumed = native_command("resume-pending", "session.resume")
+            self.assertEqual(resume_status, 200)
+            self.assertEqual(resumed, {"id": "resume-pending", "ok": True, "result": None})
+            watch.collect(lambda event: event.get("type") == "session.execution.succeeded", timeout=8)
+            user_texts = [message["content"] for message in app.provider.requests[0]["messages"] if message.get("role") == "user"]
+            self.assertEqual(user_texts, ["first"])
+            self.assertEqual(len(app.provider.requests), 1)
+            active_status, active = native_command("active-after-resume", "session.execution.isActive")
+            self.assertEqual(active_status, 200)
+            self.assertEqual(active, {"id": "active-after-resume", "ok": True, "result": False})
+        finally:
+            watch.close()
+
         self.assertEqual(app.call("POST", f"/api/session/{second['id']}/prompt", {"id": admitted_id, "text": "cross"})[0], 409)
 
     def test_restart_reopen_and_continuation(self):

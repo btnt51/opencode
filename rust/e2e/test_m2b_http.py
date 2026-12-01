@@ -408,6 +408,7 @@ class M2BHTTPTests(unittest.TestCase):
         self.assertEqual(self.server.provider.requests.qsize(), 0)
         status, _, retried = self.server.request(payload={"id": "retry", "op": "session.prompt", "sessionID": "s", "itemID": "i", "text": None, "resume": "ignored"})
         self.assertEqual(status, 200)
+        self.assertEqual(retried["id"], "retry")
         self.assertTrue(retried["ok"])
         history = self.server.command_request("session.history", sessionID="s")[2]["result"]
         self.assertEqual(history["inbox"], [{"itemID": "i", "text": "first"}])
