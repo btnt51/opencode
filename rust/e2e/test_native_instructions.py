@@ -459,11 +459,12 @@ class NativeGateProvider:
 
 
 class NativeAgent:
-    def __init__(self, provider, root, db_name="native.db", instructions="v2", tool_policy="none", reuse=False, directory=None, instruction_config=None, test_home=None, project=None, binary=None, legacy=False):
+    def __init__(self, provider, root, db_name="native.db", instructions="v2", tool_policy="none", reuse=False, directory=None, instruction_config=None, test_home=None, project=None, binary=None, legacy=False, host=None, tmpdir=None):
         self.binary = Path(binary) if binary is not None else NATIVE_BIN
+        selected_host = Path(host) if host is not None else BRIDGE_HOST
         if not self.binary.is_absolute() or not self.binary.is_file():
             raise RuntimeError("setup failure: selected public Rust agent binary is unavailable")
-        if not BUN.is_absolute() or not BUN.is_file() or not BRIDGE_HOST.is_absolute() or not BRIDGE_HOST.is_file():
+        if not BUN.is_absolute() or not BUN.is_file() or not selected_host.is_absolute() or not selected_host.is_file():
             raise RuntimeError("setup failure: supplied Bun or bridge host path is unavailable")
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
@@ -485,7 +486,9 @@ class NativeAgent:
             "XDG_CONFIG_HOME": str(self.xdg),
             "OPENCODE_TEST_HOME": str(self.home),
         }
-        command = [str(self.binary), "agent", "--db", str(self.database), "--directory", str(self.directory), "--base-url", provider.base_url, "--model", "fixture-model", "--bun", str(BUN), "--host", str(BRIDGE_HOST), "--timeout-ms", "60000", "--tool-policy", tool_policy, "--max-steps", "4", "--step-accounting", "logical"]
+        if tmpdir is not None:
+            self.env["TMPDIR"] = str(tmpdir)
+        command = [str(self.binary), "agent", "--db", str(self.database), "--directory", str(self.directory), "--base-url", provider.base_url, "--model", "fixture-model", "--bun", str(BUN), "--host", str(selected_host), "--timeout-ms", "60000", "--tool-policy", tool_policy, "--max-steps", "4", "--step-accounting", "logical"]
         if not legacy:
             command.extend(["--instructions", instructions])
             if instructions == "v2":
@@ -1148,6 +1151,8 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             project.mkdir()
             config = root / "instruction-config"
             config.mkdir()
+            runtime_tmp = root / "tmp"
+            (runtime_tmp / "opencode").mkdir(parents=True)
             home = root / "home"
             home.mkdir()
             xdg = root / "xdg"
@@ -1394,7 +1399,7 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             self.assertNotEqual(public_hash(["é"]), public_hash(["e\u0301"]))
 
             provider = NativeGateProvider()
-            agent = NativeAgent(provider, root / "profile", directory=launch, instruction_config=config, test_home=home, project=project)
+            agent = NativeAgent(provider, root / "profile", directory=launch, instruction_config=config, test_home=home, project=project, tmpdir=runtime_tmp)
             session_id = "ses_native_discovery"
             report = {"sessionID": session_id, "source_paths": {"global": str(global_file.resolve()), "farther": str(farther_file.resolve()), "nearest": str(nearest_file.resolve())}}
             primary_failure = None
@@ -1414,28 +1419,35 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                     self.assertTrue(agent.command("session.awaitIdle", sessionID=target)["ok"])
                     return json.loads(request["body"])
 
+                first_started = time.time()
                 first_body = prepare("msg_ni04_initial", "NI04 initial source order")
+                first_finished = time.time()
                 system_first = "\n".join(chat_message_contents(first_body, "system"))
                 expected_environment = "\n".join((
                     "Here is some useful information about the environment you are running in:",
                     "<env>",
-                    f"  Current conversation session ID: {session_id}",
                     f"  Working directory: {launch.resolve()}",
                     f"  Workspace root folder: {project.resolve()}",
                     "  Is directory a git repo: yes",
                     "  Platform: linux",
-                    "  Prefer /tmp/opencode over generic system temporary directories such as /tmp; it is pre-created and approved for external access.",
+                    f"  Prefer {runtime_tmp / 'opencode'} over generic system temporary directories such as /tmp; it is pre-created and approved for external access.",
                     "</env>",
                 ))
-                local = time.localtime()
-                date_text = f"Today's date: {time.strftime('%a %b %d %Y', local)}"
+                date_candidates = {
+                    f"Today's date: {time.strftime('%a %b %d %Y', time.localtime(instant))}"
+                    for instant in (first_started, first_finished)
+                }
+                date_text = next((value for value in date_candidates if value in system_first), None)
                 for line in expected_environment.splitlines():
                     self.assertIn(line, system_first)
-                self.assertIn(date_text, system_first.splitlines())
+                self.assertIsNotNone(date_text)
                 global_block = f"Instructions from: {global_file.resolve()}\n{global_content}"
                 farther_block = f"Instructions from: {farther_file.resolve()}\n{farther_content}"
-                self.assertLess(system_first.index(expected_environment.splitlines()[0]), system_first.index(date_text))
-                self.assertLess(system_first.index(date_text), system_first.index(global_block))
+                self.assertNotIn("Current conversation session ID:", system_first)
+                self.assertLess(system_first.index(global_block), system_first.index(date_text))
+                self.assertLess(system_first.index(global_block), system_first.index(farther_block))
+                self.assertLess(system_first.index(farther_block), system_first.index(date_text))
+                self.assertLess(system_first.index(date_text), system_first.index(expected_environment.splitlines()[0]))
                 self.assertLess(system_first.index(global_block), system_first.index(farther_block))
                 numeric_render = system_first[system_first.index('<context key="hash.numeric">'):system_first.index("</context>", system_first.index('<context key="hash.numeric">'))]
                 self.assertLess(numeric_render.index('"2": "two"'), numeric_render.index('"10": "ten"'))
@@ -1473,7 +1485,9 @@ class BaselineUnreadableInstructions(unittest.TestCase):
 
                 fresh_session = "ses_native_discovery_all_sources"
                 self.assertTrue(agent.command("session.create", sessionID=fresh_session)["ok"])
+                fresh_started = time.time()
                 fresh_body = prepare("msg_ni04_fresh_three", "NI04 initial all source order", fresh_session)
+                fresh_finished = time.time()
                 fresh_system = "\n".join(chat_message_contents(fresh_body, "system"))
                 fresh_events = [event for event in agent.events if event_session(event) == fresh_session]
                 fresh_update = instruction_updates(fresh_events)[0]
@@ -1482,9 +1496,17 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 self.assertEqual(fresh_data.get("revision"), 1)
                 self.assertNotIn("text", fresh_data)
                 self.assertEqual(fresh_data["delta"]["core/instructions"], public_hash(sources_three))
-                self.assertIn(f"Current conversation session ID: {fresh_session}", fresh_system)
+                self.assertNotIn("Current conversation session ID:", fresh_system)
                 self.assertLess(fresh_system.index(global_block), fresh_system.index(nearest_block))
                 self.assertLess(fresh_system.index(nearest_block), fresh_system.index(farther_block))
+                fresh_dates = {
+                    f"Today's date: {time.strftime('%a %b %d %Y', time.localtime(instant))}"
+                    for instant in (fresh_started, fresh_finished)
+                }
+                fresh_date = next((value for value in fresh_dates if value in fresh_system), None)
+                self.assertIsNotNone(fresh_date)
+                self.assertLess(fresh_system.index(farther_block), fresh_system.index(fresh_date))
+                self.assertLess(fresh_system.index(fresh_date), fresh_system.index(expected_environment.splitlines()[0]))
                 self.assertEqual(fresh_history["lastExecution"]["status"], "completed")
                 fresh_users = [message for message in fresh_history["messages"] if message.get("itemID") == "msg_ni04_fresh_three" or message.get("id") == "msg_ni04_fresh_three"]
                 self.assertEqual(len(fresh_users), 1)
