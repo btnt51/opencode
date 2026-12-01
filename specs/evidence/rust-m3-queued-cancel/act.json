@@ -1,0 +1,97 @@
+{
+  "story": "4-015",
+  "task": "M3.03.r01",
+  "accepted": true,
+  "attempt": 4,
+  "platform": "Linux ARM64",
+  "candidate": "104e4d67cb3e3c556767b0c0c893f4c08c7ddbf8",
+  "binary_sha256": "aa13c3790293d479f7a201aaebee29c4499e45f35ba0a3804327889f72c4cc32",
+  "build": "specs/evidence/rust-m3-queued-cancel/build.json",
+  "reference": {
+    "path": "specs/rust-m0r6-pending-mutation-qualification.json",
+    "sha256": "c075c655f7a6de889b980e106b905aa3df12d7c657da2b654d750eb0a13e7e7b"
+  },
+  "review": "CLEAR QC-R01–04. Unchanged 2.3.2 Promise client, 204/no-op/reuse, native retained identity, complete neighbour and independent resume. Four immutable IDs across two generations of one item despite stale projection. Historical timestamps and sanitized 503 restored. Full TUI/retained suites on initial candidate, affected checks on final; nonfatal test harness warnings.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/015-r4-history.log.gz",
+      "sha256": "383f02e1ca9209c36c441a7193e4fa6c8db7e40e981567b6cc0a44cf6d7eccb6"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/015-r4-affected.log.gz",
+      "sha256": "ff78b16abfbbba0ce35b0627a337b656da77dc4178ad1482f4489f340a4b9ac7"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/015-r4-cargo.log.gz",
+      "sha256": "e6b87a806822955d2c0ec6638384dc76b6d5da565b8f99a3cc2966fc2a6ccdcd"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/admission-initial.log.gz",
+      "sha256": "17429fb3e5ef785a4502412ea11d7973b4cb56a7558b31078cea5683a2dff286"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/attempt2-history-setup.log.gz",
+      "sha256": "23cb305d1f78ddb0533de355cbbeed5237ff79e274da24ba0347f09307e98be0"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/attempt3-legacy-time.log.gz",
+      "sha256": "8a61670db62a91a046b692b4da9fa7009cb44afb51fd288d905590560a948c08"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/canonical-final.log.gz",
+      "sha256": "28607280118958bbcf32734c62c02ed9324e7a49463c91b9c459a79bd1b92779"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/client-initial.log.gz",
+      "sha256": "d4cd88d6dfe1cbd0b746871e8d0e159fa84a4845a61007e25614ddcc2b75e8bb"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/initial-build.json",
+      "sha256": "04e48c335f0a9225b2816f62d29697bf34f5554718c57390c110df86c629093b"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/native-initial.log.gz",
+      "sha256": "71e3e29d9bca39cc49edd5ccc143d9709dc4bade15f9f49b66e40d2e5e562892"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/observe.py",
+      "sha256": "d22a9096733c848ae289994e3fbf6fc7f42e9f849c2a85f84745537904960b80"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/receipt-initial.json",
+      "sha256": "a3a5f80c2e34f40ed3b68ec8d637c30d786554f81b7e9e85c56767f2eefd6581"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/receipt.json",
+      "sha256": "5accc9a0dd9ac9dae48a73631309141c2640ae3715bca8a8b11786dab3dcb141"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-cancel/release-final.log.gz",
+      "sha256": "7afe181fe31181457db9b0ecb0457be3b0939cb5d4d5f538c57107f599bda875"
+    }
+  ],
+  "client": {
+    "package": "@opencode/client",
+    "release": "2.3.2",
+    "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "package_tree": "fe3784abf6a0d0f760a58476058f88ef46df221d"
+  },
+  "verification": {
+    "final": {
+      "history_and_client": 6,
+      "affected": 6,
+      "rust": 36,
+      "canonical_tasks": 35,
+      "fmt": "PASS",
+      "clippy_all_targets_deny_warnings": "PASS",
+      "cargo_check": "PASS"
+    },
+    "initial": {
+      "public": 4,
+      "tui": 10,
+      "native": 18,
+      "admission": 11
+    },
+    "reference_domain": "Original Core M0.44.r06 plus 2.3.2 handler status mapping"
+  }
+}

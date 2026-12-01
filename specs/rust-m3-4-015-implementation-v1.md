@@ -1,0 +1,9 @@
+# 4-015 / M3.03.r01, отмена ожидающего сообщения, v1.0
+
+Вход — принятый M3.01. QC-R01 отменённый user item исчезает из pending и не попадает в видимую историю или provider request. QC-R02 соседи сохраняют ID, содержимое, metadata, порядок и возможность исполнения. QC-R03 native JSONL/HTTP и публичный V2 ingress доступны, на V2 проверяется неизменённый клиент 2.3.2. QC-R04 сохранить две установленные семантики ID.
+
+Native session.enqueue и session.inbox.cancel принимают sessionID/itemID; успешная отмена — correlated null, HTTP /experimental/m2/command возвращает 200. Native сохраняет отменённый ID. К+Н: specs/rust-missing-cancel-status.md, 18/18 за 196.632 с, ещё не принятый ID не резервируется пустой отменой. В V2 POST /api/session/:sid/prompt с delivery queue и resume false принимает сообщение, GET /inbox его показывает, DELETE /api/session/:sid/inbox/:inboxID отвечает 204 без тела. Повтор в известной сессии — 204, неизвестная сессия — 404. После отмены недоставленный ID доступен новой V2 admission с новым содержимым. Не создавать alias и не менять родной клиент.
+
+Original 2.3.2 ec718a9f9e: Protocol session.inbox.cancel и handler перехватывают InboxConflictError; Core публикует InboxCancelled, projection удаляет pending. Н — specs/rust-m0r6-pending-mutation-qualification.json, CU-CANCEL, CU-REPEAT, CU-READMIT. Наблюдался Core conflict при повторе и новый payload после readmission; HTTP mapping установлен по исходнику.
+
+Production ownership — continuation-worktree rust/cli/src/tui_api.rs и узкие internal admission/cancel/readback paths в agent/execution.rs, agent.rs. Сохранить предшествующие durable admission, последовательность, первую pending identity, транзакционность и совместимость существующих БД. Generated client и Protocol уже имеют операцию. Квалифицировать actual JSONL/HTTP, реальный V2 client, прежний retained ID и целевые регрессии. Update/promotion/controls/crash остаются самостоятельными результатами.
