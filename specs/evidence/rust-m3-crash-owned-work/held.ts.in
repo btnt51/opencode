@@ -1,0 +1,28 @@
+import { Schema } from "effect"
+import { appendFileSync, existsSync } from "node:fs"
+const gate = GATE_PATH
+const token = "fixed-safe-echo"
+export default {
+  id: "fixture.held-echo",
+  async setup(ctx) {
+    await ctx.tool.transform(editor => editor.add({
+      name: "echo", description: "Return the fixed test string", input: Schema.Struct({text: Schema.String}),
+      options: {codemode: false},
+      async execute(args) {
+        if (args.text !== token) throw new Error("Unexpected fixture input")
+        const invocation = crypto.randomUUID()
+        const record = (stage, count) => appendFileSync(gate + "/callback.jsonl", JSON.stringify({stage, count, invocation, pid: process.pid}) + "\n")
+        record("entry", 0)
+        for (let count = 1; count <= 400; count++) {
+          record("blocked", count)
+          await Bun.sleep(200)
+          if (existsSync(gate + "/release")) {
+            record("return", count)
+            return {content: "fixed-safe-echo-returned"}
+          }
+        }
+        throw new Error("Owned fixture timed out")
+      }
+    }))
+  }
+}
