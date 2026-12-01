@@ -17894,16 +17894,78 @@
     "M3.12.r01": {
       "budget_id": "M3.12.r01",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 6,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Уже проверялись discovery и состав запроса, включая native discovery r4; квалификация также охватывала order, retry и другие NI-профили. Точный счёт циклов для сборки всего требуемого запроса не установлен.",
       "history_evidence": [
         "rust/target/continuation-worktree/specs/rust-native-instructions-status.md",
         "rust/target/continuation-worktree/specs/rust-native-instructions-public-contract.md"
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T18:24:03.955912+00:00",
+          "status": "unsuccessful",
+          "scope": "IA-R01–05: точечное Original-наблюдение выбранного primary wire 2.3.2 из-за расхождения порядка со старым baseline; затем native assembly и сравнение.",
+          "ended_at": "2026-12-01T18:26:44.948933+00:00",
+          "reason": "Original 2.3.2 вернул 200/204 и один primary request, но ожидание Session ID в built-in environment было неверным для этой версии. Порядок guidance/discovery/entry наблюдался; пересмотреть два брифа по нормам 2.3.2 и повторить адресный захват date/environment."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T18:26:44.948933+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T18:31:57.471608+00:00",
+          "reason": "Публичный Original 2.3.2 подтвердил порядок всех источников. Первая проверка исполнителя вызвала отсутствующий пакет opencode-cli (нужен opencode-rust). Обнаружен второй владелец observe в agent/execution.rs."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T18:31:57.471608+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T18:33:12.101784+00:00",
+          "reason": "Исполнитель применил rust/-относительные пути из rust/, edit/setup не выполнился; cargo check проверил лишь промежуточный код."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T18:34:51.914834+00:00",
+          "status": "unsuccessful",
+          "scope": "Повторный анализ: обеспечить readiness только выбранного builtin producer в клиенте и проверить настоящий SDK registry; fixed absolute workdirs, PATH и CARGO_TARGET_DIR; строгие проверки и combined witness.",
+          "ended_at": "2026-12-01T18:37:29.396741+00:00",
+          "reason": "Rust fmt/check/strict Clippy PASS. Bridge-host typecheck сообщил TS2741: специализированный formatter-only Active не предоставляет skills. Нужна опциональная capability и существующий штатный unsupported fallback для этого режима."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T18:37:29.396741+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T18:47:05.733875+00:00",
+          "reason": "Combined fresh/upgrade PASS, 36 Rust, strict checks and review CLEAR. Retained discovery fixture failed before candidate launch: runtime_tmp was not defined in its test scope.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-instruction-assembly/attempt5-native.log.gz",
+              "sha256": "6a40f6645e124a621cd4099f7a395a53669c673fcd24c2606e057a7223940b90"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "started_at": "2026-12-01T18:48:23.449100+00:00",
+          "status": "accepted",
+          "scope": "Только fixture retained discovery: создать its own runtime_tmp до запуска в правильном тестовом scope (вывод повторного разбора). Продукт/задание без изменений.",
+          "ended_at": "2026-12-01T19:03:07.025484+00:00",
+          "check_result": "PASS",
+          "outcome": "Проверен один настоящий запрос Original и Rust; старая baseline сохранилась. Combined PASS, 16 native/HTTP, 36 Rust, 130 bridge, production TUI и canonical 35/35; ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-instruction-assembly/act.json",
+              "sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac"
+            }
+          ]
+        }
+      ],
       "reset": {
         "at": "2026-12-01T17:16:01.925353+00:00",
         "from": "history_unreconciled",
@@ -18033,5 +18095,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-01T18:23:41.532557+00:00"
+  "updated_at": "2026-12-01T19:03:07.025484+00:00"
 }
