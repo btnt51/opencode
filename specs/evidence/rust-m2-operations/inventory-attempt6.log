@@ -1,0 +1,34 @@
+...E
+======================================================================
+ERROR: test_plugin_selection_forwarding_and_validation (test_operation_inventory.HttpForwardingTests.test_plugin_selection_forwarding_and_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 750, in test_plugin_selection_forwarding_and_validation
+    result = command_ok(
+        self,
+    ...<4 lines>...
+        plugins={"mode": "effect", "paths": [plugin_path]},
+    )
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 725, in command_ok
+    status, _headers, reply = transport.request({"id": request_id, "op": op, **args}, token=transport.profile.token)
+                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 409, in request
+    response = connection.getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+
+----------------------------------------------------------------------
+Ran 4 tests in 73.776s
+
+FAILED (errors=1)

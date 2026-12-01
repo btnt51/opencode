@@ -1,0 +1,16 @@
+{
+  "story": "3-013",
+  "task": "M2.03.r01",
+  "candidate": "forwarding-build.json",
+  "reference": "specs/rust-m0r3-openai-chat-text-qualification.json",
+  "referenceCase": "TX01 OpenAI Chat, contract (К). See also v2.3.2 standalone conversation in specs/evidence/rust-epic1-v232-reference/fork-linux-arm64-conversation.json for observed loopback behavior.",
+  "runtime": "protocol-text.log",
+  "tests": [
+    "test_m2a_agent.M2AAgentTests.test_jsonl_create_prompt_history_and_provider_contract",
+    "test_m2a_agent.M2AAgentTests.test_fragmented_utf8_crlf_comments_and_usage_only_chunk"
+  ],
+  "cwd": "rust/target/continuation-worktree/rust",
+  "command": "PYTHONPATH=e2e python3 -m unittest -fv <tests above>",
+  "outcome": "2 passed in 15.039s; native POST /chat/completions forwarded the model, stream:true and user message. Public history contained model text and correctly reassembled fragmented UTF-8 café.",
+  "scope": "Text streaming on one OpenAI-compatible protocol. Separate accounting/tool/error/cancel leaves remain."
+}

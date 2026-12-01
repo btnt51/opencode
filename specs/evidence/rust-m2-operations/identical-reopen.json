@@ -1,0 +1,189 @@
+{
+  "task": "M2.02.r04",
+  "revision": "9b7bd37558cbf7a59f4e29d3ade2e280ffa44cdb",
+  "hashes": {
+    "OPENCODE_RUST_BIN": "8325e18cffe4cd197a8846efffe91db87db8747096f026121e2bbe992fde97fb",
+    "OPENCODE_BRIDGE_HOST": "da7170660ba91853894d3710d74d930c439cde9b7f3859b3c20dad45c713c89e"
+  },
+  "phases": [
+    {
+      "ready": {
+        "event": "ready",
+        "protocol": "m2a/2"
+      },
+      "commands": [
+        {
+          "request": {
+            "id": "session.create",
+            "op": "session.create",
+            "sessionID": "retained"
+          },
+          "reply": {
+            "id": "session.create",
+            "ok": true,
+            "result": {
+              "sessionID": "retained"
+            }
+          }
+        },
+        {
+          "request": {
+            "id": "session.prompt",
+            "op": "session.prompt",
+            "sessionID": "retained",
+            "itemID": "first",
+            "text": "Строка UTF-8"
+          },
+          "reply": {
+            "id": "session.prompt",
+            "ok": true,
+            "result": {
+              "sessionID": "retained",
+              "itemID": "first"
+            }
+          }
+        },
+        {
+          "request": {
+            "id": "session.enqueue",
+            "op": "session.enqueue",
+            "sessionID": "retained",
+            "itemID": "parked",
+            "text": "Отложено"
+          },
+          "reply": {
+            "id": "session.enqueue",
+            "ok": true,
+            "result": {
+              "sessionID": "retained",
+              "itemID": "parked"
+            }
+          }
+        },
+        {
+          "request": {
+            "id": "session.history",
+            "op": "session.history",
+            "sessionID": "retained"
+          },
+          "reply": {
+            "id": "session.history",
+            "ok": true,
+            "result": {
+              "sessionID": "retained",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Строка UTF-8",
+                  "itemID": "first",
+                  "seq": 1
+                },
+                {
+                  "role": "assistant",
+                  "content": "ok",
+                  "tool_calls": [],
+                  "seq": 2
+                }
+              ],
+              "inbox": [
+                {
+                  "itemID": "parked",
+                  "text": "Отложено"
+                }
+              ],
+              "pluginSelection": null,
+              "lastExecution": {
+                "itemID": "first",
+                "status": "completed",
+                "reason": null,
+                "steps": 1
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "id": "close",
+            "op": "close"
+          },
+          "reply": {
+            "id": "close",
+            "ok": true,
+            "result": null
+          }
+        }
+      ],
+      "settled": {
+        "event": "execution.period.settled",
+        "sessionID": "retained",
+        "periodID": "1159308-1",
+        "outcome": "succeeded",
+        "code": null,
+        "reason": null
+      },
+      "exit": 0
+    },
+    {
+      "ready": {
+        "event": "ready",
+        "protocol": "m2a/2"
+      },
+      "commands": [
+        {
+          "request": {
+            "id": "session.history",
+            "op": "session.history",
+            "sessionID": "retained"
+          },
+          "reply": {
+            "id": "session.history",
+            "ok": true,
+            "result": {
+              "sessionID": "retained",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Строка UTF-8",
+                  "itemID": "first",
+                  "seq": 1
+                },
+                {
+                  "role": "assistant",
+                  "content": "ok",
+                  "tool_calls": [],
+                  "seq": 2
+                }
+              ],
+              "inbox": [
+                {
+                  "itemID": "parked",
+                  "text": "Отложено"
+                }
+              ],
+              "pluginSelection": null,
+              "lastExecution": {
+                "itemID": "first",
+                "status": "completed",
+                "reason": null,
+                "steps": 1
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "id": "close",
+            "op": "close"
+          },
+          "reply": {
+            "id": "close",
+            "ok": true,
+            "result": null
+          }
+        }
+      ],
+      "exit": 0
+    }
+  ],
+  "providerRequests": 1
+}

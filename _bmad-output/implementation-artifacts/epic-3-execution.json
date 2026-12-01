@@ -1,0 +1,347 @@
+{
+  "epic": 3,
+  "platform": "linux-arm64",
+  "status": "in-progress",
+  "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
+  "stories": [
+    {
+      "id": "3-001",
+      "legacy_task_id": "M2.01.r01",
+      "title": "Перечень всех экспериментальных операций с публичными входами/выходами.",
+      "dependencies": "M0",
+      "status": "accepted",
+      "budget_id": "M2.01.r01",
+      "attempts_used": 10,
+      "qualification": "specs/evidence/rust-m2-operations/inventory-act.json"
+    },
+    {
+      "id": "3-002",
+      "legacy_task_id": "M2.02.r01",
+      "title": "Durable store create/open и schema version.",
+      "dependencies": "M1",
+      "status": "accepted",
+      "budget_id": "M2.02.r01",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/store-plugin-run.json"
+    },
+    {
+      "id": "3-003",
+      "legacy_task_id": "M2.05.r01",
+      "title": "Загружается unchanged JS plugin.",
+      "dependencies": "M1",
+      "status": "accepted",
+      "budget_id": "M2.05.r01",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/store-plugin-run.json"
+    },
+    {
+      "id": "3-004",
+      "legacy_task_id": "M2.01.r02",
+      "title": "Связать каждую операцию с M0 scenario и оставить точный delta.",
+      "dependencies": "M2.01.r01",
+      "status": "in-progress",
+      "budget_id": "M2.01.r02",
+      "attempts_used": 1
+    },
+    {
+      "id": "3-005",
+      "legacy_task_id": "M2.02.r02",
+      "title": "Atomic write и recovery после прерывания записи.",
+      "dependencies": "M2.02.r01",
+      "status": "accepted",
+      "budget_id": "M2.02.r02",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/interrupted-write.json"
+    },
+    {
+      "id": "3-006",
+      "legacy_task_id": "M2.02.r03",
+      "title": "Malformed/unknown schema даёт public error.",
+      "dependencies": "M2.02.r01",
+      "status": "accepted",
+      "budget_id": "M2.02.r03",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/rejected-schema.json"
+    },
+    {
+      "id": "3-007",
+      "legacy_task_id": "M2.05.r02",
+      "title": "Plugin transform действует на объявленной фазе одного request.",
+      "dependencies": "M2.05.r01",
+      "status": "in-progress",
+      "budget_id": "M2.05.r02",
+      "attempts_used": 6
+    },
+    {
+      "id": "3-008",
+      "legacy_task_id": "M2.01.r03",
+      "title": "Граница scope: M6 consumers вынесены, список не содержит их как закрытых.",
+      "dependencies": "M2.01.r02",
+      "status": "planned"
+    },
+    {
+      "id": "3-009",
+      "legacy_task_id": "M2.02.r04",
+      "title": "Reopen возвращает те же подтверждённые записи.",
+      "dependencies": "M2.02.r02",
+      "status": "accepted",
+      "budget_id": "M2.02.r04",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/identical-reopen.json"
+    },
+    {
+      "id": "3-010",
+      "legacy_task_id": "M2.05.r03",
+      "title": "Проверены выходной request, plugin error и dispose.",
+      "dependencies": "M2.05.r02",
+      "status": "planned"
+    },
+    {
+      "id": "3-011",
+      "legacy_task_id": "M2.02.r05",
+      "title": "Один writer, доказать отсутствие TS writer.",
+      "dependencies": "M2.02.r04",
+      "status": "accepted",
+      "budget_id": "M2.02.r05",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/single-writer.json"
+    },
+    {
+      "id": "3-012",
+      "legacy_task_id": "M2.06.r01",
+      "title": "Регистрируется deterministic safe tool.",
+      "dependencies": "M2.05",
+      "status": "planned"
+    },
+    {
+      "id": "3-013",
+      "legacy_task_id": "M2.03.r01",
+      "title": "Native protocol отправляет text request и возвращает text.",
+      "dependencies": "M0.33, M2.02",
+      "status": "accepted",
+      "budget_id": "M2.03.r01",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/protocol-text.json"
+    },
+    {
+      "id": "3-014",
+      "legacy_task_id": "M2.06.r02",
+      "title": "Tool исполняется, результат привязан к вызову и сохраняется.",
+      "dependencies": "M2.06.r01",
+      "status": "planned"
+    },
+    {
+      "id": "3-015",
+      "legacy_task_id": "M2.06.r04",
+      "title": "Публично запрещены shell и произвольная запись в этом tool profile.",
+      "dependencies": "M2.06.r01",
+      "status": "planned"
+    },
+    {
+      "id": "3-016",
+      "legacy_task_id": "M2.03.r02",
+      "title": "Tool call/result frames сопоставлены по ID.",
+      "dependencies": "M2.03.r01",
+      "status": "accepted",
+      "budget_id": "M2.03.r02",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/tool-call-callID.json"
+    },
+    {
+      "id": "3-017",
+      "legacy_task_id": "M2.03.r03",
+      "title": "Usage fields сохранены.",
+      "dependencies": "M2.03.r01",
+      "status": "in-progress",
+      "budget_id": "M2.03.r03",
+      "attempts_used": 4
+    },
+    {
+      "id": "3-018",
+      "legacy_task_id": "M2.03.r04",
+      "title": "Provider error переводится в заявленный terminal result.",
+      "dependencies": "M2.03.r01",
+      "status": "accepted",
+      "budget_id": "M2.03.r04",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/provider-errors.json"
+    },
+    {
+      "id": "3-019",
+      "legacy_task_id": "M2.03.r05",
+      "title": "Stream cancel закрывает все принадлежащие ресурсы.",
+      "dependencies": "M2.03.r01",
+      "status": "accepted",
+      "budget_id": "M2.03.r05",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-operations/provider-cancel.json"
+    },
+    {
+      "id": "3-020",
+      "legacy_task_id": "M2.04.r01",
+      "title": "Публичное создание Session возвращает устойчивый ID.",
+      "dependencies": "M2.02–03",
+      "status": "planned"
+    },
+    {
+      "id": "3-021",
+      "legacy_task_id": "M2.06.r03",
+      "title": "Модель продолжает после tool и завершает ответ.",
+      "dependencies": "M2.06.r02,M2.03",
+      "status": "planned"
+    },
+    {
+      "id": "3-022",
+      "legacy_task_id": "M2.07.r01",
+      "title": "Interrupt активного provider stream завершает его и состояние.",
+      "dependencies": "M2.03",
+      "status": "planned"
+    },
+    {
+      "id": "3-023",
+      "legacy_task_id": "M2.04.r02",
+      "title": "Prompt привязан к этому ID и истории.",
+      "dependencies": "M2.04.r01",
+      "status": "planned"
+    },
+    {
+      "id": "3-024",
+      "legacy_task_id": "M2.07.r02",
+      "title": "Interrupt активного safe tool завершает принадлежащую работу.",
+      "dependencies": "M2.06",
+      "status": "planned"
+    },
+    {
+      "id": "3-025",
+      "legacy_task_id": "M2.04.r03",
+      "title": "Stream text/event и завершающее состояние.",
+      "dependencies": "M2.04.r02",
+      "status": "planned"
+    },
+    {
+      "id": "3-026",
+      "legacy_task_id": "M2.07.r03",
+      "title": "После обоих исходов нет активного owned task.",
+      "dependencies": "M2.07.r01–M2.07.r02",
+      "status": "planned"
+    },
+    {
+      "id": "3-027",
+      "legacy_task_id": "M2.04.r04",
+      "title": "Ошибка оставляет документированное terminal состояние.",
+      "dependencies": "M2.04.r03",
+      "status": "planned"
+    },
+    {
+      "id": "3-028",
+      "legacy_task_id": "M2.04.r05",
+      "title": "После reopen истории видны prompt/ответ.",
+      "dependencies": "M2.04.r04",
+      "status": "planned"
+    },
+    {
+      "id": "3-029",
+      "legacy_task_id": "M2.08.r01",
+      "title": "Остановить процесс после подтверждённой истории.",
+      "dependencies": "M2.04",
+      "status": "planned"
+    },
+    {
+      "id": "3-030",
+      "legacy_task_id": "M2.09.r01",
+      "title": "CLI принимает prompt и возвращает success/error.",
+      "dependencies": "M2.04",
+      "status": "planned"
+    },
+    {
+      "id": "3-031",
+      "legacy_task_id": "M2.08.r02",
+      "title": "Reopen читает прежнюю history/tool results.",
+      "dependencies": "M2.08.r01",
+      "status": "planned"
+    },
+    {
+      "id": "3-032",
+      "legacy_task_id": "M2.09.r02",
+      "title": "HTTP auth/success/error для той же операции.",
+      "dependencies": "M2.09.r01",
+      "status": "planned"
+    },
+    {
+      "id": "3-033",
+      "legacy_task_id": "M2.08.r03",
+      "title": "Доказано отсутствие неявного TS SessionRunner запуска.",
+      "dependencies": "M2.08.r02",
+      "status": "planned"
+    },
+    {
+      "id": "3-034",
+      "legacy_task_id": "M2.09.r03",
+      "title": "SSE framing/disconnect/cancel.",
+      "dependencies": "M2.09.r02",
+      "status": "planned"
+    },
+    {
+      "id": "3-035",
+      "legacy_task_id": "M2.09.r04",
+      "title": "Сравнить результат CLI и HTTP на одном prompt.",
+      "dependencies": "M2.09.r01–M2.09.r03",
+      "status": "planned"
+    },
+    {
+      "id": "3-036",
+      "legacy_task_id": "M2.10.r01",
+      "title": "Полный замороженный deterministic M2 corpus.",
+      "dependencies": "M2.01–09",
+      "status": "planned"
+    },
+    {
+      "id": "3-037",
+      "legacy_task_id": "M2.10.r05",
+      "title": "До live-запусков выбрать минимально дорогую пригодную OpenRouter модель; записать источник/дату, ключ не логировать.",
+      "dependencies": "M2.10.r01",
+      "status": "planned"
+    },
+    {
+      "id": "3-038",
+      "legacy_task_id": "M2.10.r02",
+      "title": "Отдельный live stream smoke.",
+      "dependencies": "M2.10.r05",
+      "status": "planned"
+    },
+    {
+      "id": "3-039",
+      "legacy_task_id": "M2.10.r03",
+      "title": "Live tool continuation.",
+      "dependencies": "M2.10.r02",
+      "status": "planned"
+    },
+    {
+      "id": "3-040",
+      "legacy_task_id": "M2.10.r04",
+      "title": "Live cancellation and cleanup.",
+      "dependencies": "M2.10.r02",
+      "status": "planned"
+    },
+    {
+      "id": "3-041",
+      "legacy_task_id": "M2.11.r01",
+      "title": "Closure: все M2.01–10, один кандидат, gate prompt→tool→answer→reopen, regression/review/акт.",
+      "dependencies": "M2.01–10",
+      "status": "planned"
+    }
+  ],
+  "parents": {
+    "M2.02": {
+      "status": "accepted",
+      "stories": [
+        "3-002",
+        "3-005",
+        "3-006",
+        "3-009",
+        "3-011"
+      ],
+      "profile": "Linux ARM64, isolated SQLite v1; accepted 3-005 is a SIGXFSZ admission-write crash, 3-011 samples the owned process tree."
+    }
+  }
+}

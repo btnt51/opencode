@@ -1,0 +1,14 @@
+{
+  "story": "3-019",
+  "task": "M2.03.r05",
+  "build": "forwarding-build.json",
+  "reference": "specs/rust-m0r3-openai-stream-qualification.json",
+  "tests": [
+    "test_active_interrupt_precedes_reply_and_discards_partial_span"
+  ],
+  "testModule": "test_m2a_agent",
+  "suite": "forwarding-retained-agent.log",
+  "suiteOutcome": "33 passed in 347.746s",
+  "observation": "Управляемый provider наблюдал EOF после явной отмены held stream; обе active-проекции пусты после settlement. Частичные дельты не попали в историю.",
+  "peerWitness": "cancel-stream.json"
+}

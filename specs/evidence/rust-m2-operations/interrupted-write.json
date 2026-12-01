@@ -1,0 +1,102 @@
+{
+  "task": "M2.02.r02",
+  "build": "build.json",
+  "fixture": "SQLite profile on Linux ARM64; RLIMIT_FSIZE on the second process equals database length after acknowledged admission. SIGXFSZ default; attempted 65000-byte valid admit-only prompt. Third process has ordinary limits.",
+  "fileSizeLimitBytes": 40960,
+  "preFault": {
+    "exit": 0,
+    "stderr": "",
+    "replies": [
+      {
+        "id": "cmd",
+        "ok": true,
+        "result": {
+          "sessionID": "store-atomic"
+        }
+      },
+      {
+        "id": "cmd",
+        "ok": true,
+        "result": {
+          "sessionID": "store-atomic",
+          "itemID": "saved"
+        }
+      },
+      {
+        "id": "cmd",
+        "ok": true,
+        "result": null
+      }
+    ]
+  },
+  "interruptedWrite": {
+    "exit": -25,
+    "stderr": "",
+    "replies": []
+  },
+  "reopened": {
+    "exit": 0,
+    "stderr": "",
+    "replies": [
+      {
+        "id": "cmd",
+        "ok": true,
+        "result": {
+          "sessionID": "store-atomic",
+          "messages": [],
+          "inbox": [
+            {
+              "itemID": "saved",
+              "text": "acknowledged"
+            }
+          ],
+          "pluginSelection": null,
+          "lastExecution": null
+        }
+      },
+      {
+        "id": "cmd",
+        "ok": true,
+        "result": null
+      }
+    ]
+  },
+  "sqliteIntegrity": [
+    [
+      "ok"
+    ]
+  ],
+  "operatorAssertions": {
+    "readyBeforeEveryCommandPhase": "ready record decoded and event == ready asserted in each of the three agent processes before submitting requests",
+    "interruptedRequest": {
+      "id": "cmd",
+      "op": "session.prompt",
+      "sessionID": "store-atomic",
+      "itemID": "oversizewrite",
+      "resume": false,
+      "text": "ASCII x repeated 65000 times"
+    },
+    "retainedRequest": {
+      "id": "cmd",
+      "op": "session.prompt",
+      "sessionID": "store-atomic",
+      "itemID": "saved",
+      "text": "acknowledged",
+      "resume": false
+    },
+    "operationOrder": [
+      "create session",
+      "admit saved",
+      "close",
+      "open restricted process and await readiness",
+      "send oversizewrite and flush",
+      "read EOF before reply",
+      "wait for restricted process exit",
+      "reopen normally and await readiness",
+      "read history",
+      "close",
+      "check SQLite integrity read-only"
+    ],
+    "evidenceKind": "Условия, проверенные оператором во время запуска. Исходные строки READY не сохранялись."
+  }
+}

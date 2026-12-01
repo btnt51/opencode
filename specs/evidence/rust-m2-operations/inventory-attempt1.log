@@ -1,0 +1,41 @@
+test_inventory_and_artifact_identity (test_operation_inventory.InventoryContractTests.test_inventory_and_artifact_identity) ... ok
+test_http_public_commands_auth_sse_and_extensions (test_operation_inventory.PublicTransportSmoke.test_http_public_commands_auth_sse_and_extensions) ... FAIL
+test_jsonl_public_commands_and_extensions (test_operation_inventory.PublicTransportSmoke.test_jsonl_public_commands_and_extensions) ... FAIL
+
+======================================================================
+FAIL: test_http_public_commands_auth_sse_and_extensions (test_operation_inventory.PublicTransportSmoke.test_http_public_commands_auth_sse_and_extensions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 473, in test_http_public_commands_auth_sse_and_extensions
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 350, in run_smoke
+    with tempfile.TemporaryDirectory(prefix="m2-operation-inventory-") as temp, LoopbackProvider() as provider:
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 250, in __enter__
+    env=self.profile.env(),
+             ^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 192, in read_line
+    line = process.stdout.readline()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: candidate exited before the expected public response (exit=2)
+
+======================================================================
+FAIL: test_jsonl_public_commands_and_extensions (test_operation_inventory.PublicTransportSmoke.test_jsonl_public_commands_and_extensions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 470, in test_jsonl_public_commands_and_extensions
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 350, in run_smoke
+    with tempfile.TemporaryDirectory(prefix="m2-operation-inventory-") as temp, LoopbackProvider() as provider:
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 215, in __enter__
+    env=self.profile.env(),
+             ^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-operation-inventory/test_operation_inventory.py", line 192, in read_line
+    line = process.stdout.readline()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: candidate exited before the expected public response (exit=2)
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.112s
+
+FAILED (failures=2)
+M2.01.r01 artifact SHA-256: opencode-rust=8325e18cffe4cd197a8846efffe91db87db8747096f026121e2bbe992fde97fb bridge=da7170660ba91853894d3710d74d930c439cde9b7f3859b3c20dad45c713c89e

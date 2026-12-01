@@ -1,0 +1,30 @@
+{
+  "task": "M2.02.r03",
+  "build": "build.json",
+  "observations": [
+    {
+      "case": "malformed",
+      "hashBefore": "70b9388ddf546d3352962084ec1d925449f1580aa815b2eb93da37db9bd1fb07",
+      "hashAfter": "70b9388ddf546d3352962084ec1d925449f1580aa815b2eb93da37db9bd1fb07",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: DB_NOT_ISOLATED"
+    },
+    {
+      "case": "unknown-version",
+      "hashBefore": "e3b972e17aef8c66e9b094bd018d4bdafdb42e8a1723b7785eed5a4960968542",
+      "hashAfter": "e3b972e17aef8c66e9b094bd018d4bdafdb42e8a1723b7785eed5a4960968542",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: DB_NOT_ISOLATED"
+    }
+  ],
+  "fixtures": {
+    "malformed": "b\"Not a sqlite database\" + 120 NUL bytes",
+    "unknown-version": {
+      "PRAGMA application_id": 1295139121,
+      "PRAGMA user_version": 65535,
+      "createdBy": "Python sqlite3 on fresh temporary file; no application tables created"
+    }
+  }
+}

@@ -63,7 +63,7 @@
 
 - Rust владеет Session execution и product state; для data profile существует один writer/recovery owner. Bun остаётся JS compatibility runtime, а принятый M1 bridge служит входом для unchanged JS plugin transform/tool. Этот эпик не доказывает полную plugin-совместимость.
 - Использовать native model/protocol path с потоковой выдачей и продолжением после tool. Отмена должна распространяться до provider/tool и закрывать принадлежащие ресурсы.
-- HTTP поверхность эпика экспериментальная (`/api/experimental/...`): identifiers должны соответствовать маршрутам; изменения этого маршрута не требуют stable aliases. CLI и HTTP должны демонстрировать тот же подтверждённый результат.
+- Rust-сервер принимает команды на `/experimental/m2/command` и публикует события на `/experimental/m2/events`. CLI и HTTP должны демонстрировать тот же подтверждённый результат. Для существующих V2-клиентов действует отдельный объём M6.
 - Session execution и store изолированы от скрытого TS SessionRunner. Результат ограничен M2: очереди/steering, durable inbox, Instructions/compaction и полный crash recovery относятся к следующему этапу.
 
 ## Cross-Story Dependencies

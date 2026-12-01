@@ -1,0 +1,146 @@
+{
+  "task": "M2.03.r05",
+  "build": "forwarding-build.json",
+  "profile": "Default fixed echo; deterministic HTTP server held an unfinished stream after first visible text delta. Peer waited for client EOF or reset.",
+  "timeline": [
+    {
+      "event": "ready",
+      "protocol": "m2a/2"
+    },
+    {
+      "request": {
+        "id": "session.create",
+        "op": "session.create",
+        "sessionID": "cancel-stream"
+      },
+      "reply": {
+        "id": "session.create",
+        "ok": true,
+        "result": {
+          "sessionID": "cancel-stream"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": "session.prompt",
+        "op": "session.prompt",
+        "sessionID": "cancel-stream",
+        "itemID": "work",
+        "text": "held stream"
+      },
+      "reply": {
+        "id": "session.prompt",
+        "ok": true,
+        "result": {
+          "sessionID": "cancel-stream",
+          "itemID": "work"
+        }
+      }
+    },
+    {
+      "event": "text.delta",
+      "sessionID": "cancel-stream",
+      "itemID": "work",
+      "step": 1,
+      "content": "partial-visible",
+      "periodID": "1171077-1"
+    },
+    {
+      "request": {
+        "id": "session.interrupt",
+        "op": "session.interrupt",
+        "sessionID": "cancel-stream",
+        "awaitSettlement": true
+      },
+      "reply": {
+        "id": "session.interrupt",
+        "ok": true,
+        "result": {
+          "interrupted": true
+        }
+      }
+    },
+    {
+      "event": "execution.interrupted",
+      "sessionID": "cancel-stream",
+      "itemID": "work",
+      "reason": "user",
+      "periodID": "1171077-1"
+    },
+    {
+      "request": {
+        "id": "session.execution.active",
+        "op": "session.execution.active"
+      },
+      "reply": {
+        "id": "session.execution.active",
+        "ok": true,
+        "result": []
+      }
+    },
+    {
+      "request": {
+        "id": "session.execution.isActive",
+        "op": "session.execution.isActive",
+        "sessionID": "cancel-stream"
+      },
+      "reply": {
+        "id": "session.execution.isActive",
+        "ok": true,
+        "result": false
+      }
+    },
+    {
+      "request": {
+        "id": "session.history",
+        "op": "session.history",
+        "sessionID": "cancel-stream"
+      },
+      "reply": {
+        "id": "session.history",
+        "ok": true,
+        "result": {
+          "sessionID": "cancel-stream",
+          "messages": [
+            {
+              "role": "user",
+              "content": "held stream",
+              "itemID": "work",
+              "seq": 1
+            }
+          ],
+          "inbox": [],
+          "pluginSelection": null,
+          "lastExecution": {
+            "itemID": "work",
+            "status": "interrupted",
+            "reason": "user",
+            "steps": 1
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "id": "close",
+        "op": "close"
+      },
+      "reply": {
+        "id": "close",
+        "ok": true,
+        "result": null
+      }
+    }
+  ],
+  "provider": [
+    {
+      "path": "/chat/completions",
+      "stream": true
+    },
+    {
+      "closure": "EOF"
+    }
+  ],
+  "exit": 0
+}

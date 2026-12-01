@@ -1,0 +1,16 @@
+{
+  "story": "3-018",
+  "task": "M2.03.r04",
+  "build": "forwarding-build.json",
+  "reference": "specs/rust-m0r3-openai-continuation-qualification.json",
+  "tests": [
+    "test_failed_provider_is_sanitized_and_has_no_retry",
+    "test_provider_protocol_errors_do_not_retry",
+    "test_body_remains_deadline_limited_after_done"
+  ],
+  "testModule": "test_m2a_agent",
+  "suite": "forwarding-retained-agent.log",
+  "suiteOutcome": "33 passed in 347.746s",
+  "observation": "Один HTTP-отказ приводит к публичному execution.failed/PROVIDER_FAILED и failed history без private provider body и повторной попытки в профиле physical. Некорректный поток даёт PROVIDER_PROTOCOL, незакрытый ответ после DONE подчинён deadline.",
+  "publicHistoryWitness": "failed-history.json"
+}

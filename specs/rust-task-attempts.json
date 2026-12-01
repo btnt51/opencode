@@ -14637,7 +14637,1027 @@
       ],
       "accepted_attempt": 3,
       "qualification": "specs/rust-m0-65-r04-epic-closure-qualification.json"
+    },
+    "M2.01.r01": {
+      "budget_id": "M2.01.r01",
+      "limit": 14,
+      "attempts_used": 10,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "history_basis": "Сверены tasks в обоих рабочих деревьях, git-история карточек операций и исходный каталог 3-001. Ранние M2A–H/M3 принимали части реализации. Свод полного перечня операций данного кандидата после принятия M0 ранее не выполнялся. M2.01 в реестре открыт.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-01T11:48:54.400640+00:00",
+          "scope": "3-001. Полный каталог публичных операций экспериментального агента Linux ARM64 на закреплённом rust-continuation, проверка запуска и распознавания.",
+          "ended_at": "2026-12-01T12:01:01.875103+00:00",
+          "outcome": "Оба транспорта теста завершились до READY с кодом 2. В первоначальной fixture отсутствовал созданный каталог OPENCODE_TEST_HOME. В проверке каталога сравнивался commit, хеши только выводились.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-attempt1.log",
+              "sha256": "a389ba7e00b3b3040256538418c0f822f007b059f36d8fe08a5bc4fd42dbb727"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T12:01:03.099803+00:00",
+          "status": "unsuccessful",
+          "scope": "Запустить с существующими изолированными HOME/XDG, сверить SHA и точные множества, проверить оба транспорта и повторить приёмку.",
+          "ended_at": "2026-12-01T12:11:59.163042+00:00",
+          "outcome": "Тест трактовал регистр имени HTTP-заголовка как значимый и требовал точного старого множества полей истории. CLI/HTTP оба стартовали, сервер вернул Bearer, а пустая история содержала дополнительное публичное поле pluginSelection:null.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-attempt2.log",
+              "sha256": "424bba2e927a468d23c9508c5f552a3ab5c1cb07ae32b0c95f17f759085b8b3f"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T12:11:59.385629+00:00",
+          "status": "unsuccessful",
+          "scope": "Сверить текущие разрешённые формы ответов m2a/2 и m2b/2, заголовки без учёта регистра, обязательные поля истории и точные результаты всех операций.",
+          "ended_at": "2026-12-01T12:13:55.044593+00:00",
+          "outcome": "JSONL прошёл. В тесте HTTP status для отключённых permissions взят из другой поверхности, фактически POST command вернул 400. Проверить область контракта до новой попытки.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-attempt3.json",
+              "sha256": "d4fc1f1f386ac0e0da84867a6fe2115908a3775ec7f8deefb8a38ab921590a7f"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T12:14:48.764091+00:00",
+          "status": "unsuccessful",
+          "scope": "v1.2: отличать статус экспериментального POST от V2 /api adapter, сравнивать семантические значения и закрывать ресурсы теста.",
+          "ended_at": "2026-12-01T12:25:23.190676+00:00",
+          "outcome": "При параллельной работе изменился bridge исходного профиля; выявлено реальное расхождение JSONL и HTTP по передаче optional fields. Для перечня зафиксировать исторический host и точную транспортную границу; исправление нового кандидата отдельно.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-attempt4.json",
+              "sha256": "689662159dfe305fee4fff3e2ad930b2bd222c436eb50318ef4514edab14f7f7"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:27:36.442335+00:00",
+          "status": "unsuccessful",
+          "scope": "v1.3: исправить передачу задокументированных полей на экспериментальном HTTP-входе, сохранив значения и ограничения размера, затем квалифицировать зафиксированный исправленный кандидат.",
+          "ended_at": "2026-12-01T12:29:36.421595+00:00",
+          "outcome": "Интеграционная проверка выявила изменение поведения нового enqueue/steer при запрещённом resume. Его нужно передать владельцу валидации. Исправление ограничить расширением исходной фильтрации.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-attempt5.json",
+              "sha256": "2c79dc2be5b489f1773970581aa9e5e31ef36263e839966c3d03644526110e08"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "started_at": "2026-12-01T12:29:36.961935+00:00",
+          "status": "unsuccessful",
+          "scope": "Сохранить прежние распознаваемые control fields вместе с новыми operation-specific полями. Проверить новый enqueue и idempotent retry, HTTP границы и остальные операции.",
+          "ended_at": "2026-12-01T12:51:17.826894+00:00",
+          "outcome": "Три положительные проверки прошли, при первом создании сессии с inert Effect plugin тестовый HTTP-клиент истёк через 10 секунд. Проверить локальный resolve импорта effect и публичную границу старта plugin instance до следующего прогона.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-attempt6.log",
+              "sha256": "7da876638c338767c448f20b473e53f92fae7bbbf3638072057420644f85e213"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "started_at": "2026-12-01T12:52:32.371941+00:00",
+          "status": "unsuccessful",
+          "scope": "Обеспечить локальную dependency Effect у inert fixture и штатный bound для открытия plugin instance, сохранить строгую проверку положительного и обоих негативных outcomes.",
+          "ended_at": "2026-12-01T12:57:40.579033+00:00",
+          "outcome": "Четыре HTTP forwarding regression прошли, затем нераспознанное русское описание результата привело к ложному отказу текстовой эвристики для entry.list. Реальные значения нужно проверять по wire; свободную прозу проверяет reviewer.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-attempt7.log",
+              "sha256": "7ff25de030b0b1c8dd161de55571722ca3a08f68a4a680691434cebc63c419ac"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "started_at": "2026-12-01T12:57:41.405419+00:00",
+          "status": "unsuccessful",
+          "scope": "Убрать зависимость от редакционных ключевых слов свободного текста согласно v1.2/1.3, сохранить строгость schema, hashes, exact sets и всех public wire assertions.",
+          "ended_at": "2026-12-01T13:03:20.743666+00:00",
+          "outcome": "Тест отверг дополнительное документированное поле http_surfaces у permission.saved.list: минимальный контракт проверялся как закрытое множество ключей. Все четыре HTTP forwarding cases прошли.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-attempt8.log",
+              "sha256": "4ffe8ac938a7fee08083c129e1e7053e36d6a11ead674d3096d5f976cdad88dc"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "started_at": "2026-12-01T13:03:51.508523+00:00",
+          "status": "unsuccessful",
+          "scope": "Исправить перечисленные аналитиком избыточные ограничения у command/exclusion/envelope и сверять пару method/path без скрывающего фильтра. Точный публичный контракт сохраняется.",
+          "ended_at": "2026-12-01T13:10:14.018450+00:00",
+          "outcome": "Семь публичных проверок прошли, но ревью обнаружило четыре конкретные ошибки в описании результата и активации. Требуется исправление текста каталога.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-attempt9-review.json",
+              "sha256": "f34d031955d8d38ccca2a42bf23b92fc7fffe26a2893e746feb1190ecb6d638b"
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "started_at": "2026-12-01T13:10:14.815310+00:00",
+          "status": "accepted",
+          "scope": "Исправить четыре нормативные ошибки: saved.list без профиля, принудительный resume, недолговечное ожидание wake и границы Bearer adapters/TUI Basic. Перепроверить только затронутый каталог и затем требуемый набор.",
+          "ended_at": "2026-12-01T13:16:30.979850+00:00",
+          "outcome": "Окончательное ревью PASS, семь независимых e2e и 23 HTTP regression прошли. Исправленная версия перечисляет 32 операции с их действительными публичными входами, выдачей и границами.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-act.json",
+              "sha256": "8fabf71a68433d0b77aa9a69dc98df2c8e9d80585553a197282a56d379f04701"
+            },
+            {
+              "path": "specs/evidence/rust-m2-operations/inventory-final.log",
+              "sha256": "87600eb3b225a2386a32f71423e7b1f9929166b82bc816a01bf0db089177520f"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 10,
+      "qualification": "specs/evidence/rust-m2-operations/inventory-act.json"
+    },
+    "M2.02.r01": {
+      "budget_id": "M2.02.r01",
+      "limit": 14,
+      "history_basis": "Унаследованы четыре общих цикла разработки M2A по первоначальным журналам и акту. Позднейшие транспортные и runtime-регрессии не являлись отдельными исправлениями создания store для этой истории.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T11:56:56.889459+00:00",
+          "status": "accepted",
+          "scope": "Создание и повторное открытие профиля SQLite и идентичность схемы Linux ARM64 на принятом M1.",
+          "ended_at": "2026-12-01T12:11:58.691305+00:00",
+          "outcome": "Ревью PASS. На кандидате Linux ARM64 подтверждены создание, повторное открытие, user_version=1 и сохранность профиля.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/store-plugin-run.json",
+              "sha256": "5c4ab70ae25bdb1aef9886554c476d78df81c94a5a92247b7421f95334257634"
+            },
+            {
+              "path": "specs/evidence/rust-m2-operations/store-schema.json",
+              "sha256": "3613bc8bc727cb696a9d67a48be72f6085f31acd785f97d25cdffd6b7062f0af"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/store-plugin-run.json"
+    },
+    "M2.05.r01": {
+      "budget_id": "M2.05.r01",
+      "limit": 14,
+      "history_basis": "Унаследованы четыре общих цикла разработки M2A по сохранённым журналам прототипа. Независимые исправления платформы M1 и последующие проверки неизменённого echo не создавали нового бюджета загрузки этого плагина.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T11:56:57.118728+00:00",
+          "status": "accepted",
+          "scope": "Загрузка неизменённого JS-плагина через реальный мост в новом кандидате при выполнении публичной команды агента.",
+          "ended_at": "2026-12-01T12:11:58.921153+00:00",
+          "outcome": "Ревью PASS. У ранее принятого и загруженного кандидатом JS-плагина совпадают байты; tool output и связанный запрос continuation наблюдались публично.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/store-plugin-run.json",
+              "sha256": "5c4ab70ae25bdb1aef9886554c476d78df81c94a5a92247b7421f95334257634"
+            },
+            {
+              "path": "specs/evidence/rust-m2-operations/unchanged-plugin.json",
+              "sha256": "a0fb6f0070c48f78ff0ef58caabe748f666b5ade77c2e2abe5ced59f4cf9fd20"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/store-plugin-run.json"
+    },
+    "M2.02.r03": {
+      "budget_id": "M2.02.r03",
+      "limit": 14,
+      "history_basis": "Первоначальная работа M2A по отказу на чужих данных включена в общие четыре цикла, зафиксированные актом и журналами. Поиски отдельных карточек на этот case в обоих реестрах и истории M2 не выявили дополнительных исправлений.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:12:26.604521+00:00",
+          "status": "accepted",
+          "scope": "Публичный отказ открытия повреждённого файла и SQLite с неизвестной schema version. Проверить exit, stdout и SHA исходных файлов.",
+          "ended_at": "2026-12-01T12:25:23.764348+00:00",
+          "outcome": "Ревью PASS. Чужая версия и повреждённый файл получили DB_NOT_ISOLATED/exit 1 до READY. SHA исходных файлов сохранились.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/rejected-schema.json",
+              "sha256": "33b36059bc83752477690d4e1dd0100fe7a2ad88d6daa38c966efe0ae0a5003b"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/rejected-schema.json"
+    },
+    "M2.02.r02": {
+      "budget_id": "M2.02.r02",
+      "limit": 14,
+      "history_basis": "Унаследованы циклы M2A, включая исправление rollback для неудачного commit. В M2A status прямо отмечено отсутствие прежней исполняемой инъекции ошибки записи. Принятые циклы M3 recovery касаются продолжения запуска, а не устранения этой ошибки.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:13:05.969634+00:00",
+          "status": "accepted",
+          "scope": "Оборвать запись большого admit-only prompt системным RLIMIT_FSIZE на отдельном временном профиле, затем проверить сохранность предыдущих подтверждений и отсутствие частичного нового сообщения.",
+          "ended_at": "2026-12-01T12:25:23.530911+00:00",
+          "outcome": "Ревью PASS. Ядро Linux завершило процесс во время действительной записи; после reopen сохранилась только подтверждённая запись, SQLite integrity_check=ok.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/interrupted-write.json",
+              "sha256": "c5fa111f18986edbdb0368303ddcd0d34d25ab888069998bd6ade217cb359df5"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/interrupted-write.json"
+    },
+    "M2.05.r02": {
+      "budget_id": "M2.05.r02",
+      "limit": 14,
+      "history_basis": "Проверены оба реестра, история candidate-native request preparation и прежние источники M0 PR-PREPARED/M1. Старые завершённые профили проверяли подготовку Original, преобразование agent description или tool.execute.before. Отдельных циклов интеграции model.request в нативный запрос Session не обнаружено. Зависимость 3-003 принята.",
+      "attempts_used": 6,
+      "active_attempt": 6,
+      "accepted": false,
+      "state": "in_progress",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T12:17:43.941052+00:00",
+          "status": "unsuccessful",
+          "scope": "Интеграция Effect model.request в подготовку одного primary-запроса нативной сессии по брифу v1; проверка реального HTTP-заголовка и изоляции.",
+          "ended_at": "2026-12-01T12:20:20.750734+00:00",
+          "outcome": "Проверка bridge-host не стартовала: bun отсутствовал в PATH (127). Исходный patch сохранён.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-request-transform/attempt1.json",
+              "sha256": "7d9c8fc9a01aedc636214063a370dd102dfdf1532dc493d9f535e327e6929747"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T12:20:20.943927+00:00",
+          "status": "unsuccessful",
+          "scope": "Использовать PATH с установленным Bun и общий cargo target. Завершить проверки патча, затем провести публичное наблюдение.",
+          "ended_at": "2026-12-01T12:34:02.874795+00:00",
+          "outcome": "Review of public test launch found missing --step-accounting logical and inapplicable fixture setup. Correct test profile before runtime validation.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-request-transform/attempt2.json",
+              "sha256": "443a3b2d2869c8472672f00727b91f32c41b9a6448f5c5cd8950f8338410cbe9"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T12:34:03.553604+00:00",
+          "status": "unsuccessful",
+          "scope": "Проверить точный logical/auto профиль, разрешение публичных зависимостей fixture из временного каталога и завершение request transform на обоих входах.",
+          "ended_at": "2026-12-01T12:38:05.786034+00:00",
+          "outcome": "Публичный тест накопил события из двух независимых запусков под одинаковым itemID и получил 2 вместо ровно одного в сценарии invalid-url.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-request-transform/attempt3.json",
+              "sha256": "46552eb9555201907bac82a8cb76328dc39c3e074a924d67bea56277b82cbb6d"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T12:38:06.629344+00:00",
+          "status": "unsuccessful",
+          "scope": "Считать terminal события каждого изолированного сценария отдельно, не ослабляя exactly-one. Повторить все публичные проверки.",
+          "ended_at": "2026-12-01T12:41:50.528092+00:00",
+          "outcome": "После terminal invalid-url test transport пропустил доступный ответ/истёк таймаут. Реализация harness использует select поверх буферизованного text stdout. Отдельная проверка в continuation checkout также нашла три ошибки в архивных fixtures до этой разработки.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-request-transform/attempt4.log",
+              "sha256": "ecad1f173e8a25eea215029fd91ac01afcf99e84f8808e64b54897c1db9a5ebb"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:42:13.822194+00:00",
+          "status": "unsuccessful",
+          "scope": "Разделить буферизованный JSONL reader и deadlines: проверять очередь уже прочитанных строк, а не только готовность OS fd. Если ответ отсутствует, сохранить bounded public diagnostics. Повторить первичный запрос и сверку исходного плагина.",
+          "ended_at": "2026-12-01T13:11:40.678108+00:00",
+          "outcome": "Пять новых публичных тестов и сравнение с Original успешны. Расширенный M1 regression остановился в M1C: после подтверждённого reload и EOF дочерний supervisor завершился с ненулевым кодом в test_reload_cleanup_finishes_before_eof_exit; одновременно выполнялись другие проверки.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-request-transform/attempt5-retained-bridge.log",
+              "sha256": "5a82b09a08fd436d77aa53c1d665e6f694b244965412f2aa202a6141be18e12a"
+            },
+            {
+              "path": "specs/evidence/rust-m2-request-transform/native-wire.json",
+              "sha256": "6d2ef23f2c21c0a818a1bae227f7e896dce5b59edbb11e985ac7e53fb213b0b8"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "started_at": "2026-12-01T13:11:41.038857+00:00",
+          "status": "active",
+          "scope": "Проверить закрытие после reload+EOF в изоляции на конечной сборке, при необходимости сопоставить с предшествующей. Завершить полную обязательную регрессию bridge до приёмки."
+        }
+      ]
+    },
+    "M2.02.r04": {
+      "budget_id": "M2.02.r04",
+      "limit": 14,
+      "history_basis": "Унаследованы четыре общих цикла M2A с reopen и restart в составе профиля. Более поздние изменения управления recovery были самостоятельной работой без изменения результата сравнения обычной подтверждённой истории.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:28:03.320048+00:00",
+          "status": "accepted",
+          "scope": "Побайтово сопоставить наблюдаемую JSON-историю сессии, сообщения и pending item до и после штатного перезапуска при неизменных бинарнике/bridge.",
+          "ended_at": "2026-12-01T12:33:51.019342+00:00",
+          "outcome": "Ревью PASS. На неизменном бинарнике и зафиксированном bridge оба публичных результата history совпали целиком; UTF-8 prompt, ответ, pending item и данные завершённого выполнения сохранены.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/identical-reopen.json",
+              "sha256": "f780bdca6bd748c28f11c70928db759d0a999369b7e3dce99575516b9f33a87f"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/identical-reopen.json"
+    },
+    "M2.02.r05": {
+      "budget_id": "M2.02.r05",
+      "limit": 14,
+      "history_basis": "Общие затраты на исходный exclusive store включены в четыре цикла M2A; штатные retained repeats не являлись самостоятельными коррекциями этой гарантии. Целевой OS-снимок кандидата раньше не выдавался за полную проверку отсутствия TS writer.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:33:52.376376+00:00",
+          "status": "accepted",
+          "scope": "Проверить отказ второго writer, наблюдать файловые дескрипторы изолированного SQLite-профиля среди процессов, принадлежащих тестовому агенту, и повторное открытие после завершения.",
+          "ended_at": "2026-12-01T12:42:57.876331+00:00",
+          "outcome": "Ревью PASS по изолированному профилю. FD БД и журнала O_RDWR зафиксированы у Rust, у owned Bun ни одного. Второй writer получил DB_BUSY, после выхода первого подтверждённая запись доступна.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/single-writer.json",
+              "sha256": "c57ea97aea3de8896eec5e84122a6df0a87f3ad0a49df7a97693607d5e3a2a73"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/single-writer.json"
+    },
+    "M2.03.r01": {
+      "budget_id": "M2.03.r01",
+      "limit": 14,
+      "history_basis": "Унаследованы четыре общих цикла начального M2A с детерминированным native text path. Остальные циклы M2C меняли отдельные accounting/policy/live случаи. Отдельных попыток переименованной истории в реестрах нет.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:42:58.339295+00:00",
+          "status": "accepted",
+          "scope": "Native text request/stream. Сверить путь, payload, stream content и историю с принятым протоколом M0.33 на исправленном Rust-кандидате.",
+          "ended_at": "2026-12-01T12:45:44.541746+00:00",
+          "outcome": "Ревью PASS. На зафиксированном кандидате положительный текстовый обмен OpenAI Chat и фрагментированный UTF-8 проверены на настоящем loopback HTTP. Не заявляется покрытие остальных protocol outcomes.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/protocol-text.json",
+              "sha256": "ac162d8be6bebc43a39b7c1abd9517fde1e91d5515990f8d206c5e832867eb01"
+            },
+            {
+              "path": "specs/evidence/rust-m2-operations/protocol-text.log",
+              "sha256": "b2bc7fdada69b8c7467d180468d47c679626271b39ade0341a3ba1c35b38a773"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/protocol-text.json"
+    },
+    "M2.03.r02": {
+      "budget_id": "M2.03.r02",
+      "limit": 14,
+      "history_basis": "Унаследованы четыре общих цикла M2A, включая первую неудачную публичную проверку того же echo call/result. Циклы выбора модели M2C не меняли идентичность данной пары.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:45:45.161854+00:00",
+          "status": "accepted",
+          "scope": "Проверить сохранённую пару tool_call/result и связывание ID при передаче результата следующему native-запросу.",
+          "ended_at": "2026-12-01T13:07:53.066152+00:00",
+          "outcome": "Ревью PASS. Одинаковый call-1 связывает native tool frames, сохранённый результат и следующий запрос модели.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/tool-call-callID.json",
+              "sha256": "1e14086bcf33cb7fdfaa6866b96cd9c355ee0e530c697f488a247f8aec7eb718"
+            },
+            {
+              "path": "specs/evidence/rust-m2-operations/forwarding-retained-agent.log",
+              "sha256": "fce5083569ad12d447fa815d3739624aded51412f374b337b165e826cbd7562c"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/tool-call-callID.json"
+    },
+    "M2.03.r04": {
+      "budget_id": "M2.03.r04",
+      "limit": 14,
+      "history_basis": "Учтены четыре общих цикла M2A. Runtime-коррекции live billing/SSE accounting M2C относятся к отдельному исходу.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:45:45.609021+00:00",
+          "status": "accepted",
+          "scope": "Отклонение и прерывание провайдером: сверка публичных terminal codes, отсутствие утечки, ложного успеха и скрытого retry в физическом профиле.",
+          "ended_at": "2026-12-01T13:07:53.620405+00:00",
+          "outcome": "Ревью PASS для terminal errors. Дополнено прямым чтением history: один отказ HTTP 503 дал PROVIDER_FAILED, steps=1 и только подтверждённое сообщение пользователя.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/provider-errors.json",
+              "sha256": "463bdd66938bd96b9560c32a367cd8a5f7a88acc2d9d543525658c70c7b70790"
+            },
+            {
+              "path": "specs/evidence/rust-m2-operations/failed-history.json",
+              "sha256": "2b77619eb9b70732c2f369d24a299121cb5aa7ca586f3b2f7578f7baf37474e5"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/provider-errors.json"
+    },
+    "M2.03.r05": {
+      "budget_id": "M2.03.r05",
+      "limit": 14,
+      "history_basis": "Учтены четыре цикла исходного M2A. Прикладная отмена шагов и выбор live-модели являются отдельными задачами, в ledger этой строки отсутствуют.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T12:45:46.183299+00:00",
+          "status": "accepted",
+          "scope": "Остановка потока: проверить terminal результат, состояние соединения и реакцию агента в принятом профиле.",
+          "ended_at": "2026-12-01T13:07:54.110394+00:00",
+          "outcome": "Ревью PASS; локальный peer получил EOF, обе active-проекции стали пустыми, partial output отсутствовал в истории. Не заявляется wire-order между независимыми каналами.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-operations/provider-cancel.json",
+              "sha256": "d6dea0638188bb15efee74fa7f686fa7d4c3915aca8f56464b0cb68c8a0f44ac"
+            },
+            {
+              "path": "specs/evidence/rust-m2-operations/cancel-stream.json",
+              "sha256": "7ef2371c42e99687cb3aa272fb8ed56a2eed31599a958a11745df70b997d3e62"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-operations/provider-cancel.json"
+    },
+    "M2.03.r03": {
+      "budget_id": "M2.03.r03",
+      "limit": 14,
+      "history_basis": "Проверены оба реестра, каталог 3-017, git-история кандидата и акты M2C. Прежний контракт принимал accounting frames без интерпретации и прямо исключал учёт. Попыток именно сохранения normalized+raw usage не найдено; бюджеты валидации фреймов не сбрасываются этой новой задачей.",
+      "attempts_used": 4,
+      "active_attempt": 4,
+      "accepted": false,
+      "state": "in_progress",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T12:48:46.476423+00:00",
+          "status": "unsuccessful",
+          "scope": "Сохранить normalized+raw usage у подтверждённого assistant span OpenAI Chat, включая tool continuation/reopen. Оба режима, без лишних полей в запросе провайдеру.",
+          "ended_at": "2026-12-01T13:02:21.776200+00:00",
+          "outcome": "Тест трактовал пустой объект как отсутствие usage, хотя контракт требует сохранить raw {} как последнюю выборку. Дополнительному операторскому запуску не передан OPENCODE_BUN. Итог suite сохранён, повторов под старым номером нет.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-durable-usage/attempt1-suite.log",
+              "sha256": "a1d32f507e3342cd455a2bb095750fa8825871278ac95814bdc83e69b73b6746"
+            },
+            {
+              "path": "specs/evidence/rust-m2-durable-usage/attempt1-gate.log",
+              "sha256": "b555e6dbd35e18af41f6ad2a9fe93e2e34f14c6177d39fbb19dc4aa7e74cce10"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T13:02:22.163571+00:00",
+          "status": "unsuccessful",
+          "scope": "Сверить пустой объект как допустимый snapshot, добавить недостающие переменные для операторского запуска и повторить квалификацию обоих профилей.",
+          "ended_at": "2026-12-01T13:06:15.102047+00:00",
+          "outcome": "Предыдущий поставленный бинарник говорит m2a/2, тест насильно ожидал m2a/1. Параллельная операторская проверка прошла JSONL, но в HTTP оснастке не был передан второй аргумент существующего SSEReader.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-durable-usage/attempt2-suite.log",
+              "sha256": "ef61df77c4b35286728dfa82fecd44d8ba20e9f7f39af73be6018081bb4dd775"
+            },
+            {
+              "path": "specs/evidence/rust-m2-durable-usage/attempt2-gate.log",
+              "sha256": "51d39776c354e630ceab36320f737e6d8f9b80fb2a86bba5885c2d8519af59e4"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T13:06:15.593579+00:00",
+          "status": "unsuccessful",
+          "scope": "Сверить опубликованный протокол обеих сборок (m2a/2), использовать правильный SSEReader(response, connection) и проверить original history на повторно открытом fixture.",
+          "ended_at": "2026-12-01T13:13:53.137684+00:00",
+          "outcome": "Различие только в опубликованном M3C periodID события interruption: тест отвергал корректное дополнительное поле. Сквозная операторская проверка пары CLI/HTTP с 2 запросами на профиль, usage и reopen прошла.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-durable-usage/attempt3-suite.log",
+              "sha256": "72ded82bde09622560cda9ccf2fe21541f9221ca5395b828e2c98fc691d950b1"
+            },
+            {
+              "path": "specs/evidence/rust-m2-durable-usage/paired-gate.json",
+              "sha256": "350e8731620510cfd56a82c93630f24fa6f1aeb721aca9fe6e4be79ddd6a78ac"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T13:14:51.520011+00:00",
+          "status": "active",
+          "scope": "Публичный M3C periodID допускается при коррелированном ровно одном terminal; явно выбрать logical для retry-case и физический профиль для проверки незафиксированного partial span. Полный targeted regression."
+        }
+      ]
+    },
+    "M2.01.r02": {
+      "budget_id": "M2.01.r02",
+      "limit": 14,
+      "history_basis": "Проверены оба реестра, каталог Epic 3 и git-история документов сравнения M2.01. Старые M2A/B и 3-001 дали спецификации операций, но не полный список соответствий каждой операции M0-сценарию на новом эталоне.",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "accepted": false,
+      "state": "in_progress",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T13:16:31.515738+00:00",
+          "status": "active",
+          "scope": "Установить точное соответствие команд и входных интерфейсов принятому M0, дать operation-specific delta и явные экспериментальные границы."
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-26T22:36:42.258487+00:00"
+  "updated_at": "2026-12-01T13:16:31.515738+00:00"
 }

@@ -1,0 +1,1019 @@
+{
+  "schema_version": 1,
+  "task_id": "M2.01.r01",
+  "candidate": {
+    "revision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+    "platform": "Linux ARM64",
+    "profile": "архивированные tracked bridge/legacy/SDK источники; неизменённые зависимости подключены из installed candidate tree",
+    "binary": {
+      "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/opencode-rust",
+      "sha256": "d8ad6e526ad2497f31fcfd00dab6090abe4993d9e7081f69563628d3d3226c18",
+      "build_manifest": "specs/evidence/rust-m2-operations/forwarding-build.json",
+      "build_command": "cargo build --locked --offline --release"
+    },
+    "bridge_inputs": [
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/main.ts",
+        "sha256": "e5f3b7f6636ec0793c9a5123c88414407f9b6d6ec134f1b178f74b7e539e028a",
+        "role": "bridge host entrypoint"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/legacy.ts",
+        "sha256": "a02bb279e29e77a7568525a549458b030c4066f2c15ca4ed8c5dcc9411c64d05"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/sdk.ts",
+        "sha256": "01784696df70ddf87b7e9c225798ea3708541f12d5afbaf687e7b3e21ce651d0"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/m2a-plugin.ts",
+        "sha256": "031bfba32100bd9b07f9ebbc186fe43830df65a2f77d7a6ddb15fdfc4384aaff"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/generation.ts",
+        "sha256": "b85c606438a7bed47203b163a8d22d859d2b4f9b26e88fbe631b70d92c3bb2a4"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/retry.ts",
+        "sha256": "998d8c89a29bae213f9379aca0ebeac8f8920dc37d160c52138725a8eee8848a"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/formatter.ts",
+        "sha256": "87ef44aa961a6ed610865b4f55b6f193ff3b285b15810ab98d0d1199d94043f9"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/form-validation.ts",
+        "sha256": "7049ba0e76c2d74ee9957506e9a01c1dcc7386b4f1ecccfe36b7eca5ebfab9fa"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/echo.ts",
+        "sha256": "9481f7f8266f5fdbb8af7f989b57b4d692400fee7daa978417c79dedfb3d6735"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/legacy-plugin/index.ts",
+        "sha256": "c996b59facc01a0b62b5f0836776bffea8342470a9f8d2cc5ddef8147496f008"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/legacy-plugin/tool.ts",
+        "sha256": "4c12acaeb2023edbe8b6479d644adc469ca311251e4a80c69b9fee64f54b3e25"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/packages/sdk/src/internal/host.ts",
+        "sha256": "a6898df7e6083cd277bdd4850dc41480f8791a3d781c26c34385ae259432e411",
+        "role": "Effect model.request hook adapter"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/package.json",
+        "sha256": "18cbfaa5a57c83bfe8498e9169d4b36e667033cf2571d2663ccb0a4f568355ec"
+      },
+      {
+        "path": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/legacy-plugin/package.json",
+        "sha256": "581c0af97fe26ac031dd9a9bc536c051b24d3f9a52c997cc434edfac1674e023"
+      }
+    ],
+    "request_hook_revision": "1f2185e91b89755787cf7362cc0c63fdd9ee5b56",
+    "source_tree_hashes": {
+      "rust/cli": "6b372482017d6bccf06c055ad80a7bad9979fffa",
+      "rust/bridge-host": "ce67d180a9f8903f57a5c06bc13250720366be2a",
+      "rust/legacy-plugin": "1283b9267a2d4038509a3b7ddf1f29e01bd58d18",
+      "packages/sdk/src/internal/host.ts": "304c01e6fea79891b84872e6ff42891c7a3bd3d2"
+    }
+  },
+  "launches": [
+    {
+      "command": "agent",
+      "syntax": "opencode-rust agent --db ABS_FILE --directory ABS_DIR --base-url URL --model NAME --bun ABS_FILE --host ABS_FILE [ОПЦИИ]",
+      "required": {
+        "--db": "абсолютный путь",
+        "--directory": "существующий каталог",
+        "--base-url": "URL HTTP(S); запрещены credentials, query и fragment",
+        "--model": "непустая строка",
+        "--bun": "абсолютный путь к исполняемому файлу",
+        "--host": "абсолютный путь к скрипту"
+      },
+      "options": {
+        "--timeout-ms": {
+          "type": "integer",
+          "default": 30000,
+          "range": "100..60000",
+          "unit": "миллисекунды на HTTP шаг, включая чтение тела ответа"
+        },
+        "--allow-provider-env": {
+          "type": "enum",
+          "values": [
+            "OPENROUTER_API_KEY"
+          ],
+          "default": null,
+          "effect": "ключ OPENROUTER_API_KEY читается только при явном разрешении"
+        },
+        "--max-steps": {
+          "type": "integer",
+          "default": 4,
+          "range": "1..4"
+        },
+        "--max-active-sessions": {
+          "type": "integer",
+          "default": 1,
+          "range": "1..8",
+          "contract": "[M2H](rust-m2h-implementation-brief.md)"
+        },
+        "--openrouter-price-cap": {
+          "type": "string",
+          "default": null,
+          "format": "два положительных конечных значения prompt,completion через запятую"
+        },
+        "--tool-policy": {
+          "type": "enum",
+          "default": "auto",
+          "values": [
+            "auto",
+            "none",
+            "echo-once",
+            "shell",
+            "read",
+            "search",
+            "write",
+            "patch",
+            "question"
+          ],
+          "description": "политика доступности инструментов модели"
+        },
+        "--search-binary": {
+          "type": "строка пути; при tool-policy=search обязателен абсолютный путь к существующему файлу",
+          "default": null,
+          "required_when": "обязательно при tool-policy=search; путь должен быть абсолютным существующим файлом"
+        },
+        "--formatter-config": {
+          "type": "абсолютный путь к JSON файлу",
+          "default": null,
+          "requires": "--step-accounting logical и --tool-policy write либо patch",
+          "format": "абсолютный JSON путь; объект содержит только formatter; значение — boolean либо отображение конфигураций форматтера",
+          "contract": "[Native formatter](rust-native-formatter-public-corpus.md)"
+        },
+        "--permission-config": {
+          "type": "абсолютный путь к JSON файлу",
+          "default": null,
+          "requires": "--step-accounting logical и --tool-policy из read|write|patch|none|question|search|shell",
+          "format": "абсолютный JSON путь; файл содержит ровно projectID:string и agentRules:Rule[], где Rule={action:string,resource:string,effect:ask|allow|deny}",
+          "contract": "[Native permission](rust-native-permission-public-corpus.md)",
+          "default_effect": "без файла профиль разрешений отключён; обычные инструменты выполняются доверенно, а pending-list команды возвращают []"
+        },
+        "--restart-recovery": {
+          "type": "enum",
+          "default": "off",
+          "values": [
+            "off",
+            "managed"
+          ],
+          "description": "режим восстановления после перезапуска"
+        },
+        "--recovery-max-attempts": {
+          "type": "integer",
+          "default": 10,
+          "range": "1..10"
+        },
+        "--step-accounting": {
+          "type": "enum",
+          "default": "physical",
+          "values": [
+            "physical",
+            "logical"
+          ],
+          "requires": "политики shell, read, search, write, patch и question требуют значения logical; по умолчанию используется physical"
+        },
+        "--plugin-mode": {
+          "type": "enum",
+          "default": null,
+          "values": [
+            "promise",
+            "effect"
+          ],
+          "requires": "задаётся вместе хотя бы с одним --plugin абсолютным путём к существующему файлу"
+        },
+        "--plugin": {
+          "type": "absolute file path",
+          "repeatable": true,
+          "default": [],
+          "description": "повторяемый абсолютный путь к существующему plugin файлу"
+        },
+        "--instructions": {
+          "type": "enum",
+          "default": "off",
+          "values": [
+            "off",
+            "v2"
+          ],
+          "requires": "v2 требует --step-accounting logical; off несовместим с --instruction-config",
+          "contract": "[Native instructions](rust-native-instructions-public-contract.md)"
+        },
+        "--instruction-config": {
+          "type": "absolute directory path",
+          "default": "при v2: XDG_CONFIG_HOME/opencode либо HOME/.config/opencode",
+          "requires": "абсолютный доступный каталог; только при --instructions v2"
+        }
+      },
+      "failure": {
+        "invalid": "неверная конфигурация: exit 2, stdout пустой, stderr содержит безопасное сообщение",
+        "initialization": "ошибка инициализации: exit 1"
+      },
+      "readiness": {
+        "stdout": "{\"event\":\"ready\",\"protocol\":\"m2a/2\"}",
+        "deadline_seconds": 70
+      }
+    },
+    {
+      "command": "serve",
+      "syntax": "opencode-rust serve --db ABS_FILE --directory ABS_DIR --base-url URL --model NAME --bun ABS_FILE --host ABS_FILE [--port N] [agent options]",
+      "required_env": {
+        "OPENCODE_RUST_HTTP_TOKEN": "32..128 ASCII characters matching [A-Za-z0-9_-]+"
+      },
+      "options": {
+        "--port": {
+          "type": "integer",
+          "default": 0,
+          "range": "0..65535",
+          "bind": "только IPv4 loopback"
+        },
+        "--tui-compat": {
+          "type": "enum",
+          "values": [
+            "on"
+          ],
+          "default": "off",
+          "requires": "--tool-policy none",
+          "effect": "включает более широкий /api TUI adapter с Basic auth; обычные Bearer form/permission /api adapters доступны и без этого opt-in",
+          "contract": "обычные Bearer form/permission routes отделены от более широкого Basic TUI adapter"
+        }
+      },
+      "failure": {
+        "invalid": "неверная конфигурация: exit 2, stdout пустой, stderr содержит безопасное сообщение",
+        "initialization_or_bind": "ошибка инициализации или bind: exit 1"
+      },
+      "readiness": {
+        "stdout": "{\"event\":\"ready\",\"protocol\":\"m2b/2\",\"url\":\"http://127.0.0.1:PORT\"}",
+        "deadline_seconds": 70
+      }
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/experimental/m2/command",
+      "protocol": "m2b/2",
+      "auth": "требуется ровно одно значение Authorization: Bearer TOKEN; M2 auth применяется после делегирования /api; Origin при наличии =>403",
+      "input": "one JSON command object, same command/result schemas as agent JSONL",
+      "status": "успех 200; PERMISSION_DISABLED и INVALID_REQUEST 400; NOT_FOUND 404; BUSY/CONFLICT/INTERRUPTED 409; LIMIT_EXCEEDED 413; STORAGE_FAILED 500; SERVER_FAILED или перегрузка 503; ошибка команды сохраняет id"
+    },
+    {
+      "method": "GET",
+      "path": "/experimental/m2/events",
+      "protocol": "m2b/2",
+      "auth": "требуется ровно одно значение Authorization: Bearer TOKEN; M2 auth применяется после делегирования /api; Origin при наличии =>403",
+      "result": "200 text/event-stream; connected, затем только live execution events; Last-Event-ID не поддерживается",
+      "status": "200 text/event-stream; подключение connected, затем только live execution events; Last-Event-ID не поддерживается"
+    }
+  ],
+  "commands": [
+    {
+      "op": "close",
+      "inputs": {},
+      "result": "null",
+      "errors": [
+        "INVALID_REQUEST",
+        "STORAGE_FAILED",
+        "SERVER_FAILED"
+      ],
+      "activation": "agent/serve; HTTP-команда с авторизацией или JSONL",
+      "durability": "не меняет постоянное состояние напрямую",
+      "execution": "останавливает приём запросов, прерывает принадлежащую выполнение работу с причиной shutdown и очищает дочерние процессы",
+      "contracts": "[M2B-06: остановка сервера](rust-m2b-public-contract.md#m2b-06-shutdown)",
+      "scope": "базовый M2"
+    },
+    {
+      "op": "session.create",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "permissions": "необязательный массив Rule[{action:string,resource:string,effect:ask|allow|deny}]; требует permission профиля",
+        "plugins": "необязательный выбор {mode:promise|effect,paths:непустой массив абсолютных путей к существующим файлам}; по умолчанию выбор запуска"
+      },
+      "result": "{sessionID:string}",
+      "errors": [
+        "INVALID_REQUEST",
+        "PERMISSION_DISABLED",
+        "LIMIT_EXCEEDED",
+        "STORAGE_FAILED",
+        "BRIDGE_FAILED"
+      ],
+      "activation": "для новой сессии открывает plugin instance",
+      "durability": "новая сессия и выбор плагинов/прав записываются согласованно; повторное создание существующей сессии идемпотентно",
+      "execution": "не запускает модель",
+      "contracts": "[M2A-03: приём запросов и хранение](rust-m2a-public-contract.md#m2a-03-persistenceadmission); [Контракт команд разрешений](rust-native-permission-public-corpus.md#jsonl-operations); [M3D: pluginSelection](rust-m3d-public-contract.md)",
+      "scope": "базовый M2 и явно включённые расширения"
+    },
+    {
+      "op": "session.prompt",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "itemID": "обязательная строка ID элемента",
+        "text": "обязательная непустая строка, максимум 65536 UTF-8 байт",
+        "resume": "необязательный boolean, по умолчанию true"
+      },
+      "result": "{sessionID,itemID}; delivery=steer, then records input wake unless resume=false",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "CONFLICT",
+        "LIMIT_EXCEEDED",
+        "STORAGE_FAILED"
+      ],
+      "activation": "при resume не false будит областью input",
+      "durability": "надёжно добавляет запрос в очереди inbox; тот же элемент в сессии сохраняет первое содержимое; максимум 32 ожидающих элемент и 262144 UTF-8 байта текста",
+      "execution": "запускает либо объединяет выполнение сессии, кроме resume=false",
+      "contracts": "[M2A-02/03](rust-m2a-public-contract.md); [M2E inbox](rust-m2e-implementation-brief.md); [M3C v1.2: prompt delivery](rust-m3c-public-contract.md#3-native-commands-and-versions-m3c04)",
+      "scope": "базовый M2 с расширениями inbox"
+    },
+    {
+      "op": "session.resume",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии"
+      },
+      "result": "null после settlement при успехе; может начать запрос модели из сохранённой или пустой истории даже без inbox item",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "BUSY",
+        "INTERRUPTED",
+        "терминальная ошибка выполнения передаётся вызывающему запросу без подмены (например PROVIDER_FAILED, PROVIDER_PROTOCOL, TOOL_FAILED, LIMIT_EXCEEDED, STORAGE_FAILED, RECOVERY_EXHAUSTED)"
+      ],
+      "activation": "может начать выполнение",
+      "durability": "сохраняет подтверждённые факты выполнения по мере работы",
+      "execution": "начинает или присоединяется к period и ждёт settlement; если joined period завершается ошибкой, возвращает её код",
+      "contracts": "[M2A-03](rust-m2a-public-contract.md); [M3C v1.2: joining and errors](rust-m3c-public-contract.md#2-joining-wakes-and-waiting-m3c01-03)",
+      "scope": "базовый M2 и расширения"
+    },
+    {
+      "op": "session.history",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии"
+      },
+      "result": "History={sessionID,messages:[Message],inbox:[{itemID,text}],lastExecution:null|{itemID,status,reason,steps},pluginSelection:null|{mode,paths}; дополнительные поля учёта и восстановления описаны M3 контрактами",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "STORAGE_FAILED"
+      ],
+      "activation": "только чтение",
+      "durability": "только читает проекцию истории",
+      "execution": "не запускает выполнение",
+      "contracts": "[M2A-04: история](rust-m2a-public-contract.md#m2a-04-history); [Контракт M2H параллельных сессий](rust-m2h-implementation-brief.md); [M3D: pluginSelection](rust-m3d-public-contract.md); [M3C v1.2](rust-m3c-public-contract.md)",
+      "scope": "базовый M2 и расширения истории"
+    },
+    {
+      "op": "session.interrupt",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "resume": "необязательный boolean, по умолчанию false",
+        "awaitSettlement": "необязательный boolean, по умолчанию false"
+      },
+      "result": "{interrupted:boolean}; при awaitSettlement=true ответ откладывается до завершения прерывания",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "BUSY",
+        "STORAGE_FAILED"
+      ],
+      "activation": "отменяет работу указанной сессии; известная неактивная сессия — no-op; resume=true может разбудить ожидающий steer",
+      "durability": "сохраняет причину остановки и checkpoint при прерывании",
+      "execution": "отменяет принадлежащую указанной сессии работу",
+      "contracts": "[M2A-07](rust-m2a-public-contract.md); [M3C v1.2: interrupt and waiting](rust-m3c-public-contract.md#2-joining-wakes-and-waiting-m3c01-03)",
+      "scope": "базовый M2 и расширения"
+    },
+    {
+      "op": "session.enqueue",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "itemID": "обязательная строка ID элемента",
+        "text": "обязательная непустая строка, максимум 65536 UTF-8 байт"
+      },
+      "result": "{sessionID,itemID}",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "CONFLICT",
+        "LIMIT_EXCEEDED",
+        "STORAGE_FAILED"
+      ],
+      "activation": "только добавление в очередь",
+      "durability": "надёжно добавляет элемент очереди; повтор в той же сессии идемпотентен",
+      "execution": "только приём; выполнение автоматически не начинается",
+      "contracts": "[Контракт M2E inbox](rust-m2e-implementation-brief.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.steer",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "itemID": "обязательная строка ID элемента",
+        "text": "обязательная непустая строка, максимум 65536 UTF-8 байт"
+      },
+      "result": "{sessionID,itemID}",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "CONFLICT",
+        "LIMIT_EXCEEDED",
+        "STORAGE_FAILED"
+      ],
+      "activation": "будит областью steer",
+      "durability": "надёжно добавляет элемент режим steer; повтор в той же сессии идемпотентен",
+      "execution": "может начать либо присоединиться к выполнению",
+      "contracts": "[Контракт M2H параллельных сессий](rust-m2h-implementation-brief.md); [M3C v1.2](rust-m3c-public-contract.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.drain",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "maxItems": "необязательное целое 1..32, по умолчанию 32"
+      },
+      "result": "null при регистрации; публикуются drain.started и drain.stopped",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "CONFLICT",
+        "LIMIT_EXCEEDED",
+        "STORAGE_FAILED"
+      ],
+      "activation": "немедленно подтверждает регистрацию; наблюдатель может присоединиться к выполняющейся или ожидающей Session; второй перекрывающийся observer => CONFLICT",
+      "durability": "сохраняет checkpoint наблюдателя",
+      "execution": "наблюдает за ограниченным числом eligible inbox-root starts; самостоятельная intent работы сессии сохраняется после завершения observer",
+      "contracts": "[M3C v1.2: bounded drain observers](rust-m3c-public-contract.md#5-bounded-drain-observers-m3c05)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.inbox.list",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии"
+      },
+      "result": "массив ожидающих записей inbox {itemID,text,delivery:queue|steer}",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "STORAGE_FAILED"
+      ],
+      "activation": "только чтение",
+      "durability": "только читает проекцию inbox",
+      "execution": "не запускает выполнение",
+      "contracts": "[Контракт M2E inbox](rust-m2e-implementation-brief.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.inbox.cancel",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "itemID": "обязательная строка ID элемента"
+      },
+      "result": "null; неизвестный item или повтор отмены ничего не меняют; delivered item возвращает CONFLICT",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "CONFLICT",
+        "STORAGE_FAILED"
+      ],
+      "activation": "отменяет только ожидающий элемент",
+      "durability": "помечает ожидающий элемент отменённым",
+      "execution": "не прерывает текущее выполнение",
+      "contracts": "[Контракт M2E inbox](rust-m2e-implementation-brief.md); [M3C v1.2](rust-m3c-public-contract.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.inbox.update",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "itemID": "обязательная строка ID элемента",
+        "delivery": "обязательное значение queue или steer"
+      },
+      "result": "null",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "CONFLICT",
+        "LIMIT_EXCEEDED",
+        "STORAGE_FAILED"
+      ],
+      "activation": "перевод в steer будит выполнение",
+      "durability": "обновляет способ доставки ожидающего элемента",
+      "execution": "запускает выполнение только при переводе в steer",
+      "contracts": "[Контракт M2H параллельных сессий](rust-m2h-implementation-brief.md); [M3C v1.2](rust-m3c-public-contract.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.wake",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "scope": "необязательное значение input или steer, по умолчанию input"
+      },
+      "result": "null",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "STORAGE_FAILED"
+      ],
+      "activation": "может запустить выполнение",
+      "durability": "невыбранное queued намерение wake process-local и может исчезнуть при смерти процесса; durable execution claim создаётся только для выбранного period",
+      "execution": "может запустить выполнение",
+      "contracts": "[Контракт M2H параллельных сессий](rust-m2h-implementation-brief.md); [M3C v1.2](rust-m3c-public-contract.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.awaitIdle",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии"
+      },
+      "result": "null после перехода сессии в idle",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "BUSY",
+        "STORAGE_FAILED"
+      ],
+      "activation": "ожидает завершения выполнения; сам запуск не инициирует",
+      "durability": "не меняет состояние напрямую",
+      "execution": "только ожидает",
+      "contracts": "[Контракт M2H параллельных сессий](rust-m2h-implementation-brief.md); [M3C v1.2](rust-m3c-public-contract.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.execution.active",
+      "inputs": {},
+      "result": "массив активных ID сессий",
+      "errors": [
+        "INVALID_REQUEST"
+      ],
+      "activation": "только читает список активных сессий процесса",
+      "durability": "не меняет состояние",
+      "execution": "только чтение",
+      "contracts": "[Контракт M2H параллельных сессий](rust-m2h-implementation-brief.md); [M3C v1.2](rust-m3c-public-contract.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.execution.isActive",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии"
+      },
+      "result": "boolean",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND"
+      ],
+      "activation": "только читает активность сессии в процессе",
+      "durability": "не меняет состояние",
+      "execution": "только чтение",
+      "contracts": "[Контракт M2H параллельных сессий](rust-m2h-implementation-brief.md); [M3C v1.2](rust-m3c-public-contract.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "form.list",
+      "inputs": {},
+      "result": "Info[] ожидающих форм",
+      "errors": [],
+      "activation": "возвращает только ожидающие формы; хранение в памяти процесса",
+      "durability": "не сохраняется; settled записи удаляются через 600 секунд",
+      "execution": "только чтение",
+      "contracts": "[Контракт форм: JSONL](rust-native-form-public-contract.md#jsonl-and-http)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.form.list",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии"
+      },
+      "result": "Info[] ожидающих форм указанной сессии",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "STORAGE_FAILED"
+      ],
+      "activation": "список ожидающих форм указанной сессии",
+      "durability": "хранится в памяти процесса; settled формы доступны для get 600 секунд, затем удаляются",
+      "execution": "только чтение",
+      "contracts": "[Контракт форм: JSONL](rust-native-form-public-contract.md#jsonl-and-http)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.form.create",
+      "inputs": {
+        "sessionID": "обязательная существующая сессия",
+        "title": "обязательная строка",
+        "fields": "обязательный непустой массив Field по контракту форм",
+        "metadata": "необязательный JSON объект",
+        "formID": "необязательная строка с префиксом frm_; иначе ID создаётся сервисом"
+      },
+      "result": "Info={id,sessionID,title,fields,metadata?}; операция немедленно возвращает Info и оставляет форму pending до отдельного reply/cancel",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "INVALID_FORM",
+        "FORM_ALREADY_EXISTS",
+        "STORAGE_FAILED"
+      ],
+      "activation": "сессия должна существовать; поля проходят проверку контракта формы",
+      "durability": "хранится только в памяти процесса; форма исчезает при перезапуске",
+      "execution": "создаёт ожидающую форму и сразу возвращает Info; ответ не ожидает",
+      "contracts": "[Контракт форм: поля и ответы](rust-native-form-public-contract.md#fields-and-answers)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.form.get",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "formID": "обязательная строка ID формы"
+      },
+      "result": "Detail={id,sessionID,title,fields,metadata?,state:{status:pending|answered|cancelled,answer?}}",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "FORM_NOT_FOUND"
+      ],
+      "activation": "сессия должна существовать; форма принадлежит сессии",
+      "durability": "хранится в памяти процесса; settled форма доступна для get 600 секунд",
+      "execution": "читает форму и её состояние",
+      "contracts": "[Контракт форм: JSONL](rust-native-form-public-contract.md#jsonl-and-http)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.form.reply",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "formID": "обязательная строка ID формы",
+        "answer": "обязательный объект, значения — строки, конечные числа, boolean или массив строк"
+      },
+      "result": "null",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "FORM_NOT_FOUND",
+        "FORM_ALREADY_SETTLED",
+        "INVALID_ANSWER",
+        "BRIDGE_FAILED"
+      ],
+      "activation": "проверяет ответ согласно контракту полей",
+      "durability": "ответ хранится в памяти; публикуется событие form.replied",
+      "execution": "разрешает ожидающего получателя формы",
+      "contracts": "[Контракт форм: поля и ответы](rust-native-form-public-contract.md#fields-and-answers)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.form.cancel",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "formID": "обязательная строка ID формы"
+      },
+      "result": "null",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "FORM_NOT_FOUND",
+        "FORM_ALREADY_SETTLED"
+      ],
+      "activation": "форма принадлежит сессии",
+      "durability": "отмена хранится в памяти; публикуется событие form.cancelled",
+      "execution": "разрешает ожидающего получателя формы",
+      "contracts": "[Контракт форм: JSONL](rust-native-form-public-contract.md#jsonl-and-http)",
+      "scope": "расширение"
+    },
+    {
+      "op": "permission.saved.list",
+      "inputs": {
+        "projectID": "необязательная строка; по умолчанию projectID активного permission профиля"
+      },
+      "result": "Saved[] с полями {id,projectID,action,resource,time:{created:number,updated:number}}",
+      "errors": [
+        "INVALID_REQUEST",
+        "PERMISSION_DISABLED",
+        "STORAGE_FAILED"
+      ],
+      "activation": "требуется permission профиль; без профиля возвращает PERMISSION_DISABLED",
+      "durability": "читает записи SQLite",
+      "execution": "не запускает выполнение",
+      "contracts": "[Контракт операций разрешений](rust-native-permission-public-corpus.md#jsonl-operations)",
+      "scope": "расширение",
+      "http_surfaces": {
+        "experimental": "400 command error envelope retaining id and PERMISSION_DISABLED",
+        "api": "501 {error:{code:\"PERMISSION_DISABLED\",message:\"PERMISSION_DISABLED\"}}"
+      }
+    },
+    {
+      "op": "permission.saved.remove",
+      "inputs": {
+        "savedID": "обязательная строка ID сохранённого разрешения"
+      },
+      "result": "null; неизвестный savedID удаляется идемпотентно",
+      "errors": [
+        "INVALID_REQUEST",
+        "PERMISSION_DISABLED",
+        "STORAGE_FAILED"
+      ],
+      "activation": "требуется permission профиль",
+      "durability": "удаляет сохранённое разрешение из SQLite",
+      "execution": "не запускает выполнение",
+      "contracts": "[Контракт операций разрешений](rust-native-permission-public-corpus.md#jsonl-operations)",
+      "scope": "расширение",
+      "http_surfaces": {
+        "experimental": "400 command error envelope retaining id and PERMISSION_DISABLED",
+        "api": "501 {error:{code:\"PERMISSION_DISABLED\",message:\"PERMISSION_DISABLED\"}}"
+      }
+    },
+    {
+      "op": "permission.request.list",
+      "inputs": {},
+      "result": "Request[]; каждый запрос содержит {id,sessionID,action,resources}, может содержать save, metadata, source и message; без permission профиля возвращается []",
+      "errors": [],
+      "activation": "без permission профиля возвращается []; иначе читает текущие запросы",
+      "durability": "ожидающие запросы хранятся в памяти процесса",
+      "execution": "не запускает выполнение",
+      "contracts": "[Контракт операций разрешений](rust-native-permission-public-corpus.md#jsonl-operations)",
+      "scope": "расширение",
+      "http_surfaces": {
+        "experimental": "200 {id,ok:true,result:[]} when profile disabled",
+        "api": "200 {data:[]} when profile disabled"
+      }
+    },
+    {
+      "op": "session.permission.list",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии"
+      },
+      "result": "Request[] той же формы, что permission.request.list; без permission профиля возвращается []",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "STORAGE_FAILED"
+      ],
+      "activation": "при отсутствии permission профиля немедленно возвращает [] без проверки сессии; с профилем проверяет наличие сессии",
+      "durability": "ожидающие запросы хранятся в памяти процесса",
+      "execution": "только читает запросы указанной сессии",
+      "contracts": "[Контракт операций разрешений](rust-native-permission-public-corpus.md#jsonl-operations)",
+      "scope": "расширение",
+      "http_surfaces": {
+        "experimental": "200 {id,ok:true,result:[]} when profile disabled",
+        "api": "validates session first; known session => 200 {data:[]}, unknown session => 404"
+      }
+    },
+    {
+      "op": "session.permission.create",
+      "inputs": {
+        "sessionID": "обязательная существующая сессия",
+        "action": "обязательная строка",
+        "resources": "обязательный массив строк",
+        "save": "необязательный массив строк",
+        "metadata": "необязательный объект JSON",
+        "source": "необязательный объект {type:\"tool\",messageID:string,id:string}",
+        "message": "необязательная строка"
+      },
+      "result": "{id:string,effect:ask|allow|deny}",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "PERMISSION_DISABLED",
+        "STORAGE_FAILED"
+      ],
+      "activation": "сессия должна существовать; при effect=ask публикуется permission.asked",
+      "durability": "выданные разрешения хранятся в SQLite; ожидающие вопросы — в памяти процесса",
+      "execution": "рассчитывает effect и при ask создаёт ожидающий запрос",
+      "contracts": "[Контракт операций разрешений](rust-native-permission-public-corpus.md#jsonl-operations)",
+      "scope": "расширение",
+      "http_surfaces": {
+        "experimental": "400 command error envelope retaining id and PERMISSION_DISABLED",
+        "api": "501 {error:{code:\"PERMISSION_DISABLED\",message:\"PERMISSION_DISABLED\"}}"
+      }
+    },
+    {
+      "op": "session.permission.get",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "requestID": "обязательная строка ID ожидающего запроса"
+      },
+      "result": "Request с полями {id,sessionID,action,resources} и возможными save, metadata, source, message",
+      "errors": [
+        "INVALID_REQUEST",
+        "PERMISSION_DISABLED",
+        "PERMISSION_NOT_FOUND"
+      ],
+      "activation": "требуется permission профиль; ID должен быть активным запросом именно этой сессии",
+      "durability": "ожидающий запрос хранится в памяти процесса",
+      "execution": "читает запрос разрешения",
+      "contracts": "[Контракт операций разрешений](rust-native-permission-public-corpus.md#jsonl-operations)",
+      "scope": "расширение",
+      "http_surfaces": {
+        "experimental": "400 command error envelope retaining id and PERMISSION_DISABLED",
+        "api": "501 {error:{code:\"PERMISSION_DISABLED\",message:\"PERMISSION_DISABLED\"}}"
+      }
+    },
+    {
+      "op": "session.permission.reply",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "requestID": "обязательная строка ID ожидающего запроса в этой сессии",
+        "decision": "обязательное значение once, always или reject",
+        "message": "необязательная строка"
+      },
+      "result": "null",
+      "errors": [
+        "INVALID_REQUEST",
+        "PERMISSION_DISABLED",
+        "PERMISSION_NOT_FOUND",
+        "STORAGE_FAILED"
+      ],
+      "activation": "требуется permission профиль; ID должен быть активным запросом именно этой сессии; публикуется permission.replied",
+      "durability": "решение always может записать сохранённые разрешения в SQLite",
+      "execution": "разрешает операцию, ожидающую ответа",
+      "contracts": "[Контракт операций разрешений](rust-native-permission-public-corpus.md#jsonl-operations)",
+      "scope": "расширение",
+      "http_surfaces": {
+        "experimental": "400 command error envelope retaining id and PERMISSION_DISABLED",
+        "api": "501 {error:{code:\"PERMISSION_DISABLED\",message:\"PERMISSION_DISABLED\"}}"
+      }
+    },
+    {
+      "op": "session.instructions.entry.list",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии"
+      },
+      "result": "[{key,value}] в порядке ключей",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "STORAGE_FAILED"
+      ],
+      "activation": "сессия должна существовать; требуется --instructions v2",
+      "durability": "читает SQLite",
+      "execution": "не запускает выполнение",
+      "contracts": "[Контракт инструкций](rust-native-instructions-public-contract.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.instructions.entry.put",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "key": "обязательная строка по ^[a-z0-9][a-z0-9._-]*$",
+        "value": "обязательное JSON значение; компактная сериализация не больше 262144 UTF-8 байт"
+      },
+      "result": "null",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "LIMIT_EXCEEDED",
+        "STORAGE_FAILED"
+      ],
+      "activation": "сессия должна существовать; требуется --instructions v2",
+      "durability": "делает upsert в SQLite",
+      "execution": "не запускает выполнение",
+      "contracts": "[Контракт инструкций](rust-native-instructions-public-contract.md)",
+      "scope": "расширение"
+    },
+    {
+      "op": "session.instructions.entry.remove",
+      "inputs": {
+        "sessionID": "обязательная строка ID сессии",
+        "key": "обязательная строка по ^[a-z0-9][a-z0-9._-]*$"
+      },
+      "result": "null; удаление отсутствующего ключа ничего не меняет",
+      "errors": [
+        "INVALID_REQUEST",
+        "NOT_FOUND",
+        "STORAGE_FAILED"
+      ],
+      "activation": "сессия должна существовать; требуется --instructions v2",
+      "durability": "удаляет запись из SQLite",
+      "execution": "не запускает выполнение",
+      "contracts": "[Контракт инструкций](rust-native-instructions-public-contract.md)",
+      "scope": "расширение"
+    }
+  ],
+  "exclusions": [
+    {
+      "interface": "V2 HTTP",
+      "reason": "экспериментальный M2 adapter не реализует полный V2 маршрутный слой и не подтверждает совместимость V2"
+    },
+    {
+      "interface": "provider/model tool calls",
+      "reason": "протокол запроса провайдера относится к выполнению и не является публичной командой"
+    },
+    {
+      "interface": "bridge control operations",
+      "reason": "частные Rust-to-Bun bridge envelope не являются публичными командами агента"
+    },
+    {
+      "interface": "live harness and deterministic test server",
+      "reason": "операция проверки, не API исполняемого кандидата"
+    },
+    {
+      "interface": "additional execution events",
+      "reason": "семейства retry, attempt, recovery, inbox и drain перечислены в companion-документах, а не являются командами"
+    },
+    {
+      "interface": "TUI compatibility adapter /api",
+      "reason": "Обычные Bearer /api form и permission adapters доступны без TUI opt-in; более широкий Basic-auth /api TUI adapter включается отдельно опциями --tui-compat on и --tool-policy none. Ни одна поверхность не входит в контрактный список M2 routes и не подтверждает полный V2 API."
+    }
+  ],
+  "unresolved": [
+    "Профиль подтверждает только Linux ARM64. Другие платформы этим инвентарём не описываются.",
+    "Проверка полноты обоих интерфейсов через recognition smoke и независимая проверка полноты перечня остаются операциями приёмки.",
+    "Forwarding profile is deterministic and provider-free; Effect primary-request hook wiring is source/build-bound but does not constitute a paid/live provider qualification."
+  ],
+  "source_anchors": {
+    "candidate_tree": "production source: rust/target/continuation-worktree @ revision 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; executable and archived bridge inputs use stable paths under rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7; Linux ARM64 only",
+    "launch_dispatch": "файлы запуска: rust/cli/src/main.rs, rust/cli/src/agent.rs, rust/cli/src/serve.rs",
+    "command_dispatch": "обработчики команд: rust/cli/src/agent/execution.rs, rust/cli/src/agent/form.rs, rust/cli/src/agent/permission.rs, rust/cli/src/instructions.rs",
+    "opt_in_api": "serve exposes ordinary Bearer-authenticated /api form/permission adapters without TUI opt-in; broader Basic-auth TUI /api adapter requires --tui-compat on and --tool-policy none",
+    "accepted_m2_contracts": "публичные контракты specs/rust-m2a-public-contract.md и addendum, specs/rust-m2b-public-contract.md и addendum; candidate protocol labels m2a/2,m2b/2 закреплены briefs 3-001",
+    "extension_public_contracts": "публичные спецификации M2E/M2F/M2H и native form/permission/instructions перечислены ссылками в командах",
+    "bridge_acceptance": "M1 closure принимает только ограниченную готовность bridge; build.json связывает ревизию и хеши release/bridge",
+    "current_wait_and_drain_contract": "specs/rust-m3c-public-contract.md v1.2 supersedes older M2F/M2H expectations for period joining, waiting, prompt delivery and bounded drain observers",
+    "permission_http_boundary": "3-001 brief clarification v1.2 distinguishes experimental command HTTP 400 envelope from /api adapter HTTP 501 annex; native permission annex v1.0.6 adds disabled-profile list semantics",
+    "forwarding_changes": "revision diff 9b7bd37558cbf7a59f4e29d3ade2e280ffa44cdb..08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7 in rust/cli/src/serve.rs, rust/cli/src/agent/logical.rs, rust/bridge-host/main.ts, rust/bridge-host/sdk.ts, packages/sdk/src/internal/host.ts",
+    "build_provenance": "specs/evidence/rust-m2-operations/forwarding-build.json",
+    "baseline_history": "specs/evidence/rust-m2-operations/build.json and inventory-attempt1..5 evidence; previous release remains historical"
+  },
+  "command_envelope": {
+    "required_for_every_command": {
+      "id": "непустая строка либо безопасное целое JSON-число; идентификатор корреляции запроса",
+      "op": "точное имя операции"
+    },
+    "success_reply": "{id,ok:true,result}",
+    "error_reply": "{id,ok:false,error:{code,message}}",
+    "invalid_request_id": "null",
+    "jsonl_frame_max_bytes": 1048576
+  },
+  "permission_http_boundary": {
+    "experimental_command": {
+      "path": "POST /experimental/m2/command",
+      "disabled_profile": "Все permission команды, кроме permission.request.list и session.permission.list, fail with PERMISSION_DISABLED; HTTP 400; command envelope preserves request id, for example {id,ok:false,error:{code:\"PERMISSION_DISABLED\",message:\"PERMISSION_DISABLED\"}}",
+      "pending_lists": "permission.request.list and session.permission.list return [] when permissions are disabled; successful HTTP 200 retains command envelope/result"
+    },
+    "api_adapter": {
+      "activation": "Обычные Bearer-authenticated form/permission /api adapters работают без TUI opt-in. Более широкий Basic-auth TUI /api adapter требует --tui-compat on и --tool-policy none.",
+      "disabled_profile": "В обычных Bearer /api form/permission adapters и в Basic-auth TUI /api adapter остальные permission controls возвращают HTTP 501 с {error:{code:\"PERMISSION_DISABLED\",message:\"PERMISSION_DISABLED\"}}; два pending-list метода — исключение.",
+      "pending_lists": "GET /api/permission/request returns HTTP 200 with data:[]; GET /api/session/{sessionID}/permission first validates session, then returns HTTP 200 with data:[] for a known session and HTTP 404 for an unknown session"
+    },
+    "boundary": "Historical [permission annex v1.0.6](rust-native-permission-public-corpus.md#amendment-v1-0-6) describes /api adapter behavior only. Ordinary Bearer /api form/permission routes are present without TUI opt-in; the broader Basic-auth TUI /api adapter is separately gated. The annex does not define experimental command status; 3-001 clarification v1.2 sets PERMISSION_DISABLED to HTTP 400 with the command id envelope."
+  },
+  "candidate_history": {
+    "initial": {
+      "revision": "9b7bd37558cbf7a59f4e29d3ade2e280ffa44cdb",
+      "platform": "Linux ARM64",
+      "binary": {
+        "path": "rust/target/release/opencode-rust",
+        "sha256": "8325e18cffe4cd197a8846efffe91db87db8747096f026121e2bbe992fde97fb",
+        "source_match": "сборка cargo build --locked --offline --release из дерева кандидата; ELF AArch64 GNU",
+        "build_manifest": "specs/evidence/rust-m2-operations/build.json"
+      },
+      "bridge_inputs": [
+        {
+          "path": "rust/target/continuation-worktree/rust/bridge-host/main.ts",
+          "sha256": "da7170660ba91853894d3710d74d930c439cde9b7f3859b3c20dad45c713c89e"
+        },
+        {
+          "path": "rust/target/continuation-worktree/rust/bridge-host/legacy.ts",
+          "sha256": "a02bb279e29e77a7568525a549458b030c4066f2c15ca4ed8c5dcc9411c64d05"
+        },
+        {
+          "path": "rust/target/continuation-worktree/rust/legacy-plugin/index.ts",
+          "sha256": "c996b59facc01a0b62b5f0836776bffea8342470a9f8d2cc5ddef8147496f008"
+        }
+      ],
+      "build_manifest": "specs/evidence/rust-m2-operations/build.json",
+      "status": "исторический первоначальный кандидат; результаты и замечания сохранены, не используется как текущая квалификационная сборка"
+    },
+    "forwarding_revision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+    "evidence": [
+      "specs/evidence/rust-m2-operations/inventory-attempt1.log",
+      "specs/evidence/rust-m2-operations/inventory-attempt2.log",
+      "specs/evidence/rust-m2-operations/inventory-attempt3.json",
+      "specs/evidence/rust-m2-operations/inventory-attempt4.json",
+      "specs/evidence/rust-m2-operations/inventory-attempt5.json",
+      "specs/evidence/rust-m2-operations/unchanged-plugin.json",
+      "specs/evidence/rust-m2-operations/store-plugin-run.json"
+    ],
+    "baseline_note": "первоначальная ревизия 9b7bd375… и её результаты остаются историческими; исправленный forwarding build 08a7d2a6… квалифицируется отдельно. Неизменённый echo plugin baseline сохраняет отдельное свидетельство."
+  },
+  "forwarding_changes": {
+    "http_input_preservation": {
+      "fields": "POST адаптер сохраняет документированные поля session.create (plugins, permissions), forms (title, fields, metadata, formID, answer), permissions (projectID, savedID, requestID, action, resources, save, metadata, source, decision, message), а также поля текущих session/Instructions операций.",
+      "validation": "Вложенные объекты, массивы, неизвестные operation-specific значения и ошибочные типы передаются владельцу операции для существующей валидации; адаптер не нормализует их в другие JSON значения. Неизвестные/недокументированные поля не входят в operation filter.",
+      "retry": "Внутри допустимого HTTP body повтор известного item в той же сессии проверяет identity до replacement text/resume и сохраняет первое admitted значение. Слишком длинный text нового item отклоняется.",
+      "body_limit_bytes": 1048576,
+      "body_limit_inclusive": true,
+      "over_limit": "1048577 bytes отклоняется до JSON parse; private correlation envelope не уменьшает допустимый HTTP body.",
+      "unicode": "JSON/Unicode представление Instructions и history остаётся под валидацией/сериализацией владельца операции."
+    },
+    "effect_primary_request": {
+      "applies_when": "сессия выбрала plugin mode effect",
+      "event": "Effect SDK bridge вызывает session.model.request для kind=primary с sessionID, agent=m2a, model {id,providerID:native}, исходными headers и baseURL.",
+      "effect": "проверенный hook result headers/baseURL используется для фактического provider request; без Effect selection этот hook path не включается.",
+      "request_hook_revision": "1f2185e91b89755787cf7362cc0c63fdd9ee5b56",
+      "qualification_boundary": "исправляющий forwarding profile не вызывает внешнего провайдера; hook wiring описывает путь кандидата, но live provider поведение этим inventory smoke не подтверждается."
+    }
+  }
+}

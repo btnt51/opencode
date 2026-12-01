@@ -1,0 +1,32 @@
+{
+  "public_contracts": [
+    "specs/rust-m2a-public-contract.md#M2A-03",
+    "specs/rust-m2a-public-contract.md#M2A-06",
+    "specs/rust-m3c-public-contract.md"
+  ],
+  "build": "build.json",
+  "test_cwd": "rust/target/continuation-worktree/rust",
+  "command": "python3 -m unittest -v test_m2a_agent.M2AAgentTests.test_echo_tool_transforms_text_and_persists_pair test_m2a_agent.M2AAgentTests.test_directory_identity_is_persisted test_m2a_agent.M2ALifecycleTests.test_admit_only_survives_restart_and_runs_only_after_resume",
+  "env": {
+    "PYTHONPATH": "e2e",
+    "OPENCODE_RUST_BIN": "{project-root}/rust/target/release/opencode-rust",
+    "OPENCODE_BUN": "/home/btnt51/.bun/bin/bun",
+    "OPENCODE_BRIDGE_HOST": "{project-root}/rust/target/continuation-worktree/rust/bridge-host/main.ts"
+  },
+  "durationSeconds": 32.289,
+  "passed": 3,
+  "exit": 0,
+  "suiteOutput": "store-plugin-unittest.log",
+  "stories": {
+    "3-002": {
+      "task": "M2.02.r01",
+      "scope": "Изолированное создание и открытие хранилища. SQLite application_id 1295139121 и user_version 1 прочитаны после первого и второго штатного выхода. Сохранены ID сессии и отложенный prompt.",
+      "observation": "store-schema.json"
+    },
+    "3-003": {
+      "task": "M2.05.r01",
+      "scope": "Неизменённый модуль JS echo загружен и вызван при реальном JSONL prompt. Наблюдается JS:hello, а следующий запрос провайдеру использует тот же ID вызова.",
+      "observation": "unchanged-plugin.json"
+    }
+  }
+}

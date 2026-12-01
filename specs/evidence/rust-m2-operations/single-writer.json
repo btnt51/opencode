@@ -1,0 +1,44 @@
+{
+  "task": "M2.02.r05",
+  "build": "build.json",
+  "observation": "Owned process tree and file descriptor access modes sampled after confirmed admit-only write; no model requests needed. O_RDWR=2. This observation is for the isolated profile.",
+  "processes": [
+    {
+      "pid": 6,
+      "exe": "opencode-rust",
+      "profileDescriptors": [
+        {
+          "file": "profile.db",
+          "access": 2
+        },
+        {
+          "file": "profile.db-journal",
+          "access": 2
+        }
+      ]
+    },
+    {
+      "pid": 7,
+      "exe": "bun",
+      "profileDescriptors": []
+    }
+  ],
+  "secondProcess": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: DB_BUSY"
+  },
+  "firstExit": 0,
+  "reopen": {
+    "sessionID": "owner",
+    "messages": [],
+    "inbox": [
+      {
+        "itemID": "saved",
+        "text": "owner-check"
+      }
+    ],
+    "pluginSelection": null,
+    "lastExecution": null
+  }
+}
