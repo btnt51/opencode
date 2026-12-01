@@ -1,0 +1,86 @@
+{
+  "story": "4-038",
+  "task": "M3.19.r02",
+  "accepted": true,
+  "attempt": 5,
+  "platform": "Linux ARM64",
+  "candidate": "9e157c0062455b9fa49f7addc3b0e61f040746ad",
+  "binary_sha256": "00bc0299c93806478b26e6e629bbeb1ec7548746138da9114cc5a0ea519e5268",
+  "build": "specs/evidence/rust-m3-session-projection/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-session-projection/reference.json",
+    "sha256": "ef9625bc55bc9c56ecfd0cdddfa67565313455bac6bff6c132a3098b7cd843c6"
+  },
+  "review": "CLEAR PR-R01–06; bounded failed-start cleanup, correct explicit resume and terminal witness. Frozen native pipeline persists minimal Delivered, classifies legacy/updated baselines, validates selected generations before repair, recovers public User from first enqueue and Delivered.created. Both real cold profiles passed.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-session-projection/038-r5-public.log.gz",
+      "sha256": "d9092991e3af7fd1cf28ec3ad3eb0e1cbeb8e2b6f2a73cbeee05b5c0ceb64df6"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/038-r3-cargo.log.gz",
+      "sha256": "aab22794916ee4975b6357bfbfec9dfd03507348276612dd35bae92ee4da788c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/038-cancel.log.gz",
+      "sha256": "9a7aede5554e7451b487396a2eb2439927b6dc2241bedac95c4aea3d61656397"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/038-history.log.gz",
+      "sha256": "02e8bdbacaeb463753046a65fec534b5103b14c0c3005ccaa4a316e2b2c1117b"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/038-facts.log.gz",
+      "sha256": "dbe0f95b12ac078e5c2738ba95fb6cd714b2224471db5f9c2e92fd2ca0350353"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/038-delivery.log.gz",
+      "sha256": "e3cbf2853c15a2f6075fcb863414745cb99a1bf987b3b90bff1c493406d1e5f8"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/038-admission.log.gz",
+      "sha256": "9cbc3c478ab21aa5b2bc39ba6479799224302b531008840657effbb46c99a9df"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/release.log.gz",
+      "sha256": "75036c3d8279084fadcd2d8453bbc0bb989726b1a8c8ab7cbf023769de719665"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/bun.log.gz",
+      "sha256": "710c65ee81bee91b98397f4ea793d835ea060d713b3ade03ff771c25c87bf475"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/r3-public.log.gz",
+      "sha256": "4ab34e6336685e2bfe88d659839315ed582aff1a958f04cb081f0957c6ecb8ea"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/r4-public.log.gz",
+      "sha256": "51a8fc3c7dc32e8d90d9f52f48b59f18ec16b5bee24bb0601de79cf73a41b41e"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-projection/r5-receipts.jsonl.gz",
+      "sha256": "51fa22d77216507c89f1a794c75d4c750c6db0ee38817208521b5ccc41938563"
+    }
+  ],
+  "verification": {
+    "cold_e2e": 2,
+    "elapsed_seconds": 90.974,
+    "retained": {
+      "admission": 10,
+      "cancel": 1,
+      "history": 3,
+      "facts": 1,
+      "delivery": 1
+    },
+    "rust_tests": 38,
+    "canonical_tasks": 35,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "strict_clippy": "PASS",
+    "removed_native_rows": 4,
+    "removed_user_rows": 2,
+    "negative_startup": "nonzero STORAGE_FAILED before readiness; persisted inputs match post-corruption baseline",
+    "positive_authoritative_sha256": "cab7b5dd0c78535a9111ede11571456b160a163d7a3ff1d2673c511bed14ed99"
+  },
+  "scope": "Recoverable native items and public User projections; Session history/seq, other rows, source facts, rollout metadata, execution/claims retained. Historical/updated generations remain baseline. Volatile SSE identifiers are separate. Complete loss of native history, follow/cursor and replay ownership are separate cases."
+}

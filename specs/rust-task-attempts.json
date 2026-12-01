@@ -18633,12 +18633,60 @@
     "M3.19.r02": {
       "budget_id": "M3.19.r02",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 5,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Новый native результат событийного восстановления производных inbox/User projections для контролируемого event-backed поколения. Старый M2 store reopen сохранял уже существующие записи, 4-015 repair восстанавливал по authoritative native history, не по durable business prefix; отдельная полная event-backed reconstruction ранее отсутствовала.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T21:37:30.678202+00:00",
+          "status": "unsuccessful",
+          "scope": "Implement atomic per-generation delivered fact and recoverable inbox/V2 User projection reconstruction from authoritative facts on reopen. Compare preserved inputs, mixed baselines and fail closed on missing prefix; run unchanged Original focused replay and final review.",
+          "ended_at": "2026-12-01T21:48:53.058552+00:00",
+          "reason": "Frozen fixture copied only state.db and WAL/SHM, omitting the separately stored adapter projections. This differs from the declared closed complete copy and cannot demonstrate targeted loss while preserving baseline history. Reviewable partial implementation retained. Use recursive closed bundle copy and unchanged absolute project directory."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T21:48:53.058552+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T21:53:00.240245+00:00",
+          "reason": "Integration audit found a fixture assumption contradicting a retained public scheduling case: native idle update to steer wakes the Session (test_idle_update_to_queue_stays_idle_then_update_to_steer_wakes). The cold baseline case cannot expect it to remain pending. Coordinator supplied the wrong update direction. Production static checks passed. Return to analyst for a deterministic no-wake baseline operation."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T21:53:51.216940+00:00",
+          "status": "unsuccessful",
+          "scope": "Analyst operational correction v1.2: observe real no-wake V2 steer admit-only then native update(queue), prove classification through closed receipt. Frozen production + cold positive/negative, retained regressions, independent review.",
+          "ended_at": "2026-12-01T21:59:04.485044+00:00",
+          "reason": "Negative fixture operator exited before providing its corruption receipt. No new candidate failure or fail-closed PASS established by that run. Reviewer also flagged incorrect physical absence assertion for a cancelled retained-ID tombstone; subsequent fix must distinguish physical tombstone from absence in public inbox."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T22:00:02.396072+00:00",
+          "status": "unsuccessful",
+          "scope": "Close all four review findings: rename coordinator operator avoiding stdlib shadow, test observable cancelled state, release failed-start child and selector, compare authoritative snapshots after explicit corruption and non-ready failed open; unchanged frozen production retained.",
+          "ended_at": "2026-12-01T22:02:26.928331+00:00",
+          "reason": "Actual corrupt prefix now fails closed before ready with unchanged authoritative state (PASS). Positive scenario stopped on 401 at public M2 resume: basic auth helper does not supply required Bearer for /experimental/m2/command. Affected review also identified two unbounded process.wait calls in failed-start cleanup. No production failure at this boundary."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T22:03:06.378342+00:00",
+          "status": "accepted",
+          "scope": "Analyst confirmed public operations: Bearer command gateway for explicit resume, Basic V2, assert successful terminal in prior version, bounded waits on startup failure. Prove matching before/after snapshots with unchanged production and repeat affected review.",
+          "ended_at": "2026-12-01T22:06:32.081546+00:00",
+          "check_result": "PASS",
+          "outcome": "Recovered four selected native rows and two User projections from durable per-generation facts; source state, pending baseline, historical messages and identities preserved over two real reopens. Missing declared enqueue rejected before ready with stable damaged inputs.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-session-projection/act.json",
+              "sha256": "04e1cb1b21abe6c985f31a35d72eb0bb0ed43e0bb88069ddc3f632d29acfc345"
+            }
+          ]
+        }
+      ]
     },
     "M3.12.r03.codemode.initial": {
       "budget_id": "M3.12.r03.codemode.initial",
@@ -18737,7 +18785,27 @@
       "accepted": false,
       "history_basis": "Genuinely new exact in-flight crash boundary. M3A test_committed_tool_pair_survives_recovery_without_partial_continuation kills during the provider continuation AFTER the safe tool completed. Accepted 4-020 and 4-037 were in-process only and excluded owner death. None attempted either exact in-flight owned work case. Dependency M3.18 remains open; reuse matching future 4-048 Job crash/restart receipt when applicable.",
       "attempts": []
+    },
+    "M3.19.r03": {
+      "budget_id": "M3.19.r03",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "New Rust durable Session log endpoint. Native M2C and TUI MVP only published volatile events, without saved Session-log suffix/follow. Previous M0.39.r01/r02/r04 were reference-only: M0.39.r02 runtime-binding used Bun with pinned Original packages/server. No native session log route or prior Rust replay/reconnect cycle found. M3.19.r02 must be accepted first.",
+      "attempts": []
+    },
+    "M3.19.r04": {
+      "budget_id": "M3.19.r04",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "New Rust Core-level replay ownership. Existing Session run coordinator and exclusive database lock do not claim replay stream owner IDs. Historical M0 Core and Bus observations were Original only; native previously had no production replay consumer, sequence-owner storage or strict-owner replay operation. M3.19.r03 must be accepted first.",
+      "attempts": []
     }
   },
-  "updated_at": "2026-12-01T21:37:08.040022+00:00"
+  "updated_at": "2026-12-01T22:06:32.081546+00:00"
 }

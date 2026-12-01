@@ -9,3 +9,5 @@
 - RL-R05. Unknown Session 404; невалидный query/cursor 400. Чтение не изменяет факты, проекции и execution claims, не будит модель. /api/event сохраняет volatile контракт.
 
 Production paths — native authoritative event reader и HTTP/SSE adapter. Pinned Core tests для отсутствующих runtime эффектов: log with follow emits the synced marker at the replay-to-live boundary; log with follow emits events committed during replay after the synced marker. Сохранить unchanged client, новому replay importer здесь места нет.
+
+Архив M0.39: specs/rust-m0r2-sse-live-qualification.json подтверждает реальный authenticated follow с persisted events и двумя live events после marker; specs/rust-m0r4-sse-reconnect-qualification.json подтверждает suffix после disconnect и следующий live event. Source 3c50f3a2c; переносим ровно эти наблюдения при совпадающем ingress. Их определённые ограничения не закрывают commit именно во время replay; если он остаётся отдельной недоказанной границей, достаточно одного targeted test «log with follow emits events committed during replay after the synced marker».

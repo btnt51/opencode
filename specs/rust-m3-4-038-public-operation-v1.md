@@ -13,3 +13,5 @@ updated и legacy необязательны, если соответствую�
 - corrupt — работать только с отдельной закрытой копией, намеренно удаляет обязательный enqueue факт pending A и оставляет метку recoverable. Печатает {corrupted:1}. Негативный запуск ожидает штатную ошибку хранения до ready.
 
 Скопировать закрытый каталог средствами shutil.copytree и выбрать DB внутри копии. Старый профиль для mixed-case создаётся реальным предшествующим бинарником/host из OPENCODE_M3_PROJECTION_OLD_BIN и OPENCODE_M3_PROJECTION_OLD_HOST. Не записывать SQL/факты вручную в тесте. Повторный запуск read-only snapshot позволяет сопоставить authoritative receipts по обе стороны штатного recovery.
+
+В snapshot поле baseline_modes сопоставляет ID указанного input и classification текущего поколения (recoverable, baseline либо null для исторического поколения). Для mixed U до и после loss требовать baseline.

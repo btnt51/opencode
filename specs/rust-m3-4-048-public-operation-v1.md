@@ -1,0 +1,9 @@
+# 4-048 — публичный тестовый запуск
+
+Владельцем callback служит отдельный процесс, использующий настоящий library API 4-020. Для held случая он возвращает receipt только после входа в callback, с именованным PID и согласованной gate в собственном профиле. До SIGKILL проверить, что callback всё ещё удерживается и результат не записан. Родитель дожидается waitpid с bounded deadline; committed completion/error подтверждаются ещё при живом owner. Режимы не исполняют command descriptor.
+
+Session заранее создать через публичный штатный serve /api/session с Basic TUI.TOKEN и закрыть. Использовать тот же абсолютный project и --db при всех последующих открытиях, менять владельца БД последовательно. Рабочий launcher physical — точная команда из e2e/test_tui_mvp.py App, включая --tui-compat on. Legacy M2 commands используют Bearer TUI.TOKEN, обычные V2 endpoints Basic. Read-only JobRuntime и HTTP server могут наблюдать одну Job, не прерывая живой callback.
+
+Независимый оператор координатора: python3 "$OPENCODE_M3_JOB_ACK_FAULT" on|off ABSOLUTE_TEMP_DB NOTIFICATION_ID. Устанавливает/снимает временный отказ подтверждения только для указанной настоящей outstanding notification; операция успешна с кодом 0. Не подменяет admission и не создаёт данных Job. Пока ack отклоняется, открыть server, наблюдать фактический synthetic notice и оставшийся marker через публичные операции, закрыть, затем убрать отказ и повторить restart. В отдельном варианте можно подтвердить тот же ID после его фактической delivery. Не отправлять prompt до проверки admit-only. Зафиксировать созданные IDs, тексты, description, metadata и число provider requests.
+
+По окончании проверить отсутствие listener/child. Публичный unchanged client entry берётся из OPENCODE_M3_CLIENT_ENTRY. Для отдельного compiled test owner координатор передаст OPENCODE_M3_RESTART_JOB_OWNER после freeze. Shell notice description в данном случае — инертная строка command.

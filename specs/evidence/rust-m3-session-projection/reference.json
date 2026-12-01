@@ -1,0 +1,16 @@
+{
+  "source": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "version": "2.3.2",
+  "test": "packages/core/test/session-create.test.ts — replays one prompt lifecycle into a fresh target database",
+  "test_sha256": "a84e4b42bad70ff533a292b7f0c98ce435e5ec99832a851a080e8a9e6326161e",
+  "command": "bun run test test/session-create.test.ts -t \"replays one prompt lifecycle into a fresh target database\"",
+  "reason": "Previously accepted M0.44 covers atomic promotion on the original database. It does not observe an empty target reconstructed from serialized durable Session events.",
+  "assertions": 6,
+  "passed": 1,
+  "failed": 0,
+  "filtered": 47,
+  "elapsed_seconds": 6.57,
+  "scope": "Unmodified pinned Core, intentionally persistent event bus, fresh target DB. A recreated pending inbox row becomes one visible User with the original identity/text after the later replay segment. Not an observation of released default event persistence.",
+  "log": "original-replay.log.gz",
+  "log_sha256": "c47049225a0873131e1665c26d4a2b0f8995e0e1a9fb86d1f627bab935fe5d8a"
+}
