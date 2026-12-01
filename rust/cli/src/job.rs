@@ -9,6 +9,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 pub type Work = Pin<Box<dyn Future<Output = Result<String, String>> + Send + 'static>>;
+pub type Cancel = Pin<Box<dyn Future<Output = ()> + Send + 'static>>;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Status {
@@ -90,6 +91,8 @@ struct Active {
     backgrounded: bool,
     acknowledged: bool,
     pending: Option<Info>,
+    generation: Arc<()>,
+    cancel: tokio::sync::watch::Sender<bool>,
 }
 impl JobRuntime {
     pub fn open(profile: &Path) -> Result<Self, JobError> {
@@ -108,6 +111,22 @@ impl JobRuntime {
         })
     }
     pub async fn start(&self, input: StartInput, work: Work) -> Result<Info, JobError> {
+        self.start_owned(input, work, None).await
+    }
+    pub async fn start_with_cancel(
+        &self,
+        input: StartInput,
+        work: Work,
+        cancel: Cancel,
+    ) -> Result<Info, JobError> {
+        self.start_owned(input, work, Some(cancel)).await
+    }
+    async fn start_owned(
+        &self,
+        input: StartInput,
+        work: Work,
+        cancel: Option<Cancel>,
+    ) -> Result<Info, JobError> {
         if input.id.is_empty()
             || input.job_type.is_empty()
             || tokio::runtime::Handle::try_current().is_err()
@@ -136,6 +155,8 @@ impl JobRuntime {
             metadata: input.metadata,
             notification_id: None,
         };
+        let generation = Arc::new(());
+        let (request_cancel, mut cancelled) = tokio::sync::watch::channel(false);
         {
             let mut store = self.store()?;
             if let Some(active) = store.jobs.get(&info.id) {
@@ -152,32 +173,51 @@ impl JobRuntime {
                     backgrounded: false,
                     acknowledged: false,
                     pending: None,
+                    generation: generation.clone(),
+                    cancel: request_cancel,
                 },
             );
         }
         let owner = self.clone();
         let id = info.id.clone();
         tokio::spawn(async move {
-            let outcome = std::panic::AssertUnwindSafe(work)
-                .catch_unwind()
-                .await
-                .unwrap_or_else(|_| Err("Job owner panicked".into()));
+            let mut work = std::panic::AssertUnwindSafe(work).catch_unwind();
+            let outcome = tokio::select! {
+                biased;
+                _ = cancelled.changed() => {
+                    if let Some(cancel) = cancel {
+                        let _ = std::panic::AssertUnwindSafe(cancel).catch_unwind().await;
+                    }
+                    None
+                }
+                outcome = &mut work => Some(outcome.unwrap_or_else(|_| Err("Job owner panicked".into()))),
+            };
+            // Drop the owned future and all of its guards before exposing cancellation.
+            drop(work);
             if let Ok(mut store) = owner.inner.lock() {
                 let Some(active) = store.jobs.get(&id).cloned() else {
                     return;
                 };
+                if !Arc::ptr_eq(&active.generation, &generation) {
+                    return;
+                }
                 let Ok(mut info) = active.changed.borrow().clone() else {
                     return;
                 };
                 info.completed_at = Some(now());
                 match outcome {
-                    Ok(output) => {
+                    Some(Ok(output)) => {
                         info.status = Status::Completed;
                         info.output = Some(output);
                     }
-                    Err(error) => {
+                    Some(Err(error)) => {
                         info.status = Status::Error;
                         info.error = Some(error);
+                    }
+                    None => {
+                        info.status = Status::Cancelled;
+                        info.output = None;
+                        info.error = None;
                     }
                 }
                 // Retain the actual outcome before attempting durable publication.
@@ -193,20 +233,35 @@ impl JobRuntime {
         });
         Ok(info)
     }
-    pub async fn get(&self, id: &str) -> Result<Option<Info>, JobError> {
-        let mut store = self.store()?;
-        reconcile(&mut store, id)?;
-        if let Some(active) = store.jobs.get(id) {
-            return active.changed.borrow().clone().map(Some);
+    pub async fn cancel(&self, id: &str) -> Result<Option<Info>, JobError> {
+        let mut changed = {
+            let mut store = self.store()?;
+            reconcile(&mut store, id)?;
+            let Some(active) = store.jobs.get(id) else {
+                return Ok(read(&store.db, id)?.filter(|info| info.status != Status::Running));
+            };
+            let info = active.changed.borrow().clone()?;
+            if info.status != Status::Running {
+                return Ok(Some(info));
+            }
+            let changed = active.changed.subscribe();
+            active.cancel.send_replace(true);
+            changed
+        };
+        loop {
+            let info = changed.borrow_and_update().clone()?;
+            if info.status != Status::Running {
+                return Ok(Some(info));
+            }
+            changed.changed().await.map_err(|_| JobError::Storage)?;
         }
-        read(&store.db, id)
+    }
+    pub async fn get(&self, id: &str) -> Result<Option<Info>, JobError> {
+        self.snapshot(id, None)
     }
     pub async fn wait(&self, id: &str, timeout: Option<Duration>) -> Result<WaitResult, JobError> {
-        let mut changed = self
-            .store()?
-            .jobs
-            .get(id)
-            .map(|active| active.changed.subscribe());
+        let active = self.store()?.jobs.get(id).cloned();
+        let mut changed = active.as_ref().map(|active| active.changed.subscribe());
         let waiting = async {
             loop {
                 let info = match &mut changed {
@@ -214,7 +269,7 @@ impl JobRuntime {
                         let snapshot = changed.borrow_and_update().clone();
                         match snapshot {
                             Ok(info) => Some(info),
-                            Err(_) => self.get(id).await?,
+                            Err(_) => self.snapshot(id, active.as_ref())?,
                         }
                     }
                     None => self.get(id).await?,
@@ -223,6 +278,7 @@ impl JobRuntime {
                     .as_ref()
                     .is_none_or(|value| value.status != Status::Running)
                 {
+                    self.consume(id, active.as_ref(), info.as_ref())?;
                     return Ok(WaitResult {
                         info,
                         timed_out: false,
@@ -237,7 +293,8 @@ impl JobRuntime {
             }
         };
         if timeout == Some(Duration::ZERO) {
-            let info = self.get(id).await?;
+            let info = self.snapshot(id, active.as_ref())?;
+            self.consume(id, active.as_ref(), info.as_ref())?;
             return Ok(WaitResult {
                 timed_out: info
                     .as_ref()
@@ -250,7 +307,8 @@ impl JobRuntime {
             Some(timeout) => match tokio::time::timeout(timeout, waiting).await {
                 Ok(result) => result,
                 Err(_) => {
-                    let info = self.get(id).await?;
+                    let info = self.snapshot(id, active.as_ref())?;
+                    self.consume(id, active.as_ref(), info.as_ref())?;
                     Ok(WaitResult {
                         timed_out: info
                             .as_ref()
@@ -336,6 +394,48 @@ impl JobRuntime {
                     store.jobs.remove(&id);
                 }
             }
+        }
+        Ok(())
+    }
+    fn snapshot(&self, id: &str, observed: Option<&Active>) -> Result<Option<Info>, JobError> {
+        let mut store = self.store()?;
+        if let Some(observed) = observed {
+            if store
+                .jobs
+                .get(id)
+                .is_some_and(|current| Arc::ptr_eq(&current.generation, &observed.generation))
+            {
+                reconcile(&mut store, id)?;
+            }
+            return observed.changed.borrow().clone().map(Some);
+        }
+        reconcile(&mut store, id)?;
+        if let Some(active) = store.jobs.get(id) {
+            return active.changed.borrow().clone().map(Some);
+        }
+        read(&store.db, id)
+    }
+    fn consume(
+        &self,
+        id: &str,
+        observed: Option<&Active>,
+        info: Option<&Info>,
+    ) -> Result<(), JobError> {
+        if info.is_none_or(|info| info.status != Status::Cancelled) {
+            return Ok(());
+        }
+        let mut store = self.store()?;
+        if store
+            .jobs
+            .get(id)
+            .zip(observed)
+            .is_some_and(|(current, old)| {
+                !current.backgrounded
+                    && current.pending.is_none()
+                    && Arc::ptr_eq(&current.generation, &old.generation)
+            })
+        {
+            store.jobs.remove(id);
         }
         Ok(())
     }
