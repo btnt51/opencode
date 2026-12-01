@@ -470,8 +470,11 @@ class M3CExecutionTests(unittest.TestCase):
                 return error.code, json.loads(error.read())
 
         with ThreadPoolExecutor(max_workers=8) as pool:
-            waiters = [pool.submit(wait_command, "session.resume", "joined-resume")]
-            waiters.extend(pool.submit(wait_command, "session.awaitIdle", f"joined-idle-{index}") for index in range(7))
+            waiters = [("joined-resume", pool.submit(wait_command, "session.resume", "joined-resume"))]
+            waiters.extend(
+                (ident, pool.submit(wait_command, "session.awaitIdle", ident))
+                for ident in (f"joined-idle-{index}" for index in range(7))
+            )
             for _ in range(8):
                 started_waiters.get(timeout=5)
             start.set()
@@ -491,9 +494,10 @@ class M3CExecutionTests(unittest.TestCase):
             self.assertEqual(client.history("joined")["lastExecution"]["status"], "running")
             client.provider.add(body=sse_text("finished"))
             gate.release()
-            for waiter in waiters:
+            for ident, waiter in waiters:
                 status, reply = waiter.result(timeout=30)
                 self.assertEqual((status, reply.get("ok"), reply.get("result")), (200, True, None))
+                self.assertEqual(reply.get("id"), ident)
 
         terminal = client.event("execution.completed", lambda event: event["sessionID"] == "joined")
         settled = client.event("execution.period.settled", lambda event: event["sessionID"] == "joined")
@@ -503,6 +507,13 @@ class M3CExecutionTests(unittest.TestCase):
         self.assertIsNone(settled["code"])
         self.assertIsNone(settled["reason"])
         self.assertEqual(len(client.provider.requests), 1)
+        history = client.history("joined")
+        self.assertEqual(history["lastExecution"]["status"], "completed")
+        self.assertEqual(
+            [message["itemID"] for message in history["messages"] if message["role"] == "user"],
+            ["first"],
+        )
+        self.assertEqual(history["inbox"], [])
 
     def test_input_wake_subsumes_steer_and_delivers_queued_input(self):
         client = self.client
