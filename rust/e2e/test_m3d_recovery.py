@@ -674,6 +674,9 @@ class M3DRecoveryTests(unittest.TestCase):
             provider.wait_request()
             agent.wait_event("execution.completed", "m3d-http")
             attempts = [agent.wait_event("attempt.started", "m3d-http") for _ in range(2)]
+            agent.wait_event("execution.period.settled", "m3d-http")
+            self.assertEqual(len(provider.requests), len(attempts))
+            self.assertEqual(2, len(provider.requests))
             self.assertEqual([1, 2], [x["attempt"] for x in attempts])
             self.assertEqual([1, 2], [x["physicalAttempt"] for x in attempts])
             self.assertEqual([1, 1], [x["step"] for x in attempts])
