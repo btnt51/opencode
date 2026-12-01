@@ -1,0 +1,9 @@
+# 4-021 / M3.19.r01, минимальные сохраняемые факты, v1.0
+
+Вход — M3.01. EF-R01: учитывать только действительно сохраняемые Session events. EF-R02: business payload содержит новый факт перехода без предшествующего, полного состояния или вычислимых итогов. EF-R03: no-op/duplicate не создаёт новый факт, readmission после отмены создаёт новый ID/seq. EF-R04: ранние события не меняются, архивирование не добавляет событие.
+
+Текущий inventory: native/V2 session.inbox.enqueued с data {sessionID,inboxID,item:{type:"user",payload:{text,metadata?},delivery}}, V2 session.inbox.cancelled с {sessionID,inboxID} после qualification 4-015. Публичный envelope хранит id,type,created,location и durable:{aggregateID,seq,version}; вхождение sessionID в публичных полях предусмотрено схемой. Не запрещать произвольные ключи пользовательской metadata. UI created/execution/step/text/delivered, native inbox.promoted и instructions.updated не считать долговечными без отдельной сохранённой записи. Job rows — другой домен.
+
+Эталон: ec718a9f9e packages/schema/src/session-event.ts и соответствующие Core publications. Принятые 4-001 (durable admission), 4-014 (первый payload), M0.44.r04/r06 (Original duplicate/cancel/readmit). 4-005 доказала атомарную delivery, не сохранение отдельного события Delivered.
+
+Доказательство: последовательно принять old, повторить пока pending, отменить, повторить отмену, принять new, отменить new. Подтвердить точные поля, четыре уникальных identity/seq, неизменность раннего prefix. При наличии всё покрывающих hash-bound receipts переиспользовать их. Не принимать replay/projection/cursor/ownership и другие event types. Production edits по умолчанию не нужны. При конкретном дефекте только owning event writer/storage в agent/execution.rs, agent.rs и необходимый V2 mapping; общий event framework не строить.
