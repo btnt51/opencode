@@ -8678,7 +8678,403 @@
       ],
       "accepted_attempt": 1,
       "qualification": "specs/evidence/rust-m2-final/closure-act.json"
+    },
+    "M3.01.r01": {
+      "budget_id": "M3.01.r01",
+      "limit": 14,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "V2 prompt публиковал SSE до wake. Прежняя квалификация TUI смешивает исправления запуска, хранения, SSE и терминала; для проверки долговременного события счёт по циклам не установлен.",
+      "history_evidence": [
+        "rust/target/continuation-worktree/specs/rust-tui-mvp-status.md",
+        "rust/target/qualification/tui-mvp-progress.json",
+        "rust/target/qualification/tui-v15-final/qualification.json"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T17:16:01.925353+00:00",
+          "status": "unsuccessful",
+          "scope": "DA-R01–04, durable enqueue before wake, Linux ARM64.",
+          "ended_at": "2026-12-01T17:20:04.959279+00:00",
+          "reason": "Исполнитель вызвал редактирование из неверного рабочего каталога (FileNotFoundError), затем cargo fmt --all -- --check вернул 1. Read-through не был реализован."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T17:20:04.959279+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T17:22:15.633591+00:00",
+          "reason": "Проверка diff: полный список admission_events на каждый prompt способен превысить предел IPC 2 MiB; GET inbox подменяет исходный V2 delivery=steer значением queue; ошибку advisory wake всё ещё возвращают после commit. Требуется исправление DA-R01/04."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T17:22:15.633591+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T17:27:25.023542+00:00",
+          "reason": "Strict Clippy: collapsible_if, tui_api.rs (post-commit wake diagnostics); fmt and cargo check passed."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-01T17:29:47.180248+00:00",
+          "scope": "DA-R01–04. Повторный разбор аналитика: bounded lookup, горячий путь дельт, граница внутреннего транспорта, диагностика advisory wake и strict Clippy. Контракт подтверждён без изменений.",
+          "ended_at": "2026-12-01T17:37:47.142395+00:00",
+          "reason": "Независимое ревью DA-R04: существующий v1 item без записи нового события и без проекции даёт STORAGE_FAILED на V2 retry, что может завершить engine. Требуются совместимое восстановление и публичный тест старого профиля.",
+          "candidate": "07cfe4c2c584c92723d684376a5ff7f714bbca3d",
+          "binary_sha256": "b748704ed01f188aa52b081db4e9fa170884208b6f3d06a0c4d6d6f0dc7253cc",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-durable-enqueue/attempt4-public.log",
+              "sha256": "d3723f931360d74377dc254a1dfc4c0b30601304606d4ecac518fd3164684089"
+            }
+          ],
+          "check_result": "8/8 публичных тестов и 36/36 Rust; bun run check 35/35; ревью запросило исправление совместимости v1."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T17:37:47.142395+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T17:46:58.245718+00:00",
+          "reason": "Legacy pre-upgrade V2 assertion and User.content assertion disagree with the public contracts.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-durable-enqueue/attempt5-results.json",
+              "sha256": "ba4111d192c8111202e90a0abf63ce6295273b4f8033b9e5fb5185817d015130"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-01T17:47:48.861560+00:00",
+          "scope": "DA-R04: по повторной сверке аналитика исправить только ожидания legacy-before и User.text в тестах, сохранить текущий проверяемый бинарник.",
+          "ended_at": "2026-12-01T17:56:09.960447+00:00",
+          "reason": "Все 10 DA public tests прошли, affected review CLEAR. Проверка неизменённого TUI MVP: 3 PASS, test_launcher_help_and_demo_with_real_pty не увидел ответ в viewport. Требуется воспроизвести на том же клиенте с сохранением экрана и сопоставимым базовым бинарником."
+        },
+        {
+          "number": 7,
+          "started_at": "2026-12-01T17:56:09.960447+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T18:01:32.114502+00:00",
+          "reason": "PTY demo прошёл без изменений, 51.547s. Полный TUI-повтор: 7/8 passed, bootstrap не достиг запросов agent/model за 30s во время параллельных регрессий, до отправки prompt.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-durable-enqueue/attempt7-tui.log.gz",
+              "sha256": "0f3be6462fcddcb5d783d9c9d1c02982a700186f51de8b771c3e32fa16779266"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "started_at": "2026-12-01T18:03:20.673229+00:00",
+          "status": "accepted",
+          "scope": "После независимого разбора: дождаться завершения M1/M2, проверить обычный TUI на свободном хосте с исходными критериями и таймаутами. Бинарник и тестовый контракт не изменены.",
+          "ended_at": "2026-12-01T18:15:51.479602+00:00",
+          "check_result": "PASS",
+          "outcome": "Транзакционный commit до wake подтверждён: 10 public, 36 Rust, 101 agent/HTTP/inbox, 130 bridge, 10 TUI, обе canonical 35/35; независимое ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-durable-enqueue/act.json",
+              "sha256": "29df001178f61243f64a15db783471aa6a41ba211404fcbbb2ba220e4183e941"
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "at": "2026-12-01T17:16:01.925353+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Явное указание пользователя для 4-001–4-004, лимит 14."
+      }
+    },
+    "M3.05.r01": {
+      "budget_id": "M3.05.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Координатор и native M3C уже проверяли присоединение к активной сессии. Серии исправлений объединяют join, изменение capacity, отмену, фикстуры и recovery; точное число циклов для join не установлено.",
+      "history_evidence": [
+        "specs/rust-m3c-status.md",
+        "specs/rust-m3c-public-contract.md"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T18:16:10.997611+00:00",
+          "status": "accepted",
+          "scope": "SJ-R01–03: проверить release-кандидат 4-001, добавить недостающие assertions correlation и history в существующий public HTTP case.",
+          "ended_at": "2026-12-01T18:21:11.771937+00:00",
+          "check_result": "PASS",
+          "outcome": "Три целевые проверки прошли на неизменном продукте, 7.474s для HTTP. Независимое ревью CLEAR SJ-R01–03.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-joined-resume/act.json",
+              "sha256": "da10a05d5239f352f2278db36a991d766635cb2ba59e677e3543c6198f4d3454"
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "at": "2026-12-01T17:16:01.925353+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Явное указание пользователя для 4-001–4-004, лимит 14."
+      }
+    },
+    "M3.06.r01": {
+      "budget_id": "M3.06.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "M3B и M3D проверяли запросы модели и счётчики попыток в составе retry и recovery. Их общие итоги не разделяют циклы физического вызова и исправлений других результатов.",
+      "history_evidence": [
+        "specs/rust-m3b-status.md",
+        "specs/rust-m3d-status.md",
+        "specs/rust-m3d-closure.md"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T18:21:28.928443+00:00",
+          "status": "accepted",
+          "scope": "ST-R01–04: точное равенство количества provider requests и attempt events, selected physical/default/logical profiles.",
+          "ended_at": "2026-12-01T18:23:41.532557+00:00",
+          "check_result": "PASS",
+          "outcome": "Шесть публичных проверок прошли, продукт совпадает с принятым 4-001. Независимое ревью CLEAR ST-R01–04.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-stream-attempt/act.json",
+              "sha256": "2204ca7009487fd48208e989d8a9cb7d21517425c6d6e5c04f494cd3a8b92fcb"
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "at": "2026-12-01T17:16:01.925353+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Явное указание пользователя для 4-001–4-004, лимит 14."
+      }
+    },
+    "M3.12.r01": {
+      "budget_id": "M3.12.r01",
+      "limit": 14,
+      "attempts_used": 6,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Уже проверялись discovery и состав запроса, включая native discovery r4; квалификация также охватывала order, retry и другие NI-профили. Точный счёт циклов для сборки всего требуемого запроса не установлен.",
+      "history_evidence": [
+        "rust/target/continuation-worktree/specs/rust-native-instructions-status.md",
+        "rust/target/continuation-worktree/specs/rust-native-instructions-public-contract.md"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T18:24:03.955912+00:00",
+          "status": "unsuccessful",
+          "scope": "IA-R01–05: точечное Original-наблюдение выбранного primary wire 2.3.2 из-за расхождения порядка со старым baseline; затем native assembly и сравнение.",
+          "ended_at": "2026-12-01T18:26:44.948933+00:00",
+          "reason": "Original 2.3.2 вернул 200/204 и один primary request, но ожидание Session ID в built-in environment было неверным для этой версии. Порядок guidance/discovery/entry наблюдался; пересмотреть два брифа по нормам 2.3.2 и повторить адресный захват date/environment."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T18:26:44.948933+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T18:31:57.471608+00:00",
+          "reason": "Публичный Original 2.3.2 подтвердил порядок всех источников. Первая проверка исполнителя вызвала отсутствующий пакет opencode-cli (нужен opencode-rust). Обнаружен второй владелец observe в agent/execution.rs."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T18:31:57.471608+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T18:33:12.101784+00:00",
+          "reason": "Исполнитель применил rust/-относительные пути из rust/, edit/setup не выполнился; cargo check проверил лишь промежуточный код."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T18:34:51.914834+00:00",
+          "status": "unsuccessful",
+          "scope": "Повторный анализ: обеспечить readiness только выбранного builtin producer в клиенте и проверить настоящий SDK registry; fixed absolute workdirs, PATH и CARGO_TARGET_DIR; строгие проверки и combined witness.",
+          "ended_at": "2026-12-01T18:37:29.396741+00:00",
+          "reason": "Rust fmt/check/strict Clippy PASS. Bridge-host typecheck сообщил TS2741: специализированный formatter-only Active не предоставляет skills. Нужна опциональная capability и существующий штатный unsupported fallback для этого режима."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T18:37:29.396741+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T18:47:05.733875+00:00",
+          "reason": "Combined fresh/upgrade PASS, 36 Rust, strict checks and review CLEAR. Retained discovery fixture failed before candidate launch: runtime_tmp was not defined in its test scope.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-instruction-assembly/attempt5-native.log.gz",
+              "sha256": "6a40f6645e124a621cd4099f7a395a53669c673fcd24c2606e057a7223940b90"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "started_at": "2026-12-01T18:48:23.449100+00:00",
+          "status": "accepted",
+          "scope": "Только fixture retained discovery: создать its own runtime_tmp до запуска в правильном тестовом scope (вывод повторного разбора). Продукт/задание без изменений.",
+          "ended_at": "2026-12-01T19:03:07.025484+00:00",
+          "check_result": "PASS",
+          "outcome": "Проверен один настоящий запрос Original и Rust; старая baseline сохранилась. Combined PASS, 16 native/HTTP, 36 Rust, 130 bridge, production TUI и canonical 35/35; ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-instruction-assembly/act.json",
+              "sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac"
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "at": "2026-12-01T17:16:01.925353+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Явное указание пользователя для 4-001–4-004, лимит 14."
+      }
+    },
+    "M3.01.r02": {
+      "budget_id": "M3.01.r02",
+      "limit": 14,
+      "attempts_used": 7,
+      "active_attempt": 7,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Четыре общих цикла M2A, как для M2.02.r01. Исходный публичный контракт M2A в разделе Persistence/admission включает atomic delivery и сохранение admit-only до explicit resume. Позднейшие прогоны без коррекции того же результата не считаются отдельной попыткой. Два эквивалентных цикла исправления initial delivery в M2G.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "M2G review выявило дефект атомарности первоначальной доставки; ранний прогон до исправления.",
+          "evidence": [
+            "specs/rust-m2g-status.md",
+            "logs/m2g-retained.log"
+          ]
+        },
+        {
+          "number": 6,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Исправленный initial-delivery commit принят в том же M2G профиле. Это не приёмка текущего M3 leaf.",
+          "evidence": [
+            "specs/rust-m2g-status.md",
+            "logs/m2g-report.json",
+            "logs/m2g-retained-qualified.log"
+          ]
+        },
+        {
+          "number": 7,
+          "started_at": "2026-12-01T19:03:27.477349+00:00",
+          "status": "in_progress",
+          "scope": "DL-R01–03: fault внутри delivery, независимый committed readback и успешная delivery после снятия отказа."
+        }
+      ]
+    },
+    "M3.01.r03": {
+      "budget_id": "M3.01.r03",
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "Четыре общих цикла M2A, как для M2.02.r01. Исходный публичный контракт M2A в разделе Persistence/admission включает atomic delivery и сохранение admit-only до explicit resume. Позднейшие прогоны без коррекции того же результата не считаются отдельной попыткой.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-01T15:22:54.224993+00:00"
+  "updated_at": "2026-12-01T19:03:27.477349+00:00"
 }
