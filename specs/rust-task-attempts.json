@@ -17976,10 +17976,10 @@
     "M3.01.r02": {
       "budget_id": "M3.01.r02",
       "limit": 14,
-      "attempts_used": 6,
+      "attempts_used": 8,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Четыре общих цикла M2A, как для M2.02.r01. Исходный публичный контракт M2A в разделе Persistence/admission включает atomic delivery и сохранение admit-only до explicit resume. Позднейшие прогоны без коррекции того же результата не считаются отдельной попыткой. Два эквивалентных цикла исправления initial delivery в M2G.",
       "attempts": [
         {
@@ -18041,6 +18041,29 @@
             "logs/m2g-report.json",
             "logs/m2g-retained-qualified.log"
           ]
+        },
+        {
+          "number": 7,
+          "started_at": "2026-12-01T19:03:27.477349+00:00",
+          "status": "unsuccessful",
+          "scope": "DL-R01–03: fault внутри delivery, независимый committed readback и успешная delivery после снятия отказа.",
+          "ended_at": "2026-12-01T19:08:01.562449+00:00",
+          "reason": "3 retained PASS. При fault владелец native перестал обслуживать историю, но HTTP frontend ещё жил; тест потребовал 200 и получил 503 до независимой квитанции. Ревью также выявило незакрытый внешний fixture provider. Требуется исправление только теста."
+        },
+        {
+          "number": 8,
+          "started_at": "2026-12-01T19:08:01.562449+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T19:10:49.828069+00:00",
+          "check_result": "PASS",
+          "outcome": "Одинаковая admission после отказа: pending=1/message=0, после recovery — 0/1; один запрос модели. Три retained и независимое ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-atomic-delivery/act.json",
+              "sha256": "de70933a80468632d26024b8fdbfce5f2c0645e2678c4dbf0749aec3d115db79"
+            }
+          ]
         }
       ]
     },
@@ -18095,5 +18118,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-01T19:03:07.025484+00:00"
+  "updated_at": "2026-12-01T19:10:49.828069+00:00"
 }
