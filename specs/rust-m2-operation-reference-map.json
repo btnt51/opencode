@@ -13,7 +13,7 @@
       "httpEvidence": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
       "scenarioIDPrefix": "http-v232:"
     },
-    "scope": "MAP only; no m6Consumers and no M6 PASS assertions. SCP is deferred until MAP acceptance."
+    "scope": "MAP принято; пять Original consumer lanes (web, tui, desktop, SDK Promise/Effect, ACP) зафиксированы в M0.43 evidence, а соответствующие Rust M6 пользовательские journeys остаются deferred."
   },
   "bindings": [
     {
@@ -2668,6 +2668,118 @@
       ],
       "delta": "Подписывает только live execution events для M2; Original event.subscribe покрывает общий server/plugin event feed и accepted SSE cursor/replay/framing behavior. Разрыв/повторная подписка и отсутствие общего feed отмечены отдельно.",
       "remaining": "The adapter route itself is not a V2-equivalent operation. Verify transport/auth/body limits and each dispatched behavior in Rust consumer lanes; no M6 lane is marked PASS."
+    }
+  ],
+  "m6Consumers": [
+    {
+      "lane": "web",
+      "originalSources": [
+        {
+          "path": "specs/rust-m0r1-web-consumer-qualification.json",
+          "pointer": "/observed/setup",
+          "version": "M0.43.r01 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        },
+        {
+          "path": "specs/rust-m0r1-web-consumer-qualification.json",
+          "pointer": "/observed/apiRead",
+          "version": "M0.43.r01 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        },
+        {
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "version": "M0.43.r06 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        }
+      ],
+      "originalCoverage": "M0.43.r01: Original browser consumer выполняет отдельный POST /api/session для setup, затем authenticated GET /api/session/{id} и показывает title. M0.43.r06 фиксирует сверку наблюдавшегося consumer scope; Rust parity не утверждается.",
+      "remainingRust": "Открыть веб-клиент, прочитать существующую сессию через browser/API и увидеть её title; Original setup POST отдельно от GET.",
+      "status": "deferred"
+    },
+    {
+      "lane": "tui",
+      "originalSources": [
+        {
+          "path": "specs/rust-m0r2-tui-consumer-qualification.json",
+          "pointer": "/observed",
+          "version": "M0.43.r02 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        },
+        {
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "version": "M0.43.r06 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        }
+      ],
+      "originalCoverage": "M0.43.r02: production TUI выбирает существующую сессию, отправляет prompt и отображает partial/final ответ от управляемого provider. Другие terminal actions этим Original сценарием не покрыты; M0.43.r06 фиксирует reconciliation, не Rust parity.",
+      "remainingRust": "Открыть production TUI, выбрать существующую сессию, отправить prompt, увидеть partial и final ответ, затем корректно завершить клиент.",
+      "status": "deferred"
+    },
+    {
+      "lane": "desktop",
+      "originalSources": [
+        {
+          "path": "specs/rust-m0r3-desktop-consumer-qualification.json",
+          "pointer": "/observed/consumer",
+          "version": "M0.43.r03 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        },
+        {
+          "path": "specs/rust-m0r3-desktop-consumer-qualification.json",
+          "pointer": "/observed/seed",
+          "version": "M0.43.r03 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        },
+        {
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "version": "M0.43.r06 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        }
+      ],
+      "originalCoverage": "M0.43.r03: development Electron consumer читает сессию authenticated GET /api/session и показывает title; отдельный seed создаёт сессию. Packaged Desktop и chat Original случаем не покрыты; M0.43.r06 фиксирует reconciliation, не Rust parity.",
+      "remainingRust": "Запустить development Electron Desktop, прочитать сессию, показать её title и корректно завершить Desktop с принадлежащими ему ресурсами.",
+      "status": "deferred"
+    },
+    {
+      "lane": "sdk",
+      "originalSources": [
+        {
+          "path": "specs/evidence/rust-m0r4-sdk-flows/runtime-attempt1/result.json",
+          "pointer": "/consumers/0/requests",
+          "version": "M0.43.r04 accepted; Promise SDK scope; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        },
+        {
+          "path": "specs/evidence/rust-m0r4-sdk-flows/runtime-attempt1/result.json",
+          "pointer": "/consumers/1/requests",
+          "version": "M0.43.r04 accepted; Effect SDK scope; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        },
+        {
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "version": "M0.43.r06 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        }
+      ],
+      "originalCoverage": "M0.43.r04: два раздельных Original SDK клиента — Promise и Effect; каждый выполняет authenticated POST /api/session и GET /api/session/{id}. Streaming/provider/embedded runtime не покрыты; M0.43.r06 фиксирует reconciliation, не Rust parity.",
+      "remainingRust": "Отдельно выполнить в SDK Promise и SDK Effect создание сессии и её чтение; сохранить два independent client flows.",
+      "status": "deferred"
+    },
+    {
+      "lane": "acp",
+      "originalSources": [
+        {
+          "path": "specs/evidence/rust-m0r5-acp-consumer/candidate.json",
+          "pointer": "/cases/0/requests",
+          "version": "M0.43.r05 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a; lifecycle A"
+        },
+        {
+          "path": "specs/evidence/rust-m0r5-acp-consumer/candidate.json",
+          "pointer": "/cases/1/requests",
+          "version": "M0.43.r05 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a; lifecycle B"
+        },
+        {
+          "path": "specs/rust-m0r6-consumer-reconciliation-qualification.json",
+          "pointer": "",
+          "version": "M0.43.r06 accepted; Original baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        }
+      ],
+      "originalCoverage": "M0.43.r05: два lifecycle Original CLI с synthetic ACP consumer по JSON-RPC stdio фиксируют initialize, session/new, prompt, cancel, list, load, close и disconnect. Другие ACP-клиенты/версии/транспорты не покрыты; M0.43.r06 фиксирует reconciliation, не Rust parity.",
+      "remainingRust": "Через JSON-RPC stdio выполнить ACP initialize, создать сессию, отправить prompt, отменить и повторно отправить prompt, перечислить/загрузить/закрыть сессию; проверить завершение клиента.",
+      "status": "deferred"
     }
   ]
 }

@@ -1,0 +1,22 @@
+test_accumulated_text_limit_is_enforced_across_sse_events (test_m2a_agent.M2AAgentTests.test_accumulated_text_limit_is_enforced_across_sse_events) ... FAIL
+
+======================================================================
+FAIL: test_accumulated_text_limit_is_enforced_across_sse_events (test_m2a_agent.M2AAgentTests.test_accumulated_text_limit_is_enforced_across_sse_events)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/e2e/test_m2a_agent.py", line 175, in setUp
+    self.agent.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/e2e/test_m2a_agent.py", line 151, in ready
+    event = self.read(70)
+  File "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/e2e/test_m2a_agent.py", line 116, in read
+    return self._read_wire(timeout)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/e2e/test_m2a_agent.py", line 124, in _read_wire
+    raise AssertionError("Agent closed stdout before a public response")
+AssertionError: Agent closed stdout before a public response
+
+----------------------------------------------------------------------
+Ran 1 test in 0.120s
+
+FAILED (failures=1)

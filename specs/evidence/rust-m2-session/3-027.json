@@ -1,0 +1,17 @@
+{
+  "story": "3-027",
+  "task": "M2.04.r04",
+  "description": "Ошибка оставляет документированное terminal состояние.",
+  "candidate": "See exact build hashes in the respective primary records.",
+  "verification": "HTTP 503 produced a sanitized failed root, history status failed/reason PROVIDER_FAILED and one physical attempt; later frozen regression repeated the error case.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m2-operations/failed-history.json",
+      "sha256": "2b77619eb9b70732c2f369d24a299121cb5aa7ca586f3b2f7578f7baf37474e5"
+    },
+    {
+      "path": "specs/evidence/rust-m2-durable-usage/retained-agent-http-accounting.log",
+      "sha256": "bbf12a1d6922bd074f72269ef76baa3c99b28cdb15f848466521db4c5228e346"
+    }
+  ]
+}

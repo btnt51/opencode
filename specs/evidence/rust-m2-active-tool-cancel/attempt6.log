@@ -1,0 +1,46 @@
+test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles (test_active_tool_cancel.ActiveToolCancelTests.test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles) ... 
+  test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles (test_active_tool_cancel.ActiveToolCancelTests.test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles) (mode='jsonl', accounting='physical') ... FAIL
+  test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles (test_active_tool_cancel.ActiveToolCancelTests.test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles) (mode='http', accounting='logical') ... FAIL
+
+======================================================================
+FAIL: test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles (test_active_tool_cancel.ActiveToolCancelTests.test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles) (mode='jsonl', accounting='physical')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-safe-tool-cancel/test_active_tool_cancel.py", line 463, in test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles
+    self._exercise_profile(mode, accounting)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-safe-tool-cancel/test_active_tool_cancel.py", line 585, in _exercise_profile
+    agent.request({"id": "nonsettle-idle", "op": "session.awaitIdle"})
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-safe-tool-cancel/test_active_tool_cancel.py", line 375, in request
+    return self.commands.command(request, timeout)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-safe-tool-cancel/test_active_tool_cancel.py", line 243, in command
+    return self.finish(self.begin(request), timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-safe-tool-cancel/test_active_tool_cancel.py", line 239, in finish
+    raise AssertionError("public JSONL command returned an error")
+AssertionError: public JSONL command returned an error
+
+======================================================================
+FAIL: test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles (test_active_tool_cancel.ActiveToolCancelTests.test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles) (mode='http', accounting='logical')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-safe-tool-cancel/test_active_tool_cancel.py", line 463, in test_settling_and_nonsettling_interrupt_in_physical_and_logical_profiles
+    self._exercise_profile(mode, accounting)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-safe-tool-cancel/test_active_tool_cancel.py", line 569, in _exercise_profile
+    self.assertEqual(idle_interrupt, {"interrupted": False})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'interrupted': True} != {'interrupted': False}
+- {'interrupted': True}
+?                 ^^^
+
++ {'interrupted': False}
+?                 ^^^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 59.259s
+
+FAILED (failures=2)

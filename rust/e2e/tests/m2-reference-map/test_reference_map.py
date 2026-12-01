@@ -1,6 +1,7 @@
 """Public-contract checks for the M2 operation reference map artifact."""
 
 import gzip
+import html
 import json
 import re
 import unicodedata
@@ -68,7 +69,13 @@ def heading_slug(text):
 def markdown_anchors(text):
     anchors = set(re.findall(r"\bid\s*=\s*['\"]([^'\"]+)['\"]", text, re.IGNORECASE))
     used = set()
+    fenced = False
     for line in text.splitlines():
+        if re.match(r"^\s{0,3}(```+|~~~+)", line):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
         heading = re.match(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$", line)
         if not heading:
             continue
@@ -87,6 +94,32 @@ def markdown_anchors(text):
         used.add(candidate)
         anchors.add(candidate)
     return anchors
+
+
+def markdown_heading_slugs(text):
+    slugs = set()
+    used = set()
+    fenced = False
+    for line in text.splitlines():
+        if re.match(r"^\s{0,3}(```+|~~~+)", line):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        heading = re.match(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$", line)
+        if not heading:
+            continue
+        slug = heading_slug(html.unescape(heading.group(1)))
+        if not slug:
+            continue
+        candidate = slug
+        suffix = 0
+        while candidate in used:
+            suffix += 1
+            candidate = f"{slug}-{suffix}"
+        used.add(candidate)
+        slugs.add(candidate)
+    return slugs
 
 
 class ReferenceMapTests(unittest.TestCase):
@@ -242,6 +275,60 @@ class ReferenceMapTests(unittest.TestCase):
             if binding["httpScenarios"]:
                 with self.subTest(binding=(binding["kind"], binding["identity"])):
                     self.assertIsNot(binding.get("httpBackendTransfer"), True)
+
+    def test_scp_consumer_lanes_and_original_references(self):
+        consumers = self.map_doc.get("m6Consumers")
+        self.assertIsInstance(consumers, list)
+        expected_lanes = {"web", "tui", "desktop", "sdk", "acp"}
+        lanes = [consumer.get("lane") for consumer in consumers]
+        self.assertEqual(len(consumers), 5)
+        self.assertEqual(len(lanes), len(set(lanes)))
+        self.assertEqual(set(lanes), expected_lanes)
+
+        for consumer in consumers:
+            with self.subTest(lane=consumer.get("lane")):
+                self.assertEqual(consumer.get("status"), "deferred")
+                self.assertIsInstance(consumer.get("originalCoverage"), str)
+                self.assertTrue(consumer["originalCoverage"].strip())
+                self.assertIsInstance(consumer.get("remainingRust"), str)
+                self.assertTrue(consumer["remainingRust"].strip())
+                original_sources = consumer.get("originalSources")
+                self.assertIsInstance(original_sources, list)
+                self.assertTrue(original_sources)
+                for source in original_sources:
+                    self.assertIsInstance(source, dict)
+                    self.assertIsInstance(source.get("path"), str)
+                    self.assertTrue(source["path"].strip())
+                    self.assertIsInstance(source.get("version"), str)
+                    self.assertTrue(source["version"].strip())
+                    self.assertNotEqual("pointer" in source, "anchor" in source)
+                    path = (REPO_ROOT / source["path"]).resolve()
+                    self.assertTrue(path.is_file(), "Original evidence reference must exist")
+                    suffix_path = source["path"].lower()
+                    if suffix_path.endswith((".json", ".json.gz")):
+                        self.assertIn("pointer", source)
+                        resolve_json_pointer(load_json_reference(path), source["pointer"])
+                    else:
+                        self.assertTrue(
+                            suffix_path.endswith((".md", ".mdx")),
+                            "Original source must be a JSON or Markdown evidence document",
+                        )
+                        self.assertIn("anchor", source)
+                        self.assertIn(
+                            source["anchor"].lstrip("#"),
+                            markdown_heading_slugs(path.read_text(encoding="utf-8")),
+                        )
+
+        sdk = next(consumer for consumer in consumers if consumer["lane"] == "sdk")
+        sdk_refs = {
+            (source["path"], source.get("pointer"))
+            for source in sdk["originalSources"]
+        }
+        self.assertGreaterEqual(len(sdk_refs), 2)
+        sdk_metadata = json.dumps(sdk.get("metadata", {}), ensure_ascii=False).lower()
+        source_versions = " ".join(source["version"].lower() for source in sdk["originalSources"])
+        self.assertRegex(sdk_metadata + " " + source_versions, r"promise")
+        self.assertRegex(sdk_metadata + " " + source_versions, r"effect")
 
 
 if __name__ == "__main__":

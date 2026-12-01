@@ -1,0 +1,77 @@
+{
+  "story": "3-033",
+  "candidate": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+  "scope": "Linux ARM64, fixed echo, physical accounting, isolated SQLite; /proc socket and profile fd sampling while single request was held. Bun argv checked for bridge-host only. Both processes exited 0.",
+  "provider": [
+    {
+      "localPort": 35582,
+      "path": "/chat/completions",
+      "model": "test-model"
+    }
+  ],
+  "activeTree": [
+    {
+      "pid": 1218373,
+      "exe": "opencode-rust",
+      "bridgeMain": true,
+      "providerSocket": true,
+      "profileFiles": [
+        "agent.sqlite",
+        "agent.sqlite-journal"
+      ]
+    },
+    {
+      "pid": 1218375,
+      "exe": "bun",
+      "bridgeMain": true,
+      "providerSocket": false,
+      "profileFiles": []
+    }
+  ],
+  "reopenTree": [
+    {
+      "pid": 1218394,
+      "exe": "opencode-rust",
+      "bridgeMain": true,
+      "providerSocket": false,
+      "profileFiles": [
+        "agent.sqlite",
+        "agent.sqlite-journal"
+      ]
+    },
+    {
+      "pid": 1218396,
+      "exe": "bun",
+      "bridgeMain": true,
+      "providerSocket": false,
+      "profileFiles": []
+    }
+  ],
+  "history": {
+    "sessionID": "socket-owner",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Who owns this request?",
+        "itemID": "owned-prompt",
+        "seq": 1
+      },
+      {
+        "role": "assistant",
+        "content": "native-owner",
+        "tool_calls": [],
+        "seq": 2
+      }
+    ],
+    "inbox": [],
+    "pluginSelection": null,
+    "lastExecution": {
+      "itemID": "owned-prompt",
+      "status": "completed",
+      "reason": null,
+      "steps": 1
+    }
+  },
+  "identicalReopen": true,
+  "reopenedActiveSessions": []
+}
