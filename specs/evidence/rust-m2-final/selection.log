@@ -1,0 +1,63 @@
+bun test v1.4.2 (744846f84)
+
+tests/zen-live-runtime.test.ts:
+(pass) settleBefore > returns a completed value and hides rejected operation details [7.66ms]
+(pass) settleBefore > does not start an already expired operation [0.98ms]
+(pass) settleBefore > returns deadline for pending setup and ignores late completion [44.79ms]
+(pass) settleBefore > treats completion at the deadline as expired [1.41ms]
+
+tests/zen-live-policy.test.ts:
+(pass) selectCandidates > selects six unique eligible models in lexical order and normalizes one trailing slash [12.60ms]
+(pass) selectCandidates > excludes unsafe catalog entries and cache prices [1.54ms]
+(pass) selectCandidates > explicit mode selects only the named eligible model and never falls back [3.00ms]
+(pass) selectCandidates > returns no candidates for malformed catalogs [0.49ms]
+(pass) classifyRestriction > classifies public restriction 0 [4.78ms]
+(pass) classifyRestriction > classifies public restriction 1 [0.08ms]
+(pass) classifyRestriction > classifies public restriction 2 [1.30ms]
+(pass) classifyRestriction > classifies public restriction 3 [0.92ms]
+(pass) classifyRestriction > classifies public restriction 4 [0.60ms]
+(pass) classifyRestriction > classifies public restriction 5 [3.27ms]
+(pass) classifyRestriction > classifies public restriction 6 [0.93ms]
+(pass) classifyRestriction > classifies public restriction 7 [0.18ms]
+(pass) classifyRestriction > classifies public restriction 8 [4.82ms]
+(pass) classifyRestriction > classifies public restriction 9 [0.64ms]
+(pass) classifyRestriction > classifies public restriction 10 [0.22ms]
+(pass) classifyRestriction > classifies public restriction 11 [0.63ms]
+(pass) classifyRestriction > classifies public restriction 12 [0.29ms]
+(pass) classifyRestriction > normalizes the selected ID and matches it as a literal whole phrase [5.69ms]
+(pass) classifyRestriction > returns null for unrelated errors [5.62ms]
+(pass) runRotation > plain QuotaExceeded advances from A and qualifies only complete passing B [16.06ms]
+(pass) runRotation > plain HTTP 402 advances with unknown quota scope [8.22ms]
+(pass) runRotation > unconfirmed iterator cleanup overrides quota and prevents rotation [1.37ms]
+(pass) runRotation > confirmed iterator cleanup allows quota rotation [3.60ms]
+(pass) runRotation > stops on global quota restriction [1.33ms]
+(pass) runRotation > stops on global free-tier restriction [0.40ms]
+(pass) runRotation > stops on unknown-scope rate limit [5.47ms]
+(pass) runRotation > caps at six unique candidates and eight sequential callbacks [26.87ms]
+(pass) runRotation > enforces the eight-call budget without launching a ninth callback [4.66ms]
+(pass) runRotation > model mode considers only the first distinct candidate [2.56ms]
+(pass) runRotation > empty and expired runs do not invoke callbacks [10.89ms]
+(pass) runRotation > keeps a partial model blocked when the global deadline expires [1.91ms]
+(pass) runRotation > passes a bounded timeout and actively aborts at the global deadline [113.35ms]
+(pass) runRotation > blocks at the global deadline when the request timeout is exactly 45 seconds [45021.14ms]
+(pass) runRotation > never combines partial passes from different models [3.09ms]
+(pass) runRotation > sanitizes callback rejections and ignores late completion [51.79ms]
+(pass) runRotation > returns schema-v2 report fields and sanitized restriction evidence [1.84ms]
+(pass) zen-live-smoke CLI > invalid arguments fail with schema-v2 preflight output without making calls [69.44ms]
+
+tests/openrouter-live-policy.test.ts:
+(pass) OpenRouter live policy > selects eligible text and tool models using the documented price ordering [2.02ms]
+(pass) OpenRouter live policy > uses lexical model ID after equal price dimensions [0.46ms]
+(pass) OpenRouter live policy > ignores malformed, free, incapable, non-text, and non-positive entries [1.03ms]
+(pass) OpenRouter live policy > plan mode reports selection and USD/token plus USD/million pricing without inference [26.36ms]
+(pass) OpenRouter live policy > run mode without a key blocks before catalog or inference callbacks [0.92ms]
+(pass) OpenRouter live policy > catalog failure or no eligible candidate blocks without inference [21.01ms]
+(pass) OpenRouter live policy > runs stream, tool, and cancel sequentially once and reports successful checks [2.74ms]
+(pass) OpenRouter live policy > stops after a failing check and blocks when cancellation cleanup is unconfirmed [19.88ms]
+(pass) OpenRouter live policy > does not start another check after the global deadline expires [29.53ms]
+(pass) OpenRouter live policy > keeps API keys and raw callback errors out of the public report [2.13ms]
+
+ 51 pass
+ 0 fail
+ 148 expect() calls
+Ran 51 tests across 3 files. [45.72s]

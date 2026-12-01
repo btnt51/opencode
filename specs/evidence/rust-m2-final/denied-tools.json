@@ -1,0 +1,81 @@
+{
+  "story": "3-015",
+  "candidate": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+  "observations": [
+    {
+      "requested": "shell",
+      "fixtureArguments": {
+        "command": "touch <isolated-project>/fixture.txt"
+      },
+      "advertised": [
+        "echo"
+      ],
+      "providerRequests": 1,
+      "terminal": {
+        "event": "execution.failed",
+        "sessionID": "deny-shell",
+        "itemID": "deny-shell",
+        "code": "PROVIDER_PROTOCOL",
+        "periodID": "1247154-1"
+      },
+      "history": {
+        "sessionID": "deny-shell",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Safe profile fixture",
+            "itemID": "deny-shell",
+            "seq": 1
+          }
+        ],
+        "inbox": [],
+        "pluginSelection": null,
+        "lastExecution": {
+          "itemID": "deny-shell",
+          "status": "failed",
+          "reason": "PROVIDER_PROTOCOL",
+          "steps": 1
+        }
+      },
+      "sentinelCreated": false
+    },
+    {
+      "requested": "write",
+      "fixtureArguments": {
+        "path": "<isolated-project>/fixture.txt",
+        "content": "fixture"
+      },
+      "advertised": [
+        "echo"
+      ],
+      "providerRequests": 1,
+      "terminal": {
+        "event": "execution.failed",
+        "sessionID": "deny-write",
+        "itemID": "deny-write",
+        "code": "PROVIDER_PROTOCOL",
+        "periodID": "1247154-2"
+      },
+      "history": {
+        "sessionID": "deny-write",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Safe profile fixture",
+            "itemID": "deny-write",
+            "seq": 1
+          }
+        ],
+        "inbox": [],
+        "pluginSelection": null,
+        "lastExecution": {
+          "itemID": "deny-write",
+          "status": "failed",
+          "reason": "PROVIDER_PROTOCOL",
+          "steps": 1
+        }
+      },
+      "sentinelCreated": false
+    }
+  ]
+}
