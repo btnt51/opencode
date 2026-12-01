@@ -786,6 +786,8 @@ class M2ALifecycleTests(unittest.TestCase):
         restarted.ready()
         history = restarted.request({"id": 4, "op": "session.history", "sessionID": "s"})["result"]
         self.assertEqual(history["inbox"], [{"itemID": "pending", "text": "first"}])
+        self.assertFalse(any(message["role"] == "user" and message["itemID"] == "pending" for message in history["messages"]))
+        self.assertFalse(restarted.request({"id": 6, "op": "session.execution.isActive", "sessionID": "s"})["result"])
         self.assertEqual(self.provider.requests, [])
         restarted.request({"id": 5, "op": "session.resume", "sessionID": "s"})
         while True:
@@ -793,6 +795,8 @@ class M2ALifecycleTests(unittest.TestCase):
             if row.get("event") == "execution.period.settled":
                 break
         self.assertEqual(len(self.provider.requests), 1)
+        provider_request = self.provider.requests[0][2]
+        self.assertEqual([message["content"] for message in provider_request["messages"] if message.get("role") == "user"], ["first"])
 
     def test_restart_marks_inflight_interrupted_without_replay(self):
         self.provider.delay = 5

@@ -409,8 +409,11 @@ class M2BHTTPTests(unittest.TestCase):
         status, _, retried = self.server.request(payload={"id": "retry", "op": "session.prompt", "sessionID": "s", "itemID": "i", "text": None, "resume": "ignored"})
         self.assertEqual(status, 200)
         self.assertTrue(retried["ok"])
+        history = self.server.command_request("session.history", sessionID="s")[2]["result"]
+        self.assertEqual(history["inbox"], [{"itemID": "i", "text": "first"}])
         self.server.command_request("session.resume", sessionID="s")
-        self.assertTrue(self.server.provider.requests.get(timeout=5)["messages"])
+        provider_request = self.server.provider.requests.get(timeout=5)
+        self.assertEqual([message["content"] for message in provider_request["messages"] if message.get("role") == "user"], ["first"])
 
     def test_same_transport_id_requests_are_independent(self):
         for session in ("left", "right"):

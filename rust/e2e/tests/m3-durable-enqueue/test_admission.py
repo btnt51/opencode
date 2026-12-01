@@ -238,6 +238,9 @@ class DurableEnqueueTests(unittest.TestCase):
         entry = next(item for item in inbox_response["data"] if item["id"] == item_id)
         self.assertEqual(entry["payload"]["text"], "pending durable text")
         self.assertEqual(entry["delivery"], "steer")
+        message_status, message_response = app.call("GET", f"/api/session/{session_id}/message")
+        self.assertEqual(message_status, 200)
+        self.assertFalse(any(item["id"] == item_id for item in message_response["data"]))
         self.assertEqual(app.provider.requests, [])
 
         root = app.root
