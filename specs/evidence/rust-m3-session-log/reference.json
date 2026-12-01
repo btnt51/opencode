@@ -1,0 +1,36 @@
+{
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "version": "2.3.2",
+  "source": "packages/core/test/bus.test.ts — log with follow emits events committed during replay after the synced marker",
+  "reason": "Historical real cursor/follow/reconnect receipts establish network behavior. They explicitly do not establish scheduling a commit while an existing replay read is held. Pinned Core test holds that read, commits another event, then releases it.",
+  "reference_observation": {
+    "sequences": [
+      0,
+      {
+        "type": "log.synced",
+        "seq": 0
+      },
+      1
+    ],
+    "tests_passed": 1,
+    "filtered": 53,
+    "duration_seconds": 5.09,
+    "log": "pinned-follow-boundary.log.gz",
+    "sha256": "655afc0a1adc208ce20d783ef352febc47d5cd69fd52aea7d3529298138ecd48"
+  },
+  "prior": [
+    {
+      "path": "specs/rust-m0r1-sse-cursor-qualification.json",
+      "sha256": "e06c76b090ab703cf1c178d63bafa3be4d550235cea79cdb9a63c0117fe55874"
+    },
+    {
+      "path": "specs/rust-m0r2-sse-live-qualification.json",
+      "sha256": "916780d7424d09080c77fe28b420865094b2ee1a926656256efb3caffd5219ef"
+    },
+    {
+      "path": "specs/rust-m0r4-sse-reconnect-qualification.json",
+      "sha256": "be4cf83bf79372cad5fb47a500c4351e9964d49d508753a96c77aa644603927a"
+    }
+  ],
+  "domain": "Persistence-enabled Original, decoded SSE and controlled Bus scheduling are separate observations. Rust black-box concurrency compares streams across a public boundary; it cannot tell when a buffered frame was constructed."
+}

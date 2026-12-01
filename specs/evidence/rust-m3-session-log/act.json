@@ -1,0 +1,61 @@
+{
+  "story": "4-049",
+  "task": "M3.19.r03",
+  "accepted": true,
+  "attempt": 5,
+  "platform": "Linux ARM64",
+  "candidate": "67bcf1598e1e1447f2ab1bd4f11299510f7387cf",
+  "binary_sha256": "45ffdeb567bdbbfe6c9ca09540250f6329d9032829b35fb362ad2a46aa6dec20",
+  "build": "specs/evidence/rust-m3-session-log/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-session-log/reference.json",
+    "sha256": "af816d91d4a41eed0ff52113de6d0a3df8b000486a1c58e31ef4c8403deeb57b"
+  },
+  "review": "CLEAR RL-R01–05. One captured marker, exclusive replay, ordered live suffix including events committed across consumer boundary, cold reconnect, unchanged Promise SDK and real Delivered. Six final public cases passed. Disconnect and failed-start resources bounded. Volatile subscriptions passed retained checks.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-session-log/049-r5-public.log.gz",
+      "sha256": "8dc2e0d572ba7009fd4ea201425a4b968fb9c0173ac8a238b14911d571f62fb4"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-log/049-r4-cargo.log.gz",
+      "sha256": "2215fc217368980418db11b8ac431398bbb3af60728ddf5a31a4cc5510696d30"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-log/049-projection.log.gz",
+      "sha256": "bcb07db6e708467a8a84fadafcde1dae0baa89db9a3804fd7a35d095c77cb528"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-log/049-volatile.log.gz",
+      "sha256": "78e57fcfff264cc5056cca5ddaca80b0404327f00575bb6c95f4c2006ae754a9"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-log/r5-receipts.jsonl.gz",
+      "sha256": "a82df1303ce31564c729d68b8d39c745a3169cb5d3919e55d0a279da9e85d714"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-log/r4-release.log.gz",
+      "sha256": "aa3e579e8987bdb90de30c5c2579d2f655a8e63b9ba087aa122b5311a90b84b6"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-log/bun.log.gz",
+      "sha256": "7700bba3114f72256102960e360706cf59b7f336f0bfe0f1cbab2c0f034aca62"
+    }
+  ],
+  "verification": {
+    "public_cases": 6,
+    "elapsed_seconds": 127.493,
+    "retained_volatile": 4,
+    "retained_projection": 2,
+    "rust_tests": 38,
+    "canonical_tasks": 35,
+    "reference_boundary_tests": 1,
+    "cancel_readmission_pairs": 40,
+    "large_payload_approx_kib": 340,
+    "wire_receipt_rows": 207,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets": "PASS"
+  },
+  "scope": "Linux ARM64 durable Session facts only. Client-consumption boundary exercised over actual HTTP/SDK; exact producer-side held-read scheduling observed by the separate pinned Core test. No network replay-import, model execution or changes to volatile SSE."
+}

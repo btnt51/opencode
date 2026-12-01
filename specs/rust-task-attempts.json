@@ -18837,12 +18837,60 @@
     "M3.19.r03": {
       "budget_id": "M3.19.r03",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 5,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "New Rust durable Session log endpoint. Native M2C and TUI MVP only published volatile events, without saved Session-log suffix/follow. Previous M0.39.r01/r02/r04 were reference-only: M0.39.r02 runtime-binding used Bun with pinned Original packages/server. No native session log route or prior Rust replay/reconnect cycle found. M3.19.r02 must be accepted first.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T22:44:21.422370+00:00",
+          "status": "unsuccessful",
+          "scope": "Implement actual pinned durable Session log HTTP/SSE contract, exclusive cursor, fixed replay watermark and ordered follow/reconnect over accepted stored events. Prove real unchanged client, cold reopen, same-session only, cleanup and no wake, retain volatile stream contract.",
+          "ended_at": "2026-12-01T22:45:21.187727+00:00",
+          "reason": "Test writer requested fresh context before writing after an operational message mentioned a separate research witness. No tester edits or runtime failure. Start a clean tester with just the public contract and permitted test commands. Frozen Original targeted replay test passed."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T22:45:21.187727+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T22:49:38.059377+00:00",
+          "reason": "Frozen test set exercises raw HTTP only, without the required unchanged Promise client or a verified actual Delivered event. Follow admission began only after consuming the marker, leaving the public concurrency boundary unexercised. Restore explicit tester brief RL-R01/RL-R04 coverage before running."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T22:50:13.211663+00:00",
+          "status": "unsuccessful",
+          "scope": "Complete required SDK and durable Delivered witnesses plus public client-consumption boundary before synced, retain authenticated raw HTTP tests, bounded close/reconnect and final review.",
+          "ended_at": "2026-12-01T22:56:53.738291+00:00",
+          "reason": "Focused cargo check failed E0063: the new HTTP LogRead initializer omitted fragment and offset. Preserve the returned first fragment/watermark and validate complete initial/follow reads through the normal stream."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T22:56:53.738291+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T23:01:02.156749+00:00",
+          "reason": "Independent review found a bounded-cleanup gap: new test fixture registers cleanup only after TUI.App constructor succeeds; failed startup may leave child/provider/profile. Product logic otherwise clear RL-R01–05. Fix fixture ownership without editing shared helper and qualify runtime."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T23:01:27.542443+00:00",
+          "status": "accepted",
+          "scope": "Analyst confirmed test-only bounded failed-start cleanup. Track temporary resources before App startup and child before readiness, preserve original error, run final six public SDK/SSE cases and existing volatile/Session lane tests on same product.",
+          "ended_at": "2026-12-01T23:06:22.696232+00:00",
+          "check_result": "PASS",
+          "outcome": "Actual unchanged client and raw SSE agree on full facts, exclusive cursor, captured marker, live suffix and cold reconnect. Eighty facts across repeated generations plus large Unicode payload read intact. Six public cases and six retained tests passed.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-session-log/act.json",
+              "sha256": "287b0591987da0ea5abcbde9214417051f7da768cc6585cb3b3cd7fdf67d227d"
+            }
+          ]
+        }
+      ]
     },
     "M3.19.r04": {
       "budget_id": "M3.19.r04",
@@ -18855,5 +18903,5 @@
       "attempts": []
     }
   },
-  "updated_at": "2026-12-01T22:44:00.141508+00:00"
+  "updated_at": "2026-12-01T23:06:22.696232+00:00"
 }

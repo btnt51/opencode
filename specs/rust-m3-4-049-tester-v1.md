@@ -8,3 +8,5 @@
 4. RL-R05. Unknown Session — 404; negative/fractional cursor — 400. Чтение/закрытие/повторное подключение не вызывает модель и не добавляет durable events. Сохранить volatile SSE checks.
 
 Пути rust/e2e/tests/m3-session-log/, запуск unittest из worktree rust/. Временные профили, controlled loopback provider, bounded stream cancellation/cleanup. Не требуется автоматический reconnect SDK, непрерывные seq или весь Original event inventory.
+
+Операционное уточнение. Проверить и raw HTTP, и настоящий unchanged client.experimental.session.log(input, requestOptions?) через OPENCODE_M3_CLIENT_ENTRY. Для отдельной User delivery подтвердить actual Delivered.data {sessionID,inboxID}, после idle проверить exclusive suffix cold read. Для concurrent проверки приостановить потребление после первого replay frame, до чтения marker выполнить отдельную admission и затем сравнить полную полученную последовательность с finite log. Этот barrier относится к чтению клиентом, не к внутреннему планированию сервера.
