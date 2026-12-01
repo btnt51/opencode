@@ -389,6 +389,7 @@ fn reconcile_history(
     native: &Value,
     projected: &[Value],
     admissions: &[Value],
+    authoritative: &[Value],
     session: &Value,
 ) -> Result<Vec<Value>, ()> {
     let messages = native["messages"].as_array().ok_or(())?;
@@ -436,9 +437,11 @@ fn reconcile_history(
                     .ok_or(())?;
                 let text = message["content"].as_str().ok_or(())?;
                 let existing = projected.iter().find(|value| value["id"] == id);
-                let admission = admissions.iter().find(|value| value["id"] == id);
+                let current = authoritative.iter().find(|value| value["id"] == id);
+                let admission =
+                    current.or_else(|| admissions.iter().find(|value| value["id"] == id));
                 if existing.is_some_and(|value| value["type"] != "user")
-                    || admission.is_none() && existing.is_some_and(|value| value["text"] != text)
+                    || current.is_none() && existing.is_some_and(|value| value["text"] != text)
                 {
                     return Err(());
                 }
@@ -449,12 +452,15 @@ fn reconcile_history(
                 }) {
                     return Err(());
                 }
-                // A failed sidecar write may retain the prior generation of a
-                // released ID. The current native admission supplies its identity.
-                let created = admission
+                // Current durable admissions supersede stale generations after
+                // readmission. Legacy profiles retain the original HR precedence.
+                let created = current
                     .and_then(|value| preserved_time(&value["time"]["created"]))
                     .or_else(|| {
                         existing.and_then(|value| preserved_time(&value["time"]["created"]))
+                    })
+                    .or_else(|| {
+                        admission.and_then(|value| preserved_time(&value["time"]["created"]))
                     })
                     .or_else(|| {
                         assistants
@@ -1097,10 +1103,11 @@ async fn session_route(
                     .map(|admissions| (messages, admissions))
                 })
             };
-            let (messages, mut admissions) = match snapshot {
+            let (messages, admissions) = match snapshot {
                 Ok(snapshot) => snapshot,
                 Err(()) => return failure(503, "History unavailable"),
             };
+            let mut authoritative = Vec::new();
             for message in native["messages"]
                 .as_array()
                 .into_iter()
@@ -1110,16 +1117,19 @@ async fn session_route(
                 let Some(id) = message["itemID"].as_str() else {
                     continue;
                 };
-                match admission(state, api, sid, id).await {
-                    Ok(Some(item)) => {
-                        admissions.retain(|stored| stored["id"] != id);
-                        admissions.push(item);
-                    }
-                    Ok(None) => {}
+                match rpc(
+                    state,
+                    json!({"op":"session.admission.get","sessionID":sid,
+                    "itemID":id,"history":true}),
+                )
+                .await
+                {
+                    Ok(event) if !event.is_null() => authoritative.push(admission_value(&event)),
+                    Ok(_) => {}
                     Err(status) => return failure(status, "History unavailable"),
                 }
             }
-            let data = reconcile_history(&native, &messages, &admissions, &session);
+            let data = reconcile_history(&native, &messages, &admissions, &authoritative, &session);
             let Ok(mut data) = data else {
                 return failure(503, "History unavailable");
             };

@@ -70,7 +70,12 @@ fn inbox_sequence(db: &Connection, session: &str, minimum: u64) -> Result<u64> {
 }
 // Legacy profiles retained the native item but not the original admission
 // timestamp/delivery. Persist recovery metadata once, without inventing an event.
-fn stored_admission(db: &Connection, session: &str, item: &str) -> Result<Value> {
+fn stored_admission(
+    db: &Connection,
+    session: &str,
+    item: &str,
+    recover_legacy: bool,
+) -> Result<Value> {
     if v2_cancelled(db, item)? {
         return Ok(Value::Null);
     }
@@ -107,6 +112,11 @@ fn stored_admission(db: &Connection, session: &str, item: &str) -> Result<Value>
     };
     if owner != session {
         return Err("CONFLICT");
+    }
+    // Historical transcript reads must not turn a recovery timestamp into a
+    // purported original admission or write reconstructed metadata on GET.
+    if !recover_legacy {
+        return Ok(Value::Null);
     }
     let raw = db
         .query_row(
@@ -858,6 +868,7 @@ impl Engine {
                 &self.adapter.db.lock().unwrap(),
                 s,
                 r["itemID"].as_str().unwrap(),
+                r["history"] != true,
             )
             .map(Some);
         }
@@ -1073,7 +1084,8 @@ impl Engine {
                     return Err("CONFLICT");
                 }
                 if admission {
-                    return stored_admission(&self.adapter.db.lock().unwrap(), s, item).map(Some);
+                    return stored_admission(&self.adapter.db.lock().unwrap(), s, item, true)
+                        .map(Some);
                 }
                 return Ok(Some(json!({"sessionID":s,"itemID":item})));
             }
@@ -1219,7 +1231,7 @@ impl Engine {
             let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
             // Retain a legacy item's recoverable payload before its ID can be
             // reused, even when this profile predates admission_events.
-            stored_admission(&transaction, s, item)?;
+            stored_admission(&transaction, s, item, true)?;
             let seq = inbox_sequence(&transaction, s, r["cancelSeq"].as_u64().unwrap_or(0))?;
             let event_id: String = transaction
                 .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
