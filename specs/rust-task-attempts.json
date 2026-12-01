@@ -17707,8 +17707,8 @@
     "M3.01.r01": {
       "budget_id": "M3.01.r01",
       "limit": 14,
-      "attempts_used": 3,
-      "active_attempt": 3,
+      "attempts_used": 7,
+      "active_attempt": 7,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "V2 prompt публиковал SSE до wake. Прежняя квалификация TUI смешивает исправления запуска, хранения, SSE и терминала; для проверки долговременного события счёт по циклам не установлен.",
@@ -17737,6 +17737,53 @@
         {
           "number": 3,
           "started_at": "2026-12-01T17:22:15.633591+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T17:27:25.023542+00:00",
+          "reason": "Strict Clippy: collapsible_if, tui_api.rs (post-commit wake diagnostics); fmt and cargo check passed."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-01T17:29:47.180248+00:00",
+          "scope": "DA-R01–04. Повторный разбор аналитика: bounded lookup, горячий путь дельт, граница внутреннего транспорта, диагностика advisory wake и strict Clippy. Контракт подтверждён без изменений.",
+          "ended_at": "2026-12-01T17:37:47.142395+00:00",
+          "reason": "Независимое ревью DA-R04: существующий v1 item без записи нового события и без проекции даёт STORAGE_FAILED на V2 retry, что может завершить engine. Требуются совместимое восстановление и публичный тест старого профиля.",
+          "candidate": "07cfe4c2c584c92723d684376a5ff7f714bbca3d",
+          "binary_sha256": "b748704ed01f188aa52b081db4e9fa170884208b6f3d06a0c4d6d6f0dc7253cc",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-durable-enqueue/attempt4-public.log",
+              "sha256": "d3723f931360d74377dc254a1dfc4c0b30601304606d4ecac518fd3164684089"
+            }
+          ],
+          "check_result": "8/8 публичных тестов и 36/36 Rust; bun run check 35/35; ревью запросило исправление совместимости v1."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T17:37:47.142395+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T17:46:58.245718+00:00",
+          "reason": "Legacy pre-upgrade V2 assertion and User.content assertion disagree with the public contracts.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-durable-enqueue/attempt5-results.json",
+              "sha256": "ba4111d192c8111202e90a0abf63ce6295273b4f8033b9e5fb5185817d015130"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-01T17:47:48.861560+00:00",
+          "scope": "DA-R04: по повторной сверке аналитика исправить только ожидания legacy-before и User.text в тестах, сохранить текущий проверяемый бинарник.",
+          "ended_at": "2026-12-01T17:56:09.960447+00:00",
+          "reason": "Все 10 DA public tests прошли, affected review CLEAR. Проверка неизменённого TUI MVP: 3 PASS, test_launcher_help_and_demo_with_real_pty не увидел ответ в viewport. Требуется воспроизвести на том же клиенте с сохранением экрана и сопоставимым базовым бинарником."
+        },
+        {
+          "number": 7,
+          "started_at": "2026-12-01T17:56:09.960447+00:00",
           "status": "in_progress",
           "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки."
         }
@@ -17810,5 +17857,5 @@
       }
     }
   },
-  "updated_at": "2026-12-01T17:22:15.633591+00:00"
+  "updated_at": "2026-12-01T17:56:09.960447+00:00"
 }
