@@ -868,6 +868,13 @@ async fn route_api(
             "/api/experimental/migration/v1" => Some(json!({"status":"completed"})),
             "/api/project" | "/api/config" => Some(json!([])),
             "/api/vcs" => Some(json!({"location":location,"data":{"branch":{}}})),
+            "/api/reference" => {
+                let data = match rpc(state, json!({"op":"reference.list"})).await {
+                    Ok(data) => data,
+                    Err(status) => return failure(status, "Reference registry unavailable"),
+                };
+                Some(json!({"location":location,"data":data}))
+            }
             "/api/model" => Some(json!({"location":location,"data":[api.model_info()]})),
             "/api/model/default" => Some(json!({"location":location,"data":api.model_info()})),
             "/api/agent" => Some(
@@ -884,7 +891,6 @@ async fn route_api(
             | "/api/command"
             | "/api/integration"
             | "/api/mcp"
-            | "/api/reference"
             | "/api/skill"
             | "/api/shell"
             | "/api/websearch/provider" => Some(json!({"location":location,"data":[]})),

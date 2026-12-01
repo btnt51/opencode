@@ -738,6 +738,7 @@ impl Driver for Native {
                     &self.session,
                     profile,
                     &skills,
+                    self.c.references.as_ref().map_err(|error| *error)?,
                 )?;
             }
             let mut messages =

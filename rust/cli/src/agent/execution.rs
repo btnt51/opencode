@@ -388,7 +388,13 @@ impl Adapter {
                 );
                 if recovered.is_none() {
                     if let Some(profile) = &self.c.instructions {
-                        instructions::observe(&db, s, profile, &skills)?;
+                        instructions::observe(
+                            &db,
+                            s,
+                            profile,
+                            &skills,
+                            self.c.references.as_ref().map_err(|error| *error)?,
+                        )?;
                     }
                     if !batch.is_empty() {
                         if let Some(o) = &mut e.observer {
@@ -750,6 +756,9 @@ impl Engine {
         // The adapter capability comes from the private transport envelope,
         // never from public JSONL or HTTP request fields.
         let admission = adapter && r["admission"] == true;
+        if op == "reference.list" {
+            return self.adapter.c.references.clone().map(Some);
+        }
         if op == "form.list" || op.starts_with("session.form.") {
             match form::control(
                 &self.adapter.c.forms,

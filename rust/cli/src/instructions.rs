@@ -492,6 +492,7 @@ pub(super) fn observe(
     session: &str,
     profile: &Profile,
     skills: &Value,
+    references: &Value,
 ) -> Result<()> {
     let previous = state(db, session)?;
     let tmp = std::env::temp_dir().join("opencode");
@@ -513,7 +514,15 @@ pub(super) fn observe(
         .iter().filter(|skill| skill["description"].is_string() && skill["autoinvoke"] != false)
         .map(|skill| json!({"id":skill["id"],"name":skill["name"],"description":skill["description"]}))
         .collect::<Vec<_>>();
+    let described = references.as_array().ok_or("INSTRUCTIONS_UNAVAILABLE")?.iter()
+        .filter(|reference| reference.get("description").is_some())
+        .map(|reference| json!({"name":reference["name"],"path":reference["path"],"description":reference["description"]}))
+        .collect::<Vec<_>>();
     let mut sources = vec![
+        (
+            "core/reference-guidance".into(),
+            Json::from_value(&json!(described)),
+        ),
         (
             "core/skill-guidance".into(),
             Json::from_value(&json!(available)),
@@ -535,7 +544,7 @@ pub(super) fn observe(
             .map(|(key, value)| (format!("api/{key}"), value)),
     );
     sources.retain(|(key, value)| {
-        key != "core/skill-guidance"
+        !["core/skill-guidance", "core/reference-guidance"].contains(&key.as_str())
             || value
                 .value()
                 .ok()
@@ -654,11 +663,12 @@ pub(super) fn baseline(db: &Connection, session: &str) -> Result<Option<Json>> {
 fn order(key: &str) -> (u8, &str) {
     (
         match key {
-            "core/skill-guidance" => 0,
-            "core/instructions" => 1,
-            "core/date" => 2,
-            "core/environment" => 3,
-            _ => 4,
+            "core/reference-guidance" => 0,
+            "core/skill-guidance" => 1,
+            "core/instructions" => 2,
+            "core/date" => 3,
+            "core/environment" => 4,
+            _ => 5,
         },
         key,
     )
@@ -682,6 +692,7 @@ fn join(blocks: Vec<Vec<u16>>) -> Vec<u16> {
 }
 fn render_initial(key: &str, value: &Json) -> Result<Vec<u16>> {
     Ok(match key {
+        "core/reference-guidance" => text(&reference_guidance(value)?),
         "core/skill-guidance" => text(&guidance(value)?),
         "core/environment" => text(&format!(
             "Here is some useful information about the environment you are running in:\n{}",
@@ -770,5 +781,25 @@ fn guidance(value: &Json) -> Result<String> {
         }
         lines.push("</available_skills>".to_owned());
     }
+    Ok(lines.join("\n"))
+}
+
+fn reference_guidance(value: &Json) -> Result<String> {
+    let value = value.value()?;
+    let mut references = value
+        .as_array()
+        .ok_or("STORAGE_FAILED")?
+        .iter()
+        .collect::<Vec<_>>();
+    references.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
+    let mut lines = vec![
+        "Project references provide additional directories that can be accessed when relevant."
+            .to_owned(),
+        "<available_references>".to_owned(),
+    ];
+    for reference in references {
+        lines.push(format!("  <reference>\n    <name>{}</name>\n    <path>{}</path>\n    <description>{}</description>\n  </reference>", reference["name"].as_str().ok_or("STORAGE_FAILED")?, reference["path"].as_str().ok_or("STORAGE_FAILED")?, reference["description"].as_str().ok_or("STORAGE_FAILED")?));
+    }
+    lines.push("</available_references>".to_owned());
     Ok(lines.join("\n"))
 }

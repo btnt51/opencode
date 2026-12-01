@@ -16,7 +16,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
 
-type Result<T> = std::result::Result<T, &'static str>;
+pub(super) type Result<T> = std::result::Result<T, &'static str>;
 struct Config {
     db: String,
     directory: String,
@@ -39,6 +39,7 @@ struct Config {
     logical: bool,
     plugins: Value,
     instructions: Option<instructions::Profile>,
+    references: Result<Value>,
 }
 fn validate_selection(value: &Value) -> Result<Value> {
     if !value.is_object()
@@ -272,6 +273,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         }
         _ => return Err("INVALID_ARGUMENTS"),
     };
+    let references = super::reference::load(&directory);
     Ok(Config {
         db: required("--db")?.into(),
         directory,
@@ -294,6 +296,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         logical,
         plugins,
         instructions,
+        references,
     })
 }
 pub(super) fn validate(args: &[OsString]) -> bool {
