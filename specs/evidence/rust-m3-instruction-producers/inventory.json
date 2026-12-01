@@ -1,0 +1,125 @@
+{
+  "target": {
+    "release": "2.3.2",
+    "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "platform": "Linux ARM64",
+    "profile": "native logical --instructions v2; selected initial cases only"
+  },
+  "authority": {
+    "source": "packages/core/src/session/context.ts",
+    "method": "SessionContext.select / Instructions.combine",
+    "historicalObserved": "specs/rust-m0r8-instruction-reconciliation-qualification.json",
+    "decomposition": "specs/rust-atomic-plan-m0-m4.md, per inventory cases"
+  },
+  "families": [
+    {
+      "inventoryID": "codemode",
+      "taskID": "M3.12.r03.codemode.initial",
+      "caseID": "initial",
+      "sourceDomain": [
+        "core/codemode"
+      ],
+      "publicSetupAndObservable": "positive catalog of reachable Code Mode tools",
+      "status": "blocked-dependency",
+      "dependency": "M5.20 Code Mode execution/permissions",
+      "budget_id": "M3.12.r03.codemode.initial",
+      "gap": "Tool.snapshot binds the catalog to the actual execute tool. Current SDK echo is codemode:false; the native Session has no supported Code Mode executor/permissions for the catalog. A merely inserted description or empty catalog is insufficient.",
+      "attempts_used": 0
+    },
+    {
+      "inventoryID": "mcp-guidance",
+      "taskID": "M3.12.r03.mcp-guidance.initial",
+      "caseID": "initial",
+      "sourceDomain": [
+        "core/mcp-guidance"
+      ],
+      "publicSetupAndObservable": "instructions of a real enabled server with at least one visible and callable MCP tool",
+      "status": "blocked-dependency",
+      "dependency": "Scoped direct MCP ingress/dispatch, result/error and cleanup, M4.10 and M5.15/M5.16",
+      "budget_id": "M3.12.r03.mcp-guidance.initial",
+      "gap": "McpInstructions filters server instructions by tools visible under permissions. Native Session has no permission-aware direct MCP tool dispatcher; initialize/list alone would promise inaccessible tools.",
+      "attempts_used": 0
+    },
+    {
+      "inventoryID": "reference-guidance",
+      "taskID": "M3.12.r03.reference-guidance.initial",
+      "caseID": "initial",
+      "sourceDomain": [
+        "core/reference-guidance"
+      ],
+      "publicSetupAndObservable": "project opencode.json with described local docs → unchanged reference.list → initial primary",
+      "status": "qualified",
+      "dependency": "M3.12.r01",
+      "budget_id": "M3.12.r03.reference-guidance.initial",
+      "gap": "No native config-to-reference registry/renderer prior to this leaf. A local path needs no Git clone or network.",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m3-reference-guidance/act.json",
+      "candidate": "59c75427b5567cf617132f0c0a6166bac6a54ceb"
+    },
+    {
+      "inventoryID": "skill-guidance",
+      "taskID": "M3.12.r03.skill-guidance.initial",
+      "caseID": "initial",
+      "sourceDomain": [
+        "core/skill-guidance"
+      ],
+      "publicSetupAndObservable": "selected builtin opencode and report via actual SDK skill registry → initial XML",
+      "status": "qualified",
+      "dependency": "M3.12.r01",
+      "budget_id": "M3.12.r01",
+      "referenceObservation": "specs/evidence/rust-m3-instruction-assembly/reference.json",
+      "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
+      "nativeCase": "NativeInstructionAssembly.test_combined_primary_request_and_legacy_upgrade",
+      "attempts_used": 6
+    },
+    {
+      "inventoryID": "discovery",
+      "taskID": "M3.12.r03.discovery.initial",
+      "caseID": "initial",
+      "sourceDomain": [
+        "core/instructions"
+      ],
+      "publicSetupAndObservable": "project AGENTS.md marker ASSEMBLY-DISCOVERY-A → initial primary",
+      "status": "qualified",
+      "dependency": "M3.12.r01",
+      "budget_id": "M3.12.r01",
+      "referenceObservation": "specs/evidence/rust-m3-instruction-assembly/reference.json",
+      "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
+      "nativeCase": "NativeInstructionAssembly.test_combined_primary_request_and_legacy_upgrade",
+      "attempts_used": 6
+    },
+    {
+      "inventoryID": "builtins",
+      "taskID": "M3.12.r03.builtins.initial",
+      "caseID": "initial",
+      "sourceDomain": [
+        "core/date",
+        "core/environment"
+      ],
+      "publicSetupAndObservable": "current date and execution directory → initial system text",
+      "status": "qualified",
+      "dependency": "M3.12.r01",
+      "budget_id": "M3.12.r01",
+      "referenceObservation": "specs/evidence/rust-m3-instruction-assembly/reference.json",
+      "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
+      "nativeCase": "NativeInstructionAssembly.test_combined_primary_request_and_legacy_upgrade",
+      "attempts_used": 6
+    },
+    {
+      "inventoryID": "entries",
+      "taskID": "M3.12.r03.entries.initial",
+      "caseID": "initial",
+      "sourceDomain": [
+        "api/<key>"
+      ],
+      "publicSetupAndObservable": "project Session entry test=A → <context key=\"test\"> in initial primary",
+      "status": "qualified",
+      "dependency": "M3.12.r01",
+      "budget_id": "M3.12.r01",
+      "referenceObservation": "specs/evidence/rust-m3-instruction-assembly/reference.json",
+      "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
+      "nativeCase": "NativeInstructionAssembly.test_combined_primary_request_and_legacy_upgrade",
+      "attempts_used": 6
+    }
+  ]
+}

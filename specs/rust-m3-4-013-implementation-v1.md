@@ -1,0 +1,9 @@
+# 4-013 / M3.12.r03, карта источников Instructions, v1.0
+
+PI-R01 замкнутые семейства SessionContext.select на ec718a9f9e (2.3.2 Linux ARM64). PI-R02 на каждое семейство конкретный public leaf/case, источник и фактическое наблюдение либо пробел. PI-R03 отличать подготовку и реализацию от qualification. PI-R04 принимать общий r03 после всех обязательных leaves согласованной карты.
+
+Семь семейств: codemode (core/codemode), mcp-guidance (core/mcp-guidance), reference-guidance (core/reference-guidance), skill-guidance (core/skill-guidance), discovery (core/instructions), builtins (core/date, core/environment), entries (открытый api/<key>). Динамические имена и значения — данные, дополнительные семьи не создаются. Plugin contributions приходят через registries/discovery, synthetic history отдельно от Instructions.combine. M0.46.r01/r08 наблюдали конкретные четыре категории. 4-004 проверяет выбранные skills/discovery/builtins/entry; проверить привязку версий и case для каждого. Для остальных трёх требуются действительные public producer ingress и primary-request witness. Отсутствие выключенного источника не доказывает его работоспособность.
+
+По разделу «Строки, содержащие per/каждый» specs/rust-atomic-plan-m0-m4.md разворачивать M3.12.r03.<inventory-id>.<case-id>. Исходный leaf .initial может покрывать несколько фиксированных builtin keys. Карта содержит релиз, revision, профиль, вход, ожидаемое присутствие/отсутствие, К/Н reference, candidate evidence, status, gap и зависимости. Если источник недоступен, назвать конкретный owning prerequisite. Семейства не исключать, фактическую область наблюдения сохранять.
+
+Отдельные реализации требуют своих парных брифов, частично работающие пути сохраняют историю. Подготовка карты не принимает r03 и не обнуляет счётчики. Финальный порядок всех групп — M3.12.r04.

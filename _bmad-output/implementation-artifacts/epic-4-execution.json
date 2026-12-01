@@ -132,7 +132,71 @@
       "legacy_task_id": "M3.12.r03",
       "title": "One public producer leaf per M0 NI07 inventory, preserving observed domain.",
       "dependencies": "M3.12.r01",
-      "status": "planned"
+      "status": "blocked-dependency",
+      "inventory": "specs/evidence/rust-m3-instruction-producers/inventory.json",
+      "children": [
+        {
+          "taskID": "M3.12.r03.codemode.initial",
+          "status": "blocked-dependency",
+          "dependency": "M5.20 Code Mode execution/permissions",
+          "budget_id": "M3.12.r03.codemode.initial",
+          "attempts_used": 0
+        },
+        {
+          "taskID": "M3.12.r03.mcp-guidance.initial",
+          "status": "blocked-dependency",
+          "dependency": "Scoped direct MCP ingress/dispatch, result/error and cleanup, M4.10 and M5.15/M5.16",
+          "budget_id": "M3.12.r03.mcp-guidance.initial",
+          "attempts_used": 0
+        },
+        {
+          "taskID": "M3.12.r03.reference-guidance.initial",
+          "status": "qualified",
+          "dependency": "M3.12.r01",
+          "budget_id": "M3.12.r03.reference-guidance.initial",
+          "attempts_used": 5,
+          "qualification": "specs/evidence/rust-m3-reference-guidance/act.json",
+          "candidate": "59c75427b5567cf617132f0c0a6166bac6a54ceb"
+        },
+        {
+          "taskID": "M3.12.r03.skill-guidance.initial",
+          "status": "qualified",
+          "dependency": "M3.12.r01",
+          "budget_id": "M3.12.r01",
+          "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
+          "attempts_used": 6
+        },
+        {
+          "taskID": "M3.12.r03.discovery.initial",
+          "status": "qualified",
+          "dependency": "M3.12.r01",
+          "budget_id": "M3.12.r01",
+          "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
+          "attempts_used": 6
+        },
+        {
+          "taskID": "M3.12.r03.builtins.initial",
+          "status": "qualified",
+          "dependency": "M3.12.r01",
+          "budget_id": "M3.12.r01",
+          "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
+          "attempts_used": 6
+        },
+        {
+          "taskID": "M3.12.r03.entries.initial",
+          "status": "qualified",
+          "dependency": "M3.12.r01",
+          "budget_id": "M3.12.r01",
+          "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
+          "attempts_used": 6
+        }
+      ],
+      "qualified_children": 5,
+      "total_children": 7,
+      "blocking_children": [
+        "M3.12.r03.codemode.initial",
+        "M3.12.r03.mcp-guidance.initial"
+      ]
     },
     {
       "id": "4-014",
@@ -413,7 +477,9 @@
       "legacy_task_id": "M3.18.r03",
       "title": "Restart recovers job and Session relation.",
       "dependencies": "M3.18.r01–M3.18.r02",
-      "status": "planned"
+      "status": "planned",
+      "budget_id": "M3.18.r03",
+      "attempts_used": 0
     },
     {
       "id": "4-049",
@@ -476,7 +542,9 @@
       "legacy_task_id": "M3.20.r05",
       "title": "Crash during safe tool and job.",
       "dependencies": "M3.18",
-      "status": "planned"
+      "status": "planned",
+      "budget_id": "M3.20.r05",
+      "attempts_used": 0
     },
     {
       "id": "4-058",

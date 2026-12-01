@@ -1,0 +1,9 @@
+# 4-048 / M3.18.r03 — восстановление уведомления владельца Job, v1.1
+
+Область — собственное уведомление конечного фонового callback для существующей idle Session. 4-020 и 4-037 приняты. Общая матрица произвольных Synthetic ID остаётся в 4-024. Original M0.48.r06 и pinned session/execution/restart.ts задают семантику уведомлений.
+
+- JR-R01. После действительной смерти owner новый процесс сохраняет ранее зафиксированный outcome и признаёт незавершённую работу cancelled. Callback конечен и не возобновляется. Descriptor command инертен.
+- JR-R02. Startup помещает synthetic notice в указанную idle Session с id=notificationID. До нового пользовательского prompt модель не вызывается. Новое сообщение имеет исходные text, description и metadata. Для shell metadata {source:"shell",jobID,shellID,state}, text оборачивает body в <shell id="JOB_ID" state="STATE" command="COMMAND"> с переводами строк перед body и закрывающим тегом. Точные значения description и формат сравнить с закреплённым Original.
+- JR-R03. Собственная операция Job generation→Session notification хранит связь generation/Session/notification ID. Повтор recovery для своего pending/delivered notice сохраняет единственное сообщение. Ack следует за durable admission или reconciliation собственной прежней записи. Ошибка либо чужая Session/type/ownership сохраняет marker и чужие данные.
+- JR-R04. Живой отдельный library owner продолжает работу. Нужен process-lifetime generation witness. Не переклассифицировать автоматически старые маркеры с неизвестным владельцем. Сохранить Session locking.
+- JR-R05. Владельцы изменений — native Job/startup, inbox/delivery и V2 synthetic reads. Ограниченная storage/delivery/read projection для этих notices входит в 4-048. Общий synthetic API и новый публичный write endpoint не требуются. Сохранить существующий library Job API и read-only unchanged client. Не затрагивать claimed Session recovery.
