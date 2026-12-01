@@ -17857,17 +17857,33 @@
     "M3.06.r01": {
       "budget_id": "M3.06.r01",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 1,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3B и M3D проверяли запросы модели и счётчики попыток в составе retry и recovery. Их общие итоги не разделяют циклы физического вызова и исправлений других результатов.",
       "history_evidence": [
         "specs/rust-m3b-status.md",
         "specs/rust-m3d-status.md",
         "specs/rust-m3d-closure.md"
       ],
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T18:21:28.928443+00:00",
+          "status": "accepted",
+          "scope": "ST-R01–04: точное равенство количества provider requests и attempt events, selected physical/default/logical profiles.",
+          "ended_at": "2026-12-01T18:23:41.532557+00:00",
+          "check_result": "PASS",
+          "outcome": "Шесть публичных проверок прошли, продукт совпадает с принятым 4-001. Независимое ревью CLEAR ST-R01–04.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-stream-attempt/act.json",
+              "sha256": "2204ca7009487fd48208e989d8a9cb7d21517425c6d6e5c04f494cd3a8b92fcb"
+            }
+          ]
+        }
+      ],
       "reset": {
         "at": "2026-12-01T17:16:01.925353+00:00",
         "from": "history_unreconciled",
@@ -18017,5 +18033,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-01T18:21:11.771937+00:00"
+  "updated_at": "2026-12-01T18:23:41.532557+00:00"
 }
