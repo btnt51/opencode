@@ -270,7 +270,7 @@ async function dispatch(request: Envelope, job: Job) {
     if (error instanceof BridgeError && error.code === "TIMEOUT") job.abort.abort()
   }
 }
-async function cancelRetry(request: Envelope) {
+async function cancelOwned(request: Envelope) {
   if (
     !(typeof request.requestID === "string" || Number.isSafeInteger(request.requestID)) ||
     request.id === request.requestID
@@ -281,7 +281,11 @@ async function cancelRetry(request: Envelope) {
   const job = ordinary
   if (
     !job ||
-    job.request.op !== "session.retry" ||
+    !(request.op === "session.retry.cancel"
+      ? job.request.op === "session.retry"
+      : job.request.op === "rpc.call" && job.request.rpcID === "opencode.bridge.legacyTools" && job.request.method === "execute" &&
+        typeof job.request.input === "object" && job.request.input !== null &&
+        (job.request.input as { name?: unknown }).name === "echo") ||
     job.request.id !== request.requestID ||
     (job.responded && !job.cancelled)
   ) {
@@ -541,8 +545,8 @@ async function receive(line: string) {
     return
   }
   const request = value as Envelope
-  if (request.op === "session.retry.cancel") {
-    const work = cancelRetry(request)
+  if (["session.retry.cancel", "tool.echo.cancel"].includes(request.op)) {
+    const work = cancelOwned(request)
     controls.add(work)
     void work.finally(() => controls.delete(work))
     return

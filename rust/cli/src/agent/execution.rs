@@ -335,23 +335,18 @@ impl Adapter {
                     .as_u64()
                     .unwrap_or(0),
             ));
-            let result = if self.c.logical {
-                execute(
-                    self.c.clone(),
-                    self.db.clone(),
-                    self.bridge.clone(),
-                    self.client.clone(),
-                    s,
-                    &root,
-                    (count.clone(), request.cancel.clone()),
-                )
-                .await
-            } else {
-                tokio::select! {
-                    result=execute(self.c.clone(),self.db.clone(),self.bridge.clone(),self.client.clone(),s,&root,(count.clone(),request.cancel.clone()))=>result,
-                    _=request.cancel.cancelled()=>Err("INTERRUPTED"),
-                }
-            };
+            // execute owns cancellation: provider waits stop promptly, while an
+            // active echo keeps its handshake alive until host cleanup settles.
+            let result = execute(
+                self.c.clone(),
+                self.db.clone(),
+                self.bridge.clone(),
+                self.client.clone(),
+                s,
+                &root,
+                (count.clone(), request.cancel.clone()),
+            )
+            .await;
             let result = if request.cancel.is_cancelled() {
                 Err("INTERRUPTED")
             } else {

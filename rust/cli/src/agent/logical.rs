@@ -672,7 +672,12 @@ impl Native {
                     request["instance"] = json!(instance);
                 }
                 // Await host cleanup even if cancellation arrives during tool execution.
-                let result = self.bridge.lock().await.call(request).await?;
+                let result = self
+                    .bridge
+                    .lock()
+                    .await
+                    .echo_call(request, cancel.clone())
+                    .await?;
                 result["content"].as_str().ok_or("TOOL_FAILED")?.to_owned()
             } else {
                 self.messages.push(json!({"role":"tool","content":"TOOL_FAILED","tool_call_id":call["id"],"name":"echo"}));

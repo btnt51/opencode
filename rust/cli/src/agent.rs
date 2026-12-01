@@ -782,8 +782,33 @@ impl Bridge {
     }
     async fn retry_call(
         &mut self,
+        request: Value,
+        cancel: opencode_rust::session_execution::CancelSignal,
+    ) -> Result<Value> {
+        self.cancellable_call(request, cancel, "session.retry.cancel")
+            .await
+    }
+    async fn echo_call(
+        &mut self,
+        request: Value,
+        cancel: opencode_rust::session_execution::CancelSignal,
+    ) -> Result<Value> {
+        if cancel.is_cancelled() {
+            return Err("INTERRUPTED");
+        }
+        let result = self
+            .cancellable_call(request, cancel.clone(), "tool.echo.cancel")
+            .await;
+        if cancel.is_cancelled() {
+            return Err("INTERRUPTED");
+        }
+        result
+    }
+    async fn cancellable_call(
+        &mut self,
         mut request: Value,
         cancel: opencode_rust::session_execution::CancelSignal,
+        control_op: &str,
     ) -> Result<Value> {
         self.seq += 1;
         let id = json!(format!("agent-{}", self.seq));
@@ -801,7 +826,7 @@ impl Bridge {
                 _ = cancel.cancelled(), if control.is_none() => {
                     self.seq += 1;
                     let control_id = json!(format!("agent-{}", self.seq));
-                    self.send(&json!({"id":control_id,"op":"session.retry.cancel","requestID":id}))?;
+                    self.send(&json!({"id":control_id,"op":control_op,"requestID":id}))?;
                     control = Some(control_id);
                     continue;
                 }
@@ -1062,6 +1087,9 @@ async fn execute(
     let selected = selection(&db.lock().unwrap(), s)?;
     let instance = bridge.lock().await.instance(&c, &selected).await?;
     for step in state["steps"].as_u64().unwrap_or(0) + 1..=128 {
+        if progress.1.is_cancelled() {
+            return Err("INTERRUPTED");
+        }
         if epoch_steps >= c.max_steps {
             return Err("LIMIT_EXCEEDED");
         }
@@ -1108,13 +1136,13 @@ async fn execute(
             saved?;
         }
         progress.0.store(step, Ordering::SeqCst);
-        let (content, calls, usage) = tokio::time::timeout(
-            Duration::from_millis(c.timeout),
-            provider(request, s, item, step, (&mut bytes, None), &db, false),
-        )
-        .await
-        .map_err(|_| "PROVIDER_FAILED")?
-        .map_err(|failure| failure.code)?;
+        let (content, calls, usage) = tokio::select! {
+            result = tokio::time::timeout(
+                Duration::from_millis(c.timeout),
+                provider(request, s, item, step, (&mut bytes, None), &db, false),
+            ) => result.map_err(|_| "PROVIDER_FAILED")?.map_err(|failure| failure.code)?,
+            _ = progress.1.cancelled() => return Err("INTERRUPTED"),
+        };
         if (c.tool_policy == "none" || c.tool_policy == "echo-once" && step > 1)
             && !calls.is_empty()
             || c.tool_policy == "echo-once" && step == 1 && calls.len() != 1
@@ -1154,9 +1182,7 @@ async fn execute(
         if let Some(instance) = &instance {
             request["instance"] = json!(instance);
         }
-        let output = tokio::time::timeout(Duration::from_secs(5), bridge.call(request))
-            .await
-            .map_err(|_| "TOOL_FAILED")??;
+        let output = bridge.echo_call(request, progress.1.clone()).await?;
         drop(bridge);
         let output = output["content"].as_str().ok_or("TOOL_FAILED")?;
         let promoted = commit_span(
