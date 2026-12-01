@@ -5,19 +5,19 @@ use std::collections::hash_map::Entry;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::Path;
 
-pub(super) fn initialize(db: &Connection) -> Result<()> {
+pub(crate) fn initialize(db: &Connection) -> Result<()> {
     db.execute_batch("CREATE TABLE IF NOT EXISTS job_notifications(generation TEXT PRIMARY KEY, session TEXT NOT NULL, notification_id TEXT UNIQUE NOT NULL, enqueue_event TEXT NOT NULL, delivered_event TEXT); CREATE TABLE IF NOT EXISTS inbox_generations(enqueue_id TEXT PRIMARY KEY, session TEXT NOT NULL, item TEXT NOT NULL, mode TEXT NOT NULL CHECK(mode IN ('recoverable','baseline')), native_rowid INTEGER NOT NULL, native_pending INTEGER NOT NULL CHECK(native_pending IN (1,2)), terminal_id TEXT); CREATE INDEX IF NOT EXISTS inbox_generations_item ON inbox_generations(item); CREATE INDEX IF NOT EXISTS inbox_generations_owner ON inbox_generations(session,item,mode);")
         .map_err(|_| "STORAGE_FAILED")
 }
 
-pub(super) fn sequence(db: &Connection, session: &str, minimum: u64) -> Result<u64> {
+pub(crate) fn sequence(db: &Connection, session: &str, minimum: u64) -> Result<u64> {
     db.query_row(
         "SELECT COALESCE(MAX(seq),0)+1 FROM (SELECT seq FROM admission_events WHERE session=?1 UNION ALL SELECT seq FROM inbox_events WHERE session=?1)",
         [session], |row| row.get::<_, u64>(0),
     ).map(|seq| seq.max(minimum)).map_err(|_| "STORAGE_FAILED")
 }
 
-pub(super) fn admitted(db: &Connection, session: &str, item: &str, id: &str) -> Result<()> {
+pub(crate) fn admitted(db: &Connection, session: &str, item: &str, id: &str) -> Result<()> {
     db.execute("INSERT INTO inbox_generations(enqueue_id,session,item,mode,native_rowid,native_pending) SELECT ?,session,id,'recoverable',rowid,pending FROM items WHERE id=? AND session=?",
         params![id,item,session]).map_err(|_| "STORAGE_FAILED")?;
     Ok(())
@@ -34,7 +34,7 @@ fn generation(db: &Connection, session: &str, item: &str) -> Result<Option<Gener
         .optional().map_err(|_| "STORAGE_FAILED")
 }
 
-pub(super) fn baseline(db: &Connection, session: &str, item: &str) -> Result<()> {
+pub(crate) fn baseline(db: &Connection, session: &str, item: &str) -> Result<()> {
     if let Some(generation) = generation(db, session, item)? {
         db.execute(
             "UPDATE inbox_generations SET mode='baseline' WHERE enqueue_id=?",
@@ -45,23 +45,21 @@ pub(super) fn baseline(db: &Connection, session: &str, item: &str) -> Result<()>
     Ok(())
 }
 
-pub(super) fn terminal(db: &Connection, session: &str, item: &str, event: &Value) -> Result<()> {
+pub(crate) fn terminal(db: &Connection, session: &str, item: &str, event: &Value) -> Result<()> {
     if let Some(generation) = generation(db, session, item)? {
-        if generation.mode == "recoverable" {
-            if generation.terminal.is_some() {
-                return Err("STORAGE_FAILED");
-            }
-            db.execute(
-                "UPDATE inbox_generations SET terminal_id=? WHERE enqueue_id=?",
-                params![event["id"].as_str().ok_or("STORAGE_FAILED")?, generation.id],
-            )
-            .map_err(|_| "STORAGE_FAILED")?;
+        if generation.terminal.is_some() {
+            return Err("STORAGE_FAILED");
         }
+        db.execute(
+            "UPDATE inbox_generations SET terminal_id=? WHERE enqueue_id=?",
+            params![event["id"].as_str().ok_or("STORAGE_FAILED")?, generation.id],
+        )
+        .map_err(|_| "STORAGE_FAILED")?;
     }
     Ok(())
 }
 
-pub(super) fn delivered(db: &Connection, session: &str, item: &str) -> Result<()> {
+pub(crate) fn delivered(db: &Connection, session: &str, item: &str) -> Result<()> {
     let notice: bool = db
         .query_row(
             "SELECT EXISTS(SELECT 1 FROM job_notifications WHERE notification_id=? AND session=?)",
@@ -173,7 +171,7 @@ fn user(enqueue: &Value, delivered: &Value) -> Result<Value> {
     Ok(value)
 }
 
-pub(super) fn view(db: &Connection, session: &str, item: &str) -> Result<Option<Value>> {
+pub(crate) fn view(db: &Connection, session: &str, item: &str) -> Result<Option<Value>> {
     let notice = db.query_row("SELECT enqueue_event,delivered_event FROM job_notifications WHERE notification_id=? AND session=?", params![item,session], |row| Ok((row.get::<_,String>(0)?,row.get::<_,Option<String>>(1)?))).optional().map_err(|_| "STORAGE_FAILED")?;
     if let Some((enqueue, delivered)) = notice {
         let Some(delivered) = delivered else {
@@ -189,9 +187,6 @@ pub(super) fn view(db: &Connection, session: &str, item: &str) -> Result<Option<
     let Some(generation) = generation(db, session, item)? else {
         return Ok(None);
     };
-    if generation.mode != "recoverable" {
-        return Ok(None);
-    }
     let Some(terminal) = generation.terminal else {
         return Ok(None);
     };
@@ -220,7 +215,7 @@ pub(super) fn view(db: &Connection, session: &str, item: &str) -> Result<Option<
     Ok(Some(json!({"user":user(&enqueue,&event)?,"event":event})))
 }
 
-pub(super) fn users(db: &Connection, session: &str, items: &[Value]) -> Result<Value> {
+pub(crate) fn users(db: &Connection, session: &str, items: &[Value]) -> Result<Value> {
     let mut result = Map::new();
     for item in items {
         if let Some(id) = item.as_str() {
@@ -238,7 +233,7 @@ struct Placement {
     content: Option<Json>,
 }
 
-pub(super) fn recover(db: &Connection, path: &str) -> Result<()> {
+pub(crate) fn recover(db: &Connection, path: &str) -> Result<()> {
     let mut statement = db.prepare("SELECT enqueue_id,session,item,native_rowid,native_pending,terminal_id FROM inbox_generations WHERE mode='recoverable' ORDER BY native_rowid")
         .map_err(|_| "STORAGE_FAILED")?;
     let generations = statement
@@ -514,7 +509,7 @@ pub(super) fn recover(db: &Connection, path: &str) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn message(db: &Connection, session: &str, item: &Value) -> Result<Value> {
+pub(crate) fn message(db: &Connection, session: &str, item: &Value) -> Result<Value> {
     let mut message = json!({"role":"user","content":item["text"],"itemID":item["itemID"]});
     let notice = db
         .query_row(

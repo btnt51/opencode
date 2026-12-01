@@ -57,10 +57,7 @@ struct Engine {
 // V2 releases cancelled identities; native JSONL keeps its existing tombstone.
 // A newer admission consumes the release without removing the cancellation fact.
 fn v2_cancelled(db: &Connection, item: &str) -> Result<bool> {
-    db.query_row(
-        "SELECT EXISTS(SELECT 1 FROM items WHERE id=?1 AND pending=-1 AND EXISTS(SELECT 1 FROM inbox_events cancelled WHERE cancelled.item=?1 AND cancelled.session=items.session AND cancelled.kind='session.inbox.cancelled' AND cancelled.seq>COALESCE((SELECT seq FROM admission_events WHERE item=?1),0)))",
-        [item], |row| row.get(0),
-    ).map_err(|_| "STORAGE_FAILED")
+    session_storage::released(db, item)
 }
 // Legacy profiles retained the native item but not the original admission
 // timestamp/delivery. Persist recovery metadata once, without inventing an event.

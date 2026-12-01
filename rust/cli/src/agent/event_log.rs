@@ -6,7 +6,7 @@ use serde_json::{json, Value};
 // The exclusive native owner holds its connection mutex across watermark and
 // page reads. Writers (including archive moves and synthetic Jobs) use that same
 // owner, so each page observes committed facts in either lane, never half a move.
-pub(super) fn page(
+pub(crate) fn page(
     db: &Connection,
     session: &str,
     after: Option<u64>,
@@ -25,13 +25,7 @@ pub(super) fn page(
     }
     let watermark = match through {
         Some(through) => Some(through),
-        None => {
-            let (current, archived) = db.query_row(
-                "SELECT (SELECT MAX(seq) FROM admission_events WHERE session=?1),(SELECT MAX(seq) FROM inbox_events WHERE session=?1)",
-                [session], |row| Ok((row.get::<_,Option<u64>>(0)?,row.get::<_,Option<u64>>(1)?)),
-            ).map_err(|_| "STORAGE_FAILED")?;
-            current.into_iter().chain(archived).max()
-        }
+        None => latest(db, session)?,
     };
     if let Some((seq, offset)) = fragment {
         if after.is_some_and(|after| seq <= after) || watermark.is_none_or(|through| seq > through)
@@ -96,4 +90,32 @@ fn fragment_page(
     let next = offset + bytes.len() as u64;
     Ok(json!({"events":[],"watermark":watermark,"more":true,
         "fragment":{"seq":seq,"start":offset,"offset":next,"last":next==total,"body":STANDARD.encode(bytes)}}))
+}
+
+pub(crate) fn latest(db: &Connection, session: &str) -> Result<Option<u64>> {
+    let (current, archived) = db.query_row(
+        "SELECT (SELECT MAX(seq) FROM admission_events WHERE session=?1),(SELECT MAX(seq) FROM inbox_events WHERE session=?1)",
+        [session], |row| Ok((row.get::<_,Option<u64>>(0)?,row.get::<_,Option<u64>>(1)?)),
+    ).map_err(|_| "STORAGE_FAILED")?;
+    Ok(current.into_iter().chain(archived).max())
+}
+
+pub(crate) fn stored(db: &Connection, session: &str, seq: u64) -> Result<Option<Value>> {
+    let mut statement = db.prepare("SELECT event FROM admission_events WHERE session=?1 AND seq=?2 UNION ALL SELECT event FROM inbox_events WHERE session=?1 AND seq=?2")
+        .map_err(|_| "STORAGE_FAILED")?;
+    let mut rows = statement
+        .query(params![session, seq])
+        .map_err(|_| "STORAGE_FAILED")?;
+    let value = rows
+        .next()
+        .map_err(|_| "STORAGE_FAILED")?
+        .map(|row| row.get::<_, String>(0))
+        .transpose()
+        .map_err(|_| "STORAGE_FAILED")?;
+    if rows.next().map_err(|_| "STORAGE_FAILED")?.is_some() {
+        return Err("STORAGE_FAILED");
+    }
+    value
+        .map(|raw| serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED"))
+        .transpose()
 }

@@ -1,12 +1,11 @@
-#[path = "instruction_json.rs"]
-pub(super) mod instruction_json;
+#[allow(dead_code)]
+#[path = "session_storage.rs"]
+mod session_storage;
 use instruction_json::Json;
-#[path = "agent/event_log.rs"]
-mod event_log;
+pub(super) use session_storage::instruction_json;
+use session_storage::{append_json, event_log, projection, raw_messages};
 #[path = "instructions.rs"]
 mod instructions;
-#[path = "agent/projection.rs"]
-mod projection;
 use super::retry::{self, Class, Failure};
 use reqwest::{Client, Url};
 use rusqlite::{params, Connection};
@@ -661,21 +660,6 @@ fn promoted_event(
     emit(event);
     Ok(())
 }
-fn raw_messages(db: &Connection, session: &str) -> Result<Vec<Json>> {
-    let raw = db
-        .query_row(
-            "SELECT history FROM sessions WHERE id=?",
-            [session],
-            |row| row.get::<_, String>(0),
-        )
-        .optional()
-        .map_err(|_| "STORAGE_FAILED")?
-        .ok_or("NOT_FOUND")?;
-    match instruction_json::parse(raw.as_bytes()).map_err(|_| "STORAGE_FAILED")? {
-        Json::Array(messages) => Ok(messages),
-        _ => Err("STORAGE_FAILED"),
-    }
-}
 // Execution bookkeeping needs inbox/status and ordinary message identities only.
 // Public history, budgets and provider requests always read the full UTF-16 history.
 fn bookkeeping_messages(raw: &str) -> Result<Vec<Value>> {
@@ -730,20 +714,6 @@ fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Ve
 }
 fn append(db: &Connection, id: &str, messages: Vec<Value>) -> Result<()> {
     append_json(db, id, messages.iter().map(Json::from_value).collect())
-}
-fn append_json(db: &Connection, id: &str, messages: Vec<Json>) -> Result<()> {
-    let mut all = raw_messages(db, id)?;
-    for mut message in messages {
-        message.set("seq", Json::Number((all.len() + 1) as f64));
-        all.push(message);
-    }
-    let raw = Json::Array(all).compact();
-    if raw.len() > 512 * 1024 {
-        return Err("LIMIT_EXCEEDED");
-    }
-    db.execute("UPDATE sessions SET history=? WHERE id=?", params![raw, id])
-        .map_err(|_| "STORAGE_FAILED")?;
-    Ok(())
 }
 struct Bridge {
     child: Child,
