@@ -1,9 +1,18 @@
-# 4-004 / M3.12.r01 — требования к реализации, v1.0
+# 4-004 / M3.12.r01 — требования к реализации, v1.1
 
-В одном штатном primary request должны присутствовать **IA-R01** — environment и дата для сессии и каталога, **IA-R02** — точное содержимое и разрешённый путь project AGENTS.md, **IA-R03** — настоящая skill guidance выбранного runtime, включая доступные встроенные opencode и report, **IA-R04** — entry test=A, **IA-R05** — порядок по reference 2.3.2: guidance, discovery, builtins, entry.
+В одном штатном primary request должны присутствовать **IA-R01** — локальная дата и environment для рабочего каталога, **IA-R02** — точное содержимое и разрешённый путь project AGENTS.md, **IA-R03** — настоящая skill guidance выбранного runtime, включая доступные встроенные opencode и report, **IA-R04** — entry test=A, **IA-R05** — порядок по reference 2.3.2: guidance, discovery, date, environment, entry.
 
 Акт specs/rust-m0-linux-arm64-closure.md закрепил 2.3.2. В packages/core/src/session/context.ts функция select собирает нужные группы в этом порядке. Н на историческом baseline в specs/rust-m0r1-instruction-assembly-qualification.json подтверждает наличие всех четырёх, но в другом порядке. Это основание одного точечного Original 2.3.2 сценария после резервирования: собственный временный проект с файлом и entry, loopback provider, реальные встроенные skills, захват одного выбранного запроса и проверка cleanup. Старые NI01–06/08 проверки частично покрывают три группы.
 
 Штатный pre-plugin SkillPlugin.Plugin регистрирует opencode/report через фактический skill registry. SkillInstructions учитывает доступность и summaries. В continuation-worktree native Instructions реализуют environment/date/discovery/entries; для guidance потребуется узкое чтение выбранного SDK registry через существующий bridge, затем штатная Rust-композиция. Не запускать TS SessionRunner, не имитировать навыки текстом в AGENTS.md и не вводить ожиданий активации в серверных handlers. Возможные пути — rust/cli/src/instructions.rs и привязка подготовки запроса, rust/bridge-host/sdk.ts и main.ts, непосредственно связанный Rust bridge binding. Сохранить default activation, не расширять до полного NI07, skill invocation, permissions matrix, epoch или retry.
 
 Сохранить привязку источников и кандидата, один combined native provider test, затронутые регрессии и независимое ревью. Существующую историческую проверку порядка уточнять только после получения точного 2.3.2 эталона.
+
+
+## Уточнение по наблюдению OpenCode 2.3.2
+
+Существующий opt-in профиль --instructions v2 с logical accounting получает актуальный initial renderer. Дата предшествует environment, строка имеет форму Today's date: Tue Dec 01 2026 и вычисляется из локального времени подготовки. Environment начинается фразой Here is some useful information about the environment you are running in: и содержит <env> с рабочим каталогом, workspace root, yes/no для Git, linux и фактическим runtime temp. В свежем environment отсутствует прежняя строка Current conversation session ID:. Проверять наличие всех маркеров до сравнения смещений. В одной system части порядок — guidance, discovery, date, environment, entry. Контекстные блоки разделены двумя LF.
+
+Исторические history, blobs, hashes и frozen baseline остаются исходными. При следующей подготовке прежней сессии применяется текущий механизм observation/update. Проверить через публичные операции на профиле, созданном прежней сборкой, что новый prepare сохраняет исходные identity/content и корректно показывает обновление. Для fresh v2 корректировать только устаревшие значения/порядок в существующих assertions; проверки hashes, chronology, JSON, counters, off/physical и cleanup остаются обязательными.
+
+Разрешённые пути включают узкое изменение контекста подготовки в rust/cli/src/{agent.rs,agent/logical.rs,instructions.rs}, bridge-host/{main.ts,sdk.ts} и непосредственно связанный Rust binding. Не добавлять публичный selector, новый engine или исполнение TS SessionRunner. Подтвердить происхождение содержимого guidance из настоящего выбранного registry.
