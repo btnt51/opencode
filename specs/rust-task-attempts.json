@@ -18573,13 +18573,73 @@
     "M3.18.r02": {
       "budget_id": "M3.18.r02",
       "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Прежние M0.48.r05 отменяли Job Original. До 4-020 в Rust отсутствовал Native JobRuntime и отмена его принадлежащего владельцу callback. Foreground shell interrupt и native Session interrupt относятся к самостоятельным результатам. Новый leaf cancellation начинает собственный бюджет.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T20:55:40.130404+00:00",
+          "status": "unsuccessful",
+          "scope": "JC-R01–05: cancel ordered callback/owned resource cleanup, replacement same ID and durable cancelled background marker in previously accepted in-process runtime.",
+          "ended_at": "2026-12-01T21:00:33.244248+00:00",
+          "reason": "Workspace fmt --all -- --check был вызван до завершения параллельной записи тестового файла и обнаружил форматирование в нём. Производственное форматирование выполнено. Перед общими проверками дождаться freeze обоих владельцев; устранить отдельный captured-generation timeout/zero fallback."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T21:00:33.244248+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T21:04:02.657230+00:00",
+          "reason": "Full fmt/check passed, strict all-targets остановлен до runtime: новый Rust-тест частично перемещает result.info при expect и позднее пытается вернуть result (E0382:141). Production и контракт не изменились."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T21:04:02.657230+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T21:05:27.041025+00:00",
+          "reason": "Ошибка оснастки freeze: она сравнила tracked rust/cli/tests с production HEAD, поэтому отклонила тестовый diff до нового runtime. All-targets/выполнение уже запущены на исходниках попытки 3, итог фиксируется отдельно. Перед следующим циклом исправить сравнение production и проверить гонку двух поколений в test."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T21:06:27.484615+00:00",
+          "status": "accepted",
+          "scope": "После анализа, разделить test guards старой/новой Work; actual r3 test подтвердил shared counter race на строке153. Проверить repeat cancel при точно том же поколении; итоговые gates и product-only hash.",
+          "ended_at": "2026-12-01T21:11:29.109893+00:00",
+          "check_result": "PASS",
+          "outcome": "Подтверждены cleanup ресурсов, смена поколения и cancelled marker до ack; 38 Rust, 5 real-client E2E, 35 canonical, CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-job-cancellation/act.json",
+              "sha256": "d20fb627edbe820b658f466f74efdee73b9fc58675e811d5b3ced9ef0d9491a2"
+            }
+          ]
+        }
+      ]
+    },
+    "M3.20.r02": {
+      "budget_id": "M3.20.r02",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2G native post-delivery fatal kill during active provider (test_m2g_steering), in shared correction corpus. Сохранённые результаты не выделяют число работ именно для fatal cut до/после delivery transaction. 4-005 SQL rollback without fatal process and 4-022 admission SIGXFSZ/SIGKILL are distinct; не приписывать их бюджеты. specs/rust-m2g-status.md.",
+      "attempts": []
+    },
+    "M3.19.r02": {
+      "budget_id": "M3.19.r02",
+      "limit": 14,
       "attempts_used": 0,
       "active_attempt": null,
       "state": "planned",
       "accepted": false,
-      "history_basis": "Прежние M0.48.r05 отменяли Job Original. До 4-020 в Rust отсутствовал Native JobRuntime и отмена его принадлежащего владельцу callback. Foreground shell interrupt и native Session interrupt относятся к самостоятельным результатам. Новый leaf cancellation начинает собственный бюджет.",
+      "history_basis": "Новый native результат событийного восстановления производных inbox/User projections для контролируемого event-backed поколения. Старый M2 store reopen сохранял уже существующие записи, 4-015 repair восстанавливал по authoritative native history, не по durable business prefix; отдельная полная event-backed reconstruction ранее отсутствовала.",
       "attempts": []
     }
   },
-  "updated_at": "2026-12-01T20:55:12.600879+00:00"
+  "updated_at": "2026-12-01T21:11:29.109893+00:00"
 }

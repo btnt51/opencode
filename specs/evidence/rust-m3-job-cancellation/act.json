@@ -1,0 +1,64 @@
+{
+  "story": "4-037",
+  "task": "M3.18.r02",
+  "accepted": true,
+  "attempt": 4,
+  "platform": "Linux ARM64",
+  "candidate": "3f3427cf0fdba422376a124109cdc0105bc8ef3d",
+  "binary_sha256": "86b71b794f95f5bb48be0d18199bc43e6fcadb5b1ea4efe74828a00743ac269e",
+  "build": "specs/evidence/rust-m3-job-cancellation/build.json",
+  "reference": {
+    "path": "specs/rust-m0r5-job-cancel-qualification.json",
+    "sha256": "0aad7dd4349d2b18a73ce01c03614607ebbf584551ac59a2d154ea6cae7341cf"
+  },
+  "review": "CLEAR JC-R01–05. Cancel callback runs once before owned guards drop; stale result cannot affect same-ID replacement. Real read-only client and second registry reader report cancelled until explicit ack, preserved identity. Shared terminal persistence recovery retained. No separate fault injection on Cancelled, no restart or delivery claim.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-job-cancellation/037-r4-cargo.log.gz",
+      "sha256": "835126ea46609c8dc839bc16fb3c113cba7d51f9d325a37dcc051250ef5d6cda"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-cancellation/037-r4-e2e.log.gz",
+      "sha256": "221db0ecd88bae85d5ac203f2431a734bcc39999af8417092e34edf9cb1ce77f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-cancellation/receipts.jsonl",
+      "sha256": "803fedb23d696e8f02b83ceaa4b31a3f0aebe2a33975d10217c8f27b5b8589a1"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-cancellation/r2-release.log.gz",
+      "sha256": "7afe181fe31181457db9b0ecb0457be3b0939cb5d4d5f538c57107f599bda875"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-cancellation/r2-check.log.gz",
+      "sha256": "58207d29a8268d88a2194ab631ab81acfc5d9d143a8a31b5dcc3ed740d4cd71c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-cancellation/r2-bun.log.gz",
+      "sha256": "dc66e6a66cd5265e5e9dc0c6f9663bdfaea5e183065989bfc620e25f8c22de7e"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-cancellation/r2-clippy.log.gz",
+      "sha256": "2fa0127392d1b64f36e6609076cd3fdaba58fd96345fc93aa40bf9df9b386084"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-cancellation/r3-cargo.log.gz",
+      "sha256": "3f01ab76c9ef2f6caa8f1efeac4e1e3dc93fa3545954deb6da0050582663d448"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-cancellation/r4-clippy.log.gz",
+      "sha256": "eec2aac753662605bb5b83ddb34afa17555c6f157ab9c338ce600d8eb605598e"
+    }
+  ],
+  "test_owner_sha256": "f97494bd81340fcae10491ee27298dbf7273c54baf1694038c0ffeebb2a1168e",
+  "verification": {
+    "rust": 38,
+    "coordinated_owner_tests_run_in_e2e": 5,
+    "e2e": 5,
+    "e2e_duration_seconds": 41.576,
+    "canonical_tasks": 35,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets_deny_warnings": "PASS"
+  }
+}
