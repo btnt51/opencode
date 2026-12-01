@@ -89,6 +89,7 @@ struct Active {
     recovery: Option<Recovery>,
     backgrounded: bool,
     acknowledged: bool,
+    pending: Option<Info>,
 }
 impl JobRuntime {
     pub fn open(profile: &Path) -> Result<Self, JobError> {
@@ -150,6 +151,7 @@ impl JobRuntime {
                     recovery: input.recovery,
                     backgrounded: false,
                     acknowledged: false,
+                    pending: None,
                 },
             );
         }
@@ -164,32 +166,26 @@ impl JobRuntime {
                 let Some(active) = store.jobs.get(&id).cloned() else {
                     return;
                 };
-                let saved = (|| {
-                    let mut info = active.changed.borrow().clone()?;
-                    info.completed_at = Some(now());
-                    match outcome {
-                        Ok(output) => {
-                            info.status = Status::Completed;
-                            info.output = Some(output);
-                        }
-                        Err(error) => {
-                            info.status = Status::Error;
-                            info.error = Some(error);
-                        }
+                let Ok(mut info) = active.changed.borrow().clone() else {
+                    return;
+                };
+                info.completed_at = Some(now());
+                match outcome {
+                    Ok(output) => {
+                        info.status = Status::Completed;
+                        info.output = Some(output);
                     }
-                    // Commit the actual result before publishing terminal state to waiters.
-                    if active.backgrounded && !active.acknowledged {
-                        store
-                            .db
-                            .execute(
-                                "UPDATE job_records SET info=? WHERE id=?",
-                                params![encode(&info).to_string(), id],
-                            )
-                            .map_err(|_| JobError::Storage)?;
+                    Err(error) => {
+                        info.status = Status::Error;
+                        info.error = Some(error);
                     }
-                    Ok(info)
-                })();
-                let _ = active.changed.send_replace(saved);
+                }
+                // Retain the actual outcome before attempting durable publication.
+                // A failed write must never discard output or rerun the callback.
+                if let Some(active) = store.jobs.get_mut(&id) {
+                    active.pending = Some(info);
+                }
+                let _ = reconcile(&mut store, &id);
                 if active.acknowledged {
                     store.jobs.remove(&id);
                 }
@@ -198,7 +194,8 @@ impl JobRuntime {
         Ok(info)
     }
     pub async fn get(&self, id: &str) -> Result<Option<Info>, JobError> {
-        let store = self.store()?;
+        let mut store = self.store()?;
+        reconcile(&mut store, id)?;
         if let Some(active) = store.jobs.get(id) {
             return active.changed.borrow().clone().map(Some);
         }
@@ -213,7 +210,13 @@ impl JobRuntime {
         let waiting = async {
             loop {
                 let info = match &mut changed {
-                    Some(changed) => Some(changed.borrow_and_update().clone()?),
+                    Some(changed) => {
+                        let snapshot = changed.borrow_and_update().clone();
+                        match snapshot {
+                            Ok(info) => Some(info),
+                            Err(_) => self.get(id).await?,
+                        }
+                    }
                     None => self.get(id).await?,
                 };
                 if info
@@ -297,6 +300,14 @@ impl JobRuntime {
     }
     pub async fn complete_background(&self, notification_id: &str) -> Result<(), JobError> {
         let mut store = self.store()?;
+        if store.jobs.values().any(|active| {
+            active
+                .pending
+                .as_ref()
+                .is_some_and(|info| info.notification_id.as_deref() == Some(notification_id))
+        }) {
+            return Err(JobError::Storage);
+        }
         let id = store
             .db
             .query_row(
@@ -331,6 +342,36 @@ impl JobRuntime {
     fn store(&self) -> Result<std::sync::MutexGuard<'_, Store>, JobError> {
         self.inner.lock().map_err(|_| JobError::Storage)
     }
+}
+
+fn reconcile(store: &mut Store, id: &str) -> Result<(), JobError> {
+    let Some(active) = store.jobs.get(id).cloned() else {
+        return Ok(());
+    };
+    let Some(info) = active.pending else {
+        return Ok(());
+    };
+    let saved = (|| {
+        if active.backgrounded && !active.acknowledged {
+            let updated = store
+                .db
+                .execute(
+                    "UPDATE job_records SET info=? WHERE id=?",
+                    params![encode(&info).to_string(), id],
+                )
+                .map_err(|_| JobError::Storage)?;
+            if updated != 1 {
+                return Err(JobError::Storage);
+            }
+        }
+        Ok(info)
+    })();
+    let result = saved.as_ref().map(|_| ()).map_err(Clone::clone);
+    if result.is_ok() {
+        store.jobs.get_mut(id).ok_or(JobError::Storage)?.pending = None;
+    }
+    let _ = active.changed.send_replace(saved);
+    result
 }
 
 fn now() -> u64 {
