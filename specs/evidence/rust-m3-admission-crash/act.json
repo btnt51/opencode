@@ -1,0 +1,52 @@
+{
+  "story": "4-022",
+  "task": "M3.20.r01",
+  "accepted": true,
+  "attempt": 3,
+  "platform": "Linux ARM64",
+  "candidate": "9be344e9b998b5c3e035b48663271d912220591a",
+  "binary_sha256": "570dd658c392bfa3f2e074326c4dc76a7073db8c55d978ee9b9e872a64d1c2c4",
+  "build": "specs/evidence/rust-m3-background-job/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-admission-crash/original.json",
+    "sha256": "18ed1fc5bb367cfc0967aa1ea1c2fa91ade3d9c11bea3d64d768bec875934a4e"
+  },
+  "review": "CLEAR CA-R01–04. Native real SIGXFSZ pre-commit/no ACK with sentinel preserved, post-ack SIGKILL preserves one admission event and one pending input. Cold SQLite integrity and public reopen, zero model requests. Separate Original post-ack release observation with default event persistence disabled; no Original precommit or default commit-to-wake claim. No independent live process-tree census.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-admission-crash/022-r3-native.log.gz",
+      "sha256": "80bc1942428eeb4b4e97c1a0e8f9e3ea6dcfca0dde41d9bde368b0a924576b0e"
+    },
+    {
+      "path": "specs/evidence/rust-m3-admission-crash/native-receipts.jsonl.gz",
+      "sha256": "b364cbaee24fbcb1e72aff1b57d39cdd3355e91862c3de2fb2661619a373ad82"
+    },
+    {
+      "path": "specs/evidence/rust-m3-admission-crash/observe.py",
+      "sha256": "59d42760338777e5b8e6499c536752f41d18409828959b481772904add3d025d"
+    },
+    {
+      "path": "specs/evidence/rust-m3-admission-crash/original.py",
+      "sha256": "ffb3579752fcb1902fd052adc3b6d96df46d32043f68b8522874268cd425a599"
+    },
+    {
+      "path": "specs/evidence/rust-m3-admission-crash/attempt2-reference.log.gz",
+      "sha256": "f5e50e9bdccbef6136f4ba0bbff0e2ab608a2261c715a1ce50895796b96486ec"
+    }
+  ],
+  "native_boundaries": {
+    "precommit": {
+      "signal": "SIGXFSZ",
+      "returncode": -25,
+      "file_size_limit": 73728,
+      "acknowledged": false
+    },
+    "post_ack": {
+      "signal": "SIGKILL",
+      "returncode": -9,
+      "resume": false
+    },
+    "cold_integrity": "ok",
+    "provider_requests": 0
+  }
+}

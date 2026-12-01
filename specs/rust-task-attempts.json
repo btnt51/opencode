@@ -18509,10 +18509,10 @@
     "M3.20.r01": {
       "budget_id": "M3.20.r01",
       "limit": 14,
-      "attempts_used": 1,
+      "attempts_used": 3,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Одна подтверждённая native квалификация прерывания незавершённой записи admission (M2.02.r02 attempt 5); финальный store replay повторяет этот механизм без отдельной коррекции. M3.01.r01 относится к durable order, а не новым crash cut points.",
       "attempts": [
         {
@@ -18523,6 +18523,29 @@
           "evidence": [
             "specs/evidence/rust-m2-operations/interrupted-write.json",
             "specs/evidence/rust-m2-final/store-replay.json"
+          ]
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T20:48:39.178456+00:00",
+          "status": "unsuccessful",
+          "scope": "CA-R01–04: реальный SIGXFSZ во время неподтверждённой записи и SIGKILL после ack в выделенном admit-only профиле. У текущего Native появилась admission_events. У 2.3.2 нет matching accepted process-loss receipt для ack/reopen, провести узкий targeted Original запуск.",
+          "ended_at": "2026-12-01T20:51:29.975620+00:00",
+          "reason": "На Original 2.3.2 после реального SIGKILL найдена сохранённая session_inbox с исходным payload. Запрос cold operator, ожидавший непременно retained enqueue в event, вернул 0 (старый M0 baseline отличался). Ошибка в требовании reference-оснастки, public reopen ещё не завершён; изучить retention, сохранить реальные rows/watermark и повторить целевой witness."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T20:51:29.975620+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T20:55:12.600879+00:00",
+          "check_result": "PASS",
+          "outcome": "Пройдены две реальные гибели Native, 37.559 с. Отдельно actual Original 2.3.2 post-ack/reopen подтвердил pending и watermark, штатно retained events отсутствуют. CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-admission-crash/act.json",
+              "sha256": "c85b3e4223e3d5162dc32ad0b00f8470a1f939c9522ddbfc4e969848a8c5833e"
+            }
           ]
         }
       ]
@@ -18558,5 +18581,5 @@
       "attempts": []
     }
   },
-  "updated_at": "2026-12-01T20:48:01.581622+00:00"
+  "updated_at": "2026-12-01T20:55:12.600879+00:00"
 }
