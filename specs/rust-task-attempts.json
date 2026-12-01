@@ -17104,10 +17104,10 @@
       "budget_id": "M2.07.r02",
       "limit": 14,
       "history_basis": "Four preceding M2A qualification cycles covered the existing agent interruption implementation. Held JS work specifically was not established.",
-      "attempts_used": 8,
-      "active_attempt": 8,
-      "accepted": false,
-      "state": "in_progress",
+      "attempts_used": 10,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
       "attempts": [
         {
           "number": 1,
@@ -17197,10 +17197,56 @@
         {
           "number": 8,
           "started_at": "2026-12-01T14:14:28.370948+00:00",
-          "status": "active",
-          "scope": "Close owned test pipe/SSE readers, repeat public case and retain candidate regression results."
+          "status": "unsuccessful",
+          "scope": "Close owned test pipe/SSE readers, repeat public case and retain candidate regression results.",
+          "ended_at": "2026-12-01T14:17:37.157132+00:00",
+          "outcome": "Public cases passed without resource warnings. External timestamp observer overwrote the initial release time with final teardown rewrite.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-active-tool-cancel/attempt8-observer.log",
+              "sha256": "2466fc4812ffdd6706e0b6cb01a5fbcc8a7d6100c414db27b2cce52d238cd300"
+            },
+            {
+              "path": "specs/evidence/rust-m2-active-tool-cancel/attempt8-public.log",
+              "sha256": "bf59101727217a7cf6b5d5a63a408e3bd4d5ab9454c6dd1e79416c56a28be893"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "started_at": "2026-12-01T14:17:38.049033+00:00",
+          "status": "unsuccessful",
+          "scope": "Keep initial marker times; collect measured entry-to-cleanup latency and repeat public cases.",
+          "ended_at": "2026-12-01T14:22:58.209611+00:00",
+          "outcome": "Existing M1C reload-before-EOF test failed in a shared-load run. The same test also required an isolated repeat on the previous host.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-active-tool-cancel/attempt9-retained.log",
+              "sha256": "0966074adc2520361af6914a04708b397e5ad0690c9e72dd6b37eb4e4faaf5ce"
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "started_at": "2026-12-01T14:23:45.301627+00:00",
+          "status": "accepted",
+          "scope": "Finish current candidate M2 regression then run complete 130-case M1 suite serially with existing assertions and deadlines.",
+          "ended_at": "2026-12-01T14:47:41.412296+00:00",
+          "outcome": "CAN01–04 accepted on c35a133: targeted active JS cleanup and complete retained suites reviewed.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-active-tool-cancel/cancel-act.json",
+              "sha256": "f7d1247e95951c0717837131f783dae437055e7e8016b8abc151ddf657803bda"
+            },
+            {
+              "path": "specs/evidence/rust-m2-active-tool-cancel/build.json",
+              "sha256": "d1e680ad8ea2c57e795db7a22094dcbc417c4a3aae82f08921d0634c8432a4c3"
+            }
+          ]
         }
-      ]
+      ],
+      "accepted_attempt": 10,
+      "qualification": "specs/evidence/rust-m2-active-tool-cancel/cancel-act.json"
     },
     "M2.01.r03": {
       "budget_id": "M2.01.r03",
@@ -17260,7 +17306,148 @@
       ],
       "accepted_attempt": 3,
       "qualification": "specs/rust-m2-operation-reference-map.json"
+    },
+    "M2.07.r03": {
+      "budget_id": "M2.07.r03",
+      "limit": 14,
+      "history_basis": "Earlier M2A qualification covered provider ownership after interruption. Real cooperative JS tool now exercised in the same active profile.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T14:47:41.643438+00:00",
+          "status": "accepted",
+          "scope": "Verify zero owned work after both active tool and provider cancellation on final candidate.",
+          "ended_at": "2026-12-01T14:50:15.995942+00:00",
+          "outcome": "Reviewer confirmed no owned tasks after provider and tool cancellation, same instance and neighbour remain usable.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-active-tool-cancel/ownership-act.json",
+              "sha256": "667cdf1ab937784e4894617da8c6253885797fb5276f2036112fc3c3520ddd1c"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-active-tool-cancel/ownership-act.json"
+    },
+    "M2.10.r01": {
+      "budget_id": "M2.10.r01",
+      "limit": 14,
+      "history_basis": "Reconciled six distinct November M2C deterministic qualification rounds. Existing subordinate M2A/B and feature-specific cases are inputs; no prior full M2 closure.",
+      "attempts_used": 7,
+      "active_attempt": 7,
+      "accepted": false,
+      "state": "in_progress",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первый deterministic M2C цикл, семь failures.",
+          "evidence": [
+            "logs/m2c-e2e-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Второй цикл, четыре failures и одна error.",
+          "evidence": [
+            "logs/m2c-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Третий цикл, две неуспешные проверки.",
+          "evidence": [
+            "logs/m2c-e2e-final.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Проверены 22 случая harness и retained 185 с мостом; профиль до последующих изменений.",
+          "evidence": [
+            "logs/m2c-e2e-final-verified.log",
+            "logs/m2c-retained.log"
+          ]
+        },
+        {
+          "number": 5,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "После изменения SSE accounting прошли 24 случая и 56 регрессий.",
+          "evidence": [
+            "logs/m2c-sse-e2e-final.log",
+            "logs/m2c-sse-retained.log"
+          ]
+        },
+        {
+          "number": 6,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Полная предыдущая M2C конфигурация с tool policy: 32 случая и 56 регрессий.",
+          "evidence": [
+            "logs/m2c-tool-policy-e2e-final.log",
+            "logs/m2c-tool-policy-retained.log",
+            "logs/m2c-report.json"
+          ]
+        },
+        {
+          "number": 7,
+          "started_at": "2026-12-01T14:50:17.574892+00:00",
+          "status": "active",
+          "scope": "Freeze full 35-story deterministic M2 corpus against one revision with dated evidence and replay commands."
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-01T14:14:28.370948+00:00"
+  "updated_at": "2026-12-01T14:50:17.574892+00:00"
 }

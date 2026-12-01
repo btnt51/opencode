@@ -6,7 +6,13 @@ status: in-progress
 baseline_revision: db531efb06c2677e282ab1be3a565091d554c9e3
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m2-3-001-implementation-brief.md]
+context:
+  - specs/rust-m2-3-001-implementation-brief.md
+  - specs/rust-m2-operation-map-implementation-v1.md
+  - specs/rust-m2-request-transform-implementation-v1.md
+  - specs/rust-m2-durable-usage-implementation-v1.md
+  - specs/rust-m2-active-tool-cancel-implementation-v1.md
+  - specs/rust-m2-corpus-implementation-v1.md
 warnings: [multiple-goals]
 deferred: []
 ---
@@ -55,7 +61,14 @@ deferred: []
 
 ## Spec Change Log
 
+Опубликованные envelopes JSONL и HTTP сохранены. Для контракта эпика потребовались четыре изменения кандидата: передача compound-полей HTTP, вызов выбранного Effect request hook, сохранение статистики в подтверждённом assistant span и адресная отмена активного echo с ожиданием его finalizer. Для последнего изменения зафиксирован кандидат c35a133d1dd629189f1d93e62c4819735b253eb2.
+
 ## Review Triage Log
+
+- Ошибочный тип результата Original session.prompt в карте заменён на Session.Inbox.User. Для enqueue/steer отдельно описаны admission, режим доставки и wake.
+- Приёмка request hook учитывает естественный выход процесса и завершение финализатора в одном десятисекундном интервале.
+- Тест активного инструмента подтверждает pending interrupt при удержанном finalizer и использует session.awaitIdle перед проверкой idle. Тестовые потоки и файловые дескрипторы закрываются.
+- M1C reload-before-EOF дал exit 1 при параллельной нагрузке. Исходный протокол сохранён. Итоговое решение по мосту зависит от целого последовательного прогона.
 
 ## Verification
 
