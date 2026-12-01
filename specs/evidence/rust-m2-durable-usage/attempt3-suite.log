@@ -1,0 +1,21 @@
+test_absent_snapshot_omits_usage (test_usage.DurableUsageTests.test_absent_snapshot_omits_usage) ... ok
+test_cancelled_partial_span_does_not_gain_usage (test_usage.DurableUsageTests.test_cancelled_partial_span_does_not_gain_usage) ... FAIL
+
+======================================================================
+FAIL: test_cancelled_partial_span_does_not_gain_usage (test_usage.DurableUsageTests.test_cancelled_partial_span_does_not_gain_usage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-durable-usage/test_usage.py", line 411, in test_cancelled_partial_span_does_not_gain_usage
+    self.assertEqual(terminal, {"event": "execution.interrupted", "sessionID": "usage", "itemID": "cancel", "reason": "user"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'eve[51 chars] 'itemID': 'cancel', 'reason': 'user', 'periodID': '1188177-1'} != {'eve[51 chars] 'itemID': 'cancel', 'reason': 'user'}
+  {'event': 'execution.interrupted',
+   'itemID': 'cancel',
+-  'periodID': '1188177-1',
+   'reason': 'user',
+   'sessionID': 'usage'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 20.670s
+
+FAILED (failures=1)

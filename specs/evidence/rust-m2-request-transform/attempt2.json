@@ -1,0 +1,11 @@
+{
+  "attempt": 2,
+  "productionChecks": [
+    "cargo check --locked --offline",
+    "cargo clippy --locked --offline -- -D warnings",
+    "rustfmt",
+    "bridge-host typecheck",
+    "git diff --check"
+  ],
+  "outcome": "Production checks passed. Test handoff omitted explicit --step-accounting logical --tool-policy auto required in the public brief, so the intended profile could not be qualified. The temporary plugin package also requires a public package-resolution fixture."
+}

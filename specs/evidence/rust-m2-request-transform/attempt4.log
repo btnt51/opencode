@@ -1,0 +1,19 @@
+..F
+======================================================================
+FAIL: test_hook_failure_and_invalid_url_are_sanitized_and_retryable (test_request_transform.RequestTransformTests.test_hook_failure_and_invalid_url_are_sanitized_and_retryable) (mode='invalid-url')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-request-transform/test_request_transform.py", line 232, in test_hook_failure_and_invalid_url_are_sanitized_and_retryable
+    failed_history = self.command(process, "failed-history", "session.history", sessionID="error-session")["result"]
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-request-transform/test_request_transform.py", line 152, in command
+    value = json.loads(self.read_line(process))
+                       ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-request-transform/test_request_transform.py", line 142, in read_line
+    raise AssertionError("timed out waiting for process output")
+AssertionError: timed out waiting for process output
+
+----------------------------------------------------------------------
+Ran 3 tests in 40.676s
+
+FAILED (failures=1)

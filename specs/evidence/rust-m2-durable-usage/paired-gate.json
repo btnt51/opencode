@@ -1,0 +1,778 @@
+{
+  "build": "../rust-m2-durable-usage/build.json",
+  "candidate": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+  "profile": "physical, auto, shared prompt/model/provider fixture; independent temporary profiles. Each transport reopened its own durable store.",
+  "identicalPublicHistory": true,
+  "agent": {
+    "phases": [
+      {
+        "readyProtocol": "m2a/2",
+        "commands": [
+          {
+            "request": {
+              "op": "session.create",
+              "id": "session.create",
+              "sessionID": "same-session"
+            },
+            "reply": {
+              "id": "session.create",
+              "ok": true,
+              "result": {
+                "sessionID": "same-session"
+              }
+            }
+          },
+          {
+            "request": {
+              "op": "session.prompt",
+              "id": "session.prompt",
+              "sessionID": "same-session",
+              "itemID": "same-prompt",
+              "text": "Use the echo fixture."
+            },
+            "reply": {
+              "id": "session.prompt",
+              "ok": true,
+              "result": {
+                "sessionID": "same-session",
+                "itemID": "same-prompt"
+              }
+            }
+          },
+          {
+            "request": {
+              "op": "session.history",
+              "id": "session.history",
+              "sessionID": "same-session"
+            },
+            "reply": {
+              "id": "session.history",
+              "ok": true,
+              "result": {
+                "sessionID": "same-session",
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Use the echo fixture.",
+                    "itemID": "same-prompt",
+                    "seq": 1
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [
+                      {
+                        "id": "r-c1",
+                        "type": "function",
+                        "function": {
+                          "name": "echo",
+                          "arguments": "{\"text\":\"echo-fixture\"}"
+                        }
+                      }
+                    ],
+                    "usage": {
+                      "providerMetadata": {
+                        "openai": {
+                          "prompt_tokens": 8,
+                          "completion_tokens": 2
+                        }
+                      },
+                      "inputTokens": 8,
+                      "outputTokens": 2,
+                      "nonCachedInputTokens": 8,
+                      "totalTokens": 10
+                    },
+                    "seq": 2
+                  },
+                  {
+                    "role": "tool",
+                    "content": "JS:echo-fixture",
+                    "tool_call_id": "r-c1",
+                    "name": "echo",
+                    "seq": 3
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "final-é",
+                    "tool_calls": [],
+                    "usage": {
+                      "providerMetadata": {
+                        "openai": {
+                          "prompt_tokens": 15,
+                          "completion_tokens": 3
+                        }
+                      },
+                      "inputTokens": 15,
+                      "outputTokens": 3,
+                      "nonCachedInputTokens": 15,
+                      "totalTokens": 18
+                    },
+                    "seq": 4
+                  }
+                ],
+                "inbox": [],
+                "pluginSelection": null,
+                "lastExecution": {
+                  "itemID": "same-prompt",
+                  "status": "completed",
+                  "reason": null,
+                  "steps": 2
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "op": "close",
+              "id": "close"
+            },
+            "reply": {
+              "id": "close",
+              "ok": true,
+              "result": null
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "execution.period.started",
+            "sessionID": "same-session",
+            "periodID": "1185676-1"
+          },
+          {
+            "event": "execution.started",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "periodID": "1185676-1"
+          },
+          {
+            "event": "inbox.promoted",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "itemIDs": [
+              "same-prompt"
+            ],
+            "afterStep": 0,
+            "periodID": "1185676-1"
+          },
+          {
+            "event": "tool.completed",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "step": 1,
+            "callID": "r-c1",
+            "name": "echo",
+            "content": "JS:echo-fixture",
+            "periodID": "1185676-1"
+          },
+          {
+            "event": "text.delta",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "step": 2,
+            "content": "final-é",
+            "periodID": "1185676-1"
+          },
+          {
+            "event": "execution.completed",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "steps": 2,
+            "periodID": "1185676-1"
+          },
+          {
+            "event": "execution.period.settled",
+            "sessionID": "same-session",
+            "periodID": "1185676-1",
+            "outcome": "succeeded",
+            "code": null,
+            "reason": null
+          }
+        ],
+        "exit": 0
+      },
+      {
+        "readyProtocol": "m2a/2",
+        "commands": [
+          {
+            "request": {
+              "op": "session.history",
+              "id": "session.history",
+              "sessionID": "same-session"
+            },
+            "reply": {
+              "id": "session.history",
+              "ok": true,
+              "result": {
+                "sessionID": "same-session",
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Use the echo fixture.",
+                    "itemID": "same-prompt",
+                    "seq": 1
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [
+                      {
+                        "id": "r-c1",
+                        "type": "function",
+                        "function": {
+                          "name": "echo",
+                          "arguments": "{\"text\":\"echo-fixture\"}"
+                        }
+                      }
+                    ],
+                    "usage": {
+                      "providerMetadata": {
+                        "openai": {
+                          "prompt_tokens": 8,
+                          "completion_tokens": 2
+                        }
+                      },
+                      "inputTokens": 8,
+                      "outputTokens": 2,
+                      "nonCachedInputTokens": 8,
+                      "totalTokens": 10
+                    },
+                    "seq": 2
+                  },
+                  {
+                    "role": "tool",
+                    "content": "JS:echo-fixture",
+                    "tool_call_id": "r-c1",
+                    "name": "echo",
+                    "seq": 3
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "final-é",
+                    "tool_calls": [],
+                    "usage": {
+                      "providerMetadata": {
+                        "openai": {
+                          "prompt_tokens": 15,
+                          "completion_tokens": 3
+                        }
+                      },
+                      "inputTokens": 15,
+                      "outputTokens": 3,
+                      "nonCachedInputTokens": 15,
+                      "totalTokens": 18
+                    },
+                    "seq": 4
+                  }
+                ],
+                "inbox": [],
+                "pluginSelection": null,
+                "lastExecution": {
+                  "itemID": "same-prompt",
+                  "status": "completed",
+                  "reason": null,
+                  "steps": 2
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "op": "close",
+              "id": "close"
+            },
+            "reply": {
+              "id": "close",
+              "ok": true,
+              "result": null
+            }
+          }
+        ],
+        "events": [],
+        "exit": 0
+      }
+    ],
+    "requests": [
+      {
+        "path": "/chat/completions",
+        "body": {
+          "model": "test-model",
+          "stream": true,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Use the echo fixture."
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "echo",
+                "description": "Echo transformed text",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "maxLength": 4096
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "tool_choice": "auto"
+        }
+      },
+      {
+        "path": "/chat/completions",
+        "body": {
+          "model": "test-model",
+          "stream": true,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Use the echo fixture."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "r-c1",
+                  "type": "function",
+                  "function": {
+                    "name": "echo",
+                    "arguments": "{\"text\":\"echo-fixture\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "JS:echo-fixture",
+              "tool_call_id": "r-c1",
+              "name": "echo"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "echo",
+                "description": "Echo transformed text",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "maxLength": 4096
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "tool_choice": "auto"
+        }
+      }
+    ]
+  },
+  "serve": {
+    "phases": [
+      {
+        "readyProtocol": "m2b/2",
+        "commands": [
+          {
+            "request": {
+              "op": "session.create",
+              "id": "session.create",
+              "sessionID": "same-session"
+            },
+            "reply": {
+              "id": "session.create",
+              "ok": true,
+              "result": {
+                "sessionID": "same-session"
+              }
+            }
+          },
+          {
+            "request": {
+              "op": "session.prompt",
+              "id": "session.prompt",
+              "sessionID": "same-session",
+              "itemID": "same-prompt",
+              "text": "Use the echo fixture."
+            },
+            "reply": {
+              "id": "session.prompt",
+              "ok": true,
+              "result": {
+                "sessionID": "same-session",
+                "itemID": "same-prompt"
+              }
+            }
+          },
+          {
+            "request": {
+              "op": "session.history",
+              "id": "session.history",
+              "sessionID": "same-session"
+            },
+            "reply": {
+              "id": "session.history",
+              "ok": true,
+              "result": {
+                "sessionID": "same-session",
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Use the echo fixture.",
+                    "itemID": "same-prompt",
+                    "seq": 1
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [
+                      {
+                        "id": "r-c1",
+                        "type": "function",
+                        "function": {
+                          "name": "echo",
+                          "arguments": "{\"text\":\"echo-fixture\"}"
+                        }
+                      }
+                    ],
+                    "usage": {
+                      "providerMetadata": {
+                        "openai": {
+                          "prompt_tokens": 8,
+                          "completion_tokens": 2
+                        }
+                      },
+                      "inputTokens": 8,
+                      "outputTokens": 2,
+                      "nonCachedInputTokens": 8,
+                      "totalTokens": 10
+                    },
+                    "seq": 2
+                  },
+                  {
+                    "role": "tool",
+                    "content": "JS:echo-fixture",
+                    "tool_call_id": "r-c1",
+                    "name": "echo",
+                    "seq": 3
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "final-é",
+                    "tool_calls": [],
+                    "usage": {
+                      "providerMetadata": {
+                        "openai": {
+                          "prompt_tokens": 15,
+                          "completion_tokens": 3
+                        }
+                      },
+                      "inputTokens": 15,
+                      "outputTokens": 3,
+                      "nonCachedInputTokens": 15,
+                      "totalTokens": 18
+                    },
+                    "seq": 4
+                  }
+                ],
+                "inbox": [],
+                "pluginSelection": null,
+                "lastExecution": {
+                  "itemID": "same-prompt",
+                  "status": "completed",
+                  "reason": null,
+                  "steps": 2
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "op": "close",
+              "id": "close"
+            },
+            "reply": {
+              "id": "close",
+              "ok": true,
+              "result": null
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "execution.period.started",
+            "sessionID": "same-session",
+            "periodID": "1186028-1"
+          },
+          {
+            "event": "execution.started",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "periodID": "1186028-1"
+          },
+          {
+            "event": "inbox.promoted",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "itemIDs": [
+              "same-prompt"
+            ],
+            "afterStep": 0,
+            "periodID": "1186028-1"
+          },
+          {
+            "event": "tool.completed",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "step": 1,
+            "callID": "r-c1",
+            "name": "echo",
+            "content": "JS:echo-fixture",
+            "periodID": "1186028-1"
+          },
+          {
+            "event": "text.delta",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "step": 2,
+            "content": "final-é",
+            "periodID": "1186028-1"
+          },
+          {
+            "event": "execution.completed",
+            "sessionID": "same-session",
+            "itemID": "same-prompt",
+            "steps": 2,
+            "periodID": "1186028-1"
+          },
+          {
+            "event": "execution.period.settled",
+            "sessionID": "same-session",
+            "periodID": "1186028-1",
+            "outcome": "succeeded",
+            "code": null,
+            "reason": null
+          }
+        ],
+        "exit": 0
+      },
+      {
+        "readyProtocol": "m2b/2",
+        "commands": [
+          {
+            "request": {
+              "op": "session.history",
+              "id": "session.history",
+              "sessionID": "same-session"
+            },
+            "reply": {
+              "id": "session.history",
+              "ok": true,
+              "result": {
+                "sessionID": "same-session",
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Use the echo fixture.",
+                    "itemID": "same-prompt",
+                    "seq": 1
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [
+                      {
+                        "id": "r-c1",
+                        "type": "function",
+                        "function": {
+                          "name": "echo",
+                          "arguments": "{\"text\":\"echo-fixture\"}"
+                        }
+                      }
+                    ],
+                    "usage": {
+                      "providerMetadata": {
+                        "openai": {
+                          "prompt_tokens": 8,
+                          "completion_tokens": 2
+                        }
+                      },
+                      "inputTokens": 8,
+                      "outputTokens": 2,
+                      "nonCachedInputTokens": 8,
+                      "totalTokens": 10
+                    },
+                    "seq": 2
+                  },
+                  {
+                    "role": "tool",
+                    "content": "JS:echo-fixture",
+                    "tool_call_id": "r-c1",
+                    "name": "echo",
+                    "seq": 3
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "final-é",
+                    "tool_calls": [],
+                    "usage": {
+                      "providerMetadata": {
+                        "openai": {
+                          "prompt_tokens": 15,
+                          "completion_tokens": 3
+                        }
+                      },
+                      "inputTokens": 15,
+                      "outputTokens": 3,
+                      "nonCachedInputTokens": 15,
+                      "totalTokens": 18
+                    },
+                    "seq": 4
+                  }
+                ],
+                "inbox": [],
+                "pluginSelection": null,
+                "lastExecution": {
+                  "itemID": "same-prompt",
+                  "status": "completed",
+                  "reason": null,
+                  "steps": 2
+                }
+              }
+            }
+          },
+          {
+            "request": {
+              "op": "close",
+              "id": "close"
+            },
+            "reply": {
+              "id": "close",
+              "ok": true,
+              "result": null
+            }
+          }
+        ],
+        "events": [],
+        "exit": 0
+      }
+    ],
+    "requests": [
+      {
+        "path": "/chat/completions",
+        "body": {
+          "model": "test-model",
+          "stream": true,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Use the echo fixture."
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "echo",
+                "description": "Echo transformed text",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "maxLength": 4096
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "tool_choice": "auto"
+        }
+      },
+      {
+        "path": "/chat/completions",
+        "body": {
+          "model": "test-model",
+          "stream": true,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Use the echo fixture."
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "r-c1",
+                  "type": "function",
+                  "function": {
+                    "name": "echo",
+                    "arguments": "{\"text\":\"echo-fixture\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "JS:echo-fixture",
+              "tool_call_id": "r-c1",
+              "name": "echo"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "echo",
+                "description": "Echo transformed text",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "maxLength": 4096
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ],
+          "tool_choice": "auto"
+        }
+      }
+    ]
+  }
+}

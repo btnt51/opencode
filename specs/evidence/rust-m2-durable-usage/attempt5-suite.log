@@ -1,0 +1,25 @@
+test_absent_snapshot_omits_usage (test_usage.DurableUsageTests.test_absent_snapshot_omits_usage) ... ok
+test_cancelled_partial_span_does_not_gain_usage (test_usage.DurableUsageTests.test_cancelled_partial_span_does_not_gain_usage) ... ok
+test_failed_partial_span_does_not_gain_usage (test_usage.DurableUsageTests.test_failed_partial_span_does_not_gain_usage) ... ok
+test_http_and_jsonl_history_expose_same_usage_contract (test_usage.DurableUsageTests.test_http_and_jsonl_history_expose_same_usage_contract) ... ok
+test_incomplete_retry_usage_is_attempt_local (test_usage.DurableUsageTests.test_incomplete_retry_usage_is_attempt_local) ... ok
+test_last_valid_snapshot_replaces_and_empty_snapshot_clears (test_usage.DurableUsageTests.test_last_valid_snapshot_replaces_and_empty_snapshot_clears) ... ok
+test_legacy_profile_has_no_usage_field (test_usage.DurableUsageTests.test_legacy_profile_has_no_usage_field) ... FAIL
+
+======================================================================
+FAIL: test_legacy_profile_has_no_usage_field (test_usage.DurableUsageTests.test_legacy_profile_has_no_usage_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-durable-usage/test_usage.py", line 509, in test_legacy_profile_has_no_usage_field
+    candidate = PublicProcess(snapshot_root, self.provider)
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-durable-usage/test_usage.py", line 121, in __init__
+    self.ready = self.read(70)
+                 ~~~~~~~~~^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/m2-durable-usage/test_usage.py", line 138, in read
+    raise AssertionError("Public process closed stdout before a response")
+AssertionError: Public process closed stdout before a response
+
+----------------------------------------------------------------------
+Ran 7 tests in 120.753s
+
+FAILED (failures=1)

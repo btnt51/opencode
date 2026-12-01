@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/epic3-gate-observe.py", line 62, in <module>
+    data,h=outcome(surface);res[surface]=data
+           ~~~~~~~^^^^^^^^^
+  File "/tmp/epic3-gate-observe.py", line 28, in outcome
+    stream_res=stream_conn.getresponse();assert stream_res.status==200;sr=SSEReader(stream_res);kind,_=sr.next();assert kind=='connected'
+                                                                          ~~~~~~~~~^^^^^^^^^^^^
+TypeError: SSEReader.__init__() missing 1 required positional argument: 'connection'
