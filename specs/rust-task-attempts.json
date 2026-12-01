@@ -18242,7 +18242,119 @@
       "accepted": false,
       "history_basis": "В Native NI наблюдались retry/restart r1 2/2, discovery r4 1/1, affected 3/3 и общий 20/20. Коррекции смешаны с другими NI результатами; их точное число для blob/state/epoch не восстанавливается. specs/rust-native-instructions-status.md. M0.46.r02/r03 содержат Original-наблюдения.",
       "attempts": []
+    },
+    "M3.02.r01": {
+      "budget_id": "M3.02.r01",
+      "limit": 14,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Четыре общих M2A цикла, один M2E и один M2G по pending identity. TUI MVP имел public duplicate case, но дальнейшие исправления касались запуска и reopen. Не выявлено отдельных циклов исправления pending duplicate там. M3.01.r01 исправляла durable admission, а не семантику duplicate. Старые регрессии не считаются отдельной доработкой.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Два одновременных прерванных запуска общей первоначальной проверки M2A до квалифицируемого результата; один рабочий цикл.",
+          "evidence": [
+            "logs/m2a-e2e-round1.log",
+            "logs/m2a-e2e-coordinator-round1.log"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первые 29 завершённых проверок M2A, 6 ошибок. Потребовались коррекции.",
+          "evidence": [
+            "logs/m2a-e2e-round2.log"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Исправленный общий цикл M2A 31/33, открыты две ошибки shutdown.",
+          "evidence": [
+            "logs/m2a-e2e-round3.log"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Итог M2A v1.2 принят. Прерванный дублирующий прогон и повтор двух проверок той же сборки не были отдельной доработкой. Текущая история требует повторной квалификации кандидата.",
+          "evidence": [
+            "logs/m2a-report.json",
+            "logs/m2a-e2e-final.log",
+            "specs/rust-m2a-status.md"
+          ]
+        },
+        {
+          "number": 5,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "M2E durable enqueue и pending ID retry в общей поставке.",
+          "evidence": [
+            "specs/rust-m2e-status.md"
+          ]
+        },
+        {
+          "number": 6,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "M2G extension: inert pending user identity при различном delivery.",
+          "evidence": [
+            "specs/rust-m2g-status.md"
+          ]
+        },
+        {
+          "number": 7,
+          "started_at": "2026-12-01T19:27:16.694172+00:00",
+          "status": "unsuccessful",
+          "scope": "PW-R01–03: авторитетное сохранение optional V2 metadata, первый pending item при повторном ID и самостоятельный explicit resume.",
+          "ended_at": "2026-12-01T19:37:30.115111+00:00",
+          "reason": "Ошибка настройки legacy fixture: выбрана 4-001 со своим durable inbox вместо M2 c35a133. Из 6 запущенных retained 1 отказал на проверке до обновления. Product checks 3/3, TUI 10/10, Rust 36/36 и независимый durable receipt прошли."
+        },
+        {
+          "number": 8,
+          "started_at": "2026-12-01T19:37:30.115111+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T19:42:40.153164+00:00",
+          "check_result": "PASS",
+          "outcome": "Три целевых проверки, 10 TUI, 11 retained, 36 Rust, 35 canonical. Холодная SQLite содержит единственное первое событие с вложенной metadata. Ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-pending-identity/act.json",
+              "sha256": "23a1817338b73fae58fb7e2cdc5c30aa0eb291b12b093d13f1927371ca04e26d"
+            }
+          ]
+        }
+      ]
+    },
+    "M3.03.r01": {
+      "budget_id": "M3.03.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "В M2E одна поставка queue cancel; M2G сохранила её контракт в сценариях steer. Исправление bc44bd32f5 отдельно касается никогда не принятого ID и не меняло cancel ожидающего. TUI MVP имел прерывание исполнения; V2 item cancel в нём отсутствовал. M0.44.r06 — история Original.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "M2E: отмена ожидающего input, FIFO и native retained ID, публичные JSONL/HTTP проверки.",
+          "evidence": [
+            "specs/rust-m2e-status.md",
+            "logs/m2e-retained.log"
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-01T19:26:54.842355+00:00"
+  "updated_at": "2026-12-01T19:42:40.153164+00:00"
 }

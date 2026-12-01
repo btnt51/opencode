@@ -1,0 +1,68 @@
+{
+  "story": "4-014",
+  "task": "M3.02.r01",
+  "accepted": true,
+  "attempt": 8,
+  "platform": "Linux ARM64",
+  "candidate": "5320b70f8f2e9eb6e048042ecf0d9267e0fda9fc",
+  "binary_sha256": "fdaac92ff9a422e0a571956f2c71fd09e2aa68f76e7c7e6d8a069ed16503c814",
+  "build": "specs/evidence/rust-m3-pending-identity/build.json",
+  "reference": {
+    "path": "specs/rust-m0r4-first-admission-qualification.json",
+    "sha256": "cbff3bd9e66b870a1d0b0af8f66fd290505e6cb80da3bfab0ec55ef0c11e7db1"
+  },
+  "review": "CLEAR PW-R01–03. V2 validates optional metadata and persists it in the first authoritative event. Pending retry ignores replacement text, metadata, delivery and resume, preserves the first item, with one subsequent explicit execution. Scope pending user, valid metadata. TUI suite passed with a nonfatal proxy cleanup thread exception.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-pending-identity/014-r7-public.log.gz",
+      "sha256": "68ab61ae1e85108e058a30e6e3bf17f33bc04f266cd9efa272de08f1855794b4"
+    },
+    {
+      "path": "specs/evidence/rust-m3-pending-identity/014-r7-cargo.log.gz",
+      "sha256": "fe6db62350601ec34d7e4d6942e4d3ead4b4b9581269206c4f0dcdf4df3c8b78"
+    },
+    {
+      "path": "specs/evidence/rust-m3-pending-identity/014-r7-tui.log.gz",
+      "sha256": "371cee3f6c61c7dc32e5a44325f026203b16195f443a54c6d52743f51e4214ec"
+    },
+    {
+      "path": "specs/evidence/rust-m3-pending-identity/014-r8-retained.log.gz",
+      "sha256": "5682b963c5bc6590c071e7e17ada815de6e4b4e4b66a7113662573d49ef8f507"
+    },
+    {
+      "path": "specs/evidence/rust-m3-pending-identity/canonical.log.gz",
+      "sha256": "74539019de22b56ce7036cce0e786a6f38527eaa20b55584314dde420378ae94"
+    },
+    {
+      "path": "specs/evidence/rust-m3-pending-identity/release.log.gz",
+      "sha256": "9c704aca5b99964dfd4a5b67e82e5b7f8c807711a0d247d67d9b1645ffdf9dc6"
+    },
+    {
+      "path": "specs/evidence/rust-m3-pending-identity/observe.py",
+      "sha256": "e23534bba99b35b8d6c3a709f66d1301d4d7b48855c986d271c191c7a7b1d4b1"
+    },
+    {
+      "path": "specs/evidence/rust-m3-pending-identity/receipt.json",
+      "sha256": "34cf05b4a224258385886a8e553980eb4b3cd2689dc8b443811ccf3f4bb9f8f5"
+    },
+    {
+      "path": "specs/evidence/rust-m3-pending-identity/legacy-fixture-attempt7.log.gz",
+      "sha256": "0e06d13105944c6224c579264b06ee43eab79fdb7b222a38465714f4463740ea"
+    }
+  ],
+  "verification": {
+    "public": 3,
+    "tui": 10,
+    "retained": 11,
+    "rust": 36,
+    "canonical_tasks": 35,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets_deny_warnings": "PASS",
+    "cold_sqlite": {
+      "admissions": 1,
+      "provider_requests_before_resume": 0,
+      "receipt": "receipt.json"
+    }
+  }
+}
