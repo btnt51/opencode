@@ -1120,6 +1120,9 @@ async fn session_route(
             Err(status) => failure(status, "Interrupt failed"),
         },
         ("POST", "prompt") => {
+            if body.get("metadata").is_some_and(|value| !value.is_object()) {
+                return failure(400, "Invalid metadata");
+            }
             if ["attachments", "files", "agents", "skills"]
                 .iter()
                 .any(|key| {
@@ -1183,14 +1186,13 @@ async fn session_route(
             }
             // The native admission is authoritative. A retry after projection failure
             // returns its original payload and event identity, without admitting again.
-            let event = match rpc(
-                state,
-                json!({"op":"session.enqueue","sessionID":sid,"itemID":item,
-                    "text":text,"admission":true,"delivery":delivery,
-                    "admissionSeq":api.sequence.fetch_add(1, Ordering::SeqCst)}),
-            )
-            .await
-            {
+            let mut request = json!({"op":"session.enqueue","sessionID":sid,"itemID":item,
+                "text":text,"admission":true,"delivery":delivery,
+                "admissionSeq":api.sequence.fetch_add(1, Ordering::SeqCst)});
+            if let Some(metadata) = body.get("metadata") {
+                request["metadata"] = metadata.clone();
+            }
+            let event = match rpc(state, request).await {
                 Ok(event) => event,
                 Err(status) => return failure(status, "Admission failed"),
             };

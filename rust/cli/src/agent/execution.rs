@@ -1133,8 +1133,14 @@ impl Engine {
                     .duration_since(std::time::UNIX_EPOCH)
                     .unwrap_or_default()
                     .as_millis() as u64;
+                let mut payload = json!({"text":text});
+                if admission {
+                    if let Some(metadata) = r.get("metadata") {
+                        payload["metadata"] = metadata.clone();
+                    }
+                }
                 let event = json!({"id":event_id,"created":created,"type":"session.inbox.enqueued",
-                    "data":{"sessionID":s,"inboxID":item,"item":{"type":"user","payload":{"text":text},"delivery":delivery}},
+                    "data":{"sessionID":s,"inboxID":item,"item":{"type":"user","payload":payload,"delivery":delivery}},
                     "location":{"directory":self.adapter.c.directory},
                     "durable":{"aggregateID":s,"seq":seq,"version":1}});
                 transaction
