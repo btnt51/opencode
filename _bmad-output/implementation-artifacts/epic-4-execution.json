@@ -479,9 +479,11 @@
       "legacy_task_id": "M3.18.r03",
       "title": "Restart recovers job and Session relation.",
       "dependencies": "M3.18.r01–M3.18.r02",
-      "status": "planned",
+      "status": "accepted",
       "budget_id": "M3.18.r03",
-      "attempts_used": 0
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m3-job-restart/act.json",
+      "candidate": "1659d5e8b1bc20dffd43b1fa7184e075a467c375"
     },
     {
       "id": "4-049",
@@ -658,7 +660,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 14,
+  "accepted": 15,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -668,6 +670,15 @@
         "4-006"
       ],
       "profile": "Linux ARM64. Durable admission before wake, transactional delivery, and admit-only across reopen and explicit resume."
+    },
+    "M3.18": {
+      "status": "accepted",
+      "stories": [
+        "4-020",
+        "4-037",
+        "4-048"
+      ],
+      "profile": "Linux ARM64, finite native background callbacks, terminal/cancellation and Session-owned restart notices for inert descriptors."
     }
   }
 }

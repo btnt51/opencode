@@ -1,0 +1,24 @@
+{
+  "version": "2.3.2",
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "pinned_source": "packages/core/src/session/execution/restart.ts, packages/core/src/shell/result.ts",
+  "reason": "The 2.3.2 restart implementation changed materially, including reattach of daemon-managed shell IDs. Verify the non-reattachable callback notice and idempotent pending/delivered cases in the current Core. The descriptor used here is inert and has no daemon command.",
+  "reuse": {
+    "path": "specs/rust-m0r6-job-session-recovery-qualification.json",
+    "sha256": "0d6267064434354a8c49b38fcd445dfa9609307443d286c7228060a99e0fe67c",
+    "scope": "Historical M0.48.r06 controlled Original Job/Session cases, plus a separate M0G Session-level process restart; no combined historical native Job crash claim."
+  },
+  "test_file": "packages/core/test/session-execution.test.ts",
+  "cases": [
+    "keeps shell owners idle until a user prompt delivers recovered notices exactly once",
+    "does not duplicate a shell notification already admitted",
+    "does not duplicate a shell notification already delivered"
+  ],
+  "tests_passed": 3,
+  "filtered": 46,
+  "assertions": 25,
+  "elapsed_seconds": 6.82,
+  "log": "pinned-owner-notices.log.gz",
+  "log_sha256": "332341de6a88e88cf1fd5b715472557968d7f6cbeab1cb7830e95d2a7e610e10",
+  "scope": "Real pinned in-process Session/Job test effects; actual process death of the native callback is separately verified by the Rust qualification. No claim about daemon reattachment."
+}

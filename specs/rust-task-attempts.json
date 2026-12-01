@@ -18769,12 +18769,60 @@
     "M3.18.r03": {
       "budget_id": "M3.18.r03",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 5,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "New native recovery consumer. The M0.48.r06 qualification ran Original only. Native M3.18.r01 introduced owner callbacks, r02 added cancellation; neither launched a replacement owner to admit an actual Session notification. Historical logical continuation is not a durable Job notification. No 4-024 attempt is transferred or reset.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T22:06:53.265151+00:00",
+          "status": "unsuccessful",
+          "scope": "Implement actual Job generation lifetime detection, recovered Session-specific admit-only synthetic notification after owner death, atomic ownership identity and ack-after-durable-admission. Verify committed terminal and held callback with controlled local jobs, cold process restarts and unchanged client.",
+          "ended_at": "2026-12-01T22:17:46.293907+00:00",
+          "reason": "Test-owner formatting setup first used rust/cli/... from the rust subdirectory, so rustfmt could not find the path. Subsequent formatting of cli/tests/m3_job_restart.rs succeeded, production remained unchanged. First setup failure is charged; repeat verification on correctly addressed frozen files."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T22:17:46.293907+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T22:19:54.737952+00:00",
+          "reason": "Independent review found the frozen test owner calls only JobRuntime.start(), which does not register a background notification. Terminal recovery cases must explicitly background the held callback and prove owner death before restart. Pinned missing-Session exception being reconciled with briefs; remaining findings consolidated before next attempt."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T22:20:24.405491+00:00",
+          "status": "unsuccessful",
+          "scope": "Implement analyst-qualified test corrections on actual JobRuntime.start then background, independent persisted terminal receipt and owner death before restart, retry after delivery/ack failure, missing/foreign/transient outcomes and cleanup; production unchanged unless an actual defect is observed.",
+          "ended_at": "2026-12-01T22:30:18.313764+00:00",
+          "reason": "Compiled public owner failed at m3_job_restart.rs:107, comparing public Info.notification_id Option<String> to a String. Correct tester-owned type handling, including borrowing terminal output/error where reused. No new runtime result from this owner; retained 5 Job and 2 projection E2E passed on frozen product."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T22:30:18.313764+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T22:32:32.606910+00:00",
+          "reason": "Actual owner background + terminal + SIGKILL + recovered pending + ordinary user delivery worked in ack-fault test; public prompt produced two provider requests, contrary to fixture hardcoded one. Establish whether these are independent valid work batches vs duplicate notices, and assert absence of new requests on restart instead. Reviewer identified missing-Session helper arity (two returned values, three unpacked). Await consolidated correction."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T22:33:23.552926+00:00",
+          "status": "accepted",
+          "scope": "Repair test expectations per v1.3: correlate ordinary user admission and one Synthetic after full awaitIdle, record actual finite provider histories vs blanket step count, prove no new calls on reopen; cover own pending then delivered reconciliation and missing Session.",
+          "ended_at": "2026-12-01T22:44:00.141508+00:00",
+          "check_result": "PASS",
+          "outcome": "Real finite callback owner SIGKILL, absent/live generations, completed/error outcomes, queued synthetic notice and stable exactly-once identity across both pending and delivered ack failures. Eight public cases passed; three pinned Original tests passed.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-job-restart/act.json",
+              "sha256": "0dca9a230797343091bcc73c74184c07d4623d211639b2d7a32cff81d340b186"
+            }
+          ]
+        }
+      ]
     },
     "M3.20.r05": {
       "budget_id": "M3.20.r05",
@@ -18807,5 +18855,5 @@
       "attempts": []
     }
   },
-  "updated_at": "2026-12-01T22:06:32.081546+00:00"
+  "updated_at": "2026-12-01T22:44:00.141508+00:00"
 }

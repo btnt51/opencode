@@ -1,0 +1,71 @@
+{
+  "story": "4-048",
+  "task": "M3.18.r03",
+  "accepted": true,
+  "attempt": 5,
+  "platform": "Linux ARM64",
+  "candidate": "1659d5e8b1bc20dffd43b1fa7184e075a467c375",
+  "binary_sha256": "c4d434529d5b3f7c79e6cf550cbce360a754a73947ba2dd64bf7cb555bbbad6a",
+  "build": "specs/evidence/rust-m3-job-restart/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-job-restart/reference.json",
+    "sha256": "ce93d829d5f02e9f30ac3742927f65caadad853a653fdcae603c12bf89a7e042"
+  },
+  "review": "CLEAR JR-R01–05. Real callback/owner heartbeat SIGKILL and confirmed exit, actual idle Session notice with ordinary user admission, stable pending and delivered identity on ack retry. Overlay fault, foreign ID, missing target and live read-only owner distinguish outcomes. All eight final scenarios passed.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-job-restart/048-r5-public.log.gz",
+      "sha256": "c1f0a5e62716278623eab57e38e9b96de039e10c82aa5993e05ea074c7447d15"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-restart/048-r4-cargo.log.gz",
+      "sha256": "3d2b9f5427bf872c715378d110fc72dc69398e9cca289fabf4974f2f1937838e"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-restart/048-retained-projection.log.gz",
+      "sha256": "83bf4ee372ee685bb6ccce7ab7ef280869eef8b86097df3063cdd9d21d920c53"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-restart/048-retained-job.log.gz",
+      "sha256": "7993d622da2505c6c2b5d8073299a97228a43495b391bd292a9ce078d3969d4f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-restart/r5-receipts.jsonl.gz",
+      "sha256": "67fd608607dfcec4f4929d3a147070b5a20fbc9bdb6faac23e61a29290d74966"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-restart/r1-release.log.gz",
+      "sha256": "7afe181fe31181457db9b0ecb0457be3b0939cb5d4d5f538c57107f599bda875"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-restart/bun.log.gz",
+      "sha256": "9da93fc4d097273e78f08c8d0f61111f901beaf04587691a004ddb59576a8c9a"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-restart/r3-owner.log.gz",
+      "sha256": "5e1be7a83016364041da2bd1e14dd18c8a777808df627e8ecfbfc40eb57533ff"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-restart/r4-public.log.gz",
+      "sha256": "f7ca36f314de342fa2e456fe01fc55dfb75b653cf7c30ba6f0dcce5006df9c0e"
+    },
+    {
+      "path": "specs/evidence/rust-m3-job-restart/held-owner.json",
+      "sha256": "072a63fb4926e5b939584868c327a5b390c10a63845cce705045cea4ff0c9caf"
+    }
+  ],
+  "verification": {
+    "cases": 8,
+    "elapsed_seconds": 174.965,
+    "retained_job_cases": 5,
+    "retained_projection_cases": 2,
+    "rust_tests": 38,
+    "canonical_tasks": 35,
+    "reference_tests_2_3_2": 3,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets": "PASS",
+    "compiled_owner_sha256": "fc2daf060283556ccef8347d3889d61ebf4183ca29e297cac77904fb5d9fe339"
+  },
+  "scope": "Linux ARM64, non-reattachable finite in-process Job, synthetic recovery only for its own notification. Shell command is inert descriptor text. Different PID/start generation and advisory lock distinguish the live owner from a confirmed death. No external executor, daemon reattachment, arbitrary synthetic producer, or general cross-type duplicate matrix claimed."
+}
