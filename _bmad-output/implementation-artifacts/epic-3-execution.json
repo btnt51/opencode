@@ -1,7 +1,7 @@
 {
   "epic": 3,
   "platform": "linux-arm64",
-  "status": "in-progress",
+  "status": "accepted",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
   "stories": [
     {
@@ -359,44 +359,60 @@
       "legacy_task_id": "M2.10.r01",
       "title": "Полный замороженный deterministic M2 corpus.",
       "dependencies": "M2.01–09",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M2.10.r01",
-      "attempts_used": 7
+      "attempts_used": 9,
+      "qualification": "specs/evidence/rust-m2-final/corpus-act.json"
     },
     {
       "id": "3-037",
       "legacy_task_id": "M2.10.r05",
       "title": "До live-запусков выбрать минимально дорогую пригодную OpenRouter модель; записать источник/дату, ключ не логировать.",
       "dependencies": "M2.10.r01",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M2.10.r05",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m2-final/live-selection.json"
     },
     {
       "id": "3-038",
       "legacy_task_id": "M2.10.r02",
       "title": "Отдельный live stream smoke.",
       "dependencies": "M2.10.r05",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M2.10.r02",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m2-final/live-run.json"
     },
     {
       "id": "3-039",
       "legacy_task_id": "M2.10.r03",
       "title": "Live tool continuation.",
       "dependencies": "M2.10.r02",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M2.10.r03",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m2-final/3-039.json"
     },
     {
       "id": "3-040",
       "legacy_task_id": "M2.10.r04",
       "title": "Live cancellation and cleanup.",
       "dependencies": "M2.10.r02",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M2.10.r04",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m2-final/3-040.json"
     },
     {
       "id": "3-041",
       "legacy_task_id": "M2.11.r01",
       "title": "Closure: все M2.01–10, один кандидат, gate prompt→tool→answer→reopen, regression/review/акт.",
       "dependencies": "M2.01–10",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M2.11.r01",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m2-final/closure-act.json"
     }
   ],
   "parents": {
@@ -488,6 +504,26 @@
         "3-026"
       ],
       "profile": "Held provider response and selected Effect echo, physical JSONL/logical HTTP, scoped cleanup and reuse."
+    },
+    "M2.10": {
+      "status": "accepted",
+      "stories": [
+        "3-036",
+        "3-037",
+        "3-038",
+        "3-039",
+        "3-040"
+      ],
+      "profile": "35-story deterministic corpus and 4 official OpenRouter requests across three passing phases on the same c35 candidate."
+    },
+    "M2.11": {
+      "status": "accepted",
+      "stories": [
+        "3-041"
+      ],
+      "profile": "Final Linux ARM64 act on the c35 committed candidate."
     }
-  }
+  },
+  "qualification": "specs/evidence/rust-m2-final/closure-act.json",
+  "candidate": "c35a133d1dd629189f1d93e62c4819735b253eb2"
 }

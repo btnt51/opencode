@@ -1,0 +1,2137 @@
+{
+  "schemaVersion": "1.0",
+  "task": "3-036 / M2.10.r01",
+  "canonicalSource": "_bmad-output/implementation-artifacts/epic-3-execution.json",
+  "candidate": {
+    "revision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+    "platform": "Linux ARM64",
+    "binaryPath": "rust/target/epic3-frozen/c35a133d1dd629189f1d93e62c4819735b253eb2/opencode-rust",
+    "binarySha256": "d32e5717335fc6ee732a3a4875859f1202a4095961b16647daa36e29b2ebc73b",
+    "buildManifestEvidenceRef": "E068",
+    "buildInputRevisions": {
+      "rust/Cargo.toml": "e8260798fdffe17e78e61d8e64706fb8ff5e29b7",
+      "rust/Cargo.lock": "3e626fdb4a826294b5cfb2986a4c0cb94e48be6e",
+      "rust/cli": "80309d095128b18428c7074c88c96ba765849181",
+      "rust/bridge-host": "706633cbfdd52072a905b2c60cdcb79452615348",
+      "rust/legacy-plugin": "1283b9267a2d4038509a3b7ddf1f29e01bd58d18",
+      "packages/sdk": "a24acc3ef2455e3512416fb18680bb67841b95bd",
+      "packages/plugin": "bb0dcc34622eae933ee4354d468d1fae6bb01bfc"
+    },
+    "bridgeHost": {
+      "path": "rust/target/epic3-frozen/c35a133d1dd629189f1d93e62c4819735b253eb2/rust/bridge-host/main.ts",
+      "sourceRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "sourceTreeRevision": "706633cbfdd52072a905b2c60cdcb79452615348",
+      "sourceBlobRevision": "e0baa7667fc3b2148919bc88269ed10fc95c060e",
+      "sha256": "e1c9ff9d86fd9889933ea49136a32d4720b5b4337f5b24e47ab20cb04f76e3bf",
+      "runtime": "Bun 1.4.2 (744846f84), observed in accepted logs; no independent host release version is asserted."
+    },
+    "jsInputs": [
+      {
+        "role": "bridge host entrypoint",
+        "path": "rust/target/epic3-frozen/c35a133d1dd629189f1d93e62c4819735b253eb2/rust/bridge-host/main.ts",
+        "sha256": "e1c9ff9d86fd9889933ea49136a32d4720b5b4337f5b24e47ab20cb04f76e3bf"
+      },
+      {
+        "role": "selected Effect request-transform fixture",
+        "path": "rust/e2e/tests/m2-request-transform/plugin.ts",
+        "sha256": "8aebb06e5cbb437fad8e5ba87492047b9bcfce50ce90be5baa0f30a95edfb1b8"
+      },
+      {
+        "role": "unchanged legacy-plugin tree revision",
+        "path": "rust/legacy-plugin",
+        "revision": "1283b9267a2d4038509a3b7ddf1f29e01bd58d18"
+      }
+    ],
+    "testSourceRevision": "fe23d63f818d05e52b0514a33e768bd4f3b088dc",
+    "driverSourceRevision": "a5b7c4c206c2c04228e71eeab0cbe9760da7a064",
+    "frozenInventoryReference": {
+      "revision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "binaryPath": "rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/opencode-rust",
+      "binarySha256": "d8ad6e526ad2497f31fcfd00dab6090abe4993d9e7081f69563628d3d3226c18",
+      "bridgeSha256": "e5f3b7f6636ec0793c9a5123c88414407f9b6d6ec134f1b178f74b7e539e028a"
+    },
+    "scope": "Один кандидат c35 для final runtime evidence; акт M0.37 inventory SHA намеренно проверяется на объявленном 08a7 отдельно от шести dynamic cases и остальных runtime replays на c35."
+  },
+  "environments": {
+    "candidateC35": {
+      "OPENCODE_RUST_BIN": "${REPO}/rust/target/epic3-frozen/c35a133d1dd629189f1d93e62c4819735b253eb2/opencode-rust",
+      "OPENCODE_BUN": "/home/btnt51/.bun/bin/bun",
+      "OPENCODE_BRIDGE_HOST": "${REPO}/rust/target/epic3-frozen/c35a133d1dd629189f1d93e62c4819735b253eb2/rust/bridge-host/main.ts",
+      "PYTHONPATH": "${REPO}/rust/target/continuation-worktree/rust/e2e",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OPENCODE_TEST_PLUGIN_ROOT": "${REPO}/rust/target/continuation-worktree/packages/plugin",
+      "OPENCODE_TEST_EFFECT_ROOT": "${REPO}/rust/target/continuation-worktree/packages/sdk/node_modules/effect",
+      "PATH": "/home/btnt51/.bun/bin:${PATH}"
+    },
+    "inventoryReference": {
+      "OPENCODE_RUST_BIN": "${REPO}/rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/opencode-rust",
+      "OPENCODE_BUN": "/home/btnt51/.bun/bin/bun",
+      "OPENCODE_BRIDGE_HOST": "${REPO}/rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/rust/bridge-host/main.ts",
+      "PYTHONPATH": "${REPO}/rust/target/continuation-worktree/rust/e2e",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OPENCODE_TEST_PLUGIN_ROOT": "${REPO}/rust/target/continuation-worktree/packages/plugin",
+      "OPENCODE_TEST_EFFECT_ROOT": "${REPO}/rust/target/continuation-worktree/packages/sdk/node_modules/effect",
+      "PATH": "/home/btnt51/.bun/bin:${PATH}"
+    },
+    "usageC35": {
+      "OPENCODE_RUST_BIN": "${REPO}/rust/target/epic3-frozen/c35a133d1dd629189f1d93e62c4819735b253eb2/opencode-rust",
+      "OPENCODE_BUN": "/home/btnt51/.bun/bin/bun",
+      "OPENCODE_BRIDGE_HOST": "${REPO}/rust/target/epic3-frozen/c35a133d1dd629189f1d93e62c4819735b253eb2/rust/bridge-host/main.ts",
+      "PYTHONPATH": "${REPO}/rust/target/continuation-worktree/rust/e2e",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OPENCODE_TEST_PLUGIN_ROOT": "${REPO}/rust/target/continuation-worktree/packages/plugin",
+      "OPENCODE_TEST_EFFECT_ROOT": "${REPO}/rust/target/continuation-worktree/packages/sdk/node_modules/effect",
+      "PATH": "/home/btnt51/.bun/bin:${PATH}",
+      "OPENCODE_OLD_RUST_BIN": "${REPO}/rust/target/epic3-frozen/08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7/opencode-rust"
+    },
+    "cargoReleaseC35": {
+      "OPENCODE_RUST_BIN": "${REPO}/rust/target/epic3-frozen/c35a133d1dd629189f1d93e62c4819735b253eb2/opencode-rust",
+      "OPENCODE_BUN": "/home/btnt51/.bun/bin/bun",
+      "OPENCODE_BRIDGE_HOST": "${REPO}/rust/target/epic3-frozen/c35a133d1dd629189f1d93e62c4819735b253eb2/rust/bridge-host/main.ts",
+      "PYTHONPATH": "${REPO}/rust/target/continuation-worktree/rust/e2e",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OPENCODE_TEST_PLUGIN_ROOT": "${REPO}/rust/target/continuation-worktree/packages/plugin",
+      "OPENCODE_TEST_EFFECT_ROOT": "${REPO}/rust/target/continuation-worktree/packages/sdk/node_modules/effect",
+      "PATH": "/home/btnt51/.bun/bin:${PATH}",
+      "CARGO_TARGET_DIR": "${REPO}/rust/target"
+    },
+    "selectionTests": {
+      "OPENCODE_BUN": "/home/btnt51/.bun/bin/bun",
+      "PATH": "/home/btnt51/.bun/bin:${PATH}"
+    }
+  },
+  "commands": [
+    {
+      "id": "inventory-reference-08a7",
+      "cwd": "rust/e2e/tests/m2-operation-inventory",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-fv",
+        "test_operation_inventory.InventoryContractTests"
+      ],
+      "environment": "inventoryReference",
+      "purpose": "Историческая проверка SHA inventory выполняется на объявленном frozen 08a7; это не runtime-проверка c35."
+    },
+    {
+      "id": "inventory-runtime-c35",
+      "cwd": "rust/e2e/tests/m2-operation-inventory",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-fv",
+        "test_operation_inventory.PublicTransportSmoke",
+        "test_operation_inventory.HttpForwardingTests"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Только JSONL/HTTP runtime smoke и forwarding на c35."
+    },
+    {
+      "id": "map-contract-c35",
+      "cwd": "rust/e2e/tests/m2-reference-map",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-fv",
+        "test_reference_map"
+      ],
+      "environment": "candidateC35",
+      "purpose": "MAP/SCP public contract checks."
+    },
+    {
+      "id": "store-replay-c35",
+      "cwd": ".",
+      "argv": [
+        "python3",
+        "specs/evidence/rust-m2-final/drivers/store.py"
+      ],
+      "environment": "candidateC35",
+      "purpose": "SQLite seed, SIGXFSZ interrupted write, normal reopen/integrity and malformed/unknown-schema refusal."
+    },
+    {
+      "id": "single-writer-c35",
+      "cwd": ".",
+      "argv": [
+        "python3",
+        "specs/evidence/rust-m2-final/drivers/single-writer.py"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Final O_RDWR owner, DB_BUSY second opener and retained inbox."
+    },
+    {
+      "id": "paired-gate-c35",
+      "cwd": ".",
+      "argv": [
+        "python3",
+        "specs/evidence/rust-m2-final/drivers/paired.py"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Shared deterministic JSONL/HTTP prompt, tool result, assistant continuation and reopen comparison."
+    },
+    {
+      "id": "owner-c35",
+      "cwd": ".",
+      "argv": [
+        "python3",
+        "specs/evidence/rust-m2-final/drivers/owner.py"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Held provider socket/profile ownership and same-history reopen."
+    },
+    {
+      "id": "denied-tools-c35",
+      "cwd": ".",
+      "argv": [
+        "python3",
+        "specs/evidence/rust-m2-final/drivers/denied.py"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Shell/write request refusal in echo-only profile."
+    },
+    {
+      "id": "usage-c35",
+      "cwd": "rust",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "e2e/tests/m2-durable-usage",
+        "-v"
+      ],
+      "environment": "usageC35",
+      "purpose": "Durable usage suite; old-candidate comparison is explicitly bound to frozen 08a7."
+    },
+    {
+      "id": "transform-c35",
+      "cwd": "rust",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "e2e/tests/m2-request-transform",
+        "-v"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Selected Effect request transformation tests."
+    },
+    {
+      "id": "active-tool-cancel-c35",
+      "cwd": "rust/e2e/tests/m2-safe-tool-cancel",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-fv",
+        "test_active_tool_cancel.ActiveToolCancelTests"
+      ],
+      "environment": "candidateC35",
+      "purpose": "One held selected JS Effect tool cancellation on physical/logical profiles."
+    },
+    {
+      "id": "provider-settled-c35",
+      "cwd": ".",
+      "argv": [
+        "bash",
+        "-lc",
+        "tmp=$(mktemp --suffix=.py); gzip -dc specs/evidence/rust-m2-active-tool-cancel/provider-settled-driver.py.gz > \"$tmp\"; python3 \"$tmp\"; rc=$?; rm -f \"$tmp\"; exit \"$rc\""
+      ],
+      "environment": "candidateC35",
+      "purpose": "Replays the held provider stream/EOF observer from the archived driver."
+    },
+    {
+      "id": "retained-m2-c35",
+      "cwd": "rust/target/continuation-worktree/rust",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-fv",
+        "test_m2a_agent",
+        "test_m2b_http",
+        "test_m2c_live"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Full retained final M2 suite (agent, HTTP, live harness unit cases); historical accepted logs are not relabeled."
+    },
+    {
+      "id": "retained-m1-c35",
+      "cwd": "rust/target/continuation-worktree/rust",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-fv",
+        "test_m1c_bridge",
+        "test_m1d_legacy",
+        "test_m1e_legacy_hooks",
+        "test_m1f_supervisor",
+        "test_m1g_bootstrap",
+        "test_bridge_m1a",
+        "test_m1b_bridge",
+        "test_cli_inventory"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Full retained serial M1 bridge/bootstrap suite."
+    },
+    {
+      "id": "m3d-cancel-c35",
+      "cwd": "rust/target/continuation-worktree/rust",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-fv",
+        "test_m3d_cancel"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Nine M3D cancellation cases."
+    },
+    {
+      "id": "session-regressions-c35",
+      "cwd": "rust/target/continuation-worktree/rust",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-fv",
+        "test_m3c_execution.M3CExecutionTests.test_resume_joins_selected_period_and_returns_after_settlement",
+        "test_m3c_execution.M3CExecutionTests.test_interrupt_with_resume_runs_retained_steer_and_keeps_queue_parked",
+        "test_m2h_parallel.ParallelSessions.test_failure_and_interrupt_release_only_their_slots",
+        "test_m2h_parallel.ParallelSessions.test_interrupt_stops_only_the_named_owned_drain"
+      ],
+      "environment": "candidateC35",
+      "purpose": "Exactly the four accepted session-regression cases."
+    },
+    {
+      "id": "cargo-release-c35",
+      "cwd": "rust/target/continuation-worktree/rust",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release"
+      ],
+      "environment": "cargoReleaseC35",
+      "purpose": "Locked offline release-mode Rust tests."
+    },
+    {
+      "id": "selection-policy",
+      "cwd": "rust/target/continuation-worktree/rust/e2e",
+      "argv": [
+        "bun",
+        "--no-env-file",
+        "test",
+        "tests/zen-live-runtime.test.ts",
+        "tests/zen-live-policy.test.ts",
+        "tests/openrouter-live-policy.test.ts"
+      ],
+      "environment": "selectionTests",
+      "purpose": "51 model-selection/helper policy tests; no catalog query or inference is represented by this log."
+    }
+  ],
+  "runs": [
+    {
+      "runId": "inventory-reference-08a7",
+      "candidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "storyIds": [
+        "3-001"
+      ],
+      "commandId": "inventory-reference-08a7",
+      "evidenceRefs": [
+        "E005"
+      ],
+      "summary": "Исторический InventoryContractTests SHA assertion against 08a7.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "inventory-runtime-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-001"
+      ],
+      "commandId": "inventory-runtime-c35",
+      "evidenceRefs": [
+        "E004"
+      ],
+      "summary": "Шесть public runtime/forwarding checks against c35.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "map-contract-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-004",
+        "3-008"
+      ],
+      "commandId": "map-contract-c35",
+      "evidenceRefs": [
+        "E014"
+      ],
+      "summary": "Восемь final map/scope contract checks.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "store-replay-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-002",
+        "3-005",
+        "3-006",
+        "3-009"
+      ],
+      "commandId": "store-replay-c35",
+      "evidenceRefs": [
+        "E009",
+        "E073"
+      ],
+      "summary": "Final store fault/recovery/rejection replay.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "single-writer-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-011"
+      ],
+      "commandId": "single-writer-c35",
+      "evidenceRefs": [
+        "E026",
+        "E074"
+      ],
+      "summary": "Final single writer replay.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "paired-gate-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-003",
+        "3-009",
+        "3-012",
+        "3-014",
+        "3-016",
+        "3-017",
+        "3-020",
+        "3-021",
+        "3-023",
+        "3-025",
+        "3-028",
+        "3-029",
+        "3-030",
+        "3-031",
+        "3-032",
+        "3-035"
+      ],
+      "commandId": "paired-gate-c35",
+      "evidenceRefs": [
+        "E011",
+        "E072"
+      ],
+      "summary": "Final common deterministic two-transport prompt/tool/answer/reopen journey.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "owner-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-033"
+      ],
+      "commandId": "owner-c35",
+      "evidenceRefs": [
+        "E065",
+        "E076"
+      ],
+      "summary": "Final held request process/socket ownership and reopen.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "denied-tools-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-015"
+      ],
+      "commandId": "denied-tools-c35",
+      "evidenceRefs": [
+        "E034",
+        "E075"
+      ],
+      "summary": "Final shell/write refusals.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "usage-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-017"
+      ],
+      "commandId": "usage-c35",
+      "evidenceRefs": [
+        "E040"
+      ],
+      "summary": "Eleven final durable usage tests.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "transform-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-007",
+        "3-010"
+      ],
+      "commandId": "transform-c35",
+      "evidenceRefs": [
+        "E020"
+      ],
+      "summary": "Seven final request transform tests.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "active-tool-cancel-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-024",
+        "3-026"
+      ],
+      "commandId": "active-tool-cancel-c35",
+      "evidenceRefs": [
+        "E068",
+        "E050",
+        "E056",
+        "E031",
+        "E054",
+        "E053",
+        "E052",
+        "E069",
+        "E070",
+        "E071"
+      ],
+      "summary": "Final selected JS tool cancellation; retained 88/130/9/4/36 suites; no repeat needed.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "provider-settled-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-019",
+        "3-022"
+      ],
+      "commandId": "provider-settled-c35",
+      "evidenceRefs": [
+        "E045",
+        "E079"
+      ],
+      "summary": "Final held provider response ends at visible delta; EOF, interrupted/user history and empty ownership observed.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "retained-m2-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-013",
+        "3-018",
+        "3-019",
+        "3-022",
+        "3-027",
+        "3-030",
+        "3-032",
+        "3-034"
+      ],
+      "commandId": "retained-m2-c35",
+      "evidenceRefs": [
+        "E031"
+      ],
+      "summary": "Retained 88 final M2 agent/HTTP checks; final command is explicit and reproducible.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "retained-m1-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-003",
+        "3-007",
+        "3-010",
+        "3-016"
+      ],
+      "commandId": "retained-m1-c35",
+      "evidenceRefs": [
+        "E054"
+      ],
+      "summary": "Retained 130 serial M1 bridge/bootstrap checks.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "m3d-cancel-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-024",
+        "3-026"
+      ],
+      "commandId": "m3d-cancel-c35",
+      "evidenceRefs": [
+        "E053"
+      ],
+      "summary": "Nine M3D cancellation checks.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "session-regressions-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-024",
+        "3-026"
+      ],
+      "commandId": "session-regressions-c35",
+      "evidenceRefs": [
+        "E052"
+      ],
+      "summary": "Four named M3C/M2H regression checks.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "cargo-release-c35",
+      "candidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "storyIds": [
+        "3-024",
+        "3-026"
+      ],
+      "commandId": "cargo-release-c35",
+      "evidenceRefs": [
+        "E069"
+      ],
+      "summary": "Release Rust test log from final candidate.",
+      "scope": "final or deliberately historical evidence"
+    },
+    {
+      "runId": "selection-policy",
+      "candidateRevision": null,
+      "storyIds": [],
+      "commandId": "selection-policy",
+      "evidenceRefs": [
+        "E077"
+      ],
+      "summary": "Policy/helper tests only; support-only, not a model catalog selection.",
+      "scope": "support-only"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E068",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/build.json",
+      "sha256": "d1e680ad8ea2c57e795db7a22094dcbc417c4a3aae82f08921d0634c8432a4c3"
+    },
+    {
+      "id": "E050",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/cancel-act.json",
+      "sha256": "f7d1247e95951c0717837131f783dae437055e7e8016b8abc151ddf657803bda"
+    },
+    {
+      "id": "E051",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/cancel-public.log",
+      "sha256": "02d3d5514784aecb0294ba711aec36045c8d98e38012e07b47a44499fff50c15"
+    },
+    {
+      "id": "E069",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/cargo-tests.log.gz",
+      "sha256": "28ea59bca3d8bf7b37d89283d26ae64efddf5a196f5012c9cf0cdadb9503cd37"
+    },
+    {
+      "id": "E071",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/clippy.log.gz",
+      "sha256": "a3455480711239640b7b6c20f496a8b971de1109cfc53cb5798eb5ba107d0f3a"
+    },
+    {
+      "id": "E070",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/foundation-check.log.gz",
+      "sha256": "f14a6efb5b76a71958ebc4b4d5e88120d456286b6a32fac2836988035beb0788"
+    },
+    {
+      "id": "E057",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/owned-tasks.log",
+      "sha256": "7795d5d8ebbeec4d4446f9fca55bea046da27fb79359cba0b2af69227cd7a973"
+    },
+    {
+      "id": "E056",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/ownership-act.json",
+      "sha256": "667cdf1ab937784e4894617da8c6253885797fb5276f2036112fc3c3520ddd1c"
+    },
+    {
+      "id": "E079",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/provider-settled-driver.py.gz",
+      "sha256": "3be4722ed8f136e24a28fcea727f5bdb880786cb537c9539762827bdf0baebba"
+    },
+    {
+      "id": "E045",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/provider-settled.json",
+      "sha256": "f9c3fee9b370b3eb0937e0975b28f761a636ac7a5e40c5c1ec2a2ea56456dca6"
+    },
+    {
+      "id": "E031",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/retained-agent-http.log",
+      "sha256": "fc3f8db4d858db4d95b03939e81a443e76301eb96aa9ecf87d5dc18197c181f3"
+    },
+    {
+      "id": "E054",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/retained-bridge-serial.log",
+      "sha256": "4f419c88626ab2ca30a02abf9c67a6cd11bc6afb4fc215ed20a632e4b35501ab"
+    },
+    {
+      "id": "E053",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/retry-controls.log",
+      "sha256": "864a369984f5f4351595a8cab504e104f5b85b23ed3dce2509213863fd9f2b57"
+    },
+    {
+      "id": "E052",
+      "path": "specs/evidence/rust-m2-active-tool-cancel/session-regressions.log",
+      "sha256": "76c61108291c1ce5558ae14154771759e3898118cdbf1fccb3a357a90426415c"
+    },
+    {
+      "id": "E038",
+      "path": "specs/evidence/rust-m2-durable-usage/durable-usage-suite.log",
+      "sha256": "aba0cbb948b5353a25e870cc6b4136a851959dc8edaceeb5e10496bf52429475"
+    },
+    {
+      "id": "E028",
+      "path": "specs/evidence/rust-m2-durable-usage/paired-gate.json",
+      "sha256": "350e8731620510cfd56a82c93630f24fa6f1aeb721aca9fe6e4be79ddd6a78ac"
+    },
+    {
+      "id": "E039",
+      "path": "specs/evidence/rust-m2-durable-usage/retained-agent-http-accounting.log",
+      "sha256": "bbf12a1d6922bd074f72269ef76baa3c99b28cdb15f848466521db4c5228e346"
+    },
+    {
+      "id": "E037",
+      "path": "specs/evidence/rust-m2-durable-usage/usage-act.json",
+      "sha256": "8e5eae8b98d723b42468e036f800da4bd90bc4c1ad06a57e103c0236dda6614e"
+    },
+    {
+      "id": "E034",
+      "path": "specs/evidence/rust-m2-final/denied-tools.json",
+      "sha256": "5ddb23f0ae6056bafbc654a144980624feab094b2b03c94757a4ec23ecab7cc0"
+    },
+    {
+      "id": "E075",
+      "path": "specs/evidence/rust-m2-final/drivers/denied.py",
+      "sha256": "6d87c4544ee3e0dcf03cd90e57b22e8321f8dec6b7869b9b8481d3e79e67a58d"
+    },
+    {
+      "id": "E076",
+      "path": "specs/evidence/rust-m2-final/drivers/owner.py",
+      "sha256": "8358c69bf4c41aab0217e44aa0c01b39ae2eab64664853241b9143740c9bf5bc"
+    },
+    {
+      "id": "E072",
+      "path": "specs/evidence/rust-m2-final/drivers/paired.py",
+      "sha256": "48f97a0184c6476748da028b8b226d949346cc48b391fba13c528021f83c9604"
+    },
+    {
+      "id": "E074",
+      "path": "specs/evidence/rust-m2-final/drivers/single-writer.py",
+      "sha256": "3b07a67c2f1fc82cd452df15f36d3dfb611f0737601bd0853e7f895db020d56d"
+    },
+    {
+      "id": "E073",
+      "path": "specs/evidence/rust-m2-final/drivers/store.py",
+      "sha256": "abe36f522f006fa45dfa26f3653d33554fd5ee2e16dd53d1f27d67ce573d5e15"
+    },
+    {
+      "id": "E005",
+      "path": "specs/evidence/rust-m2-final/inventory-reference.log",
+      "sha256": "cfa056c85e18cd7c113098ae164685d0b75f9632c4dad7ce812370358e921e9b"
+    },
+    {
+      "id": "E004",
+      "path": "specs/evidence/rust-m2-final/inventory-runtime.log",
+      "sha256": "d3db0aabe481292d9411fadf29d31baf2553c0a4ffeeed173e1b0f559b0eb0ab"
+    },
+    {
+      "id": "E014",
+      "path": "specs/evidence/rust-m2-final/map.log",
+      "sha256": "b5cb67ebbeed08a572837ff972e58bd194cfacf1bd751698991690e6c4598a52"
+    },
+    {
+      "id": "E065",
+      "path": "specs/evidence/rust-m2-final/owner.json",
+      "sha256": "de4112d286f0ba66cd6b95b88b9526f6d8c7c7fc6d93a38485606be135b6431a"
+    },
+    {
+      "id": "E011",
+      "path": "specs/evidence/rust-m2-final/paired-gate.json",
+      "sha256": "21e0e6b178d92227c79f329c646142c84f328350a7ebd9e9a9f31cd709394ed8"
+    },
+    {
+      "id": "E077",
+      "path": "specs/evidence/rust-m2-final/selection.log",
+      "sha256": "6d52d6c38b9d05c6f7e4b5d73b153ccc90b5fb8be7df95495950d1ffb9f5554f"
+    },
+    {
+      "id": "E026",
+      "path": "specs/evidence/rust-m2-final/single-writer.json",
+      "sha256": "ad38d9de3f9c653a46edf922067376604720cb82c2f5f2735657394323d78afd"
+    },
+    {
+      "id": "E009",
+      "path": "specs/evidence/rust-m2-final/store-replay.json",
+      "sha256": "239cb96d6f47aac375ea2301ba14ee639be97b6976c81784326c451ff8152a6c"
+    },
+    {
+      "id": "E020",
+      "path": "specs/evidence/rust-m2-final/transform.log",
+      "sha256": "7bfccc4eea37013f03b2cd3617bca8f9b969d2439d22e231e2b4a52b91854145"
+    },
+    {
+      "id": "E040",
+      "path": "specs/evidence/rust-m2-final/usage.log",
+      "sha256": "860acafd643a49dbb0aaa6bca1007c243025c7520675a68812991e8ba038df4f"
+    },
+    {
+      "id": "E044",
+      "path": "specs/evidence/rust-m2-operations/cancel-stream.json",
+      "sha256": "7ef2371c42e99687cb3aa272fb8ed56a2eed31599a958a11745df70b997d3e62"
+    },
+    {
+      "id": "E042",
+      "path": "specs/evidence/rust-m2-operations/failed-history.json",
+      "sha256": "2b77619eb9b70732c2f369d24a299121cb5aa7ca586f3b2f7578f7baf37474e5"
+    },
+    {
+      "id": "E036",
+      "path": "specs/evidence/rust-m2-operations/forwarding-retained-agent.log",
+      "sha256": "fce5083569ad12d447fa815d3739624aded51412f374b337b165e826cbd7562c"
+    },
+    {
+      "id": "E003",
+      "path": "specs/evidence/rust-m2-operations/forwarding-retained-http.log",
+      "sha256": "0b45f95ee85c7067afdc4083c95cf268ce90a4c15fd17214fa2df101327b73dc"
+    },
+    {
+      "id": "E022",
+      "path": "specs/evidence/rust-m2-operations/identical-reopen.json",
+      "sha256": "f780bdca6bd748c28f11c70928db759d0a999369b7e3dce99575516b9f33a87f"
+    },
+    {
+      "id": "E015",
+      "path": "specs/evidence/rust-m2-operations/interrupted-write.json",
+      "sha256": "c5fa111f18986edbdb0368303ddcd0d34d25ab888069998bd6ade217cb359df5"
+    },
+    {
+      "id": "E001",
+      "path": "specs/evidence/rust-m2-operations/inventory-act.json",
+      "sha256": "8fabf71a68433d0b77aa9a69dc98df2c8e9d80585553a197282a56d379f04701"
+    },
+    {
+      "id": "E002",
+      "path": "specs/evidence/rust-m2-operations/inventory-final.log",
+      "sha256": "87600eb3b225a2386a32f71423e7b1f9929166b82bc816a01bf0db089177520f"
+    },
+    {
+      "id": "E013",
+      "path": "specs/evidence/rust-m2-operations/map-qualification.log",
+      "sha256": "0c8fe03a217ad89d037132828f7174cd28cc029aef527a995dfac4b2b1babfa4"
+    },
+    {
+      "id": "E029",
+      "path": "specs/evidence/rust-m2-operations/protocol-text.json",
+      "sha256": "ac162d8be6bebc43a39b7c1abd9517fde1e91d5515990f8d206c5e832867eb01"
+    },
+    {
+      "id": "E030",
+      "path": "specs/evidence/rust-m2-operations/protocol-text.log",
+      "sha256": "b2bc7fdada69b8c7467d180468d47c679626271b39ade0341a3ba1c35b38a773"
+    },
+    {
+      "id": "E043",
+      "path": "specs/evidence/rust-m2-operations/provider-cancel.json",
+      "sha256": "d6dea0638188bb15efee74fa7f686fa7d4c3915aca8f56464b0cb68c8a0f44ac"
+    },
+    {
+      "id": "E041",
+      "path": "specs/evidence/rust-m2-operations/provider-errors.json",
+      "sha256": "463bdd66938bd96b9560c32a367cd8a5f7a88acc2d9d543525658c70c7b70790"
+    },
+    {
+      "id": "E012",
+      "path": "specs/evidence/rust-m2-operations/qualified-operation-map.json.gz",
+      "sha256": "e9cdc61477201395bb316cc2d09285741b8319dec94c8dadad6459fe5f1e1910"
+    },
+    {
+      "id": "E016",
+      "path": "specs/evidence/rust-m2-operations/rejected-schema.json",
+      "sha256": "33b36059bc83752477690d4e1dd0100fe7a2ad88d6daa38c966efe0ae0a5003b"
+    },
+    {
+      "id": "E025",
+      "path": "specs/evidence/rust-m2-operations/single-writer.json",
+      "sha256": "c57ea97aea3de8896eec5e84122a6df0a87f3ad0a49df7a97693607d5e3a2a73"
+    },
+    {
+      "id": "E006",
+      "path": "specs/evidence/rust-m2-operations/store-plugin-run.json",
+      "sha256": "5c4ab70ae25bdb1aef9886554c476d78df81c94a5a92247b7421f95334257634"
+    },
+    {
+      "id": "E008",
+      "path": "specs/evidence/rust-m2-operations/store-plugin-unittest.log",
+      "sha256": "46c311fb5e8879184f6a5f52bfc0f980234a87c69972c4906a30adcc8c5ece99"
+    },
+    {
+      "id": "E007",
+      "path": "specs/evidence/rust-m2-operations/store-schema.json",
+      "sha256": "3613bc8bc727cb696a9d67a48be72f6085f31acd785f97d25cdffd6b7062f0af"
+    },
+    {
+      "id": "E035",
+      "path": "specs/evidence/rust-m2-operations/tool-call-callID.json",
+      "sha256": "1e14086bcf33cb7fdfaa6866b96cd9c355ee0e530c697f488a247f8aec7eb718"
+    },
+    {
+      "id": "E010",
+      "path": "specs/evidence/rust-m2-operations/unchanged-plugin.json",
+      "sha256": "a0fb6f0070c48f78ff0ef58caabe748f666b5ade77c2e2abe5ced59f4cf9fd20"
+    },
+    {
+      "id": "E024",
+      "path": "specs/evidence/rust-m2-request-transform/native-outcomes-accepted.log",
+      "sha256": "0ab8eb04b305108cba2424dbd0564d4e078309858eedc012f57f1fce9fc201bf"
+    },
+    {
+      "id": "E017",
+      "path": "specs/evidence/rust-m2-request-transform/native-wire.json",
+      "sha256": "6d2ef23f2c21c0a818a1bae227f7e896dce5b59edbb11e985ac7e53fb213b0b8"
+    },
+    {
+      "id": "E019",
+      "path": "specs/evidence/rust-m2-request-transform/native-wire.log",
+      "sha256": "3a2d95fb382d4a1468eb3b6daba0f480f1bcd65f38cab55d6612fd1b3fad8404"
+    },
+    {
+      "id": "E023",
+      "path": "specs/evidence/rust-m2-request-transform/plugin-outcomes.json",
+      "sha256": "130025877d425f7b8e8f28fa2b20d3b7aa63b88a805aa78604628b0b2b0b98d9"
+    },
+    {
+      "id": "E018",
+      "path": "specs/evidence/rust-m2-request-transform/specimen.json",
+      "sha256": "08e2b6eb7f8bb182b36c29cb512e43cba3eb7580302cf0a008b809a3327ad849"
+    },
+    {
+      "id": "E027",
+      "path": "specs/evidence/rust-m2-session/3-012.json",
+      "sha256": "960025fce6c5b17c542fc2946ba1965127ad133cdceceeb1591b9fa836c65b79"
+    },
+    {
+      "id": "E032",
+      "path": "specs/evidence/rust-m2-session/3-014.json",
+      "sha256": "b0d63ca190e348c1cfd3a83da6414bf56b9c03beca7dfda5e705ba87007667df"
+    },
+    {
+      "id": "E033",
+      "path": "specs/evidence/rust-m2-session/3-015.json",
+      "sha256": "809304ce932652034ef8fca912aa6e1e0f70b4fb5c96477d0ee05bf459914c68"
+    },
+    {
+      "id": "E046",
+      "path": "specs/evidence/rust-m2-session/3-020.json",
+      "sha256": "6c7a625cf227357670261c6a830b6a20a87204903bbf3e62cd7b9e785a3bd7c3"
+    },
+    {
+      "id": "E047",
+      "path": "specs/evidence/rust-m2-session/3-021.json",
+      "sha256": "cd33c39014de26adf8e080acb422a571f01a9f634c5f29e458e377ba7e9ee883"
+    },
+    {
+      "id": "E048",
+      "path": "specs/evidence/rust-m2-session/3-022.json",
+      "sha256": "3234f15c50440522e1f7730851983bb1961734cb89a2cbf0868a7d752de60da8"
+    },
+    {
+      "id": "E049",
+      "path": "specs/evidence/rust-m2-session/3-023.json",
+      "sha256": "791be72851930e80fa8718bc8888c6de8a744a9f2512bd921bea6efc0f312d83"
+    },
+    {
+      "id": "E055",
+      "path": "specs/evidence/rust-m2-session/3-025.json",
+      "sha256": "ef10f04ff257ab20c2e56e438fb795f7178a5c3e05459c8f375d24b3051e4ce2"
+    },
+    {
+      "id": "E058",
+      "path": "specs/evidence/rust-m2-session/3-027.json",
+      "sha256": "9ff444013cd019368221969ec9196fe4aaae9394658b23ec2ed8a9d2de1eae07"
+    },
+    {
+      "id": "E059",
+      "path": "specs/evidence/rust-m2-session/3-028.json",
+      "sha256": "f6edd12b628f49daa2f0e54de411eda4b6b2ccc8b1304fbf356c8fced14ce2b8"
+    },
+    {
+      "id": "E060",
+      "path": "specs/evidence/rust-m2-session/3-029.json",
+      "sha256": "cce3c02dbc78c8a16753c927713e86a927ab2108920f7d136fa89c50068a6454"
+    },
+    {
+      "id": "E061",
+      "path": "specs/evidence/rust-m2-session/3-030.json",
+      "sha256": "8ff7b4c968b8972fbd05d5fbb0e7a54d9ee31788e33c90fa18c4efc41e7e3083"
+    },
+    {
+      "id": "E062",
+      "path": "specs/evidence/rust-m2-session/3-031.json",
+      "sha256": "a987ce2c9c573420ef34e69873c1e2dd87b718946b5079eba4dd30a187717848"
+    },
+    {
+      "id": "E063",
+      "path": "specs/evidence/rust-m2-session/3-032.json",
+      "sha256": "3d56163ae1cbbcf3a5281c96dd6e85ede8dc6ff7d710d40b8c76d71984122f85"
+    },
+    {
+      "id": "E064",
+      "path": "specs/evidence/rust-m2-session/3-033.json",
+      "sha256": "6fef6fe39b7e15e79394d252e489bffdfe94c3deedc572e93a46d7e0d0904122"
+    },
+    {
+      "id": "E066",
+      "path": "specs/evidence/rust-m2-session/3-034.json",
+      "sha256": "a2e93b4e782ef522d3ab044a69af47c69732f06727b5979de09e2a71b49c047a"
+    },
+    {
+      "id": "E067",
+      "path": "specs/evidence/rust-m2-session/3-035.json",
+      "sha256": "2b0a0d2fe2b19449574a21c87adfd9c4321ca44ceb3226dd9af166dded644f98"
+    },
+    {
+      "id": "E021",
+      "path": "specs/rust-m2-operation-reference-map.json",
+      "sha256": "ec63a11f6565cc351afd7120821464d12852e982ab0592910b6ddb1a447550ab"
+    },
+    {
+      "id": "E078",
+      "path": "specs/rust-m2c-status.md",
+      "sha256": "043956b55eb709e5aa6147d116b258979708d8df1b74e9bc99e83a8e99e96de8"
+    }
+  ],
+  "stories": [
+    {
+      "id": "3-001",
+      "case": "M2.01.r01",
+      "title": "Перечень всех экспериментальных операций с публичными входами/выходами.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E001",
+      "supportingEvidenceRefs": [
+        "E002",
+        "E003",
+        "E004",
+        "E005"
+      ],
+      "inputs": {
+        "inventoryTarget": "08a7 frozen ARM64 artifact",
+        "runtimeTarget": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+        "surfaceCounts": {
+          "commands": 32,
+          "launches": 2,
+          "experimentalRoutes": 2
+        }
+      },
+      "expectedObservable": "Historical identity assertion reports binary d8ad… and bridge e5f3… for 08a7; the 6 PublicTransportSmoke/HttpForwardingTests pass on c35. These are separate assertions, not a single candidate.",
+      "sharedRunIds": [
+        "inventory-reference-08a7",
+        "inventory-runtime-c35"
+      ],
+      "replayCommandIds": [
+        "inventory-reference-08a7",
+        "inventory-runtime-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-002",
+      "case": "M2.02.r01",
+      "title": "Durable store create/open и schema version.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "9b7bd37558cbf7a59f4e29d3ade2e280ffa44cdb",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E006",
+      "supportingEvidenceRefs": [
+        "E007",
+        "E008",
+        "E009"
+      ],
+      "inputs": {
+        "profile": "fresh temporary isolated directory",
+        "sessionID": "store-schema",
+        "phases": [
+          "create",
+          "close",
+          "read SQLite header",
+          "reopen",
+          "read header/history"
+        ]
+      },
+      "expectedObservable": "Both reads report application_id=1295139121 and user_version=1; history is empty after the recorded create path.",
+      "sharedRunIds": [
+        "store-replay-c35"
+      ],
+      "replayCommandIds": [
+        "store-replay-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-003",
+      "case": "M2.05.r01",
+      "title": "Загружается unchanged JS plugin.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "9b7bd37558cbf7a59f4e29d3ade2e280ffa44cdb",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E006",
+      "supportingEvidenceRefs": [
+        "E010",
+        "E008",
+        "E011"
+      ],
+      "inputs": {
+        "plugin": "unchanged rust/bridge-host/m2a-plugin.ts",
+        "tool": "echo",
+        "argumentText": "hello"
+      },
+      "expectedObservable": "Plugin emits JS:hello; next provider request preserves the same tool call ID.",
+      "sharedRunIds": [
+        "paired-gate-c35",
+        "retained-m1-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35",
+        "retained-m1-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-004",
+      "case": "M2.01.r02",
+      "title": "Связать каждую операцию с M0 scenario и оставить точный delta.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E012",
+      "supportingEvidenceRefs": [
+        "E013",
+        "E014"
+      ],
+      "inputs": {
+        "nativeBindings": 36,
+        "referenceRelease": "2.3.2",
+        "scenarioIDPrefix": "http-v232:"
+      },
+      "expectedObservable": "Accepted gzip map contains 36 bindings; no M6 consumers were treated as closed in the MAP phase. Current map shape is checked separately by map.log.",
+      "sharedRunIds": [
+        "map-contract-c35"
+      ],
+      "replayCommandIds": [
+        "map-contract-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-005",
+      "case": "M2.02.r02",
+      "title": "Atomic write и recovery после прерывания записи.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "9b7bd37558cbf7a59f4e29d3ade2e280ffa44cdb",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E015",
+      "supportingEvidenceRefs": [
+        "E009"
+      ],
+      "inputs": {
+        "profile": "Linux ARM64 isolated SQLite",
+        "itemID": "saved",
+        "text": "acknowledged",
+        "resume": false,
+        "fault": {
+          "signal": "SIGXFSZ",
+          "fileSizeLimitBytes": 40960,
+          "attemptedItemID": "oversizewrite",
+          "attemptedText": "ASCII x × 65000"
+        }
+      },
+      "expectedObservable": "The restricted process exits -25 without reply; normal reopen retains only the acknowledged saved inbox item and PRAGMA integrity_check is ok.",
+      "sharedRunIds": [
+        "store-replay-c35"
+      ],
+      "replayCommandIds": [
+        "store-replay-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-006",
+      "case": "M2.02.r03",
+      "title": "Malformed/unknown schema даёт public error.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "9b7bd37558cbf7a59f4e29d3ade2e280ffa44cdb",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E016",
+      "supportingEvidenceRefs": [
+        "E009"
+      ],
+      "inputs": {
+        "cases": [
+          "malformed: b\"Not a sqlite database\" + 120 NUL",
+          "unknown-version: application_id=1295139121,user_version=65535"
+        ]
+      },
+      "expectedObservable": "Each open exits 1 with DB_NOT_ISOLATED and unchanged input file hash.",
+      "sharedRunIds": [
+        "store-replay-c35"
+      ],
+      "replayCommandIds": [
+        "store-replay-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-007",
+      "case": "M2.05.r02",
+      "title": "Plugin transform действует на объявленной фазе одного request.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E017",
+      "supportingEvidenceRefs": [
+        "E018",
+        "E019",
+        "E020"
+      ],
+      "inputs": {
+        "callbackFixture": "specs/evidence/rust-m2-request-transform/specimen.json",
+        "callbackSha256": "8aebb06e5cbb437fad8e5ba87492047b9bcfce50ce90be5baa0f30a95edfb1b8",
+        "profiles": [
+          "JSONL",
+          "HTTP"
+        ],
+        "provider": "loopback"
+      },
+      "expectedObservable": "Observed transformed headers/baseURL on provider request, session isolation, terminal failure and continued usability; final frozen transform suite passes 7 cases.",
+      "sharedRunIds": [
+        "transform-c35",
+        "retained-m1-c35"
+      ],
+      "replayCommandIds": [
+        "transform-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-008",
+      "case": "M2.01.r03",
+      "title": "Граница scope: M6 consumers вынесены, список не содержит их как закрытых.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E021",
+      "supportingEvidenceRefs": [
+        "E014"
+      ],
+      "inputs": {
+        "consumerLanes": [
+          "web",
+          "tui",
+          "desktop",
+          "sdk.Promise",
+          "sdk.Effect",
+          "acp"
+        ],
+        "mapBindings": 36
+      },
+      "expectedObservable": "Root map lists five Original consumer lanes; Rust M6 journeys remain deferred and no M6 PASS is asserted.",
+      "sharedRunIds": [
+        "map-contract-c35"
+      ],
+      "replayCommandIds": [
+        "map-contract-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-009",
+      "case": "M2.02.r04",
+      "title": "Reopen возвращает те же подтверждённые записи.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "9b7bd37558cbf7a59f4e29d3ade2e280ffa44cdb",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E022",
+      "supportingEvidenceRefs": [
+        "E009",
+        "E011"
+      ],
+      "inputs": {
+        "sessionID": "retained",
+        "prompt": {
+          "itemID": "first",
+          "text": "Строка UTF-8"
+        },
+        "enqueue": {
+          "itemID": "parked",
+          "text": "Отложено"
+        },
+        "phases": [
+          "create,prompt,enqueue,history,close",
+          "reopen,history,close"
+        ]
+      },
+      "expectedObservable": "Second process returns structurally identical messages/inbox/lastExecution; providerRequests=1.",
+      "sharedRunIds": [
+        "store-replay-c35",
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "store-replay-c35",
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-010",
+      "case": "M2.05.r03",
+      "title": "Проверены выходной request, plugin error и dispose.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E023",
+      "supportingEvidenceRefs": [
+        "E024",
+        "E020"
+      ],
+      "inputs": {
+        "pluginSpecimen": "original-wire.json",
+        "outcomes": [
+          "success",
+          "hook throws",
+          "replacement URL invalid"
+        ],
+        "reuse": "same plugin instance/session after failure"
+      },
+      "expectedObservable": "Success transforms request; failures map to correlated BRIDGE_FAILED without provider request or successful tool/assistant span; following prompt succeeds; final transform suite passes 7.",
+      "sharedRunIds": [
+        "transform-c35",
+        "retained-m1-c35"
+      ],
+      "replayCommandIds": [
+        "transform-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-011",
+      "case": "M2.02.r05",
+      "title": "Один writer, доказать отсутствие TS writer.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "9b7bd37558cbf7a59f4e29d3ade2e280ffa44cdb",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E025",
+      "supportingEvidenceRefs": [
+        "E026"
+      ],
+      "inputs": {
+        "sessionID": "owner",
+        "admitted": {
+          "itemID": "saved",
+          "text": "owner-check",
+          "resume": false
+        },
+        "secondProcess": "open same DB while first owns it"
+      },
+      "expectedObservable": "First native process holds O_RDWR profile descriptors; Bun bridge has none; second process exits 1/DB_BUSY; reopened inbox retains saved item.",
+      "sharedRunIds": [
+        "single-writer-c35"
+      ],
+      "replayCommandIds": [
+        "single-writer-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-012",
+      "case": "M2.06.r01",
+      "title": "Регистрируется deterministic safe tool.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E027",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E010",
+        "E011"
+      ],
+      "inputs": {
+        "modelTool": "echo",
+        "arguments": {
+          "text": "echo-fixture"
+        },
+        "pluginResult": "JS:echo-fixture"
+      },
+      "expectedObservable": "Provider tool declaration contains only echo; selected invocation yields the fixed transformed result; final paired gate repeats on c35.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-013",
+      "case": "M2.03.r01",
+      "title": "Native protocol отправляет text request и возвращает text.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E029",
+      "supportingEvidenceRefs": [
+        "E030",
+        "E031"
+      ],
+      "inputs": {
+        "endpoint": "POST /chat/completions",
+        "stream": true,
+        "providerText": "fragmented UTF-8 café"
+      },
+      "expectedObservable": "Provider receives model/stream/user message; public history reassembles café.",
+      "sharedRunIds": [
+        "retained-m2-c35"
+      ],
+      "replayCommandIds": [
+        "retained-m2-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-014",
+      "case": "M2.06.r02",
+      "title": "Tool исполняется, результат привязан к вызову и сохраняется.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E032",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E011"
+      ],
+      "inputs": {
+        "callID": "r-c1",
+        "tool": "echo",
+        "arguments": "{\"text\":\"echo-fixture\"}",
+        "result": "JS:echo-fixture"
+      },
+      "expectedObservable": "Assistant tool-call, completed event, persisted tool message and reopened history preserve r-c1; final pair also continues model execution.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-015",
+      "case": "M2.06.r04",
+      "title": "Публично запрещены shell и произвольная запись в этом tool profile.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E033",
+      "supportingEvidenceRefs": [
+        "E034"
+      ],
+      "inputs": {
+        "requestedTools": [
+          "shell",
+          "write"
+        ],
+        "prompt": "Safe profile fixture",
+        "sentinel": "<isolated-project>/fixture.txt"
+      },
+      "expectedObservable": "Only echo is advertised; each request ends PROVIDER_PROTOCOL with one user history item and no sentinel file; final c35 replay confirms both refusals.",
+      "sharedRunIds": [
+        "denied-tools-c35"
+      ],
+      "replayCommandIds": [
+        "denied-tools-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-016",
+      "case": "M2.03.r02",
+      "title": "Tool call/result frames сопоставлены по ID.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E035",
+      "supportingEvidenceRefs": [
+        "E036",
+        "E011"
+      ],
+      "inputs": {
+        "fragments": "tool call streamed in fragments",
+        "callID": "call-1",
+        "toolResult": "JS:hello"
+      },
+      "expectedObservable": "Next provider POST includes tool result with tool_call_id=call-1; invalid tool name and malformed arguments retain distinct public errors.",
+      "sharedRunIds": [
+        "paired-gate-c35",
+        "retained-m1-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35",
+        "retained-m1-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-017",
+      "case": "M2.03.r03",
+      "title": "Usage fields сохранены.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E037",
+      "supportingEvidenceRefs": [
+        "E038",
+        "E039",
+        "E040",
+        "E011"
+      ],
+      "inputs": {
+        "pairedSnapshots": [
+          {
+            "prompt_tokens": 8,
+            "completion_tokens": 2
+          },
+          {
+            "prompt_tokens": 15,
+            "completion_tokens": 3
+          }
+        ],
+        "followingRequest": "messages contain no usage fields"
+      },
+      "expectedObservable": "Normalized totals are 10 and 18 for the two committed spans; usage round-trips through JSONL/HTTP history and final usage suite passes 11.",
+      "sharedRunIds": [
+        "paired-gate-c35",
+        "usage-c35"
+      ],
+      "replayCommandIds": [
+        "usage-c35",
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-018",
+      "case": "M2.03.r04",
+      "title": "Provider error переводится в заявленный terminal result.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E041",
+      "supportingEvidenceRefs": [
+        "E042",
+        "E036",
+        "E031"
+      ],
+      "inputs": {
+        "providerStatus": 503,
+        "requests": 1,
+        "otherCases": [
+          "malformed stream",
+          "unfinished body after DONE"
+        ]
+      },
+      "expectedObservable": "Public terminal is execution.failed/PROVIDER_FAILED with failed history and no private provider body/retry; malformed stream maps PROVIDER_PROTOCOL.",
+      "sharedRunIds": [
+        "retained-m2-c35"
+      ],
+      "replayCommandIds": [
+        "retained-m2-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-019",
+      "case": "M2.03.r05",
+      "title": "Stream cancel закрывает все принадлежащие ресурсы.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E043",
+      "supportingEvidenceRefs": [
+        "E044",
+        "E045"
+      ],
+      "inputs": {
+        "sessionID": "cancel-stream",
+        "itemID": "work",
+        "prompt": "held stream",
+        "visibleDelta": "partial-visible",
+        "interrupt": {
+          "awaitSettlement": true
+        }
+      },
+      "expectedObservable": "Provider peer observes EOF; terminal is interrupted/user; partial assistant text is absent; active sessions are empty.",
+      "sharedRunIds": [
+        "provider-settled-c35",
+        "retained-m2-c35"
+      ],
+      "replayCommandIds": [
+        "provider-settled-c35",
+        "retained-m2-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-020",
+      "case": "M2.04.r01",
+      "title": "Публичное создание Session возвращает устойчивый ID.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E046",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E011"
+      ],
+      "inputs": {
+        "sessionIDs": [
+          "same-session",
+          "same-session"
+        ],
+        "transports": [
+          "JSONL",
+          "HTTP"
+        ],
+        "phases": [
+          "create",
+          "reopen/read"
+        ]
+      },
+      "expectedObservable": "Both transports return the supplied ID and reopened profiles resolve that ID; final paired gate uses same-session on both surfaces.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-021",
+      "case": "M2.06.r03",
+      "title": "Модель продолжает после tool и завершает ответ.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E047",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E011"
+      ],
+      "inputs": {
+        "firstResponse": "echo call r-c1",
+        "toolResult": "JS:echo-fixture",
+        "secondResponse": "final-é"
+      },
+      "expectedObservable": "Second POST includes committed linked tool result; exactly two steps complete with final-é.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-022",
+      "case": "M2.07.r01",
+      "title": "Interrupt активного provider stream завершает его и состояние.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E048",
+      "supportingEvidenceRefs": [
+        "E044",
+        "E045"
+      ],
+      "inputs": {
+        "sessionID": "cancel-stream",
+        "itemID": "work",
+        "prompt": "held stream",
+        "visibleDelta": "partial-visible",
+        "interrupt": {
+          "awaitSettlement": true
+        }
+      },
+      "expectedObservable": "Provider socket closes; one interrupted/user terminal is durable; history retains user message only and active=[]/isActive=false.",
+      "sharedRunIds": [
+        "provider-settled-c35",
+        "retained-m2-c35"
+      ],
+      "replayCommandIds": [
+        "provider-settled-c35",
+        "retained-m2-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-023",
+      "case": "M2.04.r02",
+      "title": "Prompt привязан к этому ID и истории.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E049",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E011"
+      ],
+      "inputs": {
+        "sessionID": "same-session",
+        "itemID": "same-prompt",
+        "text": "Use the echo fixture.",
+        "transports": [
+          "JSONL",
+          "HTTP"
+        ]
+      },
+      "expectedObservable": "Same prompt ID and text appear as first user message on both surfaces; final paired histories match.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-024",
+      "case": "M2.07.r02",
+      "title": "Interrupt активного safe tool завершает принадлежащую работу.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E050",
+      "supportingEvidenceRefs": [
+        "E051",
+        "E052",
+        "E053",
+        "E031",
+        "E054"
+      ],
+      "inputs": {
+        "selectedEffect": "execute.before echo invocation",
+        "profiles": [
+          "physical JSONL",
+          "logical HTTP/SSE"
+        ],
+        "control": "session.interrupt awaitSettlement=true,resume=false"
+      },
+      "expectedObservable": "Finalizer entry occurs before settlement reply; unrelated reads/admission retry remain serviceable; one root terminal is interrupted/user, no successful tool result/continuation; fixed synchronous legacy echo keeps its completion race.",
+      "sharedRunIds": [
+        "active-tool-cancel-c35",
+        "m3d-cancel-c35",
+        "session-regressions-c35",
+        "cargo-release-c35"
+      ],
+      "replayCommandIds": [
+        "active-tool-cancel-c35",
+        "m3d-cancel-c35",
+        "session-regressions-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-025",
+      "case": "M2.04.r03",
+      "title": "Stream text/event и завершающее состояние.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E055",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E011"
+      ],
+      "inputs": {
+        "text": "final-é",
+        "transports": [
+          "JSONL",
+          "SSE"
+        ]
+      },
+      "expectedObservable": "Both surfaces deliver final-é and exactly one successful terminal; committed assistant content matches event.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-026",
+      "case": "M2.07.r03",
+      "title": "После обоих исходов нет активного owned task.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E056",
+      "supportingEvidenceRefs": [
+        "E045",
+        "E057"
+      ],
+      "inputs": {
+        "work": [
+          "held provider response",
+          "held selected Effect echo"
+        ],
+        "profiles": [
+          "physical JSONL",
+          "logical HTTP/SSE"
+        ],
+        "followups": [
+          "same plugin instance",
+          "neighbor session"
+        ]
+      },
+      "expectedObservable": "After settlement interrupted sessions leave active ownership; same instance and neighbor work succeed and all active projections become empty.",
+      "sharedRunIds": [
+        "active-tool-cancel-c35",
+        "m3d-cancel-c35",
+        "session-regressions-c35",
+        "cargo-release-c35"
+      ],
+      "replayCommandIds": [
+        "active-tool-cancel-c35",
+        "m3d-cancel-c35",
+        "session-regressions-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-027",
+      "case": "M2.04.r04",
+      "title": "Ошибка оставляет документированное terminal состояние.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E058",
+      "supportingEvidenceRefs": [
+        "E042",
+        "E031"
+      ],
+      "inputs": {
+        "providerStatus": 503,
+        "sessionID": "failed-case",
+        "itemID": "q",
+        "userText": "fixture"
+      },
+      "expectedObservable": "HTTP 503 даёт sanitized failed root и в публично прочитанной history указаны status=failed/reason=PROVIDER_FAILED при одной физической попытке. Повтор ошибки подтверждён retained тестом; reopen в этом акте не заявляется.",
+      "sharedRunIds": [
+        "retained-m2-c35"
+      ],
+      "replayCommandIds": [
+        "retained-m2-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-028",
+      "case": "M2.04.r05",
+      "title": "После reopen истории видны prompt/ответ.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E059",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E011"
+      ],
+      "inputs": {
+        "sessionID": "same-session",
+        "promptItemID": "same-prompt",
+        "answer": "final-é",
+        "transports": [
+          "JSONL",
+          "HTTP"
+        ]
+      },
+      "expectedObservable": "Fresh processes return the exact previously committed prompt, tool result and final answer; history is unchanged.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-029",
+      "case": "M2.08.r01",
+      "title": "Остановить процесс после подтверждённой истории.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E060",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E011"
+      ],
+      "inputs": {
+        "sessionID": "same-session",
+        "sequence": [
+          "history",
+          "close exit 0",
+          "new process ready",
+          "history"
+        ]
+      },
+      "expectedObservable": "Each surface reopens and reads existing history without provider replay.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-030",
+      "case": "M2.09.r01",
+      "title": "CLI принимает prompt и возвращает success/error.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E061",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E031"
+      ],
+      "inputs": {
+        "validPrompt": "Use the echo fixture.",
+        "invalidCases": [
+          "invalid",
+          "unknown",
+          "oversized"
+        ]
+      },
+      "expectedObservable": "Valid prompt completes on JSONL; invalid/unknown/oversized controls use public error envelope in retained tests.",
+      "sharedRunIds": [
+        "paired-gate-c35",
+        "retained-m2-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35",
+        "retained-m2-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-031",
+      "case": "M2.08.r02",
+      "title": "Reopen читает прежнюю history/tool results.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E062",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E011"
+      ],
+      "inputs": {
+        "sessionID": "same-session",
+        "toolCallID": "r-c1",
+        "toolResult": "JS:echo-fixture",
+        "assistantAnswer": "final-é"
+      },
+      "expectedObservable": "Second process history structurally equals the first and preserves call/result linkage and final text.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-032",
+      "case": "M2.09.r02",
+      "title": "HTTP auth/success/error для той же операции.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E063",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E031"
+      ],
+      "inputs": {
+        "route": "POST /experimental/m2/command",
+        "validAuthorization": "synthetic bearer",
+        "errorCases": [
+          "missing credential",
+          "wrong credential",
+          "duplicate credential",
+          "malformed operation",
+          "unknown session",
+          "oversized input"
+        ]
+      },
+      "expectedObservable": "Authenticated prompt succeeds; retained checks reject each invalid auth/request case via the public response envelope.",
+      "sharedRunIds": [
+        "paired-gate-c35",
+        "retained-m2-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35",
+        "retained-m2-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-033",
+      "case": "M2.08.r03",
+      "title": "Доказано отсутствие неявного TS SessionRunner запуска.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E064",
+      "supportingEvidenceRefs": [
+        "E065"
+      ],
+      "inputs": {
+        "sessionID": "socket-owner",
+        "itemID": "owned-prompt",
+        "text": "Who owns this request?",
+        "model": "test-model",
+        "provider": "held local stream"
+      },
+      "expectedObservable": "While held, opencode-rust owns provider socket and profile descriptors; Bun host owns neither; reopen history is identical and active sessions empty.",
+      "sharedRunIds": [
+        "owner-c35"
+      ],
+      "replayCommandIds": [
+        "owner-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-034",
+      "case": "M2.09.r03",
+      "title": "SSE framing/disconnect/cancel.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E066",
+      "supportingEvidenceRefs": [
+        "E011",
+        "E031"
+      ],
+      "inputs": {
+        "route": "GET /experimental/m2/events",
+        "authorization": "synthetic bearer",
+        "scenarios": [
+          "framed correlated events",
+          "disconnect without cancelling admitted execution",
+          "separate explicit interrupt"
+        ]
+      },
+      "expectedObservable": "SSE delivers correlated events; disconnected subscriber alone does not cancel execution; explicit interrupt test terminates separately.",
+      "sharedRunIds": [
+        "retained-m2-c35"
+      ],
+      "replayCommandIds": [
+        "retained-m2-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    },
+    {
+      "id": "3-035",
+      "case": "M2.09.r04",
+      "title": "Сравнить результат CLI и HTTP на одном prompt.",
+      "historicalStatus": "accepted",
+      "recordedCandidateRevision": "781d74e7027684ed217e6b31b569814a3a92ddb3",
+      "finalCandidateRevision": "c35a133d1dd629189f1d93e62c4819735b253eb2",
+      "qualificationEvidenceRef": "E067",
+      "supportingEvidenceRefs": [
+        "E028",
+        "E011"
+      ],
+      "inputs": {
+        "sessionID": "same-session",
+        "itemID": "same-prompt",
+        "text": "Use the echo fixture.",
+        "providerRequests": 2,
+        "toolCallID": "r-c1",
+        "answer": "final-é"
+      },
+      "expectedObservable": "Parsed durable histories are identical across JSONL and HTTP before/after restart; final gate confirms identicalPublicHistory=true.",
+      "sharedRunIds": [
+        "paired-gate-c35"
+      ],
+      "replayCommandIds": [
+        "paired-gate-c35"
+      ],
+      "archivalNote": "Earlier qualification evidence keeps its own candidate revision; where the exact historical launcher was not retained, no historical argv is fabricated."
+    }
+  ],
+  "finalSupplemental": {
+    "sixDynamicCaseRunIds": [
+      "paired-gate-c35",
+      "store-replay-c35",
+      "owner-c35",
+      "denied-tools-c35",
+      "usage-c35",
+      "transform-c35"
+    ],
+    "additionalOperatorRunIds": [
+      "single-writer-c35"
+    ],
+    "inventoryDistinction": [
+      "inventory-reference-08a7",
+      "inventory-runtime-c35"
+    ],
+    "mapRun": "map-contract-c35",
+    "selectionPolicyRun": "selection-policy"
+  },
+  "priorLiveHarness": {
+    "date": "2026-11-08 (Europe/Moscow; status file provides no time of day)",
+    "selectedModel": "mistralai/mistral-nemo",
+    "catalogRatesUSDPerMillion": {
+      "input": 0.029,
+      "output": 0.03
+    },
+    "checks": [
+      "stream: 1 request",
+      "tool + continuation: 2 requests, 1 completed JS tool",
+      "cancel: 1 request"
+    ],
+    "finalProfileRequests": 4,
+    "cumulativeRequestsIncludingEarlierFailuresAndDiagnostic": 7,
+    "native_rust_qualified": true,
+    "full_m2_qualified": false,
+    "sdk_used": false,
+    "scope": "Earlier M2C record only; not a current M2.10 model selection and not the current c35 release SHA.",
+    "sourceEvidenceRef": "E078",
+    "statusBoundary": "Historical M2C only; not a current M2.10 model selection, not the c35 release and not full-M2 qualification."
+  },
+  "scope": "Ровно 3-001–035; M6 не переносится. Final-candidate runtime records отделены от исторических актов."
+}

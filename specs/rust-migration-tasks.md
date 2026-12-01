@@ -1,5 +1,7 @@
 # Rust migration: исполняемый план M0–M8
 
+**Итог M2 для Linux ARM64.** Приняты все истории эпика 3 (41 из 41), включая сквозную проверку после перезапуска и четыре живых запроса OpenRouter. [Итоговый акт M2](rust-m2-closure.md)
+
 **Итог M0 для Linux ARM64.** Приняты все 174 истории эпика 1. Сборка OpenCode 2.3.2 и границы приёмки приведены в [итоговом акте](rust-m0-linux-arm64-closure.md). Промежуточные отметки ниже отражают состояние на момент их записи.
 
 **Текущий checkpoint:** [M0.32.r01 source-config scope принят](rust-m0r2-config-profile-reconciliation-status.md):
@@ -463,8 +465,8 @@ declaration foundation M0. Нижеследующее разбиение отр�
 | M2.07 | Принято (Linux ARM64) | Interrupt автономного агента | Публичная отмена останавливает stream/tool в границах M2 и не оставляет активную работу Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 | M2.08 | Принято (Linux ARM64) | Reopen history | После рестарта видны подтверждённые сообщения и tool results; нет неявного запуска TS runner Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 | M2.09 | Принято (Linux ARM64) | CLI и HTTP/SSE входы агента | Одинаковые M2 операции проходят через оба входа с auth/errors/закрытием соединения Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M2.10 | Частично | Финальный M2 deterministic и live smoke | Замороженный кандидат проходит обязательный corpus и отдельный OpenRouter stream/tool/cancel smoke; выбор самой дешёвой пригодной модели проверяется на момент запуска, секреты не логируются Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M2.11 | Открыто | Принять M2 | M1 и M2-specific baseline приняты; M2.01–10 выполнены на согласованном кандидате, exit gate prompt→tool→answer→reopen подтверждён актом Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.10 | Принято (Linux ARM64) | Финальный M2 deterministic и live smoke | Замороженный кандидат проходит обязательный corpus и отдельный OpenRouter stream/tool/cancel smoke; выбор самой дешёвой пригодной модели проверяется на момент запуска, секреты не логируются Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.11 | Принято (Linux ARM64) | Принять M2 | M1 и M2-specific baseline приняты; M2.01–10 выполнены на согласованном кандидате, exit gate prompt→tool→answer→reopen подтверждён актом Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 
 ## M3 — Session Core и восстановление
 

@@ -17377,10 +17377,10 @@
       "budget_id": "M2.10.r01",
       "limit": 14,
       "history_basis": "Reconciled six distinct November M2C deterministic qualification rounds. Existing subordinate M2A/B and feature-specific cases are inputs; no prior full M2 closure.",
-      "attempts_used": 7,
-      "active_attempt": 7,
-      "accepted": false,
-      "state": "in_progress",
+      "attempts_used": 9,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
       "attempts": [
         {
           "number": 1,
@@ -17443,11 +17443,267 @@
         {
           "number": 7,
           "started_at": "2026-12-01T14:50:17.574892+00:00",
-          "status": "active",
-          "scope": "Freeze full 35-story deterministic M2 corpus against one revision with dated evidence and replay commands."
+          "status": "unsuccessful",
+          "scope": "Freeze full 35-story deterministic M2 corpus against one revision with dated evidence and replay commands.",
+          "ended_at": "2026-12-01T15:07:18.273677+00:00",
+          "outcome": "Replay recipe inspection found missing required environments and incorrect retained M1/M2 module names; runtime results themselves passed.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-final/manifest-attempt7.json",
+              "sha256": "cdb453cd1fbbff7cfd86dc10c71ab5a2f35e2135579aabcc75af778bc9a72d10"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "started_at": "2026-12-01T15:07:18.500228+00:00",
+          "status": "unsuccessful",
+          "scope": "Use exact executed commands and environments including full M1/M2 suites and dedicated cancellation suites; validate every link.",
+          "ended_at": "2026-12-01T15:13:52.257297+00:00",
+          "outcome": "Replay cwd verification: two public suites live in foundation/rust rather than continuation/rust.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-final/manifest-attempt8.json",
+              "sha256": "c5f6f1b71f3a0b26381a1428e4b8f4efa50678fe783edaec77b834603b9eebf6"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "started_at": "2026-12-01T15:15:08.604773+00:00",
+          "status": "accepted",
+          "scope": "Independently requalify corrected existing manifest snapshot. Two cwd edits arrived while #8 failure was recorded; this new attempt covers inspection and adoption, without claiming a passing #8.",
+          "ended_at": "2026-12-01T15:16:14.948845+00:00",
+          "outcome": "CST01–03 accepted: 35 stories, 79 validated evidence digests, frozen c35 binary/host and qualified full deterministic corpus.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-final/corpus-act.json",
+              "sha256": "065538f1ab24afed95575fd6be3cbeab503907418f44ca114cc58037bea4e94c"
+            },
+            {
+              "path": "specs/rust-m2-corpus.json",
+              "sha256": "3f87d2cfd8056e768eaef9a700b7dbb65a273ccd5f3da2e1f3e7dcb2caf9cef6"
+            }
+          ]
         }
-      ]
+      ],
+      "accepted_attempt": 9,
+      "qualification": "specs/evidence/rust-m2-final/corpus-act.json"
+    },
+    "M2.10.r05": {
+      "budget_id": "M2.10.r05",
+      "limit": 14,
+      "history_basis": "Earlier M2C catalog snapshot selected a model for November; date-specific qualification now required.",
+      "attempts_used": 2,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "Ноябрьская catalog-qualified модель и цены принадлежали предыдущей дате/кандидату.",
+          "evidence": [
+            "logs/m2c-catalog-plan.json",
+            "logs/m2c-report.json"
+          ]
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T15:16:15.180601+00:00",
+          "status": "accepted",
+          "scope": "Discover current eligible least-cost paid tool model from official OpenRouter catalog with no credential or inference.",
+          "ended_at": "2026-12-01T15:17:17.035560+00:00",
+          "outcome": "Reviewed dated official catalog plan, zero inference requests, eligible minimum selected by pinned policy.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-final/live-selection.json",
+              "sha256": "3f04c23d2c829e23160e013cb430178232e94107a3567e55dff2df7e3a982ee1"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 2,
+      "qualification": "specs/evidence/rust-m2-final/live-selection.json"
+    },
+    "M2.10.r02": {
+      "budget_id": "M2.10.r02",
+      "limit": 14,
+      "history_basis": "Three previous unsuccessful stream runs (including one nonqualifying diagnostic) and one accepted run on earlier build.",
+      "attempts_used": 5,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Первый live stream отклонён из-за несовместимого accounting frame; дублирующий файл того же запроса не образует второй цикл.",
+          "evidence": [
+            "logs/m2c-openrouter-live-initial.json",
+            "logs/m2c-openrouter-live.json"
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Второй live stream после первой коррекции завершился неуспешно.",
+          "evidence": [
+            "logs/m2c-openrouter-live-post-accounting.json"
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Отдельное наблюдение stream-only диагностировало LIMIT_EXCEEDED; это не qualifying PASS.",
+          "evidence": [
+            "logs/m2c-openrouter-diagnostic.json"
+          ]
+        },
+        {
+          "number": 4,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "На предыдущей сборке live stream прошёл в четырёхзапросном профиле.",
+          "evidence": [
+            "logs/m2c-openrouter-live-final.json"
+          ]
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T15:17:17.641725+00:00",
+          "status": "accepted",
+          "scope": "Run one official bounded live profile and qualify its stream phase, stopping at first unsuccessful check.",
+          "ended_at": "2026-12-01T15:19:18.401186+00:00",
+          "outcome": "Reviewed live stream on selected model, one request, visible deltas and matching durable answer.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-final/live-run.json",
+              "sha256": "c4cf93579b01251318a196a78949ff11369f9baffabda96eb38fbfe0d5dd88e4"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/evidence/rust-m2-final/live-run.json"
+    },
+    "M2.10.r03": {
+      "budget_id": "M2.10.r03",
+      "limit": 14,
+      "history_basis": "Earlier M2C full profile exercised this specific phase once. Unsuccessful stream-only runs never hit tool continuation.",
+      "attempts_used": 2,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "В предыдущем полном профиле проверено продолжение после фактического JS echo за два запроса. Ранние неуспешные профили остановились до tool-фазы.",
+          "evidence": [
+            "logs/m2c-openrouter-live-final.json",
+            "specs/rust-m2c-status.md"
+          ]
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T15:19:18.631543+00:00",
+          "status": "accepted",
+          "scope": "Qualify tool continuation from the shared bounded live run after stream acceptance.",
+          "ended_at": "2026-12-01T15:19:19.258805+00:00",
+          "outcome": "Independent phase review and source-checked assertions confirmed JS echo and linked assistant continuation.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-final/3-039.json",
+              "sha256": "963032afdcdf0e0b4b739615fdc43a18c46d136e42b1cb00cb90a7c2ee07bd34"
+            },
+            {
+              "path": "specs/evidence/rust-m2-final/live-run.json",
+              "sha256": "c4cf93579b01251318a196a78949ff11369f9baffabda96eb38fbfe0d5dd88e4"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 2,
+      "qualification": "specs/evidence/rust-m2-final/3-039.json"
+    },
+    "M2.10.r04": {
+      "budget_id": "M2.10.r04",
+      "limit": 14,
+      "history_basis": "Earlier M2C full profile qualified this phase once. Earlier stream-only attempts made no cancellation request.",
+      "attempts_used": 2,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "prior_slice_accepted",
+          "imported": true,
+          "outcome": "В предыдущем полном профиле проверена отмена после видимой delta. Ранние неуспешные профили остановились до cancel.",
+          "evidence": [
+            "logs/m2c-openrouter-live-final.json",
+            "specs/rust-m2c-status.md"
+          ]
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T15:19:18.895495+00:00",
+          "status": "accepted",
+          "scope": "Qualify live cancellation and local cleanup from the same bounded run after stream acceptance.",
+          "ended_at": "2026-12-01T15:19:19.506265+00:00",
+          "outcome": "Independent phase review and assertions confirmed durable active cancellation and local cleanup.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-final/3-040.json",
+              "sha256": "608f59dc2a390358da27bebb7743195e2ddb30ff2c174062bce63b4140434fc1"
+            },
+            {
+              "path": "specs/evidence/rust-m2-final/live-run.json",
+              "sha256": "c4cf93579b01251318a196a78949ff11369f9baffabda96eb38fbfe0d5dd88e4"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 2,
+      "qualification": "specs/evidence/rust-m2-final/3-040.json"
+    },
+    "M2.11.r01": {
+      "budget_id": "M2.11.r01",
+      "limit": 14,
+      "history_basis": "Earlier M2A/B/C were explicitly partial qualifications, predating full M0/M1 acceptance. No preceding attempt at the full M2.11 closure found in preserved acts and shared ledger.",
+      "attempts_used": 1,
+      "active_attempt": null,
+      "accepted": true,
+      "state": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T15:19:19.801656+00:00",
+          "status": "accepted",
+          "scope": "Publish the final Linux ARM64 M2 closure, candidate, corpus, paired gate, live evidence and independent review.",
+          "ended_at": "2026-12-01T15:22:54.224993+00:00",
+          "outcome": "CST06 final independent review PASS. All M2.01–10, one candidate, paired gate, retained regressions and live phases qualified on Linux ARM64.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m2-final/closure-act.json",
+              "sha256": "84445cee590354e43558d6d25e14adb028502b178129ffe243a2628055c0aed2"
+            },
+            {
+              "path": "specs/rust-m2-closure.md",
+              "sha256": "438b456440579092204c83d71622a9f7ec2f9ce84c32268bfa7a7dc8609ffcca"
+            }
+          ]
+        }
+      ],
+      "accepted_attempt": 1,
+      "qualification": "specs/evidence/rust-m2-final/closure-act.json"
     }
   },
-  "updated_at": "2026-12-01T14:50:17.574892+00:00"
+  "updated_at": "2026-12-01T15:22:54.224993+00:00"
 }
