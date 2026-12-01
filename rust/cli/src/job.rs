@@ -2,10 +2,13 @@ use futures_util::FutureExt;
 use rusqlite::{params, Connection, OpenFlags, OptionalExtension};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
+use std::fs::{File, OpenOptions};
 use std::future::Future;
+use std::io::Write;
+use std::os::fd::AsRawFd;
 use std::path::{Path, PathBuf};
 use std::pin::Pin;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock, Weak};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 pub type Work = Pin<Box<dyn Future<Output = Result<String, String>> + Send + 'static>>;
@@ -83,6 +86,8 @@ pub struct JobRuntime {
 struct Store {
     db: Connection,
     jobs: BTreeMap<String, Active>,
+    profile: PathBuf,
+    witness: Option<Arc<Witness>>,
 }
 #[derive(Clone)]
 struct Active {
@@ -92,6 +97,7 @@ struct Active {
     acknowledged: bool,
     pending: Option<Info>,
     generation: Arc<()>,
+    durable_generation: String,
     cancel: tokio::sync::watch::Sender<bool>,
 }
 impl JobRuntime {
@@ -102,11 +108,13 @@ impl JobRuntime {
         let db = Connection::open(companion(profile)).map_err(|_| JobError::Storage)?;
         db.busy_timeout(Duration::from_secs(5))
             .map_err(|_| JobError::Storage)?;
-        db.execute_batch("CREATE TABLE IF NOT EXISTS job_records(id TEXT PRIMARY KEY, info TEXT NOT NULL, recovery TEXT NOT NULL, notification_id TEXT UNIQUE NOT NULL, outstanding INTEGER NOT NULL DEFAULT 1 CHECK(outstanding=1));").map_err(|_| JobError::Storage)?;
+        initialize(&db)?;
         Ok(Self {
             inner: Arc::new(Mutex::new(Store {
                 db,
                 jobs: BTreeMap::new(),
+                profile: profile.to_path_buf(),
+                witness: None,
             })),
         })
     }
@@ -165,6 +173,7 @@ impl JobRuntime {
             if let Some(info) = read(&store.db, &info.id)? {
                 return Ok(info);
             }
+            let durable_generation = random(&store.db)?;
             store.jobs.insert(
                 info.id.clone(),
                 Active {
@@ -174,6 +183,7 @@ impl JobRuntime {
                     acknowledged: false,
                     pending: None,
                     generation: generation.clone(),
+                    durable_generation,
                     cancel: request_cancel,
                 },
             );
@@ -331,17 +341,24 @@ impl JobRuntime {
         let Some(descriptor) = &active.recovery else {
             return Ok(None);
         };
-        let notification_id = format!("job-background-{id}");
+        let witness = match &store.witness {
+            Some(witness) => witness.clone(),
+            None => witness(&store.profile, &store.db)?,
+        };
+        store.witness = Some(witness.clone());
+        let notification_id = format!("job-background-{}", active.durable_generation);
         info.notification_id = Some(notification_id.clone());
         store
             .db
             .execute(
-                "INSERT INTO job_records(id,info,recovery,notification_id) VALUES (?,?,?,?)",
+                "INSERT INTO job_records(id,info,recovery,notification_id,owner_generation,job_generation) VALUES (?,?,?,?,?,?)",
                 params![
                     id,
                     encode(&info).to_string(),
                     recovery(descriptor).to_string(),
-                    notification_id
+                    notification_id,
+                    witness.generation,
+                    active.durable_generation
                 ],
             )
             .map_err(|_| JobError::Storage)?;
@@ -617,4 +634,348 @@ pub fn list(profile: &Path) -> Result<Vec<Value>, JobError> {
         if let Some(title) = info.title { item["title"] = json!(title); }
         Ok(item)
     }).collect()
+}
+
+struct Witness {
+    generation: String,
+    _file: File,
+}
+fn random(db: &Connection) -> Result<String, JobError> {
+    db.query_row("SELECT lower(hex(randomblob(16)))", [], |row| row.get(0))
+        .map_err(|_| JobError::Storage)
+}
+fn initialize(db: &Connection) -> Result<(), JobError> {
+    db.execute_batch("BEGIN IMMEDIATE; CREATE TABLE IF NOT EXISTS job_records(id TEXT PRIMARY KEY, info TEXT NOT NULL, recovery TEXT NOT NULL, notification_id TEXT UNIQUE NOT NULL, outstanding INTEGER NOT NULL DEFAULT 1 CHECK(outstanding=1));").map_err(|_| JobError::Storage)?;
+    let saved = (|| {
+        let mut statement = db
+            .prepare("PRAGMA table_info(job_records)")
+            .map_err(|_| JobError::Storage)?;
+        let columns = statement
+            .query_map([], |row| row.get::<_, String>(1))
+            .map_err(|_| JobError::Storage)?
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|_| JobError::Storage)?;
+        for (name, definition) in [
+            ("owner_generation", "TEXT"),
+            ("job_generation", "TEXT"),
+            ("restart_cancelled", "INTEGER NOT NULL DEFAULT 0"),
+        ] {
+            if !columns.iter().any(|column| column == name) {
+                db.execute_batch(&format!(
+                    "ALTER TABLE job_records ADD COLUMN {name} {definition}"
+                ))
+                .map_err(|_| JobError::Storage)?;
+            }
+        }
+        db.execute_batch("COMMIT;").map_err(|_| JobError::Storage)
+    })();
+    if saved.is_err() {
+        let _ = db.execute_batch("ROLLBACK;");
+    }
+    saved
+}
+fn witness_path(profile: &Path, generation: &str) -> PathBuf {
+    let mut name = companion(profile).into_os_string();
+    name.push(format!(".owner-{generation}"));
+    PathBuf::from(name)
+}
+fn witness(profile: &Path, db: &Connection) -> Result<Arc<Witness>, JobError> {
+    // Only actual owners/callbacks retain file descriptors. A process fingerprint
+    // distinguishes registry teardown from death after the last handle is dropped.
+    // Cold readers never create witnesses.
+    static OWNERS: OnceLock<Mutex<BTreeMap<PathBuf, Weak<Witness>>>> = OnceLock::new();
+    let mut owners = OWNERS
+        .get_or_init(|| Mutex::new(BTreeMap::new()))
+        .lock()
+        .map_err(|_| JobError::Storage)?;
+    owners.retain(|_, owner| owner.strong_count() > 0);
+    if let Some(owner) = owners.get(profile).and_then(Weak::upgrade) {
+        return Ok(owner);
+    }
+    let generation = random(db)?;
+    let mut file = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create_new(true)
+        .open(witness_path(profile, &generation))
+        .map_err(|_| JobError::Storage)?;
+    // flock is released by the kernel on genuine process death, even after SIGKILL.
+    if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+        return Err(JobError::Storage);
+    }
+    let pid = std::process::id();
+    let (birth, _) = process_identity(pid).ok_or(JobError::Storage)?;
+    file.write_all(format!("{pid}:{birth}").as_bytes())
+        .map_err(|_| JobError::Storage)?;
+    file.sync_data().map_err(|_| JobError::Storage)?;
+    let owner = Arc::new(Witness {
+        generation,
+        _file: file,
+    });
+    owners.insert(profile.to_path_buf(), Arc::downgrade(&owner));
+    Ok(owner)
+}
+fn process_identity(pid: u32) -> Option<(String, bool)> {
+    let raw = match std::fs::read_to_string(format!("/proc/{pid}/stat")) {
+        Ok(raw) => raw,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return Some((String::new(), false))
+        }
+        Err(_) => return None,
+    };
+    let fields = raw
+        .rsplit_once(')')?
+        .1
+        .split_whitespace()
+        .collect::<Vec<_>>();
+    let birth = fields.get(19)?.parse::<u64>().ok()?.to_string();
+    Some((birth, !matches!(*fields.first()?, "Z" | "X")))
+}
+fn dead_witness(profile: &Path, generation: &str) -> Option<File> {
+    if generation.len() != 32 || !generation.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        return None;
+    }
+    // Absence is ambiguous: never create a missing witness or treat it as death.
+    let file = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(witness_path(profile, generation))
+        .ok()?;
+    let identity = std::fs::read_to_string(witness_path(profile, generation)).ok()?;
+    let (pid, birth) = identity.split_once(':')?;
+    let pid = pid.parse().ok()?;
+    if pid == 0 {
+        return None;
+    }
+    let (current, alive) = process_identity(pid)?;
+    if alive && current == birth {
+        return None;
+    }
+    (unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0).then_some(file)
+}
+
+/// Recover only native Job-owned restart notices into the already exclusively owned Session database.
+/// Descriptors are data; no callback, shell, or model is executed by this sweep.
+#[doc(hidden)]
+pub fn recover_notifications(profile: &Path, sessions: &Connection) -> Result<(), JobError> {
+    // The binary and library are separate crates. This internal adapter accepts
+    // only the native exclusive connection for this very profile, never a second DB.
+    let path = sessions.path().ok_or(JobError::InvalidInput)?;
+    if std::fs::canonicalize(path).map_err(|_| JobError::InvalidInput)?
+        != std::fs::canonicalize(profile).map_err(|_| JobError::InvalidInput)?
+        || !sessions.is_autocommit()
+    {
+        return Err(JobError::InvalidInput);
+    }
+    let mode: String = sessions
+        .pragma_query_value(None, "locking_mode", |row| row.get(0))
+        .map_err(|_| JobError::Storage)?;
+    let application: i64 = sessions
+        .pragma_query_value(None, "application_id", |row| row.get(0))
+        .map_err(|_| JobError::Storage)?;
+    if mode != "exclusive" || application != 0x4d324131 {
+        return Err(JobError::InvalidInput);
+    }
+    sessions
+        .execute_batch("BEGIN EXCLUSIVE; COMMIT;")
+        .map_err(|_| JobError::Storage)?;
+    if !companion(profile).exists() {
+        return Ok(());
+    }
+    let db = Connection::open(companion(profile)).map_err(|_| JobError::Storage)?;
+    db.busy_timeout(Duration::from_secs(5))
+        .map_err(|_| JobError::Storage)?;
+    initialize(&db)?;
+    let mut statement = db.prepare("SELECT id,owner_generation,job_generation FROM job_records WHERE owner_generation IS NOT NULL AND job_generation IS NOT NULL ORDER BY rowid").map_err(|_| JobError::Storage)?;
+    let rows = statement
+        .query_map([], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, String>(2)?,
+            ))
+        })
+        .map_err(|_| JobError::Storage)?
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|_| JobError::Storage)?;
+    drop(statement);
+    for (id, owner, generation) in rows {
+        let Some(_lock) = dead_witness(profile, &owner) else {
+            continue;
+        };
+        // Per-record errors retain the owner's marker and leave unrelated Sessions usable.
+        let _ = recover_notice(&db, sessions, &id, &generation);
+    }
+    // Dead producers that left no markers must not accumulate witness files forever.
+    let path = companion(profile);
+    if let (Some(parent), Some(name)) = (
+        path.parent(),
+        path.file_name().and_then(|name| name.to_str()),
+    ) {
+        if let Ok(entries) = std::fs::read_dir(parent) {
+            for entry in entries.flatten() {
+                let filename = entry.file_name();
+                let Some(owner) = filename
+                    .to_str()
+                    .and_then(|filename| filename.strip_prefix(&format!("{name}.owner-")))
+                else {
+                    continue;
+                };
+                let Some(_lock) = dead_witness(profile, owner) else {
+                    continue;
+                };
+                let remaining: bool = db
+                    .query_row(
+                        "SELECT EXISTS(SELECT 1 FROM job_records WHERE owner_generation=?)",
+                        [owner],
+                        |row| row.get(0),
+                    )
+                    .map_err(|_| JobError::Storage)?;
+                if !remaining {
+                    let _ = std::fs::remove_file(entry.path());
+                }
+            }
+        }
+    }
+    Ok(())
+}
+fn recover_notice(
+    db: &Connection,
+    sessions: &Connection,
+    id: &str,
+    generation: &str,
+) -> Result<(), JobError> {
+    let Some(mut info) = read(db, id)? else {
+        return Ok(());
+    };
+    let (descriptor, mut restarted, notification): (String, bool, String) = db
+        .query_row(
+            "SELECT recovery,restart_cancelled,notification_id FROM job_records WHERE id=? AND job_generation=?",
+            params![id, generation],
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+        )
+        .map_err(|_| JobError::Storage)?;
+    if generation.len() != 32
+        || !generation.bytes().all(|byte| byte.is_ascii_hexdigit())
+        || info.id != id
+        || info.notification_id.as_deref() != Some(notification.as_str())
+        || notification != format!("job-background-{generation}")
+    {
+        return Err(JobError::Storage);
+    }
+    if info.status == Status::Running {
+        info.status = Status::Cancelled;
+        info.completed_at = Some(now());
+        info.output = None;
+        info.error = None;
+        db.execute(
+            "UPDATE job_records SET info=?,restart_cancelled=1 WHERE id=? AND job_generation=?",
+            params![encode(&info).to_string(), id, generation],
+        )
+        .map_err(|_| JobError::Storage)?;
+        restarted = true;
+    }
+    let Recovery::Shell {
+        session_id,
+        shell_id,
+        command,
+    } = decode_recovery(&descriptor)?;
+    let notification = info.notification_id.as_deref().ok_or(JobError::Storage)?;
+    let state = status(&info.status);
+    let body = if restarted {
+        "Command cancelled because the server restarted"
+    } else {
+        match info.status {
+            Status::Completed => info.output.as_deref().unwrap_or("Command completed"),
+            Status::Error => info.error.as_deref().unwrap_or("Command failed"),
+            _ => "Command cancelled",
+        }
+    };
+    let text =
+        format!("<shell id=\"{id}\" state=\"{state}\" command=\"{command}\">\n{body}\n</shell>");
+    let payload = json!({"text":text,"description":command,"metadata":{"source":"shell","jobID":id,"shellID":shell_id,"state":state}});
+    admit_notice(sessions, generation, &session_id, notification, &payload)?;
+    db.execute(
+        "DELETE FROM job_records WHERE id=? AND job_generation=? AND notification_id=?",
+        params![id, generation, notification],
+    )
+    .map_err(|_| JobError::Storage)?;
+    Ok(())
+}
+fn admit_notice(
+    db: &Connection,
+    generation: &str,
+    session: &str,
+    notification: &str,
+    payload: &Value,
+) -> Result<(), JobError> {
+    let present: bool = db
+        .query_row(
+            "SELECT EXISTS(SELECT 1 FROM sessions WHERE id=?)",
+            [session],
+            |row| row.get(0),
+        )
+        .map_err(|_| JobError::Storage)?;
+    if !present {
+        return Ok(());
+    }
+    db.execute_batch("SAVEPOINT job_notice;")
+        .map_err(|_| JobError::Storage)?;
+    let saved = (|| {
+        let old = db.query_row("SELECT session,notification_id,enqueue_event FROM job_notifications WHERE generation=?", [generation], |row| Ok((row.get::<_,String>(0)?,row.get::<_,String>(1)?,row.get::<_,String>(2)?))).optional().map_err(|_| JobError::Storage)?;
+        if let Some((owner, id, raw)) = old {
+            let event: Value = serde_json::from_str(&raw).map_err(|_| JobError::Storage)?;
+            let consistent: bool = db.query_row("SELECT EXISTS(SELECT 1 FROM items i JOIN admission_events a ON a.item=i.id AND a.session=i.session WHERE i.id=? AND i.session=? AND i.text=? AND a.event=? AND ((i.pending=2 AND NOT EXISTS(SELECT 1 FROM sessions s,json_each(s.history) h WHERE json_extract(h.value,'$.itemID')=i.id OR json_extract(h.value,'$.id')=i.id)) OR (i.pending=0 AND (SELECT COUNT(*) FROM sessions s,json_each(s.history) h WHERE s.id=i.session AND json_extract(h.value,'$.itemID')=i.id AND json_extract(h.value,'$.id')=i.id AND json_extract(h.value,'$.type')='synthetic' AND json_extract(h.value,'$.role')='user' AND json_extract(h.value,'$.content')=i.text)=1 AND EXISTS(SELECT 1 FROM job_notifications n WHERE n.notification_id=i.id AND n.delivered_event IS NOT NULL))))", params![notification,session,payload["text"].as_str(),raw], |row| row.get(0)).map_err(|_| JobError::Storage)?;
+            if owner != session
+                || id != notification
+                || event["data"]["item"]["type"] != "synthetic"
+                || event["data"]["item"]["payload"] != *payload
+                || !consistent
+            {
+                return Err(JobError::Storage);
+            }
+            return Ok(());
+        }
+        let idle: bool = db.query_row("SELECT NOT EXISTS(SELECT 1 FROM claims WHERE session=?1) AND NOT EXISTS(SELECT 1 FROM sessions WHERE id=?1 AND json_extract(execution,'$.status')='running')", [session], |row| row.get(0)).map_err(|_| JobError::Storage)?;
+        if !idle {
+            return Err(JobError::Storage);
+        }
+        let occupied: bool = db.query_row("SELECT EXISTS(SELECT 1 FROM items WHERE id=?1) OR EXISTS(SELECT 1 FROM admission_events WHERE item=?1) OR EXISTS(SELECT 1 FROM job_notifications WHERE notification_id=?1) OR EXISTS(SELECT 1 FROM sessions s,json_each(s.history) h WHERE json_extract(h.value,'$.itemID')=?1 OR json_extract(h.value,'$.id')=?1)", [notification], |row| row.get(0)).map_err(|_| JobError::Storage)?;
+        if occupied
+            || payload["text"]
+                .as_str()
+                .is_none_or(|text| text.len() > 65536)
+        {
+            return Err(JobError::Storage);
+        }
+        let capacity: bool = db.query_row("SELECT COUNT(*)<32 AND COALESCE(SUM(length(CAST(text AS BLOB))),0)+?2<=262144 FROM items WHERE session=?1 AND pending IN (1,2)", params![session,payload["text"].as_str().ok_or(JobError::Storage)?.len()], |row| row.get(0)).map_err(|_| JobError::Storage)?;
+        if !capacity {
+            return Err(JobError::Storage);
+        }
+        let seq: u64 = db.query_row("SELECT COALESCE(MAX(seq),0)+1 FROM (SELECT seq FROM admission_events WHERE session=?1 UNION ALL SELECT seq FROM inbox_events WHERE session=?1)", [session], |row| row.get(0)).map_err(|_| JobError::Storage)?;
+        let directory: String = db
+            .query_row("SELECT directory FROM identity LIMIT 1", [], |row| {
+                row.get(0)
+            })
+            .map_err(|_| JobError::Storage)?;
+        let event = json!({"id":format!("evt_{}",random(db)?),"created":now(),"type":"session.inbox.enqueued","data":{"sessionID":session,"inboxID":notification,"item":{"type":"synthetic","delivery":"steer","payload":payload}},"location":{"directory":directory},"durable":{"aggregateID":session,"seq":seq,"version":1}});
+        db.execute(
+            "INSERT INTO items VALUES (?,?,?,2)",
+            params![notification, session, payload["text"].as_str()],
+        )
+        .map_err(|_| JobError::Storage)?;
+        db.execute(
+            "INSERT INTO admission_events VALUES (?,?,?,?)",
+            params![notification, session, seq, event.to_string()],
+        )
+        .map_err(|_| JobError::Storage)?;
+        db.execute("INSERT INTO job_notifications(generation,session,notification_id,enqueue_event) VALUES (?,?,?,?)", params![generation,session,notification,event.to_string()]).map_err(|_| JobError::Storage)?;
+        Ok(())
+    })();
+    if saved.is_err() {
+        let _ = db.execute_batch("ROLLBACK TO job_notice; RELEASE job_notice;");
+        return saved;
+    }
+    db.execute_batch("RELEASE job_notice;")
+        .map_err(|_| JobError::Storage)
 }

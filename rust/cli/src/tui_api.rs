@@ -458,14 +458,21 @@ fn reconcile_history(
                 let current = authoritative.iter().find(|value| value["id"] == id);
                 let admission =
                     current.or_else(|| admissions.iter().find(|value| value["id"] == id));
-                if existing.is_some_and(|value| value["type"] != "user")
+                let kind = if current.is_some_and(|value| {
+                    value["type"] == "synthetic" && value["_user"]["type"] == "synthetic"
+                }) {
+                    "synthetic"
+                } else {
+                    "user"
+                };
+                if existing.is_some_and(|value| value["type"] != kind)
                     || current.is_none() && existing.is_some_and(|value| value["text"] != text)
                 {
                     return Err(());
                 }
                 if admission.is_some_and(|value| {
                     value["sessionID"] != session["id"]
-                        || value["type"] != "user"
+                        || value["type"] != kind
                         || value["payload"]["text"] != text
                 }) {
                     return Err(());

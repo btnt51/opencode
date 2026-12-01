@@ -442,7 +442,11 @@ fn database(c: &Config) -> Result<Connection> {
                 return Err("RECOVERY_CONFIG_MISMATCH");
             }
         }
-    } else {
+    }
+    // Only idle notice owners participate; claimed Session restart remains separate.
+    opencode_rust::job::recover_notifications(Path::new(&c.db), &db)
+        .map_err(|_| "STORAGE_FAILED")?;
+    if !c.managed {
         db.execute("DELETE FROM claims", [])
             .map_err(|_| "STORAGE_FAILED")?;
     }
@@ -596,9 +600,7 @@ fn initial_batch(items: &[Value]) -> Vec<Value> {
 fn preflight_batch(db: &Connection, session: &str, batch: &[Value]) -> Result<()> {
     let mut messages = raw_messages(db, session)?;
     for item in batch {
-        let mut message = Json::from_value(
-            &json!({"role":"user","content":item["text"],"itemID":item["itemID"]}),
-        );
+        let mut message = Json::from_value(&projection::message(db, session, item)?);
         message.set("seq", Json::Number((messages.len() + 1) as f64));
         messages.push(message);
         if Json::Array(messages.clone()).compact().len() > 512 * 1024 {
@@ -608,17 +610,13 @@ fn preflight_batch(db: &Connection, session: &str, batch: &[Value]) -> Result<()
     Ok(())
 }
 fn promote(db: &Connection, s: &str, batch: &[Value], initial_root: Option<&str>) -> Result<()> {
+    let messages = batch
+        .iter()
+        .map(|item| projection::message(db, s, item))
+        .collect::<Result<Vec<_>>>()?;
     db.execute_batch("SAVEPOINT promotion;")
         .map_err(|_| "STORAGE_FAILED")?;
-    let result = append(
-        db,
-        s,
-        batch
-            .iter()
-            .map(|v| json!({"role":"user","content":v["text"],"itemID":v["itemID"]}))
-            .collect(),
-    )
-    .and_then(|()| {
+    let result = append(db, s, messages).and_then(|()| {
         for item in batch {
             projection::delivered(db, s, item["itemID"].as_str().ok_or("STORAGE_FAILED")?)?;
             db.execute(
@@ -708,13 +706,15 @@ fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Ve
         for key in ["seq", "itemID", "usage"] {
             message.remove(key);
         }
-        if logical || instructions {
+        let synthetic = message.get("type").is_some_and(|kind| kind.is("synthetic"));
+        if logical || instructions || synthetic {
             for key in [
                 "id",
                 "finish",
                 "error",
                 "type",
                 "instructionRevision",
+                "description",
                 "output",
                 "isError",
                 "metadata",

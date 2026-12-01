@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::Path;
 
 pub(super) fn initialize(db: &Connection) -> Result<()> {
-    db.execute_batch("CREATE TABLE IF NOT EXISTS inbox_generations(enqueue_id TEXT PRIMARY KEY, session TEXT NOT NULL, item TEXT NOT NULL, mode TEXT NOT NULL CHECK(mode IN ('recoverable','baseline')), native_rowid INTEGER NOT NULL, native_pending INTEGER NOT NULL CHECK(native_pending IN (1,2)), terminal_id TEXT); CREATE INDEX IF NOT EXISTS inbox_generations_item ON inbox_generations(item); CREATE INDEX IF NOT EXISTS inbox_generations_owner ON inbox_generations(session,item,mode);")
+    db.execute_batch("CREATE TABLE IF NOT EXISTS job_notifications(generation TEXT PRIMARY KEY, session TEXT NOT NULL, notification_id TEXT UNIQUE NOT NULL, enqueue_event TEXT NOT NULL, delivered_event TEXT); CREATE TABLE IF NOT EXISTS inbox_generations(enqueue_id TEXT PRIMARY KEY, session TEXT NOT NULL, item TEXT NOT NULL, mode TEXT NOT NULL CHECK(mode IN ('recoverable','baseline')), native_rowid INTEGER NOT NULL, native_pending INTEGER NOT NULL CHECK(native_pending IN (1,2)), terminal_id TEXT); CREATE INDEX IF NOT EXISTS inbox_generations_item ON inbox_generations(item); CREATE INDEX IF NOT EXISTS inbox_generations_owner ON inbox_generations(session,item,mode);")
         .map_err(|_| "STORAGE_FAILED")
 }
 
@@ -62,14 +62,23 @@ pub(super) fn terminal(db: &Connection, session: &str, item: &str, event: &Value
 }
 
 pub(super) fn delivered(db: &Connection, session: &str, item: &str) -> Result<()> {
-    let Some(generation) = generation(db, session, item)? else {
-        return Ok(());
-    };
-    if generation.mode != "recoverable" {
-        return Ok(());
-    }
-    if generation.terminal.is_some() {
-        return Err("STORAGE_FAILED");
+    let notice: bool = db
+        .query_row(
+            "SELECT EXISTS(SELECT 1 FROM job_notifications WHERE notification_id=? AND session=?)",
+            params![item, session],
+            |row| row.get(0),
+        )
+        .map_err(|_| "STORAGE_FAILED")?;
+    if !notice {
+        let Some(generation) = generation(db, session, item)? else {
+            return Ok(());
+        };
+        if generation.mode != "recoverable" {
+            return Ok(());
+        }
+        if generation.terminal.is_some() {
+            return Err("STORAGE_FAILED");
+        }
     }
     let seq = sequence(db, session, 0)?;
     let id: String = db
@@ -100,6 +109,13 @@ pub(super) fn delivered(db: &Connection, session: &str, item: &str) -> Result<()
         ],
     )
     .map_err(|_| "STORAGE_FAILED")?;
+    if notice {
+        let updated = db.execute("UPDATE job_notifications SET delivered_event=? WHERE notification_id=? AND session=? AND delivered_event IS NULL", params![event.to_string(),item,session]).map_err(|_| "STORAGE_FAILED")?;
+        if updated != 1 {
+            return Err("STORAGE_FAILED");
+        }
+        return Ok(());
+    }
     terminal(db, session, item, &event)
 }
 
@@ -158,6 +174,18 @@ fn user(enqueue: &Value, delivered: &Value) -> Result<Value> {
 }
 
 pub(super) fn view(db: &Connection, session: &str, item: &str) -> Result<Option<Value>> {
+    let notice = db.query_row("SELECT enqueue_event,delivered_event FROM job_notifications WHERE notification_id=? AND session=?", params![item,session], |row| Ok((row.get::<_,String>(0)?,row.get::<_,Option<String>>(1)?))).optional().map_err(|_| "STORAGE_FAILED")?;
+    if let Some((enqueue, delivered)) = notice {
+        let Some(delivered) = delivered else {
+            return Ok(None);
+        };
+        let enqueue: Value = serde_json::from_str(&enqueue).map_err(|_| "STORAGE_FAILED")?;
+        let event: Value = serde_json::from_str(&delivered).map_err(|_| "STORAGE_FAILED")?;
+        let payload = &enqueue["data"]["item"]["payload"];
+        return Ok(Some(
+            json!({"user":{"id":item,"type":"synthetic","text":payload["text"],"description":payload["description"],"metadata":payload["metadata"],"time":{"created":event["created"]}},"event":event}),
+        ));
+    }
     let Some(generation) = generation(db, session, item)? else {
         return Ok(None);
     };
@@ -484,4 +512,28 @@ pub(super) fn recover(db: &Connection, path: &str) -> Result<()> {
         transaction.commit().map_err(|_| "STORAGE_FAILED")?;
     }
     Ok(())
+}
+
+pub(super) fn message(db: &Connection, session: &str, item: &Value) -> Result<Value> {
+    let mut message = json!({"role":"user","content":item["text"],"itemID":item["itemID"]});
+    let notice = db
+        .query_row(
+            "SELECT enqueue_event FROM job_notifications WHERE notification_id=? AND session=?",
+            params![item["itemID"].as_str().ok_or("STORAGE_FAILED")?, session],
+            |row| row.get::<_, String>(0),
+        )
+        .optional()
+        .map_err(|_| "STORAGE_FAILED")?;
+    if let Some(raw) = notice {
+        let event: Value = serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?;
+        let payload = &event["data"]["item"]["payload"];
+        if event["data"]["item"]["type"] != "synthetic" || payload["text"] != item["text"] {
+            return Err("STORAGE_FAILED");
+        }
+        message["id"] = item["itemID"].clone();
+        message["type"] = json!("synthetic");
+        message["description"] = payload["description"].clone();
+        message["metadata"] = payload["metadata"].clone();
+    }
+    Ok(message)
 }

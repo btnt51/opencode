@@ -1076,6 +1076,20 @@ impl Engine {
             return Err("INVALID_REQUEST");
         }
         let item = r["itemID"].as_str().unwrap();
+        let notice: bool = self
+            .adapter
+            .db
+            .lock()
+            .unwrap()
+            .query_row(
+                "SELECT EXISTS(SELECT 1 FROM job_notifications WHERE notification_id=?)",
+                [item],
+                |row| row.get(0),
+            )
+            .map_err(|_| "STORAGE_FAILED")?;
+        if notice {
+            return Err("CONFLICT");
+        }
         let old = self
             .adapter
             .db
