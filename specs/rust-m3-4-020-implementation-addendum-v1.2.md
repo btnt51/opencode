@@ -1,0 +1,5 @@
+# 4-020 / M3.18.r01, BJ-R03, уточнение v1.2
+
+Сигнатуры v1.1 сохраняются. Завершившийся callback исполняется один раз. Владелец удерживает его terminal Info, output/error и completed_at до успешной durable записи. При отказе owner get/wait возвращают JobError::Storage без ложного объявления durable completion. После снятия отказа существующие get/wait сохраняют и возвращают исходный результат с теми же job/notification IDs, без повторного callback. Read-only HTTP не меняет registry; он показывает committed running до восстановления и committed terminal после него.
+
+Complete_background не удаляет marker, если terminal outcome уже получен, но ещё не сохранён. Такой ack возвращает Storage до owner reconciliation. Если work ещё действительно running, прежний ранний ack удаляет marker и не возрождает его после завершения; ранее ожидающий владелец получает результат. Новых методов/endpoint/fault switch не добавлять. Проверить success и error после временного отказа, защиту marker и ранний ack running, повторить затронутую верификацию и ревью.

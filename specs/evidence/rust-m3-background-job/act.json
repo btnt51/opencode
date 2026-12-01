@@ -1,0 +1,101 @@
+{
+  "story": "4-020",
+  "task": "M3.18.r01",
+  "accepted": true,
+  "attempt": 6,
+  "platform": "Linux ARM64",
+  "candidate": "51fcd6eecbbdc9f3dc66017fd5c94a3e336ee3c3",
+  "binary_sha256": "570dd658c392bfa3f2e074326c4dc76a7073db8c55d978ee9b9e872a64d1c2c4",
+  "build": "specs/evidence/rust-m3-background-job/build.json",
+  "reference": {
+    "path": "specs/rust-m0r4-background-job-qualification.json",
+    "sha256": "8c5a0779224cfd82f2d1827271ed80dc7fcc2c93cf958f543589e449f762eaac"
+  },
+  "review": "CLEAR BJ-R01–05 + BJ-R03 v1.2. Process-local callback and read-only 2.3.2 client, durable running/completed until ack, terminal retry without repeated work on SQLite failure (success/get-first and error/wait-first), normal early ack. Shell recovery descriptor is inert. No restart, Session notification delivery or cross-process executor ownership qualification.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-background-job/020-r6-e2e.log.gz",
+      "sha256": "6f97dd6bde9c29472a750621f8c373f8181c4b864c757b722295ae472a4205fe"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/020-r5-cargo.log.gz",
+      "sha256": "fb078f98e4e68d4b2679fb54b14a96e2eb9e86c6ba9fdd33c31cfa89e964a430"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/020-r2-retained.log.gz",
+      "sha256": "8083dc8e1141b8401fcd26e74bb87380459beb16e001df1113ad68c97de05b80"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/fault.py",
+      "sha256": "6ebb12c8b1c2e06ae1a7336a5ae00786ac040bf6b0a520cb4fda0cc17f2a28e7"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/initial-build.json",
+      "sha256": "0c6bca5e850f7c10f78942dc0d04e8713675dc0115da400142c443c886e3abb8"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/initial-receipts.jsonl",
+      "sha256": "5561a53bbbbfffb2779d398f8b0493ba685f586aa7a882e38809140988ce4f49"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/observe.py",
+      "sha256": "d09ca658e09d6c432d486b259fdc630c989148446a0923ce4ba01aef6d5d44c2"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/r2-e2e.log.gz",
+      "sha256": "4aa7960d3a6da941a8b25fb0a4f2fae0d9925f5aef97370fa1744c95c37cccf5"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/r3-clippy.log.gz",
+      "sha256": "3dcf3bb5db2dc5b4724fc71e3112dcd89044618b386b3e47240d59a6f3115450"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/r3-release.log.gz",
+      "sha256": "c0ca0eeb07dd51108c6231d09a87ceb3e00fb98634e6ad10b434261cdb6ced3c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/r4-clippy.log.gz",
+      "sha256": "928f2a71c552a0ae8a26d46a963c0dd96333a1de218773889b1e160a4f395c5d"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/r5-bun.log.gz",
+      "sha256": "df85c8ed3b2e1a79a0bd1852e0c66a84462150b7f6c53dc892f10ee4703d173c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/r5-clippy.log.gz",
+      "sha256": "a999a7cd3a6beedb1f417e3322977552a1532402ea2f54929b5a567cde6893e5"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/r5-e2e.log.gz",
+      "sha256": "6604d356f448bf9a257a45b7f234b136d19cdb9ab426aa23ba37c1084f75bce1"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/receipts.jsonl",
+      "sha256": "23a0b5dd200c929417bec07b37bf76680c902ade1fb813109201678d5f562317"
+    }
+  ],
+  "test_owner": {
+    "source": "rust/cli/tests/m3_background_job.rs",
+    "target": "m3_background_job",
+    "profile": "release",
+    "sha256": "bfca8b8b429d670fbe757f372d20ffae232253a8dab3dbbf40b069ba77fd7317",
+    "invocation": "--ignored --exact <case> --nocapture; one Rust owner invoked by each Python e2e."
+  },
+  "client": {
+    "package": "@opencode/client",
+    "release": "2.3.2",
+    "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "package_tree": "fe3784abf6a0d0f760a58476058f88ef46df221d"
+  },
+  "verification": {
+    "rust": 37,
+    "coordinated_owner_tests_run_in_e2e": 4,
+    "e2e": 4,
+    "e2e_duration_seconds": 33.563,
+    "canonical_tasks": 35,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets_deny_warnings": "PASS",
+    "earlier_http_compatibility_tests": 3
+  }
+}
