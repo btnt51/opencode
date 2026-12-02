@@ -1215,7 +1215,7 @@ impl Engine {
                 transaction
                     .execute(
                         "INSERT INTO items VALUES (?,?,?,?)",
-                        params![item, s, text, if op == "session.enqueue" { 1 } else { 2 }],
+                        params![item, s, text, if delivery == "queue" { 1 } else { 2 }],
                     )
                     .map_err(|_| "STORAGE_FAILED")?;
                 let seq = projection::sequence(
