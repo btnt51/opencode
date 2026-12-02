@@ -4,15 +4,15 @@ import base64
 import importlib.util
 import json
 import os
+import shutil
 import tempfile
-import time
 import unittest
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 HERE = Path(__file__).resolve().parent
-E2E = HERE.parents[2]
+E2E = HERE.parents[1]
 TUI_SPEC = importlib.util.spec_from_file_location("pending_update_tui_helper", E2E / "test_tui_mvp.py")
 TUI = importlib.util.module_from_spec(TUI_SPEC)
 TUI_SPEC.loader.exec_module(TUI)
@@ -21,6 +21,11 @@ LOG_SPEC = importlib.util.spec_from_file_location(
 )
 LOG = importlib.util.module_from_spec(LOG_SPEC)
 LOG_SPEC.loader.exec_module(LOG)
+REPLAY_SPEC = importlib.util.spec_from_file_location(
+    "pending_update_replay_helper", E2E / "tests/m3-replay-ownership/test_replay_ownership.py"
+)
+REPLAY = importlib.util.module_from_spec(REPLAY_SPEC)
+REPLAY_SPEC.loader.exec_module(REPLAY)
 
 
 class PendingUpdateTests(unittest.TestCase):
@@ -164,7 +169,7 @@ class PendingUpdateTests(unittest.TestCase):
         session_id = self.app.create()["id"]
         other_session = self.app.create()["id"]
         delivered_session = self.app.create()["id"]
-        self.admit(session_id, "pending", "pending payload")
+        pending_receipt = self.admit(session_id, "pending", "pending payload", delivery="steer")
         self.admit(other_session, "foreign", "foreign payload")
         self.admit(session_id, "cancelled", "cancelled payload")
         self.assertEqual(self.app.call("DELETE", f"/api/session/{session_id}/inbox/cancelled")[0], 204)
@@ -182,15 +187,13 @@ class PendingUpdateTests(unittest.TestCase):
         self.assertTrue(any(event.get("type") == "session.execution.succeeded"
                             and event.get("data", {}).get("sessionID") == delivered_session
                             for event in completed))
-        self.assertEqual(self.inbox(session_id), [{
-            "id": "pending", "type": "user", "payload": {"text": "pending payload", "metadata": {"origin": "pending"}},
-            "delivery": "queue",
-        }])
+        initial_pending = self.inbox(session_id)
+        self.assertEqual(initial_pending, [pending_receipt])
 
         before_events = self.durable_events(session_id)
         before_inbox = self.inbox(session_id)
         errors = [
-            self.api_patch(session_id, "pending", {"delivery": "queue"})[0],
+            self.api_patch(session_id, "pending", {"delivery": "steer"})[0],
             self.api_patch(session_id, "missing", {"delivery": "steer"})[0],
             self.api_patch(session_id, "foreign", {"delivery": "steer"})[0],
             self.api_patch(delivered_session, delivered_id, {"delivery": "steer"})[0],
@@ -202,7 +205,7 @@ class PendingUpdateTests(unittest.TestCase):
         self.assertEqual(self.inbox(session_id), before_inbox)
         self.assertEqual(self.durable_events(session_id), before_events)
 
-        self.api_patch(session_id, "pending", {"delivery": "steer"})
+        self.api_patch(session_id, "pending", {"delivery": "queue"})
         after_events = self.durable_events(session_id)
         self.assertEqual(after_events[-1]["type"], "session.inbox.delivery.changed")
         self.assertEqual(after_events[-1]["durable"]["seq"], before_events[-1]["durable"]["seq"] + 1)
@@ -225,6 +228,78 @@ class PendingUpdateTests(unittest.TestCase):
         self.assertEqual(after[0]["id"], "idle-steer")
         self.assertEqual(after[0]["delivery"], "queue")
         self.assertEqual(self.durable_events(session_id), before_events)
+        self.assertEqual(self.provider.requests, [])
+
+    def test_delivery_changed_replays_into_closed_copy_idempotently(self):
+        self.app.stop()
+        source_root = self.root / "source"
+        target_root = self.root / "target"
+        source_root.mkdir()
+        self.app = TUI.App(self, provider=self.provider, root=source_root)
+        session_id = self.app.create()["id"]
+        receipt = self.admit(
+            session_id, "replayed-pending", "replay original", delivery="steer", metadata={"k": "v"}
+        )
+        self.app.stop()
+
+        # The copy stays at the admission state while the source later emits the confirmed update.
+        shutil.copytree(source_root, target_root)
+        self.app = TUI.App(self, provider=self.provider, root=source_root)
+        prior = self.durable_events(session_id)
+        status, body = self.api_patch(session_id, "replayed-pending", {"delivery": "queue"})
+        self.assertEqual((status, body), (204, None))
+        updated = self.durable_events(session_id)
+        changed = [event for event in updated if event.get("type") == "session.inbox.delivery.changed"]
+        self.assertEqual(len(changed), 1)
+        event = changed[0]
+        self.assertEqual(event.get("data"), {
+            "sessionID": session_id, "inboxID": "replayed-pending", "delivery": "queue",
+        })
+        self.assertEqual(event.get("durable", {}).get("aggregateID"), session_id)
+        self.assertEqual(event.get("durable", {}).get("seq"), prior[-1]["durable"]["seq"] + 1)
+        self.app.stop()
+
+        actions = [REPLAY.replay_action(event, "pending-delivery-replay")]
+        first = REPLAY.run_owner({"db": str(target_root / "state.db"), "actions": actions})
+        REPLAY.assert_result(self, first, "ok")
+        first_reopen = REPLAY.PublicServer(
+            target_root, target_root / "state.db", source_root / "project", self.provider
+        )
+        first_history = first_reopen.log(session_id)
+        first_reopen.stop()
+        self.assertEqual(first_history, updated)
+        first_changed = [item for item in first_history
+                         if item.get("type") == "session.inbox.delivery.changed"
+                         and item.get("data", {}).get("inboxID") == "replayed-pending"]
+        self.assertEqual(len(first_changed), 1)
+        self.assertEqual(first_changed[0].get("id"), event.get("id"))
+        self.assertEqual(first_changed[0].get("durable", {}).get("seq"),
+                         event.get("durable", {}).get("seq"))
+        repeated = REPLAY.run_owner({"db": str(target_root / "state.db"), "actions": [
+            REPLAY.replay_action(event, "pending-delivery-replay"),
+        ]})
+        REPLAY.assert_result(self, repeated, "ok")
+
+        reopened = REPLAY.PublicServer(
+            target_root, target_root / "state.db", source_root / "project", self.provider
+        )
+        self.addCleanup(reopened.stop)
+        status, page = reopened.call("GET", f"/api/session/{session_id}/inbox")
+        self.assertEqual(status, 200)
+        after_history = reopened.log(session_id)
+        self.assertEqual(after_history, first_history)
+        after_changed = [item for item in after_history
+                         if item.get("type") == "session.inbox.delivery.changed"
+                         and item.get("data", {}).get("inboxID") == "replayed-pending"]
+        self.assertEqual(len(after_changed), 1)
+        self.assertEqual(after_changed[0].get("id"), first_changed[0].get("id"))
+        self.assertEqual(after_changed[0].get("durable", {}).get("seq"),
+                         first_changed[0].get("durable", {}).get("seq"))
+        pending = page["data"]
+        self.assertEqual(len(pending), 1)
+        self.assertEqual(pending[0]["delivery"], "queue")
+        self.assertEqual({key: value for key, value in pending[0].items() if key != "delivery"},
+                         {key: value for key, value in receipt.items() if key != "delivery"})
         self.assertEqual(self.provider.requests, [])
 
 

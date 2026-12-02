@@ -672,7 +672,7 @@ async fn handle_request(state: Arc<State>, request: Request<Incoming>) -> Respon
             .body(StreamBody::new(body).boxed_unsync())
             .unwrap();
     }
-    let body = if method == "POST" {
+    let body = if matches!(method.as_str(), "POST" | "PATCH") {
         match request.into_body().collect().await {
             Ok(b) => {
                 let bytes = b.to_bytes();
