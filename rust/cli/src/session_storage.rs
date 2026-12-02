@@ -113,10 +113,9 @@ pub(crate) fn restart_notices(db: &Connection, session: &str) -> Result<serde_js
         .map_err(|_| "STORAGE_FAILED")?;
     let values = rows
         .map(|row| {
-            let mut value = serde_json::from_str::<serde_json::Value>(
-                &row.map_err(|_| "STORAGE_FAILED")?,
-            )
-            .map_err(|_| "STORAGE_FAILED")?;
+            let mut value =
+                serde_json::from_str::<serde_json::Value>(&row.map_err(|_| "STORAGE_FAILED")?)
+                    .map_err(|_| "STORAGE_FAILED")?;
             // Intermediate sidecar rows already preserve identity and time.
             value
                 .as_object_mut()
