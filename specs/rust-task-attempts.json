@@ -9738,12 +9738,19 @@
     "M3.03.r02": {
       "budget_id": "M3.03.r02",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G native update до delivery реально проверялся в общем наборе 20/20. В M3C зафиксированы 8 отказов steering и последующие исправления без доступного перечня конкретных случаев в m3c-steering-adapted-r2.log/m3c-steering-affected-r3.log. Точное число циклов этого результата не установлено (specs/rust-m2g-status.md и specs/rust-m3c-status.md).",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T19:17:46.123925+00:00",
+          "status": "in_progress",
+          "scope": "4-025. Реализовать PATCH режима ожидающего ввода, durable delivery.changed, чтение истории и восстановление."
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -9820,17 +9827,98 @@
     "M3.20.r02": {
       "budget_id": "M3.20.r02",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 10,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G native post-delivery fatal kill during active provider (test_m2g_steering), in shared correction corpus. Сохранённые результаты не выделяют число работ именно для fatal cut до/после delivery transaction. 4-005 SQL rollback without fatal process and 4-022 admission SIGXFSZ/SIGKILL are distinct; не приписывать их бюджеты. specs/rust-m2g-status.md.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-02T16:40:52.268895+00:00",
-          "status": "in_progress",
-          "scope": "Real death before/after delivery, successful managed recovery before any provider response, and inert terminal reopen."
+          "status": "unsuccessful",
+          "scope": "Real death before/after delivery, successful managed recovery before any provider response, and inert terminal reopen.",
+          "ended_at": "2026-12-02T16:47:41.112027+00:00",
+          "reason": "Both cut cases observed owner SIGKILL -9 but immediately asserted ESRCH on the entire process group. Terminated children can remain zombies pending reaping. Use bounded absence of live verified owned processes. Also release the provider independently of synchronous explicit resume."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-02T16:47:41.112027+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T16:52:27.154132+00:00",
+          "reason": "Both public scenarios incorrectly equated admission time t0 and delivered User creation time t1. Actual Original 2.3.2 and accepted 4-023 show distinct boundaries. Compare each to itself across reopen; preserve all death/gate requirements."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-02T16:52:27.154132+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T16:54:35.769224+00:00",
+          "reason": "CD-R01 passes. Managed CD-R02 reached real after-delivery before-output SIGKILL and reopened, but no second model request arrived under its one-step physical allowance. Recheck public policy and fixture against accepted managed restart behavior before next reservation."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-02T16:56:07.933004+00:00",
+          "status": "unsuccessful",
+          "scope": "Analyst rechecked after r3. Managed physical maxSteps2 permits the original interrupted call and one recovery; hold the exact cut and both native/V2 diagnostics.",
+          "ended_at": "2026-12-02T17:00:42.728144+00:00",
+          "reason": "With two physical steps the interrupted request and managed recovery complete. Native session.history reports completed with User/system/Assistant and zero active; normal V2 message endpoint returns 503. Fix public history/projection for recovery, preserving fail-closed on mismatched spans."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-02T17:00:42.728144+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T17:05:53.801192+00:00",
+          "reason": "Product patch ready, setup check named nonexistent package opencode-cli, corrected compile then hit ENOSPC creating incremental data. Move build outputs to independent /tmp target and verify actual candidate before acceptance."
+        },
+        {
+          "number": 6,
+          "started_at": "2026-12-02T17:05:53.801192+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T17:15:46.841085+00:00",
+          "reason": "Review requires public assertions for persisted restart notice identity, time and metadata. ENOSPC on the checkout prevents the correction and durable qualification."
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-02T18:24:13.754362+00:00",
+          "scope": "Проверить идентичность и metadata.notice служебного сообщения после recovery и terminal reopen.",
+          "ended_at": "2026-12-02T18:28:26.903200+00:00",
+          "reason": "После успешного удаления устаревших зависимостей том снова заполнился. Rustfmt и запись теста получили ENOSPC. Исходные файлы восстановлены из проверенных копий, работа переносится во временную копию."
+        },
+        {
+          "number": 8,
+          "status": "unsuccessful",
+          "started_at": "2026-12-02T18:28:26.903200+00:00",
+          "scope": "Проверить идентичность и metadata.notice служебного сообщения после recovery и terminal reopen.",
+          "ended_at": "2026-12-02T18:31:27.434018+00:00",
+          "reason": "Изменение notice.metadata и его проверки сохранены. Первый cargo fmt --check обнаружил только перенос строки при чтении sidecar в session_storage.rs; аналитик подтвердил исходный контракт."
+        },
+        {
+          "number": 9,
+          "started_at": "2026-12-02T18:31:27.434018+00:00",
+          "status": "unsuccessful",
+          "scope": "Исправление зафиксированного результата той же истории.",
+          "ended_at": "2026-12-02T18:34:18.789909+00:00",
+          "reason": "Формат исправлен. Временный sparse checkout пропускал rust/baseline.inventory.json, который требуется include_str!. Исходное рабочее дерево содержит этот файл; сборка переносится в него с прежним временным target."
+        },
+        {
+          "number": 10,
+          "started_at": "2026-12-02T18:34:18.789909+00:00",
+          "status": "accepted",
+          "scope": "Исправление зафиксированного результата той же истории.",
+          "ended_at": "2026-12-02T19:17:45.899965+00:00",
+          "check_result": "PASS",
+          "outcome": "Подтверждена доставка до/после SIGKILL, normal V2 readback после управляемого восстановления, устойчивые ID/time/metadata restart Synthetic, отсутствие повторного User и исполнения после terminal reopen. Review CLEAR; 2+2 public cases и Rust прошли.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-delivery-crash/act.json",
+              "sha256": "b58d3babf40e31482ee44755759369b3ca90abf71001e5d1f7ed9b96eed92581"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10231,5 +10319,5 @@
       "attempts": []
     }
   },
-  "updated_at": "2026-12-02T16:40:52.268895+00:00"
+  "updated_at": "2026-12-02T19:17:46.123925+00:00"
 }
