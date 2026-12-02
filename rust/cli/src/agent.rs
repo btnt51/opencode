@@ -680,7 +680,17 @@ fn bookkeeping_messages(raw: &str) -> Result<Vec<Value>> {
 }
 fn public_history(db: &Connection, session: &str) -> Result<Json> {
     let mut value = Json::from_value(&history(db, session)?);
-    value.set("messages", Json::Array(raw_messages(db, session)?));
+    let mut messages = raw_messages(db, session)?;
+    if let Some(pending) =
+        claim(db, session)?.and_then(|state| state["pendingEcho"]["messages"].as_array().cloned())
+    {
+        for message in pending {
+            let mut message = Json::from_value(&message);
+            message.set("seq", Json::Number((messages.len() + 1) as f64));
+            messages.push(message);
+        }
+    }
+    value.set("messages", Json::Array(messages));
     Ok(value)
 }
 fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Vec<Json>> {
@@ -715,6 +725,56 @@ fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Ve
 fn append(db: &Connection, id: &str, messages: Vec<Value>) -> Result<()> {
     append_json(db, id, messages.iter().map(Json::from_value).collect())
 }
+// A callback may outlive its owner. Keep its admitted identity durable before
+// entering the bridge, separately from the span committed on normal completion.
+fn checkpoint_echo(
+    db: &Connection,
+    session: &str,
+    mut messages: Vec<Value>,
+    call: &Value,
+) -> Result<()> {
+    let assistant = messages.first_mut().ok_or("STORAGE_FAILED")?;
+    if assistant["content"] == "" {
+        assistant["content"] = Value::Null;
+    }
+    let calls = assistant["tool_calls"]
+        .as_array_mut()
+        .ok_or("STORAGE_FAILED")?;
+    let current = calls
+        .iter()
+        .position(|candidate| candidate["id"] == call["id"])
+        .ok_or("STORAGE_FAILED")?;
+    // Later calls have not started; they have no recoverable execution outcome.
+    calls.truncate(current + 1);
+    let mut state = claim(db, session)?.ok_or("STORAGE_FAILED")?;
+    state["pendingEcho"] = json!({"messages":messages,"callID":call["id"]});
+    save_claim(db, session, &state)
+}
+fn recover_echo(db: &Connection, session: &str, state: &mut Value) -> Result<bool> {
+    let Some(mut messages) = state["pendingEcho"]["messages"].as_array().cloned() else {
+        return Ok(false);
+    };
+    messages.push(json!({"role":"tool","name":"echo","tool_call_id":state["pendingEcho"]["callID"],"content":json!({"error":{"type":"aborted","message":"Tool execution interrupted: echo"},"content":[]}).to_string()}));
+    messages.push(json!({"role":"user","type":"synthetic","content":"The server restarted while you were working. Continue from where you left off without repeating completed work."}));
+    db.execute_batch("SAVEPOINT recover_echo;")
+        .map_err(|_| "STORAGE_FAILED")?;
+    let saved = (|| {
+        append(db, session, messages)?;
+        state["pendingEcho"] = Value::Null;
+        // A logical callback was never committed. Continue with a new step,
+        // retaining the accounted steps and physical attempts already admitted.
+        state["phase"] = json!("request");
+        save_claim(db, session, state)?;
+        db.execute_batch("RELEASE recover_echo;")
+            .map_err(|_| "STORAGE_FAILED")
+    })();
+    if saved.is_err() {
+        let _ = db.execute_batch("ROLLBACK TO recover_echo; RELEASE recover_echo;");
+    }
+    saved?;
+    Ok(true)
+}
+
 struct Bridge {
     child: Child,
     input: std::process::ChildStdin,
@@ -1176,6 +1236,7 @@ async fn execute(
         {
             return Err("TOOL_FAILED");
         }
+        checkpoint_echo(&db.lock().unwrap(), s, vec![assistant.clone()], call)?;
         let mut bridge = bridge.lock().await;
         let mut request = json!({"op":"rpc.call","rpcID":"opencode.bridge.legacyTools","method":"execute","input":{"name":"echo","args":args,"context":{"sessionID":s,"messageID":item,"agent":"m2a","callID":call["id"]}}});
         if let Some(instance) = &instance {
@@ -1230,6 +1291,7 @@ fn commit_span(
             *count += batch.len();
         }
         let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+        state["pendingEcho"] = Value::Null;
         state["promotions"] = json!(*count);
         if !batch.is_empty() {
             state["epoch"] = json!(0);

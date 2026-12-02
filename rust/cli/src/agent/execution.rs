@@ -279,16 +279,19 @@ impl Adapter {
                 }
                 state["attempts"] = json!(attempt);
                 save_claim(&db, &session, &state)?;
+                let recovered_echo = super::recover_echo(&db, &session, &mut state)?;
                 emit(
                     json!({"event":"recovery.started","sessionID":session,"itemID":recovery["root"],"attempt":attempt}),
                 );
-                append(
-                    &db,
-                    &session,
-                    vec![
-                        json!({"role":"system","content":"The server restarted while you were working. Continue from where you left off without repeating completed work."}),
-                    ],
-                )?;
+                if !recovered_echo {
+                    append(
+                        &db,
+                        &session,
+                        vec![
+                            json!({"role":"system","content":"The server restarted while you were working. Continue from where you left off without repeating completed work."}),
+                        ],
+                    )?;
+                }
                 if let Some(o) = &e.observer {
                     emit(json!({"event":"drain.started","sessionID":session,"drainID":o.id}));
                 }

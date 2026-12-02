@@ -671,6 +671,12 @@ impl Native {
                 if let Some(instance) = &self.instance {
                     request["instance"] = json!(instance);
                 }
+                super::checkpoint_echo(
+                    &self.db.lock().unwrap(),
+                    &self.session,
+                    self.messages.clone(),
+                    call,
+                )?;
                 // Await host cleanup even if cancellation arrives during tool execution.
                 let result = self
                     .bridge
@@ -1012,6 +1018,15 @@ impl Driver for Native {
                     )?;
                 }
                 let mut saved = claim(&db, &self.session)?.ok_or("STORAGE_FAILED")?;
+                if matches!(
+                    action,
+                    Action::Completed { .. }
+                        | Action::Failed { .. }
+                        | Action::RetryOffered { .. }
+                        | Action::RecoveryScheduled { .. }
+                ) {
+                    saved["pendingEcho"] = Value::Null;
+                }
                 saved["logicalStep"] = encode(&state);
                 saved["steps"] = json!(state.step);
                 saved["epoch"] = json!(self.epoch);
