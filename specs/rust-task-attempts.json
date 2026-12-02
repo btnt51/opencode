@@ -18603,12 +18603,19 @@
     "M3.02.r03": {
       "budget_id": "M3.02.r03",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2A, M2E и TUI имели cross-session user ID cases в общих поставках. Для synthetic и cross-type отдельные native циклы не наблюдались, число затронутых общих циклов для этого результата не установлено. M0.44.r04/r05 — история Original.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T19:54:18.527616+00:00",
+          "status": "in_progress",
+          "scope": "4-024: доверенный локальный SessionStore, идемпотентность synthetic до и после delivery и двунаправленная матрица конфликтов через реальные Session-профили."
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -18811,17 +18818,50 @@
     "M3.03.r03": {
       "budget_id": "M3.03.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G проверял оба изменения delivery mode. Коррекции M3C в specs/rust-m3c-steering-tester-brief.md сохраняли demotion и idle-steer, но m3c-steering-adapted-r2.log/m3c-steering-affected-r3.log отсутствуют. Определить распределение совместных failed/corrected cycles отдельно для promotion невозможно.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-02T19:35:15.508906+00:00",
-          "status": "in_progress",
-          "scope": "V2 PATCH и реальные эффекты queue↔steer: idle wake, отсутствие wake при demotion, граница следующего модельного шага и восстановление pending."
+          "status": "unsuccessful",
+          "scope": "V2 PATCH и реальные эффекты queue↔steer: idle wake, отсутствие wake при demotion, граница следующего модельного шага и восстановление pending.",
+          "ended_at": "2026-12-02T19:42:30.085151+00:00",
+          "reason": "Public fixture import resolved under rust/ instead of rust/e2e. Review also identified enqueue envelope ID, reopen without change, tool-policy success, and unsuitable V2 tool transcript oracle. Contract rechecked and clarified in v1.2."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-02T19:42:30.085151+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T19:47:45.884516+00:00",
+          "reason": "Idle wake и reopen после реальной demotion прошли. Попытка mid-step использовала неподдерживаемый совместный профиль V2 + tools; отдельный smoke-import также пропускал PYTHONPATH. Перейти на поддерживаемую no-tool демонстрацию: B остаётся steer, D переводится в queue, второй реальный запрос в том же root."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-02T19:47:45.884516+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T19:51:46.619650+00:00",
+          "reason": "Оба idle/reopen PASS. Реальный второй запрос содержит B и первый ответ без D, но тест ждал itemID=B в inbox.promoted. Публичный envelope использует itemID=root-R, itemIDs=[B], afterStep=1, periodID. Нужна коррекция oracle и фильтра initial afterStep=0."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-02T19:52:15.584053+00:00",
+          "status": "accepted",
+          "scope": "Сверено с исходным публичным событием M2G: itemID root и itemIDs batch при afterStep=1. Исправить только ожидание envelope, сохранить все остальные проверки.",
+          "ended_at": "2026-12-02T19:54:17.864326+00:00",
+          "check_result": "PASS",
+          "outcome": "Три V2 + три retained прошли. Idle promotion выполняет один раз, demotion сохраняет queue, B доставлен без D на afterStep=1 в прежнем root и period, затем один User D и успешное завершение. V2 tool-policy none, public readback после restart. Review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-pending-wake/act.json",
+              "sha256": "abb12ebbb4f2e2f9cfc4038863340a0496393bf2bfb90e52b143966279d8eb1b"
+            }
+          ]
         }
       ],
       "reset": {
@@ -19374,7 +19414,17 @@
       "accepted": false,
       "history_basis": "Session/instance and plugin selection had shared prior qualification cycles for local tool, model and permission contexts in native M2/M3 and NI; lineage cannot attribute an exact previous cycle count to the new combined Location scope. rust-m2h-implementation-brief.md, rust-m3c-status.md, rust-native-instructions-status.md.",
       "attempts": []
+    },
+    "M3.04.r01": {
+      "budget_id": "M3.04.r01",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2G native steering commit 6444d90e8b and specs/rust-m2g-status.md qualified mixed batch promotion and other work. Prior correction cycles for safe-boundary ordering are not separately attributable. M0.44.r07 concerned Original only. Exact historical count remains unknown.",
+      "attempts": []
     }
   },
-  "updated_at": "2026-12-02T19:35:15.508906+00:00"
+  "updated_at": "2026-12-02T19:54:18.527616+00:00"
 }

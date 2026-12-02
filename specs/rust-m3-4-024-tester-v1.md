@@ -1,0 +1,3 @@
+# Публичное задание 4-024 v1
+
+SC-R01–03. В одной Session повтор synthetic ID в pending и после delivery оставляет первоначальный payload/description/metadata, время и единственный message. ID в другой Session и коллизии User↔Synthetic приводят к conflict без изменения исходного объекта. Для Job-профиля переиспользовать JobRestartTests.test_ack_failure_after_delivery_retries_same_notice_once и test_foreign_user_collision_retains_user_and_job_marker. Их PASS отдельно от общей матрицы. До новых тестов получить публичные Session-scoped API operations; не добавлять публичные HTTP/RPC для целей теста. Тестовые пути rust/e2e/tests или rust/cli/tests во вложенном continuation-worktree. Сначала план, реальная локальная синтетическая работа, без внешней сети.

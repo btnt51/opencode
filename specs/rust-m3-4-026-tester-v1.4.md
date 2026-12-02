@@ -1,0 +1,1 @@
+DM-R02. Публичный inbox.promoted для продолжения имеет itemID=root-R, itemIDs=[B], afterStep=1 и исходный periodID. Initial promotion имеет afterStep=0 и проверяется отдельно. Сопоставлять список только mid-step promotions с ожидаемым batch. Новых требований и изменений в production нет. Остальные проверки v1.3 в силе.
