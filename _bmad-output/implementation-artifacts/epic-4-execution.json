@@ -98,9 +98,11 @@
       "legacy_task_id": "M3.05.r04",
       "title": "Coordinator keyed by Session ID; Location resolved at drain.",
       "dependencies": "M3.05.r01",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.05.r04",
-      "attempts_used": 1
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m3-session-location/act.json",
+      "candidate": "f5e4aefdb92caf15b7536f63a49c5eca0267ceca"
     },
     {
       "id": "4-010",
@@ -129,9 +131,9 @@
       "legacy_task_id": "M3.12.r02",
       "title": "Persist blobs/state/hashes; epoch baseline and chronological updates.",
       "dependencies": "M3.12.r01",
-      "status": "ready",
+      "status": "in-progress",
       "budget_id": "M3.12.r02",
-      "attempts_used": 0
+      "attempts_used": 1
     },
     {
       "id": "4-013",
@@ -231,21 +233,27 @@
       "legacy_task_id": "M3.06.r04",
       "title": "Batch of steers сбрасывает allowance единожды.",
       "dependencies": "M3.06.r03",
-      "status": "planned"
+      "status": "history_unreconciled",
+      "budget_id": "M3.06.r04",
+      "attempts_used": null
     },
     {
       "id": "4-017",
       "legacy_task_id": "M3.10.r01",
       "title": "Interrupt active local ownership chain.",
       "dependencies": "M3.05",
-      "status": "planned"
+      "status": "history_unreconciled",
+      "budget_id": "M3.10.r01",
+      "attempts_used": null
     },
     {
       "id": "4-018",
       "legacy_task_id": "M3.11.r01",
       "title": "Runner/model/tool/permissions scoped to Location.",
       "dependencies": "M3.05",
-      "status": "planned"
+      "status": "history_unreconciled",
+      "budget_id": "M3.11.r01",
+      "attempts_used": null
     },
     {
       "id": "4-019",
@@ -672,7 +680,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 21,
+  "accepted": 22,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -701,6 +709,16 @@
         "4-056"
       ],
       "profile": "Linux ARM64 durable facts, projection recovery, ordered session log, independent replay ownership."
+    },
+    "M3.05": {
+      "status": "accepted",
+      "stories": [
+        "4-002",
+        "4-007",
+        "4-008",
+        "4-009"
+      ],
+      "profile": "Linux ARM64 local Coordinator; joined resumes, active prompt wakes, independent Session concurrency, durable single local Location resolved at drain."
     }
   },
   "blocking_conditions": {

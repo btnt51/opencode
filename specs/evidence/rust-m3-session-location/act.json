@@ -1,0 +1,38 @@
+{
+  "story": "4-009",
+  "task": "M3.05.r04",
+  "accepted": true,
+  "attempt": 2,
+  "platform": "Linux ARM64",
+  "candidate": "f5e4aefdb92caf15b7536f63a49c5eca0267ceca",
+  "binary_sha256": "6eea34b29b21c8c02ea0f2444da8318bf5a72ab68cc091295827d927f282c52a",
+  "build": "specs/evidence/rust-m3-session-location/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-session-location/reference.json",
+    "sha256": "f583345716467c9ac6456447237b176ef04797f5a7925320d36f20e2f4dae2c0"
+  },
+  "review": "CLEAR LP-R01–03 in the immutable single-directory Linux ARM64 profile. Stored Session and DB identity are resolved inside each native drain, then the trusted adapter is used. Public mismatch and A reopen PASS and 4 retained join/legacy/identity checks PASS.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-session-location/009-r1-public.log.gz",
+      "sha256": "47ee8449836e6ab1aa28850002071d44cad9e4bdad5891c6f550a775f347ffde"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-location/009-r2-retained.log.gz",
+      "sha256": "0f9bc5e27514434806d21d236cdd0dc9f21679c46d59ead8b7c1b5fdc4c4e1fe"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-location/009-r1-cargo.log.gz",
+      "sha256": "053c8d516561fb345d9c3683bde9476d3c16396e4264110eedf4751f878365e8"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-location/bun.log.gz",
+      "sha256": "1f4dd9323d035666774ae8e29a3aef5661e3a436b721a2d150c04de16ad4a18b"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-location/r1-retained.log.gz",
+      "sha256": "cc59b0ae2a6e922a44edd07b0360ff97a067e7e2b6b26253f53cd2a6edce3299"
+    }
+  ],
+  "scope": "Single implicit local Location per native DB. Directory changes are refused before model access; moving a Session between two Locations is outside this case."
+}

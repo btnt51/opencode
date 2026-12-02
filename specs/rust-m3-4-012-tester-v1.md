@@ -1,0 +1,5 @@
+# Публичное задание 4-012 v1
+
+IS-R01. Одинаковое значение сохраняет hash без нового update, null отличается от removal. IS-R02. Baseline A и последовательные A→B→C дают исходное A и ordered changes. IS-R03. Reopen сохраняет baseline/chronology и доступный model context. IS-R04. Без неподдерживаемых команд смены epoch; зафиксировать проверенный переход.
+
+План reuse первым. В рабочей копии /home/btnt51/ai/opencode/rust/target/continuation-worktree разрешённый fixture rust/e2e/test_native_instructions.py: BaselineUnreadableInstructions.test_native_entry_storage_and_off_retention, test_native_discovery_rendering_and_canonical_hashes, test_native_entry_removal_survives_restart_once; при необходимости test_native_managed_restart_refreshes_context_and_counters. Новый code только в rust/e2e/tests или rust/cli/tests; сначала .opencode/skills/unit-tests/SKILL.md. Локальный provider и собственные временные синтетические файлы. Наблюдать публичные commands entry.put/list/remove, session prompt/history/events. Оператор предоставляет OPENCODE_NI_ARTIFACTS и read-only result для закрытого тестового профиля, если нужен для подтверждения storage. Tester БД не читает.
