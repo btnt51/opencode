@@ -9744,50 +9744,227 @@
     "M3.18.r03": {
       "budget_id": "M3.18.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "New native recovery consumer. The M0.48.r06 qualification ran Original only. Native M3.18.r01 introduced owner callbacks, r02 added cancellation; neither launched a replacement owner to admit an actual Session notification. Historical logical continuation is not a durable Job notification. No 4-024 attempt is transferred or reset.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-01T22:06:53.265151+00:00",
-          "status": "in_progress",
-          "scope": "Implement actual Job generation lifetime detection, recovered Session-specific admit-only synthetic notification after owner death, atomic ownership identity and ack-after-durable-admission. Verify committed terminal and held callback with controlled local jobs, cold process restarts and unchanged client."
+          "status": "unsuccessful",
+          "scope": "Implement actual Job generation lifetime detection, recovered Session-specific admit-only synthetic notification after owner death, atomic ownership identity and ack-after-durable-admission. Verify committed terminal and held callback with controlled local jobs, cold process restarts and unchanged client.",
+          "ended_at": "2026-12-01T22:17:46.293907+00:00",
+          "reason": "Test-owner formatting setup first used rust/cli/... from the rust subdirectory, so rustfmt could not find the path. Subsequent formatting of cli/tests/m3_job_restart.rs succeeded, production remained unchanged. First setup failure is charged; repeat verification on correctly addressed frozen files."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T22:17:46.293907+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T22:19:54.737952+00:00",
+          "reason": "Independent review found the frozen test owner calls only JobRuntime.start(), which does not register a background notification. Terminal recovery cases must explicitly background the held callback and prove owner death before restart. Pinned missing-Session exception being reconciled with briefs; remaining findings consolidated before next attempt."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T22:20:24.405491+00:00",
+          "status": "unsuccessful",
+          "scope": "Implement analyst-qualified test corrections on actual JobRuntime.start then background, independent persisted terminal receipt and owner death before restart, retry after delivery/ack failure, missing/foreign/transient outcomes and cleanup; production unchanged unless an actual defect is observed.",
+          "ended_at": "2026-12-01T22:30:18.313764+00:00",
+          "reason": "Compiled public owner failed at m3_job_restart.rs:107, comparing public Info.notification_id Option<String> to a String. Correct tester-owned type handling, including borrowing terminal output/error where reused. No new runtime result from this owner; retained 5 Job and 2 projection E2E passed on frozen product."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T22:30:18.313764+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T22:32:32.606910+00:00",
+          "reason": "Actual owner background + terminal + SIGKILL + recovered pending + ordinary user delivery worked in ack-fault test; public prompt produced two provider requests, contrary to fixture hardcoded one. Establish whether these are independent valid work batches vs duplicate notices, and assert absence of new requests on restart instead. Reviewer identified missing-Session helper arity (two returned values, three unpacked). Await consolidated correction."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T22:33:23.552926+00:00",
+          "status": "accepted",
+          "scope": "Repair test expectations per v1.3: correlate ordinary user admission and one Synthetic after full awaitIdle, record actual finite provider histories vs blanket step count, prove no new calls on reopen; cover own pending then delivered reconciliation and missing Session.",
+          "ended_at": "2026-12-01T22:44:00.141508+00:00",
+          "check_result": "PASS",
+          "outcome": "Real finite callback owner SIGKILL, absent/live generations, completed/error outcomes, queued synthetic notice and stable exactly-once identity across both pending and delivered ack failures. Eight public cases passed; three pinned Original tests passed.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-job-restart/act.json",
+              "sha256": "0dca9a230797343091bcc73c74184c07d4623d211639b2d7a32cff81d340b186"
+            }
+          ]
         }
       ]
     },
     "M3.20.r05": {
       "budget_id": "M3.20.r05",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 4,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Genuinely new exact in-flight crash boundary. M3A test_committed_tool_pair_survives_recovery_without_partial_continuation kills during the provider continuation AFTER the safe tool completed. Accepted 4-020 and 4-037 were in-process only and excluded owner death. None attempted either exact in-flight owned work case. Dependency M3.18 remains open; reuse matching future 4-048 Job crash/restart receipt when applicable.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T23:52:12.515364+00:00",
+          "status": "unsuccessful",
+          "scope": "Observe original and native SIGKILL inside fixed echo callback, compare first recovery primary and reuse qualified orphan Job.",
+          "ended_at": "2026-12-01T23:54:35.598571+00:00",
+          "reason": "Original 2.3.2 service started and session opened. Public inventory reported local fixture failed to load; no callback reached and no crash induced."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T23:54:35.598571+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T23:59:57.966577+00:00",
+          "reason": "Original 2.3.2 and both prior committed-pair regression cases passed. Baseline code-to-reference comparison failed CW-R01/R03: physical and logical echo persist the assistant only after the callback returns; restart has no matching invocation to close and uses system-role notice. Frozen baseline retained for independent runtime control."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T23:59:57.966577+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T00:10:13.600708+00:00",
+          "reason": "Native frozen candidate passed original 2-case run and 5 retained E2Es, 38 Rust tests and 35 canonical tasks. Stricter tester diff c7534b42 had contradictory post-restart marker absence/read assertion flagged by reviewer; new final test snapshot and repeat required. Production binary retained."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-02T00:10:46.892535+00:00",
+          "status": "accepted",
+          "scope": "Final immutable public test with callback death before cleanup and absent sentinel across two reopens. Analyst rechecked after r3. Frozen Rust and prior regressions remain bound.",
+          "ended_at": "2026-12-02T00:12:51.195148+00:00",
+          "check_result": "PASS",
+          "outcome": "Two real SIGKILL/reopen cases passed in 67.027s. Old baseline missed pending invocation. Release 2.3.2 and Rust first recovery context agree. Matched in-progress Job kill receipt from 4-048. Five retained E2E, 38 release Rust tests, 35 canonical tasks. Final review clear.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-crash-owned-work/act.json",
+              "sha256": "193acccd73c4a7db5dcde41efc38d5423f66da532931c2a8d2c98b18c82f7c27"
+            }
+          ]
+        }
+      ]
     },
     "M3.19.r03": {
       "budget_id": "M3.19.r03",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 5,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "New Rust durable Session log endpoint. Native M2C and TUI MVP only published volatile events, without saved Session-log suffix/follow. Previous M0.39.r01/r02/r04 were reference-only: M0.39.r02 runtime-binding used Bun with pinned Original packages/server. No native session log route or prior Rust replay/reconnect cycle found. M3.19.r02 must be accepted first.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T22:44:21.422370+00:00",
+          "status": "unsuccessful",
+          "scope": "Implement actual pinned durable Session log HTTP/SSE contract, exclusive cursor, fixed replay watermark and ordered follow/reconnect over accepted stored events. Prove real unchanged client, cold reopen, same-session only, cleanup and no wake, retain volatile stream contract.",
+          "ended_at": "2026-12-01T22:45:21.187727+00:00",
+          "reason": "Test writer requested fresh context before writing after an operational message mentioned a separate research witness. No tester edits or runtime failure. Start a clean tester with just the public contract and permitted test commands. Frozen Original targeted replay test passed."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T22:45:21.187727+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T22:49:38.059377+00:00",
+          "reason": "Frozen test set exercises raw HTTP only, without the required unchanged Promise client or a verified actual Delivered event. Follow admission began only after consuming the marker, leaving the public concurrency boundary unexercised. Restore explicit tester brief RL-R01/RL-R04 coverage before running."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T22:50:13.211663+00:00",
+          "status": "unsuccessful",
+          "scope": "Complete required SDK and durable Delivered witnesses plus public client-consumption boundary before synced, retain authenticated raw HTTP tests, bounded close/reconnect and final review.",
+          "ended_at": "2026-12-01T22:56:53.738291+00:00",
+          "reason": "Focused cargo check failed E0063: the new HTTP LogRead initializer omitted fragment and offset. Preserve the returned first fragment/watermark and validate complete initial/follow reads through the normal stream."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T22:56:53.738291+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T23:01:02.156749+00:00",
+          "reason": "Independent review found a bounded-cleanup gap: new test fixture registers cleanup only after TUI.App constructor succeeds; failed startup may leave child/provider/profile. Product logic otherwise clear RL-R01–05. Fix fixture ownership without editing shared helper and qualify runtime."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T23:01:27.542443+00:00",
+          "status": "accepted",
+          "scope": "Analyst confirmed test-only bounded failed-start cleanup. Track temporary resources before App startup and child before readiness, preserve original error, run final six public SDK/SSE cases and existing volatile/Session lane tests on same product.",
+          "ended_at": "2026-12-01T23:06:22.696232+00:00",
+          "check_result": "PASS",
+          "outcome": "Actual unchanged client and raw SSE agree on full facts, exclusive cursor, captured marker, live suffix and cold reconnect. Eighty facts across repeated generations plus large Unicode payload read intact. Six public cases and six retained tests passed.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-session-log/act.json",
+              "sha256": "287b0591987da0ea5abcbde9214417051f7da768cc6585cb3b3cd7fdf67d227d"
+            }
+          ]
+        }
+      ]
     },
     "M3.19.r04": {
       "budget_id": "M3.19.r04",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 5,
       "active_attempt": null,
-      "state": "planned",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "New Rust Core-level replay ownership. Existing Session run coordinator and exclusive database lock do not claim replay stream owner IDs. Historical M0 Core and Bus observations were Original only; native previously had no production replay consumer, sequence-owner storage or strict-owner replay operation. M3.19.r03 must be accepted first.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-01T23:06:46.464674+00:00",
+          "status": "unsuccessful",
+          "scope": "Implement true local library replay/claim ownership using the same closed native Session store and accepted event/projection/log paths. Compare strict mismatch/claim transfer/duplicate behavior with pinned Original; independent receipt of an actual nonempty execution claim and normal local admission.",
+          "ended_at": "2026-12-01T23:19:54.786739+00:00",
+          "reason": "Focused cargo check E0255: old binary event_log/projection mod declarations shadow new imports from common private session_storage. Remove superseded declarations, retain single shared source and recheck."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-01T23:19:54.786739+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T23:26:31.018292+00:00",
+          "reason": "Independent review identified real public contract mismatch: SerializedEvent.event_type is versioned (e.g. session.inbox.enqueued.1), but validation, duplicate comparison and native projection use it as unversioned. Valid public imports would fail. Consolidate remaining review findings, verify exact normalized version and native base type before next cycle."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T23:27:35.948529+00:00",
+          "status": "unsuccessful",
+          "scope": "Correct versioned public event validation and exact comparison; remove accidental extra/unexecuted test registration; bounded failed-start cleanup, actual A-to-B transfer plus explicit genuine out-of-order N+2 before N+1, full suite and review.",
+          "ended_at": "2026-12-01T23:37:36.430510+00:00",
+          "reason": "Frozen public batch reports ERROR in native Delivered-to-User scenario; actual nonempty execution claim, existing Job-owned synthetic exact duplicate and legacy baseline passed. The batch was already running; collect final diagnostic and suffix result before reserving correction."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-01T23:38:46.254899+00:00",
+          "status": "unsuccessful",
+          "scope": "Fix isolated delivery fixture: have a separate bounded worker receive/check/release the controlled provider request while the primary thread awaits session.resume. Retain ack, terminal, native source history and target User readback. Four of five actual public scenarios passed, including genuine execution claim; repeat affected check and final suite.",
+          "ended_at": "2026-12-01T23:41:50.147973+00:00",
+          "reason": "Native delivery-to-User scenario now reached validation but reported FAIL on frozen product. Original owner, synthetic and legacy cases passed. Collect already running full result before further work; identify whether failure is new imported projection or public fixture."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-01T23:44:20.193415+00:00",
+          "status": "accepted",
+          "scope": "Compare source-only physical native delivery to cold V2 on pre-4-056 vs current product; qualify actual contiguous Delivered using an active V2 owner plus public Bearer native resume, preserving complete source views and never renumbering facts. Retain all other cases and run final checks.",
+          "ended_at": "2026-12-01T23:51:49.737731+00:00",
+          "check_result": "PASS",
+          "outcome": "Five public ownership/replay/claim cases and eight retained cases passed, Rust and canonical checks passed.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-replay-ownership/act.json",
+              "sha256": "c377a1e7d65b09fb65a2bc70de4a946c29895b106f117c11ba849e9e142f6abf"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-01T22:06:53.265151+00:00"
+  "updated_at": "2026-12-02T00:12:51.195148+00:00"
 }
