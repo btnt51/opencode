@@ -1,0 +1,50 @@
+{
+  "qualification": "specs/rust-m0r6-pending-mutation-qualification.json",
+  "sha256": "c075c655f7a6de889b980e106b905aa3df12d7c657da2b654d750eb0a13e7e7b",
+  "observed": {
+    "phases": [
+      "CU-STEER",
+      "CU-QUEUE",
+      "CU-SAME",
+      "CU-FOREIGN",
+      "CU-CANCEL",
+      "CU-REPEAT",
+      "CU-READMIT",
+      "CU-DELIVER",
+      "CU-DELIVERED"
+    ],
+    "typedConflictCount": 4,
+    "wakes": 1,
+    "resumes": 0,
+    "finalPublicMessages": 1
+  },
+  "original_version": "2.3.2",
+  "original_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "source": [
+    {
+      "path": "packages/protocol/src/groups/session.ts",
+      "sha256": "cd1b7063c80b7c5085c275f4f1f264ac9f04b31d3d58325690d47f68833388fa"
+    },
+    {
+      "path": "packages/server/src/handlers/session.ts",
+      "sha256": "325a94325a541c95166ee4ff35b127b05a7caa31af9010da0c26eca1536725c8"
+    },
+    {
+      "path": "packages/core/src/session/session.ts",
+      "sha256": "7cbf3f3f6b31aa0999843d353aaa67a9dfb9af56dd7cd6b0c4ce57a43d971b3f"
+    },
+    {
+      "path": "packages/core/src/session/inbox.ts",
+      "sha256": "98adf0f19cb049450b2ce6af15cee0f3e13b268d379a77a0431addbe0d30e98e"
+    },
+    {
+      "path": "packages/schema/src/session-event.ts",
+      "sha256": "a9e47b7d8071c2da806c3c15c6c9abbf516935b5fe44de9925419698279f794c"
+    },
+    {
+      "path": "packages/core/test/session-prompt.test.ts",
+      "sha256": "c632d9469d45e908aaa30b6a170b08b964a8e8b4ecab51ddb6c5c42ee02ac950"
+    }
+  ],
+  "scope": "В M0.44.r06 наблюдались Core mutations, конфликты и advisory wake. Маппинг HTTP и формат durable-события подтверждаются закреплёнными исходниками. Rust проверяется через обычный PATCH, V2 log/history и холодное открытие профиля."
+}

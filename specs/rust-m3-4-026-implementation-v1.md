@@ -1,0 +1,3 @@
+# 4-026 v1 — планирование после изменения delivery
+
+DM-R01. Реальный V2 PATCH queue→steer сохраняет input; idle Session просыпается и доставляет его один раз. DM-R02. До delivery steer→queue не инициирует idle wake и исключает item из steer promotion на mid-step boundary. DM-R03. ID/payload/metadata сохраняются, persisted pending mode переживает штатный reopen без самопроизвольного исполнения. Воспользоваться API/граничными проверками 4-025 и принятым Original M0.44.r06, сравнить текущие имена событий/эффекты. Native M2 scheduling regressions дополнительно, но не заменяют V2. Продукт только при дефекте: owning Session inbox/execute paths, агент/координатор без расширения общей политики capacity.
