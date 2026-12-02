@@ -61,6 +61,19 @@ pub(crate) fn released(db: &Connection, item: &str) -> Result<bool> {
     ).map_err(|_| "STORAGE_FAILED")
 }
 
+// Preserve the cancelled generation before replacing its current read model.
+pub(crate) fn retire_cancelled(db: &Connection, item: &str) -> Result<()> {
+    db.execute(
+        "INSERT INTO inbox_events SELECT item,session,seq,'session.inbox.enqueued',event FROM admission_events WHERE item=?",
+        [item],
+    ).map_err(|_| "STORAGE_FAILED")?;
+    db.execute("DELETE FROM admission_events WHERE item=?", [item])
+        .map_err(|_| "STORAGE_FAILED")?;
+    db.execute("DELETE FROM items WHERE id=?", [item])
+        .map_err(|_| "STORAGE_FAILED")?;
+    Ok(())
+}
+
 // Keep adapter identity separate from the model-visible native restart notice.
 pub(crate) fn append_restart_notice(db: &Connection, session: &str) -> Result<()> {
     db.execute_batch("CREATE TABLE IF NOT EXISTS restart_notices(session TEXT NOT NULL, seq INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(session,seq)); SAVEPOINT restart_notice;")

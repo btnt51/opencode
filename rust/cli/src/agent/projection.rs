@@ -164,14 +164,15 @@ fn payload(enqueue: &Value) -> Result<&Value> {
         .as_str()
         .filter(|text| !text.is_empty() && text.len() <= 65536)
         .ok_or("STORAGE_FAILED")?;
-    if enqueue["data"]["item"]["type"] != "user"
-        || !matches!(
-            enqueue["data"]["item"]["delivery"].as_str(),
-            Some("queue" | "steer")
-        )
-        || payload
-            .get("metadata")
-            .is_some_and(|metadata| !metadata.is_object())
+    if !matches!(
+        enqueue["data"]["item"]["type"].as_str(),
+        Some("user" | "synthetic")
+    ) || !matches!(
+        enqueue["data"]["item"]["delivery"].as_str(),
+        Some("queue" | "steer")
+    ) || payload
+        .get("metadata")
+        .is_some_and(|metadata| !metadata.is_object())
     {
         return Err("STORAGE_FAILED");
     }
@@ -180,10 +181,13 @@ fn payload(enqueue: &Value) -> Result<&Value> {
 fn user(enqueue: &Value, delivered: &Value) -> Result<Value> {
     let payload = payload(enqueue)?;
     let text = &payload["text"];
-    let mut value = json!({"id":enqueue["data"]["inboxID"],"type":"user","text":text,
+    let mut value = json!({"id":enqueue["data"]["inboxID"],"type":enqueue["data"]["item"]["type"],"text":text,
         "time":{"created":delivered["created"]}});
     if let Some(metadata) = payload.get("metadata") {
         value["metadata"] = metadata.clone();
+    }
+    if let Some(description) = payload.get("description") {
+        value["description"] = description.clone();
     }
     Ok(value)
 }
@@ -544,7 +548,7 @@ pub(crate) fn recover(db: &Connection, path: &str) -> Result<()> {
                     .map_err(|_| "STORAGE_FAILED")?;
                 continue;
             }
-            let admission = json!({"id":item,"sessionID":session,"time":{"created":enqueue["created"]},"type":"user","payload":enqueue["data"]["item"]["payload"],"delivery":enqueue["data"]["item"]["delivery"]});
+            let admission = json!({"id":item,"sessionID":session,"time":{"created":enqueue["created"]},"type":enqueue["data"]["item"]["type"],"payload":enqueue["data"]["item"]["payload"],"delivery":enqueue["data"]["item"]["delivery"]});
             sidecar.execute("INSERT INTO tui_items VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET session=excluded.session,data=excluded.data WHERE tui_items.session!=excluded.session OR tui_items.data!=excluded.data",
                 params![item,session,admission.to_string()]).map_err(|_| "STORAGE_FAILED")?;
             if let Some(projected) = projected {
@@ -563,7 +567,7 @@ pub(crate) fn message(db: &Connection, session: &str, item: &Value) -> Result<Va
     let mut message = json!({"role":"user","content":item["text"],"itemID":item["itemID"]});
     let notice = db
         .query_row(
-            "SELECT enqueue_event FROM job_notifications WHERE notification_id=? AND session=?",
+            "SELECT enqueue_event FROM job_notifications WHERE notification_id=?1 AND session=?2 UNION ALL SELECT event FROM admission_events WHERE item=?1 AND session=?2 AND json_extract(event,'$.data.item.type')='synthetic' LIMIT 1",
             params![item["itemID"].as_str().ok_or("STORAGE_FAILED")?, session],
             |row| row.get::<_, String>(0),
         )
@@ -577,8 +581,11 @@ pub(crate) fn message(db: &Connection, session: &str, item: &Value) -> Result<Va
         }
         message["id"] = item["itemID"].clone();
         message["type"] = json!("synthetic");
-        message["description"] = payload["description"].clone();
-        message["metadata"] = payload["metadata"].clone();
+        for key in ["description", "metadata"] {
+            if let Some(value) = payload.get(key) {
+                message[key] = value.clone();
+            }
+        }
     }
     Ok(message)
 }

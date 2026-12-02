@@ -1114,14 +1114,15 @@ impl Engine {
             return Err("INVALID_REQUEST");
         }
         let item = r["itemID"].as_str().unwrap();
+        let released = admission && v2_cancelled(&self.adapter.db.lock().unwrap(), item)?;
         let notice: bool = self
             .adapter
             .db
             .lock()
             .unwrap()
             .query_row(
-                "SELECT EXISTS(SELECT 1 FROM job_notifications WHERE notification_id=?)",
-                [item],
+                "SELECT EXISTS(SELECT 1 FROM job_notifications WHERE notification_id=?1) OR (?2 AND EXISTS(SELECT 1 FROM admission_events WHERE item=?1 AND json_extract(event,'$.data.item.type')='synthetic'))",
+                params![item, !released && ["session.prompt", "session.enqueue", "session.steer"].contains(&op)],
                 |row| row.get(0),
             )
             .map_err(|_| "STORAGE_FAILED")?;
@@ -1141,7 +1142,6 @@ impl Engine {
             .optional()
             .map_err(|_| "STORAGE_FAILED")?;
         if ["session.prompt", "session.enqueue", "session.steer"].contains(&op) {
-            let released = admission && v2_cancelled(&self.adapter.db.lock().unwrap(), item)?;
             if let Some((old, _)) = old.filter(|_| !released) {
                 if old != s {
                     return Err("CONFLICT");
@@ -1201,18 +1201,7 @@ impl Engine {
                 let mut db = self.adapter.db.lock().unwrap();
                 let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
                 if released {
-                    // Move the old admission intact before replacing its current
-                    // read model. Cancellation and every old envelope remain durable.
-                    transaction.execute(
-                        "INSERT INTO inbox_events SELECT item,session,seq,'session.inbox.enqueued',event FROM admission_events WHERE item=?",
-                        [item],
-                    ).map_err(|_| "STORAGE_FAILED")?;
-                    transaction
-                        .execute("DELETE FROM admission_events WHERE item=?", [item])
-                        .map_err(|_| "STORAGE_FAILED")?;
-                    transaction
-                        .execute("DELETE FROM items WHERE id=?", [item])
-                        .map_err(|_| "STORAGE_FAILED")?;
+                    session_storage::retire_cancelled(&transaction, item)?;
                 }
                 transaction
                     .execute(

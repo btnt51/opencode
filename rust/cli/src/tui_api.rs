@@ -1338,6 +1338,9 @@ async fn session_route(
                 None => api.id("msg"),
             };
             match admission(state, api, sid, &item).await {
+                Ok(Some(value)) if value["type"] != "user" => {
+                    return failure(409, "Item type conflict")
+                }
                 Ok(Some(value)) => return reply(200, json!({"data":value})),
                 Ok(None) => {}
                 Err(status) => return failure(status, "Admission storage unavailable"),
