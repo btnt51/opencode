@@ -9171,12 +9171,60 @@
     "M3.05.r02": {
       "budget_id": "M3.05.r02",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 5,
       "active_attempt": null,
-      "state": "ready",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3C включает совместные циклы join, cleanup, wake и steering; подробные логи, позволяющие отделить число коррекций coalescing, не найдены. specs/rust-m3c-status.md.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T15:17:12.830792+00:00",
+          "status": "unsuccessful",
+          "scope": "Qualify coalesced prompt wakes against 2.3.2 and accepted M3C. Reuse matching tests on latest frozen product.",
+          "ended_at": "2026-12-02T15:24:42.735356+00:00",
+          "reason": "Original 2.3.2 exact real two-prompt scenario and retained coordinator and wake checks passed. Frozen Rust V2 first POST 200, next same-Session POST while provider held returned 409 Native execution already active (1 model request)."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-02T15:24:42.735356+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T15:32:28.648268+00:00",
+          "reason": "Fixed same-Session V2 admission: both additional prompts 200, duplicate stable. Public test reached first session.succeeded with provider count 1 instead of 2. Seven retained cases, 38 Rust, strict checks and canonical passed. Diagnose actual wake/promotion and terminal events before correcting."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-02T15:32:28.648268+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T15:35:59.666639+00:00",
+          "reason": "Independent review rejected any(foreign id) guard: active list can contain held A plus B (selected/queued). A must still accept prompts with no new slot; only absent target conflicts. Singleton-only test missed this case. R3 fixed stored delivery."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-02T15:37:22.358492+00:00",
+          "status": "unsuccessful",
+          "scope": "r4 following analyst recheck. Owned target membership with held A and B capacity reservation; refuse unrelated new C. Validate delivery semantics and projection.",
+          "ended_at": "2026-12-02T15:43:21.357978+00:00",
+          "reason": "All public A/B/C, positive and negative admissions, duplicate, 2 requests, five V2 messages, delivered IDs and first period assertions passed. Extra SSE read after a timed-out idle probe raised OSError: cannot read from timed out object after empty wake. Assert model count at idle; period cardinality pertains to actual root work before empty wake. No candidate code change required."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-02T15:43:21.357978+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T15:46:26.348232+00:00",
+          "check_result": "PASS",
+          "outcome": "Coalesced default V2 prompts in occupied Session A while B reserved and C rejected, no second owner; distinct projected steps. Qualifying and retained checks passed, final review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-prompt-wakes/act.json",
+              "sha256": "5308bbdeba38803adcd6f5979b152bdbe509cb2ca5057a19dda5fdc0f4024cc6"
+            }
+          ]
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -10026,5 +10074,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-02T15:16:41.698598+00:00"
+  "updated_at": "2026-12-02T15:46:26.348232+00:00"
 }
