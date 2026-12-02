@@ -1824,6 +1824,82 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         self.assertEqual(history["lastExecution"]["steps"], 2)
         self.assertEqual(history["lastExecution"]["physicalAttempts"], 3)
 
+    def test_logical_steer_resets_allowance_before_second_tool_call(self):
+        c = self.new_client("logical-steer-echo", max_steps=2, tool_policy="auto", accounting="logical")
+        c.create("logical-steer")
+        gate = c.provider.gate()
+        c.provider.add(200, sse_echo("call-before-steer", "before"))
+        c.provider.add(200, sse_echo("call-after-steer", "after"))
+        c.provider.add()
+        c.prompt("logical-steer", "root", "initial user")
+        first_request, response = c.provider.received.get(timeout=10)
+        self.assertIs(response, gate)
+        self.assertEqual(first_request["tool_choice"], "auto")
+        self.assertTrue(any(tool.get("function", {}).get("name") == "echo" for tool in first_request["tools"]))
+        self.assertNotIn("CRITICAL - MAXIMUM STEPS REACHED", json.dumps(first_request["messages"]))
+        period_started = c.event("execution.period.started", lambda event: event.get("sessionID") == "logical-steer")
+        c.prompt("logical-steer", "followup", "second user")
+        self.assertEqual(len(c.provider.requests), 1)
+        self.assertFalse(gate.open.is_set())
+        gate.release()
+        self.assertTrue(gate.done.wait(timeout=5))
+
+        completed = [c.event("tool.completed", lambda event, call_id=call_id: event.get("sessionID") == "logical-steer" and event.get("callID") == call_id)
+                     for call_id in ("call-before-steer", "call-after-steer")]
+        second_request = c.provider.received.get(timeout=10)[0]
+        self.assertEqual(second_request["tool_choice"], "auto")
+        self.assertTrue(any(tool.get("function", {}).get("name") == "echo" for tool in second_request["tools"]))
+        self.assertNotIn("CRITICAL - MAXIMUM STEPS REACHED", json.dumps(second_request["messages"]))
+        self.assertLess(
+            max(index for index, message in enumerate(second_request["messages"])
+                if message.get("role") == "tool" and message.get("tool_call_id") == "call-before-steer"),
+            next(index for index, message in enumerate(second_request["messages"])
+                 if message.get("role") == "user" and message.get("content") == "second user"),
+        )
+        third_request = c.provider.received.get(timeout=10)[0]
+        self.assertEqual(third_request["tool_choice"], "none")
+        self.assertEqual(json.dumps(third_request["messages"]).count("CRITICAL - MAXIMUM STEPS REACHED"), 1)
+        for call_id, value in (("call-before-steer", "JS:before"), ("call-after-steer", "JS:after")):
+            self.assertTrue(any(message.get("role") == "tool" and message.get("tool_call_id") == call_id
+                                and message.get("content") == value for message in third_request["messages"]))
+
+        terminal = c.terminal("logical-steer", "root")
+        self.assertEqual(terminal["status"], "completed")
+        self.assertEqual(len(c.provider.requests), 3)
+        settled = c.event("execution.period.settled", lambda event: event.get("sessionID") == "logical-steer"
+                          and event.get("periodID") == period_started["periodID"])
+        self.assertEqual(settled["outcome"], "succeeded")
+        self.assertTrue(all(event.get("periodID") == period_started["periodID"] for event in completed))
+        self.assertEqual([event["callID"] for event in completed], ["call-before-steer", "call-after-steer"])
+        self.assertEqual(sum(1 for name, event in c.seen_events.queue
+                             if name == "tool.completed" and event.get("sessionID") == "logical-steer"), 2)
+        self.assertEqual(sum(1 for name, event in c.seen_events.queue
+                             if name == "execution.started" and event.get("sessionID") == "logical-steer"), 1)
+        self.assertEqual(sum(1 for name, event in c.seen_events.queue
+                             if name == "execution.period.started" and event.get("sessionID") == "logical-steer"
+                             and event.get("periodID") == period_started["periodID"]), 1)
+        self.assertEqual(sum(1 for name, event in c.seen_events.queue
+                             if name == "execution.period.settled" and event.get("sessionID") == "logical-steer"
+                             and event.get("periodID") == period_started["periodID"]), 1)
+        self.assertEqual(sum(1 for name, event in c.seen_events.queue
+                             if name == "execution.completed" and event.get("sessionID") == "logical-steer"
+                             and event.get("periodID") == period_started["periodID"]), 1)
+        history = c.history("logical-steer")
+        users = [message for message in history["messages"] if message.get("role") == "user"]
+        self.assertEqual([(message["itemID"], message["content"]) for message in users],
+                         [("root", "initial user"), ("followup", "second user")])
+        calls = [message for message in history["messages"] if message.get("role") == "assistant" and message.get("tool_calls")]
+        results = [message for message in history["messages"] if message.get("role") == "tool"]
+        self.assertEqual([call["tool_calls"][0]["id"] for call in calls], ["call-before-steer", "call-after-steer"])
+        self.assertEqual([(message["tool_call_id"], message["content"]) for message in results],
+                         [("call-before-steer", "JS:before"), ("call-after-steer", "JS:after")])
+        self.assertTrue(any(message.get("role") == "assistant" and message.get("content") == "ok"
+                            for message in history["messages"]))
+        self.assertEqual(history["inbox"], [])
+        self.assertEqual((history["lastExecution"]["status"], history["lastExecution"]["steps"],
+                          history["lastExecution"]["physicalAttempts"]), ("completed", 3, 3))
+        self.assertNotIn("CRITICAL - MAXIMUM STEPS REACHED", json.dumps(history))
+
     def test_attempt_schedule_has_bounded_integer_delay_and_classification(self):
         c = self.client
         c.create("schedule")
