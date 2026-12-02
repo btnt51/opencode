@@ -1,0 +1,38 @@
+{
+  "story": "4-023",
+  "task": "M3.02.r02",
+  "accepted": true,
+  "attempt": 3,
+  "platform": "Linux ARM64",
+  "candidate": "290be1acc02feb5415d4f1d9c9f3441764b19a83",
+  "binary_sha256": "a12f8c562a1862746c63002b1317b51b7136f6737e3fe165d6c26335529a5075",
+  "build": "specs/evidence/rust-m3-delivered-identity/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-delivered-identity/reference.json",
+    "sha256": "c35e45cf45db95d1272e0cef1e46f17a4f4d5f35479f9acd2bb6bb4275c116a0"
+  },
+  "review": "CLEAR DP-R01–03. Both legacy L/P and current delivery retry retain the projected User including creation time. Four retained regressions pass.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-delivered-identity/023-r3-public.log.gz",
+      "sha256": "4b904f640a691b6949f1cc1095bdb77761e67daca208dd0ecabeb007b1cbdd84"
+    },
+    {
+      "path": "specs/evidence/rust-m3-delivered-identity/023-r3-retained.log.gz",
+      "sha256": "8e85daee91e0876ab3336dbd604cc48028dd43e0cb8e225dd33f31a311c994f4"
+    },
+    {
+      "path": "specs/evidence/rust-m3-delivered-identity/023-r3-cargo.log.gz",
+      "sha256": "4eba72bffed67acdf78ef2cf6ce42e222adf7fd8c888e893c29e04d7e966c85b"
+    },
+    {
+      "path": "specs/evidence/rust-m3-delivered-identity/bun.log.gz",
+      "sha256": "2ceb9f8cd37f54f9ac10c646161b6bc3df40824116f91148c1194db3c5435675"
+    },
+    {
+      "path": "specs/evidence/rust-m3-delivered-identity/prepare.py",
+      "sha256": "89f7196e60a74149f580e84ccf2fdda0d4815f69ac957af152bc14abf7382ff1"
+    }
+  ],
+  "scope": "Linux ARM64. Paired closed pre-M3 copies with/without an admission cache; current delivered receipt has the actual projected message time. Pending/initial receipt retains enqueue time."
+}
