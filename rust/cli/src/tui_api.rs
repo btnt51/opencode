@@ -1137,6 +1137,31 @@ async fn session_route(
     let Some(session) = api.session(sid) else {
         return failure(404, "Unknown session");
     };
+    if method == "PATCH" {
+        if let Some(item) = action.strip_prefix("inbox/") {
+            if !matches!(body["delivery"].as_str(), Some("queue" | "steer")) {
+                return failure(400, "Invalid delivery");
+            }
+            let event = match rpc(
+                state,
+                json!({"op":"session.inbox.update",
+                "sessionID":sid,"itemID":item,"delivery":body["delivery"]}),
+            )
+            .await
+            {
+                Ok(event) => event,
+                Err(status) => return failure(status, "Pending input cannot change delivery"),
+            };
+            let seq = event["durable"]["seq"].as_u64().unwrap();
+            api.advance_sequence(seq);
+            api.save_sequence(seq);
+            let _ = api.events.send(event.to_string());
+            return Response::builder()
+                .status(204)
+                .body(Full::new(Bytes::new()).boxed_unsync())
+                .unwrap();
+        }
+    }
     if method == "DELETE" {
         if let Some(item) = action.strip_prefix("inbox/") {
             let event = match rpc(
@@ -1275,7 +1300,10 @@ async fn session_route(
             for item in native.as_array().into_iter().flatten() {
                 let id = item["itemID"].as_str().unwrap_or("");
                 match admission(state, api, sid, id).await {
-                    Ok(Some(item)) => data.push(item),
+                    Ok(Some(mut receipt)) => {
+                        receipt["delivery"] = item["delivery"].clone();
+                        data.push(receipt);
+                    }
                     Ok(None) => {}
                     Err(status) => return failure(status, "Inbox unavailable"),
                 }

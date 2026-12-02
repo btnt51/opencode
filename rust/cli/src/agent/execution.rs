@@ -1286,7 +1286,7 @@ impl Engine {
         if op == "session.inbox.cancel" && old.is_none() {
             return Ok(Some(Value::Null));
         }
-        let old = old.ok_or("NOT_FOUND")?;
+        let old = old.ok_or(if adapter { "CONFLICT" } else { "NOT_FOUND" })?;
         if old.0 != s {
             return Err("CONFLICT");
         }
@@ -1337,6 +1337,54 @@ impl Engine {
                 _ => return Err("INVALID_REQUEST"),
             }
         };
+        if adapter && op == "session.inbox.update" {
+            if old.1 == mode {
+                return Err("CONFLICT");
+            }
+            let event = {
+                let mut db = self.adapter.db.lock().unwrap();
+                let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+                stored_admission(&transaction, s, item, true)?;
+                let seq = projection::sequence(&transaction, s, 0)?;
+                let event_id: String = transaction
+                    .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
+                        row.get(0)
+                    })
+                    .map_err(|_| "STORAGE_FAILED")?;
+                let created = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_err(|_| "STORAGE_FAILED")?
+                    .as_millis() as u64;
+                let event = json!({"id":event_id,"created":created,"type":"session.inbox.delivery.changed",
+                    "data":{"sessionID":s,"inboxID":item,"delivery":r["delivery"]},
+                    "location":{"directory":self.adapter.c.directory},
+                    "durable":{"aggregateID":s,"seq":seq,"version":1}});
+                transaction
+                    .execute("UPDATE items SET pending=? WHERE id=?", params![mode, item])
+                    .map_err(|_| "STORAGE_FAILED")?;
+                transaction
+                    .execute(
+                        "INSERT INTO inbox_events VALUES (?,?,?,?,?)",
+                        params![
+                            item,
+                            s,
+                            seq,
+                            "session.inbox.delivery.changed",
+                            event.to_string()
+                        ],
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                projection::delivery_changed(&transaction, s, item, &event)?;
+                transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+                event
+            };
+            if mode == 2 {
+                if let Err(code) = self.wake(s, Scope::Steer).await {
+                    eprintln!("warning: committed inbox advisory wake failed: {code}");
+                }
+            }
+            return Ok(Some(event));
+        }
         if mode == 2 && !self.coordinator.is_active(s).await {
             let items = inbox(&self.adapter.db.lock().unwrap(), s)?
                 .into_iter()

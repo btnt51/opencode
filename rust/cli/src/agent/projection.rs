@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::Path;
 
 pub(crate) fn initialize(db: &Connection) -> Result<()> {
-    db.execute_batch("CREATE TABLE IF NOT EXISTS job_notifications(generation TEXT PRIMARY KEY, session TEXT NOT NULL, notification_id TEXT UNIQUE NOT NULL, enqueue_event TEXT NOT NULL, delivered_event TEXT); CREATE TABLE IF NOT EXISTS inbox_generations(enqueue_id TEXT PRIMARY KEY, session TEXT NOT NULL, item TEXT NOT NULL, mode TEXT NOT NULL CHECK(mode IN ('recoverable','baseline')), native_rowid INTEGER NOT NULL, native_pending INTEGER NOT NULL CHECK(native_pending IN (1,2)), terminal_id TEXT); CREATE INDEX IF NOT EXISTS inbox_generations_item ON inbox_generations(item); CREATE INDEX IF NOT EXISTS inbox_generations_owner ON inbox_generations(session,item,mode);")
+    db.execute_batch("CREATE TABLE IF NOT EXISTS inbox_delivery_heads(enqueue_id TEXT PRIMARY KEY, event_id TEXT NOT NULL); CREATE TABLE IF NOT EXISTS job_notifications(generation TEXT PRIMARY KEY, session TEXT NOT NULL, notification_id TEXT UNIQUE NOT NULL, enqueue_event TEXT NOT NULL, delivered_event TEXT); CREATE TABLE IF NOT EXISTS inbox_generations(enqueue_id TEXT PRIMARY KEY, session TEXT NOT NULL, item TEXT NOT NULL, mode TEXT NOT NULL CHECK(mode IN ('recoverable','baseline')), native_rowid INTEGER NOT NULL, native_pending INTEGER NOT NULL CHECK(native_pending IN (1,2)), terminal_id TEXT); CREATE INDEX IF NOT EXISTS inbox_generations_item ON inbox_generations(item); CREATE INDEX IF NOT EXISTS inbox_generations_owner ON inbox_generations(session,item,mode);")
         .map_err(|_| "STORAGE_FAILED")
 }
 
@@ -41,6 +41,23 @@ pub(crate) fn baseline(db: &Connection, session: &str, item: &str) -> Result<()>
             [generation.id],
         )
         .map_err(|_| "STORAGE_FAILED")?;
+    }
+    Ok(())
+}
+
+pub(crate) fn delivery_changed(
+    db: &Connection,
+    session: &str,
+    item: &str,
+    event: &Value,
+) -> Result<()> {
+    if let Some(generation) = generation(db, session, item)? {
+        if generation.terminal.is_some() {
+            return Err("STORAGE_FAILED");
+        }
+        db.execute("INSERT INTO inbox_delivery_heads VALUES (?,?) ON CONFLICT(enqueue_id) DO UPDATE SET event_id=excluded.event_id",
+            params![generation.id,event["id"].as_str().ok_or("STORAGE_FAILED")?])
+            .map_err(|_| "STORAGE_FAILED")?;
     }
     Ok(())
 }
@@ -199,7 +216,7 @@ pub(crate) fn view(db: &Connection, session: &str, item: &str) -> Result<Option<
         .map_err(|_| "STORAGE_FAILED")?;
     let enqueue: Value = serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?;
     let (kind, raw): (String, String) = db.query_row(
-        "SELECT kind,event FROM inbox_events WHERE item=? AND session=? AND seq>? ORDER BY seq LIMIT 1",
+        "SELECT kind,event FROM inbox_events WHERE item=? AND session=? AND seq>? AND kind IN ('session.inbox.delivered','session.inbox.cancelled') ORDER BY seq LIMIT 1",
         params![item,session,enqueue["durable"]["seq"].as_u64().ok_or("STORAGE_FAILED")?],
         |row| Ok((row.get(0)?,row.get(1)?))).map_err(|_| "STORAGE_FAILED")?;
     let event: Value = serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?;
@@ -352,29 +369,62 @@ pub(crate) fn recover(db: &Connection, path: &str) -> Result<()> {
         }
         // These disjoint generation spans are visited once, not rescanned for
         // every generation in the Session.
-        let mut transitions = group[*index + 1..]
+        let mut mode = pending;
+        let mut previous_seq = enqueue.seq;
+        let mut changed_id = None;
+        let mut terminal = None;
+        for fact in group[*index + 1..]
             .iter()
-            .take_while(|fact| fact.kind != "session.inbox.enqueued");
-        let terminal = transitions.next();
-        if transitions.next().is_some()
-            || terminal.map(|fact| fact.event["id"].as_str()) != terminal_id.as_deref().map(Some)
+            .take_while(|fact| fact.kind != "session.inbox.enqueued")
         {
-            return Err("STORAGE_FAILED");
-        }
-        if let Some(fact) = terminal {
             fact.validate()?;
-            if fact.seq <= enqueue.seq
+            if fact.seq <= previous_seq
+                || terminal.is_some()
                 || duplicates.contains(fact.event["id"].as_str().ok_or("STORAGE_FAILED")?)
-                || !matches!(
-                    fact.kind.as_str(),
-                    "session.inbox.delivered" | "session.inbox.cancelled"
-                )
-                || fact.event["data"]
-                    .as_object()
-                    .is_none_or(|data| data.len() != 2)
             {
                 return Err("STORAGE_FAILED");
             }
+            previous_seq = fact.seq;
+            if fact.kind == "session.inbox.delivery.changed" {
+                let next = match fact.event["data"]["delivery"].as_str() {
+                    Some("queue") => 1,
+                    Some("steer") => 2,
+                    _ => return Err("STORAGE_FAILED"),
+                };
+                if next == mode
+                    || fact.event["data"]
+                        .as_object()
+                        .is_none_or(|data| data.len() != 3)
+                {
+                    return Err("STORAGE_FAILED");
+                }
+                mode = next;
+                changed_id = fact.event["id"].as_str();
+                continue;
+            }
+            if !matches!(
+                fact.kind.as_str(),
+                "session.inbox.delivered" | "session.inbox.cancelled"
+            ) || fact.event["data"]
+                .as_object()
+                .is_none_or(|data| data.len() != 2)
+            {
+                return Err("STORAGE_FAILED");
+            }
+            terminal = Some(fact);
+        }
+        let head: Option<String> = db
+            .query_row(
+                "SELECT event_id FROM inbox_delivery_heads WHERE enqueue_id=?",
+                [&id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(|_| "STORAGE_FAILED")?;
+        if changed_id != head.as_deref()
+            || terminal.map(|fact| fact.event["id"].as_str()) != terminal_id.as_deref().map(Some)
+        {
+            return Err("STORAGE_FAILED");
         }
         let cancelled = terminal.is_some_and(|fact| fact.kind == "session.inbox.cancelled");
         if current.get(&item).and_then(Option::as_deref) != Some(id.as_str()) {
@@ -410,7 +460,7 @@ pub(crate) fn recover(db: &Connection, path: &str) -> Result<()> {
         } else if delivered.is_some() {
             0
         } else {
-            pending
+            mode
         };
         let existing = db
             .query_row(

@@ -111,6 +111,7 @@ impl ReplayRuntime {
             "session.inbox.enqueued.1" => ("session.inbox.enqueued", 1),
             "session.inbox.cancelled.1" => ("session.inbox.cancelled", 1),
             "session.inbox.delivered.1" => ("session.inbox.delivered", 1),
+            "session.inbox.delivery.changed.1" => ("session.inbox.delivery.changed", 1),
             _ => return Err(ReplayError::InvalidInput),
         };
         let item = validate(&event, event_type)?;
@@ -252,6 +253,12 @@ fn validate(event: &SerializedEvent, event_type: &str) -> Result<String, ReplayE
                 return Err(ReplayError::InvalidInput);
             }
         }
+        "session.inbox.delivery.changed"
+            if data.len() == 3
+                && matches!(
+                    data.get("delivery").and_then(Value::as_str),
+                    Some("queue" | "steer")
+                ) => {}
         "session.inbox.cancelled" | "session.inbox.delivered" if data.len() == 2 => {}
         _ => return Err(ReplayError::InvalidInput),
     }
@@ -393,6 +400,29 @@ fn apply(
         projection::admitted(db, session, item, enqueue["id"].as_str().unwrap())
             .map_err(storage)?;
         projection::baseline(db, session, item).map_err(storage)?;
+    }
+    if event["type"] == "session.inbox.delivery.changed" {
+        let mode = if event["data"]["delivery"] == "steer" {
+            2
+        } else {
+            1
+        };
+        if mode == pending {
+            return Err(ReplayError::InvalidInput);
+        }
+        db.execute(
+            "INSERT INTO inbox_events VALUES (?,?,?,?,?)",
+            params![
+                item,
+                session,
+                event["durable"]["seq"].as_u64(),
+                event["type"].as_str(),
+                event.to_string()
+            ],
+        )?;
+        db.execute("UPDATE items SET pending=? WHERE id=?", params![mode, item])?;
+        projection::delivery_changed(db, session, item, event).map_err(storage)?;
+        return Ok(());
     }
     if event["type"] == "session.inbox.delivered" {
         session_storage::append_json(db,session,vec![Json::from_value(&json!({"role":"user","content":enqueue["data"]["item"]["payload"]["text"],"itemID":item}))])
