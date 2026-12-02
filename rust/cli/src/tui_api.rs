@@ -175,12 +175,41 @@ impl Api {
             Err(_) => false,
         }
     }
+    fn start_span(&self, sid: &str) {
+        let mid = self.id("msg");
+        let started = now();
+        self.active
+            .lock()
+            .unwrap()
+            .insert(sid.into(), json!({"id":mid,"text":"","started":started}));
+        self.event("session.step.started",json!({"sessionID":sid,"assistantMessageID":mid,"agent":"rust","model":self.model(),"started":started}));
+        self.event(
+            "session.text.started",
+            json!({"sessionID":sid,"assistantMessageID":mid,"ordinal":0}),
+        );
+    }
+    fn finish_span(&self, sid: &str, span: Value) -> bool {
+        if !self.save_message(sid,json!({"id":span["id"],"type":"assistant","agent":"rust","model":self.model(),"time":{"created":span["started"],"completed":now()},"content":[{"type":"text","text":span["text"]}],"finish":"stop"})) { self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}})); return false; }
+        self.event("session.text.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"ordinal":0,"text":span["text"]}));
+        self.event("session.step.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"finish":"stop","cost":0,"tokens":tokens()}));
+        true
+    }
     pub(super) fn native_event(&self, event: &Value) {
         let Some(sid) = event["sessionID"].as_str() else {
             return;
         };
         match event["event"].as_str().unwrap_or("") {
             "inbox.promoted" => {
+                // Promotion follows the committed model span in both accounting profiles.
+                let continuation = event["afterStep"].as_u64().is_some_and(|step| step > 0);
+                if continuation {
+                    let span = self.active.lock().unwrap().remove(sid);
+                    if let Some(span) = span {
+                        if !self.finish_span(sid, span) {
+                            return;
+                        }
+                    }
+                }
                 if let Some(items) = event["itemIDs"].as_array() {
                     for item in items {
                         if let Some(id) = item.as_str() {
@@ -191,6 +220,9 @@ impl Api {
                         }
                     }
                 }
+                if continuation {
+                    self.start_span(sid);
+                }
             }
             "execution.started" => {
                 if let Some(id) = event["itemID"].as_str() {
@@ -200,17 +232,7 @@ impl Api {
                     }
                 }
                 self.event("session.execution.started", json!({"sessionID":sid}));
-                let mid = self.id("msg");
-                let started = now();
-                self.active
-                    .lock()
-                    .unwrap()
-                    .insert(sid.into(), json!({"id":mid,"text":"","started":started}));
-                self.event("session.step.started",json!({"sessionID":sid,"assistantMessageID":mid,"agent":"rust","model":self.model(),"started":started}));
-                self.event(
-                    "session.text.started",
-                    json!({"sessionID":sid,"assistantMessageID":mid,"ordinal":0}),
-                );
+                self.start_span(sid);
             }
             "text.delta" => {
                 let mut active = self.active.lock().unwrap();
@@ -224,9 +246,9 @@ impl Api {
                 let span = self.active.lock().unwrap().remove(sid);
                 if event["event"] == "execution.completed" {
                     if let Some(span) = span {
-                        if !self.save_message(sid,json!({"id":span["id"],"type":"assistant","agent":"rust","model":self.model(),"time":{"created":span["started"],"completed":now()},"content":[{"type":"text","text":span["text"]}],"finish":"stop"})) { self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}})); return; }
-                        self.event("session.text.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"ordinal":0,"text":span["text"]}));
-                        self.event("session.step.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"finish":"stop","cost":0,"tokens":tokens()}));
+                        if !self.finish_span(sid, span) {
+                            return;
+                        }
                     }
                     self.event("session.execution.succeeded", json!({"sessionID":sid}));
                 } else if event["event"] == "execution.interrupted" {
@@ -1245,7 +1267,10 @@ async fn session_route(
             let active = rpc(state, json!({"op":"session.execution.active"}))
                 .await
                 .unwrap_or(json!([]));
-            if active.as_array().is_some_and(|a| !a.is_empty()) {
+            if active
+                .as_array()
+                .is_some_and(|sessions| sessions.iter().any(|session| session != sid))
+            {
                 return failure(409, "Native execution already active");
             }
             // The native admission is authoritative. A retry after projection failure
