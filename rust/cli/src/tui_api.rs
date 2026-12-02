@@ -1267,10 +1267,9 @@ async fn session_route(
             let active = rpc(state, json!({"op":"session.execution.active"}))
                 .await
                 .unwrap_or(json!([]));
-            if active
-                .as_array()
-                .is_some_and(|sessions| sessions.iter().any(|session| session != sid))
-            {
+            if active.as_array().is_some_and(|sessions| {
+                !sessions.is_empty() && !sessions.iter().any(|session| session == sid)
+            }) {
                 return failure(409, "Native execution already active");
             }
             // The native admission is authoritative. A retry after projection failure

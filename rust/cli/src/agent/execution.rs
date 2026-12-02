@@ -1164,13 +1164,8 @@ impl Engine {
                 {
                     return Err("INVALID_REQUEST");
                 }
-                if self
-                    .coordinator
-                    .active()
-                    .await
-                    .iter()
-                    .any(|session| session != s)
-                {
+                let active = self.coordinator.active().await;
+                if !active.is_empty() && !active.contains(s) {
                     return Err("BUSY");
                 }
                 r["delivery"].as_str().unwrap_or("steer")
