@@ -1,7 +1,7 @@
 {
   "epic": 4,
   "platform": "linux-arm64",
-  "status": "in-progress",
+  "status": "blocked",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
   "stories": [
     {
@@ -313,9 +313,12 @@
       "legacy_task_id": "M3.02.r03",
       "title": "Synthetic duplicate и cross-session/type conflicts.",
       "dependencies": "M3.02.r01",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.02.r03",
-      "attempts_used": 1
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m3-synthetic-identity/act.json",
+      "candidate": "cc3e58ae9b90d4306f30bf61f89839101bd99706",
+      "binary_sha256": "80a19d6aa256dab020b7b06b67950277b19bcdaa631ecdc36b3e1ac5bfac602a"
     },
     {
       "id": "4-025",
@@ -692,7 +695,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 27,
+  "accepted": 28,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -740,6 +743,15 @@
         "4-026"
       ],
       "profile": "Linux ARM64: cancellation, durable PATCH and replay, steering after mode changes at safe and idle boundaries."
+    },
+    "M3.02": {
+      "status": "accepted",
+      "stories": [
+        "4-014",
+        "4-023",
+        "4-024"
+      ],
+      "profile": "Linux ARM64. First admission of pending and delivered User and Synthetic inputs, Session/type conflicts, durable identity after reopen and V2 cancellation reuse."
     }
   },
   "blocking_conditions": {
@@ -750,7 +762,8 @@
     "history_unreconciled": [
       "4-016",
       "4-017",
-      "4-018"
+      "4-018",
+      "4-040"
     ]
   }
 }

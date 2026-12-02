@@ -1,0 +1,55 @@
+{
+  "story": "4-024",
+  "task": "M3.02.r03",
+  "accepted": true,
+  "attempt": 2,
+  "platform": "Linux ARM64",
+  "candidate": "cc3e58ae9b90d4306f30bf61f89839101bd99706",
+  "binary_sha256": "80a19d6aa256dab020b7b06b67950277b19bcdaa631ecdc36b3e1ac5bfac602a",
+  "build": "specs/evidence/rust-m3-synthetic-identity/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-synthetic-identity/reference.json",
+    "sha256": "13c976c7dd0719c8e363cac92d6429a7162e702b3b52813fd4a7a3db3c0dc74c"
+  },
+  "review": "Независимое read-only ревью итогового diff cc3e58ae9b — CLEAR для SC-R01–04. Пройдены 38 тестов Rust, 5 публичных сценариев и 8 регрессий. Проверены локальный SessionStore, реальные V2 и provider в отдельных временных профилях, отсутствие повторной доставки и строгая Job identity.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-synthetic-identity/024-r2-cargo.log.gz",
+      "sha256": "3713caf0677d9f43bc9deadab40a627b7cb1d0e0e98c00db832d38e8e94fa61a"
+    },
+    {
+      "path": "specs/evidence/rust-m3-synthetic-identity/024-r2-public.log.gz",
+      "sha256": "332b4c38649f4b261d858b5217672638e268dad55446083cb3ff2ce06c44f92c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-synthetic-identity/024-r2-jobs.log.gz",
+      "sha256": "1b6626f8138331c6b4b2bc9f3af51d285649dff42907e6f9c3fc6707820b4fd4"
+    },
+    {
+      "path": "specs/evidence/rust-m3-synthetic-identity/024-r2-retained.log.gz",
+      "sha256": "321b7cd06dc35139f8fef72a83622df09fae6923f815d840e839bf1637d069ac"
+    },
+    {
+      "path": "specs/evidence/rust-m3-synthetic-identity/024-r2-recovery.log.gz",
+      "sha256": "3d32e4e205df7f21a9c48a3da101ef688480a338382e3176c009cf3ae5b8bedb"
+    },
+    {
+      "path": "specs/evidence/rust-m3-synthetic-identity/crash-receipt.json.gz",
+      "sha256": "8d58bf1c009b26543c5f798f05d8f6501af117e7c2afa8a6752814b8f2e807ab"
+    },
+    {
+      "path": "specs/evidence/rust-m3-synthetic-identity/job-receipts.jsonl.gz",
+      "sha256": "a7b638718f593ac6be5dcbeb302e77932355fb3162e64285ce0d255359a1e25c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-synthetic-identity/projection-receipts.jsonl.gz",
+      "sha256": "538acce7e13aee188fb55c1fd0c4793c4f4b9b3b5ba8c80562c6680727fb04e8"
+    }
+  ],
+  "public_test_drivers": {
+    "session_synthetic_bridge-4860645ccd24585a": "f21f1294ba64aab0303e1a99d94a6271bf2176d892a4544300f6be65e5ea07b3",
+    "m3_background_job-04bb3322f5e5b6ba": "d680fb7b1825a5d0de9b8bd87ecd85c82364661cdb048beb87b69862397384d3",
+    "m3_job_restart-b049e0309b58053f": "01056555cfbfecb80b80de46faa1ed9827c66d397af5aaf7f38afdadfa0fb224"
+  },
+  "limits": "Linux ARM64. Trusted facade использует эксклюзивный доступ к закрытому существующему профилю. Отмена проверена через V2 на generic Synthetic, строгий владельческий контракт Job проверен отдельно."
+}

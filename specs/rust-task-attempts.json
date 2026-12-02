@@ -18603,17 +18603,34 @@
     "M3.02.r03": {
       "budget_id": "M3.02.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2A, M2E и TUI имели cross-session user ID cases в общих поставках. Для synthetic и cross-type отдельные native циклы не наблюдались, число затронутых общих циклов для этого результата не установлено. M0.44.r04/r05 — история Original.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-02T19:54:18.527616+00:00",
-          "status": "in_progress",
-          "scope": "4-024: доверенный локальный SessionStore, идемпотентность synthetic до и после delivery и двунаправленная матрица конфликтов через реальные Session-профили."
+          "status": "unsuccessful",
+          "scope": "4-024: доверенный локальный SessionStore, идемпотентность synthetic до и после delivery и двунаправленная матрица конфликтов через реальные Session-профили.",
+          "ended_at": "2026-12-02T19:59:59.916368+00:00",
+          "reason": "Cargo Clippy --all-targets: integration bridge не собирается, так как serde::Deserialize не объявлен в его зависимостях. Основной Rust crate прошёл cargo check."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-02T19:59:59.916368+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T20:12:05.401994+00:00",
+          "check_result": "PASS",
+          "outcome": "Приняты SC-R01–04. При pending и delivered первая Synthetic сохраняет payload и идентичность. Обычная V2 отмена освобождает ID недоставленного generic сообщения во всех четырёх вариантах Session/type. Публичные 5/5, регрессии 8/8 и Rust 38, независимое ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-synthetic-identity/act.json",
+              "sha256": "534689d78c53483e75b5e5e807da9703babcc2ec309e7970f90ed8a8ebbfbf7e"
+            }
+          ]
         }
       ],
       "reset": {
@@ -19426,5 +19443,5 @@
       "attempts": []
     }
   },
-  "updated_at": "2026-12-02T19:54:18.527616+00:00"
+  "updated_at": "2026-12-02T20:12:05.401994+00:00"
 }

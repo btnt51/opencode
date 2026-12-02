@@ -11,7 +11,17 @@
     {
       "path": "specs/evidence/rust-m3-job-restart/act.json",
       "sha256": "0dca9a230797343091bcc73c74184c07d4623d211639b2d7a32cff81d340b186"
+    },
+    {
+      "path": "specs/rust-m0r6-pending-mutation-qualification.json",
+      "sha256": "c075c655f7a6de889b980e106b905aa3df12d7c657da2b654d750eb0a13e7e7b"
     }
   ],
-  "scope": "M0.44.r04/r05 подтверждают первый payload, восстановление из видимой проекции, конфликты Session и типа. 4-048 отдельно подтверждает более строгую принадлежность служебных уведомлений Job. Проверить Rust через доверенный локальный SessionStore и обычный V2."
+  "scope": "M0.44.r04/r05 подтверждают первый payload, восстановление из видимой проекции, конфликты Session и типа. 4-048 отдельно подтверждает более строгую принадлежность служебных уведомлений Job. Проверить Rust через доверенный локальный SessionStore и обычный V2.",
+  "cancellation": {
+    "original_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "source": "packages/core/src/session/inbox.ts (reconcile, projectCancelled)",
+    "observed": "CU-READMIT для User",
+    "synthetic": "Область SC-R04 первоначально установлена по коду Original. Проверка Rust включает тот же ID в исходной и другой Session для User и Synthetic."
+  }
 }
