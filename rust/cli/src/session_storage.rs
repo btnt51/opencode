@@ -9,6 +9,21 @@ pub(crate) mod event_log;
 #[path = "agent/projection.rs"]
 pub(crate) mod projection;
 
+// Native profiles bind every Session to the database's durable directory.
+// Resolve through the Session each time execution starts, including legacy rows.
+pub(crate) fn directory(db: &Connection, session: &str) -> Result<String> {
+    db.query_row(
+        "SELECT (SELECT directory FROM identity) FROM sessions WHERE id=?",
+        [session],
+        |row| row.get::<_, Option<String>>(0),
+    )
+    .optional()
+    .map_err(|_| "STORAGE_FAILED")?
+    .ok_or("NOT_FOUND")?
+    .filter(|directory| !directory.is_empty())
+    .ok_or("STORAGE_FAILED")
+}
+
 pub(crate) fn raw_messages(db: &Connection, session: &str) -> Result<Vec<Json>> {
     let raw = db
         .query_row(

@@ -189,6 +189,14 @@ fn stop_observer(session: &str, e: &mut Entry, reason: &str, code: Option<&str>)
     }
 }
 impl Adapter {
+    fn resolve_location(&self, session: &str) -> Result<()> {
+        let directory = session_storage::directory(&self.db.lock().unwrap(), session)?;
+        if directory != self.c.directory {
+            return Err("DIRECTORY_MISMATCH");
+        }
+        // Only the configured adapter is trusted to supply tools and workdir.
+        Ok(())
+    }
     fn prepare(&self, session: &str, force: bool, scope: Option<Scope>) {
         let mut p = self.placement.lock().unwrap();
         if let Some(e) = p.entries.get(session) {
@@ -249,6 +257,7 @@ impl Adapter {
             return;
         }
         let result = (|| -> Result<()> {
+            self.resolve_location(&session)?;
             let mut p = self.placement.lock().unwrap();
             p.seq += 1;
             let id = format!("{}-{}", std::process::id(), p.seq);
@@ -309,6 +318,7 @@ impl Adapter {
         }
     }
     async fn drain(&self, request: DrainRequest) -> Result<()> {
+        self.resolve_location(&request.session_id)?;
         let id = {
             let mut p = self.placement.lock().unwrap();
             let e = p.entries.get_mut(&request.session_id).unwrap();
