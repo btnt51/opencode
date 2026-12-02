@@ -633,6 +633,8 @@ class M3BRetryTests(unittest.TestCase):
         second = c.event("attempt.started", lambda e: e["sessionID"] == "counter")
         self.assertEqual((second["step"], second["attempt"], second["physicalAttempt"]), (1, 2, 2))
         c.terminal("counter", "root")
+        self.assertEqual(sum(1 for name, event in c.seen_events.queue
+                             if name == "retry.scheduled" and event.get("sessionID") == "counter"), 1)
         history = c.history("counter")
         self.assertEqual(history["lastExecution"]["steps"], 1)
         self.assertEqual(history["lastExecution"]["physicalAttempts"], 2)
@@ -1791,6 +1793,7 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         history = c.history("one")
         self.assertEqual(history["lastExecution"]["steps"], 1)
         self.assertEqual(history["lastExecution"]["physicalAttempts"], 2)
+        self.assertEqual(len(c.provider.requests), 2)
 
     def test_retry_then_echo_continuation_keeps_retry_in_step_one(self):
         c = self.new_client("echo-continuation", max_steps=2, tool_policy="echo-once")
@@ -1805,12 +1808,21 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         c.event("retry.scheduled", lambda e: e["sessionID"] == "echo")
         req2 = c.provider.received.get(timeout=8)[0]
         self.assertEqual(req2["tool_choice"], {"type": "function", "function": {"name": "echo"}})
-        c.event("tool.completed", lambda e: e["sessionID"] == "echo" and e["callID"] == "call-1")
+        completed_tool = c.event("tool.completed", lambda e: e["sessionID"] == "echo" and e["callID"] == "call-1")
         req3 = c.provider.received.get(timeout=8)[0]
         self.assertEqual(req3["tool_choice"], "none")
         self.assertEqual(c.terminal("echo", "root")["status"], "completed")
-        self.assertEqual(c.history("echo")["lastExecution"]["steps"], 2)
-        self.assertEqual(c.history("echo")["lastExecution"]["physicalAttempts"], 3)
+        history = c.history("echo")
+        self.assertEqual(completed_tool["callID"], "call-1")
+        self.assertEqual(sum(1 for name, event in c.seen_events.queue
+                             if name == "tool.completed" and event.get("sessionID") == "echo"), 1)
+        users = [message for message in history["messages"] if message["role"] == "user"]
+        self.assertEqual([(message["itemID"], message["content"]) for message in users], [("root", "echo then finish")])
+        tools = [message for message in history["messages"] if message.get("role") == "tool"]
+        self.assertEqual(len(tools), 1)
+        self.assertEqual(tools[0]["tool_call_id"], "call-1")
+        self.assertEqual(history["lastExecution"]["steps"], 2)
+        self.assertEqual(history["lastExecution"]["physicalAttempts"], 3)
 
     def test_attempt_schedule_has_bounded_integer_delay_and_classification(self):
         c = self.client
