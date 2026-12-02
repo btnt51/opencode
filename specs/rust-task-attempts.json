@@ -9530,17 +9530,42 @@
     "M3.02.r02": {
       "budget_id": "M3.02.r02",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2A/E/G/TUI и M3A содержат повторы ID, однако известные квалификации наблюдали pending item (включая lost-ack session.history с lastExecution=null). Native также удерживал delivered IDs. Сохранившиеся данные не выделяют число прежних циклов именно reconciliation delivered duplicate из projection. M0.44.r04 относится к Original.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-02T16:25:33.873290+00:00",
-          "status": "in_progress",
-          "scope": "Prove delivered duplicate idempotency against retained and projection-only legacy and nonempty current metadata."
+          "status": "unsuccessful",
+          "scope": "Prove delivered duplicate idempotency against retained and projection-only legacy and nonempty current metadata.",
+          "ended_at": "2026-12-02T16:27:47.106697+00:00",
+          "reason": "Cargo setup named a nonexistent binary target opencode. The applicable target is opencode-rust; no behavioral test ran in attempt 1."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-02T16:27:47.106697+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T16:34:17.390909+00:00",
+          "reason": "L/P both passed. Current-generation delivered retry returned first enqueue time instead of the projected User creation time (5 ms difference). Pinned Original SessionInbox.reconcile/promotedFromMessage confirms the failing test oracle. Fix production response for an already delivered item."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-02T16:34:17.390909+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T16:40:52.050025+00:00",
+          "check_result": "PASS",
+          "outcome": "Passed both pre-M3 copies and current nonempty metadata; real projected User creation time preserved. Four regressions, release Rust and canonical checks passed; review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-delivered-identity/act.json",
+              "sha256": "9648189b2eb7f10115c402a9227b3ff693ea3176ac15b1d0174efbc37601c608"
+            }
+          ]
         }
       ],
       "reset": {
@@ -9795,12 +9820,19 @@
     "M3.20.r02": {
       "budget_id": "M3.20.r02",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G native post-delivery fatal kill during active provider (test_m2g_steering), in shared correction corpus. Сохранённые результаты не выделяют число работ именно для fatal cut до/после delivery transaction. 4-005 SQL rollback without fatal process and 4-022 admission SIGXFSZ/SIGKILL are distinct; не приписывать их бюджеты. specs/rust-m2g-status.md.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T16:40:52.268895+00:00",
+          "status": "in_progress",
+          "scope": "Real death before/after delivery, successful managed recovery before any provider response, and inert terminal reopen."
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -10199,5 +10231,5 @@
       "attempts": []
     }
   },
-  "updated_at": "2026-12-02T16:25:33.873290+00:00"
+  "updated_at": "2026-12-02T16:40:52.268895+00:00"
 }
