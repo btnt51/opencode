@@ -1,0 +1,6 @@
+# 4-025. Уточнение реализации v1.1
+
+IU-R01–03. В закреплённом Original Protocol groups/session.ts:572 и server handlers/session.ts:550 определяют PATCH с 204 без тела. Успех требует реальной смены pending mode. Для уже установленного режима, чужого, удалённого, доставленного или неизвестного item вернуть 409; для отсутствующей Session вернуть 404. Core session/inbox.ts и schema/session-event.ts:237 определяют один durable session.inbox.delivery.changed с data {sessionID,inboxID,delivery}. Состояние, событие и sequence фиксируются атомарно. Исходные порядок, receipt, payload/metadata и время сохраняются. Отклонённый запрос не занимает sequence.
+Session.steerInbox будит Session только после успешной смены; queueInbox не инициирует wake. Использовать текущий планировщик. Старый native JSONL session.inbox.update по-прежнему возвращает null и сохраняет ранее принятую классификацию baseline в 4-038. Для нормального V2 PATCH на recoverable generation новое событие участвует в холодном восстановлении и replay. Оставить в силе отказ при утрате подтверждённого источника.
+
+M0.44.r06 уже наблюдал девять фаз mutation, четыре typed conflict, один advisory wake и отсутствие вызовов resume. HTTP mapping устанавливается по закреплённым handler и Protocol. Нужна проверка Rust на реальном профиле и действующем публичном V2.
