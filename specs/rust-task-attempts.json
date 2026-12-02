@@ -18276,12 +18276,28 @@
     "M3.06.r02": {
       "budget_id": "M3.06.r02",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 1,
       "active_attempt": null,
-      "state": "ready",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Исторический M3B объединяет classifier, provider fixture и logical retry accounting, а по сохранённым отчётам нельзя определить число коррекций этого результата. specs/rust-m3b-status.md.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T15:47:17.742667+00:00",
+          "status": "accepted",
+          "scope": "Qualify pre-output retry using four existing black-box cases, reconciled historical Original receipt, pinned 2.3.2 and frozen native binary.",
+          "ended_at": "2026-12-02T15:52:01.305909+00:00",
+          "check_result": "PASS",
+          "outcome": "Four public retry and continuation tests passed in 63.783s. Accepted source/runtime reference, one retry/one logical Step/two attempts proved. Test-only delta and independent review clear.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-retry-step/act.json",
+              "sha256": "645d66319d02d38324fa18a697ebec8e8fadd4f3842b431fe90bd22685325ebc"
+            }
+          ]
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -18292,12 +18308,19 @@
     "M3.06.r03": {
       "budget_id": "M3.06.r03",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G/M2H и M3C содержат общие циклы steer-batch, delivery и allowance. Число циклов отдельного результата reset при новом user input не установлено. specs/rust-m2h-status.md, specs/rust-m3c-status.md.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T15:52:01.838469+00:00",
+          "status": "in_progress",
+          "scope": "Qualify reset of the selected agent step allowance on delivery of new user input. Match actual original and both native profiles, preserving input and tool outcomes."
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -19099,5 +19122,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-02T15:46:26.348232+00:00"
+  "updated_at": "2026-12-02T15:52:01.838469+00:00"
 }

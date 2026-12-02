@@ -1,0 +1,30 @@
+{
+  "source_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "version": "2.3.2",
+  "source": "packages/core/test/session-runner.test.ts",
+  "source_sha256": "72c7886d36bdadf0f45121888a8437567e2adf4a36f40ec0175136b62ffa4762",
+  "selector": "retries a model call without consuming the logical agent step",
+  "accepted_observation": {
+    "path": "specs/rust-m0r2-retry-allowance-qualification.json",
+    "sha256": "c8516a74042c0fc90474d5e51ba18f50069ca9bad1258ca5ae1b9ce1e4762d49",
+    "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "runtime": {
+      "path": "specs/evidence/rust-m0r2-retry-allowance/runtime-attempt1/result.json",
+      "sha256": "8c685bde41bd86399af7bca8c8e6da930f75f2164518bfab45dc10372a1e23ce",
+      "bytes": 5523
+    }
+  },
+  "observed": {
+    "configuredLogicalSteps": 2,
+    "physicalRequests": 3,
+    "stepStartedEvents": 3,
+    "retryScheduledEvents": 1,
+    "projectedAssistantRecords": 2,
+    "executions": [
+      "recovered"
+    ],
+    "retryToolCapable": true,
+    "finalWarnedToolChoice": "none"
+  },
+  "applicability": "Pinned test sets two logical steps; fails the first physical call before output, retries with tools available, completes echo once, then reaches the final constrained request. The accepted historical in-process Original observation has the same inputs and outcomes. Native HTTP verification uses a local 503, including a maxSteps=1 scenario. No new Original run."
+}
