@@ -376,19 +376,45 @@ async fn admission(
         api.advance_sequence(seq);
     }
     let item = if event.get("legacy").is_some() {
-        api.db
+        // Preserve the full legacy receipt when present: the delivered User
+        // does not retain its original delivery mode or every admission field.
+        let saved = api
+            .db
             .lock()
             .unwrap()
             .query_row(
-                "SELECT data FROM tui_items WHERE id=? AND session=?",
+                "SELECT source,data FROM (SELECT 0 AS source,data FROM tui_items WHERE id=?1 AND session=?2 UNION ALL SELECT 1 AS source,data FROM tui_messages WHERE id=?1 AND session=?2) ORDER BY source LIMIT 1",
                 params![id, sid],
-                |row| row.get::<_, String>(0),
+                |row| Ok((row.get::<_, u8>(0)?, row.get::<_, String>(1)?)),
             )
             .optional()
-            .ok()
-            .flatten()
-            .and_then(|raw| serde_json::from_str::<Value>(&raw).ok())
-            .unwrap_or_else(|| admission_value(&event))
+            .map_err(|_| 503u16)?
+            .map(|(source, raw)| {
+                serde_json::from_str::<Value>(&raw).map(|value| (source, value))
+            })
+            .transpose()
+            .map_err(|_| 503u16)?;
+        match saved {
+            Some((0, value)) => value,
+            Some((_, user)) => {
+                if user["id"] != id
+                    || user["type"] != "user"
+                    || user["text"] != event["legacy"]["payload"]["text"]
+                    || preserved_time(&user["time"]["created"]).is_none()
+                    || user.get("metadata").is_some_and(|value| !value.is_object())
+                {
+                    return Err(503);
+                }
+                let mut item = admission_value(&event);
+                item["payload"] = json!({"text":user["text"]});
+                if let Some(metadata) = user.get("metadata") {
+                    item["payload"]["metadata"] = metadata.clone();
+                }
+                item["time"]["created"] = user["time"]["created"].clone();
+                item
+            }
+            None => admission_value(&event),
+        }
     } else {
         admission_value(&event)
     };
