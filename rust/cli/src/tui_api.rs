@@ -234,6 +234,11 @@ impl Api {
                 self.event("session.execution.started", json!({"sessionID":sid}));
                 self.start_span(sid);
             }
+            "recovery.started" => {
+                if !self.active.lock().unwrap().contains_key(sid) {
+                    self.start_span(sid);
+                }
+            }
             "text.delta" => {
                 let mut active = self.active.lock().unwrap();
                 if let Some(span) = active.get_mut(sid) {
@@ -464,6 +469,7 @@ fn reconcile_history(
     admissions: &[Value],
     authoritative: &[Value],
     session: &Value,
+    notices: &Value,
 ) -> Result<Vec<Value>, ()> {
     let messages = native["messages"].as_array().ok_or(())?;
     let assistants = projected
@@ -501,6 +507,17 @@ fn reconcile_history(
             Some("assistant") => {
                 let value = assistants[assistant].clone();
                 assistant += 1;
+                value
+            }
+            Some("system") if message["content"] == "The server restarted while you were working. Continue from where you left off without repeating completed work." => {
+                let notice = notices.as_array().ok_or(())?.iter()
+                    .find(|notice| notice["seq"] == message["seq"] && notice["text"] == message["content"])
+                    .ok_or(())?;
+                if preserved_time(&notice["time"]["created"]).is_none() {
+                    return Err(());
+                }
+                let mut value = notice.clone();
+                value.as_object_mut().ok_or(())?.remove("seq");
                 value
             }
             Some("user") => {
@@ -1223,7 +1240,23 @@ async fn session_route(
                     Err(status) => return failure(status, "History unavailable"),
                 }
             }
-            let data = reconcile_history(&native, &messages, &admissions, &authoritative, &session);
+            let notices = match rpc(
+                state,
+                json!({"op":"session.restartNotice.list","sessionID":sid}),
+            )
+            .await
+            {
+                Ok(notices) => notices,
+                Err(status) => return failure(status, "History unavailable"),
+            };
+            let data = reconcile_history(
+                &native,
+                &messages,
+                &admissions,
+                &authoritative,
+                &session,
+                &notices,
+            );
             let Ok(mut data) = data else {
                 return failure(503, "History unavailable");
             };

@@ -293,13 +293,7 @@ impl Adapter {
                     json!({"event":"recovery.started","sessionID":session,"itemID":recovery["root"],"attempt":attempt}),
                 );
                 if !recovered_echo {
-                    append(
-                        &db,
-                        &session,
-                        vec![
-                            json!({"role":"system","content":"The server restarted while you were working. Continue from where you left off without repeating completed work."}),
-                        ],
-                    )?;
+                    session_storage::append_restart_notice(&db, &session)?;
                 }
                 if let Some(o) = &e.observer {
                     emit(json!({"event":"drain.started","sessionID":session,"drainID":o.id}));
@@ -798,6 +792,9 @@ impl Engine {
             return Err("INVALID_REQUEST");
         }
         let s = r["sessionID"].as_str().unwrap();
+        if adapter && op == "session.restartNotice.list" {
+            return session_storage::restart_notices(&self.adapter.db.lock().unwrap(), s).map(Some);
+        }
         if op == "session.create" {
             if let Some(rules) = r.get("permissions") {
                 if self.adapter.c.permission.is_none() {

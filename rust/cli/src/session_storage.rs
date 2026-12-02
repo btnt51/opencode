@@ -60,3 +60,71 @@ pub(crate) fn released(db: &Connection, item: &str) -> Result<bool> {
         [item], |row| row.get(0),
     ).map_err(|_| "STORAGE_FAILED")
 }
+
+// Keep adapter identity separate from the model-visible native restart notice.
+pub(crate) fn append_restart_notice(db: &Connection, session: &str) -> Result<()> {
+    db.execute_batch("CREATE TABLE IF NOT EXISTS restart_notices(session TEXT NOT NULL, seq INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(session,seq)); SAVEPOINT restart_notice;")
+        .map_err(|_| "STORAGE_FAILED")?;
+    let saved = (|| {
+        let seq = raw_messages(db, session)?.len() + 1;
+        let id: String = db
+            .query_row("SELECT 'msg_' || lower(hex(randomblob(16)))", [], |row| {
+                row.get(0)
+            })
+            .map_err(|_| "STORAGE_FAILED")?;
+        let created = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(|_| "STORAGE_FAILED")?
+            .as_millis() as u64;
+        let text = "The server restarted while you were working. Continue from where you left off without repeating completed work.";
+        let value = serde_json::json!({"seq":seq,"id":id,"type":"synthetic","metadata":{"notice":"restart"},"description":"Continuing after restart","text":text,"time":{"created":created}});
+        append_json(
+            db,
+            session,
+            vec![Json::from_value(
+                &serde_json::json!({"role":"system","content":text}),
+            )],
+        )?;
+        db.execute(
+            "INSERT INTO restart_notices VALUES (?,?,?)",
+            params![session, seq, value.to_string()],
+        )
+        .map_err(|_| "STORAGE_FAILED")?;
+        db.execute_batch("RELEASE restart_notice;")
+            .map_err(|_| "STORAGE_FAILED")
+    })();
+    if saved.is_err() {
+        let _ = db.execute_batch("ROLLBACK TO restart_notice; RELEASE restart_notice;");
+    }
+    saved
+}
+
+pub(crate) fn restart_notices(db: &Connection, session: &str) -> Result<serde_json::Value> {
+    let exists: bool = db.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='restart_notices')", [], |row| row.get(0))
+        .map_err(|_| "STORAGE_FAILED")?;
+    if !exists {
+        return Ok(serde_json::json!([]));
+    }
+    let mut statement = db
+        .prepare("SELECT data FROM restart_notices WHERE session=? ORDER BY seq")
+        .map_err(|_| "STORAGE_FAILED")?;
+    let rows = statement
+        .query_map([session], |row| row.get::<_, String>(0))
+        .map_err(|_| "STORAGE_FAILED")?;
+    let values = rows
+        .map(|row| {
+            let mut value = serde_json::from_str::<serde_json::Value>(
+                &row.map_err(|_| "STORAGE_FAILED")?,
+            )
+            .map_err(|_| "STORAGE_FAILED")?;
+            // Intermediate sidecar rows already preserve identity and time.
+            value
+                .as_object_mut()
+                .ok_or("STORAGE_FAILED")?
+                .entry("metadata")
+                .or_insert_with(|| serde_json::json!({"notice":"restart"}));
+            Ok(value)
+        })
+        .collect::<Result<Vec<_>>>()?;
+    Ok(serde_json::json!(values))
+}
