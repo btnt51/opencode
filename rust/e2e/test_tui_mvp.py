@@ -34,6 +34,7 @@ class Provider:
     def __init__(self):
         self.requests = []
         self.mode = "hello"
+        self.hold_timeout = 8
         self.release = threading.Event()
         self.partial = threading.Event()
         self.completed = threading.Event()
@@ -70,7 +71,7 @@ class Provider:
                         self.wfile.flush()
                         owner.partial.set()
                         if owner.mode == "hold":
-                            owner.release.wait(8)
+                            owner.release.wait(owner.hold_timeout)
                     final = {"id": "fixture-completion", "object": "chat.completion.chunk", "model": MODEL,
                              "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
                     owner.completed.set()
