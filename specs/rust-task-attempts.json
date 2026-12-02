@@ -9347,17 +9347,34 @@
     "M3.12.r02": {
       "budget_id": "M3.12.r02",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "В Native NI наблюдались retry/restart r1 2/2, discovery r4 1/1, affected 3/3 и общий 20/20. Коррекции смешаны с другими NI результатами; их точное число для blob/state/epoch не восстанавливается. specs/rust-native-instructions-status.md. M0.46.r02/r03 содержат Original-наблюдения.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-02T16:10:36.433684+00:00",
-          "status": "in_progress",
-          "scope": "Qualify initial instruction hashes, immutable baseline, ordered observed changes and reopen with real persisted blobs."
+          "status": "unsuccessful",
+          "scope": "Qualify initial instruction hashes, immutable baseline, ordered observed changes and reopen with real persisted blobs.",
+          "ended_at": "2026-12-02T16:18:23.353561+00:00",
+          "reason": "R1 public sequence passed in 45.400s plus three retained NI cases. Independent review identified missing direct before-C receipt for B, exact null hash/blob linkage, unchanged epoch/current revision across reopen and strict chronology. Add assertions and receipt; no production defect observed."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-02T16:18:23.353561+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T16:25:33.551045+00:00",
+          "check_result": "PASS",
+          "outcome": "Passed closed-store snapshots, epoch and revision chronology across noop, null, deletion and reopen; 1 new and 3 retained public cases. Independent review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-instruction-state/act.json",
+              "sha256": "2a40b607076b16d37479060d4ec9c687bd67c397395c0dfc87e8f2cbc01ca8c4"
+            }
+          ]
         }
       ],
       "reset": {
@@ -9513,12 +9530,19 @@
     "M3.02.r02": {
       "budget_id": "M3.02.r02",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2A/E/G/TUI и M3A содержат повторы ID, однако известные квалификации наблюдали pending item (включая lost-ack session.history с lastExecution=null). Native также удерживал delivered IDs. Сохранившиеся данные не выделяют число прежних циклов именно reconciliation delivered duplicate из projection. M0.44.r04 относится к Original.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T16:25:33.873290+00:00",
+          "status": "in_progress",
+          "scope": "Prove delivered duplicate idempotency against retained and projection-only legacy and nonempty current metadata."
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -10175,5 +10199,5 @@
       "attempts": []
     }
   },
-  "updated_at": "2026-12-02T16:10:36.433684+00:00"
+  "updated_at": "2026-12-02T16:25:33.873290+00:00"
 }
