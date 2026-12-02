@@ -18827,10 +18827,10 @@
     "M3.20.r05": {
       "budget_id": "M3.20.r05",
       "limit": 14,
-      "attempts_used": 2,
-      "active_attempt": 2,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Genuinely new exact in-flight crash boundary. M3A test_committed_tool_pair_survives_recovery_without_partial_continuation kills during the provider continuation AFTER the safe tool completed. Accepted 4-020 and 4-037 were in-process only and excluded owner death. None attempted either exact in-flight owned work case. Dependency M3.18 remains open; reuse matching future 4-048 Job crash/restart receipt when applicable.",
       "attempts": [
         {
@@ -18844,8 +18844,33 @@
         {
           "number": 2,
           "started_at": "2026-12-01T23:54:35.598571+00:00",
-          "status": "in_progress",
-          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки."
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-01T23:59:57.966577+00:00",
+          "reason": "Original 2.3.2 and both prior committed-pair regression cases passed. Baseline code-to-reference comparison failed CW-R01/R03: physical and logical echo persist the assistant only after the callback returns; restart has no matching invocation to close and uses system-role notice. Frozen baseline retained for independent runtime control."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-01T23:59:57.966577+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T00:10:13.600708+00:00",
+          "reason": "Native frozen candidate passed original 2-case run and 5 retained E2Es, 38 Rust tests and 35 canonical tasks. Stricter tester diff c7534b42 had contradictory post-restart marker absence/read assertion flagged by reviewer; new final test snapshot and repeat required. Production binary retained."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-02T00:10:46.892535+00:00",
+          "status": "accepted",
+          "scope": "Final immutable public test with callback death before cleanup and absent sentinel across two reopens. Analyst rechecked after r3. Frozen Rust and prior regressions remain bound.",
+          "ended_at": "2026-12-02T00:12:51.195148+00:00",
+          "check_result": "PASS",
+          "outcome": "Two real SIGKILL/reopen cases passed in 67.027s. Old baseline missed pending invocation. Release 2.3.2 and Rust first recovery context agree. Matched in-progress Job kill receipt from 4-048. Five retained E2E, 38 release Rust tests, 35 canonical tasks. Final review clear.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-crash-owned-work/act.json",
+              "sha256": "193acccd73c4a7db5dcde41efc38d5423f66da532931c2a8d2c98b18c82f7c27"
+            }
+          ]
         }
       ]
     },
@@ -18966,5 +18991,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-01T23:54:35.598571+00:00"
+  "updated_at": "2026-12-02T00:12:51.195148+00:00"
 }

@@ -1,0 +1,70 @@
+{
+  "story": "4-057",
+  "task": "M3.20.r05",
+  "accepted": true,
+  "attempt": 4,
+  "platform": "Linux ARM64",
+  "candidate": "17cb65e56e82e90646b67e03c3649a2d59fd76dc",
+  "binary_sha256": "c7830fe6e12099ea69a975642c16d1ef2c411dcddf0f8f3efab32c4e337ffcf5",
+  "build": "specs/evidence/rust-m3-crash-owned-work/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-crash-owned-work/reference.json",
+    "sha256": "9bea857e8a7d55c6898b6df56228599b55bcfe6d0dcf1c3ff12ec319bdff2e8f"
+  },
+  "review": "Final independent review cleared CW-R01–05, including updated sentinel absence and natural process death before cleanup. Exact reviewed tester SHA passed both physical and logical modes after two terminal reopens.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/057-r4-public.log.gz",
+      "sha256": "10801c5113d6429b2aba3a3c9e01aca305bfec1f475b0ae9ff9404e50f4d5752"
+    },
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/057-r3-cargo.log.gz",
+      "sha256": "6f350530e639e54cebf899a566376b80402634eeb4a839d22238be5fc9d216a2"
+    },
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/057-r3-retained.log.gz",
+      "sha256": "911108c902b3604df04d9162a600cae43905e73701d1b51bef0cbb50e1dab3ec"
+    },
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/physical.json",
+      "sha256": "4e8784d1ba8a7072956ce60278202e32cacfbaf66e7d5a8dbd9a4b24eefe9d10"
+    },
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/logical.json",
+      "sha256": "799bff135eec278a9eb4aad8bbd9864bb62816053347d8fe696201e2e9ec85a7"
+    },
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/baseline.log.gz",
+      "sha256": "8dd8ef9b5f1864e96e8b7cf4a604176200fe24ce4ae933913d2d0c424e446cc3"
+    },
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/r1-original.log.gz",
+      "sha256": "dc119fa1d99e95e65df4834a33d465be2966ad44ebd1d8e6a42106aa7683f66b"
+    },
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/reference-pass.log.gz",
+      "sha256": "eeb31198abab3b745405729e46e87c30a2319d0393982132abda90048b6a0848"
+    },
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/original-retained-native.log.gz",
+      "sha256": "6aa70125f2779d84ab5882c155819b0a12c1a6135fa7dcfd56ded4d2348f5a59"
+    },
+    {
+      "path": "specs/evidence/rust-m3-crash-owned-work/bun.log.gz",
+      "sha256": "7b72e57bfbfa6eb799e68bc9c733c1848f4891f3b6aa8276123d96ef63a0f725"
+    }
+  ],
+  "qualification": {
+    "new_public_cases": 2,
+    "retained_e2e_cases": 5,
+    "rust_release_passed": 38,
+    "rust_ignored": 7,
+    "canonical_tasks_passed": 35,
+    "fmt": "PASS",
+    "cargo_check_locked_offline": "PASS",
+    "clippy_all_targets_deny_warnings": "PASS",
+    "cargo_release_build": "PASS",
+    "test_sha256": "7625c0bfddacfeeef3d53f9cc724081969cccbba379a22266815c787755281f1"
+  },
+  "scope": "Linux ARM64 managed recovery, fixed benign Promise echo in default physical and logical modes. Session and echo call identity join across the crash; physical history has no independent Assistant message ID. Each owner was killed while the callback was held. Recovered provider returned final text. Qualified Job callback death and unique cancelled notice reused from 4-048; no exactly-once effect guarantee."
+}

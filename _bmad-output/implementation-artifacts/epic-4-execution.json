@@ -1,7 +1,7 @@
 {
   "epic": 4,
   "platform": "linux-arm64",
-  "status": "in-progress",
+  "status": "blocked",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
   "stories": [
     {
@@ -554,9 +554,11 @@
       "legacy_task_id": "M3.20.r05",
       "title": "Crash during safe tool and job.",
       "dependencies": "M3.18",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.20.r05",
-      "attempts_used": 2
+      "attempts_used": 4,
+      "qualification": "specs/evidence/rust-m3-crash-owned-work/act.json",
+      "candidate": "17cb65e56e82e90646b67e03c3649a2d59fd76dc"
     },
     {
       "id": "4-058",
@@ -664,7 +666,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 17,
+  "accepted": 18,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -694,5 +696,24 @@
       ],
       "profile": "Linux ARM64 durable facts, projection recovery, ordered session log, independent replay ownership."
     }
+  },
+  "blocking_conditions": {
+    "history_unreconciled": [
+      "4-007",
+      "4-009",
+      "4-010",
+      "4-011",
+      "4-012",
+      "4-023",
+      "4-024",
+      "4-025",
+      "4-026",
+      "4-039"
+    ],
+    "dependency_blocked_children": [
+      "M3.12.r03.codemode.initial",
+      "M3.12.r03.mcp-guidance.initial"
+    ],
+    "resume": "For any listed unreconciled story, supply its verified prior count or explicitly authorize its counter reset. Other planned stories require their predecessors."
   }
 }
