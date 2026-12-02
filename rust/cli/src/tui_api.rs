@@ -416,7 +416,13 @@ async fn admission(
             None => admission_value(&event),
         }
     } else {
-        admission_value(&event)
+        let mut item = admission_value(&event);
+        // Retry reads of a delivered item use its promoted User timestamp.
+        // Initial admission acknowledgements still use admission_value directly.
+        if let Some(user) = event.get("_delivered_user") {
+            item["time"] = user["time"].clone();
+        }
+        item
     };
     let _ = api.db.lock().unwrap().execute(
         "INSERT INTO tui_items VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET session=excluded.session,data=excluded.data",
