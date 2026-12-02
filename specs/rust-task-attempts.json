@@ -9235,17 +9235,34 @@
     "M3.05.r04": {
       "budget_id": "M3.05.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "В M3C наблюдали keyed coordinator в одном Location. История циклов выбора Location при запуске drain и их привязка к общему результату не восстановлена. specs/rust-m3c-status.md.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-02T16:00:59.409274+00:00",
-          "status": "in_progress",
-          "scope": "Resolve Session-bound durable local Location inside actual drain on the supported single-directory DB. Qualify wrong-root rejection and successful original-root resume."
+          "status": "unsuccessful",
+          "scope": "Resolve Session-bound durable local Location inside actual drain on the supported single-directory DB. Qualify wrong-root rejection and successful original-root resume.",
+          "ended_at": "2026-12-02T16:08:51.696151+00:00",
+          "reason": "Public location A/B fail-closed and recovered A flow passed (37.379s); retained joined resume and legacy logical/physical cases passed. Operator selected the wrong unittest class for test_directory_identity_is_persisted. Correct selector and re-run retained suite; no product/test edits."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-02T16:08:51.696151+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T16:10:35.614773+00:00",
+          "check_result": "PASS",
+          "outcome": "Actual public wrong-directory rejection and original directory execution PASS, previous join and legacy accounting tests PASS, independent review CLEAR. Frozen build and both compile suites verified.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-session-location/act.json",
+              "sha256": "ae02fcbc3e6f417bf0b205635f958365bc66523a4db63b3bdc31ff656ff7d851"
+            }
+          ]
         }
       ],
       "reset": {
@@ -9330,12 +9347,19 @@
     "M3.12.r02": {
       "budget_id": "M3.12.r02",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "В Native NI наблюдались retry/restart r1 2/2, discovery r4 1/1, affected 3/3 и общий 20/20. Коррекции смешаны с другими NI результатами; их точное число для blob/state/epoch не восстанавливается. specs/rust-native-instructions-status.md. M0.46.r02/r03 содержат Original-наблюдения.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T16:10:36.433684+00:00",
+          "status": "in_progress",
+          "scope": "Qualify initial instruction hashes, immutable baseline, ordered observed changes and reopen with real persisted blobs."
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -10119,7 +10143,37 @@
           ]
         }
       ]
+    },
+    "M3.06.r04": {
+      "budget_id": "M3.06.r04",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2G04 explicitly covered one allowance reset per batch and M3B02 retained the same outcome. Earlier shared M2G/M3B steering, limit and transaction corrections do not establish an attributable cycle count. See rust-m2g-implementation-brief.md / rust-m2g-status.md and rust-m3b-implementation-brief.md / rust-m3b-status.md.",
+      "attempts": []
+    },
+    "M3.10.r01": {
+      "budget_id": "M3.10.r01",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "M2G/M2H and M3C interruption and cleanup qualified and corrected the local owner chain across shared cases. rust-m2g-status.md, rust-m2h-status.md, rust-m3c-status.md do not distinguish every historical correction cycle of that specific result.",
+      "attempts": []
+    },
+    "M3.11.r01": {
+      "budget_id": "M3.11.r01",
+      "limit": 14,
+      "attempts_used": null,
+      "active_attempt": null,
+      "state": "history_unreconciled",
+      "accepted": false,
+      "history_basis": "Session/instance and plugin selection had shared prior qualification cycles for local tool, model and permission contexts in native M2/M3 and NI; lineage cannot attribute an exact previous cycle count to the new combined Location scope. rust-m2h-implementation-brief.md, rust-m3c-status.md, rust-native-instructions-status.md.",
+      "attempts": []
     }
   },
-  "updated_at": "2026-12-02T16:00:59.409274+00:00"
+  "updated_at": "2026-12-02T16:10:36.433684+00:00"
 }
