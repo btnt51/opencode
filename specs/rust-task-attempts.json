@@ -9235,12 +9235,19 @@
     "M3.05.r04": {
       "budget_id": "M3.05.r04",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "В M3C наблюдали keyed coordinator в одном Location. История циклов выбора Location при запуске drain и их привязка к общему результату не восстановлена. specs/rust-m3c-status.md.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T16:00:59.409274+00:00",
+          "status": "in_progress",
+          "scope": "Resolve Session-bound durable local Location inside actual drain on the supported single-directory DB. Qualify wrong-root rejection and successful original-root resume."
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -9283,17 +9290,34 @@
     "M3.06.r03": {
       "budget_id": "M3.06.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G/M2H и M3C содержат общие циклы steer-batch, delivery и allowance. Число циклов отдельного результата reset при новом user input не установлено. specs/rust-m2h-status.md, specs/rust-m3c-status.md.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-02T15:52:01.838469+00:00",
-          "status": "in_progress",
-          "scope": "Qualify reset of the selected agent step allowance on delivery of new user input. Match actual original and both native profiles, preserving input and tool outcomes."
+          "status": "unsuccessful",
+          "scope": "Qualify reset of the selected agent step allowance on delivery of new user input. Match actual original and both native profiles, preserving input and tool outcomes.",
+          "ended_at": "2026-12-02T15:57:56.099864+00:00",
+          "reason": "Original 2.3.2 and two retained physical tests passed. New logical public test incorrectly expected forced echo in tool_policy auto; actual auto is the specified result. Review also requires direct checks of available echo, final constraint, period events, exact request count. Correct test before retry."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-02T15:57:56.099864+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T16:00:59.036942+00:00",
+          "check_result": "PASS",
+          "outcome": "Two physical tests and one logical auto/auto/none test passed. Same period, two safe echo results, 3 logical steps + 3 physical attempts, first result before steered User. Original 2.3.2 targeted PASS. Independent review clear.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-steer-allowance/act.json",
+              "sha256": "6db1da566ef2c4f18edc7748d26ec83437a6c56e84d519977becfaf48df7ec91"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10097,5 +10121,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-02T15:52:01.838469+00:00"
+  "updated_at": "2026-12-02T16:00:59.409274+00:00"
 }
