@@ -1,0 +1,5 @@
+# 4-007 v1.2 — публичное дополнение CW-R01/R04
+
+Прочитать вместе с v1.1. Через V2 заранее создать A, B и C в существующем профиле capacity=1. Запустить A обычным V2 prompt и подтвердить удержанный первый provider request. Native Bearer /experimental/m2/command {id:"reserve-B",op:"session.prompt",sessionID:B,itemID:"B-pending",text:"Reserved B"} используется для подготовки ожидающей B. Дождаться active={A,B}, provider работал только для A.
+
+Теперь оба subsequent prompt в A и повторный ID через обычный V2 POST {id,text} должны вернуть 200. Новый prompt в C возвращает 409, C отсутствует в active и inbox C пуст. Пока A удержана, вызвать session.interrupt(B,awaitSettlement:true) и session.awaitIdle(B), подтвердить успешные ответы, active={A}, в B остаётся единственный pending B-pending, вызовов модели по-прежнему один. Освободить A; остальные проверки одного периода и двух запросов из v1.1. Для удержания использовать достаточно длительный bounded gate, не допускать самопроизвольного освобождения. При сбое убрать B и закрыть owned процессы. Публичный Coordinator selector уже выполняет оператор.
