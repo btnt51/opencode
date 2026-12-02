@@ -1,0 +1,5 @@
+# Публичное задание 4-023 v1
+
+DP-R01. После delivery повтор исходного Session и ID с изменённым payload/metadata оставляет первоначальный текст, metadata и time User. Inbox пуст, provider без новых вызовов. DP-R02. Повторить с подготовленным projection-only профилем. Receipt координатора удостоверяет существование projected User и отсутствие соответствующей записи enqueue. DP-R03. Чужая Session или иной тип с тем же ID получает conflict. Оценивать фактическое исполнение, не внутреннюю функцию wake.
+
+Переиспользовать test_m2e_inbox.M2EInbox.test_delivered_item_retries_ignore_replacement_payload_and_stay_inert и test_tui_mvp.TuiMvpTests.test_validation_and_duplicate_admission из /home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/e2e. Сначала план и согласованный публичный способ открыть fixture; не изменять приватную DB. Тесты при необходимости в rust/e2e/tests или rust/cli/tests; .opencode/skills/unit-tests/SKILL.md — разрешённые test operations. В работе по текущей истории normal V2 prompt и observable history обязательны.
