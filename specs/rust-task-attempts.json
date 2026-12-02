@@ -9738,17 +9738,42 @@
     "M3.03.r02": {
       "budget_id": "M3.03.r02",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G native update до delivery реально проверялся в общем наборе 20/20. В M3C зафиксированы 8 отказов steering и последующие исправления без доступного перечня конкретных случаев в m3c-steering-adapted-r2.log/m3c-steering-affected-r3.log. Точное число циклов этого результата не установлено (specs/rust-m2g-status.md и specs/rust-m3c-status.md).",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-02T19:17:46.123925+00:00",
-          "status": "in_progress",
-          "scope": "4-025. Реализовать PATCH режима ожидающего ввода, durable delivery.changed, чтение истории и восстановление."
+          "status": "unsuccessful",
+          "scope": "4-025. Реализовать PATCH режима ожидающего ввода, durable delivery.changed, чтение истории и восстановление.",
+          "ended_at": "2026-12-02T19:22:59.597694+00:00",
+          "reason": "Ревью выявило неверную директорию публичных fixtures и сравнение неполного inbox-объекта с полным receipt. Production замечаний нет. Во втором прогоне отдельно проверить реальное применение V2 delivery.changed к закрытому профилю через публичный ReplayRuntime."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-02T19:22:59.597694+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T19:28:25.727187+00:00",
+          "reason": "Публичный PATCH с валидным режимом дал 400: handle_request разбирает JSON тела только для POST, поэтому обработчик V2 не получает delivery. Ревью также требует сравнения durable log копии после точного повтора replay."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-02T19:28:25.727187+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-02T19:35:15.251626+00:00",
+          "check_result": "PASS",
+          "outcome": "Оба направления V2 PATCH, 204/409/404, неизменность первой admission, один durable факт, успешный replay на закрытом профиле и точный повтор. 4 новых + 4 retained и Rust release прошли; review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-pending-update/act.json",
+              "sha256": "02d7dc10d9408de7b851149f8001210c6033b4f852b78eb64ab1c6e7571df7c5"
+            }
+          ]
         }
       ],
       "reset": {
@@ -9761,12 +9786,19 @@
     "M3.03.r03": {
       "budget_id": "M3.03.r03",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G проверял оба изменения delivery mode. Коррекции M3C в specs/rust-m3c-steering-tester-brief.md сохраняли demotion и idle-steer, но m3c-steering-adapted-r2.log/m3c-steering-affected-r3.log отсутствуют. Определить распределение совместных failed/corrected cycles отдельно для promotion невозможно.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-02T19:35:15.508906+00:00",
+          "status": "in_progress",
+          "scope": "V2 PATCH и реальные эффекты queue↔steer: idle wake, отсутствие wake при demotion, граница следующего модельного шага и восстановление pending."
+        }
+      ],
       "reset": {
         "at": "2026-12-02T15:16:41.698598+00:00",
         "from": "history_unreconciled",
@@ -10319,5 +10351,5 @@
       "attempts": []
     }
   },
-  "updated_at": "2026-12-02T19:17:46.123925+00:00"
+  "updated_at": "2026-12-02T19:35:15.508906+00:00"
 }
