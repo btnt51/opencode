@@ -605,9 +605,11 @@
       "legacy_task_id": "M3.08.r03",
       "title": "Live owner takeover rejected.",
       "dependencies": "M3.08.r02",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.08.r03",
-      "attempts_used": 1
+      "attempts_used": 4,
+      "qualification": "specs/evidence/rust-m3-live-owner/act.json",
+      "candidate": "4b429cbcef6039bf8370d9268e5c595da1e03967"
     },
     {
       "id": "4-055",
@@ -643,7 +645,9 @@
       "legacy_task_id": "M3.09.r01",
       "title": "Startup обнаруживает claimed top-level Sessions.",
       "dependencies": "M3.08",
-      "status": "planned"
+      "status": "in-progress",
+      "budget_id": "M3.09.r01",
+      "attempts_used": 1
     },
     {
       "id": "4-059",
@@ -744,7 +748,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 37,
+  "accepted": 38,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -820,6 +824,15 @@
         "4-030"
       ],
       "profile": "Linux ARM64. Active local cancellation, false no-op for known idle or locally unowned Session, typed 404 for an unknown Session."
+    },
+    "M3.08": {
+      "status": "accepted",
+      "stories": [
+        "4-028",
+        "4-043",
+        "4-054"
+      ],
+      "profile": "Linux ARM64. Durable execution claim release, preservation on shutdown or death, and refusal of a competing ordinary opener during an active execution."
     }
   },
   "blocking_conditions": {

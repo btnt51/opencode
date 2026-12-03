@@ -1,0 +1,3 @@
+# 4-054 v1. Конкурирующий штатный opener
+
+LO-R01–03. Первый процесс исполняет Session S/root R при удержанном provider response. Второй стандартный opener того же профиля получает DB_BUSY и exit 1 до ready и provider work. Первый процесс остаётся владельцем, после освобождения ответа тот же root успешно заканчивается без дубля User, второго provider request или нового recovery. В native startup исключительное владение получается до recovery. Это свойство поддерживаемого native SQLite профиля; Original не обязан использовать такую же строку stderr. Не менять locking, не имитировать distributed ownership. При доказанном дефекте production пути agent.rs и agent/execution.rs. Использовать текущий M3A selector с явным активным root.

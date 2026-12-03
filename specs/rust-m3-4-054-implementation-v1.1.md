@@ -1,0 +1,1 @@
+LO-R01–03 прежние. В том же managed selector сохранить исходную проверку до создания Session. Обычный второй opener получает exit 1, пустой stdout и DB_BUSY; provider count 0. Затем проверить active S/R и успешное завершение исходного запроса с итоговым count 1. Новых production требований нет.
