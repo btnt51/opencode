@@ -328,9 +328,7 @@ class SteeringTests(unittest.TestCase):
 
         first_request = a.provider.requests.get(timeout=10)
         delivered = [message["content"] for message in first_request["messages"] if message["role"] == "user"]
-        self.assertEqual(delivered.count("first steer"), 1)
-        self.assertEqual(delivered.count("second steer"), 1)
-        self.assertNotIn("queued", delivered)
+        self.assertEqual(delivered, ["first steer", "second steer"])
 
         history = a.result("session.history", sessionID="s")
         visible = [message for message in history["messages"] if message["role"] == "user"]
