@@ -10920,16 +10920,25 @@
       "budget_id": "M3.09.r01",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3A startup discovery действительных claimed root уже квалифицировалась в общей recovery suite. Число относимых конкретно к startup discovery циклов не установлено (rust-m3a-status.md).",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T09:03:20.986566+00:00",
-          "status": "in_progress",
-          "scope": "Проверить startup discovery claimed top-level Sessions и исключение unclaimed/idle работы без запроса."
+          "status": "accepted",
+          "scope": "Проверить startup discovery claimed top-level Sessions и исключение unclaimed/idle работы без запроса.",
+          "ended_at": "2026-12-03T09:08:53.323826+00:00",
+          "check_result": "PASS",
+          "outcome": "Проверены startup discovery, ожидание слота для сохранённых roots, отсутствие запуска по одному inbox и source путь claims lookup. Три public PASS; review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-startup-claims/act.json",
+              "sha256": "34443be66d292ce03f2094c43ae54a4991a722c12923b6c4438335e4109f6003"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10939,7 +10948,41 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.20.r03": {
+      "budget_id": "M3.20.r03",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "planned",
+      "accepted": false,
+      "history_basis": "Отдельные точные crash cuts около acquire/release являются новой квалификацией. M3A на этих двух узких границах имела static review, но не детерминированные crash cases (rust-m3a-status.md). Истории admission/delivery crash имеют отдельные budgets.",
+      "attempts": []
+    },
+    "M3.09.r02": {
+      "budget_id": "M3.09.r02",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "M3A recovery suite подтверждала ten durable attempts, exhaustion/reset в агрегате. Число старых циклов конкретного per-execution resume limit не установлено (rust-m3a-status.md, rust-m3a-implementation-brief.md).",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T09:08:54.031761+00:00",
+          "status": "in_progress",
+          "scope": "Проверить сохранённый per-execution limit при повторных managed opens на штатном локальном synthetic provider."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-03T09:08:53.805337+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-03T09:03:20.986566+00:00"
+  "updated_at": "2026-12-03T09:08:54.031761+00:00"
 }
