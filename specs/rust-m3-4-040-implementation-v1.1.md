@@ -1,0 +1,5 @@
+# 4-040 / M3.04.r01 v1.1. Порядок на границе шага
+
+SB-R01. Новые steers во время запроса не попадают в уже начатый запрос. SB-R02. После завершения assistant span и локальных tool results общий пакет User/Synthetic steers сохраняет порядок admission, независимо от типа и порядка PATCH. SB-R03. В новом контексте результат предыдущего шага предшествует пакету; очередь остаётся pending, root и period прежние, повторов нет. Idle priority, compaction/move и FIFO — отдельные результаты.
+
+Прямой эталон M0.44.r07 SO-STEER-ORDER — User, Synthetic, User. 4-016 и M2G подтверждают границу echo, 4-026 подтверждает исключение queue. Для mixed case использовать принятый trusted SessionStore на закрытом профиле и V2 POST/PATCH. До запроса R принять U1/S/U2 в queue. Удерживая запрос root, перевести их в steer в обратном порядке. Следующее promotion должно содержать [U1,S,U2] и afterStep=1, а история — исходные типы и данные. Production при доказанном дефекте: rust/cli/src/agent.rs, agent/execution.rs, agent/logical.rs, agent/projection.rs, tui_api.rs по месту дефекта. Исходная сборка f93fa1eb9f.
