@@ -10575,16 +10575,25 @@
       "budget_id": "M3.08.r01",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3A проверяла release claim при completion, failure и interrupt вместе с restart и shutdown (rust-m3a-status.md). Индивидуальные коррекции этого case отдельно не атрибутированы.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T08:02:01.349230+00:00",
-          "status": "in_progress",
-          "scope": "Подтвердить release durable execution claim при завершении, ошибке и пользовательском interrupt. Использовать текущие receipts/restart observations."
+          "status": "accepted",
+          "scope": "Подтвердить release durable execution claim при завершении, ошибке и пользовательском interrupt. Использовать текущие receipts/restart observations.",
+          "ended_at": "2026-12-03T08:10:23.727479+00:00",
+          "check_result": "PASS",
+          "outcome": "На трёх закрытых профилях до reopen подтверждено отсутствие claim соответствующей Session после completion/failure/user interrupt. Три новые и три retained проверки прошли, ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-terminal-claim-release/act.json",
+              "sha256": "7c4629ea5b687091e609aac434c22fc48a30eda994e7adc26ebb50e33f7e3c59"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10727,7 +10736,48 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.07.r02": {
+      "budget_id": "M3.07.r02",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "M3D/M3B уже имели post-output continuation и incomplete-stream corrections, но числа отдельных циклов для этой строки не установлены (rust-m3d-public-contract.md, rust-m3b-public-contract.md). M3.07.r01 отдельно.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T08:10:23.954402+00:00",
+          "status": "in_progress",
+          "scope": "Проверить counters и continuation после незавершённого stream на закреплённом кандидате."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-03T08:04:33.155903+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.07.r03": {
+      "budget_id": "M3.07.r03",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "M3D квалифицировала one immediate full-context recovery после rejection в общей поставке; rust-m3d-status.md и closure не позволяют атрибутировать точное число циклов этой строке.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-03T08:04:33.155903+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-03T08:02:01.349230+00:00"
+  "updated_at": "2026-12-03T08:10:23.954402+00:00"
 }
