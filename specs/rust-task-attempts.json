@@ -10739,16 +10739,24 @@
       "budget_id": "M3.04.r03",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
+      "active_attempt": null,
+      "state": "blocked-dependency",
       "accepted": false,
       "history_basis": "M2G оставила полный V2 compaction/move открытым; прежние общие коррекции невозможно отнести к этому результату. M0.44.r07 — Original. 4-040 исключала control ordering.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T09:48:54.735240+00:00",
-          "status": "in_progress",
-          "scope": "Сверить и проверить приоритет steered compaction до первого move, не выдавая standalone helper за штатное исполнение controls."
+          "status": "blocked-dependency",
+          "scope": "Сверить и проверить приоритет steered compaction до первого move, не выдавая standalone helper за штатное исполнение controls.",
+          "ended_at": "2026-12-03T09:51:20.697169+00:00",
+          "reason": "Нет native durable compaction/move admission и dispatcher. Для runtime 4-051 нужен move, а 4-060 зависит от группы M3.04, включая 4-051. Compaction handler 4-065 зависит от M3.15. Требуется устранение цикла в плане.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-control-order/partial.json",
+              "sha256": "f4bcb715310c2adf68737131fb87f5919da2fded1ab4e8b7d4197306a96b1509"
+            }
+          ]
         }
       ],
       "reset": {
@@ -11023,12 +11031,19 @@
     "M3.20.r03": {
       "budget_id": "M3.20.r03",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "planned",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "Отдельные точные crash cuts около acquire/release являются новой квалификацией. M3A на этих двух узких границах имела static review, но не детерминированные crash cases (rust-m3a-status.md). Истории admission/delivery crash имеют отдельные budgets.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T09:51:20.953845+00:00",
+          "status": "in_progress",
+          "scope": "Проверить переходы claim acquisition и release на crash cuts в реальном локальном процессе; сверить pre/post durable receipts и управляемое повторное открытие."
+        }
+      ]
     },
     "M3.09.r02": {
       "budget_id": "M3.09.r02",
@@ -11105,5 +11120,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T09:48:54.735240+00:00"
+  "updated_at": "2026-12-03T09:51:20.953845+00:00"
 }
