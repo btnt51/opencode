@@ -11200,7 +11200,72 @@
           ]
         }
       ]
+    },
+    "M3.11.r02": {
+      "budget_id": "M3.11.r02",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Исторические циклы M1C bridge instance и Session M3C общие. Оба реестра содержат только отдельные бюджеты r01/location-host. Точно отнести прежние циклы native selection к r02 невозможно; M0.55.r01/r02 подтверждают Original, не историю кандидата.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T21:04:11.138557+00:00",
+          "status": "unsuccessful",
+          "scope": "Квалифицировать выбор plugin instance и изоляцию cache key в обычном пути Session по M0.55. Установить фактическую область существующей реализации и исправить при необходимости.",
+          "ended_at": "2026-12-03T21:14:55.818363+00:00",
+          "reason": "Новый Effect subcase прошёл; Promise-модель не получила x-fixture-location для первого A. Завершение SSE-потока тестового клиента дало traceback в обоих subcases. Две retained проверки PASS."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T21:14:55.818363+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T21:28:00.133914+00:00",
+          "check_result": "PASS",
+          "outcome": "Оба профиля в одном публичном тесте прошли, шесть обращений на профиль и две retained проверки. Ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-plugin-instance-selection/act.json",
+              "sha256": "e11f0d17b4b47bbaf4edb79f102937182829d817c3e18ed5b82becf9b5d0ebad"
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "at": "2026-12-03T21:04:10.549683+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.11.r03": {
+      "budget_id": "M3.11.r03",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Общие M1C lifecycle/dispose и native Session M3C не выделяли число циклов этого результата. Оба реестра без строки r03. M0.55.r03/r06 описывают Original и не присваиваются бюджету native r03.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T21:28:00.870067+00:00",
+          "status": "in_progress",
+          "scope": "Квалифицировать освобождение выбранных экземпляров при штатном завершении host, связать с accepted cleanup reference M0.55 и проверить фактическую границу поддержки."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-03T21:04:10.549683+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-03T21:03:11.557517+00:00"
+  "updated_at": "2026-12-03T21:28:00.870067+00:00"
 }
