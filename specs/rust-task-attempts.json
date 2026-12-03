@@ -10830,16 +10830,25 @@
       "budget_id": "M3.08.r02",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3A подтвердила graceful shutdown/SIGKILL и claim preservation; индивидуального счёта для результата по обоим путям нет (rust-m3a-status.md). M3.08.r01 — отдельный release outcome.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T08:30:09.806685+00:00",
-          "status": "in_progress",
-          "scope": "Проверить сохранность durable claim как при штатном shutdown активного процесса, так и при смерти, по реальным receipts до reopen."
+          "status": "accepted",
+          "scope": "Проверить сохранность durable claim как при штатном shutdown активного процесса, так и при смерти, по реальным receipts до reopen.",
+          "ended_at": "2026-12-03T08:41:43.027155+00:00",
+          "check_result": "PASS",
+          "outcome": "Положительные квитанции до reopen при активном штатном close и SIGKILL того же root; четыре public tests PASS, review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-claim-preservation/act.json",
+              "sha256": "25f22247cf5ebf6f732160832ef736846d3bf8540257dd864d048348e25100a9"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10849,7 +10858,31 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.08.r03": {
+      "budget_id": "M3.08.r03",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "M3A отдельно наблюдала отказ конкурирующему opener DB_BUSY, но aggregate milestones не сохранили числа отдельных циклов live takeover (rust-m3a-status.md, rust-m3a-implementation-brief.md).",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T08:41:43.729953+00:00",
+          "status": "in_progress",
+          "scope": "Проверить отказ второму живому владельцу одного временного профиля без перехвата активной работы."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-03T08:41:43.506319+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-03T08:30:09.806685+00:00"
+  "updated_at": "2026-12-03T08:41:43.729953+00:00"
 }
