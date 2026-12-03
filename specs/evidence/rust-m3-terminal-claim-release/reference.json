@@ -1,0 +1,57 @@
+{
+  "pinned_original": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "source": "packages/core/test/session-execution.test.ts",
+  "source_sha256": "769e4436a1707cee4080cfb7827cabab86040eafdc0e151a029a0a646c36dbfb",
+  "native": "627ce44eea4558127c26732dffe5642e01a28df3",
+  "native_bindings": [
+    {
+      "path": "rust/cli/src/agent/execution.rs",
+      "sha256": "e3ae9d83f352aee2686cce2c27c9c3bf013e171a9bdc23d2707affb844101eab",
+      "lines": {
+        "save_claim(&db, session, &state)": [
+          222
+        ],
+        "if reason != Some(\"shutdown\")": [
+          567
+        ],
+        "release(&self.db.lock().unwrap(), session)?": [
+          568
+        ],
+        "execution.period.settled": [
+          572
+        ]
+      }
+    },
+    {
+      "path": "rust/cli/src/agent.rs",
+      "sha256": "c33339bc06064150ce564b2bb14f3178f8d99ec6b8e6ac59405ffeff2444ef5d",
+      "lines": {
+        "INSERT OR REPLACE INTO claims": [
+          541
+        ],
+        "DELETE FROM claims WHERE session=?": [
+          548
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "specs/rust-m0r7-claim-release-qualification.json",
+      "sha256": "3879803a316d9971dc31faeb495f9f55f4669d8847f494ad143f18d9f86cc52b"
+    },
+    {
+      "path": "specs/evidence/rust-m3-replay-ownership/claims_receipt.py",
+      "sha256": "1e6040d3fd4d5d4ffb84ed49f56f95aba7d665f6f372225093475322a4e25551"
+    },
+    {
+      "path": "specs/evidence/rust-m3-replay-ownership/act.json",
+      "sha256": "c377a1e7d65b09fb65a2bc70de4a946c29895b106f117c11ba849e9e142f6abf"
+    },
+    {
+      "path": "specs/evidence/rust-m3-replay-ownership/claim-receipts.jsonl",
+      "sha256": "97422fd105a3e4a5a15a6da47f4000c7f24adac7df8d0d7441b6241ddd649aa8"
+    }
+  ],
+  "scope": "Предыдущее наблюдение Original включает release на completion, failure и user interrupt. 4-056 даёт positive control существующего durable claim и read-only observer. Новый Rust proof проверяет absence после terminal и до reopen."
+}
