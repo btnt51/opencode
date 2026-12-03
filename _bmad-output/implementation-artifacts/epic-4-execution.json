@@ -482,25 +482,29 @@
       "legacy_task_id": "M3.07.r02",
       "title": "Incomplete stream continuation counters.",
       "dependencies": "M3.07.r01",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.07.r02",
-      "attempts_used": 1
+      "attempts_used": 4,
+      "qualification": "specs/evidence/rust-m3-incomplete-counters/act.json",
+      "candidate": "6369146fa8bfa188417494ca9f1159462f4dc9cc"
     },
     {
       "id": "4-042",
       "legacy_task_id": "M3.07.r03",
       "title": "Full-context retry ровно один раз после rejection.",
       "dependencies": "M3.07.r01",
-      "status": "ready",
+      "status": "in-progress",
       "budget_id": "M3.07.r03",
-      "attempts_used": 0
+      "attempts_used": 1
     },
     {
       "id": "4-043",
       "legacy_task_id": "M3.08.r02",
       "title": "Shutdown/death preserves claim.",
       "dependencies": "M3.08.r01",
-      "status": "planned"
+      "status": "ready",
+      "budget_id": "M3.08.r02",
+      "attempts_used": 0
     },
     {
       "id": "4-044",
@@ -728,7 +732,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 35,
+  "accepted": 36,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -824,5 +828,15 @@
       "4-018",
       "4-040"
     ]
-  }
+  },
+  "known_parity_differences": [
+    {
+      "id": "post-text-no-tool-retry",
+      "found_in": "4-041",
+      "status": "open",
+      "verify_before": "4-072",
+      "scope": "При incomplete stream с частичным текстом без tool Original 2.3.2 повторяет исходный prompt. Текущий совместимый native-профиль добавляет Synthetic continuation. Счётчики и раздельные Assistant spans проверяются отдельно.",
+      "evidence": "specs/evidence/rust-m3-incomplete-counters/reference.json"
+    }
+  ]
 }

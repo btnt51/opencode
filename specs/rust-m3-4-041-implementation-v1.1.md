@@ -1,0 +1,1 @@
+IS-R01–03 прежние. Period settlement относится к sessionID/periodID и не содержит itemID. Для пустого потока проверить отдельный persisted lastExecution исходного item со status completed, steps=1 и physicalAttempts=2. Production не меняется.
