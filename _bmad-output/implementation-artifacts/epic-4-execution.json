@@ -260,7 +260,10 @@
       "status": "blocked-dependency",
       "budget_id": "M3.11.r01",
       "attempts_used": 1,
-      "blocking_condition": "Один сервер обслуживает один каталог и один model/tool/permission profile. 4-009 требует сохранить DIRECTORY_MISMATCH. Для проверки двух Location в одном процессе ожидается выбор границ нового режима сервера: внутри 4-018 либо отдельной поставкой."
+      "blocking_condition": "Пользователь выделил M3.11.location-host в отдельную задачу. Для приёмки истории нужен её рабочий результат.",
+      "depends_on_followup": [
+        "M3.11.location-host"
+      ]
     },
     {
       "id": "4-019",
@@ -496,8 +499,11 @@
       "status": "blocked-dependency",
       "budget_id": "M3.07.r03",
       "attempts_used": 1,
-      "blocking_condition": "Реальный stateful WebSocket/checkpoint transport не подключён к Native::prepare; штатный HTTP adapter не создаёт предусмотренный сигнал. Библиотека проверена, требуется определить границы реализации transport adapter.",
-      "partial_evidence": "specs/evidence/rust-m3-full-context-retry/partial.json"
+      "blocking_condition": "Пользователь выделил M3.07.model-ws-checkpoint в отдельную задачу. Для приёмки истории нужен её рабочий результат.",
+      "partial_evidence": "specs/evidence/rust-m3-full-context-retry/partial.json",
+      "depends_on_followup": [
+        "M3.07.model-ws-checkpoint"
+      ]
     },
     {
       "id": "4-043",
@@ -817,7 +823,11 @@
       "M3.12.r03.codemode.initial",
       "M3.12.r03.mcp-guidance.initial"
     ],
-    "history_unreconciled": []
+    "history_unreconciled": [],
+    "followup_tasks": {
+      "4-018": "M3.11.location-host",
+      "4-042": "M3.07.model-ws-checkpoint"
+    }
   },
   "attempt_reset_authorization": {
     "at": "2026-12-03T07:04:53.631076+00:00",
@@ -840,5 +850,29 @@
       "scope": "При incomplete stream с частичным текстом без tool Original 2.3.2 повторяет исходный prompt. Текущий совместимый native-профиль добавляет Synthetic continuation. Счётчики и раздельные Assistant spans проверяются отдельно.",
       "evidence": "specs/evidence/rust-m3-incomplete-counters/reference.json"
     }
-  ]
+  ],
+  "followup_tasks": {
+    "M3.11.location-host": {
+      "title": "Несколько заранее заданных Location в одном Rust-сервере",
+      "status": "planned",
+      "spec": "specs/rust-m3-location-host-task.md",
+      "blocks": [
+        "4-018"
+      ],
+      "attempt_limit": 14,
+      "scope": "separate-task",
+      "decision_date": "2026-12-03"
+    },
+    "M3.07.model-ws-checkpoint": {
+      "title": "WebSocket-транспорт модели с контрольными точками",
+      "status": "planned",
+      "spec": "specs/rust-m3-model-ws-checkpoint-task.md",
+      "blocks": [
+        "4-042"
+      ],
+      "attempt_limit": 14,
+      "scope": "separate-task",
+      "decision_date": "2026-12-03"
+    }
+  }
 }
