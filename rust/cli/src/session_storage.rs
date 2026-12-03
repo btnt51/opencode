@@ -9,11 +9,12 @@ pub(crate) mod event_log;
 #[path = "agent/projection.rs"]
 pub(crate) mod projection;
 
-// Native profiles bind every Session to the database's durable directory.
+// Explicit Session placement overrides the legacy database directory.
 // Resolve through the Session each time execution starts, including legacy rows.
 pub(crate) fn directory(db: &Connection, session: &str) -> Result<String> {
+    let placed: bool = db.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='session_locations')", [], |row| row.get(0)).map_err(|_| "STORAGE_FAILED")?;
     db.query_row(
-        "SELECT (SELECT directory FROM identity) FROM sessions WHERE id=?",
+        if placed { "SELECT COALESCE((SELECT directory FROM session_locations WHERE session=?1),(SELECT directory FROM identity)) FROM sessions WHERE id=?1" } else { "SELECT (SELECT directory FROM identity) FROM sessions WHERE id=?1" },
         [session],
         |row| row.get::<_, Option<String>>(0),
     )

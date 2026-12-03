@@ -112,6 +112,13 @@ pub fn main(args: &[OsString]) -> ExitCode {
             agent_args.extend_from_slice(pair);
         }
     }
+    if tui
+        && agent_args
+            .chunks_exact(2)
+            .any(|pair| pair[0] == "--locations-config")
+    {
+        return invalid();
+    }
     let Ok(token) = std::env::var("OPENCODE_RUST_HTTP_TOKEN") else {
         return invalid();
     };
@@ -622,7 +629,7 @@ async fn handle(
         value["maxItems"] = json!(0);
     }
     let fields: &[&str] = match value["op"].as_str().unwrap_or("") {
-        "session.create" => &["sessionID", "plugins", "permissions"],
+        "session.create" => &["sessionID", "plugins", "permissions", "location"],
         "session.form.create" => &["sessionID", "title", "fields", "metadata", "formID"],
         "session.form.get" | "session.form.cancel" => &["sessionID", "formID"],
         "session.form.reply" => &["sessionID", "formID", "answer"],

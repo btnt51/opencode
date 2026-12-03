@@ -21,6 +21,7 @@ use tokio::sync::mpsc;
 
 pub(super) type Result<T> = std::result::Result<T, &'static str>;
 struct Config {
+    locations: std::collections::HashMap<String, Arc<Config>>,
     transport: bool,
     db: String,
     directory: String,
@@ -44,6 +45,15 @@ struct Config {
     plugins: Value,
     instructions: Option<instructions::Profile>,
     references: Result<Value>,
+}
+impl Config {
+    fn location(&self, directory: &str) -> Option<&Arc<Config>> {
+        if self.locations.is_empty() {
+            return None;
+        }
+        let normalized = std::fs::canonicalize(directory).ok()?;
+        self.locations.get(normalized.to_str()?)
+    }
 }
 fn validate_selection(value: &Value) -> Result<Value> {
     if !value.is_object()
@@ -90,6 +100,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             continue;
         }
         if ![
+            "--locations-config",
             "--db",
             "--directory",
             "--base-url",
@@ -278,7 +289,93 @@ fn config(args: &[OsString]) -> Result<Config> {
         _ => return Err("INVALID_ARGUMENTS"),
     };
     let references = super::reference::load(&directory);
+    let mut locations = std::collections::HashMap::new();
+    if let Some(path) = values.get("--locations-config") {
+        if !Path::new(path).is_absolute() {
+            return Err("INVALID_ARGUMENTS");
+        }
+        let manifest: Value =
+            serde_json::from_slice(&std::fs::read(path).map_err(|_| "INVALID_ARGUMENTS")?)
+                .map_err(|_| "INVALID_ARGUMENTS")?;
+        if manifest.as_object().is_none_or(|object| object.len() != 2)
+            || manifest["version"].as_u64() != Some(1)
+        {
+            return Err("INVALID_ARGUMENTS");
+        }
+        for entry in manifest["locations"]
+            .as_array()
+            .ok_or("INVALID_ARGUMENTS")?
+        {
+            if entry.as_object().is_none_or(|object| {
+                object.keys().any(|key| {
+                    ![
+                        "directory",
+                        "model",
+                        "toolPolicy",
+                        "permissionConfig",
+                        "maxSteps",
+                    ]
+                    .contains(&key.as_str())
+                })
+            }) {
+                return Err("INVALID_ARGUMENTS");
+            }
+            let path = entry["directory"].as_str().ok_or("INVALID_ARGUMENTS")?;
+            if !Path::new(path).is_absolute() || !Path::new(path).is_dir() {
+                return Err("INVALID_ARGUMENTS");
+            }
+            let mut selected = args
+                .chunks_exact(2)
+                .filter(|pair| pair[0] != "--locations-config")
+                .flat_map(|pair| pair.to_vec())
+                .collect::<Vec<_>>();
+            for (field, flag) in [
+                ("directory", "--directory"),
+                ("model", "--model"),
+                ("toolPolicy", "--tool-policy"),
+                ("permissionConfig", "--permission-config"),
+                ("maxSteps", "--max-steps"),
+            ] {
+                if let Some(value) = entry.get(field) {
+                    let value = if field == "maxSteps" {
+                        value.as_u64().ok_or("INVALID_ARGUMENTS")?.to_string()
+                    } else if field == "directory" {
+                        // Resolve manifest aliases before constructing directory-bound
+                        // services or persisting a new Session's placement.
+                        std::fs::canonicalize(value.as_str().ok_or("INVALID_ARGUMENTS")?)
+                            .map_err(|_| "INVALID_ARGUMENTS")?
+                            .to_str()
+                            .ok_or("INVALID_ARGUMENTS")?
+                            .to_owned()
+                    } else {
+                        value.as_str().ok_or("INVALID_ARGUMENTS")?.to_owned()
+                    };
+                    if let Some(index) = selected.chunks_exact(2).position(|pair| pair[0] == flag) {
+                        selected[index * 2 + 1] = value.into();
+                    } else {
+                        selected.extend([OsString::from(flag), value.into()]);
+                    }
+                }
+            }
+            let profile = config(&selected)?;
+            if locations
+                .insert(profile.directory.clone(), Arc::new(profile))
+                .is_some()
+            {
+                return Err("INVALID_ARGUMENTS");
+            }
+        }
+        if !locations.contains_key(
+            std::fs::canonicalize(&directory)
+                .map_err(|_| "INVALID_ARGUMENTS")?
+                .to_str()
+                .ok_or("INVALID_ARGUMENTS")?,
+        ) {
+            return Err("INVALID_ARGUMENTS");
+        }
+    }
     Ok(Config {
+        locations,
         transport: false,
         db: required("--db")?.into(),
         directory,
@@ -380,8 +477,13 @@ fn database(c: &Config) -> Result<Connection> {
     db.execute_batch("PRAGMA locking_mode=EXCLUSIVE; BEGIN EXCLUSIVE;")
         .map_err(|_| "DB_BUSY")?;
     db.execute_batch("CREATE TABLE IF NOT EXISTS plugin_selections(session TEXT PRIMARY KEY, selection TEXT NOT NULL); CREATE TABLE IF NOT EXISTS claims(session TEXT PRIMARY KEY, state TEXT NOT NULL); CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS admission_events(item TEXT PRIMARY KEY, session TEXT NOT NULL, seq INTEGER NOT NULL, event TEXT NOT NULL, UNIQUE(session,seq)); CREATE TABLE IF NOT EXISTS legacy_admissions(item TEXT PRIMARY KEY, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS inbox_events(item TEXT NOT NULL, session TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL, event TEXT NOT NULL, PRIMARY KEY(session,seq)); CREATE INDEX IF NOT EXISTS inbox_events_item ON inbox_events(item,seq); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
+    db.execute_batch("CREATE TABLE IF NOT EXISTS session_locations(session TEXT PRIMARY KEY, directory TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")?;
     projection::initialize(&db)?;
-    if c.permission.is_some() {
+    if c.permission.is_some()
+        || c.locations
+            .values()
+            .any(|profile| profile.permission.is_some())
+    {
         permission::initialize(&db)?;
     }
     if c.instructions.is_some() {
@@ -398,6 +500,20 @@ fn database(c: &Config) -> Result<Connection> {
         db.execute("INSERT INTO identity VALUES (?)", [&c.directory])
             .map_err(|_| "STORAGE_FAILED")?;
     }
+    {
+        let mut statement = db.prepare("SELECT DISTINCT COALESCE(session_locations.directory, identity.directory) FROM sessions CROSS JOIN identity LEFT JOIN session_locations ON session_locations.session=sessions.id").map_err(|_| "STORAGE_FAILED")?;
+        let rows = statement
+            .query_map([], |row| row.get::<_, String>(0))
+            .map_err(|_| "STORAGE_FAILED")?;
+        for row in rows {
+            let directory = row.map_err(|_| "STORAGE_FAILED")?;
+            if (!c.locations.is_empty() && c.location(&directory).is_none())
+                || (c.locations.is_empty() && directory != c.directory)
+            {
+                return Err("DIRECTORY_MISMATCH");
+            }
+        }
+    }
     projection::recover(&db, &c.db)?;
     if db.execute_batch("COMMIT;").is_err() {
         let _ = db.execute_batch("ROLLBACK;");
@@ -412,7 +528,9 @@ fn database(c: &Config) -> Result<Connection> {
         .collect::<std::result::Result<Vec<_>, _>>()
         .map_err(|_| "STORAGE_FAILED")?;
     drop(stmt);
-    for (_, claim) in claims(&db)? {
+    for (session, claim) in claims(&db)? {
+        let directory = session_storage::directory(&db, &session)?;
+        let c = c.location(&directory).map(Arc::as_ref).unwrap_or(c);
         let mode = claim["policy"]["instructions"].as_str().unwrap_or("off");
         let config = claim["policy"]
             .get("instructionConfig")
@@ -430,7 +548,9 @@ fn database(c: &Config) -> Result<Connection> {
         }
     }
     if c.managed {
-        for (_, claim) in claims(&db)? {
+        for (session, claim) in claims(&db)? {
+            let directory = session_storage::directory(&db, &session)?;
+            let c = c.location(&directory).map(Arc::as_ref).unwrap_or(c);
             let mut saved = claim["policy"].clone();
             if saved.get("stepAccounting").is_none() {
                 saved["stepAccounting"] = json!("physical");
@@ -782,7 +902,7 @@ struct Bridge {
     state: super::State,
     seq: u64,
     instances: Vec<(Value, String)>,
-    formatter_instance: Option<String>,
+    formatter_instances: std::collections::HashMap<String, String>,
 }
 impl Bridge {
     fn spawn(c: &Config) -> Result<Self> {
@@ -810,14 +930,18 @@ impl Bridge {
             state: super::State::default(),
             seq: 0,
             instances: Vec::new(),
-            formatter_instance: None,
+            formatter_instances: std::collections::HashMap::new(),
         })
     }
     async fn instance(&mut self, c: &Config, selection: &Value) -> Result<Option<String>> {
         if selection.is_null() {
             return Ok(None);
         }
-        if let Some((_, handle)) = self.instances.iter().find(|(saved, _)| saved == selection) {
+        if let Some((_, handle)) = self
+            .instances
+            .iter()
+            .find(|(saved, _)| *saved == json!({"directory":c.directory,"plugins":selection}))
+        {
             return Ok(Some(handle.clone()));
         }
         if self.instances.len() >= 4 {
@@ -828,7 +952,10 @@ impl Bridge {
             .as_str()
             .ok_or("BRIDGE_FAILED")?
             .to_owned();
-        self.instances.push((selection.clone(), handle.clone()));
+        self.instances.push((
+            json!({"directory":c.directory,"plugins":selection}),
+            handle.clone(),
+        ));
         Ok(Some(handle))
     }
     fn send(&mut self, v: &Value) -> Result<()> {
@@ -973,6 +1100,9 @@ fn start(args: &[OsString], transport: bool) -> ExitCode {
     let c = match config(args) {
         Ok(mut c) => {
             c.transport = transport;
+            for profile in c.locations.values_mut() {
+                Arc::get_mut(profile).unwrap().transport = transport;
+            }
             Arc::new(c)
         }
         Err(code) => {
@@ -1092,13 +1222,15 @@ async fn run(
             }
         }
     }
-    if let Some(profile) = &c.formatter {
-        match bridge.call(json!({"op":"instance.open","mode":"effect","directory":c.directory,"plugins":[],"formatter":profile.config})).await {
-            Ok(result) => match result["instance"].as_str() {
-                Some(instance) => bridge.formatter_instance = Some(instance.to_owned()),
-                None => { eprintln!("error: BRIDGE_FAILED"); return ExitCode::FAILURE; }
-            },
-            Err(_) => { eprintln!("error: BRIDGE_FAILED"); return ExitCode::FAILURE; }
+    for profile_config in std::iter::once(c.as_ref()).chain(c.locations.values().map(Arc::as_ref)) {
+        if let Some(profile) = &profile_config.formatter {
+            match bridge.call(json!({"op":"instance.open","mode":"effect","directory":profile_config.directory,"plugins":[],"formatter":profile.config})).await {
+                Ok(result) => match result["instance"].as_str() {
+                    Some(instance) => { bridge.formatter_instances.insert(profile_config.directory.clone(), instance.to_owned()); },
+                    None => { eprintln!("error: BRIDGE_FAILED"); return ExitCode::FAILURE; }
+                },
+                Err(_) => { eprintln!("error: BRIDGE_FAILED"); return ExitCode::FAILURE; }
+            }
         }
     }
     // Release the pinned startup borrow before sharing the owned host.

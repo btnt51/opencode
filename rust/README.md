@@ -94,6 +94,33 @@ The server binds only `127.0.0.1` and prints a single ready record with its URL.
 It ignores stdin and does not read `.env`. Keep provider credentials separate;
 their existing explicit opt-in flag still applies.
 
+Pass `--locations-config /absolute/path/locations.json` to serve multiple local
+project directories. The manifest must include the existing directory selected
+by `--directory`, which is the default for new Sessions. Each entry can override
+the CLI values for `model`, `toolPolicy`, `permissionConfig` and `maxSteps`.
+
+```json
+{
+  "version": 1,
+  "locations": [
+    {"directory": "/srv/project-a", "model": "model-a", "toolPolicy": "none"},
+    {"directory": "/srv/project-b", "model": "model-b", "toolPolicy": "read",
+     "permissionConfig": "/srv/config/project-b-permissions.json"}
+  ]
+}
+```
+
+Select a configured directory when creating a Session:
+
+```json
+{"id": 1, "op": "session.create", "sessionID": "demo-b", "location": {"directory": "/srv/project-b"}}
+```
+
+Prompt and resume use the saved Session ID. Reopening its database requires
+the same default directory and an entry for every directory with a saved Session.
+The manifest is supported by the native HTTP command adapter. Combining it
+with `--tui-compat on` returns `INVALID_ARGUMENTS`.
+
 Routes:
 
 - `POST /experimental/m2/command`: an existing JSONL command object, one JSON reply.

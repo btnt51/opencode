@@ -66,7 +66,7 @@ pub(super) async fn execute(
         Err(_) => return Ok(io_error(name, input)),
     };
     let required_bom = current.starts_with(b"\xef\xbb\xbf");
-    let formatted = super::formatter::file(bridge, &path).await?;
+    let formatted = super::formatter::file(bridge, &path, directory).await?;
     if formatted || name == "edit" {
         let final_bytes = match fs::read(&path) {
             Ok(value) => value,

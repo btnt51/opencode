@@ -189,13 +189,15 @@ fn stop_observer(session: &str, e: &mut Entry, reason: &str, code: Option<&str>)
     }
 }
 impl Adapter {
-    fn resolve_location(&self, session: &str) -> Result<()> {
+    fn resolve_location(&self, session: &str) -> Result<Arc<Config>> {
         let directory = session_storage::directory(&self.db.lock().unwrap(), session)?;
-        if directory != self.c.directory {
-            return Err("DIRECTORY_MISMATCH");
+        if let Some(profile) = self.c.location(&directory) {
+            return Ok(profile.clone());
         }
-        // Only the configured adapter is trusted to supply tools and workdir.
-        Ok(())
+        if self.c.locations.is_empty() && directory == self.c.directory {
+            return Ok(self.c.clone());
+        }
+        Err("DIRECTORY_MISMATCH")
     }
     fn prepare(&self, session: &str, force: bool, scope: Option<Scope>) {
         let mut p = self.placement.lock().unwrap();
@@ -209,6 +211,7 @@ impl Adapter {
         p.queue.push_back(session.to_owned());
     }
     fn persist(&self, session: &str) -> Result<()> {
+        let c = self.resolve_location(session)?;
         let p = self.placement.lock().unwrap();
         let Some(e) = p.entries.get(session) else {
             return Ok(());
@@ -217,7 +220,7 @@ impl Adapter {
             return Ok(());
         }
         let db = self.db.lock().unwrap();
-        let mut state = claim(&db, session)?.unwrap_or_else(|| fresh_claim(&self.c));
+        let mut state = claim(&db, session)?.unwrap_or_else(|| fresh_claim(&c));
         checkpoint(&mut state, e);
         save_claim(&db, session, &state)
     }
@@ -257,14 +260,14 @@ impl Adapter {
             return;
         }
         let result = (|| -> Result<()> {
-            self.resolve_location(&session)?;
+            let c = self.resolve_location(&session)?;
             let mut p = self.placement.lock().unwrap();
             p.seq += 1;
             let id = format!("{}-{}", std::process::id(), p.seq);
             let e = p.entries.get_mut(&session).unwrap();
             e.period_id = Some(id.clone());
             let db = self.db.lock().unwrap();
-            let mut state = claim(&db, &session)?.unwrap_or_else(|| fresh_claim(&self.c));
+            let mut state = claim(&db, &session)?.unwrap_or_else(|| fresh_claim(&c));
             checkpoint(&mut state, e);
             save_claim(&db, &session, &state)?;
             emit(json!({"event":"execution.period.started","sessionID":session,"periodID":id}));
@@ -331,15 +334,16 @@ impl Adapter {
         PERIOD_ID.scope(id, self.drain_roots(request)).await
     }
     async fn drain_roots(&self, request: DrainRequest) -> Result<()> {
+        let c = self.resolve_location(&request.session_id)?;
         let s = &request.session_id;
         loop {
             if request.cancel.is_cancelled() {
                 return Ok(());
             }
-            let skills = if self.c.instructions.is_some() {
+            let skills = if c.instructions.is_some() {
                 let selected = selection(&self.db.lock().unwrap(), s)?;
                 let mut bridge = self.bridge.lock().await;
-                let instance = bridge.instance(&self.c, &selected).await?;
+                let instance = bridge.instance(&c, &selected).await?;
                 let mut request = json!({"op":"skills.list"});
                 if let Some(instance) = instance {
                     request["instance"] = json!(instance);
@@ -389,13 +393,13 @@ impl Adapter {
                     |state| state["root"].clone(),
                 );
                 if recovered.is_none() {
-                    if let Some(profile) = &self.c.instructions {
+                    if let Some(profile) = &c.instructions {
                         instructions::observe(
                             &db,
                             s,
                             profile,
                             &skills,
-                            self.c.references.as_ref().map_err(|error| *error)?,
+                            c.references.as_ref().map_err(|error| *error)?,
                         )?;
                     }
                     if !batch.is_empty() {
@@ -416,7 +420,7 @@ impl Adapter {
                         for key in ["steps", "epoch", "withinStep", "bytes"] {
                             state[key] = json!(0);
                         }
-                        if self.c.logical {
+                        if c.logical {
                             state["physicalAttempts"] = json!(0);
                         }
                         state["logicalStep"] = Value::Null;
@@ -437,12 +441,12 @@ impl Adapter {
                     saved?;
                 }
                 let mut started = json!({"event":"execution.started","sessionID":s,"itemID":item});
-                if self.c.transport {
+                if c.transport {
                     started["_users"] = projection::users(&db, s, std::slice::from_ref(&item))?;
                 }
                 emit(started);
                 if recovered.is_none() && batch.first().is_some_and(|v| v["delivery"] == "steer") {
-                    promoted_event(&db, self.c.transport, s, &item, &batch, 0)?;
+                    promoted_event(&db, c.transport, s, &item, &batch, 0)?;
                 }
                 item
             };
@@ -454,7 +458,7 @@ impl Adapter {
             // execute owns cancellation: provider waits stop promptly, while an
             // active echo keeps its handshake alive until host cleanup settles.
             let result = execute(
-                self.c.clone(),
+                c.clone(),
                 self.db.clone(),
                 self.bridge.clone(),
                 self.client.clone(),
@@ -762,18 +766,67 @@ impl Engine {
         // The adapter capability comes from the private transport envelope,
         // never from public JSONL or HTTP request fields.
         let admission = adapter && r["admission"] == true;
+        let c = if op == "session.create" {
+            let directory = match r.get("location") {
+                None => self.adapter.c.directory.clone(),
+                Some(location) => {
+                    if location.as_object().is_none_or(|object| object.len() != 1) {
+                        return Err("INVALID_REQUEST");
+                    }
+                    let path = location["directory"].as_str().ok_or("INVALID_REQUEST")?;
+                    if !Path::new(path).is_absolute() {
+                        return Err("INVALID_REQUEST");
+                    }
+                    path.to_owned()
+                }
+            };
+            if let Some(profile) = self.adapter.c.location(&directory) {
+                profile.clone()
+            } else if self.adapter.c.locations.is_empty() && directory == self.adapter.c.directory {
+                self.adapter.c.clone()
+            } else {
+                return Err("INVALID_REQUEST");
+            }
+        } else if identifier(&r["sessionID"]) {
+            // Missing Sessions and malformed requests remain owned by each
+            // operation's validation below, rather than Location dispatch.
+            match self
+                .adapter
+                .resolve_location(r["sessionID"].as_str().unwrap())
+            {
+                Ok(profile) => profile,
+                Err("NOT_FOUND") => self.adapter.c.clone(),
+                Err(code) => return Err(code),
+            }
+        } else {
+            self.adapter.c.clone()
+        };
+        let c = if op == "session.create" && identifier(&r["sessionID"]) {
+            let session = r["sessionID"].as_str().unwrap();
+            let exists: bool = self
+                .adapter
+                .db
+                .lock()
+                .unwrap()
+                .query_row(
+                    "SELECT EXISTS(SELECT 1 FROM sessions WHERE id=?)",
+                    [session],
+                    |row| row.get(0),
+                )
+                .map_err(|_| "STORAGE_FAILED")?;
+            if exists {
+                self.adapter.resolve_location(session)?
+            } else {
+                c
+            }
+        } else {
+            c
+        };
         if op == "reference.list" {
-            return self.adapter.c.references.clone().map(Some);
+            return c.references.clone().map(Some);
         }
         if op == "form.list" || op.starts_with("session.form.") {
-            match form::control(
-                &self.adapter.c.forms,
-                &self.adapter.db,
-                &self.adapter.bridge,
-                r,
-            )
-            .await
-            {
+            match form::control(&c.forms, &self.adapter.db, &self.adapter.bridge, r).await {
                 Ok(value) => return Ok(Some(value)),
                 Err(error) => {
                     emit(json!({"id":id,"ok":false,"error":error.value()}));
@@ -782,8 +835,7 @@ impl Engine {
             }
         }
         if op.starts_with("permission.") || op.starts_with("session.permission.") {
-            return permission::control(&self.adapter.c, &self.adapter.db.lock().unwrap(), r)
-                .map(Some);
+            return permission::control(&c, &self.adapter.db.lock().unwrap(), r).map(Some);
         }
         if op == "session.execution.active" {
             return Ok(Some(json!(self.coordinator.active().await)));
@@ -797,7 +849,7 @@ impl Engine {
         }
         if op == "session.create" {
             if let Some(rules) = r.get("permissions") {
-                if self.adapter.c.permission.is_none() {
+                if c.permission.is_none() {
                     return Err("PERMISSION_DISABLED");
                 }
                 if !permission::valid_rules(rules) {
@@ -806,7 +858,7 @@ impl Engine {
             }
             let selected = match r.get("plugins") {
                 Some(value) => validate_selection(value)?,
-                None => self.adapter.c.plugins.clone(),
+                None => c.plugins.clone(),
             };
             let exists = self
                 .adapter
@@ -824,7 +876,7 @@ impl Engine {
                     .bridge
                     .lock()
                     .await
-                    .instance(&self.adapter.c, &selected)
+                    .instance(&c, &selected)
                     .await?;
                 let db = self.adapter.db.lock().unwrap();
                 db.execute_batch("SAVEPOINT create_session;")
@@ -833,11 +885,16 @@ impl Engine {
                     db.execute("INSERT INTO sessions(id) VALUES (?)", [s])
                         .map_err(|_| "STORAGE_FAILED")?;
                     db.execute(
+                        "INSERT INTO session_locations VALUES (?,?)",
+                        params![s, c.directory],
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                    db.execute(
                         "INSERT INTO plugin_selections VALUES (?,?)",
                         params![s, selected.to_string()],
                     )
                     .map_err(|_| "STORAGE_FAILED")?;
-                    if self.adapter.c.permission.is_some() {
+                    if c.permission.is_some() {
                         db.execute(
                             "INSERT INTO session_permission VALUES (?,?)",
                             params![
@@ -1235,7 +1292,7 @@ impl Engine {
                 }
                 let event = json!({"id":event_id,"created":created,"type":"session.inbox.enqueued",
                     "data":{"sessionID":s,"inboxID":item,"item":{"type":"user","payload":payload,"delivery":delivery}},
-                    "location":{"directory":self.adapter.c.directory},
+                    "location":{"directory":c.directory},
                     "durable":{"aggregateID":s,"seq":seq,"version":1}});
                 transaction
                     .execute(
@@ -1302,7 +1359,7 @@ impl Engine {
                 .unwrap_or_default()
                 .as_millis() as u64;
             let event = json!({"id":event_id,"created":created,"type":"session.inbox.cancelled",
-                "data":{"sessionID":s,"inboxID":item},"location":{"directory":self.adapter.c.directory},
+                "data":{"sessionID":s,"inboxID":item},"location":{"directory":c.directory},
                 "durable":{"aggregateID":s,"seq":seq,"version":1}});
             transaction
                 .execute("UPDATE items SET pending=-1 WHERE id=?", [item])
@@ -1346,7 +1403,7 @@ impl Engine {
                     .as_millis() as u64;
                 let event = json!({"id":event_id,"created":created,"type":"session.inbox.delivery.changed",
                     "data":{"sessionID":s,"inboxID":item,"delivery":r["delivery"]},
-                    "location":{"directory":self.adapter.c.directory},
+                    "location":{"directory":c.directory},
                     "durable":{"aggregateID":s,"seq":seq,"version":1}});
                 transaction
                     .execute("UPDATE items SET pending=? WHERE id=?", params![mode, item])
@@ -1401,6 +1458,12 @@ impl Engine {
         Ok(Some(Value::Null))
     }
     async fn shutdown(&mut self) -> Result<()> {
+        for profile in self.adapter.c.locations.values() {
+            profile.forms.close();
+            if let Some(permission) = &profile.permission {
+                permission.close();
+            }
+        }
         self.adapter.c.forms.close();
         if let Some(profile) = &self.adapter.c.permission {
             profile.close();

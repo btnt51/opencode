@@ -172,7 +172,8 @@ pub(super) async fn execute(
             }
         };
         let body = current.trim_start_matches('\u{feff}');
-        let success = formatter && super::formatter::file(bridge, &destination.path).await?;
+        let success =
+            formatter && super::formatter::file(bridge, &destination.path, directory).await?;
         let after = if success {
             let bytes = match read_text(&destination.path) {
                 Ok(value) => value,

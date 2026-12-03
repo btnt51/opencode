@@ -46,9 +46,17 @@ impl Profile {
         Ok(Self { config })
     }
 }
-pub(super) async fn file(bridge: &Arc<tokio::sync::Mutex<Bridge>>, path: &Path) -> Result<bool> {
+pub(super) async fn file(
+    bridge: &Arc<tokio::sync::Mutex<Bridge>>,
+    path: &Path,
+    directory: &str,
+) -> Result<bool> {
     let mut bridge = bridge.lock().await;
-    let instance = bridge.formatter_instance.clone().ok_or("BRIDGE_FAILED")?;
+    let instance = bridge
+        .formatter_instances
+        .get(directory)
+        .cloned()
+        .ok_or("BRIDGE_FAILED")?;
     let result = bridge.call(json!({"op":"rpc.call","instance":instance,"rpcID":"opencode.bridge.formatter","method":"file","input":{"path":path.to_string_lossy()},"timeoutMs":45000})).await.map_err(|_| "BRIDGE_FAILED")?;
     result["formatted"].as_bool().ok_or("BRIDGE_FAILED")
 }
