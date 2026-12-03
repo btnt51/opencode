@@ -1,0 +1,37 @@
+{
+  "story": "4-061",
+  "task": "M3.20.r03",
+  "accepted": true,
+  "attempt": 1,
+  "platform": "Linux ARM64",
+  "candidate": "b768eab66dc8b3d652bb159cfb3fb1fb1fc7aa0b",
+  "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+  "build": "specs/evidence/rust-m3-unknown-interrupt/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-claim-crash/reference.json",
+    "sha256": "f2faac63198e8ed198323ee712297f6efa10db8cd8afd9ba90e4a82bbd62300e"
+  },
+  "review": "CA-R01–04: независимое ревью CLEAR, четыре реальные проверки SIGKILL/reopen PASS. Cold claim отсутствует у admit-only и после успешного settlement; при удержанном provider присутствует, managed recovery сохраняет исходный User. Расположение внутри SQL-транзакции и узкое окно completed→release не измерялись.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-claim-crash/061-r1-cuts.log.gz",
+      "sha256": "5dbfd3c1be021730729f8290a1b0498a619ae2b237d145783779faacb7fa2e0f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-claim-crash/061-r1-after-acquire.log.gz",
+      "sha256": "067a6c23a2ee960472a6b7334375e75cabd39638d805e97b1da3bcf8581bbb17"
+    },
+    {
+      "path": "specs/evidence/rust-m3-claim-crash/active-claim-receipts.jsonl",
+      "sha256": "d0e9d1eebc890508c322e10a0a62eace1db4c9fee0afb6bd6fbfa9d48e507478"
+    },
+    {
+      "path": "specs/evidence/rust-m3-claim-crash/idle-terminal-claim-receipts.jsonl",
+      "sha256": "a62d8dad7ed29906e8760b7e69ae3108b1b675dfb1bef166335465a89be842c0"
+    },
+    {
+      "path": "specs/evidence/rust-m3-claim-crash/delivery-receipt.json",
+      "sha256": "eb90a36882e4e57e9ae103f7bab56f1dd65e7c339551625f6e66ca8a0c88f6a0"
+    }
+  ]
+}

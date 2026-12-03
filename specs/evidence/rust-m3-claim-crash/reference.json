@@ -1,0 +1,47 @@
+{
+  "native": "627ce44eea4558127c26732dffe5642e01a28df3",
+  "source": "rust/cli/src/agent/execution.rs",
+  "sha256": "e3ae9d83f352aee2686cce2c27c9c3bf013e171a9bdc23d2707affb844101eab",
+  "lines": {
+    "save_claim(&db, &session, &state)?": [
+      269,
+      290
+    ],
+    "execution.period.started": [
+      270
+    ],
+    "release(&self.db.lock().unwrap(), session)?": [
+      568
+    ],
+    "execution.period.settled": [
+      572
+    ]
+  },
+  "sources": [
+    {
+      "path": "specs/rust-m0r7-claim-release-qualification.json",
+      "sha256": "3879803a316d9971dc31faeb495f9f55f4669d8847f494ad143f18d9f86cc52b"
+    },
+    {
+      "path": "specs/rust-m0r8-retained-claim-recovery-qualification.json",
+      "sha256": "db37aee370041131a654c2e437c113bb1b9bf912e80efcca6ca852fffb45845f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-claim-preservation/act.json",
+      "sha256": "25f22247cf5ebf6f732160832ef736846d3bf8540257dd864d048348e25100a9"
+    },
+    {
+      "path": "specs/evidence/rust-m3-terminal-claim-release/act.json",
+      "sha256": "7c4629ea5b687091e609aac434c22fc48a30eda994e7adc26ebb50e33f7e3c59"
+    },
+    {
+      "path": "specs/evidence/rust-m3-delivery-crash/act.json",
+      "sha256": "b58d3babf40e31482ee44755759369b3ca90abf71001e5d1f7ed9b96eed92581"
+    },
+    {
+      "path": "specs/evidence/rust-m3-replay-ownership/claims_receipt.py",
+      "sha256": "1e6040d3fd4d5d4ffb84ed49f56f95aba7d665f6f372225093475322a4e25551"
+    }
+  ],
+  "scope": "Crash cuts до acquire (admit-only), после acquire (held provider), после release (successful settlement). Внутритранзакционное окно и интервал от execution.completed до release отдельным crash cut не измеряются."
+}

@@ -20057,16 +20057,25 @@
       "budget_id": "M3.20.r03",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Отдельные точные crash cuts около acquire/release являются новой квалификацией. M3A на этих двух узких границах имела static review, но не детерминированные crash cases (rust-m3a-status.md). Истории admission/delivery crash имеют отдельные budgets.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T09:51:20.953845+00:00",
-          "status": "in_progress",
-          "scope": "Проверить переходы claim acquisition и release на crash cuts в реальном локальном процессе; сверить pre/post durable receipts и управляемое повторное открытие."
+          "status": "accepted",
+          "scope": "Проверить переходы claim acquisition и release на crash cuts в реальном локальном процессе; сверить pre/post durable receipts и управляемое повторное открытие.",
+          "ended_at": "2026-12-03T09:59:14.699489+00:00",
+          "check_result": "PASS",
+          "outcome": "Три публично наблюдаемые фазы -- до acquire, active и после settlement -- подтверждены cold receipts и реальным managed reopen. 4 сценария PASS, review CLEAR. Не заявляется точность внутри транзакции.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-claim-crash/act.json",
+              "sha256": "199638856ec81269893586aa31c6366da45681101e2d6991a2fc4b8d5e72b1cc"
+            }
+          ]
         }
       ]
     },
@@ -20145,5 +20154,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T09:51:20.953845+00:00"
+  "updated_at": "2026-12-03T09:59:14.699489+00:00"
 }
