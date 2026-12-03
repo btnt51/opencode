@@ -19462,16 +19462,25 @@
       "budget_id": "M3.10.r01",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G/M2H and M3C interruption and cleanup qualified and corrected the local owner chain across shared cases. rust-m2g-status.md, rust-m2h-status.md, rust-m3c-status.md do not distinguish every historical correction cycle of that specific result.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T07:16:24.121155+00:00",
-          "status": "in_progress",
-          "scope": "Проверить прерывание активной локальной цепочки владельца только у именованной Session."
+          "status": "accepted",
+          "scope": "Проверить прерывание активной локальной цепочки владельца только у именованной Session.",
+          "ended_at": "2026-12-03T07:23:34.220996+00:00",
+          "check_result": "PASS",
+          "outcome": "HTTP 200 {interrupted:true}. Отмена до освобождения provider gate, отсутствие продолжения, terminal/cleanup и независимая вторая Session проверены. Cargo 38 и три e2e; ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-active-interrupt/act.json",
+              "sha256": "ebd46df6c9f318db1ba9cd03d9d6d7b24efbd33b8882fbbf2b329aa75c27cb0f"
+            }
+          ]
         }
       ],
       "reset": {
@@ -19484,12 +19493,19 @@
     "M3.11.r01": {
       "budget_id": "M3.11.r01",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "Session/instance and plugin selection had shared prior qualification cycles for local tool, model and permission contexts in native M2/M3 and NI; lineage cannot attribute an exact previous cycle count to the new combined Location scope. rust-m2h-implementation-brief.md, rust-m3c-status.md, rust-native-instructions-status.md.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T07:23:34.545686+00:00",
+          "status": "in_progress",
+          "scope": "Проверить реальную привязку runner/model/tool/permission к Location в рамках M3.11.r01."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:04:53.631076+00:00",
         "from": "history_unreconciled",
@@ -19514,5 +19530,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:16:24.121155+00:00"
+  "updated_at": "2026-12-03T07:23:34.545686+00:00"
 }

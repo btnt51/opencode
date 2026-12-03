@@ -1,0 +1,5 @@
+# 4-017 / M3.10.r01 v1. Прерывание активной Session
+
+IC-R01. POST /api/session/{sid}/interrupt без resume отменяет активную локальную цепочку и возвращает 200 с JSON {"interrupted":true}. IC-R02. Local in-flight provider ожидание заканчивается при закрытом provider gate. Наблюдаются interrupted/user terminal и settlement, затем исчезает владелец, нет дальнейшего provider request. IC-R03. Прерывается только именованная Session. Другая активная Session продолжает работу, отложенный ввод первой сохраняется.
+
+Эталон Original 2.3.2, groups/session.ts:679 и handlers/session.ts:608, runtime Core/coordinator в specs/rust-m0r6-user-interruption-qualification.json. Существующий V2 handler теряет ответ native и возвращает 204. Исправить его в continuation-worktree/rust/cli/src/tui_api.rs. Не менять существующую cancellation chain без доказанного дефекта. Поведение idle, unknown и resume=true отдельно. Проверить нормальный V2, публичный native тест изоляции и m3c_coordinator. Не заверять остановку самого remote provider процесса.
