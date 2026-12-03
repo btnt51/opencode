@@ -1556,13 +1556,23 @@ class RecoveryTests(unittest.TestCase):
             self.provider.requests.get(timeout=0.3)
         history = exhausted.command({"id": "history", "op": "session.history", "sessionID": "s"})["result"]
         self.assertEqual(history["lastExecution"]["status"], "failed")
+        self.assertEqual(history["lastExecution"]["itemID"], "one")
         self.assertEqual(history["lastExecution"]["steps"], 2)
-        self.assertEqual([entry["itemID"] for entry in history["inbox"]], ["two", "three"])
+        failed_root = history["lastExecution"]
+        pending = history["inbox"]
+        self.assertEqual([entry["itemID"] for entry in pending], ["two", "three"])
+        user_one = [message for message in history["messages"]
+                    if message.get("role") == "user" and message.get("itemID") == "one"]
+        self.assertEqual(len(user_one), 1)
         exhausted.command({"id": "close", "op": "close"})
         exhausted.wait_exit()
 
         terminal = self.agent("--restart-recovery", "managed", "--recovery-max-attempts", "1")
-        self.assertEqual(terminal.command({"id": "history2", "op": "session.history", "sessionID": "s"})["result"]["lastExecution"]["status"], "failed")
+        reopened = terminal.command({"id": "history2", "op": "session.history", "sessionID": "s"})["result"]
+        self.assertEqual(reopened["lastExecution"], failed_root)
+        self.assertEqual(reopened["inbox"], pending)
+        self.assertEqual([message for message in reopened["messages"]
+                          if message.get("role") == "user" and message.get("itemID") == "one"], user_one)
         with self.assertRaises(queue.Empty):
             self.provider.requests.get(timeout=0.3)
         terminal.command({"id": "close", "op": "close"})
