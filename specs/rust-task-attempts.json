@@ -10493,17 +10493,42 @@
     "M3.04.r01": {
       "budget_id": "M3.04.r01",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G native steering commit 6444d90e8b and specs/rust-m2g-status.md qualified mixed batch promotion and other work. Prior correction cycles for safe-boundary ordering are not separately attributable. M0.44.r07 concerned Original only. Exact historical count remains unknown.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T07:25:47.944423+00:00",
-          "status": "in_progress",
-          "scope": "Проверить safe-boundary ordering для обычных steers, порядок относительно сохранения результата текущего шага и queued сообщений."
+          "status": "unsuccessful",
+          "scope": "Проверить safe-boundary ordering для обычных steers, порядок относительно сохранения результата текущего шага и queued сообщений.",
+          "ended_at": "2026-12-03T07:33:34.332394+00:00",
+          "reason": "Mixed test начал R перед подготовкой профиля и обратился к exclusive SessionStore bridge при работающем сервере: проверка synthetic admission не прошла. Тест должен следовать заданному порядку closed-profile setup до R. Четыре действующих сценария прошли."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T07:33:34.332394+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T07:36:34.914931+00:00",
+          "reason": "Mixed public scenario passed in 15.610s, но review выявил пробел SB-R02/03: V2 message projection U1/U2 types, text и metadata и S.text не проверены. Добавить проверку successful terminal."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-03T07:36:34.914931+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T07:38:19.612518+00:00",
+          "check_result": "PASS",
+          "outcome": "Пять публичных проверок подтвердили один ordered mixed batch после предыдущего шага и сохранение User/Synthetic проекций при обратном порядке PATCH. Ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-safe-steering/act.json",
+              "sha256": "2cbf5f14d2d321ffcfdef6970227c03dc2f67ec023ff8aec2229e1f46784f63a"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10550,12 +10575,19 @@
     "M3.10.r02": {
       "budget_id": "M3.10.r02",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2/M3 coordinator ранее проверял interrupt, M3.10.r01 отдельно покрывает только active; количество прежних циклов для idle/unowned не установлено.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T07:38:19.835897+00:00",
+          "status": "in_progress",
+          "scope": "Проверить что interrupt известной idle либо локально не исполняемой Session возвращает false без побочного эффекта."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:28:59.862035+00:00",
         "from": "history_unreconciled",
@@ -10582,5 +10614,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:28:59.862035+00:00"
+  "updated_at": "2026-12-03T07:38:19.835897+00:00"
 }
