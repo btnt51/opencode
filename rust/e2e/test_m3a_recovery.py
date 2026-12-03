@@ -1209,17 +1209,82 @@ class RecoveryTests(unittest.TestCase):
 
     def test_second_live_opener_gets_db_busy_without_provider_work(self):
         first = self.agent("--restart-recovery", "managed")
-        args = [BIN, "agent", "--db", str(self.root / "db.sqlite"), "--directory", str(self.root / "project"),
-                "--base-url", self.provider.url, "--model", "m3a-test", "--bun", BUN, "--host", BRIDGE,
-                "--restart-recovery", "managed"]
-        second = subprocess.run(args, cwd=self.root, text=True, capture_output=True, timeout=20)
-        self.assertEqual(second.returncode, 1)
-        self.assertEqual(second.stdout, "")
-        self.assertIn("DB_BUSY", second.stderr)
-        with self.assertRaises(queue.Empty):
-            self.provider.requests.get(timeout=0.2)
-        first.command({"id": "close", "op": "close"})
-        self.assertEqual(first.wait_exit(), 0)
+        held = None
+        released = False
+        closed = False
+        try:
+            args = [BIN, "agent", "--db", str(self.root / "db.sqlite"), "--directory", str(self.root / "project"),
+                    "--base-url", self.provider.url, "--model", "m3a-test", "--bun", BUN, "--host", BRIDGE,
+                    "--restart-recovery", "managed"]
+            baseline = subprocess.run(args, cwd=self.root, text=True, capture_output=True, timeout=20)
+            self.assertEqual(baseline.returncode, 1)
+            self.assertEqual(baseline.stdout, "")
+            self.assertIn("DB_BUSY", baseline.stderr)
+            self.assertEqual(self.provider.request_count, 0)
+            with self.assertRaises(queue.Empty):
+                self.provider.requests.get(timeout=0.2)
+
+            self.assertTrue(first.command({"id": "create", "op": "session.create", "sessionID": "s"})["ok"])
+            self.assertTrue(first.command({"id": "prompt", "op": "session.prompt", "sessionID": "s",
+                                          "itemID": "root", "text": "work"})["ok"])
+            held = self.provider.next_request()
+            self.wait_partial(first, "s", "root")
+            period = next(frame for frame in first.received
+                          if frame.get("event") == "execution.period.started" and frame.get("sessionID") == "s")
+            started = next(frame for frame in first.received
+                           if frame.get("event") == "execution.started" and frame.get("sessionID") == "s"
+                           and frame.get("itemID") == "root")
+            self.assertEqual(started.get("periodID"), period.get("periodID"))
+            reply = first.command({"id": "running-before-second", "op": "session.history", "sessionID": "s"})
+            self.assertTrue(reply["ok"])
+            self.assertEqual(reply["result"]["lastExecution"]["itemID"], "root")
+            self.assertEqual(reply["result"]["lastExecution"]["status"], "running")
+
+            second = subprocess.run(args, cwd=self.root, text=True, capture_output=True, timeout=20)
+            self.assertEqual(second.returncode, 1)
+            self.assertEqual(second.stdout, "")
+            self.assertIn("DB_BUSY", second.stderr)
+            self.assertEqual(self.provider.request_count, 1)
+            with self.assertRaises(queue.Empty):
+                self.provider.requests.get(timeout=0.2)
+
+            reply = first.command({"id": "running-after-second", "op": "session.history", "sessionID": "s"})
+            self.assertTrue(reply["ok"])
+            self.assertEqual(reply["result"]["lastExecution"]["itemID"], "root")
+            self.assertEqual(reply["result"]["lastExecution"]["status"], "running")
+            if reply["result"]["lastExecution"].get("periodID") is not None:
+                self.assertEqual(reply["result"]["lastExecution"]["periodID"], period["periodID"])
+
+            self.provider.release(held)
+            released = True
+            while True:
+                settled = first.line(timeout=75)
+                if (settled.get("event") == "execution.period.settled" and settled.get("sessionID") == "s"
+                        and settled.get("periodID") == period.get("periodID")):
+                    break
+            self.assertEqual(settled.get("sessionID"), "s")
+            self.assertEqual(settled.get("periodID"), period.get("periodID"))
+            self.assertEqual(settled.get("outcome"), "succeeded")
+            reply = first.command({"id": "completed-history", "op": "session.history", "sessionID": "s"})
+            self.assertTrue(reply["ok"])
+            history = reply["result"]
+            self.assertEqual(history["lastExecution"]["status"], "completed")
+            self.assertEqual([message["itemID"] for message in history["messages"]
+                              if message.get("role") == "user"], ["root"])
+            self.assertNotIn(RECOVERY_TEXT, json.dumps(history["messages"]))
+            self.assertEqual(self.provider.request_count, 1)
+            with self.assertRaises(queue.Empty):
+                self.provider.requests.get(timeout=0.2)
+
+            self.assertTrue(first.command({"id": "close", "op": "close"})["ok"])
+            self.assertEqual(first.wait_exit(), 0)
+            closed = True
+        finally:
+            if held is not None and not released:
+                self.provider.release(held)
+            if not closed:
+                first.kill()
+                first.wait_exit()
 
     def test_eof_sigint_and_sigterm_preserve_managed_recoverability(self):
         for method in ["eof", "sigint", "sigterm"]:
