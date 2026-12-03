@@ -526,9 +526,11 @@
       "legacy_task_id": "M3.11.r03",
       "title": "Dispose/cleanup selected instance.",
       "dependencies": "M3.11.r02",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.11.r03",
-      "attempts_used": 1
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m3-plugin-instance-cleanup/act.json",
+      "candidate": "16db580854bd9de66dab78c77dce4da386143b46"
     },
     {
       "id": "4-045",
@@ -786,7 +788,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 46,
+  "accepted": 47,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -880,6 +882,15 @@
         "4-067"
       ],
       "profile": "Linux ARM64. Claimed top-level startup discovery, bounded per-execution recovery, terminal exhaustion and observed repeat of an uncommitted finite hook."
+    },
+    "M3.11": {
+      "status": "accepted",
+      "stories": [
+        "4-018",
+        "4-031",
+        "4-044"
+      ],
+      "profile": "Linux ARM64, один configured native host, две локальные Location, Promise retry и Effect model.request, общий Session coordinator и штатное закрытие."
     }
   },
   "blocking_conditions": {
@@ -936,14 +947,15 @@
     },
     "M3.07.model-ws-checkpoint": {
       "title": "WebSocket-транспорт модели с контрольными точками",
-      "status": "planned",
+      "status": "in-progress",
       "spec": "specs/rust-m3-model-ws-checkpoint-task.md",
       "blocks": [
         "4-042"
       ],
       "attempt_limit": 14,
       "scope": "separate-task",
-      "decision_date": "2026-12-03"
+      "decision_date": "2026-12-03",
+      "attempts_used": 1
     },
     "M3.04.control-admission": {
       "title": "Приём и выбор durable Session controls",

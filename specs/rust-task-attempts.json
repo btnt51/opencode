@@ -20271,16 +20271,25 @@
       "budget_id": "M3.11.r03",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Общие M1C lifecycle/dispose и native Session M3C не выделяли число циклов этого результата. Оба реестра без строки r03. M0.55.r03/r06 описывают Original и не присваиваются бюджету native r03.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T21:28:00.870067+00:00",
-          "status": "in_progress",
-          "scope": "Квалифицировать освобождение выбранных экземпляров при штатном завершении host, связать с accepted cleanup reference M0.55 и проверить фактическую границу поддержки."
+          "status": "accepted",
+          "scope": "Квалифицировать освобождение выбранных экземпляров при штатном завершении host, связать с accepted cleanup reference M0.55 и проверить фактическую границу поддержки.",
+          "ended_at": "2026-12-03T21:34:29.428466+00:00",
+          "check_result": "PASS",
+          "outcome": "Оба профиля: три активации, три освобождения при штатном выходе 0. Выбор из 4-031 повторно прошёл, три независимые bridge регрессии PASS; CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-plugin-instance-cleanup/act.json",
+              "sha256": "306713c6a403c3db8ad31d20244211fd9a5a07bf0c02359b916290f2e29af1ea"
+            }
+          ]
         }
       ],
       "reset": {
@@ -20290,7 +20299,24 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.07.model-ws-checkpoint": {
+      "budget_id": "M3.07.model-ws-checkpoint",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Новая отдельная задача по выбору пользователя. Одна предыдущая попытка библиотечной и серверной проверки остаётся в M3.07.r03; исходный HTTP-only provider не имел отдельной WS реализации.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T21:34:31.177807+00:00",
+          "status": "in_progress",
+          "scope": "Штатный WS transport для модели с checkpoint на уровне Session. Проверка явного rejection, очистки и повторного полного запроса на контролируемом provider."
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-03T21:28:00.870067+00:00"
+  "updated_at": "2026-12-03T21:34:31.177807+00:00"
 }
