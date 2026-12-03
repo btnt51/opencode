@@ -1316,7 +1316,7 @@ async fn session_route(
         )
         .await
         {
-            Ok(_) => reply(204, Value::Null),
+            Ok(result) => reply(200, result),
             Err(status) => failure(status, "Interrupt failed"),
         },
         ("POST", "prompt") => {
