@@ -1,0 +1,29 @@
+{
+  "story": "4-052",
+  "task": "M3.04.r04",
+  "accepted": true,
+  "attempt": 3,
+  "platform": "Linux ARM64",
+  "candidate": "9f28b9a9177865d09ce936481e619df3323b319d",
+  "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+  "build": "specs/evidence/rust-m3-unknown-interrupt/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-queued-reevaluation/reference.json",
+    "sha256": "5aa85c9802680d27de7863a92bbb8bbcff9f503399658e3328b6fe2f6531a964"
+  },
+  "review": "FQ-R01–03: r3 review CLEAR. Обычный input wake выбирает Q1 отдельно; при held Q1 сохранены Q2/Q3. Отмена Q2 оставляет Q3, второй запрос упорядочен User Q1/answer Q1/User Q3 и исходный отменённый ввод не доставлен. Новый и три retained case прошли. Исторический M2F fixture выводит ResourceWarning, сохранённый в логе.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-queued-reevaluation/052-r3-public.log.gz",
+      "sha256": "fb8d841e42de86514ddb023ecfb8a70dab914d565b0aa9127faa251f75bdb73a"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-reevaluation/052-r1-retained.log.gz",
+      "sha256": "af22cf92e98957402c7e7e3daab8a7cb8067f2a491291b7be5c99272ff4f9b29"
+    },
+    {
+      "path": "specs/evidence/rust-m3-queued-reevaluation/052-r1-cancel.log.gz",
+      "sha256": "e89ed33b80d0cbb5c74a65739b2d9b4b67f0b27ca64d3ed64dbc4d0af6bf8732"
+    }
+  ]
+}

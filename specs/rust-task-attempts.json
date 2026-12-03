@@ -19763,12 +19763,19 @@
     "M3.04.r03": {
       "budget_id": "M3.04.r03",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G оставила полный V2 compaction/move открытым; прежние общие коррекции невозможно отнести к этому результату. M0.44.r07 — Original. 4-040 исключала control ordering.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T09:48:54.735240+00:00",
+          "status": "in_progress",
+          "scope": "Сверить и проверить приоритет steered compaction до первого move, не выдавая standalone helper за штатное исполнение controls."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:40:05.335902+00:00",
         "from": "history_unreconciled",
@@ -19780,17 +19787,42 @@
     "M3.04.r04": {
       "budget_id": "M3.04.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G проверяла idle queued resume, но счётчик именно для FIFO одного item и reevaluation отсутствует; 4-040 отдельно покрывает steers.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T09:34:45.369511+00:00",
-          "status": "in_progress",
-          "scope": "Проверить выдачу ровно одного queued item на idle границе и повторную оценку очереди после него."
+          "status": "unsuccessful",
+          "scope": "Проверить выдачу ровно одного queued item на idle границе и повторную оценку очереди после него.",
+          "ended_at": "2026-12-03T09:41:14.127533+00:00",
+          "reason": "Test discovery в назначенной product worktree не нашёл selector. Тест был по ошибке записан в основной checkout; перенести только новое test method в рабочее дерево и убрать только ошибочную копию."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T09:41:14.127533+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T09:42:54.646921+00:00",
+          "reason": "Тест теперь обнаруживается. На первой границе публичный запрос содержит Q1, но selector фильтрует неверное имя или поля JSONL promotion; проверка first_promotion получила 0 событий."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-03T09:45:04.707923+00:00",
+          "status": "accepted",
+          "scope": "Использовать реальные queue execution events и history barrier вместо steer-only inbox.promoted; проверить обе held границы и отмену Q2.",
+          "ended_at": "2026-12-03T09:48:53.548562+00:00",
+          "check_result": "PASS",
+          "outcome": "Проверены singleton FIFO selection, held snapshots, cancel второго кандидата и новый выбор Q3. Четыре публичных сценария прошли, review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-queued-reevaluation/act.json",
+              "sha256": "081b638bcf46887349df3e9dc50451fac391ccea9a430164cdded5b1f2b8f0eb"
+            }
+          ]
         }
       ],
       "reset": {
@@ -20098,5 +20130,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T09:34:45.369511+00:00"
+  "updated_at": "2026-12-03T09:48:54.735240+00:00"
 }
