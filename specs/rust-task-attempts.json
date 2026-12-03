@@ -10798,16 +10798,24 @@
       "budget_id": "M3.07.r03",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
+      "active_attempt": null,
+      "state": "blocked-dependency",
       "accepted": false,
       "history_basis": "M3D квалифицировала one immediate full-context recovery после rejection в общей поставке; rust-m3d-status.md и closure не позволяют атрибутировать точное число циклов этой строке.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T08:26:48.048774+00:00",
-          "status": "in_progress",
-          "scope": "Проверить однократное восстановление полного контекста при отказе от сохранённой transport continuation; отличить от прочих типов отказа."
+          "status": "blocked-dependency",
+          "scope": "Проверить однократное восстановление полного контекста при отказе от сохранённой transport continuation; отличить от прочих типов отказа.",
+          "ended_at": "2026-12-03T08:30:08.254543+00:00",
+          "reason": "Реальный stateful WebSocket/checkpoint transport не подключён к Native::prepare; штатный HTTP adapter не создаёт предусмотренный сигнал. Библиотека проверена, требуется определить границы реализации transport adapter.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-full-context-retry/partial.json",
+              "sha256": "83fd30ab84d0325de4bafd6a2ece854dfa34b7f9cb5eaeac8514bd32881dd4d7"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10821,12 +10829,19 @@
     "M3.08.r02": {
       "budget_id": "M3.08.r02",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M3A подтвердила graceful shutdown/SIGKILL и claim preservation; индивидуального счёта для результата по обоим путям нет (rust-m3a-status.md). M3.08.r01 — отдельный release outcome.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T08:30:09.806685+00:00",
+          "status": "in_progress",
+          "scope": "Проверить сохранность durable claim как при штатном shutdown активного процесса, так и при смерти, по реальным receipts до reopen."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T08:13:05.658300+00:00",
         "from": "history_unreconciled",
@@ -10836,5 +10851,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T08:26:48.048774+00:00"
+  "updated_at": "2026-12-03T08:30:09.806685+00:00"
 }
