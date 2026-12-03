@@ -1,11 +1,20 @@
 import { Plugin } from "@opencode/plugin/effect"
 import { Effect } from "effect"
+import { appendFile } from "node:fs/promises"
 
 export default Plugin.define({
   id: "fixture.instance.beta.effect",
   effect: (ctx) =>
     Effect.gen(function* () {
       const activation = crypto.randomUUID()
+      const lifecycle = `${ctx.location.directory}/instance-lifecycle.jsonl`
+      yield* Effect.promise(() => appendFile(lifecycle, JSON.stringify({
+        kind: "setup",
+        activation,
+        profile: "effect",
+        key: "beta",
+        location: ctx.location.directory,
+      }) + "\n"))
       let counter = 0
       yield* ctx.session.hook("model.request", (event) =>
         Effect.sync(() => {
@@ -15,5 +24,12 @@ export default Plugin.define({
           event.headers["x-fixture-count"] = String(++counter)
         }),
       )
+      yield* Effect.addFinalizer(() => Effect.promise(() => appendFile(lifecycle, JSON.stringify({
+        kind: "release",
+        activation,
+        profile: "effect",
+        key: "beta",
+        location: ctx.location.directory,
+      }) + "\n")))
     }),
 })

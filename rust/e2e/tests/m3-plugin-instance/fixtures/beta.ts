@@ -5,6 +5,14 @@ export default Plugin.define({
   id: "fixture.instance.beta",
   async setup(ctx) {
     const activation = crypto.randomUUID()
+    const lifecycle = `${ctx.location.directory}/instance-lifecycle.jsonl`
+    await appendFile(lifecycle, JSON.stringify({
+      kind: "setup",
+      activation,
+      profile: "promise",
+      key: "beta",
+      location: ctx.location.directory,
+    }) + "\n")
     let counter = 0
     await ctx.session.hook("retry", async (event) => {
       await appendFile(`${ctx.location.directory}/instance-retry.jsonl`, JSON.stringify({
@@ -17,5 +25,14 @@ export default Plugin.define({
       }) + "\n")
       event.decision = { retry: true, delay: 0 }
     })
+    return async () => {
+      await appendFile(lifecycle, JSON.stringify({
+        kind: "release",
+        activation,
+        profile: "promise",
+        key: "beta",
+        location: ctx.location.directory,
+      }) + "\n")
+    }
   },
 })
