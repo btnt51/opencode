@@ -19405,17 +19405,50 @@
     "M3.06.r04": {
       "budget_id": "M3.06.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G04 explicitly covered one allowance reset per batch and M3B02 retained the same outcome. Earlier shared M2G/M3B steering, limit and transaction corrections do not establish an attributable cycle count. See rust-m2g-implementation-brief.md / rust-m2g-status.md and rust-m3b-implementation-brief.md / rust-m3b-status.md.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T07:04:53.815436+00:00",
-          "status": "in_progress",
-          "scope": "Проверить единичный сброс allowance для пакета steers на принятой версии и сверить границы с эталоном."
+          "status": "unsuccessful",
+          "scope": "Проверить единичный сброс allowance для пакета steers на принятой версии и сверить границы с эталоном.",
+          "ended_at": "2026-12-03T07:10:35.323132+00:00",
+          "reason": "Combined test выбрал начальное promotion с itemIDs=[root], afterStep=0 вместо следующей границы afterStep=1. Два базовых сценария и регрессия V2 прошли."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T07:10:35.323132+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T07:12:30.181969+00:00",
+          "reason": "Публичный fixture последовательно потребляет события. Поиск второго promotion уже прошёл первый tool.completed, последующий поиск этого события завершился timeout. Step 2/3 и успешное завершение наблюдались."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-03T07:13:08.883320+00:00",
+          "status": "unsuccessful",
+          "scope": "Исправить порядок чтения публичных событий в combined test и независимо проверить обе пары echo в истории, BA-R01–03 прежние.",
+          "ended_at": "2026-12-03T07:14:51.935022+00:00",
+          "reason": "Combined case достиг независимой проверки history; в тестовом обходе уже извлечённого вызова второй раз искался ключ tool_calls (KeyError). Public promotion, три requests, terminal и оба счётчика прошли."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-03T07:14:51.935022+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T07:16:23.800320+00:00",
+          "check_result": "PASS",
+          "outcome": "Два steers образовали один пакет, после которого разрешён один новый allowance. Три logical Steps, три Attempts, две пары echo и пустой inbox. Пройдены четыре публичных теста и ревью.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-batch-allowance/act.json",
+              "sha256": "529772707414e662212dfb9a34ae6c7995fecd7441370f8244856d4e76cccb41"
+            }
+          ]
         }
       ],
       "reset": {
@@ -19428,12 +19461,19 @@
     "M3.10.r01": {
       "budget_id": "M3.10.r01",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G/M2H and M3C interruption and cleanup qualified and corrected the local owner chain across shared cases. rust-m2g-status.md, rust-m2h-status.md, rust-m3c-status.md do not distinguish every historical correction cycle of that specific result.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T07:16:24.121155+00:00",
+          "status": "in_progress",
+          "scope": "Проверить прерывание активной локальной цепочки владельца только у именованной Session."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:04:53.631076+00:00",
         "from": "history_unreconciled",
@@ -19474,5 +19514,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:04:53.815436+00:00"
+  "updated_at": "2026-12-03T07:16:24.121155+00:00"
 }

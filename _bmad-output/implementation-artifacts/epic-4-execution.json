@@ -235,18 +235,20 @@
       "legacy_task_id": "M3.06.r04",
       "title": "Batch of steers сбрасывает allowance единожды.",
       "dependencies": "M3.06.r03",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.06.r04",
-      "attempts_used": 1
+      "attempts_used": 4,
+      "qualification": "specs/evidence/rust-m3-batch-allowance/act.json",
+      "candidate": "e026c5c6dcd0bbe1d8f08022fc638425e7b977bb"
     },
     {
       "id": "4-017",
       "legacy_task_id": "M3.10.r01",
       "title": "Interrupt active local ownership chain.",
       "dependencies": "M3.05",
-      "status": "ready",
+      "status": "in-progress",
       "budget_id": "M3.10.r01",
-      "attempts_used": 0
+      "attempts_used": 1
     },
     {
       "id": "4-018",
@@ -695,7 +697,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 28,
+  "accepted": 29,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -752,6 +754,16 @@
         "4-024"
       ],
       "profile": "Linux ARM64. First admission of pending and delivered User and Synthetic inputs, Session/type conflicts, durable identity after reopen and V2 cancellation reuse."
+    },
+    "M3.06": {
+      "status": "accepted",
+      "stories": [
+        "4-003",
+        "4-010",
+        "4-011",
+        "4-016"
+      ],
+      "profile": "Linux ARM64. Step and Attempt counting, single input promotion and configured allowance for a complete steer batch."
     }
   },
   "blocking_conditions": {
