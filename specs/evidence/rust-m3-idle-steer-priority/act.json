@@ -1,0 +1,25 @@
+{
+  "story": "4-050",
+  "task": "M3.04.r02",
+  "accepted": true,
+  "attempt": 3,
+  "platform": "Linux ARM64",
+  "candidate": "1234bce2913318337488acefff4483bac6fa372a",
+  "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+  "build": "specs/evidence/rust-m3-unknown-interrupt/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-idle-steer-priority/reference.json",
+    "sha256": "cf545df418385f121b770d3130a2faa565e4498d927c2002f13cbc3e1718ef16"
+  },
+  "review": "IP-R01–03: r3 review CLEAR. Обычный scope=input выбрал два steers, хотя Q был принят раньше. Во время первого запроса Q в очереди; точный provider context и public history содержат только S1/S2 в admission order.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-idle-steer-priority/050-r3-public.log.gz",
+      "sha256": "ef6666c2d918929b56dd182e32443fa8434ba7f3db0e20495420630bb309954f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-idle-steer-priority/050-r1-retained.log.gz",
+      "sha256": "9146dffb78ce138c632af12b7022a60015bae6948988866fcfc552b0d3f2bae3"
+    }
+  ]
+}

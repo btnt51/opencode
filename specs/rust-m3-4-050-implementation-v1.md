@@ -1,0 +1,3 @@
+# 4-050 v1. Приоритет steers в idle Session
+
+IP-R01–03. Одновременно pending более ранней queue Q и steers S1/S2. При обычном input-eligible wake, допускающем оба режима, первым выбирается steer batch [S1,S2]. В provider context оба элемента в порядке admission, Q не доставлен пока этот запрос удержан. Исходные ID/текст сохраняются, steers видны однократно. Эталон M0.44.r07 SO-IDLE, Original SessionInbox.promote. Retained M2G case с scope steer проверяет batch, но не полноценный выбор из двух допустимых типов. Не переносить сюда FIFO cardinality/следующую границу, move, compaction. При дефекте реальные production paths agent.rs::initial_batch, agent/execution.rs.
