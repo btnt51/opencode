@@ -1,0 +1,74 @@
+{
+  "original": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "source": "packages/core/test/session-runner.test.ts",
+  "source_sha256": "72c7886d36bdadf0f45121888a8437567e2adf4a36f40ec0175136b62ffa4762",
+  "candidate": "627ce44eea4558127c26732dffe5642e01a28df3",
+  "native_bindings": [
+    {
+      "path": "rust/cli/src/session_storage.rs",
+      "sha256": "75adc723036cf4fdd4545771eb6eb71d8570cee2c4dd7784109e86d56ea2d95b",
+      "lookup": [
+        {
+          "SELECT history FROM sessions WHERE id=?": [
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "path": "rust/cli/src/agent.rs",
+      "sha256": "c33339bc06064150ce564b2bb14f3178f8d99ec6b8e6ac59405ffeff2444ef5d",
+      "lookup": [
+        {
+          "let mut messages = raw_messages(db, session)?": [
+            602,
+            683,
+            697
+          ]
+        },
+        {
+          "let messages = provider_messages(&db.lock().unwrap(), s, false)?": [
+            1156
+          ]
+        }
+      ]
+    },
+    {
+      "path": "rust/cli/src/agent/logical.rs",
+      "sha256": "c7bb14bc5b1916784a02cbf4210a73b1807d8c1db7d86467bc0b58c220233561",
+      "lookup": [
+        {
+          "super::provider_messages(&self.db.lock().unwrap(), &self.session, true)?": [
+            751
+          ]
+        },
+        {
+          "commit_span": [
+            2,
+            1174
+          ]
+        },
+        {
+          "run_step": [
+            1164
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "specs/rust-m0r3-history-reload-qualification.json",
+      "sha256": "d22ab1c4dba504a49b8a99d8e0e638cd96e23d676ca492024c996e92c21bea99"
+    },
+    {
+      "path": "specs/evidence/rust-m3-batch-allowance/act.json",
+      "sha256": "529772707414e662212dfb9a34ae6c7995fecd7441370f8244856d4e76cccb41"
+    },
+    {
+      "path": "specs/evidence/rust-m3-safe-steering/act.json",
+      "sha256": "2cbf5f14d2d321ffcfdef6970227c03dc2f67ec023ff8aec2229e1f46784f63a"
+    }
+  ],
+  "scope": "Native: обе ветви при подготовке следующего запроса читают persisted sessions.history. Runtime: настоящие provider contexts и публичная история показывают новый ввод и сохранённые результаты. Source bindings устанавливают механизм чтения."
+}
