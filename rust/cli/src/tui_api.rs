@@ -1135,6 +1135,12 @@ async fn session_route(
     };
     let (sid, action) = trimmed.split_once('/').unwrap_or((trimmed, ""));
     let Some(session) = api.session(sid) else {
+        if method == "POST" && action == "interrupt" {
+            return reply(
+                404,
+                json!({"_tag":"SessionNotFoundError","sessionID":sid,"message":format!("Session not found: {sid}")}),
+            );
+        }
         return failure(404, "Unknown session");
     };
     if method == "PATCH" {
