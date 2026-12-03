@@ -1,7 +1,7 @@
 {
   "epic": 4,
   "platform": "linux-arm64",
-  "status": "blocked",
+  "status": "in-progress",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
   "stories": [
     {
@@ -581,12 +581,16 @@
       "id": "4-051",
       "legacy_task_id": "M3.04.r03",
       "title": "Compaction priority до move.",
-      "dependencies": "M3.04.r01",
+      "dependencies": "M3.04.r01,M3.17.r01,M3.17.r02",
       "status": "blocked-dependency",
       "budget_id": "M3.04.r03",
       "attempts_used": 1,
-      "blocking_condition": "Нет native durable compaction/move admission и dispatcher. Для runtime 4-051 нужен move, а 4-060 зависит от группы M3.04, включая 4-051. Compaction handler 4-065 зависит от M3.15. Требуется устранение цикла в плане.",
-      "partial_evidence": "specs/evidence/rust-m3-control-order/partial.json"
+      "blocking_condition": "Приёмка требует штатного выбора и завершения обоих типов control. Ожидаются M3.04.control-admission, 4-060 и 4-065.",
+      "partial_evidence": "specs/evidence/rust-m3-control-order/partial.json",
+      "baseline_dependencies": "M3.04.r01",
+      "depends_on_followup": [
+        "M3.04.control-admission"
+      ]
     },
     {
       "id": "4-052",
@@ -668,8 +672,12 @@
       "id": "4-060",
       "legacy_task_id": "M3.17.r01",
       "title": "Move control conflict/cancel/result.",
-      "dependencies": "M3.01–04",
-      "status": "planned"
+      "dependencies": "M3.01–03,M3.04.r01,M3.04.r02,M3.04.r04",
+      "status": "planned",
+      "baseline_dependencies": "M3.01–04",
+      "depends_on_followup": [
+        "M3.04.control-admission"
+      ]
     },
     {
       "id": "4-061",
@@ -712,7 +720,10 @@
       "legacy_task_id": "M3.17.r02",
       "title": "Compaction control conflict/cancel/result.",
       "dependencies": "M3.15",
-      "status": "planned"
+      "status": "planned",
+      "depends_on_followup": [
+        "M3.04.control-admission"
+      ]
     },
     {
       "id": "4-066",
@@ -874,12 +885,6 @@
       "4-018": "M3.11.location-host",
       "4-042": "M3.07.model-ws-checkpoint"
     },
-    "control_dependency_cycle": [
-      "4-051",
-      "4-060",
-      "M3.04",
-      "4-051"
-    ],
     "direct_blocked_stories": [
       "4-013",
       "4-018",
@@ -912,14 +917,15 @@
   "followup_tasks": {
     "M3.11.location-host": {
       "title": "Несколько заранее заданных Location в одном Rust-сервере",
-      "status": "planned",
+      "status": "in-progress",
       "spec": "specs/rust-m3-location-host-task.md",
       "blocks": [
         "4-018"
       ],
       "attempt_limit": 14,
       "scope": "separate-task",
-      "decision_date": "2026-12-03"
+      "decision_date": "2026-12-03",
+      "attempts_used": 3
     },
     "M3.07.model-ws-checkpoint": {
       "title": "WebSocket-транспорт модели с контрольными точками",
@@ -931,6 +937,23 @@
       "attempt_limit": 14,
       "scope": "separate-task",
       "decision_date": "2026-12-03"
+    },
+    "M3.04.control-admission": {
+      "title": "Приём и выбор durable Session controls",
+      "status": "planned",
+      "spec": "specs/rust-m3-control-admission-task.md",
+      "blocks": [
+        "4-051",
+        "4-060",
+        "4-065"
+      ],
+      "dependencies": [
+        "M3.04.r01",
+        "M3.04.r02",
+        "M3.04.r04"
+      ],
+      "attempt_limit": 14,
+      "scope": "separate-task"
     }
   }
 }
