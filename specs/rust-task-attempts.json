@@ -10862,17 +10862,50 @@
     "M3.08.r03": {
       "budget_id": "M3.08.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3A отдельно наблюдала отказ конкурирующему opener DB_BUSY, но aggregate milestones не сохранили числа отдельных циклов live takeover (rust-m3a-status.md, rust-m3a-implementation-brief.md).",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T08:41:43.729953+00:00",
-          "status": "in_progress",
-          "scope": "Проверить отказ второму живому владельцу одного временного профиля без перехвата активной работы."
+          "status": "unsuccessful",
+          "scope": "Проверить отказ второму живому владельцу одного временного профиля без перехвата активной работы.",
+          "ended_at": "2026-12-03T08:53:38.241411+00:00",
+          "reason": "Активный сценарий ошибочно воспользовался HTTP helper интерфейсом для JSONL Agent: command возвращает JSON frame, а не tuple; KeyError 1 до startup сверки. Старый idle selector проходит."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T08:53:38.241411+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T08:57:19.800770+00:00",
+          "reason": "Active сценарий проходит за 7.963с, но review выявило потерю прежней проверки отказа второму opener ещё до создания Session. Сохранить idle и active фазы на одном профиле."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-03T08:57:19.800770+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T09:01:17.716557+00:00",
+          "reason": "Обе managed фазы в целевом тесте прошли. Дополнительная проверка штатного M2A профиля не загрузилась: координатор указал неверный unittest класс существующего selector. Исправить только команду запуска."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-03T09:01:40.136199+00:00",
+          "status": "accepted",
+          "scope": "Использовать существующий M2ALifecycleTests.test_exclusive_database_ownership_rejects_second_process; повторить его с прошедшими managed idle/active фазами.",
+          "ended_at": "2026-12-03T09:03:19.422494+00:00",
+          "check_result": "PASS",
+          "outcome": "DB_BUSY при обычном втором opener, как до создания Session, так и при действительном running root. Исходная Session завершилась с одним запросом. Два теста и review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-live-owner/act.json",
+              "sha256": "b520503e6ee7f45fd6d3c4a6b30758175657e67abc65310d27728f04a36c89f5"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10882,7 +10915,31 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.09.r01": {
+      "budget_id": "M3.09.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "M3A startup discovery действительных claimed root уже квалифицировалась в общей recovery suite. Число относимых конкретно к startup discovery циклов не установлено (rust-m3a-status.md).",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T09:03:20.986566+00:00",
+          "status": "in_progress",
+          "scope": "Проверить startup discovery claimed top-level Sessions и исключение unclaimed/idle работы без запроса."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-03T09:03:20.277907+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-03T08:41:43.729953+00:00"
+  "updated_at": "2026-12-03T09:03:20.986566+00:00"
 }
