@@ -19988,16 +19988,25 @@
       "budget_id": "M3.09.r02",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3A recovery suite подтверждала ten durable attempts, exhaustion/reset в агрегате. Число старых циклов конкретного per-execution resume limit не установлено (rust-m3a-status.md, rust-m3a-implementation-brief.md).",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T09:08:54.031761+00:00",
-          "status": "in_progress",
-          "scope": "Проверить сохранённый per-execution limit при повторных managed opens на штатном локальном synthetic provider."
+          "status": "accepted",
+          "scope": "Проверить сохранённый per-execution limit при повторных managed opens на штатном локальном synthetic provider.",
+          "ended_at": "2026-12-03T09:12:37.011454+00:00",
+          "check_result": "PASS",
+          "outcome": "Три PASS с реальными restart подтверждают default10/custom1 и reset per execution. Review CLEAR; scope отличен от migration budget.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-recovery-limit/act.json",
+              "sha256": "09143a911abd10c801cf381f5201144ac8622cc68e30b681b586de99e5ab6ca9"
+            }
+          ]
         }
       ],
       "reset": {
@@ -20007,7 +20016,31 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.09.r03": {
+      "budget_id": "M3.09.r03",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Широкая M3A квалификация покрывала terminal exhaustion и repeated effects. Индивидуальные коррекции для полного r03 не атрибутированы в rust-m3a-status.md и rust-m3a-implementation-brief.md.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T09:12:39.339961+00:00",
+          "status": "in_progress",
+          "scope": "Проверить terminal exhaustion и явно установить границы at-least-once для safe synthetic effects при прерывании до durable commit."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-03T09:12:38.266367+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-03T09:08:54.031761+00:00"
+  "updated_at": "2026-12-03T09:12:39.339961+00:00"
 }

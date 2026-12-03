@@ -1,0 +1,3 @@
+# 4-063 v1. Публичный сценарий per-execution recovery limit
+
+RA-R01–03. На временных профилях с локальным provider проверить последовательно сохранённые значения recovery.started.attempt при process death, custom limit1 и default10. Startup за пределом не добавляет provider request. После завершения первого root второй root той же Session восстанавливается с ordinal 1. Из rust/e2e использовать методы test_managed_attempt_limit_exhausts_without_extra_provider_request, test_default_ten_recovery_attempts_are_exhausted_only_on_eleven и test_completion_resets_recovery_attempts_for_next_busy_period класса test_m3a_recovery.RecoveryTests. Не подменять recovery ordinals логическими Step либо счётчиком работы над историей. Кандидат 627ce44eea. Новых тестов при PASS не требуется.
