@@ -10542,16 +10542,25 @@
       "budget_id": "M3.07.r01",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3.06, M3A/M3D: native continuation и recovery проверялись ранее. В git и реестре не установлено число циклов для отдельного reload projected history; старшие результаты общие.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T07:58:07.150986+00:00",
-          "status": "in_progress",
-          "scope": "Подтвердить reload projected history перед продолжением на текущей сборке с принятыми наблюдениями Original и адресными публичными сценариями."
+          "status": "accepted",
+          "scope": "Подтвердить reload projected history перед продолжением на текущей сборке с принятыми наблюдениями Original и адресными публичными сценариями.",
+          "ended_at": "2026-12-03T08:02:00.699859+00:00",
+          "check_result": "PASS",
+          "outcome": "Пять публичных тестов и независимый аудит source bindings подтвердили контекст и механизм reload persisted history перед обоими видами continuation.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-history-reload/act.json",
+              "sha256": "087065942e158c83cc81d8b97ba14407b4046dde3361f0bbb9fee7c5ecc51388"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10565,12 +10574,19 @@
     "M3.08.r01": {
       "budget_id": "M3.08.r01",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M3A проверяла release claim при completion, failure и interrupt вместе с restart и shutdown (rust-m3a-status.md). Индивидуальные коррекции этого case отдельно не атрибутированы.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T08:02:01.349230+00:00",
+          "status": "in_progress",
+          "scope": "Подтвердить release durable execution claim при завершении, ошибке и пользовательском interrupt. Использовать текущие receipts/restart observations."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:28:59.862035+00:00",
         "from": "history_unreconciled",
@@ -10713,5 +10729,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:58:07.150986+00:00"
+  "updated_at": "2026-12-03T08:02:01.349230+00:00"
 }
