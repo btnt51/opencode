@@ -1,0 +1,3 @@
+# 4-029 / M3.10.r02 v1. Прерывание известной idle Session
+
+IN-R01. POST /api/session/{sid}/interrupt без resume возвращает HTTP 200 и {"interrupted":false} для существующей Session без локального исполнения. IN-R02. Сохраняются inbox и messages, новых execution/terminal событий и запросов провайдера нет. IN-R03. После штатного reopen без execution claim сохранённый pending input не приводит к владению Session. Эталон 2.3.2 — Core SessionExecution и SessionRunCoordinator; принятое наблюдение UI-IDLE в M0.45.r06. 4-017 уже обеспечивает boolean на V2. Применить имеющиеся native cases и прямой V2 case. При доказанном дефекте write paths tui_api.rs, agent/execution.rs, session_execution.rs; активная и неизвестная Session — отдельные результаты.

@@ -1,0 +1,5 @@
+# 4-029 / M3.10.r02 v1. Публичный сценарий
+
+IN-R01–03. Проверить 200 и ровно {"interrupted":false} при V2 POST /api/session/{sid}/interrupt без resume для известной Session сначала сразу после создания, затем с User input queue/resume:false, затем после штатного reopen с тем же профилем. Проверить отсутствие новых execution/terminal событий по public log/events, отсутствие provider requests, тот же inbox/messages и пустой active. Использовать публичный session.awaitIdle как барьер; короткая задержка отдельно не доказывает no-op. Не отправлять resume, не эмулировать распределённого owner. Существующий native regression: test_m3c_execution.M3CExecutionTests.test_wake_schema_unknown_sessions_and_forced_empty_history.
+
+Рабочее дерево /home/btnt51/ai/opencode/rust/target/continuation-worktree, один новый тест в rust/e2e/tests/m3-idle-interrupt/. Сначала план и matching unit-tests skill. Публичные fixtures rust/e2e/test_tui_mvp.py (App/Provider), test_m3b_retry.Client, tests/m3-pending-update/test_pending_update.py (durable public log). Только временный профиль, локальный provider и tools none. Не читать production/БД; запуски проводит координатор.

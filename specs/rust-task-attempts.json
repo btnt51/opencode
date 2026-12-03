@@ -19600,17 +19600,42 @@
     "M3.10.r02": {
       "budget_id": "M3.10.r02",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2/M3 coordinator ранее проверял interrupt, M3.10.r01 отдельно покрывает только active; количество прежних циклов для idle/unowned не установлено.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T07:38:19.835897+00:00",
-          "status": "in_progress",
-          "scope": "Проверить что interrupt известной idle либо локально не исполняемой Session возвращает false без побочного эффекта."
+          "status": "unsuccessful",
+          "scope": "Проверить что interrupt известной idle либо локально не исполняемой Session возвращает false без побочного эффекта.",
+          "ended_at": "2026-12-03T07:43:45.205583+00:00",
+          "reason": "Тест при импорте вычислил rust/test_tui_mvp.py вместо rust/e2e/test_tui_mvp.py. Оба независимых native сценария прошли. Исправить relative fixture discovery."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T07:43:45.205583+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T07:45:43.879503+00:00",
+          "reason": "Тест прошёл за 22.038с, но независимое review выявило отсутствие явного active == {}, исходного pending receipt и сравнения pre/post reopen. Per-phase no-op не доказывает сохранность при reopen."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-03T07:45:43.879503+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T07:49:51.346324+00:00",
+          "check_result": "PASS",
+          "outcome": "HTTP 200 {interrupted:false} у известной idle Session до enqueue, с pending и после reopen. Нет новых событий/запросов, исходный User сохранён. 3 e2e, review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-idle-interrupt/act.json",
+              "sha256": "82257d7d4a87d56451956b094f4822db38b1f30c792d85a0e2f19ad3496f0104"
+            }
+          ]
         }
       ],
       "reset": {
@@ -19624,12 +19649,19 @@
     "M3.10.r03": {
       "budget_id": "M3.10.r03",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "Существующие HTTP Session routes и квалификация M3.10.r01 разделяют not-found и active; история исправлений именно unknown Session interrupt не установлена.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T07:49:51.932220+00:00",
+          "status": "in_progress",
+          "scope": "Проверить ошибку публичного прерывания неизвестной Session, включая форму Protocol и отсутствие исполнения."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:28:59.862035+00:00",
         "from": "history_unreconciled",
@@ -19637,7 +19669,58 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.04.r02": {
+      "budget_id": "M3.04.r02",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "M2G native initial steer batch и idle wake проверялись ранее. Это не число индивидуальных циклов idle priority. 4-040 имеет отдельный бюджет для active safe boundary.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-03T07:40:05.335902+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.04.r03": {
+      "budget_id": "M3.04.r03",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "M2G оставила полный V2 compaction/move открытым; прежние общие коррекции невозможно отнести к этому результату. M0.44.r07 — Original. 4-040 исключала control ordering.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-03T07:40:05.335902+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.04.r04": {
+      "budget_id": "M3.04.r04",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "M2G проверяла idle queued resume, но счётчик именно для FIFO одного item и reevaluation отсутствует; 4-040 отдельно покрывает steers.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-03T07:40:05.335902+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-03T07:38:19.835897+00:00"
+  "updated_at": "2026-12-03T07:49:51.932220+00:00"
 }
