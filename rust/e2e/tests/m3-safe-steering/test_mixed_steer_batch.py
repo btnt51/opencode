@@ -174,18 +174,26 @@ class MixedSteerBatchTests(unittest.TestCase):
         self.assertEqual(len(provider.requests), 2)
 
         second_gate.release()
-        client2.terminal(session_id, "R", timeout=15)
+        terminal = client2.terminal(session_id, "R", timeout=15)
+        self.assertEqual(terminal.get("status"), "completed")
         status, visible = v2_call(
             client2.url, "GET", f"/api/session/{session_id}/message?limit=100&order=asc",
         )
         self.assertEqual(status, 200)
-        for item_id in ("U1", "S", "U2"):
+        expected = {
+            "U1": ("user", "first user steer", metadata_u1),
+            "S": ("synthetic", "synthetic steer", metadata_s),
+            "U2": ("user", "last user steer", metadata_u2),
+        }
+        for item_id, (message_type, text, metadata) in expected.items():
             matching = [message for message in visible["data"] if message.get("id") == item_id]
             self.assertEqual(len(matching), 1)
+            self.assertEqual(matching[0].get("type"), message_type)
+            self.assertEqual(matching[0].get("text"), text)
+            self.assertEqual(matching[0].get("metadata"), metadata)
         synthetic_message = next(message for message in visible["data"] if message.get("id") == "S")
         self.assertEqual(synthetic_message.get("type"), "synthetic")
         self.assertEqual(synthetic_message.get("description"), "mixed synthetic description")
-        self.assertEqual(synthetic_message.get("metadata"), metadata_s)
         status, inbox = v2_call(client2.url, "GET", f"/api/session/{session_id}/inbox")
         self.assertEqual(status, 200)
         self.assertEqual(inbox["data"], [])
