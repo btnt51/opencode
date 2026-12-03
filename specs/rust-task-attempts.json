@@ -10469,16 +10469,18 @@
       "budget_id": "M3.11.r01",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
+      "active_attempt": null,
+      "state": "blocked-dependency",
       "accepted": false,
       "history_basis": "Session/instance and plugin selection had shared prior qualification cycles for local tool, model and permission contexts in native M2/M3 and NI; lineage cannot attribute an exact previous cycle count to the new combined Location scope. rust-m2h-implementation-brief.md, rust-m3c-status.md, rust-native-instructions-status.md.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T07:23:34.545686+00:00",
-          "status": "in_progress",
-          "scope": "Проверить реальную привязку runner/model/tool/permission к Location в рамках M3.11.r01."
+          "status": "blocked-dependency",
+          "scope": "Проверить реальную привязку runner/model/tool/permission к Location в рамках M3.11.r01.",
+          "ended_at": "2026-12-03T07:25:46.880309+00:00",
+          "reason": "Один сервер обслуживает один каталог и один model/tool/permission profile. 4-009 требует сохранить DIRECTORY_MISMATCH. Для проверки двух Location в одном процессе ожидается выбор границ нового режима сервера: внутри 4-018 либо отдельной поставкой."
         }
       ],
       "reset": {
@@ -10491,19 +10493,94 @@
     "M3.04.r01": {
       "budget_id": "M3.04.r01",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G native steering commit 6444d90e8b and specs/rust-m2g-status.md qualified mixed batch promotion and other work. Prior correction cycles for safe-boundary ordering are not separately attributable. M0.44.r07 concerned Original only. Exact historical count remains unknown.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T07:25:47.944423+00:00",
+          "status": "in_progress",
+          "scope": "Проверить safe-boundary ordering для обычных steers, порядок относительно сохранения результата текущего шага и queued сообщений."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:04:53.631076+00:00",
         "from": "history_unreconciled",
         "to": 0,
         "authority": "Подтверждаю сброс и на все след задачи которым требуется"
       }
+    },
+    "M3.07.r01": {
+      "budget_id": "M3.07.r01",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "M3.06, M3A/M3D: native continuation и recovery проверялись ранее. В git и реестре не установлено число циклов для отдельного reload projected history; старшие результаты общие.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-03T07:28:59.862035+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.08.r01": {
+      "budget_id": "M3.08.r01",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "M3A проверяла release claim при completion, failure и interrupt вместе с restart и shutdown (rust-m3a-status.md). Индивидуальные коррекции этого case отдельно не атрибутированы.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-03T07:28:59.862035+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.10.r02": {
+      "budget_id": "M3.10.r02",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "M2/M3 coordinator ранее проверял interrupt, M3.10.r01 отдельно покрывает только active; количество прежних циклов для idle/unowned не установлено.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-03T07:28:59.862035+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.10.r03": {
+      "budget_id": "M3.10.r03",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "Существующие HTTP Session routes и квалификация M3.10.r01 разделяют not-found и active; история исправлений именно unknown Session interrupt не установлена.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-03T07:28:59.862035+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-03T07:23:34.545686+00:00"
+  "updated_at": "2026-12-03T07:28:59.862035+00:00"
 }
