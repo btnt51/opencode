@@ -298,6 +298,56 @@ class SteeringTests(unittest.TestCase):
     def tearDown(self):
         self.agent.close()
 
+    def test_idle_input_wake_selects_steer_batch_before_older_queue(self):
+        a = self.agent
+        a.result("session.create", sessionID="s")
+        a.result("session.enqueue", sessionID="s", itemID="q", text="queued")
+        a.result("session.prompt", sessionID="s", itemID="s1", text="first steer", resume=False)
+        a.result("session.prompt", sessionID="s", itemID="s2", text="second steer", resume=False)
+        self.assertEqual(
+            a.result("session.inbox.list", sessionID="s"),
+            [
+                {"itemID": "q", "text": "queued", "delivery": "queue"},
+                {"itemID": "s1", "text": "first steer", "delivery": "steer"},
+                {"itemID": "s2", "text": "second steer", "delivery": "steer"},
+            ],
+        )
+        with self.assertRaises(queue.Empty):
+            a.provider.requests.get_nowait()
+
+        a.result("session.wake", sessionID="s", scope="input")
+        start = a.event("execution.started", match=lambda event: event.get("itemID") == "s1")
+        promoted = a.event(
+            "inbox.promoted",
+            match=lambda event: event.get("itemID") == "s1" and event.get("afterStep") == 0,
+        )
+        self.assertEqual(promoted["periodID"], start["periodID"])
+        self.assertEqual(promoted["itemID"], "s1")
+        self.assertEqual(promoted["itemIDs"], ["s1", "s2"])
+        self.assertEqual(promoted["afterStep"], 0)
+
+        first_request = a.provider.requests.get(timeout=10)
+        delivered = [message["content"] for message in first_request["messages"] if message["role"] == "user"]
+        self.assertEqual(delivered.count("first steer"), 1)
+        self.assertEqual(delivered.count("second steer"), 1)
+        self.assertNotIn("queued", delivered)
+
+        history = a.result("session.history", sessionID="s")
+        visible = [message for message in history["messages"] if message["role"] == "user"]
+        self.assertEqual(
+            [(message["itemID"], message["content"]) for message in visible],
+            [("s1", "first steer"), ("s2", "second steer")],
+        )
+        self.assertEqual(
+            a.result("session.inbox.list", sessionID="s"),
+            [{"itemID": "q", "text": "queued", "delivery": "queue"}],
+        )
+
+        a.provider.reply("done")
+        a.provider.reply("queue cleanup")
+        a.event("execution.completed", match=lambda event: event.get("periodID") == start["periodID"])
+        a.event("execution.period.settled", match=lambda event: event.get("periodID") == start["periodID"])
+
     def test_idle_steers_batch_before_queues_and_promote_event_precedes_request(self):
         a = self.agent
         a.result("session.create", sessionID="s")
