@@ -1,0 +1,15 @@
+# 4-031 / M3.11.r02 v1.0
+
+Обычный native HTTP serve в /home/btnt51/ai/opencode/rust/target/continuation-worktree; один сервер с manifest A/B на каждый из двух профилей (promise, effect). Один и тот же абсолютный путь к локальному alpha plugin используется в обоих каталогах. Beta — другой фиксированный module path в A.
+
+PI-R01/02. Запустить последовательно A1/alpha, B1/alpha, A1/alpha, A2/alpha, A3/beta, A1/alpha. Перед последним prompt повторно создать A1 с beta. Ожидаемые счётчики активации 1,1,2,3,1,4. A1 и A2 используют один setup, B1 и A3 — собственные. После каждого prompt проверять session.awaitIdle, session.history, completed execution, точную квитанцию, request/session/item IDs согласно штатной форме ответа.
+
+PI-R03/04. Только Session create/prompt через POST /experimental/m2/command одного сервера с Bearer token 32–128 допустимых символов. Существующий default/override работает. Выход за рамки задачи — move, dispose, сохранение счётчиков при restart, выбор workspace/host. Для сохранения совместимости дополнительно выполнить test_m1c_bridge.BridgeM1CTest.test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state и test_m3d_recovery.M3DRecoveryTests.test_promise_cli_default_and_effect_session_override_dispatch_public_retry_hooks.
+
+Test plan first; только новый rust/e2e/tests/m3-plugin-instance/test_instance_selection.py и fixtures/ под ним. Применимые операции существующих публичных Rust e2e доступны для reuse, в том числе m3-location-host helper. Coordinator runs checks. Env OPENCODE_RUST_BIN, OPENCODE_BRIDGE_HOST, OPENCODE_BUN, OPENCODE_TEST_PLUGIN_ROOT and OPENCODE_TEST_EFFECT_ROOT.
+
+Serve: --db "$PROFILE/state.sqlite" --directory "$A" --locations-config "$PROFILE/locations.json" --base-url "$PROVIDER_URL" --model fixture --bun "$OPENCODE_BUN" --host "$OPENCODE_BRIDGE_HOST" --port 0 --step-accounting logical --max-steps 1 --tool-policy none. Manifest {"version":1,"locations":[{"directory":A},{"directory":B}]}. Create body {"id":"create-A1","op":"session.create","sessionID":"A1","location":{"directory":"/abs/A"},"plugins":{"mode":"promise","paths":["/abs/fixtures/alpha.ts"]}}.
+
+Инертный fixture Promise использует Plugin.define из @opencode/plugin, async setup(ctx), await ctx.session.hook("model.request", callback). Effect использует Plugin из @opencode/plugin/effect, Effect из effect; effect(ctx) возвращает Effect.gen, регистрация через yield*, callback возвращает Effect.sync. Setup каждой активации создаёт opaque ID и отдельный counter. В callback поместить в event.headers поля x-fixture-location=ctx.location.directory, x-fixture-key=alpha или beta, x-fixture-instance=activation и x-fixture-count=String(++counter). Локальный provider принимает эти headers и возвращает точную квитанцию как assistant text в правильном SSE: delta с finish_reason null, отдельный terminal stop, затем [DONE]. Без внешней сети, shell или инструментов.
+
+Новый selector InstanceSelectionTests.test_normal_sessions_select_and_reuse_location_scoped_plugin_instances. Запуск из rust/: python3 -m unittest discover -s e2e/tests/m3-plugin-instance -p test_instance_selection.py -v.
