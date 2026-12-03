@@ -582,9 +582,11 @@
       "legacy_task_id": "M3.04.r03",
       "title": "Compaction priority до move.",
       "dependencies": "M3.04.r01",
-      "status": "in-progress",
+      "status": "blocked-dependency",
       "budget_id": "M3.04.r03",
-      "attempts_used": 1
+      "attempts_used": 1,
+      "blocking_condition": "Нет native durable compaction/move admission и dispatcher. Для runtime 4-051 нужен move, а 4-060 зависит от группы M3.04, включая 4-051. Compaction handler 4-065 зависит от M3.15. Требуется устранение цикла в плане.",
+      "partial_evidence": "specs/evidence/rust-m3-control-order/partial.json"
     },
     {
       "id": "4-052",
@@ -674,9 +676,9 @@
       "legacy_task_id": "M3.20.r03",
       "title": "Crash around claim acquisition/release.",
       "dependencies": "M3.08",
-      "status": "planned",
+      "status": "in-progress",
       "budget_id": "M3.20.r03",
-      "attempts_used": 0
+      "attempts_used": 1
     },
     {
       "id": "4-062",
@@ -869,7 +871,13 @@
     "followup_tasks": {
       "4-018": "M3.11.location-host",
       "4-042": "M3.07.model-ws-checkpoint"
-    }
+    },
+    "control_dependency_cycle": [
+      "4-051",
+      "4-060",
+      "M3.04",
+      "4-051"
+    ]
   },
   "attempt_reset_authorization": {
     "at": "2026-12-03T07:04:53.631076+00:00",

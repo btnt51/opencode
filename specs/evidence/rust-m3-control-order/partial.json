@@ -1,0 +1,27 @@
+{
+  "story": "4-051",
+  "task": "M3.04.r03",
+  "accepted": false,
+  "original": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "source": "packages/core/src/session/inbox.ts",
+  "source_sha256": "98adf0f19cb049450b2ce6af15cee0f3e13b268d379a77a0431addbe0d30e98e",
+  "original_evidence": {
+    "path": "specs/rust-m0r7-boundary-order-qualification.json",
+    "sha256": "90672c993b859b660091ee994547b9c6f352556c847990c96fa47a9d7efb2f7c",
+    "cases": [
+      "SO-COMP-before",
+      "SO-COMP-between",
+      "SO-COMP-after",
+      "SO-TOOLS",
+      "SO-MOVE-BARRIER"
+    ]
+  },
+  "native": "627ce44eea4558127c26732dffe5642e01a28df3",
+  "blocking_condition": "Нет native durable compaction/move admission и dispatcher. Для runtime 4-051 нужен move, а 4-060 зависит от группы M3.04, включая 4-051. Compaction handler 4-065 зависит от M3.15. Требуется устранение цикла в плане.",
+  "cycle": [
+    "4-051",
+    "4-060",
+    "M3.04",
+    "4-051"
+  ]
+}

@@ -1,0 +1,5 @@
+# 4-051 v1. Приоритет compaction до первого move
+
+CO-R01–04. После завершения активного model/tool span перед обычными steers может быть выбран первый настоящий control типа compaction. Если первый control — move, более позднюю compaction нельзя перенести через него. Два steers сохраняются в первоначальном порядке и попадают в обычный context после compaction. Эталон M0.44.r07 SO-COMP-before/between/after, SO-TOOLS и SO-MOVE-BARRIER.
+
+В native Session пока имеется публичная admission/доставка User и Synthetic, без настоящего durable move/compaction dispatcher. Подмена типом User, ручная вставка в SQLite или unit-only selector не подтверждают runtime. Полный move 4-060 зависит от завершённой группы M3.04, включающей 4-051; полная compaction 4-065 зависит от M3.15. Ожидание всей 4-060 без изменения графа создаёт цикл. Вариант разрешения — общий production-приём и выбор typed controls отдельно от исполнения; полная приёмка 4-051 только с настоящими обработчиками. Изменение плановой зависимости требует принятого решения.
