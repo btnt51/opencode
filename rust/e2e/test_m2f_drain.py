@@ -562,6 +562,74 @@ class DrainTests(unittest.TestCase):
             server.close()
 
 
+    def test_input_wake_delivers_one_queue_item_then_rechecks_cancelled_successor(self):
+        session = "input-wake-fifo"
+        self.create(session)
+        for item in ("q1", "q2", "q3"):
+            self.enqueue(session, item, "content-" + item)
+
+        release = threading.Event()
+        self.provider.respond("answer-q1", hold=release)
+        ok(self.agent.command("session.wake", sessionID=session, scope="input"), None)
+        first_request = self.provider.next_request()
+        first_users = [message["content"] for message in first_request["messages"] if message.get("role") == "user"]
+        self.assertEqual(first_users, ["content-q1"])
+
+        first_history = pending_items(self.agent, session)
+        self.assertEqual(first_history["lastExecution"]["itemID"], "q1")
+        self.assertEqual(first_history["lastExecution"]["status"], "running")
+        self.assertEqual([message["itemID"] for message in first_history["messages"]
+                          if message["role"] == "user"], ["q1"])
+        self.assertEqual([item["itemID"] for item in first_history["inbox"]], ["q2", "q3"])
+
+        first_records = list(self.agent.records)
+        q1_started = [record for record in first_records
+                      if record.get("event") == "execution.started" and record.get("sessionID") == session
+                      and record.get("itemID") == "q1"]
+        self.assertEqual(len(q1_started), 1)
+        q1_period = q1_started[0]["periodID"]
+
+        ok(self.agent.command("session.inbox.cancel", sessionID=session, itemID="q2"), None)
+        cancelled_history = pending_items(self.agent, session)
+        self.assertEqual([item["itemID"] for item in cancelled_history["inbox"]], ["q3"])
+
+        release_q3 = threading.Event()
+        self.provider.respond("answer-q3", hold=release_q3)
+        release.set()
+        second_request = self.provider.next_request()
+        second_context = [(message.get("role"), message.get("content"))
+                          for message in second_request["messages"]
+                          if message.get("role") in ("user", "assistant")]
+        self.assertEqual(second_context, [("user", "content-q1"), ("assistant", "answer-q1"),
+                                         ("user", "content-q3")])
+        self.assertNotIn("content-q2", [content for _, content in second_context])
+
+        second_history = pending_items(self.agent, session)
+        self.assertEqual(second_history["lastExecution"]["itemID"], "q3")
+        self.assertEqual(second_history["lastExecution"]["status"], "running")
+        self.assertEqual([message["itemID"] for message in second_history["messages"]
+                          if message["role"] == "user"], ["q1", "q3"])
+        self.assertEqual(second_history["inbox"], [])
+
+        second_records = list(self.agent.records)
+        q1_completed = [index for index, record in enumerate(second_records)
+                        if record.get("event") == "execution.completed" and record.get("sessionID") == session
+                        and record.get("itemID") == "q1" and record.get("periodID") == q1_period]
+        q3_started = [index for index, record in enumerate(second_records)
+                      if record.get("event") == "execution.started" and record.get("sessionID") == session
+                      and record.get("itemID") == "q3"]
+        self.assertEqual(len(q1_completed), 1)
+        self.assertEqual(len(q3_started), 1)
+        self.assertLess(q1_completed[0], q3_started[0])
+
+        release_q3.set()
+        ok(self.agent.command("session.awaitIdle", sessionID=session), None)
+        history = pending_items(self.agent, session)
+        self.assertEqual([message["itemID"] for message in history["messages"]
+                          if message["role"] == "user"], ["q1", "q3"])
+        self.assertEqual(history["inbox"], [])
+
+
 class HttpAgent:
     def __init__(self, db, directory, provider):
         self.proc = subprocess.Popen(
