@@ -10689,17 +10689,42 @@
     "M3.04.r02": {
       "budget_id": "M3.04.r02",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G native initial steer batch и idle wake проверялись ранее. Это не число индивидуальных циклов idle priority. 4-040 имеет отдельный бюджет для active safe boundary.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T09:23:37.905251+00:00",
-          "status": "in_progress",
-          "scope": "Проверить приоритет steers над pending queue в idle Session, порядок выбранного пакета и дальнейшую доступность очереди."
+          "status": "unsuccessful",
+          "scope": "Проверить приоритет steers над pending queue в idle Session, порядок выбранного пакета и дальнейшую доступность очереди.",
+          "ended_at": "2026-12-03T09:29:57.757571+00:00",
+          "reason": "Idle input-eligible selection/projection прошли, но cleanup не обслужил возможную доставку Q после завершения S1/S2. Test timeout ожидая settlement при удерживаемом запросе. Проверить также исходный text в native public history."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T09:29:57.757571+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T09:32:37.762546+00:00",
+          "reason": "Публичный новый case PASS; ревью: counts для текста в фактическом provider context не проверяют порядок. Требуется прямое сравнение ordered user content."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-03T09:32:37.762546+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T09:34:45.065469+00:00",
+          "check_result": "PASS",
+          "outcome": "Проверен приоритет steers над queue на обычном input-eligible wake, с сохранёнными ID/text/order. Target и retained прошли, review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-idle-steer-priority/act.json",
+              "sha256": "7ddace5d50cb2a18dabdb725cb61563f9b5aba1bf9c7cbf7266bca34a4b168a3"
+            }
+          ]
         }
       ],
       "reset": {
@@ -10730,12 +10755,19 @@
     "M3.04.r04": {
       "budget_id": "M3.04.r04",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G проверяла idle queued resume, но счётчик именно для FIFO одного item и reevaluation отсутствует; 4-040 отдельно покрывает steers.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T09:34:45.369511+00:00",
+          "status": "in_progress",
+          "scope": "Проверить выдачу ровно одного queued item на idle границе и повторную оценку очереди после него."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:40:05.335902+00:00",
         "from": "history_unreconciled",
@@ -11041,5 +11073,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T09:23:37.905251+00:00"
+  "updated_at": "2026-12-03T09:34:45.369511+00:00"
 }
