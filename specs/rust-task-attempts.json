@@ -19566,12 +19566,19 @@
     "M3.07.r01": {
       "budget_id": "M3.07.r01",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M3.06, M3A/M3D: native continuation и recovery проверялись ранее. В git и реестре не установлено число циклов для отдельного reload projected history; старшие результаты общие.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T07:58:07.150986+00:00",
+          "status": "in_progress",
+          "scope": "Подтвердить reload projected history перед продолжением на текущей сборке с принятыми наблюдениями Original и адресными публичными сценариями."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:28:59.862035+00:00",
         "from": "history_unreconciled",
@@ -19650,16 +19657,25 @@
       "budget_id": "M3.10.r03",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Существующие HTTP Session routes и квалификация M3.10.r01 разделяют not-found и active; история исправлений именно unknown Session interrupt не установлена.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T07:49:51.932220+00:00",
-          "status": "in_progress",
-          "scope": "Проверить ошибку публичного прерывания неизвестной Session, включая форму Protocol и отсутствие исполнения."
+          "status": "accepted",
+          "scope": "Проверить ошибку публичного прерывания неизвестной Session, включая форму Protocol и отсутствие исполнения.",
+          "ended_at": "2026-12-03T07:58:06.829972+00:00",
+          "check_result": "PASS",
+          "outcome": "Два HTTP 404 SessionNotFoundError с запрошенным ID; контрольная Session не изменилась и provider не вызван. Четыре публичных и 38 Rust тестов, review CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-unknown-interrupt/act.json",
+              "sha256": "8a8cc1bb76ba862ef6ff162a8b887a5d38391a578ae2a12a3f27e9be18be70e6"
+            }
+          ]
         }
       ],
       "reset": {
@@ -19722,5 +19738,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:49:51.932220+00:00"
+  "updated_at": "2026-12-03T07:58:07.150986+00:00"
 }

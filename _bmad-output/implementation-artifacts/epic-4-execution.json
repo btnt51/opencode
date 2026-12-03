@@ -352,9 +352,9 @@
       "legacy_task_id": "M3.07.r01",
       "title": "Reload projected history before continuation.",
       "dependencies": "M3.06",
-      "status": "ready",
+      "status": "in-progress",
       "budget_id": "M3.07.r01",
-      "attempts_used": 0
+      "attempts_used": 1
     },
     {
       "id": "4-028",
@@ -381,9 +381,11 @@
       "legacy_task_id": "M3.10.r03",
       "title": "Unknown Session public error.",
       "dependencies": "M3.10.r01",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.10.r03",
-      "attempts_used": 1
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m3-unknown-interrupt/act.json",
+      "candidate": "627ce44eea4558127c26732dffe5642e01a28df3"
     },
     {
       "id": "4-031",
@@ -718,7 +720,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 32,
+  "accepted": 33,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -785,6 +787,15 @@
         "4-016"
       ],
       "profile": "Linux ARM64. Step and Attempt counting, single input promotion and configured allowance for a complete steer batch."
+    },
+    "M3.10": {
+      "status": "accepted",
+      "stories": [
+        "4-017",
+        "4-029",
+        "4-030"
+      ],
+      "profile": "Linux ARM64. Active local cancellation, false no-op for known idle or locally unowned Session, typed 404 for an unknown Session."
     }
   },
   "blocking_conditions": {
