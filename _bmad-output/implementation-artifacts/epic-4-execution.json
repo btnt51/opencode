@@ -571,9 +571,9 @@
       "legacy_task_id": "M3.04.r02",
       "title": "Idle steers priority.",
       "dependencies": "M3.04.r01",
-      "status": "ready",
+      "status": "in-progress",
       "budget_id": "M3.04.r02",
-      "attempts_used": 0
+      "attempts_used": 1
     },
     {
       "id": "4-051",
@@ -718,9 +718,11 @@
       "legacy_task_id": "M3.09.r03",
       "title": "Exhausted limit terminalizes; repeat effects explicitly at-least-once.",
       "dependencies": "M3.09.r02",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.09.r03",
-      "attempts_used": 1
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m3-exhausted-recovery/act.json",
+      "candidate": "da3dfd8c4847b60da12565b0182c4de4dd615e10"
     },
     {
       "id": "4-068",
@@ -758,7 +760,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 40,
+  "accepted": 41,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -843,6 +845,15 @@
         "4-054"
       ],
       "profile": "Linux ARM64. Durable execution claim release, preservation on shutdown or death, and refusal of a competing ordinary opener during an active execution."
+    },
+    "M3.09": {
+      "status": "accepted",
+      "stories": [
+        "4-058",
+        "4-063",
+        "4-067"
+      ],
+      "profile": "Linux ARM64. Claimed top-level startup discovery, bounded per-execution recovery, terminal exhaustion and observed repeat of an uncommitted finite hook."
     }
   },
   "blocking_conditions": {

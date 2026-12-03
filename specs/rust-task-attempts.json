@@ -19714,12 +19714,19 @@
     "M3.04.r02": {
       "budget_id": "M3.04.r02",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G native initial steer batch и idle wake проверялись ранее. Это не число индивидуальных циклов idle priority. 4-040 имеет отдельный бюджет для active safe boundary.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T09:23:37.905251+00:00",
+          "status": "in_progress",
+          "scope": "Проверить приоритет steers над pending queue в idle Session, порядок выбранного пакета и дальнейшую доступность очереди."
+        }
+      ],
       "reset": {
         "at": "2026-12-03T07:40:05.335902+00:00",
         "from": "history_unreconciled",
@@ -20020,17 +20027,34 @@
     "M3.09.r03": {
       "budget_id": "M3.09.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Широкая M3A квалификация покрывала terminal exhaustion и repeated effects. Индивидуальные коррекции для полного r03 не атрибутированы в rust-m3a-status.md и rust-m3a-implementation-brief.md.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-03T09:12:39.339961+00:00",
-          "status": "in_progress",
-          "scope": "Проверить terminal exhaustion и явно установить границы at-least-once для safe synthetic effects при прерывании до durable commit."
+          "status": "unsuccessful",
+          "scope": "Проверить terminal exhaustion и явно установить границы at-least-once для safe synthetic effects при прерывании до durable commit.",
+          "ended_at": "2026-12-03T09:17:23.473722+00:00",
+          "reason": "Три сценария прошли, прямой повтор callback и однократный committed echo подтверждены. Ревью: после terminal reopen проверен только failed статус, не сравниваются root one, полный pending two/three и Users с pre-close."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T09:17:23.473722+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T09:23:37.107763+00:00",
+          "check_result": "PASS",
+          "outcome": "Выполнены EX-R01–03. Исчерпанный root остаётся failed через reopen, очередь прежняя. У незавершённого callback возможен повтор, сохранённый echo result единственный. Ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-exhausted-recovery/act.json",
+              "sha256": "c1c302c6919bf513b120e27b11b378829c8ce3ffe72b70bbd81bfc7c33c37d9c"
+            }
+          ]
         }
       ],
       "reset": {
@@ -20042,5 +20066,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T09:12:39.339961+00:00"
+  "updated_at": "2026-12-03T09:23:37.905251+00:00"
 }
