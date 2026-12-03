@@ -10468,9 +10468,9 @@
     "M3.11.r01": {
       "budget_id": "M3.11.r01",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": null,
-      "state": "blocked-dependency",
+      "attempts_used": 2,
+      "active_attempt": 2,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "Session/instance and plugin selection had shared prior qualification cycles for local tool, model and permission contexts in native M2/M3 and NI; lineage cannot attribute an exact previous cycle count to the new combined Location scope. rust-m2h-implementation-brief.md, rust-m3c-status.md, rust-native-instructions-status.md.",
       "attempts": [
@@ -10481,6 +10481,12 @@
           "scope": "Проверить реальную привязку runner/model/tool/permission к Location в рамках M3.11.r01.",
           "ended_at": "2026-12-03T07:25:46.880309+00:00",
           "reason": "Один сервер обслуживает один каталог и один model/tool/permission profile. 4-009 требует сохранить DIRECTORY_MISMATCH. Для проверки двух Location в одном процессе ожидается выбор границ нового режима сервера: внутри 4-018 либо отдельной поставкой."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T20:59:58.441165+00:00",
+          "status": "in_progress",
+          "scope": "После приёмки отдельного host подтвердить LS-R01–04 на неизменяемой сборке 0546c612 через штатные команды Session."
         }
       ],
       "reset": {
@@ -11127,7 +11133,65 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.11.location-host": {
+      "budget_id": "M3.11.location-host",
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая отдельная задача по решению пользователя. Одна предыдущая попытка проверки интеграции остаётся в M3.11.r01.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-03T20:22:57.986293+00:00",
+          "status": "unsuccessful",
+          "scope": "Реализация нескольких явно настроенных Location в одном процессе и квалификация через обычные публичные запросы.",
+          "ended_at": "2026-12-03T20:33:22.004508+00:00",
+          "reason": "Координатор остановил первый cargo check при обнаружении сборки вне ранее подготовленного /tmp CARGO_TARGET_DIR; исход проверки кандидата не получен."
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-03T20:33:22.004508+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T20:36:50.145920+00:00",
+          "reason": "Ревью выявило регрессию старого пути каталога и порядка проверки Session ID. Публичный сценарий также использовал другой DB при reopen, короткий HTTP token, блокирующий resume и неверные tool policies. Cargo check и Clippy прошли."
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-03T20:36:50.145920+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T20:45:57.732607+00:00",
+          "reason": "Из пяти новых e2e прошли три. В проверке разрешений было два запроса при ожидании трёх; joined resumes вернули 400. Ревью выявило сохранение alias в новой multi-Location Session. Legacy alias, каталог A/B/A, валидация/reopen, оба retained e2e и полный Cargo прошли."
+        },
+        {
+          "number": 4,
+          "started_at": "2026-12-03T20:45:57.732607+00:00",
+          "status": "unsuccessful",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T20:53:17.848058+00:00",
+          "reason": "4/5 новых e2e и полный Cargo прошли. В истории код PERMISSION_DENIED верен, но тест ожидал ту же строку в контексте модели, где публичная форма ошибки — permission.rejected и пустой content. Коррекция только тестовой проверки двух представлений."
+        },
+        {
+          "number": 5,
+          "started_at": "2026-12-03T20:53:17.848058+00:00",
+          "status": "accepted",
+          "scope": "Продолжение того же результата после зафиксированного исхода предыдущей попытки.",
+          "ended_at": "2026-12-03T20:59:47.754794+00:00",
+          "check_result": "PASS",
+          "outcome": "Пять публичных сценариев и две регрессии, три повторных проверки сохранённой сборки; Cargo 38 PASS, 8 ignored fixture drivers. Ревью CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-location-host/act.json",
+              "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-03T09:59:14.699489+00:00"
+  "updated_at": "2026-12-03T20:59:58.441165+00:00"
 }
