@@ -296,3 +296,102 @@ pub(crate) fn destination(base: &str, input: &str, allowed: &[String]) -> Result
         json!({"location":{"directory":lexical.to_string_lossy()},"projectID":project,"subpath":subpath}),
     )
 }
+
+// Called only inside the native owner's write transaction.
+pub(crate) fn apply_move(
+    db: &Connection,
+    session: &str,
+    payload: &Value,
+    item: Option<&str>,
+) -> Result<Vec<Value>> {
+    let source = directory(db, session)?;
+    let mut events = Vec::new();
+    if let Some(item) = item {
+        let updated = db
+            .execute(
+                "UPDATE items SET pending=0 WHERE id=? AND session=? AND pending IN (1,2)",
+                params![item, session],
+            )
+            .map_err(|_| "STORAGE_FAILED")?;
+        if updated != 1 {
+            return Err("CONFLICT");
+        }
+        events.push(record(
+            db,
+            session,
+            item,
+            "session.inbox.delivered",
+            json!({"sessionID":session,"inboxID":item}),
+            &source,
+        )?);
+    }
+    let destination = payload["location"]["directory"]
+        .as_str()
+        .ok_or("STORAGE_FAILED")?;
+    db.execute("INSERT INTO session_locations VALUES (?,?) ON CONFLICT(session) DO UPDATE SET directory=excluded.directory",params![session,destination]).map_err(|_| "STORAGE_FAILED")?;
+    let runtime = Path::new(destination)
+        .canonicalize()
+        .map_err(|_| "INVALID_REQUEST")?;
+    db.execute_batch("CREATE TABLE IF NOT EXISTS session_runtime_locations(session TEXT PRIMARY KEY,directory TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")?;
+    db.execute("INSERT INTO session_runtime_locations VALUES (?,?) ON CONFLICT(session) DO UPDATE SET directory=excluded.directory",params![session,runtime.to_string_lossy()]).map_err(|_| "STORAGE_FAILED")?;
+    events.push(record(db,session,"","session.moved",json!({"sessionID":session,"location":payload["location"],"projectID":payload["projectID"],"subpath":payload["subpath"]}),&source)?);
+    Ok(events)
+}
+pub(crate) fn cancel_moves(db: &Connection, session: &str) -> Result<Vec<Value>> {
+    let source = directory(db, session)?;
+    pending(db, session)?
+        .into_iter()
+        .filter(|item| item["type"] == "move")
+        .map(|item| {
+            let id = item["id"].as_str().ok_or("STORAGE_FAILED")?;
+            db.execute(
+                "UPDATE items SET pending=-1 WHERE id=? AND session=?",
+                params![id, session],
+            )
+            .map_err(|_| "STORAGE_FAILED")?;
+            record(
+                db,
+                session,
+                id,
+                "session.inbox.cancelled",
+                json!({"sessionID":session,"inboxID":id}),
+                &source,
+            )
+        })
+        .collect()
+}
+fn record(
+    db: &Connection,
+    session: &str,
+    item: &str,
+    kind: &str,
+    data: Value,
+    source: &str,
+) -> Result<Value> {
+    let sequence = projection::sequence(db, session, 0)?;
+    let id: String = db
+        .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
+            row.get(0)
+        })
+        .map_err(|_| "STORAGE_FAILED")?;
+    let created = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|_| "STORAGE_FAILED")?
+        .as_millis() as u64;
+    let event = json!({"id":id,"created":created,"type":kind,"data":data,"location":{"directory":source},"durable":{"aggregateID":session,"seq":sequence,"version":1}});
+    db.execute(
+        "INSERT INTO inbox_events VALUES (?,?,?,?,?)",
+        params![item, session, sequence, kind, event.to_string()],
+    )
+    .map_err(|_| "STORAGE_FAILED")?;
+    Ok(event)
+}
+pub(crate) fn placement(db: &Connection, session: &str) -> Result<Value> {
+    let raw=db.query_row("SELECT event FROM inbox_events WHERE session=? AND kind='session.moved' ORDER BY seq DESC LIMIT 1",[session],|row|row.get::<_,String>(0)).optional().map_err(|_| "STORAGE_FAILED")?;
+    match raw {
+        Some(raw) => {
+            Ok(serde_json::from_str::<Value>(&raw).map_err(|_| "STORAGE_FAILED")?["data"].clone())
+        }
+        None => Ok(json!({"location":{"directory":directory(db,session)?}})),
+    }
+}

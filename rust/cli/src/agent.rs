@@ -50,12 +50,20 @@ struct Config {
     references: Result<Value>,
 }
 impl Config {
+    fn owns_directory(&self, directory: &str) -> bool {
+        directory == self.directory
+            || std::fs::canonicalize(&self.directory)
+                .ok()
+                .is_some_and(|own| std::fs::canonicalize(directory).ok().as_ref() == Some(&own))
+    }
     fn location(&self, directory: &str) -> Option<&Arc<Config>> {
         if self.locations.is_empty() {
             return None;
         }
-        let normalized = std::fs::canonicalize(directory).ok()?;
-        self.locations.get(normalized.to_str()?)
+        self.locations.get(directory).or_else(|| {
+            let normalized = std::fs::canonicalize(directory).ok()?;
+            self.locations.get(normalized.to_str()?)
+        })
     }
 }
 fn validate_selection(value: &Value) -> Result<Value> {
@@ -500,7 +508,7 @@ fn database(c: &Config) -> Result<Connection> {
     db.execute_batch("PRAGMA locking_mode=EXCLUSIVE; BEGIN EXCLUSIVE;")
         .map_err(|_| "DB_BUSY")?;
     db.execute_batch("CREATE TABLE IF NOT EXISTS plugin_selections(session TEXT PRIMARY KEY, selection TEXT NOT NULL); CREATE TABLE IF NOT EXISTS claims(session TEXT PRIMARY KEY, state TEXT NOT NULL); CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS admission_events(item TEXT PRIMARY KEY, session TEXT NOT NULL, seq INTEGER NOT NULL, event TEXT NOT NULL, UNIQUE(session,seq)); CREATE TABLE IF NOT EXISTS legacy_admissions(item TEXT PRIMARY KEY, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS inbox_events(item TEXT NOT NULL, session TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL, event TEXT NOT NULL, PRIMARY KEY(session,seq)); CREATE INDEX IF NOT EXISTS inbox_events_item ON inbox_events(item,seq); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
-    db.execute_batch("CREATE TABLE IF NOT EXISTS session_locations(session TEXT PRIMARY KEY, directory TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")?;
+    db.execute_batch("CREATE TABLE IF NOT EXISTS session_locations(session TEXT PRIMARY KEY, directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS session_runtime_locations(session TEXT PRIMARY KEY,directory TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")?;
     projection::initialize(&db)?;
     if c.permission.is_some()
         || c.locations
@@ -524,14 +532,14 @@ fn database(c: &Config) -> Result<Connection> {
             .map_err(|_| "STORAGE_FAILED")?;
     }
     {
-        let mut statement = db.prepare("SELECT DISTINCT COALESCE(session_locations.directory, identity.directory) FROM sessions CROSS JOIN identity LEFT JOIN session_locations ON session_locations.session=sessions.id").map_err(|_| "STORAGE_FAILED")?;
+        let mut statement = db.prepare("SELECT DISTINCT COALESCE(session_runtime_locations.directory,session_locations.directory, identity.directory) FROM sessions CROSS JOIN identity LEFT JOIN session_locations ON session_locations.session=sessions.id LEFT JOIN session_runtime_locations ON session_runtime_locations.session=sessions.id").map_err(|_| "STORAGE_FAILED")?;
         let rows = statement
             .query_map([], |row| row.get::<_, String>(0))
             .map_err(|_| "STORAGE_FAILED")?;
         for row in rows {
             let directory = row.map_err(|_| "STORAGE_FAILED")?;
             if (!c.locations.is_empty() && c.location(&directory).is_none())
-                || (c.locations.is_empty() && directory != c.directory)
+                || (c.locations.is_empty() && !c.owns_directory(&directory))
             {
                 return Err("DIRECTORY_MISMATCH");
             }
@@ -552,7 +560,7 @@ fn database(c: &Config) -> Result<Connection> {
         .map_err(|_| "STORAGE_FAILED")?;
     drop(stmt);
     for (session, claim) in claims(&db)? {
-        let directory = session_storage::directory(&db, &session)?;
+        let directory = session_storage::runtime_directory(&db, &session)?;
         let c = c.location(&directory).map(Arc::as_ref).unwrap_or(c);
         let mode = claim["policy"]["instructions"].as_str().unwrap_or("off");
         let config = claim["policy"]
@@ -572,7 +580,7 @@ fn database(c: &Config) -> Result<Connection> {
     }
     if c.managed {
         for (session, claim) in claims(&db)? {
-            let directory = session_storage::directory(&db, &session)?;
+            let directory = session_storage::runtime_directory(&db, &session)?;
             let c = c.location(&directory).map(Arc::as_ref).unwrap_or(c);
             let mut saved = claim["policy"].clone();
             if saved.get("stepAccounting").is_none() {
@@ -719,9 +727,14 @@ fn history(db: &Connection, id: &str) -> Result<Value> {
         .map_err(|_| "STORAGE_FAILED")?
         .collect::<std::result::Result<Vec<_>, _>>()
         .map_err(|_| "STORAGE_FAILED")?;
-    Ok(
-        json!({"sessionID":id,"messages":bookkeeping_messages(&row.0)?,"inbox":inbox,"pluginSelection":selection(db,id)?,"lastExecution":row.1.map(|s|serde_json::from_str::<Value>(&s)).transpose().map_err(|_|"STORAGE_FAILED")?}),
-    )
+    let placement = session_storage::control::placement(db, id)?;
+    let mut value = json!({"sessionID":id,"messages":bookkeeping_messages(&row.0)?,"inbox":inbox,"pluginSelection":selection(db,id)?,"lastExecution":row.1.map(|s|serde_json::from_str::<Value>(&s)).transpose().map_err(|_|"STORAGE_FAILED")?,"location":placement["location"]});
+    for key in ["projectID", "subpath"] {
+        if let Some(field) = placement.get(key) {
+            value[key] = field.clone();
+        }
+    }
+    Ok(value)
 }
 fn inbox(db: &Connection, id: &str) -> Result<Vec<Value>> {
     session_storage::control::pending(db, id)
@@ -1469,6 +1482,7 @@ fn commit_span(
         let parked = batch
             .first()
             .is_some_and(|item| matches!(item["type"].as_str(), Some("move" | "compaction")));
+        let continuing_move = parked && !stop && batch[0]["type"] == "move";
         let batch = if parked { Vec::new() } else { batch };
         if *count + batch.len() > 32 {
             return Err("LIMIT_EXCEEDED");
@@ -1483,6 +1497,7 @@ fn commit_span(
         if !batch.is_empty() {
             state["epoch"] = json!(0);
         }
+        state["moveContinuation"] = json!(continuing_move);
         state["phase"] = json!(if parked {
             "parked"
         } else if stop && batch.is_empty() {

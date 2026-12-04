@@ -169,6 +169,9 @@ class ControlAdmission(unittest.TestCase):
     def test_id_conflicts_unknown_session_and_ordered_typed_inbox(self):
         status, first = self.compact(self.sid, "shared-id")
         self.assertEqual(status, 200)
+        status, idle = self.server.command("session.awaitIdle", "idle-shared", sessionID=self.sid)
+        self.assertEqual(status, 200)
+        self.assertTrue(idle["ok"])
         other = "s-" + uuid.uuid4().hex
         self.create_session(other)
         status, _ = self.compact(other, "shared-id")
@@ -180,6 +183,9 @@ class ControlAdmission(unittest.TestCase):
         status, move = self.request("POST", f"/api/session/{self.sid}/move", {"directory": str(self.location)})
         self.assertEqual(status, 204)
         self.assertIsNone(move)
+        status, idle = self.server.command("session.awaitIdle", "idle-move-shared", sessionID=self.sid)
+        self.assertEqual(status, 200)
+        self.assertTrue(idle["ok"])
         move_id = next(item["id"] for item in self.inbox() if item["type"] == "move")
         self.assertEqual(self.compact(self.sid, move_id)[0], 409)
         self.assertEqual(self.compact(other, move_id)[0], 409)
@@ -212,8 +218,14 @@ class ControlAdmission(unittest.TestCase):
     def test_durable_item_survives_owner_close_and_reopen(self):
         status, _ = self.compact(self.sid, "durable-compact")
         self.assertEqual(status, 200)
+        status, idle = self.server.command("session.awaitIdle", "idle-durable", sessionID=self.sid)
+        self.assertEqual(status, 200)
+        self.assertTrue(idle["ok"])
         status, _ = self.request("POST", f"/api/session/{self.sid}/move", {"directory": str(self.location)})
         self.assertEqual(status, 204)
+        status, idle = self.server.command("session.awaitIdle", "idle-move-durable", sessionID=self.sid)
+        self.assertEqual(status, 200)
+        self.assertTrue(idle["ok"])
         original = self.inbox()
         self.assertEqual([item["type"] for item in original], ["compaction", "move"])
         db = self.server.db
@@ -230,11 +242,20 @@ class ControlAdmission(unittest.TestCase):
         status, before_session = self.request("GET", f"/api/session/{self.sid}")
         self.assertEqual(status, 200)
         before_history = self.history()
+        status, barrier = self.compact(self.sid, "identity-barrier")
+        self.assertEqual(status, 200)
+        status, idle = self.server.command("session.awaitIdle", "idle-identity", sessionID=self.sid)
+        self.assertEqual(status, 200)
+        self.assertTrue(idle["ok"])
         status, _ = self.request(
             "POST", f"/api/session/{self.sid}/move", {"directory": "  " + str(self.location) + "  "}
         )
         self.assertEqual(status, 204)
-        item = self.inbox()[0]
+        status, idle = self.server.command("session.awaitIdle", "idle-move-identity", sessionID=self.sid)
+        self.assertEqual(status, 200)
+        self.assertTrue(idle["ok"])
+        item = next(item for item in self.inbox() if item["type"] == "move")
+        self.assertEqual(self.inbox()[0]["id"], barrier["data"]["id"])
         self.assertEqual(item["payload"]["location"]["directory"], str(self.location))
         self.assertEqual(
             item["payload"]["projectID"],
@@ -392,6 +413,10 @@ class ControlAdmission(unittest.TestCase):
         self.configure([a, nested, no_hg_commit, relative], directory=a)
         sid = "hg-" + uuid.uuid4().hex
         self.native_create_session(sid, a)
+        self.native(
+            "session.compact", sessionID=sid, itemID="hg-move-barrier-" + uuid.uuid4().hex, delivery="steer"
+        )
+        self.native("session.awaitIdle", sessionID=sid)
         receipt = self.native("session.move", sessionID=sid, directory=str(a), delivery="queue")
         hg_id = receipt["payload"]["projectID"]
         self.assertNotEqual(hg_id, "global")
@@ -410,6 +435,7 @@ class ControlAdmission(unittest.TestCase):
         self.assertEqual(alias_payload["location"]["directory"], os.path.normpath(lexical))
         self.assertEqual(alias_payload["projectID"], hg_id)
         self.assertIn("..", alias_payload["subpath"])
+        self.native("session.awaitIdle", sessionID=sid)
         before = self.native_inbox(sid)
         status, error = self.native_raw("session.move", sessionID=sid, directory=str(outside_alias))
         self.assertEqual(status, 400)
@@ -479,12 +505,26 @@ class ControlAdmission(unittest.TestCase):
         )
         sid = "home-" + uuid.uuid4().hex
         self.native_create_session(sid, self.location)
+        barrier = self.native(
+            "session.compact", sessionID=sid, itemID="home-move-barrier", delivery="steer"
+        )
+        self.native("session.awaitIdle", sessionID=sid)
+        move_ids = []
         receipt = self.native("session.move", sessionID=sid, directory="~/target", delivery="queue")
+        move_ids.append(receipt["id"])
         self.assertEqual(receipt["payload"]["location"]["directory"], str(home_target))
         receipt = self.native("session.move", sessionID=sid, directory="~", delivery="queue")
+        move_ids.append(receipt["id"])
         self.assertEqual(receipt["payload"]["location"]["directory"], str(home))
         receipt = self.native("session.move", sessionID=sid, directory=".", delivery="queue")
+        move_ids.append(receipt["id"])
         self.assertEqual(receipt["payload"]["location"]["directory"], str(self.location))
+        self.native("session.awaitIdle", sessionID=sid)
+        inbox = self.native_inbox(sid)
+        self.assertEqual([item["itemID"] for item in inbox], [barrier["id"], *move_ids])
+        for item_id in move_ids:
+            self.native("session.inbox.cancel", sessionID=sid, itemID=item_id)
+        self.native("session.inbox.cancel", sessionID=sid, itemID=barrier["id"])
 
     def test_native_manifest_sessions_keep_receipts_order_and_local_models(self):
         a = self.location
@@ -501,11 +541,18 @@ class ControlAdmission(unittest.TestCase):
         self.native_create_session(session_b, b)
 
         compact_a = self.native(
-            "session.compact", sessionID=session_a, itemID="manifest-a-compact", delivery="queue"
+            "session.compact", sessionID=session_a, itemID="manifest-a-compact", delivery="steer"
         )
+        compact_b = self.native(
+            "session.compact", sessionID=session_b, itemID="manifest-b-compact", delivery="steer"
+        )
+        self.native("session.awaitIdle", sessionID=session_a)
+        self.native("session.awaitIdle", sessionID=session_b)
         move_a = self.native("session.move", sessionID=session_a, directory="sub", delivery="queue")
         move_b_first = self.native("session.move", sessionID=session_b, directory="sub", delivery="queue")
         move_b_second = self.native("session.move", sessionID=session_b, directory="second", delivery="queue")
+        self.native("session.awaitIdle", sessionID=session_a)
+        self.native("session.awaitIdle", sessionID=session_b)
         self.assertEqual(compact_a["type"], "compaction")
         self.assertEqual(move_a["payload"]["location"]["directory"], str(a_sub))
         self.assertEqual(move_b_first["payload"]["location"]["directory"], str(b_sub))
@@ -515,8 +562,8 @@ class ControlAdmission(unittest.TestCase):
         inbox_b = self.native_inbox(session_b)
         self.assertEqual([item["itemID"] for item in inbox_a], [compact_a["id"], move_a["id"]])
         self.assertEqual([item["type"] for item in inbox_a], ["compaction", "move"])
-        self.assertEqual([item["itemID"] for item in inbox_b], [move_b_first["id"], move_b_second["id"]])
-        self.assertTrue(all(item["type"] == "move" for item in inbox_b))
+        self.assertEqual([item["itemID"] for item in inbox_b], [compact_b["id"], move_b_first["id"], move_b_second["id"]])
+        self.assertEqual([item["type"] for item in inbox_b], ["compaction", "move", "move"])
 
         status, conflict = self.native_raw(
             "session.compact", sessionID=session_b, itemID=compact_a["id"], delivery="queue"
@@ -545,7 +592,11 @@ class ControlAdmission(unittest.TestCase):
 
         for sid, items in ((session_a, inbox_a), (session_b, inbox_b)):
             for item in items:
-                self.native("session.inbox.cancel", sessionID=sid, itemID=item["itemID"])
+                if item["type"] == "move":
+                    self.native("session.inbox.cancel", sessionID=sid, itemID=item["itemID"])
+            for item in items:
+                if item["type"] == "compaction":
+                    self.native("session.inbox.cancel", sessionID=sid, itemID=item["itemID"])
 
         marker_a = "location-model-A-" + uuid.uuid4().hex
         marker_b = "location-model-B-" + uuid.uuid4().hex
@@ -747,8 +798,8 @@ class ControlAdmission(unittest.TestCase):
         self.assertEqual(history_after_user.count(user_marker), 1)
         self.assertNotIn("held-control", history_after_user)
 
-    def test_steered_compaction_and_move_stay_pending_across_held_boundaries(self):
-        for control_type in ("compaction", "move"):
+    def test_steered_compaction_stays_pending_across_held_boundaries(self):
+        for control_type in ("compaction",):
             sid = "held-steer-" + control_type + "-" + uuid.uuid4().hex
             self.create_session(sid)
             self.provider.release.clear()
@@ -775,17 +826,10 @@ class ControlAdmission(unittest.TestCase):
             status, before_session = self.request("GET", f"/api/session/{sid}")
             self.assertEqual(status, 200)
             control_id = "held-" + control_type + "-" + uuid.uuid4().hex
-            if control_type == "compaction":
-                status, response = self.compact(sid, control_id)
-                self.assertEqual(status, 200)
-                item = response["data"]
-            else:
-                status, _ = self.request(
-                    "POST", f"/api/session/{sid}/move", {"directory": str(self.location)}
-                )
-                self.assertEqual(status, 204)
-                item = next(candidate for candidate in self.inbox(sid) if candidate["type"] == "move")
-            self.assertEqual(item["type"], control_type)
+            status, response = self.compact(sid, control_id)
+            self.assertEqual(status, 200)
+            item = response["data"]
+            self.assertEqual(item["type"], "compaction")
             self.assertEqual(item["delivery"], "steer")
             self.assertEqual(self.inbox(sid), [item])
             self.assertEqual(len(self.provider.requests), request_count + 1)

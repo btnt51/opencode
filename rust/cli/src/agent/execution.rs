@@ -90,6 +90,18 @@ fn entry(force: bool, scope: Option<Scope>) -> Entry {
         stop_reason: None,
     }
 }
+fn at_location_boundary(state: &Value) -> bool {
+    state["locationContinuation"] == true
+        || state["moveContinuation"] == true && state["phase"] == "parked"
+}
+
+fn location_boundary_scope(scope: Option<Scope>, recovery: Option<&Value>) -> Option<Scope> {
+    if recovery.is_some_and(at_location_boundary) {
+        return Some(Scope::Steer);
+    }
+    scope
+}
+
 fn checkpoint(state: &mut Value, e: &Entry) {
     state["m3c"] = json!(true);
     state["scope"] = match e.scope {
@@ -118,11 +130,11 @@ fn stop_observer(session: &str, e: &mut Entry, reason: &str, code: Option<&str>)
 }
 impl Adapter {
     fn resolve_location(&self, session: &str) -> Result<Arc<Config>> {
-        let directory = session_storage::directory(&self.db.lock().unwrap(), session)?;
+        let directory = session_storage::runtime_directory(&self.db.lock().unwrap(), session)?;
         if let Some(profile) = self.c.location(&directory) {
             return Ok(profile.clone());
         }
-        if self.c.locations.is_empty() && directory == self.c.directory {
+        if self.c.locations.is_empty() && self.c.owns_directory(&directory) {
             return Ok(self.c.clone());
         }
         Err("DIRECTORY_MISMATCH")
@@ -262,13 +274,42 @@ impl Adapter {
         PERIOD_ID.scope(id, self.drain_roots(request)).await
     }
     async fn drain_roots(&self, request: DrainRequest) -> Result<()> {
-        let c = self.resolve_location(&request.session_id)?;
         let s = &request.session_id;
         loop {
+            let c = self.resolve_location(s)?;
             if request.cancel.is_cancelled() {
                 return Ok(());
             }
-            let skills = if c.instructions.is_some() {
+            // Dispatch a selected move before touching a possibly lost source context.
+            let moving = {
+                let placement = self.placement.lock().unwrap();
+                let entry = placement.entries.get(s).unwrap();
+                let scope = entry
+                    .checkpoint_wake
+                    .map_or(entry.scope, |wake| widen(entry.scope, wake));
+                let scope = if entry.observer.is_some() {
+                    Some(Scope::Input)
+                } else {
+                    scope
+                };
+                let scope = location_boundary_scope(scope, entry.recovery.as_ref());
+                let db = self.db.lock().unwrap();
+                entry.recovery.as_ref().is_none_or(|state| {
+                    at_location_boundary(state)
+                        || state["root"].is_null() && state["rootRunning"] != true
+                }) && initial_batch(
+                    &inbox(&db, s)?
+                        .into_iter()
+                        .filter(|item| {
+                            scope == Some(Scope::Input)
+                                || scope == Some(Scope::Steer) && item["delivery"] == "steer"
+                        })
+                        .collect::<Vec<_>>(),
+                )
+                .first()
+                .is_some_and(|item| item["type"] == "move")
+            };
+            let skills = if !moving && c.instructions.is_some() {
                 let selected = selection(&self.db.lock().unwrap(), s)?;
                 let mut bridge = self.bridge.lock().await;
                 let instance = bridge.instance(&c, &selected).await?;
@@ -283,6 +324,9 @@ impl Adapter {
             let root = {
                 let mut p = self.placement.lock().unwrap();
                 let e = p.entries.get_mut(s).unwrap();
+                if let Some(scope) = e.checkpoint_wake.take() {
+                    e.scope = widen(e.scope, scope);
+                }
                 let recovered = e
                     .recovery
                     .take()
@@ -296,6 +340,7 @@ impl Adapter {
                 } else {
                     e.scope
                 };
+                let scope = location_boundary_scope(scope, recovered.as_ref());
                 let db = self.db.lock().unwrap();
                 let batch = initial_batch(
                     &inbox(&db, s)?
@@ -306,13 +351,97 @@ impl Adapter {
                         })
                         .collect::<Vec<_>>(),
                 );
-                if recovered.is_none()
-                    && batch.first().is_some_and(|item| {
-                        matches!(item["type"].as_str(), Some("move" | "compaction"))
-                    })
+                if (recovered.is_none() || recovered.as_ref().is_some_and(at_location_boundary))
+                    && batch.first().is_some_and(|item| item["type"] == "move")
                 {
+                    let item = &batch[0];
+                    let destination = item["payload"]["location"]["directory"]
+                        .as_str()
+                        .ok_or("STORAGE_FAILED")?;
+                    let target = self
+                        .c
+                        .location(destination)
+                        .cloned()
+                        .or_else(|| {
+                            if self.c.locations.is_empty() {
+                                Some(self.c.clone())
+                            } else {
+                                None
+                            }
+                        })
+                        .ok_or("DIRECTORY_MISMATCH")?;
+                    db.execute_batch("SAVEPOINT execute_move;")
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    let moved = (|| -> Result<Vec<Value>> {
+                        let events = session_storage::control::apply_move(
+                            &db,
+                            s,
+                            &item["payload"],
+                            item["itemID"].as_str(),
+                        )?;
+                        e.scope = Some(Scope::Input);
+                        let previous = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+                        let continuing = previous["moveContinuation"] == true
+                            || previous["locationContinuation"] == true
+                                && previous["rootRunning"] == true;
+                        let mut state = if continuing {
+                            previous
+                        } else {
+                            fresh_claim(&target)
+                        };
+                        state["policy"] = policy(&target);
+                        state["phase"] = json!("request");
+                        state["moveContinuation"] = json!(false);
+                        state["locationContinuation"] = json!(continuing);
+                        checkpoint(&mut state, e);
+                        save_claim(&db, s, &state)?;
+                        if continuing {
+                            e.recovery = Some(state);
+                        }
+                        Ok(events)
+                    })();
+                    let events = match moved {
+                        Ok(events) => {
+                            db.execute_batch("RELEASE execute_move;")
+                                .map_err(|_| "STORAGE_FAILED")?;
+                            events
+                        }
+                        Err(code) => {
+                            let _ =
+                                db.execute_batch("ROLLBACK TO execute_move; RELEASE execute_move;");
+                            return Err(code);
+                        }
+                    };
+                    for mut event in events {
+                        event["event"] = event["type"].clone();
+                        event["sessionID"] = json!(s);
+                        emit(event);
+                    }
+                    continue;
+                }
+                if batch
+                    .first()
+                    .is_some_and(|item| item["type"] == "compaction")
+                    && (recovered.is_none() || recovered.as_ref().is_some_and(at_location_boundary))
+                {
+                    if let Some(state) = &recovered {
+                        save_execution(
+                            &db,
+                            s,
+                            &json!({"itemID":state["root"],"status":"completed","reason":null,"steps":state["steps"]}),
+                        )?;
+                        emit(
+                            json!({"event":"execution.completed","sessionID":s,"itemID":state["root"],"steps":state["steps"]}),
+                        );
+                    }
                     stop_observer(s, e, "empty", None);
                     return Ok(());
+                }
+                if moving {
+                    // A concurrent cancellation can change the selection after
+                    // the probe; reload the source context before ordinary work.
+                    e.recovery = recovered;
+                    continue;
                 }
                 if recovered.is_none() && batch.is_empty() && !e.force {
                     stop_observer(s, e, "empty", None);
@@ -376,11 +505,72 @@ impl Adapter {
                     }
                     saved?;
                 }
+                if recovered.as_ref().is_some_and(at_location_boundary) {
+                    // The prior span is already committed. Reselect steers at
+                    // this boundary while queued input waits for the root to finish.
+                    let steers = if batch
+                        .first()
+                        .is_some_and(|item| item["delivery"] == "steer")
+                    {
+                        batch.as_slice()
+                    } else {
+                        &[]
+                    };
+                    preflight_batch(&db, s, steers)?;
+                    db.execute_batch("SAVEPOINT resume_location;")
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    let resumed = (|| -> Result<Value> {
+                        let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+                        let promotions =
+                            state["promotions"].as_u64().unwrap_or(0) + steers.len() as u64;
+                        if promotions > 32 {
+                            return Err("LIMIT_EXCEEDED");
+                        }
+                        if !steers.is_empty() {
+                            promote(&db, s, steers, None)?;
+                            state["epoch"] = json!(0);
+                        }
+                        state["promotions"] = json!(promotions);
+                        state["moveContinuation"] = json!(false);
+                        state["locationContinuation"] = json!(false);
+                        state["phase"] = json!("request");
+                        save_claim(&db, s, &state)?;
+                        Ok(state)
+                    })();
+                    let state = match resumed {
+                        Ok(state) => {
+                            db.execute_batch("RELEASE resume_location;")
+                                .map_err(|_| "STORAGE_FAILED")?;
+                            state
+                        }
+                        Err(code) => {
+                            let _ = db.execute_batch(
+                                "ROLLBACK TO resume_location; RELEASE resume_location;",
+                            );
+                            return Err(code);
+                        }
+                    };
+                    if !steers.is_empty() {
+                        promoted_event(
+                            &db,
+                            c.transport,
+                            s,
+                            &item,
+                            steers,
+                            state["steps"].as_u64().unwrap_or(0),
+                        )?;
+                    }
+                }
                 let mut started = json!({"event":"execution.started","sessionID":s,"itemID":item});
                 if c.transport {
                     started["_users"] = projection::users(&db, s, std::slice::from_ref(&item))?;
                 }
-                emit(started);
+                if recovered
+                    .as_ref()
+                    .is_none_or(|state| !at_location_boundary(state))
+                {
+                    emit(started);
+                }
                 if recovered.is_none() && batch.first().is_some_and(|v| v["delivery"] == "steer") {
                     promoted_event(&db, c.transport, s, &item, &batch, 0)?;
                 }
@@ -408,6 +598,22 @@ impl Adapter {
             } else {
                 result
             };
+            let continuation = if result.is_ok() {
+                claim(&self.db.lock().unwrap(), s)?
+                    .filter(|state| state["moveContinuation"] == true && state["phase"] == "parked")
+            } else {
+                None
+            };
+            if let Some(state) = continuation {
+                self.placement
+                    .lock()
+                    .unwrap()
+                    .entries
+                    .get_mut(s)
+                    .unwrap()
+                    .recovery = Some(state);
+                continue;
+            }
             {
                 let db = self.db.lock().unwrap();
                 let state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
@@ -968,31 +1174,84 @@ impl Engine {
             } else {
                 json!({})
             };
+            let source = session_storage::directory(&self.adapter.db.lock().unwrap(), s)?;
+            let source_unavailable = kind == "move" && !Path::new(&source).is_dir();
+            let active = self.coordinator.is_active(s).await;
             let result = {
+                let placement = self.adapter.placement.lock().unwrap();
                 let mut db = self.adapter.db.lock().unwrap();
                 let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
-                let sequence = projection::sequence(&transaction, s, 0)?;
-                let event = session_storage::control::admit(
-                    &transaction,
-                    s,
-                    &item,
-                    kind,
-                    payload,
-                    delivery,
-                )?;
-                let admitted = event["durable"]["seq"].as_u64() == Some(sequence);
-                let mode: i64 = transaction
-                    .query_row(
-                        "SELECT pending FROM items WHERE id=?",
-                        [event["data"]["inboxID"].as_str().ok_or("STORAGE_FAILED")?],
-                        |row| row.get(0),
-                    )
-                    .map_err(|_| "STORAGE_FAILED")?;
-                transaction.commit().map_err(|_| "STORAGE_FAILED")?;
-                json!({"event":event,"admitted":admitted,"delivery":if mode==2 {"steer"} else {"queue"}})
+                if source_unavailable
+                    && !active
+                    && !placement.entries.get(s).is_some_and(|entry| entry.selected)
+                    && session_storage::directory(&transaction, s)? == source
+                    && !Path::new(&source).is_dir()
+                {
+                    let mut events = session_storage::control::cancel_moves(&transaction, s)?;
+                    events.extend(session_storage::control::apply_move(
+                        &transaction,
+                        s,
+                        &payload,
+                        None,
+                    )?);
+                    if let Some(mut state) = claim(&transaction, s)? {
+                        let destination = payload["location"]["directory"]
+                            .as_str()
+                            .ok_or("STORAGE_FAILED")?;
+                        let target = self
+                            .adapter
+                            .c
+                            .location(destination)
+                            .map(Arc::as_ref)
+                            .unwrap_or(&self.adapter.c);
+                        state["policy"] = policy(target);
+                        save_claim(&transaction, s, &state)?;
+                    }
+                    transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+                    for mut event in events {
+                        event["event"] = event["type"].clone();
+                        event["sessionID"] = json!(s);
+                        emit(event);
+                    }
+                    Value::Null
+                } else {
+                    let sequence = projection::sequence(&transaction, s, 0)?;
+                    let event = session_storage::control::admit(
+                        &transaction,
+                        s,
+                        &item,
+                        kind,
+                        payload,
+                        delivery,
+                    )?;
+                    let admitted = event["durable"]["seq"].as_u64() == Some(sequence);
+                    let mode: i64 = transaction
+                        .query_row(
+                            "SELECT pending FROM items WHERE id=?",
+                            [event["data"]["inboxID"].as_str().ok_or("STORAGE_FAILED")?],
+                            |row| row.get(0),
+                        )
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+                    json!({"event":event,"admitted":admitted,"delivery":if mode==2 {"steer"} else {"queue"}})
+                }
             };
-            if result["admitted"] == true && delivery == "steer" {
-                if let Err(code) = self.wake(s, Scope::Steer).await {
+            if result.is_null() {
+                self.wake(s, Scope::Input).await?;
+                return Ok(Some(Value::Null));
+            }
+            if result["admitted"] == true && (kind == "move" || delivery == "steer") {
+                if let Err(code) = self
+                    .wake(
+                        s,
+                        if kind == "move" {
+                            Scope::Input
+                        } else {
+                            Scope::Steer
+                        },
+                    )
+                    .await
+                {
                     eprintln!("warning: committed control advisory wake failed: {code}");
                 }
             }

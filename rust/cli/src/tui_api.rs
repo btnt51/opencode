@@ -234,6 +234,27 @@ impl Api {
                     self.start_span(sid);
                 }
             }
+            "session.moved" | "session.inbox.delivered" | "session.inbox.cancelled" => {
+                let mut fact = event.clone();
+                fact.as_object_mut().unwrap().remove("event");
+                fact.as_object_mut().unwrap().remove("sessionID");
+                if event["type"] == "session.moved" {
+                    if let Some(mut session) = self.session(sid) {
+                        for key in ["location", "projectID", "subpath"] {
+                            session[key] = event["data"][key].clone();
+                        }
+                        let _ = self.db.lock().unwrap().execute(
+                            "UPDATE tui_sessions SET data=? WHERE id=?",
+                            params![session.to_string(), sid],
+                        );
+                    }
+                }
+                if let Some(seq) = event["durable"]["seq"].as_u64() {
+                    self.advance_sequence(seq);
+                    self.save_sequence(seq);
+                }
+                let _ = self.events.send(fact.to_string());
+            }
             "execution.started" => {
                 if let Some(id) = event["itemID"].as_str() {
                     if !self.deliver_user(sid, id, event["_users"].get(id)) {
@@ -1272,7 +1293,20 @@ async fn session_route(
         }
     }
     match (method, action) {
-        ("GET", "") => reply(200, json!({"data":session})),
+        ("GET", "") => {
+            let placement = match rpc(state, json!({"op":"session.history","sessionID":sid})).await
+            {
+                Ok(value) => value,
+                Err(status) => return failure(status, "Session unavailable"),
+            };
+            let mut session = session;
+            for key in ["location", "projectID", "subpath"] {
+                if let Some(value) = placement.get(key) {
+                    session[key] = value.clone();
+                }
+            }
+            reply(200, json!({"data":session}))
+        }
         ("POST", "agent") | ("POST", "model") => {
             if action == "agent" && body["agent"] != "rust"
                 || action == "model" && body["model"] != api.model()
@@ -1421,6 +1455,12 @@ async fn session_route(
                 Ok(event)=>event,
                 Err(status)=>return failure(status,"Control admission failed"),
             };
+            if result.is_null() && action == "move" {
+                return Response::builder()
+                    .status(204)
+                    .body(Full::new(Bytes::new()).boxed_unsync())
+                    .unwrap();
+            }
             let event = &result["event"];
             let seq = event["durable"]["seq"].as_u64().unwrap();
             api.advance_sequence(seq);

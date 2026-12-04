@@ -300,3 +300,21 @@ fn legacy_public_receipt(
         "delivery":if pending==2 {"steer"} else {"queue"},"time":value["time"]}),
     ))
 }
+
+pub(crate) fn runtime_directory(db: &Connection, session: &str) -> Result<String> {
+    let exists:bool=db.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='session_runtime_locations')",[],|row|row.get(0)).map_err(|_| "STORAGE_FAILED")?;
+    if exists {
+        if let Some(directory) = db
+            .query_row(
+                "SELECT directory FROM session_runtime_locations WHERE session=?",
+                [session],
+                |row| row.get::<_, String>(0),
+            )
+            .optional()
+            .map_err(|_| "STORAGE_FAILED")?
+        {
+            return Ok(directory);
+        }
+    }
+    directory(db, session)
+}
