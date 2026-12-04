@@ -812,7 +812,7 @@ class ControlAdmission(unittest.TestCase):
                 message
                 for message in completed_history
                 if message["type"] == "user"
-                and any(part.get("text") == root_text for part in message["content"])
+                and message["text"] == root_text
             ]
             self.assertEqual(len(root_user), 1)
             assistant = [
