@@ -1,0 +1,43 @@
+{
+  "story": "M3.07.model-ws-checkpoint",
+  "task": "M3.07.model-ws-checkpoint",
+  "accepted": true,
+  "attempt": 5,
+  "platform": "Linux ARM64",
+  "candidate": "5153c90b6f46e35fd5fb6bee840e18a9d51b3e4c",
+  "binary_sha256": "906305754570043f98a74115fa7519a21245613f8706d13c060b72b668122fe0",
+  "build": "specs/evidence/rust-m3-model-ws-checkpoint/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-model-ws-checkpoint/reference.json",
+    "sha256": "fa60b274fd23072cb0f449e6aa5c7f425c65f90682c1dd24efb794fb4bf731e1"
+  },
+  "review": "WC-R01–04 independent review found no blocking defects. Frozen native host and real loopback Responses WebSocket exercised session isolation, stale/rotate recovery, classified errors, partial text, interrupt and close. A secondary teardown exception can mask an earlier assertion in a few failure-only test branches. All frozen cases passed without resource warnings.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-model-ws-checkpoint/ws-r3-build.log.gz",
+      "sha256": "b13ad8e8d92db20ee78d86d0811582c1d3eee3fa6c9f49dc78b732b6e16cfb86"
+    },
+    {
+      "path": "specs/evidence/rust-m3-model-ws-checkpoint/ws-r5-cargo.log.gz",
+      "sha256": "21037c757088c046d3b21a0cac0c132b9252312a2e2923afb8b6b13bf2e251b7"
+    },
+    {
+      "path": "specs/evidence/rust-m3-model-ws-checkpoint/ws-r5-typecheck.log.gz",
+      "sha256": "da6bd10b608a77b6e1a2f6682c67691f4d4a3dbf0670ec1f7a0a98d9f3ae7c9f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-model-ws-checkpoint/ws-r5-frozen.log.gz",
+      "sha256": "2187c3e5ce05c07a0f4296ec8c90f2b1d1302a36dccfd67c1c333e9aa2fbd541"
+    },
+    {
+      "path": "specs/evidence/rust-m3-model-ws-checkpoint/ws-r4-retained-http.log.gz",
+      "sha256": "0ae2bc7e4fff123ecad0f5e4a81975f082bed83301e6d24be3b521d735e1f025"
+    }
+  ],
+  "entry": "serve --model-transport openai-responses-ws --base-url http://127.0.0.1:PORT/v1/responses --step-accounting logical --tool-policy none",
+  "observations": [
+    "A and B used distinct sockets. B completed while A was held. Next A used the saved response ID and a delta on its first socket.",
+    "After an explicit pre-output rejection the target step had one logical step and two physical attempts. Stale checkpoint reused the socket, rotation closed the old socket. The single full send included the first user, assistant answer and new user. Repeated rejection ended the execution.",
+    "Authentication and policy failures, and explicit rejection following a visible partial answer, ended without full replay. Interrupt and ordinary close released the respective channels."
+  ]
+}

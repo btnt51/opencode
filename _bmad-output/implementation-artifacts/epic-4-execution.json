@@ -501,10 +501,9 @@
       "legacy_task_id": "M3.07.r03",
       "title": "Full-context retry ровно один раз после rejection.",
       "dependencies": "M3.07.r01",
-      "status": "blocked-dependency",
+      "status": "in-progress",
       "budget_id": "M3.07.r03",
-      "attempts_used": 1,
-      "blocking_condition": "Пользователь выделил M3.07.model-ws-checkpoint в отдельную задачу. Для приёмки истории нужен её рабочий результат.",
+      "attempts_used": 2,
       "partial_evidence": "specs/evidence/rust-m3-full-context-retry/partial.json",
       "depends_on_followup": [
         "M3.07.model-ws-checkpoint"
@@ -617,7 +616,9 @@
       "legacy_task_id": "M3.07.r04",
       "title": "Durable checkpoint сохраняет attempts/usage.",
       "dependencies": "M3.07.r01–M3.07.r03",
-      "status": "planned"
+      "status": "planned",
+      "budget_id": "M3.07.r04",
+      "attempts_used": 0
     },
     {
       "id": "4-054",
@@ -704,7 +705,9 @@
       "legacy_task_id": "M3.20.r04",
       "title": "Crash during provider/stream continuation.",
       "dependencies": "M3.07",
-      "status": "planned"
+      "status": "planned",
+      "budget_id": "M3.20.r04",
+      "attempts_used": 0
     },
     {
       "id": "4-063",
@@ -739,7 +742,9 @@
       "legacy_task_id": "M3.20.r06",
       "title": "Crash/restart host and reconcile duplicate effects/attempt limit.",
       "dependencies": "M3.20.r01–M3.20.r05",
-      "status": "planned"
+      "status": "planned",
+      "budget_id": "M3.20.r06",
+      "attempts_used": 0
     },
     {
       "id": "4-067",
@@ -899,12 +904,9 @@
       "M3.12.r03.mcp-guidance.initial"
     ],
     "history_unreconciled": [],
-    "followup_tasks": {
-      "4-042": "M3.07.model-ws-checkpoint"
-    },
+    "followup_tasks": {},
     "direct_blocked_stories": [
       "4-013",
-      "4-042",
       "4-051"
     ]
   },
@@ -947,7 +949,7 @@
     },
     "M3.07.model-ws-checkpoint": {
       "title": "WebSocket-транспорт модели с контрольными точками",
-      "status": "in-progress",
+      "status": "accepted",
       "spec": "specs/rust-m3-model-ws-checkpoint-task.md",
       "blocks": [
         "4-042"
@@ -955,7 +957,10 @@
       "attempt_limit": 14,
       "scope": "separate-task",
       "decision_date": "2026-12-03",
-      "attempts_used": 4
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m3-model-ws-checkpoint/act.json",
+      "candidate": "5153c90b6f46e35fd5fb6bee840e18a9d51b3e4c",
+      "binary_sha256": "906305754570043f98a74115fa7519a21245613f8706d13c060b72b668122fe0"
     },
     "M3.04.control-admission": {
       "title": "Приём и выбор durable Session controls",
