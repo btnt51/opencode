@@ -595,7 +595,7 @@
       "dependencies": "M3.04.r01,M3.17.r01,M3.17.r02",
       "status": "blocked-dependency",
       "budget_id": "M3.04.r03",
-      "attempts_used": 1,
+      "attempts_used": 2,
       "blocking_condition": "Приёмка требует штатного выбора и завершения обоих типов control. Ожидаются M3.04.control-admission, 4-060 и 4-065.",
       "partial_evidence": "specs/evidence/rust-m3-control-order/partial.json",
       "baseline_dependencies": "M3.04.r01",
@@ -751,9 +751,12 @@
       "legacy_task_id": "M3.20.r06",
       "title": "Crash/restart host and reconcile duplicate effects/attempt limit.",
       "dependencies": "M3.20.r01–M3.20.r05",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.20.r06",
-      "attempts_used": 1
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m3-crash-reconciliation/act.json",
+      "candidate": "97ed057d4c67ca83885681d13e3a69b9a6267590",
+      "binary_sha256": "a36b2c6be668567c78f30a11df25d480cedb7ae5c4fcf9bb6c9fe657cba68c97"
     },
     {
       "id": "4-067",
@@ -802,7 +805,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 50,
+  "accepted": 51,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -915,6 +918,18 @@
         "4-053"
       ],
       "profile": "Linux ARM64, physical attempts of logical sessions, local HTTP/Responses WS, managed crash/reopen."
+    },
+    "M3.20": {
+      "status": "accepted",
+      "stories": [
+        "4-022",
+        "4-039",
+        "4-057",
+        "4-061",
+        "4-062",
+        "4-066"
+      ],
+      "profile": "Linux ARM64 controlled admission/delivery/claim/stream/safe echo/Job crash cuts and recovery allowance reconciliation."
     }
   },
   "blocking_conditions": {
@@ -983,7 +998,7 @@
     },
     "M3.04.control-admission": {
       "title": "Приём и выбор durable Session controls",
-      "status": "planned",
+      "status": "in-progress",
       "spec": "specs/rust-m3-control-admission-task.md",
       "blocks": [
         "4-051",
@@ -996,7 +1011,9 @@
         "M3.04.r04"
       ],
       "attempt_limit": 14,
-      "scope": "separate-task"
+      "scope": "separate-task",
+      "budget_id": "M3.04.r03",
+      "attempts_used": 2
     }
   }
 }

@@ -139,3 +139,5 @@ deferred: []
 4-053 принята на попытке 2. [Акт сохранения attempts и usage](../../specs/evidence/rust-m3-durable-attempt-usage/act.json). Группа M3.07 завершена, в эпике приняты 49 из 72 историй.
 
 4-062 принята на попытке 6. [Проверка аварии внутри повторного stream](../../specs/evidence/rust-m3-crash-stream-continuation/act.json) включает положительное наблюдение на Original 2.3.2, две закрытые копии native профиля и контроль terminal reopen. Всего приняты 50 из 72 историй.
+
+4-066 принята. [Матрица границ](../../specs/evidence/rust-m3-crash-reconciliation/reference.json) и [акт](../../specs/evidence/rust-m3-crash-reconciliation/act.json) завершили группу M3.20. Принята 51 из 72 историй. Открыта стадия M3.04.control-admission с общим бюджетом M3.04.r03, попытка 2/14.

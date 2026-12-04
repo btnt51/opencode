@@ -1,0 +1,61 @@
+{
+  "profile": "Linux ARM64 controlled native recovery",
+  "matrix": [
+    {
+      "story": "4-022",
+      "phase": "SIGXFSZ before acknowledged admission; SIGKILL after ACK.",
+      "observed": "Precommit rollback; acknowledged undelivered ID is present once and no model request ran.",
+      "limit": "Not an observation of the exact post-commit pre-wake window.",
+      "source": "specs/evidence/rust-m3-admission-crash/act.json",
+      "sha256": "c85b3e4223e3d5162dc32ad0b00f8470a1f939c9522ddbfc4e969848a8c5833e"
+    },
+    {
+      "story": "4-039",
+      "phase": "Delivery and cold/managed restart.",
+      "observed": "Original user and separate typed restart notice remain distinct with stable identity; a closed period is inert.",
+      "limit": "Physical-profile public cut, not an interior SQL cut.",
+      "source": "specs/evidence/rust-m3-delivery-crash/act.json",
+      "sha256": "b58d3babf40e31482ee44755759369b3ca90abf71001e5d1f7ed9b96eed92581"
+    },
+    {
+      "story": "4-061",
+      "phase": "Before acquisition, held request, and after confirmed successful settlement.",
+      "observed": "Read-only cold claim receipts: absent / present / absent. Only the held root is eligible for recovery.",
+      "limit": "No observation of the interval between terminal completion and claim release.",
+      "source": "specs/evidence/rust-m3-claim-crash/act.json",
+      "sha256": "199638856ec81269893586aa31c6366da45681101e2d6991a2fc4b8d5e72b1cc"
+    },
+    {
+      "story": "4-062",
+      "phase": "Second actual provider request, partial stream, owned SIGKILL.",
+      "observed": "Third request completes same root. One V2 unfinished ID, a separate successful ID, one User; terminal reopen is inert.",
+      "limit": "Three physical sends are real work. Native restart ordinal1 is inferred from explicit max1, not a replayed startup event.",
+      "source": "specs/evidence/rust-m3-crash-stream-continuation/act.json",
+      "sha256": "dcb6f34485803b1bc32d47e36484436415a5637d57c0bbdfbff9ee18436bee24"
+    },
+    {
+      "story": "4-057",
+      "phase": "SIGKILL during controlled safe echo callback.",
+      "observed": "No second invocation of that callback in recovery, one aborted result with the original call ID, inert terminal reopens.",
+      "limit": "Only the named safe Promise echo, physical and logical modes.",
+      "source": "specs/evidence/rust-m3-crash-owned-work/act.json",
+      "sha256": "193acccd73c4a7db5dcde41efc38d5423f66da532931c2a8d2c98b18c82f7c27"
+    },
+    {
+      "story": "4-048",
+      "phase": "Retained accepted job result/notification evidence linked by 4-057.",
+      "observed": "Job ownership/notification evidence is separate from the model-step and tool-call observations.",
+      "limit": "Not independent proof for an arbitrary external executor.",
+      "source": "specs/evidence/rust-m3-job-restart/act.json",
+      "sha256": "0dca9a230797343091bcc73c74184c07d4623d211639b2d7a32cff81d340b186"
+    },
+    {
+      "story": "4-063",
+      "phase": "Managed recovery attempt limit and reset.",
+      "observed": "Ordinal 1 through 10 admitted, eleventh blocked before provider; a new root gets fresh recovery allowance.",
+      "limit": "Separate from generic model retry count, and from migration workflow budgets.",
+      "source": "specs/evidence/rust-m3-recovery-limit/act.json",
+      "sha256": "09143a911abd10c801cf381f5201144ac8622cc68e30b681b586de99e5ab6ca9"
+    }
+  ]
+}

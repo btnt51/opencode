@@ -19778,9 +19778,9 @@
     "M3.04.r03": {
       "budget_id": "M3.04.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": null,
-      "state": "blocked-dependency",
+      "attempts_used": 2,
+      "active_attempt": 2,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G оставила полный V2 compaction/move открытым; прежние общие коррекции невозможно отнести к этому результату. M0.44.r07 — Original. 4-040 исключала control ordering.",
       "attempts": [
@@ -19797,6 +19797,13 @@
               "sha256": "f4bcb715310c2adf68737131fb87f5919da2fded1ab4e8b7d4197306a96b1509"
             }
           ]
+        },
+        {
+          "number": 2,
+          "status": "in_progress",
+          "started_at": "2026-12-04T11:08:08.926303+00:00",
+          "stage": "M3.04.control-admission",
+          "scope": "Общая поставка durable приёма и выбора typed controls до move/compaction handlers. Для пересекающейся с 4-051 части используется прежний budget_id; интеграционная история остаётся открытой."
         }
       ],
       "reset": {
@@ -20491,16 +20498,25 @@
       "budget_id": "M3.20.r06",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Исторические M3A/C/D и r01–r05 распределены по другим результатам. Ранее не выделены циклы reconciliation restart, дубликатов эффектов и лимита попыток в составе r06. Строки не было в обеих копиях.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-04T11:03:50.304932+00:00",
-          "status": "in_progress",
-          "scope": "Свести подтверждённые границы r01–05, повторные эффекты и точную границу restart recovery attempts; проверить полноту без ложного exactly-once."
+          "status": "accepted",
+          "scope": "Свести подтверждённые границы r01–05, повторные эффекты и точную границу restart recovery attempts; проверить полноту без ложного exactly-once.",
+          "ended_at": "2026-12-04T11:07:50.384931+00:00",
+          "check_result": "PASS",
+          "outcome": "Пять дочерних границ сверены по семи принятым актам. Четыре текущих повторных теста PASS; предел 10/11 и 4-062 reuse с тем же SHA.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-crash-reconciliation/act.json",
+              "sha256": "ee830aa80f1390ea86882069b6f2b0fd26a94e3bc88ab9e88d73cb8b05365b7b"
+            }
+          ]
         }
       ],
       "reset": {
@@ -20512,5 +20528,5 @@
       }
     }
   },
-  "updated_at": "2026-12-04T11:03:50.304932+00:00"
+  "updated_at": "2026-12-04T11:08:08.926303+00:00"
 }
