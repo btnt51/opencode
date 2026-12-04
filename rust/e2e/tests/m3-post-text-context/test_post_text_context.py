@@ -80,6 +80,11 @@ class Server:
                 except subprocess.TimeoutExpired:
                     self.process.kill()
                     self.process.wait(timeout=5)
+        self.close_stdout()
+
+    def close_stdout(self):
+        if self.process is not None and self.process.poll() is not None and self.process.stdout is not None:
+            self.process.stdout.close()
 
     def request(self, method, path, body=None, native=False):
         data = None if body is None else json.dumps(body).encode()
@@ -104,8 +109,11 @@ class Server:
         return response["result"]
 
     def close_owner(self):
-        self.native({"id": "close-owner", "op": "close"})
-        self.process.wait(timeout=10)
+        try:
+            self.native({"id": "close-owner", "op": "close"})
+            self.process.wait(timeout=10)
+        finally:
+            self.close_stdout()
 
 
 class PostTextContextTests(unittest.TestCase):
