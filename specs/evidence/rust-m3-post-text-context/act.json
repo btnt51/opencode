@@ -1,0 +1,29 @@
+{
+  "story": "4-072-prerequisite",
+  "task": "M3.07.post-text-context",
+  "accepted": true,
+  "attempt": 5,
+  "platform": "Linux ARM64",
+  "candidate": "b2cb3e0420dbc66384456f94432b6302606dc810",
+  "binary_sha256": "7bf6f782e1da572cf91bdcae62ca9e2a17f1048549e203138a9560ac819713e4",
+  "build": "specs/evidence/rust-m3-post-text-context/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-post-text-context/reference.json",
+    "sha256": "3a4716ac848e94cd0c5a15804aab935fe93e6c1b323c14db07f57696e36d94f3"
+  },
+  "review": "PT-R01–05. Независимое ревью принято. Оба wire/history сценария прошли с точным сравнением messages и retry events через settlement; legacy/tool и реальная авария 4-062 проверены отдельно. Новые fixtures закрывают процессы и pipes. Неизменённая старая Python-оснастка retained M3D выводит ResourceWarning о прежнем stdout при успешном результате.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-post-text-context/posttext-r4-cargo.log.gz",
+      "sha256": "7eebecc3ee570b86de869fbadbc117d2eb69031906b92a1048a84b1391343aac"
+    },
+    {
+      "path": "specs/evidence/rust-m3-post-text-context/posttext-r5-frozen.log.gz",
+      "sha256": "2b26a7153d28ef8405ca3e7a3d91d38f4d3052875b659398e0c15565f914f995"
+    },
+    {
+      "path": "specs/evidence/rust-m3-post-text-context/posttext-r5-retained.log.gz",
+      "sha256": "3071c395ecc750bcc356cd0a2ce59bedad18d39604da17ce7ac635a8fa3dac5f"
+    }
+  ]
+}

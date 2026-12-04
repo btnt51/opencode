@@ -1,0 +1,3 @@
+# Public test correction v1.3 — PT-R02/03
+
+Attempt 4, test-only. Native successful Assistant is selected by role assistant, target terminal content and absence of an error finish/error object; a successful raw message may omit finish. V2 terminal Assistant must still carry finish stop. In the subscription reader explicitly assert the matching execution.period.settled was observed after target completion, including sessionID/periodID and the exact retry count. A timeout cannot establish settlement. Allow bounded 30-second startup/ready wait on this ARM64 host; keep strict behavior assertions. Same test ownership and commands. Coordinator runs all HTTP application checks.

@@ -947,7 +947,40 @@
     "direct_blocked_stories": [
       "4-013",
       "4-051"
-    ]
+    ],
+    "awaiting_scope_decision": {
+      "story": "4-013",
+      "external_prerequisites": [
+        "M4.10",
+        "M5.15/M5.16",
+        "M5.20"
+      ],
+      "verified_instruction_families": 5,
+      "total_instruction_families": 7,
+      "remaining_stories_in_dependency_chain": [
+        "4-013",
+        "4-019",
+        "4-032",
+        "4-033",
+        "4-034",
+        "4-035",
+        "4-036",
+        "4-045",
+        "4-046",
+        "4-047",
+        "4-051",
+        "4-055",
+        "4-059",
+        "4-064",
+        "4-065",
+        "4-068",
+        "4-069",
+        "4-070",
+        "4-071",
+        "4-072"
+      ],
+      "decision": "Перенести два минимальных локальных сценария MCP и Code Mode с реальным разрешённым вызовом, либо оставить их в исходных этапах миграции."
+    }
   },
   "attempt_reset_authorization": {
     "at": "2026-12-03T07:04:53.631076+00:00",
@@ -965,11 +998,13 @@
     {
       "id": "post-text-no-tool-retry",
       "found_in": "4-041",
-      "status": "open",
+      "status": "resolved",
       "verify_before": "4-072",
       "scope": "При incomplete stream с частичным текстом без tool Original 2.3.2 повторяет исходный prompt. Текущий совместимый native-профиль добавляет Synthetic continuation. Счётчики и раздельные Assistant spans проверяются отдельно.",
       "evidence": "specs/evidence/rust-m3-incomplete-counters/reference.json",
-      "followup": "M3.07.post-text-context"
+      "followup": "M3.07.post-text-context",
+      "qualification": "specs/evidence/rust-m3-post-text-context/act.json",
+      "resolved_scope": "HTTP logical V2: повтор использует исходный model context. Ошибочный частичный Assistant остаётся в истории; native/physical, tool и crash профили сохраняют свою семантику."
     }
   ],
   "followup_tasks": {
@@ -1026,7 +1061,7 @@
     },
     "M3.07.post-text-context": {
       "title": "Контекст повторного запроса при обрыве текста без вызова инструмента",
-      "status": "in-progress",
+      "status": "accepted",
       "spec": "specs/rust-m3-post-text-context-task.md",
       "blocks": [
         "4-072"
@@ -1035,9 +1070,12 @@
         "M3.07.r02"
       ],
       "attempt_limit": 14,
-      "attempts_used": 1,
+      "attempts_used": 5,
       "budget_id": "M3.07.post-text-context",
-      "scope": "separate-task"
+      "scope": "separate-task",
+      "qualification": "specs/evidence/rust-m3-post-text-context/act.json",
+      "candidate": "b2cb3e0420dbc66384456f94432b6302606dc810",
+      "binary_sha256": "7bf6f782e1da572cf91bdcae62ca9e2a17f1048549e203138a9560ac819713e4"
     }
   }
 }

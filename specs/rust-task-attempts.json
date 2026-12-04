@@ -20703,20 +20703,61 @@
     "M3.07.post-text-context": {
       "budget_id": "M3.07.post-text-context",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Отдельный результат по содержимому нового provider request. M3.07.r02 принят на попытке 4 только по counters/identity, расхождение зафиксировано отдельно. Предыдущие наблюдения сохранены в его акте и не выдаются за коррекцию этого результата.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-04T13:16:35.073779+00:00",
-          "status": "in_progress",
-          "scope": "Проверить и исправить содержимое post-text/no-tool retry в эталонном совместимом профиле 2.3.2; сохранить raw/legacy и crash семантику по контракту."
+          "status": "unsuccessful",
+          "scope": "Проверить и исправить содержимое post-text/no-tool retry в эталонном совместимом профиле 2.3.2; сохранить raw/legacy и crash семантику по контракту.",
+          "ended_at": "2026-12-04T13:21:24.067830+00:00",
+          "reason": "Попытка локального запуска tester без разрешённого loopback завершилась запретом bind до выполнения assertions. Интеграционную проверку выполняет координатор с разрешённым localhost и явным замороженным бинарником."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T13:21:24.067830+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T13:25:55.947988+00:00",
+          "reason": "Clippy -D warnings: needless_option_as_deref в последнем EOF блоке. Review: native transcript ещё не проверен напрямую, подсчёт retry прекращается на ожидаемом числе, cleanup при ошибках setup/close неполон. Production contract остаётся прежним."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T13:25:55.947988+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T13:29:41.330454+00:00",
+          "reason": "Clippy исправлен. На loopback кейс partial/success дошёл до ошибочного ожидания finish stop в native success; V2 идёт с finish stop, raw успешная запись может не иметь finish. Один холодный запуск превысил 10 секунд readiness. В тесте явно подтвердить period.settled после completion и считать все события."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T13:29:41.330454+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T13:31:51.680069+00:00",
+          "reason": "Обе поведенческие проверки прошли, но Python сообщил ResourceWarning о незакрытых stdout PIPE двух собственных экземпляров сервера после reopen/cleanup. Исправление fixture, тот же production binary."
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-04T13:31:51.680069+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T13:37:17.784634+00:00",
+          "check_result": "PASS",
+          "outcome": "Проверен чистый повтор HTTP logical V2 после partial text без tools; в истории сохраняется ошибочный Assistant с отдельным ID, счётчики и старые профили подтверждены.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-post-text-context/act.json",
+              "sha256": "468e11357fcbb3635e28b1e87cafdb1a9af5f7d731500e6e158f0101ea8856ea"
+            }
+          ]
         }
       ]
     }
   },
-  "updated_at": "2026-12-04T13:16:35.073779+00:00"
+  "updated_at": "2026-12-04T13:37:17.784634+00:00"
 }
