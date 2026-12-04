@@ -968,7 +968,8 @@
       "status": "open",
       "verify_before": "4-072",
       "scope": "При incomplete stream с частичным текстом без tool Original 2.3.2 повторяет исходный prompt. Текущий совместимый native-профиль добавляет Synthetic continuation. Счётчики и раздельные Assistant spans проверяются отдельно.",
-      "evidence": "specs/evidence/rust-m3-incomplete-counters/reference.json"
+      "evidence": "specs/evidence/rust-m3-incomplete-counters/reference.json",
+      "followup": "M3.07.post-text-context"
     }
   ],
   "followup_tasks": {
@@ -1022,6 +1023,21 @@
       "qualification": "specs/evidence/rust-m3-control-admission/act.json",
       "candidate": "3de1c78562d76051cd8f75bb453a19a3c4eea70e",
       "binary_sha256": "d62a930a626e71a0cc23f53184ca021cdd9bd7aa4e9fcb9fb4284987a06f83e7"
+    },
+    "M3.07.post-text-context": {
+      "title": "Контекст повторного запроса при обрыве текста без вызова инструмента",
+      "status": "in-progress",
+      "spec": "specs/rust-m3-post-text-context-task.md",
+      "blocks": [
+        "4-072"
+      ],
+      "dependencies": [
+        "M3.07.r02"
+      ],
+      "attempt_limit": 14,
+      "attempts_used": 1,
+      "budget_id": "M3.07.post-text-context",
+      "scope": "separate-task"
     }
   }
 }
