@@ -20638,17 +20638,58 @@
     "M3.17.r01": {
       "budget_id": "M3.17.r01",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Ни один из двух реестров не содержит M3.17.r01 или законченного native Move. Исторический M3D и общая admission stage не дают точного числа циклов отдельного move-handler; M0.48.r01/r03 и M0.44.r07 относятся к Original.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-04T12:30:34.940258+00:00",
-          "status": "in_progress",
-          "scope": "Реальный move handler в native Session. Подтвердить отмену, конфликт и terminal placement по M0.48.r01/r03, M0.44.r07 после принятой общей admission/selection стадии."
+          "status": "unsuccessful",
+          "scope": "Реальный move handler в native Session. Подтвердить отмену, конфликт и terminal placement по M0.48.r01/r03, M0.44.r07 после принятой общей admission/selection стадии.",
+          "ended_at": "2026-12-04T12:47:30.368990+00:00",
+          "reason": "Независимое review: восстановление припаркованного moveContinuation ошибочно допускает исполнение в A до move, а проверка политики старта использует lexical вместо сохранённого canonical каталога. V2 тест стартует неподдерживаемый тип сервера; нужны проверки фактического alias/reopen и active source removal до admission, cancel-before-moved. Первичные Cargo check/clippy прошли."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T12:47:30.368990+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T12:52:55.940768+00:00",
+          "reason": "Публичный прогон 3/4: A→B→A сохраняет историю, поэтому отсутствие прежнего B marker во всём контексте — неверное ожидание. Review: queued move за steered move на продолжающемся root преждевременно исполняется до B-вызова; synthetic был добавлен в тесте после немедленного переноса вместо до него. Исправить reselect scope и адресные регрессии."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T12:52:55.940768+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T12:58:41.382254+00:00",
+          "reason": "Affected review: production reselect/recovery исправлены, synthetic сохранён. Stepped fixture задаёт deny для A и ошибочно ожидает содержимое marker файла вместо канонического permission.rejected в tool result. Исправляется только ожидаемый результат."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T12:58:41.382254+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T13:05:56.234445+00:00",
+          "reason": "5 из 7 move-сценариев прошли на c8a8f39e61, в т.ч. продолжение в B перед queued transfer в A. Две ошибки fixture: native Synthetic inbox не имеет payload (он есть в публичном admission event); после исчезновения A тест неверно сменил прежний DB anchor A на B. В совместимости Git fixture запросил уже исполненный idle move как pending."
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-04T13:05:56.234445+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T13:15:55.151217+00:00",
+          "check_result": "PASS",
+          "outcome": "Реальный move сохраняет порядок событий, правильную Location и продолжение того же root; прямой перенос сохраняет чужой pending ввод. Все семь сценариев move и 25 проверок совместимости прошли.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-session-move/act.json",
+              "sha256": "1510e928d62e2073f73991e3c49b0ffc0829837d1d6398abab5e3d414412537f"
+            }
+          ]
         }
       ],
       "reset": {
@@ -20660,5 +20701,5 @@
       }
     }
   },
-  "updated_at": "2026-12-04T12:30:34.940258+00:00"
+  "updated_at": "2026-12-04T13:15:55.151217+00:00"
 }

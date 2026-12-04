@@ -596,7 +596,7 @@
       "status": "blocked-dependency",
       "budget_id": "M3.04.r03",
       "attempts_used": 13,
-      "blocking_condition": "Полная проверка обработки и порядка ожидает приёмки 4-060 и 4-065.",
+      "blocking_condition": "Приём и выбор controls и реальный move (4-060) приняты. Полная проверка порядка ждёт обработчик compaction 4-065.",
       "partial_evidence": "specs/evidence/rust-m3-control-order/partial.json",
       "baseline_dependencies": "M3.04.r01",
       "depends_on_followup": [
@@ -689,13 +689,16 @@
       "legacy_task_id": "M3.17.r01",
       "title": "Move control conflict/cancel/result.",
       "dependencies": "M3.01–03,M3.04.r01,M3.04.r02,M3.04.r04",
-      "status": "in-progress",
+      "status": "accepted",
       "baseline_dependencies": "M3.01–04",
       "depends_on_followup": [
         "M3.04.control-admission"
       ],
       "budget_id": "M3.17.r01",
-      "attempts_used": 1
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m3-session-move/act.json",
+      "candidate": "d81549ade7f437523de3d473c87eb4bf242ffcca",
+      "binary_sha256": "9f169470b702fadc3d81cd3bb005b470d6ffdb0ab70621cdcf129206c7eb192d"
     },
     {
       "id": "4-061",
@@ -807,7 +810,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 51,
+  "accepted": 52,
   "parents": {
     "M3.01": {
       "status": "accepted",

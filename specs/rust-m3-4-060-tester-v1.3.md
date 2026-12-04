@@ -1,0 +1,3 @@
+# Public test correction v1.3 — MV-R04
+
+Attempt 4, test-only. The phase-gated case in rust/e2e/tests/m3-move-control/test_move_control.py configures A to deny reads of marker.txt, B to allow. The provider message for tool_call_id "phase-read-call" has a content JSON string; decode and expect {error:{type:"permission.rejected",message:"Permission denied: read"},content:[]}. Neither marker file appears in that tool result. In public native history the corresponding tool result is isError:true and output.code is PERMISSION_DENIED. No production contract change. Allow only the above test-file changes. Coordinator runs python3 -m unittest discover -s e2e/tests/m3-move-control -p 'test_*.py' -v from product rust/. A syntax check of the owned Python file is allowed.
