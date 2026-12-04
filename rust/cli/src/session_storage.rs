@@ -113,6 +113,24 @@ pub(crate) fn append_restart_notice(db: &Connection, session: &str) -> Result<()
     saved
 }
 
+pub(crate) fn restart_notice_sequences(
+    db: &Connection,
+    session: &str,
+) -> Result<std::collections::HashSet<u64>> {
+    let exists: bool = db.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='restart_notices')", [], |row| row.get(0))
+        .map_err(|_| "STORAGE_FAILED")?;
+    if !exists {
+        return Ok(std::collections::HashSet::new());
+    }
+    let mut statement = db
+        .prepare("SELECT seq FROM restart_notices WHERE session=?")
+        .map_err(|_| "STORAGE_FAILED")?;
+    let rows = statement
+        .query_map([session], |row| row.get::<_, u64>(0))
+        .map_err(|_| "STORAGE_FAILED")?;
+    rows.map(|row| row.map_err(|_| "STORAGE_FAILED")).collect()
+}
+
 pub(crate) fn restart_notices(db: &Connection, session: &str) -> Result<serde_json::Value> {
     let exists: bool = db.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='restart_notices')", [], |row| row.get(0))
         .map_err(|_| "STORAGE_FAILED")?;

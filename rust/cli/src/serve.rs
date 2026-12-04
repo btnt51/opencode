@@ -166,7 +166,11 @@ pub fn main(args: &[OsString]) -> ExitCode {
         Err(_) => return ExitCode::FAILURE,
     };
     command
-        .arg("__serve-agent")
+        .arg(if tui.is_some() {
+            "__serve-tui-agent"
+        } else {
+            "__serve-agent"
+        })
         .args(agent_args)
         .env_remove("OPENCODE_RUST_HTTP_TOKEN")
         .stdin(Stdio::piped())

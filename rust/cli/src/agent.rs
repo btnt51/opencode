@@ -25,6 +25,7 @@ struct Config {
     model_host: Arc<logical::ModelHost>,
     locations: std::collections::HashMap<String, Arc<Config>>,
     transport: bool,
+    tui_compat: bool,
     db: String,
     directory: String,
     url: Url,
@@ -398,6 +399,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         model_host,
         locations,
         transport: false,
+        tui_compat: false,
         db: required("--db")?.into(),
         directory,
         url,
@@ -837,9 +839,27 @@ fn public_history(db: &Connection, session: &str) -> Result<Json> {
     value.set("messages", Json::Array(messages));
     Ok(value)
 }
-fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Vec<Json>> {
+fn provider_messages(
+    db: &Connection,
+    session: &str,
+    logical: bool,
+    tui_compat: bool,
+) -> Result<Vec<Json>> {
     let mut messages = raw_messages(db, session)?;
+    let restart_notices = if logical && tui_compat {
+        session_storage::restart_notice_sequences(db, session)?
+    } else {
+        std::collections::HashSet::new()
+    };
     for message in &mut messages {
+        if message.get("role").is_some_and(|role| role.is("system"))
+            && message
+                .get("seq")
+                .and_then(Json::integer)
+                .is_some_and(|seq| restart_notices.contains(&seq))
+        {
+            message.set("role", Json::string("user"));
+        }
         let instructions = message
             .get("type")
             .is_some_and(|kind| kind.is("instructions"));
@@ -1115,17 +1135,19 @@ fn identifier(v: &Value) -> bool {
     })
 }
 pub fn main(args: &[OsString]) -> ExitCode {
-    start(args, false)
+    start(args, false, false)
 }
-pub(super) fn transport_main(args: &[OsString]) -> ExitCode {
-    start(args, true)
+pub(super) fn transport_main(args: &[OsString], tui_compat: bool) -> ExitCode {
+    start(args, true, tui_compat)
 }
-fn start(args: &[OsString], transport: bool) -> ExitCode {
+fn start(args: &[OsString], transport: bool, tui_compat: bool) -> ExitCode {
     let c = match config(args) {
         Ok(mut c) => {
             c.transport = transport;
+            c.tui_compat = tui_compat;
             for profile in c.locations.values_mut() {
                 Arc::get_mut(profile).unwrap().transport = transport;
+                Arc::get_mut(profile).unwrap().tui_compat = tui_compat;
             }
             Arc::new(c)
         }
@@ -1309,7 +1331,7 @@ async fn execute(
             return Err("LIMIT_EXCEEDED");
         }
         epoch_steps += 1;
-        let messages = provider_messages(&db.lock().unwrap(), s, false)?;
+        let messages = provider_messages(&db.lock().unwrap(), s, false, false)?;
         let mut body = json!({"model":c.model,"stream":true,"max_tokens":256,"messages":[],"tools":[tool()],"tool_choice":"auto"});
         body["tool_choice"] = match c.tool_policy.as_str() {
             "echo-once" if step == 1 => json!({"type":"function","function":{"name":"echo"}}),

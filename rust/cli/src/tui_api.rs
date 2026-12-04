@@ -113,7 +113,7 @@ impl Api {
             .lock()
             .unwrap()
             .execute(
-                "INSERT OR IGNORE INTO tui_messages VALUES (?,?,?)",
+                "INSERT INTO tui_messages VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data WHERE tui_messages.session=excluded.session AND json_extract(tui_messages.data,'$.type')='assistant' AND json_extract(tui_messages.data,'$.finish') IS NULL AND json_extract(excluded.data,'$.type')='assistant' AND json_extract(excluded.data,'$.finish')='stop'",
                 params![
                     message["id"].as_str().unwrap_or(""),
                     sid,
@@ -189,7 +189,17 @@ impl Api {
         );
     }
     fn finish_span(&self, sid: &str, span: Value) -> bool {
-        if !self.save_message(sid,json!({"id":span["id"],"type":"assistant","agent":"rust","model":self.model(),"time":{"created":span["started"],"completed":now()},"content":[{"type":"text","text":span["text"]}],"finish":"stop"})) { self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}})); return false; }
+        let mut message = json!({"id":span["id"],"type":"assistant","agent":"rust","model":self.model(),"time":{"created":span["started"],"completed":now()},"content":[{"type":"text","text":span["text"]}],"finish":"stop"});
+        if let Some(first_token) = span.get("firstToken") {
+            message["time"]["firstToken"] = first_token.clone();
+        }
+        if !self.save_message(sid, message) {
+            self.event(
+                "session.execution.failed",
+                json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}),
+            );
+            return false;
+        }
         self.event("session.text.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"ordinal":0,"text":span["text"]}));
         self.event("session.step.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"finish":"stop","cost":0,"tokens":tokens()}));
         true
@@ -239,10 +249,31 @@ impl Api {
                     self.start_span(sid);
                 }
             }
+            "attempt.started" => {
+                // A failed physical attempt can leave a public started span,
+                // but its replacement must not complete that span's identity.
+                let started = self
+                    .active
+                    .lock()
+                    .unwrap()
+                    .get(sid)
+                    .is_some_and(|span| span.get("firstToken").is_some());
+                if started {
+                    self.start_span(sid);
+                }
+            }
             "text.delta" => {
                 let mut active = self.active.lock().unwrap();
                 if let Some(span) = active.get_mut(sid) {
                     let delta = event["content"].as_str().unwrap_or("");
+                    if !delta.is_empty() && span.get("firstToken").is_none() {
+                        let first_token = now();
+                        if !self.save_message(sid, json!({"id":span["id"],"type":"assistant","agent":"rust","model":self.model(),"time":{"created":span["started"],"firstToken":first_token},"content":[{"type":"text","text":""}]})) {
+                            self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                            return;
+                        }
+                        span["firstToken"] = json!(first_token);
+                    }
                     span["text"] = json!(format!("{}{delta}", span["text"].as_str().unwrap_or("")));
                     self.event("session.text.delta",json!({"sessionID":sid,"assistantMessageID":span["id"],"ordinal":0,"delta":delta}));
                 }
@@ -257,6 +288,20 @@ impl Api {
                     }
                     self.event("session.execution.succeeded", json!({"sessionID":sid}));
                 } else if event["event"] == "execution.interrupted" {
+                    if event["reason"] != "shutdown" {
+                        if let Some(span) = span {
+                            // Explicit user interruption discards only this live
+                            // span; crash-preserved historical spans stay intact.
+                            let deleted = self.db.lock().unwrap().execute(
+                                "DELETE FROM tui_messages WHERE id=? AND session=? AND json_extract(data,'$.type')='assistant' AND json_extract(data,'$.finish') IS NULL",
+                                params![span["id"].as_str().unwrap_or(""), sid],
+                            );
+                            if deleted.is_err() {
+                                self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                                return;
+                            }
+                        }
+                    }
                     self.event("session.execution.interrupted",json!({"sessionID":sid,"reason":if event["reason"] == "shutdown" {"shutdown"} else {"user"}}));
                 } else {
                     let error = json!({"type":"provider","message":"Native execution failed"});
@@ -461,8 +506,8 @@ fn preserved_time(value: &Value) -> Option<Value> {
         .map(|_| value.clone())
 }
 
-// Native order is authoritative; assistant ordinal mapping is safe only when
-// every preserved assistant has a matching committed text span in that order.
+// Completed assistants follow native order. Started spans belong only to the
+// public projection and remain anchored to their preceding projected message.
 fn reconcile_history(
     native: &Value,
     projected: &[Value],
@@ -474,7 +519,7 @@ fn reconcile_history(
     let messages = native["messages"].as_array().ok_or(())?;
     let assistants = projected
         .iter()
-        .filter(|message| message["type"] == "assistant")
+        .filter(|message| message["type"] == "assistant" && message["finish"] == "stop")
         .collect::<Vec<_>>();
     let native_assistants = messages
         .iter()
@@ -581,6 +626,34 @@ fn reconcile_history(
             return Err(());
         }
         result.push(value);
+    }
+    for (index, value) in projected
+        .iter()
+        .enumerate()
+        .filter(|(_, value)| value["type"] == "assistant" && value.get("finish").is_none())
+    {
+        let id = value["id"].as_str().filter(|id| !id.is_empty()).ok_or(())?;
+        let content = value["content"].as_array().ok_or(())?;
+        if content.len() != 1
+            || content[0]["type"] != "text"
+            || content[0]["text"] != ""
+            || preserved_time(&value["time"]["created"]).is_none()
+            || preserved_time(&value["time"]["firstToken"]).is_none()
+            || value.get("usage").is_some()
+            || !ids.insert(id.to_owned())
+        {
+            return Err(());
+        }
+        let anchor = projected[..index]
+            .iter()
+            .rev()
+            .find_map(|previous| {
+                result
+                    .iter()
+                    .position(|message| message["id"] == previous["id"])
+            })
+            .ok_or(())?;
+        result.insert(anchor + 1, value.clone());
     }
     if projected
         .iter()

@@ -17,7 +17,10 @@ fn main() -> ExitCode {
     }
     // The serve subprocess uses an envelope protocol, separate from public agent JSONL.
     if args.first().and_then(|arg| arg.to_str()) == Some("__serve-agent") {
-        return agent::transport_main(&args[1..]);
+        return agent::transport_main(&args[1..], false);
+    }
+    if args.first().and_then(|arg| arg.to_str()) == Some("__serve-tui-agent") {
+        return agent::transport_main(&args[1..], true);
     }
     if args.first().and_then(|arg| arg.to_str()) == Some("agent") {
         return agent::main(&args[1..]);

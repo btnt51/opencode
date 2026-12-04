@@ -880,8 +880,12 @@ impl Driver for Native {
                     self.c.references.as_ref().map_err(|error| *error)?,
                 )?;
             }
-            let mut messages =
-                super::provider_messages(&self.db.lock().unwrap(), &self.session, true)?;
+            let mut messages = super::provider_messages(
+                &self.db.lock().unwrap(),
+                &self.session,
+                true,
+                self.c.tui_compat,
+            )?;
             if self.c.instructions.is_some() {
                 if let Some(baseline) =
                     super::instructions::baseline(&self.db.lock().unwrap(), &self.session)?
