@@ -7,6 +7,12 @@ use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PromotionScope {
+    Input,
+    Steer,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Delivery {
     Queue,
     Steer,
@@ -93,6 +99,13 @@ impl SessionStore {
     }
 }
 impl SessionHandle<'_> {
+    pub fn next_promotable(&self, scope: PromotionScope) -> Result<Option<Value>, SessionError> {
+        let db = self.store.db.lock().map_err(|_| SessionError::Storage)?;
+        session_storage::directory(&db, &self.session_id).map_err(storage)?;
+        session_storage::control::next(&db, &self.session_id, scope == PromotionScope::Steer)
+            .map_err(storage)
+    }
+
     pub fn synthetic(&self, input: SyntheticInput) -> Result<Admission, SessionError> {
         let mut db = self.store.db.lock().map_err(|_| SessionError::Storage)?;
         let transaction = db.transaction_with_behavior(TransactionBehavior::Immediate)?;

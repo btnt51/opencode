@@ -616,7 +616,15 @@ async fn handle(
     // Omit unknown fields and normalize invalid replacement values before wrapping.
     // Invalid replacement types remain invalid without retaining large objects;
     // the agent still decides durable retry precedence before inspecting them.
-    for key in ["op", "sessionID", "itemID", "text", "delivery", "scope"] {
+    for key in [
+        "op",
+        "sessionID",
+        "itemID",
+        "text",
+        "delivery",
+        "scope",
+        "directory",
+    ] {
         if value.get(key).is_some_and(|field| !field.is_string()) {
             value[key] = json!(0);
         }
@@ -634,6 +642,7 @@ async fn handle(
     }
     let fields: &[&str] = match value["op"].as_str().unwrap_or("") {
         "session.create" => &["sessionID", "plugins", "permissions", "location"],
+        "session.move" => &["directory"],
         "session.form.create" => &["sessionID", "title", "fields", "metadata", "formID"],
         "session.form.get" | "session.form.cancel" => &["sessionID", "formID"],
         "session.form.reply" => &["sessionID", "formID", "answer"],

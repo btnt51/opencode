@@ -1398,6 +1398,46 @@ async fn session_route(
             Ok(result) => reply(200, result),
             Err(status) => failure(status, "Interrupt failed"),
         },
+        ("POST", "compact" | "move") => {
+            let delivery = body
+                .get("delivery")
+                .and_then(Value::as_str)
+                .unwrap_or("steer");
+            if !matches!(delivery, "queue" | "steer")
+                || body.get("delivery").is_some_and(|value| !value.is_string())
+            {
+                return failure(400, "Invalid delivery");
+            }
+            let item = match if action == "move" {
+                None
+            } else {
+                body.get("id")
+            } {
+                Some(Value::String(value)) if !value.is_empty() => value.clone(),
+                Some(_) => return failure(400, "Invalid item ID"),
+                None => api.id("inbox"),
+            };
+            let result = match rpc(state,json!({"op":"session.control.admit","sessionID":sid,"itemID":item,"type":if action=="compact" {"compaction"} else {"move"},"directory":body["directory"],"delivery":delivery})).await {
+                Ok(event)=>event,
+                Err(status)=>return failure(status,"Control admission failed"),
+            };
+            let event = &result["event"];
+            let seq = event["durable"]["seq"].as_u64().unwrap();
+            api.advance_sequence(seq);
+            api.save_sequence(seq);
+            if result["admitted"] == true {
+                let _ = api.events.send(event.to_string());
+            }
+            if action == "compact" {
+                let mut value = admission_value(event);
+                value["delivery"] = result["delivery"].clone();
+                return reply(200, json!({"data":value}));
+            }
+            Response::builder()
+                .status(204)
+                .body(Full::new(Bytes::new()).boxed_unsync())
+                .unwrap()
+        }
         ("POST", "prompt") => {
             if body.get("metadata").is_some_and(|value| !value.is_object()) {
                 return failure(400, "Invalid metadata");

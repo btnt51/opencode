@@ -1364,6 +1364,9 @@ pub(super) async fn execute(
             session_step::Outcome::LimitExceeded => return Err("LIMIT_EXCEEDED"),
         };
         let promoted = commit_span(&db, s, &mut promotions, Vec::new(), !needs_continuation)?;
+        if claim(&db.lock().unwrap(), s)?.is_some_and(|state| state["phase"] == "parked") {
+            return Ok(());
+        }
         if !promoted.is_empty() {
             promoted_event(&db.lock().unwrap(), c.transport, s, item, &promoted, step)?;
             epoch = 0;

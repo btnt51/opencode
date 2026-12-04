@@ -1,0 +1,298 @@
+use super::{directory, projection, Result};
+use rusqlite::{params, Connection, OptionalExtension};
+use serde_json::{json, Value};
+use std::path::{Component, Path, PathBuf};
+
+pub(crate) fn pending(db: &Connection, session: &str) -> Result<Vec<Value>> {
+    let mut statement = db
+        .prepare(
+            "SELECT i.id,i.text,i.pending,a.event
+         FROM items i LEFT JOIN admission_events a ON a.item=i.id
+         WHERE i.session=? AND i.pending IN (1,2) ORDER BY i.rowid",
+        )
+        .map_err(|_| "STORAGE_FAILED")?;
+    let rows = statement
+        .query_map([session], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, i64>(2)?,
+                row.get::<_, Option<String>>(3)?,
+            ))
+        })
+        .map_err(|_| "STORAGE_FAILED")?;
+    rows.map(|row| {
+        let (id, text, mode, raw) = row.map_err(|_| "STORAGE_FAILED")?;
+        let event: Value = raw
+            .map(|raw| serde_json::from_str(&raw))
+            .transpose()
+            .map_err(|_| "STORAGE_FAILED")?
+            .unwrap_or(Value::Null);
+        Ok(json!({
+            "id":id,"itemID":id,"sessionID":session,
+            "type":event["data"]["item"]["type"].as_str().unwrap_or("user"),
+            "payload":event["data"]["item"]["payload"],"time":{"created":event["created"]},
+            "text":text,"delivery":if mode==2 {"steer"} else {"queue"}
+        }))
+    })
+    .collect()
+}
+
+pub(crate) fn select(items: &[Value], steer_only: bool) -> Option<Value> {
+    let steers = items
+        .iter()
+        .filter(|item| item["delivery"] == "steer")
+        .collect::<Vec<_>>();
+    let control = steers
+        .iter()
+        .find(|item| matches!(item["type"].as_str(), Some("move" | "compaction")));
+    if control.is_some_and(|item| item["type"] == "compaction") {
+        return control.map(|item| (*item).clone());
+    }
+    steers.first().map(|item| (*item).clone()).or_else(|| {
+        if steer_only {
+            None
+        } else {
+            items.first().cloned()
+        }
+    })
+}
+pub(crate) fn next(db: &Connection, session: &str, steer_only: bool) -> Result<Option<Value>> {
+    let Some(mut item) = select(&pending(db, session)?, steer_only) else {
+        return Ok(None);
+    };
+    if item["payload"].is_null() {
+        let event = super::stored_admission(
+            db,
+            session,
+            item["id"].as_str().ok_or("STORAGE_FAILED")?,
+            true,
+        )?;
+        let mut receipt = event["legacy"].clone();
+        receipt["delivery"] = item["delivery"].clone();
+        return Ok(Some(receipt));
+    }
+    item.as_object_mut().unwrap().remove("itemID");
+    item.as_object_mut().unwrap().remove("text");
+    Ok(Some(item))
+}
+
+pub(crate) fn admit(
+    db: &Connection,
+    session: &str,
+    id: &str,
+    kind: &str,
+    payload: Value,
+    delivery: &str,
+) -> Result<Value> {
+    let location = directory(db, session)?;
+    if let Some((owner, raw)) = db
+        .query_row(
+            "SELECT session,event FROM admission_events WHERE item=?",
+            [id],
+            |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)),
+        )
+        .optional()
+        .map_err(|_| "STORAGE_FAILED")?
+    {
+        let event: Value = serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?;
+        if owner != session || event["data"]["item"]["type"] != kind {
+            return Err("CONFLICT");
+        }
+        if db
+            .query_row(
+                "SELECT pending IN (1,2) FROM items WHERE id=?",
+                [id],
+                |row| row.get::<_, bool>(0),
+            )
+            .map_err(|_| "STORAGE_FAILED")?
+        {
+            return Ok(event);
+        }
+        return Err("CONFLICT");
+    }
+    if db
+        .query_row(
+            "SELECT EXISTS(SELECT 1 FROM items WHERE id=?1)
+         OR EXISTS(SELECT 1 FROM job_notifications WHERE notification_id=?1)
+         OR EXISTS(SELECT 1 FROM sessions,json_each(history) h
+                   WHERE json_extract(h.value,'$.id')=?1 OR json_extract(h.value,'$.itemID')=?1)",
+            [id],
+            |row| row.get::<_, bool>(0),
+        )
+        .map_err(|_| "STORAGE_FAILED")?
+    {
+        return Err("CONFLICT");
+    }
+    if kind == "compaction" {
+        if let Some(raw) = db
+            .query_row(
+                "SELECT a.event FROM items i JOIN admission_events a ON a.item=i.id
+             WHERE i.session=? AND i.pending IN (1,2)
+             AND json_extract(a.event,'$.data.item.type')='compaction'
+             ORDER BY i.rowid LIMIT 1",
+                [session],
+                |row| row.get::<_, String>(0),
+            )
+            .optional()
+            .map_err(|_| "STORAGE_FAILED")?
+        {
+            return serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED");
+        }
+    }
+    let seq = projection::sequence(db, session, 0)?;
+    let event_id: String = db
+        .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
+            row.get(0)
+        })
+        .map_err(|_| "STORAGE_FAILED")?;
+    let created = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|_| "STORAGE_FAILED")?
+        .as_millis() as u64;
+    let event = json!({"id":event_id,"created":created,"type":"session.inbox.enqueued","data":{"sessionID":session,"inboxID":id,"item":{"type":kind,"payload":payload,"delivery":delivery}},"location":{"directory":location},"durable":{"aggregateID":session,"seq":seq,"version":1}});
+    db.execute(
+        "INSERT INTO items VALUES (?,?,?,?)",
+        params![id, session, "", if delivery == "steer" { 2 } else { 1 }],
+    )
+    .map_err(|_| "STORAGE_FAILED")?;
+    db.execute(
+        "INSERT INTO admission_events VALUES (?,?,?,?)",
+        params![id, session, seq, event.to_string()],
+    )
+    .map_err(|_| "STORAGE_FAILED")?;
+    Ok(event)
+}
+fn hash(value: &str) -> String {
+    ring::digest::digest(&ring::digest::SHA1_FOR_LEGACY_USE_ONLY, value.as_bytes())
+        .as_ref()
+        .iter()
+        .flat_map(|byte| {
+            let digits = b"0123456789abcdef";
+            [
+                digits[(byte >> 4) as usize] as char,
+                digits[(byte & 15) as usize] as char,
+            ]
+        })
+        .collect()
+}
+fn command(directory: &Path, program: &str, args: &[&str]) -> Option<String> {
+    let output = std::process::Command::new(program)
+        .current_dir(directory)
+        .args(args)
+        .output()
+        .ok()?;
+    output
+        .status
+        .success()
+        .then(|| String::from_utf8_lossy(&output.stdout).trim().to_owned())
+        .filter(|value| !value.is_empty())
+}
+fn identifier(path: &Path) -> Option<String> {
+    std::fs::read_to_string(path)
+        .ok()
+        .map(|value| value.trim().to_owned())
+        .filter(|value| !value.is_empty() && !value.bytes().any(|byte| byte < 32 || byte == 127))
+}
+pub(crate) fn destination(base: &str, input: &str, allowed: &[String]) -> Result<Value> {
+    let input = input.trim();
+    if input.is_empty() {
+        return Err("INVALID_REQUEST");
+    }
+    let expanded = if input == "~" || input.starts_with("~/") {
+        PathBuf::from(
+            std::env::var_os("OPENCODE_TEST_HOME")
+                .or_else(|| std::env::var_os("HOME"))
+                .ok_or("INVALID_REQUEST")?,
+        )
+        .join(input.strip_prefix("~/").unwrap_or(""))
+    } else {
+        PathBuf::from(input)
+    };
+    let mut lexical = PathBuf::new();
+    for component in Path::new(base).join(expanded).components() {
+        match component {
+            Component::ParentDir => {
+                lexical.pop();
+            }
+            Component::CurDir => {}
+            other => lexical.push(other.as_os_str()),
+        }
+    }
+    let canonical = lexical.canonicalize().map_err(|_| "INVALID_REQUEST")?;
+    if !canonical.is_dir()
+        || !allowed
+            .iter()
+            .any(|location| Path::new(location).canonicalize().ok().as_ref() == Some(&canonical))
+    {
+        return Err("INVALID_REQUEST");
+    }
+    let marker = canonical
+        .ancestors()
+        .find(|path| path.join(".git").exists() || path.join(".hg").exists());
+    let root = marker.unwrap_or(&canonical);
+    let project = if root.join(".git").exists() {
+        let origin = command(root, "git", &["config", "--get", "remote.origin.url"]);
+        let remote = origin.and_then(|origin| {
+            let (host, path) = if let Ok(url) = reqwest::Url::parse(&origin) {
+                if url.scheme() == "file" {
+                    return None;
+                }
+                (url.host_str()?.to_lowercase(), url.path().to_owned())
+            } else {
+                let captures = regex::Regex::new(r"^(?:[^@/:]+@)?([^/:]+):(.+)$")
+                    .ok()?
+                    .captures(&origin)?;
+                (
+                    captures.get(1)?.as_str().to_lowercase(),
+                    captures.get(2)?.as_str().to_owned(),
+                )
+            };
+            let path = path
+                .trim_matches('/')
+                .strip_suffix(".git")
+                .unwrap_or(path.trim_matches('/'));
+            if host.is_empty() || path.is_empty() {
+                return None;
+            }
+            Some(hash(&format!("git-remote:{host}/{path}")))
+        });
+        remote
+            .or_else(|| {
+                command(root, "git", &["rev-parse", "--git-common-dir"])
+                    .and_then(|path| identifier(&root.join(path).join("opencode")))
+            })
+            .or_else(|| {
+                command(root, "git", &["rev-list", "--max-parents=0", "HEAD"])
+                    .and_then(|value| value.lines().min().map(str::to_owned))
+            })
+            .unwrap_or_else(|| "global".to_owned())
+    } else if root.join(".hg").exists() {
+        identifier(&root.join(".hg/opencode"))
+            .or_else(|| {
+                command(
+                    root,
+                    "hg",
+                    &["log", "-r", "roots(all())", "--template", "{node}\\n"],
+                )
+                .and_then(|value| value.lines().min().map(str::to_owned))
+            })
+            .unwrap_or_else(|| "global".to_owned())
+    } else {
+        hash(&format!("directory:{}", canonical.display()))
+    };
+    let left = root.components().collect::<Vec<_>>();
+    let right = lexical.components().collect::<Vec<_>>();
+    let shared = left.iter().zip(&right).take_while(|(a, b)| a == b).count();
+    let subpath = std::iter::repeat_n("..".to_owned(), left.len() - shared)
+        .chain(
+            right[shared..]
+                .iter()
+                .map(|value| value.as_os_str().to_string_lossy().into_owned()),
+        )
+        .collect::<Vec<_>>()
+        .join("/");
+    Ok(
+        json!({"location":{"directory":lexical.to_string_lossy()},"projectID":project,"subpath":subpath}),
+    )
+}

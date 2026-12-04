@@ -67,79 +67,7 @@ fn stored_admission(
     item: &str,
     recover_legacy: bool,
 ) -> Result<Value> {
-    if v2_cancelled(db, item)? {
-        return Ok(Value::Null);
-    }
-    let event = db
-        .query_row(
-            "SELECT session,event FROM admission_events WHERE item=?",
-            [item],
-            |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)),
-        )
-        .optional()
-        .map_err(|_| "STORAGE_FAILED")?;
-    if let Some((owner, raw)) = event {
-        if owner != session {
-            return Err("CONFLICT");
-        }
-        let mut event: Value = serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?;
-        if let Some(view) = projection::view(db, session, item)? {
-            event["_delivered_user"] = view["user"].clone();
-        }
-        return Ok(event);
-    }
-    let stored = db
-        .query_row(
-            "SELECT session,text,pending FROM items WHERE id=?",
-            [item],
-            |row| {
-                Ok((
-                    row.get::<_, String>(0)?,
-                    row.get::<_, String>(1)?,
-                    row.get::<_, i64>(2)?,
-                ))
-            },
-        )
-        .optional()
-        .map_err(|_| "STORAGE_FAILED")?;
-    let Some((owner, text, pending)) = stored else {
-        return Ok(Value::Null);
-    };
-    if owner != session {
-        return Err("CONFLICT");
-    }
-    // Historical transcript reads must not turn a recovery timestamp into a
-    // purported original admission or write reconstructed metadata on GET.
-    if !recover_legacy {
-        return Ok(Value::Null);
-    }
-    let raw = db
-        .query_row(
-            "SELECT data FROM legacy_admissions WHERE item=?",
-            [item],
-            |row| row.get::<_, String>(0),
-        )
-        .optional()
-        .map_err(|_| "STORAGE_FAILED")?;
-    if let Some(raw) = raw {
-        return serde_json::from_str(&raw)
-            .map(|value: Value| json!({"legacy":value}))
-            .map_err(|_| "STORAGE_FAILED");
-    }
-    let created = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .unwrap_or_default()
-        .as_millis() as u64;
-    // Use surviving native delivery state; historical V2 steer/queue cannot be
-    // recovered from a legacy enqueue, and this timestamp is recovery time.
-    let value = json!({"id":item,"sessionID":session,"type":"user","payload":{"text":text},
-        "delivery":if pending == 2 { "steer" } else { "queue" },"time":{"created":created}});
-    db.execute(
-        "INSERT INTO legacy_admissions VALUES (?,?)",
-        params![item, value.to_string()],
-    )
-    .map_err(|_| "STORAGE_FAILED")?;
-    Ok(json!({"legacy":value}))
+    session_storage::stored_admission(db, session, item, recover_legacy)
 }
 fn widen(a: Option<Scope>, b: Scope) -> Option<Scope> {
     Some(if a == Some(Scope::Input) {
@@ -378,6 +306,14 @@ impl Adapter {
                         })
                         .collect::<Vec<_>>(),
                 );
+                if recovered.is_none()
+                    && batch.first().is_some_and(|item| {
+                        matches!(item["type"].as_str(), Some("move" | "compaction"))
+                    })
+                {
+                    stop_observer(s, e, "empty", None);
+                    return Ok(());
+                }
                 if recovered.is_none() && batch.is_empty() && !e.force {
                     stop_observer(s, e, "empty", None);
                     return Ok(());
@@ -475,6 +411,9 @@ impl Adapter {
             {
                 let db = self.db.lock().unwrap();
                 let state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+                if state["phase"] == "parked" {
+                    return Ok(());
+                }
                 let steps = count.load(Ordering::SeqCst);
                 let interrupted = result == Err("INTERRUPTED");
                 let reason = if interrupted {
@@ -982,8 +921,101 @@ impl Engine {
         if op == "session.history" {
             return Ok(Some(h));
         }
+        if op == "session.control.admit" && adapter
+            || matches!(op, "session.move" | "session.compact")
+        {
+            let item =
+                if op == "session.move" || op == "session.compact" && r.get("itemID").is_none() {
+                    self.adapter
+                        .db
+                        .lock()
+                        .unwrap()
+                        .query_row("SELECT 'inbox_' || lower(hex(randomblob(16)))", [], |row| {
+                            row.get::<_, String>(0)
+                        })
+                        .map_err(|_| "STORAGE_FAILED")?
+                } else {
+                    r["itemID"]
+                        .as_str()
+                        .filter(|_| identifier(&r["itemID"]))
+                        .ok_or("INVALID_REQUEST")?
+                        .to_owned()
+                };
+            let kind = match op {
+                "session.move" => "move",
+                "session.compact" => "compaction",
+                _ => r["type"]
+                    .as_str()
+                    .filter(|kind| matches!(*kind, "move" | "compaction"))
+                    .ok_or("INVALID_REQUEST")?,
+            };
+            let delivery = match r.get("delivery") {
+                None => "steer",
+                Some(value) => value
+                    .as_str()
+                    .filter(|mode| matches!(*mode, "queue" | "steer"))
+                    .ok_or("INVALID_REQUEST")?,
+            };
+            // Resolve filesystem and VCS state before acquiring the admission write lock.
+            let payload = if kind == "move" {
+                let mut allowed = self.adapter.c.locations.keys().cloned().collect::<Vec<_>>();
+                allowed.push(self.adapter.c.directory.clone());
+                let directory = session_storage::directory(&self.adapter.db.lock().unwrap(), s)?;
+                session_storage::control::destination(
+                    &directory,
+                    r["directory"].as_str().ok_or("INVALID_REQUEST")?,
+                    &allowed,
+                )?
+            } else {
+                json!({})
+            };
+            let result = {
+                let mut db = self.adapter.db.lock().unwrap();
+                let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+                let sequence = projection::sequence(&transaction, s, 0)?;
+                let event = session_storage::control::admit(
+                    &transaction,
+                    s,
+                    &item,
+                    kind,
+                    payload,
+                    delivery,
+                )?;
+                let admitted = event["durable"]["seq"].as_u64() == Some(sequence);
+                let mode: i64 = transaction
+                    .query_row(
+                        "SELECT pending FROM items WHERE id=?",
+                        [event["data"]["inboxID"].as_str().ok_or("STORAGE_FAILED")?],
+                        |row| row.get(0),
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+                json!({"event":event,"admitted":admitted,"delivery":if mode==2 {"steer"} else {"queue"}})
+            };
+            if result["admitted"] == true && delivery == "steer" {
+                if let Err(code) = self.wake(s, Scope::Steer).await {
+                    eprintln!("warning: committed control advisory wake failed: {code}");
+                }
+            }
+            if op != "session.control.admit" {
+                let event = &result["event"];
+                return Ok(Some(
+                    json!({"id":event["data"]["inboxID"],"sessionID":s,"type":kind,"payload":event["data"]["item"]["payload"],"delivery":result["delivery"],"time":{"created":event["created"]}}),
+                ));
+            }
+            return Ok(Some(result));
+        }
         if op == "session.inbox.list" {
-            return Ok(Some(json!(inbox(&self.adapter.db.lock().unwrap(), s)?)));
+            let items = inbox(&self.adapter.db.lock().unwrap(), s)?
+                .into_iter()
+                .map(|item| {
+                    if matches!(item["type"].as_str(),Some("move"|"compaction")) {
+                        return json!({"itemID":item["itemID"],"delivery":item["delivery"],"type":item["type"],"payload":item["payload"],"time":item["time"]});
+                    }
+                    json!({"itemID":item["itemID"],"text":item["text"],"delivery":item["delivery"]})
+                })
+                .collect::<Vec<_>>();
+            return Ok(Some(json!(items)));
         }
         if op == "session.execution.isActive" {
             return Ok(Some(json!(self.coordinator.is_active(s).await)));
@@ -1200,7 +1232,12 @@ impl Engine {
             .map_err(|_| "STORAGE_FAILED")?;
         if ["session.prompt", "session.enqueue", "session.steer"].contains(&op) {
             if let Some((old, _)) = old.filter(|_| !released) {
-                if old != s {
+                if old != s
+                    || matches!(
+                        inbox_control_type(&self.adapter.db.lock().unwrap(), item)?.as_deref(),
+                        Some("move" | "compaction")
+                    )
+                {
                     return Err("CONFLICT");
                 }
                 if admission {
@@ -1342,37 +1379,51 @@ impl Engine {
         if old.1 <= 0 {
             return Err("CONFLICT");
         }
-        if op == "session.inbox.cancel" && adapter {
-            let mut db = self.adapter.db.lock().unwrap();
-            let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
-            // Retain a legacy item's recoverable payload before its ID can be
-            // reused, even when this profile predates admission_events.
-            stored_admission(&transaction, s, item, true)?;
-            let seq = projection::sequence(&transaction, s, r["cancelSeq"].as_u64().unwrap_or(0))?;
-            let event_id: String = transaction
-                .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
-                    row.get(0)
-                })
-                .map_err(|_| "STORAGE_FAILED")?;
-            let created = std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .unwrap_or_default()
-                .as_millis() as u64;
-            let event = json!({"id":event_id,"created":created,"type":"session.inbox.cancelled",
+        let control = matches!(
+            inbox_control_type(&self.adapter.db.lock().unwrap(), item)?.as_deref(),
+            Some("move" | "compaction")
+        );
+        if op == "session.inbox.cancel" && (adapter || control) {
+            let event = {
+                let mut db = self.adapter.db.lock().unwrap();
+                let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+                // Retain a legacy item's recoverable payload before its ID can be
+                // reused, even when this profile predates admission_events.
+                stored_admission(&transaction, s, item, true)?;
+                let seq =
+                    projection::sequence(&transaction, s, r["cancelSeq"].as_u64().unwrap_or(0))?;
+                let event_id: String = transaction
+                    .query_row("SELECT 'evt_' || lower(hex(randomblob(16)))", [], |row| {
+                        row.get(0)
+                    })
+                    .map_err(|_| "STORAGE_FAILED")?;
+                let created = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap_or_default()
+                    .as_millis() as u64;
+                let event = json!({"id":event_id,"created":created,"type":"session.inbox.cancelled",
                 "data":{"sessionID":s,"inboxID":item},"location":{"directory":c.directory},
                 "durable":{"aggregateID":s,"seq":seq,"version":1}});
-            transaction
-                .execute("UPDATE items SET pending=-1 WHERE id=?", [item])
-                .map_err(|_| "STORAGE_FAILED")?;
-            transaction
-                .execute(
-                    "INSERT INTO inbox_events VALUES (?,?,?,?,?)",
-                    params![item, s, seq, "session.inbox.cancelled", event.to_string()],
-                )
-                .map_err(|_| "STORAGE_FAILED")?;
-            projection::terminal(&transaction, s, item, &event)?;
-            transaction.commit().map_err(|_| "STORAGE_FAILED")?;
-            return Ok(Some(event));
+                transaction
+                    .execute("UPDATE items SET pending=-1 WHERE id=?", [item])
+                    .map_err(|_| "STORAGE_FAILED")?;
+                transaction
+                    .execute(
+                        "INSERT INTO inbox_events VALUES (?,?,?,?,?)",
+                        params![item, s, seq, "session.inbox.cancelled", event.to_string()],
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                projection::terminal(&transaction, s, item, &event)?;
+                transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+                event
+            };
+            if matches!(
+                inbox_control_type(&self.adapter.db.lock().unwrap(), item)?.as_deref(),
+                Some("move" | "compaction")
+            ) {
+                self.wake(s, Scope::Input).await?;
+            }
+            return Ok(Some(if adapter { event } else { Value::Null }));
         }
         let mode = if op == "session.inbox.cancel" {
             -1
@@ -1383,7 +1434,7 @@ impl Engine {
                 _ => return Err("INVALID_REQUEST"),
             }
         };
-        if adapter && op == "session.inbox.update" {
+        if (adapter || control) && op == "session.inbox.update" {
             if old.1 == mode {
                 return Err("CONFLICT");
             }
@@ -1424,12 +1475,19 @@ impl Engine {
                 transaction.commit().map_err(|_| "STORAGE_FAILED")?;
                 event
             };
-            if mode == 2 {
-                if let Err(code) = self.wake(s, Scope::Steer).await {
+            let control = matches!(
+                inbox_control_type(&self.adapter.db.lock().unwrap(), item)?.as_deref(),
+                Some("move" | "compaction")
+            );
+            if mode == 2 || control {
+                if let Err(code) = self
+                    .wake(s, if control { Scope::Input } else { Scope::Steer })
+                    .await
+                {
                     eprintln!("warning: committed inbox advisory wake failed: {code}");
                 }
             }
-            return Ok(Some(event));
+            return Ok(Some(if adapter { event } else { Value::Null }));
         }
         if mode == 2 && !self.coordinator.is_active(s).await {
             let items = inbox(&self.adapter.db.lock().unwrap(), s)?
@@ -1704,4 +1762,14 @@ pub(super) async fn run_ready(
             }
         }
     }
+}
+
+fn inbox_control_type(db: &Connection, item: &str) -> Result<Option<String>> {
+    db.query_row(
+        "SELECT json_extract(event,'$.data.item.type') FROM admission_events WHERE item=?",
+        [item],
+        |row| row.get(0),
+    )
+    .optional()
+    .map_err(|_| "STORAGE_FAILED")
 }

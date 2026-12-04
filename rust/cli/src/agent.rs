@@ -724,26 +724,26 @@ fn history(db: &Connection, id: &str) -> Result<Value> {
     )
 }
 fn inbox(db: &Connection, id: &str) -> Result<Vec<Value>> {
-    let mut stmt = db
-        .prepare(
-            "SELECT id,text,pending FROM items WHERE session=? AND pending IN (1,2) ORDER BY rowid",
-        )
-        .map_err(|_| "STORAGE_FAILED")?;
-    let rows = stmt.query_map([id], |r| Ok(json!({"itemID":r.get::<_,String>(0)?,"text":r.get::<_,String>(1)?,"delivery":if r.get::<_,i64>(2)? == 2 {"steer"} else {"queue"}})))
-        .map_err(|_| "STORAGE_FAILED")?.collect::<std::result::Result<Vec<_>, _>>().map_err(|_| "STORAGE_FAILED")?;
-    Ok(rows)
+    session_storage::control::pending(db, id)
 }
 fn initial_batch(items: &[Value]) -> Vec<Value> {
-    let steers = items
-        .iter()
-        .filter(|v| v["delivery"] == "steer")
-        .cloned()
-        .collect::<Vec<_>>();
-    if !steers.is_empty() {
-        return steers;
+    let Some(selected) = session_storage::control::select(items, false) else {
+        return Vec::new();
+    };
+    if matches!(selected["type"].as_str(), Some("move" | "compaction")) {
+        return vec![selected];
     }
-    items.iter().take(1).cloned().collect()
+    if selected["delivery"] == "steer" {
+        return items
+            .iter()
+            .filter(|item| item["delivery"] == "steer")
+            .take_while(|item| !matches!(item["type"].as_str(), Some("move" | "compaction")))
+            .cloned()
+            .collect();
+    }
+    vec![selected]
 }
+
 fn preflight_batch(db: &Connection, session: &str, batch: &[Value]) -> Result<()> {
     let mut messages = raw_messages(db, session)?;
     for item in batch {
@@ -1324,6 +1324,9 @@ async fn execute(
     let selected = selection(&db.lock().unwrap(), s)?;
     let instance = bridge.lock().await.instance(&c, &selected).await?;
     for step in state["steps"].as_u64().unwrap_or(0) + 1..=128 {
+        if claim(&db.lock().unwrap(), s)?.is_some_and(|state| state["phase"] == "parked") {
+            return Ok(());
+        }
         if progress.1.is_cancelled() {
             return Err("INTERRUPTED");
         }
@@ -1457,10 +1460,16 @@ fn commit_span(
     db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
     let result = (|| {
         append(&db, s, messages)?;
-        let batch = inbox(&db, s)?
-            .into_iter()
-            .filter(|v| v["delivery"] == "steer")
-            .collect::<Vec<_>>();
+        let batch = initial_batch(
+            &inbox(&db, s)?
+                .into_iter()
+                .filter(|v| v["delivery"] == "steer")
+                .collect::<Vec<_>>(),
+        );
+        let parked = batch
+            .first()
+            .is_some_and(|item| matches!(item["type"].as_str(), Some("move" | "compaction")));
+        let batch = if parked { Vec::new() } else { batch };
         if *count + batch.len() > 32 {
             return Err("LIMIT_EXCEEDED");
         }
@@ -1474,7 +1483,9 @@ fn commit_span(
         if !batch.is_empty() {
             state["epoch"] = json!(0);
         }
-        state["phase"] = json!(if stop && batch.is_empty() {
+        state["phase"] = json!(if parked {
+            "parked"
+        } else if stop && batch.is_empty() {
             "done"
         } else {
             "request"
