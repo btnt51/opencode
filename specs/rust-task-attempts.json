@@ -20376,17 +20376,34 @@
     "M3.07.r04": {
       "budget_id": "M3.07.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3B/M3D и принятая M3.07.r02 охватывали часть счётчиков, но не выделяли число циклов durable checkpoint attempts/usage. В обеих копиях реестра строки не было. Публичный m3d_step проверял отдельные поля состояния.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-04T10:01:27.355352+00:00",
-          "status": "in_progress",
-          "scope": "Подтвердить реальную запись и восстановление durable logical checkpoint с физическими попытками и usage; отделить от volatile WS checkpoint."
+          "status": "unsuccessful",
+          "scope": "Подтвердить реальную запись и восстановление durable logical checkpoint с физическими попытками и usage; отделить от volatile WS checkpoint.",
+          "ended_at": "2026-12-04T10:16:33.685593+00:00",
+          "reason": "HTTP crash/reopen с двумя usage PASS, но WS case завершился NameError в HTTP-клиенте теста. Ревью: проверить фактическое ненулевое ожидание дедлайна после reopen, закрытие pipes/owned children и teardown даже при failure. Rust и bridge checks прошли."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-04T10:16:33.685593+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T10:23:23.940345+00:00",
+          "check_result": "PASS",
+          "outcome": "HTTP и WS проверены после SIGKILL и двух reopen. Сохранились исходные assistant ID, по одному U1 и U2, steps=1 и physicalAttempts=2. Типы bridge и Cargo PASS, retained M3D PASS.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-durable-attempt-usage/act.json",
+              "sha256": "9900fc84af44f599bad514b21f08b5f5119ed1f19b688512a356a64dc26ffa29"
+            }
+          ]
         }
       ],
       "reset": {
@@ -20400,12 +20417,19 @@
     "M3.20.r04": {
       "budget_id": "M3.20.r04",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "Исторические M3A/M3D и r05 подтверждали другие crash boundaries (в том числе уже завершившийся tool и post-output decision). Точное число прежних циклов in-flight provider crash неизвестно. В обеих копиях строки не было.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-04T10:23:24.291559+00:00",
+          "status": "in_progress",
+          "scope": "Подтвердить аварийное завершение во время фактического provider/stream continuation; сохранить историю, limit, recovery accounting и отсутствие повторных эффектов на указанной границе."
+        }
+      ],
       "reset": {
         "at": "2026-12-04T09:52:19.670922+00:00",
         "from": "history_unreconciled",
@@ -20432,5 +20456,5 @@
       }
     }
   },
-  "updated_at": "2026-12-04T10:01:27.355352+00:00"
+  "updated_at": "2026-12-04T10:23:24.291559+00:00"
 }

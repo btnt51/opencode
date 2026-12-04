@@ -619,9 +619,12 @@
       "legacy_task_id": "M3.07.r04",
       "title": "Durable checkpoint сохраняет attempts/usage.",
       "dependencies": "M3.07.r01–M3.07.r03",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.07.r04",
-      "attempts_used": 1
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m3-durable-attempt-usage/act.json",
+      "candidate": "d5eb73d4c7e8c9da9a988054777ecfc806a47bbc",
+      "binary_sha256": "594434941f771c65392a6a83bdc586b173dd2000b3e8124e15f0c291e6515468"
     },
     {
       "id": "4-054",
@@ -708,9 +711,9 @@
       "legacy_task_id": "M3.20.r04",
       "title": "Crash during provider/stream continuation.",
       "dependencies": "M3.07",
-      "status": "planned",
+      "status": "in-progress",
       "budget_id": "M3.20.r04",
-      "attempts_used": 0
+      "attempts_used": 1
     },
     {
       "id": "4-063",
@@ -796,7 +799,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 48,
+  "accepted": 49,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -899,6 +902,16 @@
         "4-044"
       ],
       "profile": "Linux ARM64, один configured native host, две локальные Location, Promise retry и Effect model.request, общий Session coordinator и штатное закрытие."
+    },
+    "M3.07": {
+      "status": "accepted",
+      "stories": [
+        "4-027",
+        "4-041",
+        "4-042",
+        "4-053"
+      ],
+      "profile": "Linux ARM64, physical attempts of logical sessions, local HTTP/Responses WS, managed crash/reopen."
     }
   },
   "blocking_conditions": {

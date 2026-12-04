@@ -1,0 +1,33 @@
+{
+  "story": "4-053",
+  "task": "M3.07.r04",
+  "accepted": true,
+  "attempt": 2,
+  "platform": "Linux ARM64",
+  "candidate": "d5eb73d4c7e8c9da9a988054777ecfc806a47bbc",
+  "binary_sha256": "594434941f771c65392a6a83bdc586b173dd2000b3e8124e15f0c291e6515468",
+  "build": "specs/evidence/rust-m3-durable-attempt-usage/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-durable-attempt-usage/reference.json",
+    "sha256": "e5b6a49ac133f871c8b44ad2d37292d3e5c8d9e942e5098120c8186b3df03174"
+  },
+  "review": "Independent review CLEAR CP-R01–04. Real owned SIGKILL and managed reopen preserve completed receipt U1 and admit attempt 2 of the next logical step. HTTP retained its scheduled deadline before retry, WS lost only uncommitted partial output. U2 committed exactly once. Stable assistant IDs and both receipts survived another normal reopen. Normalized tokens only, no financial cost claim.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-durable-attempt-usage/053-r1-typecheck.log.gz",
+      "sha256": "da6bd10b608a77b6e1a2f6682c67691f4d4a3dbf0670ec1f7a0a98d9f3ae7c9f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-attempt-usage/053-r1-cargo.log.gz",
+      "sha256": "ebad44a906c7fe9158dd0ed077bc2bcc412804f91ed10b247fb64863cc84891c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-attempt-usage/053-r2-frozen.log.gz",
+      "sha256": "c64f8b4860e87a8600cca2805e42f6c2f723086e204eb2c789a44abb280e5662"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-attempt-usage/053-r2-retained.log.gz",
+      "sha256": "807fb85c380db4fda826bb20a2e6942cc23bbf693010313f7ec82a0d825ae086"
+    }
+  ]
+}
