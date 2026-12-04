@@ -11392,17 +11392,66 @@
     "M3.20.r04": {
       "budget_id": "M3.20.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 6,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Исторические M3A/M3D и r05 подтверждали другие crash boundaries (в том числе уже завершившийся tool и post-output decision). Точное число прежних циклов in-flight provider crash неизвестно. В обеих копиях строки не было.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-04T10:23:24.291559+00:00",
-          "status": "in_progress",
-          "scope": "Подтвердить аварийное завершение во время фактического provider/stream continuation; сохранить историю, limit, recovery accounting и отсутствие повторных эффектов на указанной границе."
+          "status": "unsuccessful",
+          "scope": "Подтвердить аварийное завершение во время фактического provider/stream continuation; сохранить историю, limit, recovery accounting и отсутствие повторных эффектов на указанной границе.",
+          "ended_at": "2026-12-04T10:31:25.666755+00:00",
+          "reason": "Original probe достиг SIGKILL во втором запросе и recovery request #3. Проверка не увидела успешный текст: provider fixture выдал recovery как обычный JSON при stream, вместо Responses Chat SSE, уже проверенного в 4-057."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T10:31:25.666755+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T10:42:10.974698+00:00",
+          "reason": "Эталон Original получен. Первоначальный native diff отправлен на корректировку: ограничить upsert незакончившимся assistant и сохранить ранее принятый контракт удаления текущей незавершённой записи при явном interrupt. Отдельная запись цикла синхронизирована после исправлений в рабочей копии. Для приёмки требуется проверить конечный diff."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T10:42:10.974698+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T10:44:48.543257+00:00",
+          "reason": "Независимое ревью: управляемое recovery может отправить attempt.started #3 до подписки на публичные live events, немедленный ответ скрывает барьер. Нужна блокировка на стороне fixture и проверка долговечных счётчиков, плюс restart-ordinal/лимит. Исходный V2 watcher также требует connected до первого prompt."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T10:44:48.543257+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T10:49:29.393020+00:00",
+          "reason": "Native runtime: до и после SIGKILL прежний unfinished assistant сохранился; 3 retained TUI PASS. На recovery wire стандартное уведомление пришло с role=system вместо role=user, реально зафиксированного в Original. Публичный failing case сохранён; требуется устранить расхождение при сохранении старого native контракта."
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T10:49:29.393020+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T10:53:23.764806+00:00",
+          "reason": "cargo check: E0277 в agent.rs, Json::String хранит UTF-16, строку роли следует создавать имеющимся Json::string. Нужна одноточечная коррекция; модельный контракт тот же."
+        },
+        {
+          "number": 6,
+          "status": "accepted",
+          "started_at": "2026-12-04T10:53:23.764806+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T11:03:49.977880+00:00",
+          "check_result": "PASS",
+          "outcome": "Положительная граница: реальный retry request2 с незавершённым потоком, SIGKILL, managed request3, off и terminal reopen инертны. V2 assistant ID сохраняется, в wire роль user, в старом native Storage/history остаётся system. 5 retained PASS.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-crash-stream-continuation/act.json",
+              "sha256": "dcb6f34485803b1bc32d47e36484436415a5637d57c0bbdfbff9ee18436bee24"
+            }
+          ]
         }
       ],
       "reset": {
@@ -11416,12 +11465,19 @@
     "M3.20.r06": {
       "budget_id": "M3.20.r06",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "Исторические M3A/C/D и r01–r05 распределены по другим результатам. Ранее не выделены циклы reconciliation restart, дубликатов эффектов и лимита попыток в составе r06. Строки не было в обеих копиях.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-04T11:03:50.304932+00:00",
+          "status": "in_progress",
+          "scope": "Свести подтверждённые границы r01–05, повторные эффекты и точную границу restart recovery attempts; проверить полноту без ложного exactly-once."
+        }
+      ],
       "reset": {
         "at": "2026-12-04T09:52:19.670922+00:00",
         "from": "history_unreconciled",
@@ -11431,5 +11487,5 @@
       }
     }
   },
-  "updated_at": "2026-12-04T10:23:24.291559+00:00"
+  "updated_at": "2026-12-04T11:03:50.304932+00:00"
 }
