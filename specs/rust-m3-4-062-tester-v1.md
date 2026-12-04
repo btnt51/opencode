@@ -1,0 +1,8 @@
+# 4-062 / M3.20.r04 v1.0, reference cut
+
+CC-R01. A local text model returns pre-output 503 on primary request #1, then sends a unique incomplete delta on the real retry #2 and holds that stream before finish. After witnessing the second request, flushed delta and live owner, SIGKILL only the owned process and wait for its exit.
+CC-R02. Managed recovery using exactly the same profile/session invokes primary request #3. Observe public history before kill, at recovery, after completion and on a final inert reopen. Preserve original user/item identity, number and kind of assistant messages, output and recovered request composition. Record actual behavior; do not assume unknown partial/restart semantics.
+CC-R03. The final native expectation must be settled using an actual Original 2.3.2 receipt at the matching boundary. Existing 4-053 HTTP dies while awaiting retry and WS dies in the first exchange. Earlier 4-057 is a tool callback; none establishes the partial/retry result here.
+CC-R04. For the native profile, distinguish physical attempts, scheduled retries and process-recovery allowance. Positive native wire admissions should be counted once; old root remains unique, terminal reopen is inert. Cold/off and managed copies of a closed test database provide separate observations. Numeric native accounting is not itself an Original wire claim.
+
+Public-only. Current native case is reference-gated: native test writer waits for the observed history and recovery-request details. Allowed native path rust/e2e/tests/m3-crash-continuation/test_checkpoint.py and fixed local fixtures, native test selection CrashContinuationTests.test_crash_inside_second_provider_stream. Build-free reference operation is separately specified.

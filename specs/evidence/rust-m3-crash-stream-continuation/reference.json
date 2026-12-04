@@ -1,0 +1,14 @@
+{
+  "version": "2.3.2",
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "data": "specs/evidence/rust-m3-crash-stream-continuation/original.json.gz",
+  "sha256": "a8f3b90cb24e538d1774b7cd030602f991588f4a58ce07b021a8a91e9fb6e66d",
+  "reason": "The accepted M0.45 crash/retry, 4-053 and 4-057 runs do not establish history and recovery request contents after a kill during the incomplete second provider stream.",
+  "observed": [
+    "The first request returned 503. On request 2 the provider flushed one text delta and held the stream open. Before kill the Original public history had a live assistant ID with firstToken and empty text. The wire delta itself was absent in this observation.",
+    "After SIGKILL and same-profile managed recovery that same unfinished assistant ID remained present with empty text. Recovery request 3 contained the original user and the model-visible restart notice, with no incomplete assistant content.",
+    "Recovery completed with a separate assistant ID and a successful idle outcome. No fourth primary request appeared on terminal reopen."
+  ],
+  "boundary": "The wire flush is positively observed, as is the public readback sampled before kill. This does not establish that all possible kill timings preserve empty text."
+}
