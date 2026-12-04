@@ -10753,9 +10753,9 @@
     "M3.04.r03": {
       "budget_id": "M3.04.r03",
       "limit": 14,
-      "attempts_used": 7,
-      "active_attempt": 7,
-      "state": "in_progress",
+      "attempts_used": 13,
+      "active_attempt": null,
+      "state": "blocked-dependency",
       "accepted": false,
       "history_basis": "M2G оставила полный V2 compaction/move открытым; прежние общие коррекции невозможно отнести к этому результату. M0.44.r07 — Original. 4-040 исключала control ordering.",
       "attempts": [
@@ -10820,10 +10820,73 @@
         },
         {
           "number": 7,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-12-04T11:36:53.685160+00:00",
           "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection."
+          "scope": "Correct durable control admission and selection.",
+          "ended_at": "2026-12-04T11:46:32.641386+00:00",
+          "reason": "Native Git identity/linked worktree и home прошли. Library selector/реальная очередь прошли. В тесте после удаления последнего control явный resume устроил второй запрос; отдельный тест завысил ограничение за пределы срока pending. Проверить положительное продолжение с конкретным отложенным пользовательским вводом."
+        },
+        {
+          "number": 8,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T11:46:32.641386+00:00",
+          "stage": "M3.04.control-admission",
+          "scope": "Correct durable control admission and selection.",
+          "ended_at": "2026-12-04T11:47:16.390941+00:00",
+          "reason": "cargo fmt и release check прошли; Clippy -D warnings обнаружил let_and_return у SQL iterator и format_collect в SHA1 formatting. Изменить построение rows/hex без изменения поведения."
+        },
+        {
+          "number": 9,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T11:47:16.390941+00:00",
+          "stage": "M3.04.control-admission",
+          "scope": "Correct durable control admission and selection.",
+          "ended_at": "2026-12-04T11:51:57.626469+00:00",
+          "reason": "Независимое review: selector теряет legacy payload/time, remote URL parser смешивает IPv6 hosts/query, нет retained runtime case когда steered control остаётся на границе held stream. Три целевых проверки межкаталожной изоляции, alias, held cancel прошли."
+        },
+        {
+          "number": 10,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T11:51:57.626469+00:00",
+          "stage": "M3.04.control-admission",
+          "scope": "Correct durable control admission and selection.",
+          "ended_at": "2026-12-04T12:05:56.528300+00:00",
+          "reason": "Финальные fmt/check/clippy/build/cargo test и review прошли. В retained наборе восемь проверок прошли, тест совместимости БД по symlink пропущен из-за отсутствующего OPENCODE_LOCATION_OLD_BIN. Передать зафиксированную предшествующую multi-location сборку 627ce44 и повторить с тем же новым бинарником."
+        },
+        {
+          "number": 11,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T12:05:56.528300+00:00",
+          "stage": "M3.04.control-admission",
+          "scope": "Correct durable control admission and selection.",
+          "ended_at": "2026-12-04T12:12:04.652413+00:00",
+          "reason": "Итоговый прогон 16 тестов: 14 прошли. При завершении активного ответа с ожидающим steered control V2 message вернул 503. В legacy fixture сохранённый receipt сравнился целиком, но отдельное ожидание payload.metadata отсутствует на старом публичном API. Все 9 retained прошли. Исправить завершение реального Assistant и проверять фактический исторический receipt."
+        },
+        {
+          "number": 12,
+          "status": "unsuccessful",
+          "started_at": "2026-12-04T12:12:04.652413+00:00",
+          "stage": "M3.04.control-admission",
+          "scope": "Correct durable control admission and selection.",
+          "ended_at": "2026-12-04T12:24:12.295985+00:00",
+          "reason": "Исправление 503 подтверждено: история вернулась 200 на завершённом root. В итоговом тесте User текст ошибочно читается из content вместо публичного поля text; Assistant использует content[]. Прошли 15 из 16 новых и все 9 retained. Исправить только различение форм User и Assistant."
+        },
+        {
+          "number": 13,
+          "status": "accepted-stage",
+          "started_at": "2026-12-04T12:24:12.295985+00:00",
+          "stage": "M3.04.control-admission",
+          "scope": "Correct durable control admission and selection.",
+          "ended_at": "2026-12-04T12:30:24.130419+00:00",
+          "check_result": "PASS",
+          "outcome": "Durable control admission and selection qualified; 4-051 integration remains pending.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-control-admission/act.json",
+              "sha256": "5b63d004f727f55cf489f8cc5004f20b6094e2df0ee8856c908b8f5033fcbdfa"
+            }
+          ]
         }
       ],
       "reset": {
@@ -11550,12 +11613,19 @@
     "M3.17.r01": {
       "budget_id": "M3.17.r01",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "Ни один из двух реестров не содержит M3.17.r01 или законченного native Move. Исторический M3D и общая admission stage не дают точного числа циклов отдельного move-handler; M0.48.r01/r03 и M0.44.r07 относятся к Original.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-04T12:30:34.940258+00:00",
+          "status": "in_progress",
+          "scope": "Реальный move handler в native Session. Подтвердить отмену, конфликт и terminal placement по M0.48.r01/r03, M0.44.r07 после принятой общей admission/selection стадии."
+        }
+      ],
       "reset": {
         "at": "2026-12-04T11:09:58.154282+00:00",
         "from": "history_unreconciled",
@@ -11565,5 +11635,5 @@
       }
     }
   },
-  "updated_at": "2026-12-04T11:36:53.685160+00:00"
+  "updated_at": "2026-12-04T12:30:34.940258+00:00"
 }
