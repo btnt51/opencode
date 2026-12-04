@@ -162,6 +162,8 @@ struct Native {
     websocket_request: Option<Value>,
     messages: Vec<Value>,
     tool_completions: Vec<usize>,
+    tool_activity: bool,
+    post_text_eof: bool,
     instance: Option<String>,
     question_available: bool,
     glob_available: bool,
@@ -471,6 +473,7 @@ impl Native {
             emit(event);
             self.messages.clear();
             self.tool_completions.clear();
+            self.post_text_eof = false;
             return Err("INTERRUPTED");
         }
         if !["PERMISSION_DENIED", "PERMISSION_CORRECTED"].contains(&code) {
@@ -527,6 +530,7 @@ impl Native {
         cancel: &CancelSignal,
     ) -> Result<bool> {
         let (content, calls) = span;
+        self.tool_activity |= !calls.is_empty();
         let final_allowance = self.epoch == self.c.max_steps;
         if !calls.is_empty()
             && (final_allowance
@@ -550,6 +554,11 @@ impl Native {
         if let Some(code) = failed {
             assistant["finish"] = json!("error");
             assistant["error"] = json!({"code":code});
+            if self.post_text_eof {
+                assistant["error"]["type"] = json!("provider.invalid-output");
+                assistant["error"]["message"] = json!(code);
+                assistant["retryInput"] = json!("original");
+            }
         }
         self.messages.push(assistant);
         for call in &calls {
@@ -1066,7 +1075,7 @@ impl Driver for Native {
                     tools_interrupted: false,
                 });
             }
-            let mut partial = (String::new(), Vec::new());
+            let mut partial = super::PartialStream::default();
             let request = self.request.take().ok_or("PROVIDER_PROTOCOL")?;
             let result = {
                 let work = provider(
@@ -1116,11 +1125,21 @@ impl Driver for Native {
                     if error.code == "STORAGE_FAILED" {
                         return Err("STORAGE_FAILED");
                     }
-                    let output_started = !partial.0.is_empty() || tool_started(&partial.1);
+                    self.post_text_eof = self.c.tui_compat
+                        && partial.eof
+                        && !partial.text.is_empty()
+                        && partial.calls.is_empty()
+                        && !self.tool_activity;
+                    let output_started = !partial.text.is_empty() || tool_started(&partial.calls);
                     let typed = failure(&error, output_started);
                     let settled = if output_started {
-                        self.settle(partial, &input, Some(error.code), &cancel)
-                            .await
+                        self.settle(
+                            (partial.text, partial.calls),
+                            &input,
+                            Some(error.code),
+                            &cancel,
+                        )
+                        .await
                     } else {
                         Ok(false)
                     };
@@ -1202,11 +1221,13 @@ impl Driver for Native {
                     append(&db, &self.session, self.messages.clone())?;
                 }
                 if let Action::AppendContinuation { text, .. } = &action {
-                    append(
-                        &db,
-                        &self.session,
-                        vec![json!({"role":"user","content":text,"type":"synthetic"})],
-                    )?;
+                    if !self.post_text_eof {
+                        append(
+                            &db,
+                            &self.session,
+                            vec![json!({"role":"user","content":text,"type":"synthetic"})],
+                        )?;
+                    }
                 }
                 let mut saved = claim(&db, &self.session)?.ok_or("STORAGE_FAILED")?;
                 if matches!(
@@ -1217,6 +1238,10 @@ impl Driver for Native {
                         | Action::RecoveryScheduled { .. }
                 ) {
                     saved["pendingEcho"] = Value::Null;
+                }
+                saved["postTextRetry"] = json!(self.post_text_eof);
+                if self.tool_activity {
+                    saved["logicalToolsStep"] = json!(state.step);
                 }
                 saved["logicalStep"] = encode(&state);
                 saved["steps"] = json!(state.step);
@@ -1262,6 +1287,15 @@ impl Driver for Native {
                     | Stage::Finished { .. }
                     | Stage::Failed { .. }
             ) {
+                for message in self
+                    .messages
+                    .iter()
+                    .filter(|message| message["retryInput"] == "original")
+                {
+                    emit(
+                        json!({"event":"attempt.text.failed","sessionID":self.session,"itemID":self.item,"assistantID":message["id"],"content":message["content"],"error":message["error"]}),
+                    );
+                }
                 for index in &self.tool_completions {
                     let message = &self.messages[*index];
                     let mut event = json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":state.step,"callID":message["tool_call_id"],"name":message["name"],"content":message["content"]});
@@ -1330,6 +1364,8 @@ pub(super) async fn execute(
         websocket_request: None,
         messages: Vec::new(),
         tool_completions: Vec::new(),
+        tool_activity: resume && saved["logicalToolsStep"].as_u64() == Some(first),
+        post_text_eof: resume && saved["postTextRetry"] == true,
         instance: None,
         question_available: true,
         glob_available: true,
@@ -1344,6 +1380,9 @@ pub(super) async fn execute(
             epoch += 1;
         }
         native.epoch = epoch;
+        if native.step != step {
+            native.tool_activity = false;
+        }
         native.step = step;
         // Preparation uses the upcoming logical number even before admission.
         let current = claim(&db.lock().unwrap(), s)?.ok_or("STORAGE_FAILED")?;

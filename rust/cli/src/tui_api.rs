@@ -113,7 +113,7 @@ impl Api {
             .lock()
             .unwrap()
             .execute(
-                "INSERT INTO tui_messages VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data WHERE tui_messages.session=excluded.session AND json_extract(tui_messages.data,'$.type')='assistant' AND json_extract(tui_messages.data,'$.finish') IS NULL AND json_extract(excluded.data,'$.type')='assistant' AND json_extract(excluded.data,'$.finish')='stop'",
+                "INSERT INTO tui_messages VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data WHERE tui_messages.session=excluded.session AND json_extract(tui_messages.data,'$.type')='assistant' AND json_extract(tui_messages.data,'$.finish') IS NULL AND json_extract(excluded.data,'$.type')='assistant' AND json_extract(excluded.data,'$.finish') IN ('stop','error')",
                 params![
                     message["id"].as_str().unwrap_or(""),
                     sid,
@@ -270,6 +270,19 @@ impl Api {
                     self.start_span(sid);
                 }
             }
+            "attempt.text.failed" => {
+                if let Some(span) = self.active.lock().unwrap().remove(sid) {
+                    let mut message = json!({"id":span["id"],"type":"assistant","agent":"rust","model":self.model(),"time":{"created":span["started"],"completed":now()},"content":[{"type":"text","text":event["content"]}],"finish":"error","error":event["error"]});
+                    if let Some(first) = span.get("firstToken") {
+                        message["time"]["firstToken"] = first.clone();
+                    }
+                    if !self.save_message(sid, message) {
+                        self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                        return;
+                    }
+                    self.event("session.step.failed",json!({"sessionID":sid,"assistantMessageID":span["id"],"error":event["error"]}));
+                }
+            }
             "attempt.started" => {
                 // A failed physical attempt can leave a public started span,
                 // but its replacement must not complete that span's identity.
@@ -278,7 +291,7 @@ impl Api {
                     .lock()
                     .unwrap()
                     .get(sid)
-                    .is_some_and(|span| span.get("firstToken").is_some());
+                    .is_none_or(|span| span.get("firstToken").is_some());
                 if started {
                     self.start_span(sid);
                 }
@@ -540,7 +553,10 @@ fn reconcile_history(
     let messages = native["messages"].as_array().ok_or(())?;
     let assistants = projected
         .iter()
-        .filter(|message| message["type"] == "assistant" && message["finish"] == "stop")
+        .filter(|message| {
+            message["type"] == "assistant"
+                && matches!(message["finish"].as_str(), Some("stop" | "error"))
+        })
         .collect::<Vec<_>>();
     let native_assistants = messages
         .iter()
@@ -555,7 +571,11 @@ fn reconcile_history(
         if content.len() != 1
             || content[0]["type"] != "text"
             || content[0]["text"] != text
-            || projected["finish"] != "stop"
+            || projected["finish"].as_str() != Some(native["finish"].as_str().unwrap_or("stop"))
+            || native["finish"] == "error"
+                && (native["error"]["type"] != "provider.invalid-output"
+                    || projected["error"] != native["error"]
+                    || projected.get("usage").is_some())
             || preserved_time(&projected["time"]["created"]).is_none()
             || preserved_time(&projected["time"]["completed"]).is_none()
             || native

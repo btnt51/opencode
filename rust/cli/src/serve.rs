@@ -345,6 +345,7 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
                         | "permission.asked"
                         | "permission.replied"
                         | "attempt.started"
+                        | "attempt.text.failed"
                         | "retry.scheduled"
                         | "text.delta"
                         | "tool.completed"

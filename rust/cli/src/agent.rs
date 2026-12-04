@@ -445,6 +445,7 @@ fn emit(mut value: Value) {
                 | "execution.failed"
                 | "execution.interrupted"
                 | "attempt.started"
+                | "attempt.text.failed"
                 | "retry.scheduled"
                 | "text.delta"
                 | "tool.completed"
@@ -864,6 +865,14 @@ fn provider_messages(
     } else {
         std::collections::HashSet::new()
     };
+    if logical && tui_compat {
+        messages.retain(|message| {
+            !(message.get("role").is_some_and(|role| role.is("assistant"))
+                && message
+                    .get("retryInput")
+                    .is_some_and(|value| value.is("original")))
+        });
+    }
     for message in &mut messages {
         if message.get("role").is_some_and(|role| role.is("system"))
             && message
@@ -883,6 +892,7 @@ fn provider_messages(
         if logical || instructions || synthetic {
             for key in [
                 "id",
+                "retryInput",
                 "finish",
                 "error",
                 "type",
@@ -1514,12 +1524,19 @@ fn commit_span(
     }
     result
 }
+#[derive(Default)]
+struct PartialStream {
+    text: String,
+    calls: Vec<Value>,
+    eof: bool,
+}
+
 async fn provider(
     request: reqwest::RequestBuilder,
     s: &str,
     item: &Value,
     step: u64,
-    progress: (&mut usize, Option<&mut (String, Vec<Value>)>),
+    progress: (&mut usize, Option<&mut PartialStream>),
     db: &Arc<Mutex<Connection>>,
     logical: bool,
 ) -> std::result::Result<(String, Vec<Value>, Option<Value>), Failure> {
@@ -1747,7 +1764,7 @@ async fn provider(
                 }
                 content.push_str(text);
                 if let Some(span) = partial.as_deref_mut() {
-                    span.0 = content.clone();
+                    span.text = content.clone();
                 }
                 emit(
                     json!({"event":"text.delta","sessionID":s,"itemID":item,"step":step,"content":text}),
@@ -1804,7 +1821,7 @@ async fn provider(
                 }
             }
             if let Some(span) = partial.as_deref_mut() {
-                span.1 = calls.clone();
+                span.calls = calls.clone();
             }
             if let Some(reason) = choice["finish_reason"].as_str() {
                 if !["stop", "tool_calls"].contains(&reason) {
@@ -1818,6 +1835,9 @@ async fn provider(
         }
     }
     if logical && !done {
+        if let Some(span) = partial {
+            span.eof = true;
+        }
         return Err(Failure::new(
             "PROVIDER_PROTOCOL",
             Class::Unknown,
