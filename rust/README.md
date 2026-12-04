@@ -121,6 +121,14 @@ the same default directory and an entry for every directory with a saved Session
 The manifest is supported by the native HTTP command adapter. Combining it
 with `--tui-compat on` returns `INVALID_ARGUMENTS`.
 
+For a text-only Responses WebSocket model, pass
+`--model-transport openai-responses-ws --step-accounting logical --tool-policy none`
+and set `--base-url` to the complete Responses endpoint (for example
+`http://127.0.0.1:8080/v1/responses`). Each Session keeps its own connection and
+continuation checkpoint while the server is running. An explicit stale-checkpoint
+response before output triggers one full-context retry. A connection-limit
+response also rotates the socket. The default model transport is HTTP.
+
 Routes:
 
 - `POST /experimental/m2/command`: an existing JSONL command object, one JSON reply.

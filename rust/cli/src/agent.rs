@@ -21,6 +21,8 @@ use tokio::sync::mpsc;
 
 pub(super) type Result<T> = std::result::Result<T, &'static str>;
 struct Config {
+    model_transport_ws: bool,
+    model_host: Arc<logical::ModelHost>,
     locations: std::collections::HashMap<String, Arc<Config>>,
     transport: bool,
     db: String,
@@ -100,6 +102,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             continue;
         }
         if ![
+            "--model-transport",
             "--locations-config",
             "--db",
             "--directory",
@@ -149,10 +152,17 @@ fn config(args: &[OsString]) -> Result<Config> {
     {
         return Err("INVALID_ARGUMENTS");
     }
-    url.set_path(&format!(
-        "{}/chat/completions",
-        url.path().trim_end_matches('/')
-    ));
+    let model_transport_ws = match values.get("--model-transport").copied().unwrap_or("http") {
+        "http" => false,
+        "openai-responses-ws" => true,
+        _ => return Err("INVALID_ARGUMENTS"),
+    };
+    if !model_transport_ws {
+        url.set_path(&format!(
+            "{}/chat/completions",
+            url.path().trim_end_matches('/')
+        ));
+    }
     let timeout = values.get("--timeout-ms").map_or(Ok(30000), |v| {
         v.parse::<u64>().map_err(|_| "INVALID_ARGUMENTS")
     })?;
@@ -243,6 +253,11 @@ fn config(args: &[OsString]) -> Result<Config> {
         _ => return Err("INVALID_ARGUMENTS"),
     };
     if ["shell", "read", "search", "write", "patch", "question"].contains(&tool_policy) && !logical
+    {
+        return Err("INVALID_ARGUMENTS");
+    }
+    if model_transport_ws
+        && (!logical || tool_policy != "none" || values.contains_key("--allow-provider-env"))
     {
         return Err("INVALID_ARGUMENTS");
     }
@@ -374,7 +389,13 @@ fn config(args: &[OsString]) -> Result<Config> {
             return Err("INVALID_ARGUMENTS");
         }
     }
+    let model_host = Arc::new(logical::ModelHost::default());
+    for profile in locations.values_mut() {
+        Arc::get_mut(profile).unwrap().model_host = model_host.clone();
+    }
     Ok(Config {
+        model_transport_ws,
+        model_host,
         locations,
         transport: false,
         db: required("--db")?.into(),
@@ -622,6 +643,9 @@ fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
 }
 fn policy(c: &Config) -> Value {
     let mut value = json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"},"instructions":if c.instructions.is_some() {"v2"} else {"off"},"instructionConfig":c.instructions.as_ref().map(|profile| &profile.config)});
+    if c.model_transport_ws {
+        value["modelTransport"] = json!("openai-responses-ws");
+    }
     if c.tool_policy == "search" {
         value["searchBinary"] = json!(c.search_binary);
     }

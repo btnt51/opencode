@@ -11,9 +11,141 @@ use opencode_rust::session_step::{
 use reqwest::Client;
 use rusqlite::Connection;
 use serde_json::{json, Value};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
+
+// A single lazy provider worker is shared across all Location profiles. Its
+// writer lock covers only a frame; replies are demultiplexed by request ID.
+#[derive(Default)]
+pub(super) struct ModelHost {
+    closed: AtomicBool,
+    worker: Mutex<Option<Arc<ModelWorker>>>,
+}
+struct ModelWorker {
+    child: Mutex<std::process::Child>,
+    input: Mutex<std::process::ChildStdin>,
+    pending:
+        Arc<Mutex<std::collections::HashMap<String, tokio::sync::oneshot::Sender<Result<Value>>>>>,
+    sequence: AtomicU64,
+}
+impl ModelWorker {
+    fn spawn(c: &Config) -> Result<Self> {
+        use std::io::BufReader;
+        let mut command = std::process::Command::new(&c.bun);
+        command
+            .arg(&c.host)
+            .arg("--model-ws-worker")
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::null());
+        super::super::configure_child(&mut command).map_err(|_| "BRIDGE_FAILED")?;
+        let mut child = command.spawn().map_err(|_| "BRIDGE_FAILED")?;
+        let input = child.stdin.take().ok_or("BRIDGE_FAILED")?;
+        let output = child.stdout.take().ok_or("BRIDGE_FAILED")?;
+        let pending = Arc::new(Mutex::new(std::collections::HashMap::<
+            String,
+            tokio::sync::oneshot::Sender<Result<Value>>,
+        >::new()));
+        let replies = pending.clone();
+        std::thread::spawn(move || {
+            let _ = super::super::forward(BufReader::new(output), |frame| {
+                let value: Value = serde_json::from_slice(frame).map_err(std::io::Error::other)?;
+                if let Some(id) = value["id"].as_str() {
+                    if let Some(reply) = replies.lock().unwrap().remove(id) {
+                        let result = if value["ok"] == true {
+                            Ok(value["result"].clone())
+                        } else if value["error"]["code"] == "INTERRUPTED" {
+                            Err("INTERRUPTED")
+                        } else {
+                            Err("BRIDGE_FAILED")
+                        };
+                        let _ = reply.send(result);
+                    }
+                }
+                Ok(())
+            });
+            for (_, reply) in std::mem::take(&mut *replies.lock().unwrap()) {
+                let _ = reply.send(Err("BRIDGE_FAILED"));
+            }
+        });
+        Ok(Self {
+            child: Mutex::new(child),
+            input: Mutex::new(input),
+            pending,
+            sequence: AtomicU64::new(0),
+        })
+    }
+    fn send(&self, value: &Value) -> Result<()> {
+        use std::io::Write;
+        let mut input = self.input.lock().unwrap();
+        writeln!(input, "{value}")
+            .and_then(|()| input.flush())
+            .map_err(|_| "BRIDGE_FAILED")
+    }
+}
+impl Drop for ModelWorker {
+    fn drop(&mut self) {
+        let child = self.child.get_mut().unwrap();
+        let _ = child.kill();
+        let _ = child.wait();
+    }
+}
+impl ModelHost {
+    async fn exchange(
+        &self,
+        c: &Config,
+        mut request: Value,
+        cancel: CancelSignal,
+    ) -> Result<Value> {
+        if cancel.is_cancelled() || self.closed.load(Ordering::SeqCst) {
+            return Err("INTERRUPTED");
+        }
+        let worker = {
+            let mut worker = self.worker.lock().unwrap();
+            if worker.is_none() {
+                *worker = Some(Arc::new(ModelWorker::spawn(c)?));
+            }
+            worker.as_ref().unwrap().clone()
+        };
+        let id = format!("model-{}", worker.sequence.fetch_add(1, Ordering::SeqCst));
+        request["id"] = json!(id);
+        let (send, mut receive) = tokio::sync::oneshot::channel();
+        worker.pending.lock().unwrap().insert(id.clone(), send);
+        if let Err(code) = worker.send(&request) {
+            worker.pending.lock().unwrap().remove(&id);
+            return Err(code);
+        }
+        let stopped = tokio::select! {
+            result = &mut receive => return result.map_err(|_| "BRIDGE_FAILED")?,
+            _ = cancel.cancelled() => "INTERRUPTED",
+            _ = tokio::time::sleep(Duration::from_millis(c.timeout)) => "PROVIDER_FAILED",
+        };
+        worker.send(&json!({"id":format!("cancel-{id}"),"op":"model.ws.cancel","requestID":id}))?;
+        let _ = tokio::time::timeout(Duration::from_secs(1), &mut receive).await;
+        worker.pending.lock().unwrap().remove(&id);
+        Err(stopped)
+    }
+    pub(super) async fn close(&self) {
+        self.closed.store(true, Ordering::SeqCst);
+        let worker = self.worker.lock().unwrap().take();
+        if let Some(worker) = worker {
+            let _ = worker.send(&json!({"id":"model-close","op":"close"}));
+            for _ in 0..100 {
+                if worker
+                    .child
+                    .lock()
+                    .unwrap()
+                    .try_wait()
+                    .is_ok_and(|status| status.is_some())
+                {
+                    return;
+                }
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        }
+    }
+}
 
 struct Native {
     c: Arc<Config>,
@@ -27,6 +159,7 @@ struct Native {
     bytes: usize,
     progress: Arc<AtomicU64>,
     request: Option<reqwest::RequestBuilder>,
+    websocket_request: Option<Value>,
     messages: Vec<Value>,
     tool_completions: Vec<usize>,
     instance: Option<String>,
@@ -711,7 +844,7 @@ impl Driver for Native {
     fn prepare(
         &mut self,
         _: session_step::Scope,
-        _: PrepareMode,
+        mode: PrepareMode,
         cancel: CancelSignal,
     ) -> CallbackFuture<'_, Result<()>> {
         Box::pin(async move {
@@ -780,10 +913,16 @@ impl Driver for Native {
                 )?;
             }
             let final_allowance = self.epoch == self.c.max_steps;
-            if final_allowance {
+            if final_allowance && !self.c.model_transport_ws {
                 messages.push(super::Json::from_value(
                     &json!({"role":"assistant","content":MAXIMUM_STEPS}),
                 ));
+            }
+            if self.c.model_transport_ws {
+                self.websocket_request = Some(
+                    json!({"op":"model.ws.exchange","session":self.session,"model":self.c.model,"url":self.c.url.as_str(),"mode":match mode { PrepareMode::Normal => "normal", PrepareMode::Full => "full", PrepareMode::RotateAndFull => "rotate" },"messages":super::Json::Array(messages).well_formed().value()?,"instructions":if final_allowance { Some(MAXIMUM_STEPS) } else { None }}),
+                );
+                return Ok(());
             }
             let step = self.step;
             let choice = match self.c.tool_policy.as_str() {
@@ -875,6 +1014,47 @@ impl Driver for Native {
         cancel: CancelSignal,
     ) -> CallbackFuture<'_, Result<AttemptResult>> {
         Box::pin(async move {
+            if self.c.model_transport_ws {
+                let request = self.websocket_request.take().ok_or("PROVIDER_PROTOCOL")?;
+                let result = self
+                    .c
+                    .model_host
+                    .exchange(&self.c, request, cancel.clone())
+                    .await?;
+                let content = result["content"]
+                    .as_str()
+                    .ok_or("PROVIDER_PROTOCOL")?
+                    .to_owned();
+                self.bytes += content.len();
+                if self.bytes > 65536 {
+                    return Err("LIMIT_EXCEEDED");
+                }
+                if !content.is_empty() {
+                    emit(
+                        json!({"event":"text.delta","sessionID":self.session,"itemID":self.item,"step":input.step,"content":content}),
+                    );
+                }
+                let output_started = !content.is_empty();
+                if result["completed"] == true {
+                    let needs_continuation = self
+                        .settle((content, Vec::new()), &input, None, &cancel)
+                        .await?;
+                    return Ok(AttemptResult::Completed { needs_continuation });
+                }
+                let failure = decode_failure(&result["failure"]);
+                self.settle(
+                    (content, Vec::new()),
+                    &input,
+                    Some("PROVIDER_FAILED"),
+                    &cancel,
+                )
+                .await?;
+                return Ok(AttemptResult::Failed {
+                    failure,
+                    output_started,
+                    tools_interrupted: false,
+                });
+            }
             let mut partial = (String::new(), Vec::new());
             let request = self.request.take().ok_or("PROVIDER_PROTOCOL")?;
             let result = {
@@ -1136,6 +1316,7 @@ pub(super) async fn execute(
         bytes: saved["bytes"].as_u64().unwrap_or(0) as usize,
         progress: progress.0,
         request: None,
+        websocket_request: None,
         messages: Vec::new(),
         tool_completions: Vec::new(),
         instance: None,

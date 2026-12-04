@@ -1506,6 +1506,7 @@ impl Engine {
                 self.adapter.persist(&s)?;
             }
         }
+        self.adapter.c.model_host.close().await;
         let coordinator = self.coordinator.clone();
         tokio::time::timeout(Duration::from_secs(1), async {
             for s in coordinator.active().await {

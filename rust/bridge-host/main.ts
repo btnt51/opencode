@@ -133,12 +133,18 @@ async function construct(
     constructions.delete(abort)
   }
 }
+const modelSockets = await (async () => {
+  if (process.argv.slice(2).join(" ") !== "--model-ws-worker") return
+  const { modelWebSocket } = await import("./model-ws")
+  return modelWebSocket(respond)
+})()
+
 async function cleanup() {
   await bounded(
     (async () => {
       for (const abort of constructions) abort.abort()
       const controlled = await Promise.allSettled(controls)
-      const closing = [streams.close(), ...(active ? [active.close()] : [])]
+      const closing = [modelSockets?.close(), streams.close(), ...(active ? [active.close()] : [])]
       active = undefined
       for (const [instance, entry] of instances) {
         closing.push(entry.active.close().finally(() => entry.formatter === undefined ? reverse("instance.release", instance).then(() => {}) : Promise.resolve()))
@@ -547,6 +553,10 @@ async function receive(line: string) {
     return
   }
   const request = value as Envelope
+  if (modelSockets && ["model.ws.exchange", "model.ws.cancel"].includes(request.op)) {
+    void modelSockets.request(request)
+    return
+  }
   if (["session.retry.cancel", "tool.echo.cancel"].includes(request.op)) {
     const work = cancelOwned(request)
     controls.add(work)
