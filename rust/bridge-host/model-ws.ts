@@ -5,6 +5,7 @@ import { request } from "@opencode/ai/llm"
 import { RequestExecutor } from "@opencode/ai/route/executor"
 import { OpenAIResponses } from "@opencode/ai/protocols/openai-responses"
 import { AIError, InvalidProviderOutputError } from "@opencode/ai/schema/index"
+import type { Usage } from "@opencode/ai/schema/index"
 import { WebSocketTransport } from "@opencode/ai/route/transport/index"
 import type { ChannelCheckpoint, WebSocketChannelExecutor, WebSocketConnection } from "@opencode/ai/route/transport/index"
 
@@ -39,6 +40,7 @@ export function modelWebSocket(send: (value: unknown) => Promise<void>) {
     const owner = channel
     let content = ""
     let finished = false
+    let usage: Usage | undefined
     const executor: WebSocketChannelExecutor = {
       execute: (exchange) => Effect.gen(function* () {
         if (owner.connection && owner.url !== exchange.connect.url) {
@@ -83,10 +85,13 @@ export function modelWebSocket(send: (value: unknown) => Promise<void>) {
         Stream.runForEach((event) => Effect.sync(() => {
           if (event.type === "text-delta") content += event.text
           if (Buffer.byteLength(content) > 512 * 1024) throw new Error("Output limit")
-          if (event.type === "finish") finished = true
+          if (event.type === "finish") {
+            finished = true
+            usage = event.usage
+          }
         })),
         Effect.flatMap(() => finished ? Effect.void : Effect.fail(new AIError({ reason: new InvalidProviderOutputError({ message: "Missing completion" }) }))),
-        Effect.match({ onSuccess: () => ({ content, completed: true }), onFailure: (error) => {
+        Effect.match({ onSuccess: () => ({ content, completed: true, usage }), onFailure: (error) => {
           const reason = error.reason
           // Recovery is the actual Responses continuation driver's typed result.
           const recovery = reason._tag === "Transport" ? reason.recovery : undefined

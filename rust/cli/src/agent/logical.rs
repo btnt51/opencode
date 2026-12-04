@@ -1039,6 +1039,13 @@ impl Driver for Native {
                     let needs_continuation = self
                         .settle((content, Vec::new()), &input, None, &cancel)
                         .await?;
+                    if !cancel.is_cancelled() {
+                        if let (Some(assistant), Some(usage)) =
+                            (self.messages.first_mut(), result.get("usage"))
+                        {
+                            assistant["usage"] = usage.clone();
+                        }
+                    }
                     return Ok(AttemptResult::Completed { needs_continuation });
                 }
                 let failure = decode_failure(&result["failure"]);
