@@ -10891,9 +10891,9 @@
     "M3.07.r03": {
       "budget_id": "M3.07.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": null,
-      "state": "blocked-dependency",
+      "attempts_used": 2,
+      "active_attempt": 2,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M3D квалифицировала one immediate full-context recovery после rejection в общей поставке; rust-m3d-status.md и closure не позволяют атрибутировать точное число циклов этой строке.",
       "attempts": [
@@ -10910,6 +10910,12 @@
               "sha256": "83fd30ab84d0325de4bafd6a2ece854dfa34b7f9cb5eaeac8514bd32881dd4d7"
             }
           ]
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-04T09:58:32.035954+00:00",
+          "status": "in_progress",
+          "scope": "Квалифицировать 4-042 через принятый реальный Responses WS и переиспользовать сохранённые два библиотечных теста восстановления."
         }
       ],
       "reset": {
@@ -11278,10 +11284,10 @@
     "M3.07.model-ws-checkpoint": {
       "budget_id": "M3.07.model-ws-checkpoint",
       "limit": 14,
-      "attempts_used": 4,
-      "active_attempt": 4,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Новая отдельная задача по выбору пользователя. Одна предыдущая попытка библиотечной и серверной проверки остаётся в M3.07.r03; исходный HTTP-only provider не имел отдельной WS реализации.",
       "attempts": [
         {
@@ -11310,12 +11316,80 @@
         },
         {
           "number": 4,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-12-04T09:31:23.504734+00:00",
-          "scope": "Коррекция того же результата после предыдущей проверки."
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T09:48:02.077358+00:00",
+          "reason": "Все три публичных e2e и HTTP regression PASS. Ревью запросило закрытие pipe descriptors в тесте, гарантированную уборку fixture при неуспехе и явный completed в A/B."
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-04T09:48:02.077358+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-04T09:58:31.775161+00:00",
+          "check_result": "PASS",
+          "outcome": "Frozen binary f1e1a0d7: три public e2e PASS, HTTP regression PASS, Rust 38 PASS / 8 ignored fixture drivers, bridge typecheck PASS, review clear.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-model-ws-checkpoint/act.json",
+              "sha256": "b498b20c3ba665f040426bbc996c183111f18be157f4796c44345e3755830923"
+            }
+          ]
         }
       ]
+    },
+    "M3.07.r04": {
+      "budget_id": "M3.07.r04",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "M3B/M3D и принятая M3.07.r02 охватывали часть счётчиков, но не выделяли число циклов durable checkpoint attempts/usage. В обеих копиях реестра строки не было. Публичный m3d_step проверял отдельные поля состояния.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-04T09:52:19.670922+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.20.r04": {
+      "budget_id": "M3.20.r04",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "Исторические M3A/M3D и r05 подтверждали другие crash boundaries (в том числе уже завершившийся tool и post-output decision). Точное число прежних циклов in-flight provider crash неизвестно. В обеих копиях строки не было.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-04T09:52:19.670922+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.20.r06": {
+      "budget_id": "M3.20.r06",
+      "limit": 14,
+      "attempts_used": 0,
+      "active_attempt": null,
+      "state": "ready",
+      "accepted": false,
+      "history_basis": "Исторические M3A/C/D и r01–r05 распределены по другим результатам. Ранее не выделены циклы reconciliation restart, дубликатов эффектов и лимита попыток в составе r06. Строки не было в обеих копиях.",
+      "attempts": [],
+      "reset": {
+        "at": "2026-12-04T09:52:19.670922+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-04T09:31:23.504734+00:00"
+  "updated_at": "2026-12-04T09:58:32.035954+00:00"
 }
