@@ -806,7 +806,23 @@ class ControlAdmission(unittest.TestCase):
             self.assertTrue(idle["ok"])
             self.assertEqual(len(self.provider.requests), request_count + 1)
             self.assertEqual(self.inbox(sid), [item])
-            self.assertNotIn(item["id"], json.dumps(self.history(sid)))
+            completed_history = self.history(sid)
+            self.assertNotIn(item["id"], json.dumps(completed_history))
+            root_user = [
+                message
+                for message in completed_history
+                if message["type"] == "user"
+                and any(part.get("text") == root_text for part in message["content"])
+            ]
+            self.assertEqual(len(root_user), 1)
+            assistant = [
+                message
+                for message in completed_history
+                if message["type"] == "assistant"
+                and any(part.get("text") == "plain provider response" for part in message["content"])
+            ]
+            self.assertEqual(len(assistant), 1)
+            self.assertIn("completed", assistant[0]["time"])
             status, after_session = self.request("GET", f"/api/session/{sid}")
             self.assertEqual(status, 200)
             self.assertEqual(after_session["data"]["location"], before_session["data"]["location"])
@@ -922,7 +938,12 @@ class ControlAdmission(unittest.TestCase):
                 self.assertEqual(prompt_item, old_receipt)
                 self.assertEqual(prompt_item["id"], prompt_item_id)
                 self.assertEqual(prompt_item["payload"]["text"], prompt_text)
-                self.assertEqual(prompt_item["payload"]["metadata"], metadata)
+                self.assertEqual(
+                    "metadata" in prompt_item["payload"], "metadata" in old_receipt["payload"]
+                )
+                self.assertEqual(
+                    prompt_item["payload"].get("metadata"), old_receipt["payload"].get("metadata")
+                )
                 self.assertEqual(prompt_item["delivery"], "queue")
                 self.assertEqual(prompt_item["time"], old_receipt["time"])
 

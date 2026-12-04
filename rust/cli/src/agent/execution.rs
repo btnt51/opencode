@@ -411,9 +411,8 @@ impl Adapter {
             {
                 let db = self.db.lock().unwrap();
                 let state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
-                if state["phase"] == "parked" {
-                    return Ok(());
-                }
+                // Parking leaves the control pending, but this root still owns
+                // a committed assistant span and must publish its real completion.
                 let steps = count.load(Ordering::SeqCst);
                 let interrupted = result == Err("INTERRUPTED");
                 let reason = if interrupted {
