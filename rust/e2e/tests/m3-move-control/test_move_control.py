@@ -444,13 +444,24 @@ class MoveControl(unittest.TestCase):
         self.assertTrue(bridge_result["ok"])
         self.assertEqual(bridge_result["admission"]["id"], synthetic_id)
         self.assertEqual(bridge_result["admission"]["sessionID"], self.sid)
+        synthetic_payload = bridge_result["admission"]["payload"]
         self.configure(db=saved_db)
         pending_before = self.command("session.inbox.list", sessionID=self.sid)
         self.assertEqual([item["itemID"] for item in pending_before], [compact["id"], queued_user, move["id"], synthetic_id])
         synthetic_before = pending_before[-1]
-        self.assertEqual(synthetic_before["payload"]["text"], "synthetic queued marker")
-        self.assertEqual(synthetic_before["payload"]["description"], "fixture")
-        self.assertEqual(synthetic_before["payload"]["metadata"], {"owned": True})
+        self.assertEqual(synthetic_before, {
+            "itemID": synthetic_id,
+            "text": "synthetic queued marker",
+            "delivery": "queue",
+        })
+        pending_before_by_id = {item["itemID"]: item for item in pending_before}
+        enqueued_before = [
+            row for row in self.log()
+            if row.get("type") == "session.inbox.enqueued"
+            and row.get("data", {}).get("item", {}).get("payload") == synthetic_payload
+        ]
+        self.assertEqual(len(enqueued_before), 1)
+        self.assertEqual(enqueued_before[0]["data"]["item"]["payload"], synthetic_payload)
 
         self.a.rmdir()
         direct = self.command("session.move", sessionID=self.sid, directory=str(self.b))
@@ -459,6 +470,15 @@ class MoveControl(unittest.TestCase):
         self.assertEqual([item["itemID"] for item in pending], [compact["id"], queued_user, synthetic_id])
         self.assertEqual(pending[-1], synthetic_before)
         records = self.log()
+        pending_after_by_id = {item["itemID"]: item for item in pending}
+        self.assertEqual(pending_after_by_id[compact["id"]], pending_before_by_id[compact["id"]])
+        self.assertEqual(pending_after_by_id[queued_user], pending_before_by_id[queued_user])
+        enqueued_after = [
+            row for row in records
+            if row.get("type") == "session.inbox.enqueued"
+            and row.get("data", {}).get("item", {}).get("payload") == synthetic_payload
+        ]
+        self.assertEqual(enqueued_after, enqueued_before)
         delivered = [row for row in records if row.get("type") == "session.inbox.delivered"]
         moved = [row for row in records if row.get("type") == "session.moved"]
         cancelled = [row for row in records if row.get("type") == "session.inbox.cancelled"]
@@ -543,12 +563,14 @@ class MoveControl(unittest.TestCase):
         saved_db = self.server.db
         self.server.close()
         alias.unlink()
+        self.a.mkdir()
         self.configure(
             entries=[
+                {"directory": str(self.a), "model": "fixture-A", "toolPolicy": "read", "permissionConfig": str(permission_a)},
                 {"directory": str(self.b), "model": "fixture-B", "toolPolicy": "read", "permissionConfig": str(permission_b)},
             ],
             db=saved_db,
-            directory=self.b,
+            directory=self.a,
         )
         self.assertEqual(self.current()[0]["directory"], str(alias))
         self.assertFalse(alias.exists())

@@ -354,6 +354,10 @@ class ControlAdmission(unittest.TestCase):
         )
         sid = "git-" + uuid.uuid4().hex
         self.native_create_session(sid, a)
+        barrier = self.native(
+            "session.compact", sessionID=sid, itemID="git-move-barrier-" + uuid.uuid4().hex, delivery="steer"
+        )
+        self.native("session.awaitIdle", sessionID=sid)
         results = []
         for path in (
             a, b, nested, sub, worktree, file_origin, no_remote, cached_no_remote,
@@ -365,6 +369,7 @@ class ControlAdmission(unittest.TestCase):
             self.assertTrue(receipt["id"])
             self.assertIn("created", receipt["time"])
             items = self.native_inbox(sid)
+            self.assertEqual(items[0]["itemID"], barrier["id"])
             self.assertEqual(items[-1]["itemID"], receipt["id"])
             self.assertEqual(items[-1]["type"], receipt["type"])
             self.assertEqual(items[-1]["payload"], receipt["payload"])
@@ -392,6 +397,8 @@ class ControlAdmission(unittest.TestCase):
             results[12]["projectID"],
             hashlib.sha1(b"git-remote:example.test/Ow%6Eer/Repo%20Name").hexdigest(),
         )
+        self.native("session.awaitIdle", sessionID=sid)
+        self.assertEqual(self.native_inbox(sid)[0]["itemID"], barrier["id"])
 
     def test_manifest_hg_fallback_and_symlink_alias_rules(self):
         a = self.location
