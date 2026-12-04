@@ -19917,9 +19917,9 @@
       "budget_id": "M3.07.r03",
       "limit": 14,
       "attempts_used": 2,
-      "active_attempt": 2,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M3D квалифицировала one immediate full-context recovery после rejection в общей поставке; rust-m3d-status.md и closure не позволяют атрибутировать точное число циклов этой строке.",
       "attempts": [
         {
@@ -19939,8 +19939,17 @@
         {
           "number": 2,
           "started_at": "2026-12-04T09:58:32.035954+00:00",
-          "status": "in_progress",
-          "scope": "Квалифицировать 4-042 через принятый реальный Responses WS и переиспользовать сохранённые два библиотечных теста восстановления."
+          "status": "accepted",
+          "scope": "Квалифицировать 4-042 через принятый реальный Responses WS и переиспользовать сохранённые два библиотечных теста восстановления.",
+          "ended_at": "2026-12-04T10:01:27.093003+00:00",
+          "check_result": "PASS",
+          "outcome": "Оба public selectors прошли на frozen binary. Библиотечная проверка восстановлена на текущей сборке; предыдущий partial сохранён без изменений. FR-R01–04 CLEAR.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-full-context-retry/act.json",
+              "sha256": "47ef79f9cc538d2c31beef8052cf51d610fc04ac5271237edb6b603ba778ad83"
+            }
+          ]
         }
       ],
       "reset": {
@@ -20367,12 +20376,19 @@
     "M3.07.r04": {
       "budget_id": "M3.07.r04",
       "limit": 14,
-      "attempts_used": 0,
-      "active_attempt": null,
-      "state": "ready",
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M3B/M3D и принятая M3.07.r02 охватывали часть счётчиков, но не выделяли число циклов durable checkpoint attempts/usage. В обеих копиях реестра строки не было. Публичный m3d_step проверял отдельные поля состояния.",
-      "attempts": [],
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-04T10:01:27.355352+00:00",
+          "status": "in_progress",
+          "scope": "Подтвердить реальную запись и восстановление durable logical checkpoint с физическими попытками и usage; отделить от volatile WS checkpoint."
+        }
+      ],
       "reset": {
         "at": "2026-12-04T09:52:19.670922+00:00",
         "from": "history_unreconciled",
@@ -20416,5 +20432,5 @@
       }
     }
   },
-  "updated_at": "2026-12-04T09:58:32.035954+00:00"
+  "updated_at": "2026-12-04T10:01:27.355352+00:00"
 }

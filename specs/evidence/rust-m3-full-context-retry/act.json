@@ -1,0 +1,29 @@
+{
+  "story": "4-042",
+  "task": "M3.07.r03",
+  "accepted": true,
+  "attempt": 2,
+  "platform": "Linux ARM64",
+  "candidate": "5153c90b6f46e35fd5fb6bee840e18a9d51b3e4c",
+  "binary_sha256": "906305754570043f98a74115fa7519a21245613f8706d13c060b72b668122fe0",
+  "build": "specs/evidence/rust-m3-model-ws-checkpoint/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-model-ws-checkpoint/act.json",
+    "sha256": "b498b20c3ba665f040426bbc996c183111f18be157f4796c44345e3755830923"
+  },
+  "review": "CLEAR FR-R01–04 on Linux ARM64, local real WebSocket transport, logical text-only profile. Full retry is before model output only, once, with distinct same/rotate connection behavior, separate from generic scheduled retry. Both native selectors and retained library checks passed.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-full-context-retry/042-r2-wire.log.gz",
+      "sha256": "ee3027c48a2897d79e019ab7818345b28a1bff2bc54585088dbe688eba614b3c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-full-context-retry/042-r2-library.log.gz",
+      "sha256": "1be7daeb17ba5a55e38dde1d2f7025823f9b949e6b303b6854cae6fb97483285"
+    }
+  ],
+  "prior_library_proof": {
+    "path": "specs/evidence/rust-m3-full-context-retry/partial.json",
+    "sha256": "83fd30ab84d0325de4bafd6a2ece854dfa34b7f9cb5eaeac8514bd32881dd4d7"
+  }
+}
