@@ -141,3 +141,5 @@ deferred: []
 4-062 принята на попытке 6. [Проверка аварии внутри повторного stream](../../specs/evidence/rust-m3-crash-stream-continuation/act.json) включает положительное наблюдение на Original 2.3.2, две закрытые копии native профиля и контроль terminal reopen. Всего приняты 50 из 72 историй.
 
 4-066 принята. [Матрица границ](../../specs/evidence/rust-m3-crash-reconciliation/reference.json) и [акт](../../specs/evidence/rust-m3-crash-reconciliation/act.json) завершили группу M3.20. Принята 51 из 72 историй. Открыта стадия M3.04.control-admission с общим бюджетом M3.04.r03, попытка 2/14.
+
+Общая стадия приёма и выбора управляющих запросов принята на попытке 13 общего бюджета M3.04.r03. На замороженной сборке прошли 16 проверок stage и девять проверок совместимости, а Cargo — 38 тестов. Два драйвера публичного Rust API были запущены отдельно из e2e. Включены реальные Git и Mercurial проекты, обновление старого профиля с двумя сессиями и завершение ответа Assistant при pending control. [Акт](../../specs/evidence/rust-m3-control-admission/act.json). Открыта 4-060, попытка 1/14. Полная 4-051 по-прежнему требует эффектов move и compaction.

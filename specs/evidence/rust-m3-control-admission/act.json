@@ -1,0 +1,43 @@
+{
+  "story": "4-051-stage",
+  "task": "M3.04.control-admission",
+  "accepted": true,
+  "attempt": 13,
+  "platform": "Linux ARM64",
+  "candidate": "3de1c78562d76051cd8f75bb453a19a3c4eea70e",
+  "binary_sha256": "d62a930a626e71a0cc23f53184ca021cdd9bd7aa4e9fcb9fb4284987a06f83e7",
+  "build": "specs/evidence/rust-m3-control-admission/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-control-admission/reference.json",
+    "sha256": "dc1e025c1f76b12e6e689b7636686a22dff6b69e8f46e98a511a8add6e8e26a2"
+  },
+  "review": "CA-R01–04 проверены. Устранены замечания по legacy receipt и разбору URL, подтверждено завершение настоящего Assistant в присутствии ожидающего control. Финальное независимое ревью принято. Приёмка покрывает admission/selection; эффекты обработчиков остаются в 4-060 и 4-065.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-control-admission/control-r12-cargo.log.gz",
+      "sha256": "0503cd4d60602e304711529af069cd280a354d88888bd307b50b342d9b397da1"
+    },
+    {
+      "path": "specs/evidence/rust-m3-control-admission/control-r12-retained.log.gz",
+      "sha256": "22b28525acef711e250ba7fb5511b966798dd58b0340463fbfc8c1f49ea12f07"
+    },
+    {
+      "path": "specs/evidence/rust-m3-control-admission/control-r13-frozen.log.gz",
+      "sha256": "eb85cd22a3b7e64c8d40d25250a9151c0e1a60f2716f468ea88e96de8123fb22"
+    },
+    {
+      "path": "specs/evidence/rust-m3-control-admission/control-r13-boundary.log.gz",
+      "sha256": "ce228ec79141196ba29db1551f08bbb99e267292b458ca62a849be9eb7ca860a"
+    }
+  ],
+  "shared_budget_id": "M3.04.r03",
+  "full_story_accepted": false,
+  "checks": {
+    "new_e2e_passed": 16,
+    "retained_e2e_passed": 9,
+    "cargo_passed": 38,
+    "cargo_ignored_fixture_drivers": 10,
+    "selector_drivers_exercised_separately": 2
+  },
+  "scope": "Single-location V2, configured native multi-location, Linux ARM64. Durable admission, honest pending state, active and idle selection; move/compaction handlers remain separate."
+}

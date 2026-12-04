@@ -1,0 +1,3 @@
+# M3.04.control-admission — CA-R04 public clarification v1.4
+
+After a held root finishes, leave pending control C first. Admit a User U with unique ID/text, delivery queue and resume false. Observe [C,U], issue explicit resume and wait for idle. Both remain pending and the provider sees no new request. Cancel C and resume. Allow the provider to answer the request for U; assert exactly one additional request with its marker, a single delivery, no remaining pending U, and no fabricated control result. If cancellation itself wakes the Session, hold the provider while the explicit resume joins; count work for U across both operations. Do not assume a forced explicit resume without a pending control or queued user must be idle. Other v1.2/v1.3 requirements remain in effect.
