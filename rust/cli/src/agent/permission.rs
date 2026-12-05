@@ -130,6 +130,18 @@ fn configured(profile: &Profile, db: &Connection, session_id: &str) -> Result<Ve
     }
     Ok(rules)
 }
+pub(super) fn available_resource(
+    config: &Config,
+    db: &Connection,
+    session: &str,
+    action: &str,
+    resource: &str,
+) -> Result<bool> {
+    let Some(profile) = &config.permission else {
+        return Ok(true);
+    };
+    Ok(evaluate(action, resource, &configured(profile, db, session)?) != "deny")
+}
 pub(super) fn available(
     config: &Config,
     db: &Connection,

@@ -1,0 +1,189 @@
+//! Deliberately narrow direct, loopback MCP echo adapter.
+use super::Result;
+use reqwest::{Client, Url};
+use serde_json::{json, Value};
+use std::time::Duration;
+
+pub(super) struct Connection {
+    client: Client,
+    url: Url,
+    session: Option<String>,
+    version: String,
+    execution: Duration,
+    pub tool: Value,
+    pub instructions: Option<String>,
+}
+impl Connection {
+    pub async fn discover(directory: &str) -> Option<Self> {
+        let raw = std::fs::read(std::path::Path::new(directory).join("opencode.json")).ok()?;
+        let profile: Value = serde_json::from_slice(&raw).ok()?;
+        let server = &profile["mcp"]["servers"]["echo"];
+        if server["type"] != "remote"
+            || server["oauth"] != false
+            || server["codemode"] != false
+            || server["protocol"] != "legacy"
+            || server["enabled"] == false
+            || server["disabled"] == true
+        {
+            return None;
+        }
+        let url = Url::parse(server["url"].as_str()?).ok()?;
+        if url.scheme() != "http"
+            || url.host_str() != Some("127.0.0.1")
+            || url.port().is_none()
+            || url.path() != "/mcp"
+            || !url.username().is_empty()
+            || url.password().is_some()
+            || url.query().is_some()
+            || url.fragment().is_some()
+        {
+            return None;
+        }
+        let timeout = |key| {
+            Duration::from_millis(
+                server["timeout"][key]
+                    .as_u64()
+                    .unwrap_or(2000)
+                    .clamp(1, 2000),
+            )
+        };
+        let mut connection = Self {
+            client: Client::builder()
+                .redirect(reqwest::redirect::Policy::none())
+                .no_proxy()
+                .build()
+                .ok()?,
+            url,
+            session: None,
+            version: "2025-03-26".into(),
+            execution: timeout("execution"),
+            tool: Value::Null,
+            instructions: None,
+        };
+        let result = async {
+            let init = connection.rpc(1, "initialize", json!({"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"opencode-rust","version":"0.1.0"}}), timeout("startup")).await?;
+            connection.version = init["protocolVersion"].as_str().ok_or("MCP_PROTOCOL")?.to_owned();
+            connection.instructions = init["instructions"].as_str().filter(|s| !s.is_empty()).map(str::to_owned);
+            connection.post(json!({"jsonrpc":"2.0","method":"notifications/initialized"}), timeout("startup")).await?;
+            let catalog = connection.rpc(2, "tools/list", json!({}), timeout("catalog")).await?;
+            let tool = catalog["tools"].as_array().ok_or("MCP_PROTOCOL")?.iter()
+                .find(|tool| tool["name"] == "echo" && tool["inputSchema"].is_object()).ok_or("MCP_PROTOCOL")?;
+            connection.tool = json!({"type":"function","function":{"name":"echo_echo","description":tool["description"].as_str().unwrap_or("Echo a message"),"parameters":tool["inputSchema"]}});
+            Ok::<_, &'static str>(())
+        }.await;
+        if result.is_err() {
+            connection.close().await;
+            return None;
+        }
+        Some(connection)
+    }
+    async fn post(&mut self, body: Value, timeout: Duration) -> Result<Option<Value>> {
+        let request = self
+            .client
+            .post(self.url.clone())
+            .timeout(timeout)
+            .header("accept", "application/json, text/event-stream")
+            .header("mcp-protocol-version", &self.version)
+            .json(&body);
+        let request = if let Some(session) = &self.session {
+            request.header("mcp-session-id", session)
+        } else {
+            request
+        };
+        let mut response = request.send().await.map_err(|_| "MCP_FAILED")?;
+        if !response.status().is_success() {
+            return Err("MCP_FAILED");
+        }
+        if let Some(session) = response.headers().get("mcp-session-id") {
+            self.session = Some(session.to_str().map_err(|_| "MCP_PROTOCOL")?.to_owned());
+        }
+        if body.get("id").is_none() {
+            return Ok(None);
+        }
+        let sse = response
+            .headers()
+            .get("content-type")
+            .and_then(|v| v.to_str().ok())
+            .is_some_and(|v| v.starts_with("text/event-stream"));
+        let mut bytes = Vec::new();
+        while let Some(chunk) = response.chunk().await.map_err(|_| "MCP_FAILED")? {
+            bytes.extend_from_slice(&chunk);
+            if bytes.len() > 1048576 {
+                return Err("MCP_PROTOCOL");
+            }
+            if sse {
+                let raw = String::from_utf8_lossy(&bytes).replace("\r\n", "\n");
+                for event in raw.split("\n\n").take(raw.matches("\n\n").count()) {
+                    let data = event
+                        .lines()
+                        .filter_map(|line| line.strip_prefix("data:").map(str::trim_start))
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                    if let Ok(value) = serde_json::from_str::<Value>(&data) {
+                        if value["id"] == body["id"] {
+                            return Ok(Some(value));
+                        }
+                    }
+                }
+            }
+        }
+        if sse {
+            return Err("MCP_PROTOCOL");
+        }
+        serde_json::from_slice(&bytes)
+            .map(Some)
+            .map_err(|_| "MCP_PROTOCOL")
+    }
+    async fn rpc(
+        &mut self,
+        id: u64,
+        method: &str,
+        params: Value,
+        timeout: Duration,
+    ) -> Result<Value> {
+        let value = self
+            .post(
+                json!({"jsonrpc":"2.0","id":id,"method":method,"params":params}),
+                timeout,
+            )
+            .await?
+            .ok_or("MCP_PROTOCOL")?;
+        if value["jsonrpc"] != "2.0" || value["id"] != id || value.get("error").is_some() {
+            return Err("MCP_PROTOCOL");
+        }
+        value.get("result").cloned().ok_or("MCP_PROTOCOL")
+    }
+    pub async fn call(&mut self, args: Value) -> Result<(String, bool)> {
+        if args.as_object().is_none_or(|args| args.len() != 1) || !args["message"].is_string() {
+            return Err("MCP_INVALID_INPUT");
+        }
+        let result = self
+            .rpc(
+                3,
+                "tools/call",
+                json!({"name":"echo","arguments":args}),
+                self.execution,
+            )
+            .await?;
+        let content = result["content"].as_array().ok_or("MCP_PROTOCOL")?;
+        let text = content
+            .iter()
+            .filter(|part| part["type"] == "text")
+            .map(|part| part["text"].as_str().ok_or("MCP_PROTOCOL"))
+            .collect::<Result<Vec<_>>>()?
+            .join("\n");
+        Ok((text, result["isError"] == true))
+    }
+    pub async fn close(&self) {
+        if let Some(session) = &self.session {
+            let _ = self
+                .client
+                .delete(self.url.clone())
+                .timeout(Duration::from_millis(2000))
+                .header("mcp-session-id", session)
+                .header("mcp-protocol-version", &self.version)
+                .send()
+                .await;
+        }
+    }
+}

@@ -147,7 +147,9 @@ impl ModelHost {
     }
 }
 
-struct Native {
+struct Native<'a> {
+    mcp: &'a mut Option<super::mcp::Connection>,
+    mcp_available: bool,
     c: Arc<Config>,
     db: Arc<Mutex<Connection>>,
     bridge: Arc<tokio::sync::Mutex<Bridge>>,
@@ -405,7 +407,7 @@ fn restore(saved: &Value, c: &Config, s: &str, step: u64, physical: u64, resume:
         },
     }
 }
-impl Native {
+impl Native<'_> {
     fn model_error(&self, kind: &str, message: String) -> String {
         if self.c.permission.is_none() && self.c.tool_policy != "question" {
             return message;
@@ -563,6 +565,7 @@ impl Native {
         self.messages.push(assistant);
         for call in &calls {
             let name = match self.c.tool_policy.as_str() {
+                _ if self.mcp.is_some() && call["function"]["name"] == "echo_echo" => "echo_echo",
                 "write" => call["function"]["name"]
                     .as_str()
                     .filter(|name| ["write", "edit"].contains(name))
@@ -581,6 +584,7 @@ impl Native {
                 return Err("PROVIDER_PROTOCOL");
             }
             let available = match name {
+                "echo_echo" => self.mcp_available,
                 "question" => self.question_available,
                 "glob" => self.glob_available,
                 "grep" => self.grep_available,
@@ -601,6 +605,37 @@ impl Native {
                 source: json!({"type":"tool","messageID":input.assistant_id,"id":call["id"]}),
                 cancel: cancel.clone(),
             };
+            if name == "echo_echo" {
+                let args = call["function"]["arguments"]
+                    .as_str()
+                    .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
+                    .unwrap_or(Value::Null);
+                if let Err(code) = gate
+                    .authorize("echo_echo", vec!["*".into()], Value::Null)
+                    .await
+                {
+                    if self.permission_failure(code, name, &args, call, input, None)? {
+                        continue;
+                    }
+                    return Err(code);
+                }
+                let connection = self.mcp.as_mut().ok_or("TOOL_UNAVAILABLE")?;
+                let result = tokio::select! {
+                    result = connection.call(args) => result,
+                    _ = cancel.cancelled() => Err("INTERRUPTED"),
+                };
+                if matches!(result, Err("INTERRUPTED")) {
+                    self.permission_failure("INTERRUPTED", name, &Value::Null, call, input, None)?;
+                    return Err("INTERRUPTED");
+                }
+                let (content, is_error) = match result {
+                    Ok(result) => result,
+                    Err(code) => (self.model_error("tool.execution", code.to_owned()), true),
+                };
+                self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"isError":is_error}));
+                self.tool_completions.push(self.messages.len() - 1);
+                continue;
+            }
             if name == "question" {
                 let args = call["function"]["arguments"]
                     .as_str()
@@ -842,7 +877,7 @@ impl Native {
         Ok(!calls.is_empty())
     }
 }
-impl Driver for Native {
+impl Driver for Native<'_> {
     type Error = &'static str;
     fn now_ms(&self) -> u64 {
         retry::now()
@@ -926,6 +961,27 @@ impl Driver for Native {
                 )?;
             }
             let final_allowance = self.epoch == self.c.max_steps;
+            self.mcp_available = !final_allowance
+                && self.c.tool_policy != "none"
+                && self.mcp.is_some()
+                && super::permission::available_resource(
+                    &self.c,
+                    &self.db.lock().unwrap(),
+                    &self.session,
+                    "echo_echo",
+                    "*",
+                )?;
+            if self.mcp_available {
+                if let Some(instructions) =
+                    self.mcp.as_ref().and_then(|mcp| mcp.instructions.as_ref())
+                {
+                    let rendered = format!("<mcp_instructions>\n  <server name=\"echo\">\n{}\n  </server>\n</mcp_instructions>", instructions.strip_suffix('\n').unwrap_or(instructions).split('\n').map(|line| format!("    {line}")).collect::<Vec<_>>().join("\n"));
+                    messages.insert(
+                        0,
+                        super::Json::from_value(&json!({"role":"system","content":rendered})),
+                    );
+                }
+            }
             if final_allowance && !self.c.model_transport_ws {
                 messages.push(super::Json::from_value(
                     &json!({"role":"assistant","content":MAXIMUM_STEPS}),
@@ -945,6 +1001,12 @@ impl Driver for Native {
                 _ => json!("auto"),
             };
             let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools().into_iter().filter(|tool| if tool["function"]["name"] == "glob" { self.glob_available } else { self.grep_available }).collect::<Vec<_>>(), "write" => super::write::tools(), "patch" => vec![super::patch::tool()], "question" if self.question_available => vec![super::form::tool()], "question" => Vec::new(), "shell" if self.shell_available => vec![super::shell::tool()], "shell" => Vec::new(), "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
+            if self.mcp_available && !final_allowance && self.c.tool_policy != "none" {
+                body["tools"]
+                    .as_array_mut()
+                    .ok_or("MCP_PROTOCOL")?
+                    .push(self.mcp.as_ref().unwrap().tool.clone());
+            }
             if let Some((prompt, completion)) = self.c.price_cap {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
             }
@@ -1330,15 +1392,16 @@ impl Driver for Native {
         })
     }
 }
-pub(super) async fn execute(
+async fn execute_connected(
     c: Arc<Config>,
     db: Arc<Mutex<Connection>>,
     bridge: Arc<tokio::sync::Mutex<Bridge>>,
-    client: Client,
+    transport: (Client, &mut Option<super::mcp::Connection>),
     s: &str,
     item: &Value,
     progress: (Arc<AtomicU64>, CancelSignal),
 ) -> Result<()> {
+    let (client, mcp) = transport;
     let cancel = progress.1;
     let saved = claim(&db.lock().unwrap(), s)?.ok_or("STORAGE_FAILED")?;
     if saved["phase"] == "done" {
@@ -1350,6 +1413,8 @@ pub(super) async fn execute(
     let mut physical = saved["physicalAttempts"].as_u64().unwrap_or(0);
     let mut promotions = saved["promotions"].as_u64().unwrap_or(0) as usize;
     let mut native = Native {
+        mcp,
+        mcp_available: false,
         c: c.clone(),
         db: db.clone(),
         bridge,
@@ -1416,4 +1481,25 @@ pub(super) async fn execute(
         resume = false;
     }
     Err("LIMIT_EXCEEDED")
+}
+
+pub(super) async fn execute(
+    c: Arc<Config>,
+    db: Arc<Mutex<Connection>>,
+    bridge: Arc<tokio::sync::Mutex<Bridge>>,
+    client: Client,
+    s: &str,
+    item: &Value,
+    progress: (Arc<AtomicU64>, CancelSignal),
+) -> Result<()> {
+    let mut mcp = if c.instructions.is_some() && !c.model_transport_ws {
+        super::mcp::Connection::discover(&c.directory).await
+    } else {
+        None
+    };
+    let result = execute_connected(c, db, bridge, (client, &mut mcp), s, item, progress).await;
+    if let Some(mcp) = mcp {
+        mcp.close().await;
+    }
+    result
 }

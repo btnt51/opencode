@@ -6,6 +6,8 @@ pub(super) use session_storage::instruction_json;
 use session_storage::{append_json, event_log, projection, raw_messages};
 #[path = "instructions.rs"]
 mod instructions;
+#[path = "mcp.rs"]
+mod mcp;
 use super::retry::{self, Class, Failure};
 use reqwest::{Client, Url};
 use rusqlite::{params, Connection};
@@ -275,7 +277,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         .map(|path| {
             if !logical
                 || ![
-                    "read", "write", "patch", "none", "question", "search", "shell",
+                    "read", "write", "patch", "none", "question", "search", "shell", "auto",
                 ]
                 .contains(&tool_policy)
             {
