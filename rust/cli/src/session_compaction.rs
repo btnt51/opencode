@@ -350,13 +350,7 @@ fn normalize_item(
             ring::rand::SystemRandom::new()
                 .fill(&mut bytes)
                 .map_err(|_| invalid("Could not assign checkpoint identity"))?;
-            format!(
-                "cmp_{}",
-                bytes
-                    .iter()
-                    .map(|byte| format!("{byte:02x}"))
-                    .collect::<String>()
-            )
+            format!("cmp_{:032x}", u128::from_be_bytes(bytes))
         }
     };
     let mut result = item.clone();
