@@ -142,15 +142,17 @@
       "legacy_task_id": "M3.12.r03",
       "title": "One public producer leaf per M0 NI07 inventory, preserving observed domain.",
       "dependencies": "M3.12.r01",
-      "status": "blocked-dependency",
+      "status": "accepted",
       "inventory": "specs/evidence/rust-m3-instruction-producers/inventory.json",
       "children": [
         {
           "taskID": "M3.12.r03.codemode.initial",
-          "status": "blocked-dependency",
+          "status": "qualified",
           "dependency": "M5.20 Code Mode execution/permissions",
           "budget_id": "M3.12.r03.codemode.initial",
-          "attempts_used": 0
+          "attempts_used": 9,
+          "qualification": "specs/evidence/rust-m3-codemode/act.json",
+          "candidate": "d4bce8c29dcbf312053e78a4b494f197a1c62de0"
         },
         {
           "taskID": "M3.12.r03.mcp-guidance.initial",
@@ -203,11 +205,19 @@
           "attempts_used": 6
         }
       ],
-      "qualified_children": 6,
+      "qualified_children": 7,
       "total_children": 7,
-      "blocking_children": [
-        "M3.12.r03.codemode.initial"
-      ]
+      "blocking_children": [],
+      "attempts_used": 2,
+      "budget_id": "M3.12.r03",
+      "qualification": "specs/evidence/rust-m3-instruction-producers/act.json",
+      "candidate": "d4bce8c29dcbf312053e78a4b494f197a1c62de0",
+      "binary_sha256": "da504c21ba11fa49d36545d781413d6c2402fc2f5ae78085f85e2f45f6ef941d",
+      "scope_approval": {
+        "decision": "Подтверждена реализация минимального execute с реальным локальным echo и разрешениями.",
+        "approved_at": "2026-12-06T11:00:52.653073+00:00",
+        "qualification": "specs/evidence/rust-m3-codemode/act.json"
+      }
     },
     {
       "id": "4-014",
@@ -811,7 +821,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 52,
+  "accepted": 53,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -939,47 +949,12 @@
     }
   },
   "blocking_conditions": {
-    "dependency_blocked_children": [
-      "M3.12.r03.codemode.initial"
-    ],
+    "dependency_blocked_children": [],
     "history_unreconciled": [],
     "followup_tasks": {},
     "direct_blocked_stories": [
-      "4-013",
       "4-051"
-    ],
-    "awaiting_scope_decision": {
-      "story": "4-013",
-      "external_prerequisites": [
-        "M5.20"
-      ],
-      "verified_instruction_families": 6,
-      "total_instruction_families": 7,
-      "remaining_stories_in_dependency_chain": [
-        "4-013",
-        "4-019",
-        "4-032",
-        "4-033",
-        "4-034",
-        "4-035",
-        "4-036",
-        "4-045",
-        "4-046",
-        "4-047",
-        "4-051",
-        "4-055",
-        "4-059",
-        "4-064",
-        "4-065",
-        "4-068",
-        "4-069",
-        "4-070",
-        "4-071",
-        "4-072"
-      ],
-      "decision": "Ожидается решение только по Code Mode.",
-      "mcp_scope": "Пользователь разрешил выбрать бесплатный MCP. Выбран локальный Echo."
-    }
+    ]
   },
   "attempt_reset_authorization": {
     "at": "2026-12-03T07:04:53.631076+00:00",

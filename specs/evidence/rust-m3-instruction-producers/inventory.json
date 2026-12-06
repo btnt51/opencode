@@ -9,7 +9,15 @@
     "source": "packages/core/src/session/context.ts",
     "method": "SessionContext.select / Instructions.combine",
     "historicalObserved": "specs/rust-m0r8-instruction-reconciliation-qualification.json",
-    "decomposition": "specs/rust-atomic-plan-m0-m4.md, per inventory cases"
+    "decomposition": "specs/rust-atomic-plan-m0-m4.md, per inventory cases",
+    "binaryBinding": {
+      "path": "specs/evidence/rust-epic1-v232-reference/fork-linux-arm64-verified.json",
+      "sha256": "d9c7294deb5ae2533950820eedacdba7ab433e0643ea535ed6d82a7152392ae5",
+      "sourceRevision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+      "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "release": "2.3.2",
+      "binarySha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f"
+    }
   },
   "families": [
     {
@@ -19,12 +27,37 @@
       "sourceDomain": [
         "core/codemode"
       ],
-      "publicSetupAndObservable": "positive catalog of reachable Code Mode tools",
-      "status": "blocked-dependency",
-      "dependency": "M5.20 Code Mode execution/permissions",
+      "publicSetupAndObservable": "Local Everything 2.4.1 echo with codemode:true; observed native initial catalog, confined execute call and role:tool continuation.",
+      "status": "qualified",
+      "dependency": "M3.12.r01",
       "budget_id": "M3.12.r03.codemode.initial",
-      "gap": "Tool.snapshot binds the catalog to the actual execute tool. Current SDK echo is codemode:false; the native Session has no supported Code Mode executor/permissions for the catalog. A merely inserted description or empty catalog is insufficient.",
-      "attempts_used": 0
+      "gap": "Qualified for confined Code Mode with the local echo profile.",
+      "attempts_used": 9,
+      "qualification": "specs/evidence/rust-m3-codemode/act.json",
+      "candidate": "d4bce8c29dcbf312053e78a4b494f197a1c62de0",
+      "referenceObservation": "specs/evidence/rust-m3-codemode/reference.json",
+      "reference_sha256": "381d95c7ec285a7d2b20fbe95c6a0785d4bd80e56ed636465dc7b9deb465704e",
+      "qualification_sha256": "b2a29229674af5566a732ae18b00dbc1e20be9cacceaaca223c2756f6ae328f5",
+      "nativeCase": "CodeModeTests.test_operator_everything_server",
+      "owner": "CodeModeInstructions",
+      "publicSetup": "Everything 2.4.1 с codemode:true; разрешены execute и echo_echo.",
+      "expectedObservable": "Первичный Chat-запрос содержит каталог tools.echo.echo; execute последовательно получает два фактических ответа MCP.",
+      "contractReference": {
+        "source": "packages/core/src/codemode/instructions.ts",
+        "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+        "gitBlob": "d368e12ac51a4177ab0c4847aada1664003c728e"
+      },
+      "observationReferences": [
+        {
+          "path": "specs/evidence/rust-m3-codemode/reference.json",
+          "sha256": "381d95c7ec285a7d2b20fbe95c6a0785d4bd80e56ed636465dc7b9deb465704e"
+        }
+      ],
+      "candidateEvidence": {
+        "path": "specs/evidence/rust-m3-codemode/act.json",
+        "sha256": "b2a29229674af5566a732ae18b00dbc1e20be9cacceaaca223c2756f6ae328f5",
+        "revision": "d4bce8c29dcbf312053e78a4b494f197a1c62de0"
+      }
     },
     {
       "inventoryID": "mcp-guidance",
@@ -41,7 +74,29 @@
       "attempts_used": 10,
       "qualification": "specs/evidence/rust-m3-mcp-guidance/act.json",
       "candidate": "cd5e73c65fe676584269335818a8c97cc0d8f2d1",
-      "referenceObservation": "specs/evidence/rust-m3-mcp-guidance/reference.json"
+      "referenceObservation": "specs/evidence/rust-m3-mcp-guidance/reference.json",
+      "reference_sha256": "e4f39bee79a73ddc0e3d4bf9f086ae37709d11c4229da58d174ea48d621faefd",
+      "qualification_sha256": "6dd6bd28c70450ecfa1751999e2ece61c2f1528f4c86a1bc5658e355b4e30302",
+      "nativeCase": "McpGuidanceTests.test_operator_everything_real_server",
+      "owner": "McpInstructions",
+      "publicSetup": "Everything 2.4.1 с codemode:false; видимость прямого echo_echo регулируется правилами Session.",
+      "expectedObservable": "Первичный запрос содержит инструкции подключённого сервера; вызываемый echo_echo доставляет результат в ту же сессию.",
+      "contractReference": {
+        "source": "packages/core/src/mcp/instructions.ts",
+        "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+        "gitBlob": "d8d0871f4b4a8c89d3cca997618578a2621521b2"
+      },
+      "observationReferences": [
+        {
+          "path": "specs/evidence/rust-m3-mcp-guidance/reference.json",
+          "sha256": "e4f39bee79a73ddc0e3d4bf9f086ae37709d11c4229da58d174ea48d621faefd"
+        }
+      ],
+      "candidateEvidence": {
+        "path": "specs/evidence/rust-m3-mcp-guidance/act.json",
+        "sha256": "6dd6bd28c70450ecfa1751999e2ece61c2f1528f4c86a1bc5658e355b4e30302",
+        "revision": "cd5e73c65fe676584269335818a8c97cc0d8f2d1"
+      }
     },
     {
       "inventoryID": "reference-guidance",
@@ -57,7 +112,29 @@
       "gap": "No native config-to-reference registry/renderer prior to this leaf. A local path needs no Git clone or network.",
       "attempts_used": 5,
       "qualification": "specs/evidence/rust-m3-reference-guidance/act.json",
-      "candidate": "59c75427b5567cf617132f0c0a6166bac6a54ceb"
+      "candidate": "59c75427b5567cf617132f0c0a6166bac6a54ceb",
+      "referenceObservation": "specs/evidence/rust-m3-reference-guidance/reference.json",
+      "reference_sha256": "62881733c38b2a9042f72e1ec4b69d07fc468beb8417bedcf0c33e5127856a9c",
+      "qualification_sha256": "77cc65391b3097d4a525c52c5207dc422402b6ed0f6145bab3811a32a3a622f9",
+      "owner": "ReferenceInstructions",
+      "publicSetup": "В проектном opencode.json описан локальный каталог docs с описанием.",
+      "expectedObservable": "Первичный запрос модели содержит available_references с нормализованным путём и описанием docs.",
+      "contractReference": {
+        "source": "packages/core/src/reference/instructions.ts",
+        "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+        "gitBlob": "44d2cf8a79b950338c49c8cf851343d2b9004c31"
+      },
+      "observationReferences": [
+        {
+          "path": "specs/evidence/rust-m3-reference-guidance/reference.json",
+          "sha256": "62881733c38b2a9042f72e1ec4b69d07fc468beb8417bedcf0c33e5127856a9c"
+        }
+      ],
+      "candidateEvidence": {
+        "path": "specs/evidence/rust-m3-reference-guidance/act.json",
+        "sha256": "77cc65391b3097d4a525c52c5207dc422402b6ed0f6145bab3811a32a3a622f9",
+        "revision": "59c75427b5567cf617132f0c0a6166bac6a54ceb"
+      }
     },
     {
       "inventoryID": "skill-guidance",
@@ -73,7 +150,29 @@
       "referenceObservation": "specs/evidence/rust-m3-instruction-assembly/reference.json",
       "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
       "nativeCase": "NativeInstructionAssembly.test_combined_primary_request_and_legacy_upgrade",
-      "attempts_used": 6
+      "attempts_used": 6,
+      "reference_sha256": "296f07d5d16eb036e5602533e98661a7dc630920f74de0e8ed6bab0673e4b002",
+      "candidate": "80572ee7209b3b02bf9983756fbc0070938781a9",
+      "qualification_sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac",
+      "owner": "SkillInstructions",
+      "publicSetup": "Доступны штатные skills opencode и report в Location.",
+      "expectedObservable": "Обе записи из реестра skills перечислены в available_skills в начальных инструкциях.",
+      "contractReference": {
+        "source": "packages/core/src/skill/instructions.ts",
+        "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+        "gitBlob": "ab838bffe0e9ca39a5c03e7d32679898c01e43c2"
+      },
+      "observationReferences": [
+        {
+          "path": "specs/evidence/rust-m3-instruction-assembly/reference.json",
+          "sha256": "296f07d5d16eb036e5602533e98661a7dc630920f74de0e8ed6bab0673e4b002"
+        }
+      ],
+      "candidateEvidence": {
+        "path": "specs/evidence/rust-m3-instruction-assembly/act.json",
+        "sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac",
+        "revision": "80572ee7209b3b02bf9983756fbc0070938781a9"
+      }
     },
     {
       "inventoryID": "discovery",
@@ -89,7 +188,29 @@
       "referenceObservation": "specs/evidence/rust-m3-instruction-assembly/reference.json",
       "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
       "nativeCase": "NativeInstructionAssembly.test_combined_primary_request_and_legacy_upgrade",
-      "attempts_used": 6
+      "attempts_used": 6,
+      "reference_sha256": "296f07d5d16eb036e5602533e98661a7dc630920f74de0e8ed6bab0673e4b002",
+      "candidate": "80572ee7209b3b02bf9983756fbc0070938781a9",
+      "qualification_sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac",
+      "owner": "InstructionDiscovery",
+      "publicSetup": "В AGENTS.md тестового Git-проекта записан маркер ASSEMBLY-DISCOVERY-A.",
+      "expectedObservable": "Первичный запрос содержит маркер из файла инструкций проекта.",
+      "contractReference": {
+        "source": "packages/core/src/instruction-discovery.ts",
+        "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+        "gitBlob": "b7b6aaf7ad814b5bc91b9b394da9bda5aa34b5ff"
+      },
+      "observationReferences": [
+        {
+          "path": "specs/evidence/rust-m3-instruction-assembly/reference.json",
+          "sha256": "296f07d5d16eb036e5602533e98661a7dc630920f74de0e8ed6bab0673e4b002"
+        }
+      ],
+      "candidateEvidence": {
+        "path": "specs/evidence/rust-m3-instruction-assembly/act.json",
+        "sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac",
+        "revision": "80572ee7209b3b02bf9983756fbc0070938781a9"
+      }
     },
     {
       "inventoryID": "builtins",
@@ -106,7 +227,29 @@
       "referenceObservation": "specs/evidence/rust-m3-instruction-assembly/reference.json",
       "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
       "nativeCase": "NativeInstructionAssembly.test_combined_primary_request_and_legacy_upgrade",
-      "attempts_used": 6
+      "attempts_used": 6,
+      "reference_sha256": "296f07d5d16eb036e5602533e98661a7dc630920f74de0e8ed6bab0673e4b002",
+      "candidate": "80572ee7209b3b02bf9983756fbc0070938781a9",
+      "qualification_sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac",
+      "owner": "InstructionBuiltIns",
+      "publicSetup": "Сессия стартует в изолированном Git-каталоге с обычной локальной датой.",
+      "expectedObservable": "В блоках date и environment видны дата, рабочая директория и параметры среды.",
+      "contractReference": {
+        "source": "packages/core/src/instructions/builtins.ts",
+        "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+        "gitBlob": "fab4b8dd8cb615a373f3007dc2b80b9c1960033f"
+      },
+      "observationReferences": [
+        {
+          "path": "specs/evidence/rust-m3-instruction-assembly/reference.json",
+          "sha256": "296f07d5d16eb036e5602533e98661a7dc630920f74de0e8ed6bab0673e4b002"
+        }
+      ],
+      "candidateEvidence": {
+        "path": "specs/evidence/rust-m3-instruction-assembly/act.json",
+        "sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac",
+        "revision": "80572ee7209b3b02bf9983756fbc0070938781a9"
+      }
     },
     {
       "inventoryID": "entries",
@@ -122,7 +265,29 @@
       "referenceObservation": "specs/evidence/rust-m3-instruction-assembly/reference.json",
       "qualification": "specs/evidence/rust-m3-instruction-assembly/act.json",
       "nativeCase": "NativeInstructionAssembly.test_combined_primary_request_and_legacy_upgrade",
-      "attempts_used": 6
+      "attempts_used": 6,
+      "reference_sha256": "296f07d5d16eb036e5602533e98661a7dc630920f74de0e8ed6bab0673e4b002",
+      "candidate": "80572ee7209b3b02bf9983756fbc0070938781a9",
+      "qualification_sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac",
+      "owner": "InstructionEntry",
+      "publicSetup": "До prompt через публичную операцию entries добавлена запись test со значением A.",
+      "expectedObservable": "Начальные инструкции содержат <context key=\"test\"> со значением A.",
+      "contractReference": {
+        "source": "packages/core/src/session/instruction-entry.ts",
+        "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+        "gitBlob": "ec6840dea5f6ac7d70e8b82de9eb21b4cdf493ba"
+      },
+      "observationReferences": [
+        {
+          "path": "specs/evidence/rust-m3-instruction-assembly/reference.json",
+          "sha256": "296f07d5d16eb036e5602533e98661a7dc630920f74de0e8ed6bab0673e4b002"
+        }
+      ],
+      "candidateEvidence": {
+        "path": "specs/evidence/rust-m3-instruction-assembly/act.json",
+        "sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac",
+        "revision": "80572ee7209b3b02bf9983756fbc0070938781a9"
+      }
     }
   ]
 }

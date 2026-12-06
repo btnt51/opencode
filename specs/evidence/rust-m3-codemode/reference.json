@@ -1,0 +1,60 @@
+{
+  "version": "2.3.2",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "prompt_http": 200,
+  "primary_requests": 2,
+  "connected": {
+    "name": "echo",
+    "status": {
+      "status": "connected"
+    },
+    "title": "Everything Reference Server"
+  },
+  "wire_tools": [
+    "execute"
+  ],
+  "execute_schema": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "code"
+    ],
+    "additionalProperties": false
+  },
+  "catalog_lines": [
+    "## Code Mode tools (call only inside `execute`)",
+    "  - tools.echo.echo({"
+  ],
+  "code": "const a = await tools.echo.echo({message:\"CODE-MODE-A\"}); const b = await tools.echo.echo({message:\"CODE-MODE-B\"}); return [a, b];",
+  "results": [
+    {
+      "role": "tool",
+      "tool_call_id": "call_codemode_013",
+      "content": "[\"Echo: CODE-MODE-A\",\"Echo: CODE-MODE-B\"]"
+    }
+  ],
+  "primary_sha256": "5c3f2871d1b7c35890edfe2b2bf5dc71c1bcacdb4e7042f97140b5474c47f232",
+  "temporary_profile_removed": true,
+  "original_reaped": true,
+  "provider_stopped": true,
+  "mcp_server_reaped": true,
+  "catalog": "# Code Mode\n\nThe tools listed below cannot be called directly: they only work as JavaScript inside the `execute` tool. Every other tool you have is a normal tool call: call it directly, never inside `execute`.\n\nThe catalog is complete. Do not guess tool names.\n\n## Code Mode tools (call only inside `execute`)\n\n- echo (1 tool)\n  - tools.echo.echo({\n  /** Message to echo */\n  message: string,\n}): Promise<unknown> // Echoes back the input string",
+  "mcp_advice": "Use tools from this server through `execute` under `tools[\"echo\"]`.",
+  "scenario": {
+    "server": "@modelcontextprotocol/server-everything@2.4.1",
+    "codemode": true,
+    "denyAllExcept": [
+      "execute",
+      "echo_echo"
+    ],
+    "backend": "openai-compatible Chat Completions",
+    "primary_model_tool_calls": 1,
+    "inner_echo_calls_from_code": 2
+  },
+  "archive": "original-primary.json.gz"
+}
