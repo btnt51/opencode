@@ -41,7 +41,7 @@
 - Story 4.31: Select plugin instance with isolated cache key
 - Story 4.32: Unavailable source retains last known value
 - Story 4.33: Session move retains epoch and destination updates are chronological
-- Story 4.34: Committed revert clears epoch
+- Story 4.34: Committed revert clears the instruction epoch when the cutoff removes its last observation
 - Story 4.35: Fork adopts newest values when history cutoff is earlier
 - Story 4.36: Выбор нативного сжатия по возможностям маршрута модели
 - Story 4.37: Job cancellation releases owned resources

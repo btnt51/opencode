@@ -1,0 +1,34 @@
+{
+  "release": "2.3.2",
+  "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "tree": "3e001750b956fd97a28e71a3a1cebfe261c234ed",
+  "core_compaction_blob": "62ff2dfd84f7890a9f100e77dfe1369543459b80",
+  "routes": [
+    "OpenAI Responses: trigger before endpoint",
+    "xAI Responses: endpoint",
+    "OpenAI Chat: unsupported"
+  ],
+  "source_contract": "The selected native mechanism is determined by the model route capability; failure in trigger does not retry endpoint.",
+  "original_tests": {
+    "scope": "Existing AI provider format/codec fixtures; does not assert live vendor traffic or complete Session control execution.",
+    "files": [
+      "packages/ai/test/provider/checkpoint.test.ts",
+      "packages/ai/test/provider/explicit-compaction.test.ts"
+    ],
+    "passes": 44,
+    "failures": 0,
+    "receipt": "specs/evidence/rust-m3-route-compaction/original-tests.log.gz",
+    "sha256": "8b8251a28a3b3cde45e29d4f1920fd78ee6d135e22bec098c90d0d848b5a602d"
+  },
+  "session_core_tests": {
+    "tree": "3928ec7b410bd18964e258a559d64d49c6b096d5",
+    "command": "bun test test/session-native-compaction.test.ts",
+    "working_directory": "packages/core",
+    "scope": "Session Core, real local test HTTP endpoint, registered hooks, in-memory test dependencies. External vendor service was not contacted.",
+    "tests_passed": 5,
+    "tests_failed": 0,
+    "assertions": 77,
+    "receipt": "specs/evidence/rust-m3-route-compaction/original-session-core.log.gz",
+    "sha256": "e177f5995caf1c42acb25093d2dbc5edcfdeb1ee34d2a956edc5676d94efba8d"
+  }
+}

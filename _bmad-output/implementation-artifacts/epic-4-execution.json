@@ -439,27 +439,36 @@
       "legacy_task_id": "M3.14.r02",
       "title": "Session move retains epoch and destination updates are chronological.",
       "dependencies": "M3.12",
-      "status": "in-progress",
+      "status": "accepted",
       "attempts_used": 5,
-      "budget_id": "M3.14.r02"
+      "budget_id": "M3.14.r02",
+      "qualification": "specs/evidence/rust-m3-instruction-move/act.json",
+      "candidate": "cd9103533680b4afcc6ac39ed629df9780217eeb",
+      "binary_sha256": "a79728e4378f45e747ca7e69a5da065b6ce693f608d83fc69cb6b74e7de88534"
     },
     {
       "id": "4-034",
       "legacy_task_id": "M3.14.r03",
-      "title": "Committed revert clears epoch.",
+      "title": "Committed revert clears the instruction epoch when the cutoff removes its last observation.",
       "dependencies": "M3.12, Session revert-контракт M0.46 (интеграция файлов позже в M4.14)",
-      "status": "in-progress",
-      "attempts_used": 4,
-      "budget_id": "M3.14.r03"
+      "status": "accepted",
+      "attempts_used": 6,
+      "budget_id": "M3.14.r03",
+      "qualification": "specs/evidence/rust-m3-instruction-revert/act.json",
+      "candidate": "cd9103533680b4afcc6ac39ed629df9780217eeb",
+      "binary_sha256": "a79728e4378f45e747ca7e69a5da065b6ce693f608d83fc69cb6b74e7de88534"
     },
     {
       "id": "4-035",
       "legacy_task_id": "M3.14.r04",
       "title": "Fork adopts newest values when history cutoff is earlier.",
       "dependencies": "M3.12",
-      "status": "in-progress",
-      "attempts_used": 4,
-      "budget_id": "M3.14.r04"
+      "status": "accepted",
+      "attempts_used": 5,
+      "budget_id": "M3.14.r04",
+      "qualification": "specs/evidence/rust-m3-instruction-fork/act.json",
+      "candidate": "cd9103533680b4afcc6ac39ed629df9780217eeb",
+      "binary_sha256": "a79728e4378f45e747ca7e69a5da065b6ce693f608d83fc69cb6b74e7de88534"
     },
     {
       "id": "4-036",
@@ -467,7 +476,7 @@
       "title": "Выбор нативного сжатия по возможностям маршрута модели.",
       "dependencies": "M3.12",
       "status": "in-progress",
-      "attempts_used": 1,
+      "attempts_used": 4,
       "budget_id": "M3.15.r01",
       "acceptance": "OpenAI Responses выбирает trigger и реально вызывает /responses; xAI Responses выбирает endpoint /responses/compact; Chat без поддержки возвращает provider.unsupported-operation без ввода-вывода. Ошибка поддерживаемого trigger не переключает маршрут на endpoint."
     },
@@ -861,7 +870,7 @@
       "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус."
     }
   ],
-  "accepted": 57,
+  "accepted": 60,
   "parents": {
     "M3.01": {
       "status": "accepted",

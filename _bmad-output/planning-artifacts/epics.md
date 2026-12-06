@@ -5204,19 +5204,19 @@ So that пользователь сохраняет правильные inbox, 
 **Источник:** [specs/rust-atomic-plan-m0-m4.md, строка 525](../../specs/rust-atomic-plan-m0-m4.md).
 **Поверхности для brief:** `rust/target/continuation-worktree/rust/cli/src/session_execution.rs`, `rust/target/continuation-worktree/rust/cli/src/session_step.rs`, `rust/target/continuation-worktree/rust/cli/src/instructions.rs`.
 
-### Story 4.34: Committed revert clears epoch.
+### Story 4.34: Committed revert clears the instruction epoch when the cutoff removes its last observation.
 
 **ID:** `4-034` · **Legacy:** `M3.14.r03` · **Parent:** `M3.14` · **FR:** FR4 · **Статус:** `planned`.
 
 As a пользователь OpenCode,
-I want Committed revert clears epoch,
+I want Committed revert clears the instruction epoch when the cutoff removes its last observation,
 So that пользователь сохраняет правильные inbox, контекст, продолжение и recovery при steering, restart и compaction.
 
 **Acceptance Criteria:**
 
 **Given** выполнены обязательные входные условия: M3.12, Session revert-контракт M0.46 (интеграция файлов позже в M4.14).
 **When** выполнен ограниченный результат `M3.14.r03` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Committed revert clears epoch.
+**Then** Committed revert clears the instruction epoch when the cutoff removes its last observation.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-004 / M3.12.r01, 4-012 / M3.12.r02, 4-013 / M3.12.r03, 4-019 / M3.12.r04.

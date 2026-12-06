@@ -1,0 +1,41 @@
+{
+  "story": "4-034",
+  "task": "M3.14.r03",
+  "accepted": true,
+  "attempt": 6,
+  "platform": "Linux ARM64",
+  "candidate": "cd9103533680b4afcc6ac39ed629df9780217eeb",
+  "binary_sha256": "a79728e4378f45e747ca7e69a5da065b6ce693f608d83fc69cb6b74e7de88534",
+  "build": "specs/evidence/rust-m3-instruction-transitions/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-instruction-transitions/revert-reference.json",
+    "sha256": "b0d47945be1c6f58103930a342bd7549a87314597271840af37b8114ff828348"
+  },
+  "review": "Два наблюдения Original 2.3.2 и два нативных запроса после повторного открытия. Независимое ревью принимает обе ветви rewind и все запрошенные проверки guards; 12 базовых и 2 усиленные проверки прошли.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-instruction-revert/epoch-r5-public.log.gz",
+      "sha256": "051e30f6fb2053dbf9fb05bbcb895b123e5c478a014eb9296fcb49f0bbf300c1"
+    },
+    {
+      "path": "specs/evidence/rust-m3-instruction-revert/epoch-r6-guards.log.gz",
+      "sha256": "592fb27eec36759de4d9eb5b3c24af85d83fcc1f8592ae5d08d682003aa6c76b"
+    },
+    {
+      "path": "specs/evidence/rust-m3-instruction-revert/epoch-r4-cargo.log.gz",
+      "sha256": "762282db96e56e9f15baa9a91ef20349ad0bab3a217c2dfd26664b01d843091c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-instruction-revert/native-a.json.gz",
+      "sha256": "46c62599effea5ca85827ebbf23bd12f62b4de2e1e54d8fdd3a9cf0b2357030e"
+    },
+    {
+      "path": "specs/evidence/rust-m3-instruction-revert/native-b.json.gz",
+      "sha256": "6b6516df0931e0277c1fc257eda4b008cb4ed1db80a9a78e96a1fa0829060d30"
+    }
+  ],
+  "test_revisions": {
+    "base": "fe285cf912d2d385d6efbfc3ce0d51f33aa27a5f",
+    "final_guards": "86625f2fd47dbd1a63bab2def65a54fa795f9c27"
+  }
+}
