@@ -320,6 +320,7 @@ class NativeWindowTests(unittest.TestCase):
         before = self.history(sid)
         prior = [m for m in before if m.get("type") == "compaction" and m.get("status") == "completed"]
         self.assertTrue(prior)
+        self.prompt(sid, "provider failure pre-attempt marker")
         self.provider.fail = True
         self.compact(sid)
         self.server.command("session.awaitIdle", sessionID=sid)
@@ -330,6 +331,7 @@ class NativeWindowTests(unittest.TestCase):
         self.assertEqual(failed_events[0].get("data", {}).get("error", {}).get("type"), "provider.error")
         self.assertEqual(failed_events[0].get("data", {}).get("error", {}).get("status"), 503)
         after_failure = self.history(sid)
+        self.assertTrue(any(m.get("role") == "user" and "provider failure pre-attempt marker" in json.dumps(m) for m in after_failure))
         self.assertEqual([m for m in after_failure if m.get("type") == "compaction" and m.get("status") == "completed"], prior)
         self.assertTrue(any(m.get("itemID") == first_id and "retained original" in json.dumps(m) for m in after_failure if m.get("role") == "user"))
         self.server.close()
@@ -343,6 +345,7 @@ class NativeWindowTests(unittest.TestCase):
         self.assertEqual([m for m in self.history(sid) if m.get("type") == "compaction" and m.get("status") == "completed"], prior)
         self.evidence("failure_reopen", sid, prior[-1].get("native", {}).get("messages", []), self.server.log(sid))
         self.provider.invalid = True
+        self.prompt(sid, "invalid result pre-attempt marker")
         self.compact(sid)
         self.server.command("session.awaitIdle", sessionID=sid)
         self.provider.invalid = False
@@ -351,6 +354,7 @@ class NativeWindowTests(unittest.TestCase):
         self.assertEqual(invalid_events[0].get("data", {}).get("sessionID"), sid)
         self.assertEqual(invalid_events[0].get("data", {}).get("error", {}).get("type"), "provider.invalid-output")
         after_invalid = self.history(sid)
+        self.assertTrue(any(m.get("role") == "user" and "invalid result pre-attempt marker" in json.dumps(m) for m in after_invalid))
         self.assertEqual([m for m in after_invalid if m.get("type") == "compaction" and m.get("status") == "completed"], prior)
         self.assertTrue(any(m.get("itemID") == first_id for m in after_invalid if m.get("role") == "user"))
         self.server.close()
@@ -438,6 +442,7 @@ class NativeWindowTests(unittest.TestCase):
         self.compact(sid)
         prior = [m for m in self.history(sid) if m.get("type") == "compaction" and m.get("status") == "completed"]
         self.assertTrue(prior)
+        self.prompt(sid, "held compaction pre-attempt marker")
         self.provider.hold = True
         held_id = "held-" + uuid.uuid4().hex
 
@@ -471,6 +476,7 @@ class NativeWindowTests(unittest.TestCase):
         self.assertEqual(held_failure.get("data", {}).get("reason"), "manual")
         self.assertIn(held_failure.get("data", {}).get("error", {}).get("type"), ("aborted", "compaction.interrupted"))
         self.assertTrue(held_failure.get("data", {}).get("error", {}).get("message"))
+        self.assertTrue(any(m.get("role") == "user" and "held compaction pre-attempt marker" in json.dumps(m) for m in self.history(sid)))
         self.server.close()
         self.provider.hold = False
         self.server = Server(self.root, self.provider, "openai-responses")
