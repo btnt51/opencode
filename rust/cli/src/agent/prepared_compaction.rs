@@ -59,10 +59,14 @@ pub(super) async fn call(
     bridge: &Arc<tokio::sync::Mutex<Bridge>>,
     session: &str,
     operation: &str,
-    input: Value,
+    mut input: Value,
     cancel: CancelSignal,
 ) -> Result<Value> {
-    let selected = selection(&db.lock().unwrap(), session)?;
+    let selected = {
+        let db = db.lock().unwrap();
+        input["nativeSession"] = native_snapshot(c, &db, session)?;
+        selection(&db, session)?
+    };
     let selected = if selected.is_null() {
         json!({"mode":"effect","paths":[]})
     } else {
@@ -161,4 +165,68 @@ pub(super) async fn compact(
             .as_str()
             .ok_or_else(|| error("BRIDGE_FAILED"))?,
     )
+}
+
+fn native_snapshot(c: &Config, db: &Connection, session: &str) -> Result<Value> {
+    let placement = super::session_storage::control::placement(db, session)?;
+    let messages = super::raw_messages(db, session)?
+        .into_iter()
+        .map(|message| message.well_formed().value())
+        .collect::<Result<Vec<_>>>()?;
+    let (created,updated): (u64,u64) = db.query_row("SELECT MIN(created),MAX(created) FROM (SELECT CAST(json_extract(event,'$.created') AS INTEGER) AS created FROM admission_events WHERE session=?1 UNION ALL SELECT CAST(json_extract(event,'$.created') AS INTEGER) FROM inbox_events WHERE session=?1)",[session],|row| Ok((row.get(0)?,row.get(1)?))).map_err(|_| "STORAGE_FAILED")?;
+    let usages = messages
+        .iter()
+        .filter_map(|message| message.get("usage"))
+        .collect::<Vec<_>>();
+    let sum = |canonical: &str, legacy: &str| {
+        usages
+            .iter()
+            .map(|usage| {
+                usage[canonical]
+                    .as_f64()
+                    .or_else(|| usage[legacy].as_f64())
+                    .unwrap_or(0.0)
+                    .max(0.0)
+            })
+            .sum::<f64>()
+    };
+    let read = sum("cacheReadInputTokens", "cached_tokens");
+    let write = sum("cacheWriteInputTokens", "cache_write_tokens");
+    let reasoning = sum("reasoningTokens", "reasoning_tokens");
+    let input = usages
+        .iter()
+        .map(|usage| {
+            usage["nonCachedInputTokens"].as_f64().unwrap_or_else(|| {
+                (usage["inputTokens"]
+                    .as_f64()
+                    .or_else(|| usage["prompt_tokens"].as_f64())
+                    .unwrap_or(0.0)
+                    - usage["cacheReadInputTokens"].as_f64().unwrap_or(0.0)
+                    - usage["cacheWriteInputTokens"].as_f64().unwrap_or(0.0))
+                .max(0.0)
+            })
+        })
+        .sum::<f64>();
+    let output = usages
+        .iter()
+        .map(|usage| {
+            usage["visibleOutputTokens"].as_f64().unwrap_or_else(|| {
+                (usage["outputTokens"]
+                    .as_f64()
+                    .or_else(|| usage["completion_tokens"].as_f64())
+                    .unwrap_or(0.0)
+                    - usage["reasoningTokens"].as_f64().unwrap_or(0.0))
+                .max(0.0)
+            })
+        })
+        .sum::<f64>();
+    let cost = messages
+        .iter()
+        .filter_map(|message| message["cost"].as_f64())
+        .sum::<f64>();
+    let mut snapshot = json!({"id":session,"projectID":placement["projectID"].as_str().unwrap_or("prj_rust"),"agent":"m2a","model":{"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}},"location":placement["location"],"time":{"created":created,"updated":updated},"cost":cost,"tokens":{"input":input,"output":output,"reasoning":reasoning,"cache":{"read":read,"write":write}}});
+    if let Some(subpath) = placement.get("subpath") {
+        snapshot["subpath"] = subpath.clone();
+    }
+    Ok(snapshot)
 }

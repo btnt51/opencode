@@ -623,6 +623,7 @@ function validModelRequest(value: unknown): value is SessionModelRequest {
 function validPreparedModel(value: unknown): value is PreparedModelInput {
   if (value === null || typeof value !== "object") return false
   const input = value as Record<string, unknown>
+  if (input.nativeSession === null || typeof input.nativeSession !== "object" || Array.isArray(input.nativeSession)) return false
   if (!["openai-responses", "xai-responses", "openai-chat"].includes(String(input.route)) || !["primary", "compaction"].includes(String(input.kind)) || typeof input.baseURL !== "string") return false
   if (input.headers === null || typeof input.headers !== "object" || Array.isArray(input.headers) || !Object.values(input.headers).every((value) => typeof value === "string")) return false
   if (input.event === null || typeof input.event !== "object") return false
@@ -633,5 +634,5 @@ function validPreparedModel(value: unknown): value is PreparedModelInput {
 function validPreparedHttp(value: unknown): value is PreparedHttpInput {
   if (value === null || typeof value !== "object") return false
   const input = value as Record<string, unknown>
-  return typeof input.url === "string" && typeof input.body === "string" && input.headers !== null && typeof input.headers === "object" && !Array.isArray(input.headers) && Object.values(input.headers).every((value) => typeof value === "string") && input.scope !== null && typeof input.scope === "object" && typeof (input.scope as Record<string, unknown>).sessionID === "string" && typeof (input.scope as Record<string, unknown>).agent === "string" && (input.scope as Record<string, unknown>).kind === "compaction"
+  return input.nativeSession !== null && typeof input.nativeSession === "object" && !Array.isArray(input.nativeSession) && typeof input.url === "string" && typeof input.body === "string" && input.headers !== null && typeof input.headers === "object" && !Array.isArray(input.headers) && Object.values(input.headers).every((value) => typeof value === "string") && input.scope !== null && typeof input.scope === "object" && typeof (input.scope as Record<string, unknown>).sessionID === "string" && typeof (input.scope as Record<string, unknown>).agent === "string" && (input.scope as Record<string, unknown>).kind === "compaction"
 }

@@ -413,7 +413,13 @@ impl Adapter {
                         request.cancel.clone(),
                     )
                     .await
-                    .map_err(|error| json!({"type":error.r#type,"message":error.message}));
+                    .map_err(|error| {
+                        let mut value = json!({"type":error.r#type,"message":error.message});
+                        if let Some(status) = error.status {
+                            value["status"] = json!(status);
+                        }
+                        value
+                    });
                     let event = {
                         let db = self.db.lock().unwrap();
                         session_storage::control::finish_compaction(

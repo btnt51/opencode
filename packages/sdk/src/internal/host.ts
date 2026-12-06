@@ -8,12 +8,13 @@ import type { Location } from "@opencode/schema/location"
 import { SdkPlugins } from "@opencode/core/plugin/sdk"
 import { SessionRestart } from "@opencode/core/session/execution/restart"
 import { Session } from "@opencode/core/session"
+import { SessionStore } from "@opencode/core/session/store"
 import { Workspace } from "@opencode/core/workspace"
 import { WorkspaceDriver } from "@opencode/core/workspace/driver"
 import { createEmbeddedRoutes } from "@opencode/server/routes"
 import type { ServerOptions } from "@opencode/server/options"
 import type { LayerNode } from "@opencode/util/effect/layer-node"
-import { Context, Effect, Layer, ManagedRuntime, Scope, Stream } from "effect"
+import { Context, Effect, Layer, ManagedRuntime, Schema, Scope, Stream } from "effect"
 import { GenerationOptions } from "@opencode/ai"
 import type { GenerationOptionsFields } from "@opencode/ai"
 import { request } from "@opencode/ai/llm"
@@ -34,6 +35,7 @@ export interface CreateOptions<R = never> extends Omit<ServerOptions, "hostname"
 }
 
 export interface PreparedModelInput {
+  readonly nativeSession: unknown
   readonly route: "openai-responses" | "xai-responses" | "openai-chat"
   readonly kind: "primary" | "compaction"
   readonly event: SessionContext
@@ -43,11 +45,22 @@ export interface PreparedModelInput {
 }
 
 export interface PreparedHttpInput {
+  readonly nativeSession: unknown
   readonly scope: Pick<SessionContext, "sessionID" | "agent" | "model"> & { readonly kind: "primary" | "compaction" }
   readonly url: string
   readonly headers: Record<string, string>
   readonly body: string
 }
+
+const NativeSessionID = Schema.String.check(Schema.isMinLength(1)).pipe(Schema.brand("SessionID"))
+// Native IDs predate the SDK's ses-prefixed IDs. Preserve their identity at this adapter boundary.
+const NativeSessionInfo = Schema.Struct({ ...Session.Info.fields, id: NativeSessionID, parentID: Schema.optional(NativeSessionID) })
+const NativeSessionRead = Context.Reference<{ readonly session: Session.Info; active: boolean } | undefined>("@opencode/sdk/NativeSessionRead", { defaultValue: () => undefined })
+
+const withNativeSession = <A, E, R>(snapshot: unknown, effect: Effect.Effect<A, E, R>) => Effect.suspend(() => {
+  const owner = { session: Schema.decodeUnknownSync(NativeSessionInfo)(snapshot), active: true }
+  return effect.pipe(Effect.provideService(NativeSessionRead, owner), Effect.ensuring(Effect.sync(() => { owner.active = false })))
+})
 
 const prepareNativeModel = (input: PreparedModelInput) => Effect.gen(function* () {
   const hooks = yield* PluginHooks.Service
@@ -68,6 +81,8 @@ const prepareNativeModel = (input: PreparedModelInput) => Effect.gen(function* (
 /** Host hooks for embedding opencode on a non-default runtime profile. */
 export interface EmbedOptions {
   readonly overrides?: LayerNode.Replacements
+  /** Rust-owned hosts may expose one request's native Session read projection to hooks. */
+  readonly nativeSessions?: boolean
 }
 
 export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
@@ -76,6 +91,17 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
 ) {
   const { log, workspaceProviders, instances, ...server } = options
   const selector = instances ? SdkInstances.provide(instances, yield* Effect.context<R>()) : undefined
+  const nativeReads = SessionStore.node.replace(SessionStore.node.mapLayer((original) =>
+    Layer.effect(SessionStore.Service, Effect.gen(function* () {
+      const store = yield* SessionStore.Service
+      return SessionStore.Service.of({ ...store, get: (sessionID) => Effect.gen(function* () {
+        const owner = yield* NativeSessionRead
+        if (owner) return owner.active && owner.session.id === sessionID ? owner.session : undefined
+        return yield* store.get(sessionID)
+      }) })
+    })).pipe(Layer.provide(original)),
+  ))
+  const overrides = [...(embed.overrides ?? []), ...(embed.nativeSessions ? [nativeReads] : [])]
   const runtime = ManagedRuntime.make(
     createEmbeddedRoutes(
       {
@@ -84,8 +110,8 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
         database: { path: ":memory:", ...server.database },
       },
       workspaceProviders
-        ? [...(embed.overrides ?? []), WorkspaceDriver.node.replace(WorkspaceDriver.registryNode(workspaceProviders))]
-        : embed.overrides,
+        ? [...overrides, WorkspaceDriver.node.replace(WorkspaceDriver.registryNode(workspaceProviders))]
+        : overrides,
       selector ? (replacements) => SdkInstances.node(selector, replacements) : undefined,
     ).pipe(Layer.provide(HttpServer.layerServices), Layer.provideMerge(layer(log))),
   )
@@ -108,17 +134,17 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
       workspace: Context.get(services, Workspace.Service),
       bridge: {
         modelPrepare: (input: PreparedModelInput, options: { readonly location: Location.Ref }) =>
-          prepareNativeModel(input).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
+          withNativeSession(input.nativeSession, prepareNativeModel(input)).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
         modelHttp: (input: PreparedHttpInput, options: { readonly location: Location.Ref }) =>
-          Effect.gen(function* () {
+          withNativeSession(input.nativeSession, Effect.gen(function* () {
             const hooks = yield* PluginHooks.Service
             const before = yield* hooks.trigger("session", "http.request", { ...input.scope, request: new Request(input.url, { method: "POST", headers: input.headers, body: input.body }) })
             const response = yield* Effect.tryPromise((signal) => fetch(before.request, { signal }))
             const after = yield* hooks.trigger("session", "http.response", { ...input.scope, request: before.request, response })
             return { status: after.response.status, headers: Object.fromEntries(after.response.headers), body: yield* Effect.tryPromise(() => after.response.text()) }
-          }).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
+          })).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
         modelExecute: (input: PreparedModelInput, options: { readonly location: Location.Ref }) =>
-          Effect.gen(function* () {
+          withNativeSession(input.nativeSession, Effect.gen(function* () {
             const prepared = yield* prepareNativeModel(input)
             const hooks = yield* PluginHooks.Service
             const { configure } = input.route === "xai-responses"
@@ -167,7 +193,7 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
               calls: result.toolCalls.filter((part) => !part.providerExecuted).map((part) => ({ id: part.id, type: "function", function: { name: part.name, arguments: JSON.stringify(part.input) } })),
               usage: result.usage,
             }
-          }).pipe(
+          })).pipe(
             Effect.match({ onSuccess: (result) => result, onFailure: (error) => ({ completed: false, error: { type: `provider.${error.reason._tag}`, message: error.reason.message, status: error.reason.http?.status } }) }),
             Effect.provide(LLMClient.layer.pipe(Layer.provide(RequestExecutor.fetchLayer))),
             Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services),

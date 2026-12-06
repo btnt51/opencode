@@ -265,7 +265,7 @@ export async function createSDK(
   own(close)
   try {
     signal.throwIfAborted()
-    const sdk = await Effect.runPromise(OpenCode.create(options).pipe(Scope.provide(scope)), { signal })
+    const sdk = await Effect.runPromise(OpenCode.create(options, { nativeSessions: true }).pipe(Scope.provide(scope)), { signal })
     signal.throwIfAborted()
     const errors = {
       INVALID_REQUEST: Schema.Unknown,
