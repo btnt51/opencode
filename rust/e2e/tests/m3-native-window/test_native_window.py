@@ -394,9 +394,12 @@ class NativeWindowTests(unittest.TestCase):
         self.assertLess(window.index("user one marker"), window.index("user two marker"))
         self.assertNotIn(item_id, window)
         self.assertNotIn("synthetic excluded marker", window)
-        users = [m for m in history if m.get("role") == "user"]
-        self.assertEqual([m.get("itemID") for m in users], [u1, u2])
-        self.assertEqual([m.get("content") for m in users], ["user one marker", "user two marker"])
+        users = [m for m in history if m.get("itemID") in (u1, u2)]
+        self.assertEqual([(m.get("itemID"), m.get("content")) for m in users], [(u1, "user one marker"), (u2, "user two marker")])
+        synthetic = next(m for m in history if m.get("itemID") == item_id)
+        self.assertEqual(synthetic.get("role"), "user")
+        self.assertEqual(synthetic.get("type"), "synthetic")
+        self.assertEqual(synthetic.get("content"), "synthetic excluded marker")
         self.evidence("synthetic", sid, checkpoint.get("native", {}).get("messages", []), self.server.log(sid))
 
     def test_ascii_15000_token_boundary_keeps_whole_message(self):
