@@ -12471,9 +12471,9 @@
       "legacy_task_id": "M3.16.r02",
       "parent": "M3.16",
       "scope": "Rejection/interruption paths have bounded terminal state.",
-      "acceptance": "Сверять пределы и учёт ошибок/прерываний с целевым механизмом маршрута версии 2.3.2.",
+      "acceptance": "Различать 413 и переполнение контекста, применять политику повторов Session и подтверждать однократное терминальное завершение при отказе или прерывании.",
       "dependency_text": "M3.16.r01",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Rejection/interruption paths have bounded terminal state.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity) Сверять пределы и учёт ошибок/прерываний с целевым механизмом маршрута версии 2.3.2.",
+      "evidence_rule": "**Эталон:** OpenCode 2.3.2, 0cb1d0f04e; session/compaction.ts, session/runner/retry.ts и model-retry.ts. **Выход:** подтверждённые границы сокращения и повторов, терминальные ошибки ручного и автоматического сжатия, сохранение последней пригодной контрольной точки. **Запуск:** применять [правила исходного поведения](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 533
@@ -12511,9 +12511,9 @@
       "legacy_task_id": "M3.16.r03",
       "parent": "M3.16",
       "scope": "Usage/checkpoint survives rebuild.",
-      "acceptance": "Сверять usage и checkpoint после восстановления с реальными результатами целевого маршрута.",
+      "acceptance": "Подтверждать сохранение контрольной точки и отчётного расхода автоматического сжатия и продолжения после повторного открытия и аварии.",
       "dependency_text": "M3.16.r01",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Usage/checkpoint survives rebuild.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity) Сверять usage и checkpoint после восстановления с реальными результатами целевого маршрута.",
+      "evidence_rule": "**Эталон:** OpenCode 2.3.2, 0cb1d0f04e; session/compaction.ts и session/usage.ts, подтверждённые эффекты 4-053, 4-055, 4-059 и 4-069. **Выход:** сохранённые replacement window, provenance, usage и cost, следующие запросы используют контрольную точку, повторное открытие и восстановление не дублируют расход. **Запуск:** применять [правила исходного поведения](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 534

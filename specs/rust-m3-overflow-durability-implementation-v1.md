@@ -1,0 +1,15 @@
+# 4-071 / M3.16.r03 — implementation brief v1.0
+
+4-053, 4-055, 4-059 and 4-069 are accepted. Product edits belong in `rust/target/continuation-worktree` and require a demonstrated gap. The coordinator owns the attempt budget.
+
+- **DU-R01** — Successful overflow compaction durably records its canonical replacement window, model provenance and operation tokens and cost. The next primary uses the replacement. Earlier assistant and compaction receipts remain unchanged.
+- **DU-R02** — Record reported compaction usage once and independently reported continuation usage once. Terminal compaction figures describe the charge already recorded. Public history, log and genuine hook Session totals agree.
+- **DU-R03** — Repeated clean opens preserve receipts and aggregate totals and cause no additional compaction. Subsequent requests use the retained replacement and current instructions.
+- **DU-R04** — After durable automatic completion and observed checkpoint use by a resumed primary, kill the owned process while that primary has no completion or usage receipt. Existing recovery retains the compaction window and usage. Its recovered primary may record a distinct completion without duplicating compaction accounting or creating a receipt for uncompleted output.
+- **DU-R05** — A failed overflow replacement with no usage receipt preserves the previous window and totals on reopen. Use settled behavior from 4-070. Detailed interruption and rejection checks belong to that story.
+
+Pinned 2.3.2 `SessionUsage` normalizes provider-reported input, output, reasoning and cache categories and retains reported cost. Compaction records usage before terminal publication. 4-059 observes manual totals and reopen idempotence. 4-055 observes window persistence. 4-053 observes durable primary usage across recovery. 4-069 observes actual automatic compaction and resumed execution. The combined automatic compaction and recovered primary receipt requires an executed Rust case. Existing Original source and observations establish the reference with no additional Original run required.
+
+Current Rust overflow completion uses the existing operation usage recorder and shared terminal finalizer. Successful replacement and instruction epoch projection are transactional. Recovery persists logical rebuild state. Reuse these facilities and preserve the public API. If runtime demonstrates a defect, allowed paths include `rust/cli/src/{session_control.rs,session_storage.rs}`, directly affected `rust/cli/src/agent/{prepared_compaction.rs,logical.rs,execution.rs,projection.rs}`, and existing bridge usage propagation. Keep internal usage events out of public logs.
+
+Check dedicated durable-overflow E2E and affected 4-053, 4-055, 4-059, 4-069 and 4-070 cases. Use affected package checks. The final canonical root check runs at epic closure. Arbitrary pre-completion crash points, exactly-once provider execution, provider-side reconciliation, the full interruption matrix, automatic thresholds and cluster ownership are outside this result.
