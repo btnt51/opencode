@@ -19946,9 +19946,9 @@
     "M3.04.r03": {
       "budget_id": "M3.04.r03",
       "limit": 14,
-      "attempts_used": 13,
-      "active_attempt": null,
-      "state": "blocked-dependency",
+      "attempts_used": 14,
+      "active_attempt": 14,
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "M2G оставила полный V2 compaction/move открытым; прежние общие коррекции невозможно отнести к этому результату. M0.44.r07 — Original. 4-040 исключала control ordering.",
       "attempts": [
@@ -20080,6 +20080,12 @@
               "sha256": "5b63d004f727f55cf489f8cc5004f20b6094e2df0ee8856c908b8f5033fcbdfa"
             }
           ]
+        },
+        {
+          "number": 14,
+          "started_at": "2026-12-06T16:19:41.771563+00:00",
+          "status": "in_progress",
+          "scope": "Проверить приоритет реально исполняемого ручного сжатия перед переносом. Общая стадия приёма уже принята в рамках этого же бюджета."
         }
       ],
       "reset": {
@@ -21766,10 +21772,10 @@
     "M3.17.r02": {
       "budget_id": "M3.17.r02",
       "limit": 14,
-      "attempts_used": 2,
-      "active_attempt": 2,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Проверить приём, конфликт, отмену и фактическое завершение ручного сжатия. M3.15 принята.",
       "attempts": [
         {
@@ -21782,9 +21788,34 @@
         },
         {
           "number": 2,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-12-06T16:04:53.068153+00:00",
-          "scope": "Коррекция того же результата после предыдущей проверки."
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:12:46.850112+00:00",
+          "reason": "Strict Clippy and optimized build passed. Public HTTP control calls returned 404 because the new fixture created only a native-command Session; require the accepted public POST /api/session setup for HTTP operations. Avoid waiting for Session idle while the ordinary provider response is deliberately held. Existing pending control regressions passed."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T16:12:46.850112+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:16:57.284950+00:00",
+          "reason": "Four new lifecycle cases passed after public HTTP setup, as did seven retained regressions and 57 Rust tests. The remaining CC-R03 test rejected a permitted ordinary primary call after explicit resume. Analyst confirmed only compaction re-execution and duplicate facts are forbidden. Correct the test oracle on the same frozen build."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-06T16:16:57.284950+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:18:46.800379+00:00",
+          "check_result": "PASS",
+          "outcome": "Пять публичных сценариев и семь регрессий прошли. Проверены отмена и повторный приём после перезапуска, терминальная история, безвредное удаление доставленной операции и прерывание. Cargo прошли 57 тестов.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-compaction-control/act.json",
+              "sha256": "b106d54a03b8ccd7620e326b48107aa186e0bec1ddeef1e5c806af9062bc44b4"
+            }
+          ]
         }
       ],
       "reset": {
@@ -21794,7 +21825,63 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.16.r01": {
+      "budget_id": "M3.16.r01",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": 2,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Перенести ограниченное восстановление и фактическое укорочение контекста при переполнении по OpenCode 2.3.2. M3.06–09 и M3.15 приняты.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-06T16:07:06.736785+00:00",
+          "status": "unsuccessful",
+          "scope": "Перенести ограниченное восстановление и фактическое укорочение контекста при переполнении по OpenCode 2.3.2. M3.06–09 и M3.15 приняты.",
+          "ended_at": "2026-12-06T16:19:18.190618+00:00",
+          "reason": "First warmed Rust release check failed E0609 in prepared_compaction: retry::classify returns Class directly. Format passed. Consolidate typed error fix and simplify overflow request arguments before strict Clippy."
+        },
+        {
+          "number": 2,
+          "status": "in_progress",
+          "started_at": "2026-12-06T16:19:18.190618+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-06T16:07:06.736785+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
+    },
+    "M3.17.r03": {
+      "budget_id": "M3.17.r03",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Проверить фактическую доставку ожидающих compaction, move, steer и queue после приёмки обеих операций.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-06T16:19:42.025582+00:00",
+          "status": "in_progress",
+          "scope": "Проверить фактическую доставку ожидающих compaction, move, steer и queue после приёмки обеих операций."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-06T16:19:42.025582+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-06T16:06:17.638252+00:00"
+  "updated_at": "2026-12-06T16:19:42.025582+00:00"
 }

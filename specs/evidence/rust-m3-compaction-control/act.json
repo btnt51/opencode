@@ -1,0 +1,53 @@
+{
+  "story": "4-065",
+  "task": "M3.17.r02",
+  "accepted": true,
+  "attempt": 4,
+  "platform": "Linux ARM64",
+  "candidate": "d21d5efc8bdfb735b0e0ea51de5cebb7f278e1ba",
+  "binary_sha256": "5fcc5ccedec0ec52db29c5df852878e1d9984f2bc1aa11803ce2f7f0f628b63a",
+  "build": "specs/evidence/rust-m3-compaction-control/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-compaction-control/reference-scope.md",
+    "sha256": "e4a9ef0f5e324a97210965a3856f9ae089e7952c12cea498becb415ccdbba5e4"
+  },
+  "review": "Independent review approved cancellation, failure projection, active interruption and the exact durable-operation oracle across explicit resume. Tests that needed fixture corrections ran again on the same frozen build.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-compaction-control/compaction-control-r2-build.log.gz",
+      "sha256": "df753d7dce12826282ff233d1f189b5178878914202c013dc4f0a98b48e2be73"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-control/compaction-control-r2-cargo-test.log.gz",
+      "sha256": "5a031528dae839df4c562d6c045af3ec8926ee080327a65d06797625f65f9559"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-control/compaction-control-r2-retained.log.gz",
+      "sha256": "8eb4ee349f1be70bd0a7877445f503a9cc12bcd469c564b2302b82a08828fcb1"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-control/compaction-control-r4-affected.log.gz",
+      "sha256": "46343962c53906da18c650a79729b6e54e2e9a8e3f6feb69e3062e29eec24ba1"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-control/compaction-control-r1-clippy.log.gz",
+      "sha256": "ac6e155e74578e508211c24af4f0b0eb5b93931928b63c519697b1412d4efa34"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-control/compaction-control-r3-public.log.gz",
+      "sha256": "22321539ebb904e310c8bec877390f2552789be2aba10990027afa8e7cd8d626",
+      "status": "partial",
+      "resolution": "CC-R03 was rerun on the same frozen build after the fixture stopped counting ordinary primary requests as compactions."
+    }
+  ],
+  "verification": {
+    "control_cases": 5,
+    "retained_cases": 7,
+    "rust_passed": 57,
+    "rust_ignored_public_drivers": 10,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets": "PASS"
+  },
+  "scope": "Linux ARM64 manual compaction through the Rust HTTP compatibility API and real controlled provider. Historical failed facts without an exact raw-history boundary retain previous read behavior. Current failures preserve chronological public history and do not replace the last usable checkpoint."
+}
