@@ -427,28 +427,39 @@
       "legacy_task_id": "M3.13.r01",
       "title": "Unavailable source retains last known value.",
       "dependencies": "M3.12",
-      "status": "planned"
+      "status": "accepted",
+      "attempts_used": 3,
+      "budget_id": "M3.13.r01",
+      "qualification": "specs/evidence/rust-m3-unavailable/4-032.json",
+      "candidate": "5a81ffe54429fd9c3afb85fb5f38b1c17bcb23ad",
+      "binary_sha256": "da504c21ba11fa49d36545d781413d6c2402fc2f5ae78085f85e2f45f6ef941d"
     },
     {
       "id": "4-033",
       "legacy_task_id": "M3.14.r02",
       "title": "Session move retains epoch and destination updates are chronological.",
       "dependencies": "M3.12",
-      "status": "planned"
+      "status": "in-progress",
+      "attempts_used": 3,
+      "budget_id": "M3.14.r02"
     },
     {
       "id": "4-034",
       "legacy_task_id": "M3.14.r03",
       "title": "Committed revert clears epoch.",
       "dependencies": "M3.12, Session revert-контракт M0.46 (интеграция файлов позже в M4.14)",
-      "status": "planned"
+      "status": "in-progress",
+      "attempts_used": 3,
+      "budget_id": "M3.14.r03"
     },
     {
       "id": "4-035",
       "legacy_task_id": "M3.14.r04",
       "title": "Fork adopts newest values when history cutoff is earlier.",
       "dependencies": "M3.12",
-      "status": "planned"
+      "status": "in-progress",
+      "attempts_used": 3,
+      "budget_id": "M3.14.r04"
     },
     {
       "id": "4-036",
@@ -555,14 +566,24 @@
       "legacy_task_id": "M3.13.r02",
       "title": "Only incomplete initial delta is blocked.",
       "dependencies": "M3.13.r01",
-      "status": "planned"
+      "status": "accepted",
+      "attempts_used": 1,
+      "budget_id": "M3.13.r02",
+      "qualification": "specs/evidence/rust-m3-unavailable/4-045.json",
+      "candidate": "5a81ffe54429fd9c3afb85fb5f38b1c17bcb23ad",
+      "binary_sha256": "da504c21ba11fa49d36545d781413d6c2402fc2f5ae78085f85e2f45f6ef941d"
     },
     {
       "id": "4-046",
       "legacy_task_id": "M3.13.r03",
       "title": "Recovery source produces chronological update.",
       "dependencies": "M3.13.r01",
-      "status": "planned"
+      "status": "accepted",
+      "attempts_used": 1,
+      "budget_id": "M3.13.r03",
+      "qualification": "specs/evidence/rust-m3-unavailable/4-046.json",
+      "candidate": "5a81ffe54429fd9c3afb85fb5f38b1c17bcb23ad",
+      "binary_sha256": "da504c21ba11fa49d36545d781413d6c2402fc2f5ae78085f85e2f45f6ef941d"
     },
     {
       "id": "4-047",
@@ -826,7 +847,7 @@
       "status": "planned"
     }
   ],
-  "accepted": 54,
+  "accepted": 57,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -961,6 +982,15 @@
         "4-019"
       ],
       "profile": "Linux ARM64 / 2.3.2 • логическая V2 Session, сохранение состояния и семь источников в начальном запросе модели."
+    },
+    "M3.13": {
+      "status": "accepted",
+      "stories": [
+        "4-032",
+        "4-045",
+        "4-046"
+      ],
+      "profile": "Linux ARM64, два наблюдаемых EACCES, удержание A и хронологическая смена на B в Session с независимым обновлением."
     }
   },
   "blocking_conditions": {
