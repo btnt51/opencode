@@ -8,6 +8,8 @@ use session_storage::{append_json, event_log, projection, raw_messages};
 mod instructions;
 #[path = "mcp.rs"]
 mod mcp;
+#[path = "agent/session_transitions.rs"]
+mod session_transitions;
 use super::retry::{self, Class, Failure};
 use reqwest::{Client, Url};
 use rusqlite::{params, Connection};
@@ -862,6 +864,17 @@ fn provider_messages(
     tui_compat: bool,
 ) -> Result<Vec<Json>> {
     let mut messages = raw_messages(db, session)?;
+    if let Some(epoch) = instructions::epoch_start(db, session)? {
+        messages.retain(|message| {
+            !message
+                .get("type")
+                .is_some_and(|kind| kind.is("instructions"))
+                || message
+                    .get("seq")
+                    .and_then(Json::integer)
+                    .is_none_or(|seq| seq >= epoch)
+        });
+    }
     let restart_notices = if logical && tui_compat {
         session_storage::restart_notice_sequences(db, session)?
     } else {

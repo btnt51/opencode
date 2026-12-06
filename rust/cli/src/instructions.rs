@@ -579,9 +579,19 @@ pub(super) fn observe(
     if delta.is_empty() {
         return Ok(());
     }
+    let messages = super::raw_messages(db, session)?;
     let revision = previous
         .as_ref()
-        .map_or(1, |state| state["revision"].as_u64().unwrap_or(0) + 1);
+        .and_then(|state| state["revision"].as_u64())
+        .into_iter()
+        .chain(
+            messages
+                .iter()
+                .filter_map(|message| message.get("instructionRevision").and_then(Json::integer)),
+        )
+        .max()
+        .unwrap_or(0)
+        + 1;
     db.execute_batch("SAVEPOINT instruction_observation;")
         .map_err(|_| "STORAGE_FAILED")?;
     let saved: Result<Vec<u16>> = (|| {
@@ -618,7 +628,7 @@ pub(super) fn observe(
         let initial = previous
             .as_ref()
             .map_or(json!(current), |state| state["initial"].clone());
-        let next = json!({"initial":initial,"current":current,"epoch":previous.as_ref().map_or(0,|state|state["epoch"].as_u64().unwrap_or(0)),"revision":revision});
+        let next = json!({"initial":initial,"current":current,"epoch":previous.as_ref().map_or(0,|state|state["epoch"].as_u64().unwrap_or(0)),"revision":revision,"through_seq":messages.len() + 1,"epoch_start":previous.as_ref().map_or(messages.len() as u64 + 1, |state| state["epoch_start"].as_u64().unwrap_or(0))});
         db.execute("INSERT INTO instruction_state VALUES (?,?) ON CONFLICT(session) DO UPDATE SET state=excluded.state",params![session,next.to_string()]).map_err(|_| "STORAGE_FAILED")?;
         if !text.is_empty() {
             let mut message = Json::from_value(
@@ -802,4 +812,70 @@ fn reference_guidance(value: &Json) -> Result<String> {
     }
     lines.push("</available_references>".to_owned());
     Ok(lines.join("\n"))
+}
+
+// A fold only survives truncation when all instruction observations survive.
+pub(super) fn rewind(db: &Connection, session: &str, boundary: usize) -> Result<()> {
+    let Some(state) = state(db, session)? else {
+        return Ok(());
+    };
+    let through = state["through_seq"].as_u64().unwrap_or_else(|| {
+        super::raw_messages(db, session)
+            .ok()
+            .and_then(|messages| {
+                messages
+                    .iter()
+                    .rposition(|message| {
+                        message
+                            .get("type")
+                            .is_some_and(|kind| kind.is("instructions"))
+                    })
+                    .map(|index| index as u64 + 1)
+            })
+            .unwrap_or(1)
+    });
+    if through >= boundary as u64 {
+        db.execute("DELETE FROM instruction_state WHERE session=?", [session])
+            .map_err(|_| "STORAGE_FAILED")?;
+    }
+    Ok(())
+}
+pub(super) fn seed(db: &Connection, parent: &str, child: &str) -> Result<()> {
+    db.execute("INSERT INTO instruction_entries SELECT ?1,key,value FROM instruction_entries WHERE session=?2", params![child,parent]).map_err(|_| "STORAGE_FAILED")?;
+    if let Some(mut state) = state(db, parent)? {
+        state["current"]
+            .as_object_mut()
+            .ok_or("STORAGE_FAILED")?
+            .retain(|key, _| !key.starts_with("api/"));
+        for (key, value) in entries(db, parent)? {
+            let hash = hash(&value.canonical());
+            db.execute(
+                "INSERT OR IGNORE INTO instruction_blobs VALUES (?,?)",
+                params![hash, value.compact()],
+            )
+            .map_err(|_| "STORAGE_FAILED")?;
+            state["current"][format!("api/{key}")] = json!(hash);
+        }
+        state["initial"] = state["current"].clone();
+        state["epoch"] = json!(state["epoch"].as_u64().unwrap_or(0) + 1);
+        // Original initializes the fold at the child's fork event, before its
+        // copied chronology. Only genuine child observations advance it.
+        state["through_seq"] = json!(0);
+        // A fork's baseline is seeded before its copied chronology.
+        state["epoch_start"] = json!(0);
+        db.execute(
+            "INSERT INTO instruction_state VALUES (?,?)",
+            params![child, state.to_string()],
+        )
+        .map_err(|_| "STORAGE_FAILED")?;
+    }
+    Ok(())
+}
+
+pub(super) fn epoch_start(db: &Connection, session: &str) -> Result<Option<u64>> {
+    let initialized: bool = db.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='instruction_state')",[],|row|row.get(0)).map_err(|_| "STORAGE_FAILED")?;
+    if !initialized {
+        return Ok(None);
+    }
+    Ok(state(db, session)?.map(|state| state["epoch_start"].as_u64().unwrap_or(0)))
 }

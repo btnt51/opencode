@@ -991,6 +991,23 @@ impl Engine {
         if adapter && op == "session.restartNotice.list" {
             return session_storage::restart_notices(&self.adapter.db.lock().unwrap(), s).map(Some);
         }
+        if matches!(
+            op,
+            "session.fork"
+                | "session.revert.stage"
+                | "session.revert.clear"
+                | "session.revert.commit"
+        ) {
+            let active = self.coordinator.is_active(s).await;
+            return session_transitions::command(
+                &mut self.adapter.db.lock().unwrap(),
+                s,
+                op,
+                r,
+                active,
+            )
+            .map(Some);
+        }
         if op == "session.create" {
             if let Some(rules) = r.get("permissions") {
                 if c.permission.is_none() {
