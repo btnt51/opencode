@@ -36,7 +36,7 @@ class Provider:
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))) or b"{}")
                 owner.requests.append({"path": self.path, "body": body})
                 serialized_body = json.dumps(body)
-                answer = "NW_ANSWER_POST" if any(marker in serialized_body for marker in ("second window", "continue after ", "continue under changed route")) else "NW_ANSWER_PRE"
+                answer = "NW_ANSWER_POST" if any(marker in serialized_body for marker in ("second window", "continue after ", "continue under changed route", "provider failure pre-attempt marker", "invalid result pre-attempt marker", "held compaction pre-attempt marker")) else "NW_ANSWER_PRE"
                 trigger = any(x.get("type") == "compaction_trigger" for x in body.get("input", []) if isinstance(x, dict))
                 compact_endpoint = self.path.endswith("/responses/compact")
                 if trigger or compact_endpoint:

@@ -526,7 +526,8 @@ pub(crate) fn finish_compaction(
             ("session.compaction.ended", data)
         }
         Err(error) => {
-            let mut data = json!({"sessionID":session,"reason":"manual","error":error});
+            let mut data =
+                json!({"sessionID":session,"reason":"manual","inputID":item,"error":error});
             let recorded: Option<String> = db.query_row("SELECT event FROM inbox_events WHERE session=?1 AND kind='session.usage.recorded' AND item=?2 ORDER BY seq DESC LIMIT 1", rusqlite::params![session,item], |row| row.get(0)).optional().map_err(|_| "STORAGE_FAILED")?;
             if let Some(recorded) = recorded {
                 let recorded: Value =

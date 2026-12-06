@@ -56,8 +56,21 @@ class Provider:
                 }
                 if owner.usage is not None and trigger:
                     response["usage"] = owner.usage
-                payload = {"type": "response.completed", "response": response}
-                data = ("data: " + json.dumps(payload) + "\n\n").encode()
+                if trigger:
+                    frames = [{"type": "response.completed", "response": response}]
+                else:
+                    item = response["output"][0]
+                    frames = [
+                        {"type": "response.created", "response": {"id": response["id"], "status": "in_progress"}},
+                        {"type": "response.output_item.added", "output_index": 0, "item": {"id": item["id"], "type": "message", "role": "assistant", "status": "in_progress", "content": []}},
+                        {"type": "response.content_part.added", "output_index": 0, "content_index": 0, "item_id": item["id"], "part": {"type": "output_text", "text": ""}},
+                        {"type": "response.output_text.delta", "output_index": 0, "content_index": 0, "item_id": item["id"], "delta": "ACCOUNTING_ANSWER"},
+                        {"type": "response.output_text.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "text": "ACCOUNTING_ANSWER"},
+                        {"type": "response.content_part.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "part": {"type": "output_text", "text": "ACCOUNTING_ANSWER"}},
+                        {"type": "response.output_item.done", "output_index": 0, "item": item},
+                        {"type": "response.completed", "response": response},
+                    ]
+                data = b"".join(("data: " + json.dumps(frame) + "\n\n").encode() for frame in frames)
                 self.send_response(200)
                 self.send_header("Content-Type", "text/event-stream")
                 self.send_header("Content-Length", str(len(data)))
@@ -197,6 +210,11 @@ class CompactionAccountingTests(unittest.TestCase):
         self.server.command("session.create", sessionID=sid)
         return sid
 
+    def observations(self):
+        if not self.server.observations_path.exists():
+            return []
+        return [json.loads(line) for line in self.server.observations_path.read_text().splitlines() if line]
+
     @staticmethod
     def input_user_texts(requests):
         texts = []
@@ -221,8 +239,13 @@ class CompactionAccountingTests(unittest.TestCase):
         self.assertTrue(any(event.get("data", {}).get("inputID") == item and event.get("data", {}).get("error", {}).get("type") == "compaction.unavailable" for event in failure))
         self.assertEqual(self.provider.requests, [])
         self.prompt(sid, "conversation before valid compaction " + "c" * 60000)
+        prior_conversation = self.server.history(sid)
+        self.assertTrue(any(message.get("role") == "assistant" and "ACCOUNTING_ANSWER" in json.dumps(message) for message in prior_conversation))
         self.compact(sid)
         history_before_repeat = self.server.history(sid)
+        conversation_before_repeat = [message for message in history_before_repeat if message.get("role") in ("user", "assistant")]
+        checkpoint_before_repeat = [message for message in history_before_repeat if message.get("type") == "compaction" and message.get("status") == "completed"]
+        ended_before_repeat = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.ended"][-1]
         calls_before_repeat = len(self.provider.requests)
         repeated_item = self.compact(sid)
         repeated = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.failed"]
@@ -238,7 +261,11 @@ class CompactionAccountingTests(unittest.TestCase):
         after_instruction_retry = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.failed"]
         self.assertTrue(any(event.get("data", {}).get("inputID") == instruction_item and event.get("data", {}).get("error", {}).get("type") == "compaction.unavailable" for event in after_instruction_retry))
         self.assertEqual(len(self.provider.requests), before_instruction_retry)
-        self.assertEqual(self.server.history(sid), history_before_repeat)
+        history_after_instruction_retry = self.server.history(sid)
+        self.assertEqual([message for message in history_after_instruction_retry if message.get("role") in ("user", "assistant")], conversation_before_repeat)
+        self.assertEqual([message for message in history_after_instruction_retry if message.get("type") == "compaction" and message.get("status") == "completed"], checkpoint_before_repeat)
+        ended_after_instruction_retry = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.ended"][-1]
+        self.assertEqual({key: ended_after_instruction_retry.get("data", {}).get(key) for key in ("tokens", "cost")}, {key: ended_before_repeat.get("data", {}).get(key) for key in ("tokens", "cost")})
 
     def test_cp_r01_fresh_manual_compaction_rejects_hook_override(self):
         supplied = {"summary": "SHOULD_NOT_APPEAR", "tokens": {"input": 1, "output": 1}}
@@ -249,7 +276,8 @@ class CompactionAccountingTests(unittest.TestCase):
         self.assertTrue(any(event.get("type") == "session.compaction.failed" and event.get("data", {}).get("inputID") == item and event.get("data", {}).get("error", {}).get("type") == "compaction.unavailable" for event in events))
         self.assertEqual(self.provider.requests, [])
         self.assertFalse(any(message.get("summary") == "SHOULD_NOT_APPEAR" for message in self.server.history(sid)))
-        observations = [json.loads(line) for line in self.server.observations_path.read_text().splitlines() if line]
+        observations = self.observations()
+        self.assertFalse(any(item.get("hook") == "compaction" for item in observations))
         self.assertFalse(any(item.get("hook") == "http.request" and item.get("kind") == "compaction" for item in observations))
 
     def test_cp_r02_provider_usage_is_projected_to_compaction_terminal_and_history(self):
