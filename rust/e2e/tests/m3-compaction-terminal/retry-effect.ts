@@ -33,6 +33,6 @@ export default Plugin.define({
           kind: "mutated",
         }) + "\n"))
       }
-    }), { providerID: "native" })
+    }))
   }),
 })

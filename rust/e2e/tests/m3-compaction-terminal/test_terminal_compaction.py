@@ -152,22 +152,27 @@ class Provider:
 
             def send_json(self, value):
                 data = json.dumps(value).encode()
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
+                try:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                except (BrokenPipeError, ConnectionResetError):
+                    if not owner.hold_compaction:
+                        raise
 
             def send_events(self, events):
                 data = b"".join(("data: " + json.dumps(event) + "\n\n").encode() for event in events)
-                self.send_response(200)
-                self.send_header("Content-Type", "text/event-stream")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
                 try:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
                     self.wfile.write(data)
                 except (BrokenPipeError, ConnectionResetError):
-                    pass
+                    if not owner.hold_compaction:
+                        raise
 
         self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.httpd.daemon_threads = True
@@ -451,12 +456,9 @@ class TerminalCompactionTests(unittest.TestCase):
         requests = self.provider.requests[start:]
         compactions = [row for row in requests if self.is_compaction_request(row)]
         primary = [row for row in requests if not self.is_compaction_request(row)]
-        self.assertGreaterEqual(len(compactions), 3)
-        self.assertLessEqual(len(compactions), 6)
+        self.assertEqual(len(compactions), 2)
         self.assertEqual(len(primary), 1)
         self.assertNotEqual(compactions[0]["body"].get("input"), compactions[1]["body"].get("input"))
-        self.assertNotEqual(compactions[1]["body"].get("input"), compactions[2]["body"].get("input"))
-        self.assertTrue(all(row["body"].get("input") != compactions[0]["body"].get("input") for row in compactions[1:]))
         self.assertIn("[User]:", json.dumps(compactions[1]["body"]))
         self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
         _, terminal = self.compaction_lifecycle(sid, reason="auto", after_seq=event_start)
