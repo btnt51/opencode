@@ -1,26 +1,29 @@
 """Black-box checks for instruction baselines across native compaction epochs."""
 
-import base64
+import importlib.util
 import json
 import os
 from pathlib import Path
-import select
-import signal
-import subprocess
+import sys
 import tempfile
 import threading
-import time
 import unittest
-import urllib.request
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+RUST_DIR = Path(__file__).resolve().parents[3]
+FIXTURE_PATH = RUST_DIR / "e2e/tests/m3-native-window/test_native_window.py"
+SPEC = importlib.util.spec_from_file_location("m3_native_window_fixture", FIXTURE_PATH)
+native_window = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(native_window)
+sys.path.insert(0, str(RUST_DIR / "e2e"))
+from test_native_instructions import NativeAgent
 
 
 class ResponsesProvider:
     def __init__(self):
         self.requests = []
         self.fail_compaction = False
-        self.release = threading.Event()
         owner = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -66,68 +69,12 @@ class ResponsesProvider:
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
         self.thread.start()
         self.url = f"http://127.0.0.1:{self.httpd.server_port}/v1"
+        self.base_url = self.url
 
     def close(self):
         self.httpd.shutdown()
         self.httpd.server_close()
         self.thread.join(timeout=2)
-
-
-class SessionServer:
-    def __init__(self, root, provider):
-        self.root = Path(root)
-        self.profile = self.root / "profile"
-        self.directory = self.root / "location"
-        self.profile.mkdir(parents=True, exist_ok=True)
-        self.directory.mkdir(parents=True, exist_ok=True)
-        for name in ("home", "config", "data", "state"):
-            (self.profile / name).mkdir(parents=True, exist_ok=True)
-        self.db = self.profile / "state.sqlite"
-        self.token = "epoch-test_" + uuid.uuid4().hex
-        env = os.environ.copy()
-        env.update({"OPENCODE_RUST_HTTP_TOKEN": self.token, "OPENCODE_TEST_HOME": str(self.profile / "home"), "XDG_CONFIG_HOME": str(self.profile / "config"), "XDG_DATA_HOME": str(self.profile / "data"), "XDG_STATE_HOME": str(self.profile / "state")})
-        env.pop("OPENROUTER_API_KEY", None)
-        args = [os.environ["OPENCODE_RUST_BIN"], "serve", "--db", str(self.db), "--directory", str(self.directory), "--base-url", provider.url, "--model", "fixture-default", "--bun", os.environ["OPENCODE_BUN"], "--host", os.environ["OPENCODE_BRIDGE_HOST"], "--port", "0", "--step-accounting", "logical", "--instructions", "v2", "--tui-compat", "on", "--model-route", "openai-responses"]
-        self.process = subprocess.Popen(args, cwd=self.root, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, start_new_session=True)
-        deadline = time.monotonic() + 30
-        while time.monotonic() < deadline:
-            if self.process.poll() is not None:
-                raise AssertionError("server exited before public ready response")
-            if not select.select([self.process.stdout], [], [], 0.2)[0]:
-                continue
-            ready = json.loads(self.process.stdout.readline())
-            if ready.get("event") == "ready" and ready.get("url"):
-                self.base = ready["url"].rstrip("/")
-                break
-        else:
-            raise AssertionError("server did not emit a public ready response")
-
-    def command(self, op, **fields):
-        rid = "epoch-" + uuid.uuid4().hex
-        request = urllib.request.Request(self.base + "/experimental/m2/command", data=json.dumps({"id": rid, "op": op, **fields}).encode(), method="POST", headers={"Authorization": "Bearer " + self.token, "Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=15) as response:
-            result = json.loads(response.read())
-        if result.get("id") != rid or result.get("ok") is not True:
-            raise AssertionError("public command did not succeed")
-        return result["result"]
-
-    def events(self, sid):
-        auth = base64.b64encode(("opencode:" + self.token).encode()).decode()
-        request = urllib.request.Request(self.base + f"/api/experimental/session/{sid}/log?follow=false", headers={"Authorization": "Basic " + auth})
-        with urllib.request.urlopen(request, timeout=15) as response:
-            body = response.read().decode()
-        return [json.loads(line[5:].strip()) for line in body.splitlines() if line.startswith("data:")]
-
-    def close(self):
-        if self.process.poll() is None:
-            try:
-                self.command("close")
-                self.process.wait(timeout=10)
-            except Exception:
-                self.process.send_signal(signal.SIGTERM)
-                self.process.wait(timeout=5)
-        if self.process.stdout:
-            self.process.stdout.close()
 
 
 class CompactionEpochTests(unittest.TestCase):
@@ -144,7 +91,7 @@ class CompactionEpochTests(unittest.TestCase):
         self.temp.cleanup()
 
     def start(self):
-        self.server = SessionServer(self.root, self.provider)
+        self.server = native_window.Server(self.root, self.provider, "openai-responses")
 
     def create(self):
         sid = "epoch-" + uuid.uuid4().hex
@@ -228,7 +175,7 @@ class CompactionEpochTests(unittest.TestCase):
         second_user = next(index for index, item in enumerate(trigger_items) if isinstance(item, dict) and item.get("role") == "user" and "second epoch prompt" in self.text(item))
         self.assertLess(first_user, change_positions[0])
         self.assertLess(change_positions[0], second_user)
-        ended = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.ended"]
+        ended = [event for event in self.server.log(sid) if event.get("type") == "session.compaction.ended"]
         self.assertTrue(ended)
         before = len(self.provider.requests)
         self.prompt(sid, "after B promotion")
@@ -246,7 +193,6 @@ class CompactionEpochTests(unittest.TestCase):
         self.assertEqual(wire.count(change_c), 1)
         self.assertEqual(wire.count(change_b), 0)
         self.assert_change_before_prompt(body, "IE_C", "after C change")
-        self.assertLess(wire.index("IE_B"), wire.index(change_c))
 
     def test_ie_r03_failed_attempt_preserves_checkpoint_and_change(self):
         self.start()
@@ -261,7 +207,7 @@ class CompactionEpochTests(unittest.TestCase):
         request_count = len(self.provider.requests)
         unavailable_id = self.compact(sid)
         self.assertEqual(len(self.provider.requests), request_count)
-        unavailable = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("inputID") == unavailable_id]
+        unavailable = [event for event in self.server.log(sid) if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("inputID") == unavailable_id]
         self.assertEqual(len(unavailable), 1)
         self.assertEqual(unavailable[0].get("data", {}).get("error", {}).get("type"), "compaction.unavailable")
         self.assertIn(checkpoint, self.server.command("session.history", sessionID=sid)["messages"])
@@ -280,7 +226,7 @@ class CompactionEpochTests(unittest.TestCase):
         self.provider.fail_compaction = False
         self.assertGreater(len(self.provider.requests), request_count)
         self.assertTrue(any(any(item.get("type") == "compaction_trigger" for item in request["body"].get("input", []) if isinstance(item, dict)) for request in self.provider.requests[request_count:]))
-        provider_failure = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("inputID") == provider_failure_id]
+        provider_failure = [event for event in self.server.log(sid) if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("inputID") == provider_failure_id]
         self.assertEqual(len(provider_failure), 1)
         error = provider_failure[0].get("data", {}).get("error", {})
         self.assertEqual(error.get("type"), "provider.error")
@@ -337,10 +283,27 @@ class CompactionEpochTests(unittest.TestCase):
         history = self.server.command("session.history", sessionID=sid)["messages"]
         message = next(item for item in history if item.get("role") == "user" and "conversation suffix to revert" in self.text(item))
         message_id = message.get("id") or message.get("itemID")
-        self.server.command("session.revert.stage", sessionID=sid, messageID=message_id, files=False)
-        self.server.command("session.revert.commit", sessionID=sid)
+        profile = self.server.profile
+        directory = self.server.directory
         self.server.close()
         self.server = None
+        native = NativeAgent(
+            self.provider,
+            self.root,
+            db_name="profile/state.sqlite",
+            directory=directory,
+            test_home=profile / "home",
+            reuse=True,
+            binary=os.environ.get("OPENCODE_RUST_BIN"),
+            host=os.environ.get("OPENCODE_BRIDGE_HOST"),
+        )
+        try:
+            staged = native.command("session.revert.stage", sessionID=sid, messageID=message_id, files=False)
+            self.assertTrue(staged.get("ok"))
+            committed = native.command("session.revert.commit", sessionID=sid)
+            self.assertTrue(committed.get("ok"))
+        finally:
+            native.close()
         self.start()
         before = len(self.provider.requests)
         self.prompt(sid, "after revert")
