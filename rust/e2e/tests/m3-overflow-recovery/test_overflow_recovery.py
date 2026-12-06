@@ -250,16 +250,27 @@ class OverflowRecoveryTests(unittest.TestCase):
         primary = self.primary_requests(marker)[0]["body"]
         self.assertTrue(primary.get("tools"), "the public read profile exposes tools before compaction")
         attempts = [attempt for attempt in self.compaction_requests() if marker in json.dumps(attempt["body"])]
-        first = json.dumps(attempts[0]["body"])
         following = [json.dumps(attempt["body"]) for attempt in attempts[1:]]
         self.assertTrue(any("tools" not in attempt["body"] or not attempt["body"].get("tools") for attempt in attempts[1:]))
         self.assertTrue(any("OLDER_EXCHANGE_0_" not in body and marker in body for body in following))
         checkpoint = next(message for message in self.history(session_id) if message.get("type") == "compaction" and message.get("status") == "completed")
         checkpoint_native = json.dumps(checkpoint.get("native", {}))
-        checkpoint_id = next(item.get("id") for item in checkpoint.get("native", {}).get("messages", []) if item.get("type") == "compaction")
-        checkpoint_cipher = next(item.get("encrypted_content") for item in checkpoint.get("native", {}).get("messages", []) if item.get("type") == "compaction")
-        self.assertIn(checkpoint_id, first)
-        self.assertIn(checkpoint_cipher, first)
+        checkpoint_part = next(
+            part
+            for message in checkpoint.get("native", {}).get("messages", [])
+            for part in message.get("content", [])
+            if part.get("type") == "compaction"
+        )
+        checkpoint_id = checkpoint_part.get("id")
+        checkpoint_cipher = checkpoint_part.get("encrypted")
+        for attempt in attempts:
+            self.assertTrue(any(
+                item.get("type") == "compaction"
+                and item.get("id") == checkpoint_id
+                and item.get("encrypted_content") == checkpoint_cipher
+                for item in attempt["body"].get("input", [])
+                if isinstance(item, dict)
+            ))
         self.assertIn("OF_R04_CHECKPOINT_BASELINE", checkpoint_native)
 
     def test_of_r05_visible_output_failure_does_not_start_compaction(self):
@@ -289,6 +300,7 @@ class OverflowRecoveryTests(unittest.TestCase):
         older = self.prompt(session_id, "OF_R03_OLDER_EXCHANGE_" + "a" * 500)
         newer = self.prompt(session_id, "OF_R03_NEWER_EXCHANGE_" + "b" * 500)
         self.assertTrue(any(message.get("itemID") == older for message in self.history(session_id)))
+        self.assertTrue(any(message.get("itemID") == newer for message in self.history(session_id)))
         first_overflow = "OF_R03_SAME_PROVIDER_" + uuid.uuid4().hex
         self.provider.overflow_markers.add(first_overflow)
         self.prompt(session_id, first_overflow)
@@ -303,13 +315,14 @@ class OverflowRecoveryTests(unittest.TestCase):
         self.provider.close()
         self.provider = OverflowProvider()
         self.provider.compaction_failures_remaining = 1
-        self.start()
+        self.start("xai-responses")
         second_overflow = "OF_R03_NEW_PROVIDER_" + uuid.uuid4().hex
         self.provider.overflow_markers.add(second_overflow)
         self.prompt(session_id, second_overflow)
         new_provider_attempts = [request for request in self.compaction_requests() if second_overflow in json.dumps(request["body"])]
         self.assertGreaterEqual(len(new_provider_attempts), 2)
         self.assertLessEqual(len(new_provider_attempts), 5)
+        self.assertTrue(all(request["path"].endswith("/responses/compact") for request in new_provider_attempts))
         shortened_bodies = [json.dumps(request["body"]) for request in new_provider_attempts[1:]]
         self.assertTrue(any("[User]:" in body and second_overflow in body for body in shortened_bodies))
         self.assertTrue(any("OF_R03_NEWER_EXCHANGE_" not in body and second_overflow in body for body in shortened_bodies))
