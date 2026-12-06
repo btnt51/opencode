@@ -63,16 +63,10 @@ pub(super) async fn compact(
     input: Value,
     cancel: CancelSignal,
 ) -> std::result::Result<Value, opencode_rust::session_step::SessionError> {
-    use opencode_rust::session_compaction::{self, Request, Route};
     let error = |message: &'static str| opencode_rust::session_step::SessionError {
         r#type: "provider.error".into(),
         message: message.into(),
         status: None,
-    };
-    let route = match c.model_route.as_deref() {
-        Some("openai-responses") => Route::OpenAIResponses,
-        Some("xai-responses") => Route::XAIResponses,
-        _ => Route::OpenAIChat,
     };
     let prepared = call(
         c,
@@ -85,6 +79,28 @@ pub(super) async fn compact(
     )
     .await
     .map_err(error)?;
+    send_prepared(c, db, bridge, session, prepared, cancel).await
+}
+
+async fn send_prepared(
+    c: &Config,
+    db: &Arc<Mutex<Connection>>,
+    bridge: &Arc<tokio::sync::Mutex<Bridge>>,
+    session: &str,
+    prepared: Value,
+    cancel: CancelSignal,
+) -> std::result::Result<Value, opencode_rust::session_step::SessionError> {
+    use opencode_rust::session_compaction::{self, Request, Route};
+    let error = |message: &'static str| opencode_rust::session_step::SessionError {
+        r#type: "provider.error".into(),
+        message: message.into(),
+        status: None,
+    };
+    let route = match c.model_route.as_deref() {
+        Some("openai-responses") => Route::OpenAIResponses,
+        Some("xai-responses") => Route::XAIResponses,
+        _ => Route::OpenAIChat,
+    };
     if let Some(result) = prepared.get("result") {
         return Ok(
             json!({"mechanism":"hook","summary":result["summary"],"native":result["native"],"metadata":result["metadata"],"tokens":result["tokens"]}),
@@ -117,12 +133,521 @@ pub(super) async fn compact(
         .as_u64()
         .and_then(|status| u16::try_from(status).ok())
         .ok_or_else(|| error("BRIDGE_FAILED"))?;
-    session_compaction::decode(
-        route,
-        status,
-        response["body"]
-            .as_str()
-            .ok_or_else(|| error("BRIDGE_FAILED"))?,
+    let body = response["body"]
+        .as_str()
+        .ok_or_else(|| error("BRIDGE_FAILED"))?;
+    if !(200..300).contains(&status) {
+        let parsed = serde_json::from_str::<Value>(body).ok();
+        let message = parsed
+            .as_ref()
+            .and_then(|value| {
+                value["error"]["message"]
+                    .as_str()
+                    .or_else(|| value["message"].as_str())
+            })
+            .unwrap_or(body);
+        let classified = crate::retry::classify(Some(status), message, body, parsed.as_ref());
+        if classified == crate::retry::Class::Context {
+            return Err(opencode_rust::session_step::SessionError {
+                r#type: "provider.context-overflow".into(),
+                message: message.to_owned(),
+                status: Some(status),
+            });
+        }
+    }
+    session_compaction::decode(route, status, body)
+}
+
+pub(super) async fn recover_overflow(
+    c: &Config,
+    db: &Arc<Mutex<Connection>>,
+    bridge: &Arc<tokio::sync::Mutex<Bridge>>,
+    session: &str,
+    tools: &Value,
+    cancel: CancelSignal,
+) -> Result<bool> {
+    if cancel.is_cancelled() {
+        return Ok(false);
+    }
+    let model = json!({"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}});
+    let (original, draft, lead, tail_start, operation) = {
+        let db = db.lock().unwrap();
+        let original = super::raw_messages(&db, session)?;
+        let replay = super::session_storage::native_window(&db, session, &model, &original)?;
+        let (boundary, lead) = replay.unwrap_or_default();
+        let suffix = super::normalize_provider_messages(
+            &db,
+            session,
+            true,
+            c.tui_compat,
+            true,
+            original[boundary..].to_vec(),
+        )?;
+        let (_, suffix) = conversation(suffix)?;
+        let mut messages = super::provider_messages_for_model(c, &db, session)?;
+        if c.instructions.is_some() {
+            if let Some(baseline) = super::instructions::baseline(&db, session)? {
+                messages.insert(0, baseline);
+            }
+        }
+        let draft = input(c, session, messages, tools, "compaction")?;
+        let tail_start = draft["event"]["messages"]
+            .as_array()
+            .ok_or("PROVIDER_PROTOCOL")?
+            .len()
+            .saturating_sub(suffix.len());
+        let lead = lead
+            .into_iter()
+            .map(|message| message.well_formed().value())
+            .collect::<Result<Vec<_>>>()?;
+        let operation: String = db
+            .query_row("SELECT 'auto_' || lower(hex(randomblob(16)))", [], |row| {
+                row.get(0)
+            })
+            .map_err(|_| "STORAGE_FAILED")?;
+        let mut started =
+            super::session_storage::control::begin_auto_compaction(&db, session, &operation)?;
+        started["event"] = started["type"].clone();
+        started["sessionID"] = json!(session);
+        super::emit(started);
+        (original, draft, lead, tail_start, operation)
+    };
+    let outcome = overflow_requests(
+        c,
+        db,
+        bridge,
+        session,
+        OverflowHistory {
+            draft,
+            original: &original,
+            lead: &lead,
+            tail_start,
+        },
+        cancel.clone(),
+    )
+    .await;
+    if let Ok(result) = &outcome {
+        super::session_storage::control::record_compaction_usage(
+            &db.lock().unwrap(),
+            session,
+            &operation,
+            result,
+        )?;
+    }
+    let outcome = if cancel.is_cancelled() {
+        Err(json!({"type":"aborted","message":"Compaction interrupted"}))
+    } else {
+        outcome.and_then(|mut result| {
+            if result["mechanism"] != "hook" {
+                result["nativeMessages"] = native_window(&original, &result).map_err(
+                    |message| json!({"type":"provider.invalid-output","message":message}),
+                )?;
+            }
+            Ok(result)
+        })
+    };
+    let succeeded = outcome.is_ok();
+    let mut event = {
+        let mut db = db.lock().unwrap();
+        let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+        let event = super::session_storage::control::finish_auto_compaction(
+            &transaction,
+            session,
+            &operation,
+            model,
+            super::session_storage::history_boundary(&original),
+            outcome,
+        )?;
+        if succeeded {
+            super::instructions::advance_epoch(&transaction, session, original.len())?;
+        }
+        transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+        event
+    };
+    event["event"] = event["type"].clone();
+    event["sessionID"] = json!(session);
+    super::emit(event);
+    Ok(succeeded)
+}
+
+struct OverflowHistory<'a> {
+    draft: Value,
+    original: &'a [Json],
+    lead: &'a [Value],
+    tail_start: usize,
+}
+
+async fn overflow_requests(
+    c: &Config,
+    db: &Arc<Mutex<Connection>>,
+    bridge: &Arc<tokio::sync::Mutex<Bridge>>,
+    session: &str,
+    history: OverflowHistory<'_>,
+    cancel: CancelSignal,
+) -> std::result::Result<Value, Value> {
+    let prepared = call(
+        c,
+        db,
+        bridge,
+        session,
+        "model.prepare",
+        history.draft,
+        cancel.clone(),
+    )
+    .await
+    .map_err(|message| json!({"type":"provider.error","message":message}))?;
+    if prepared.get("result").is_some() {
+        return send_prepared(c, db, bridge, session, prepared, cancel)
+            .await
+            .map_err(compaction_error);
+    }
+    let messages = prepared["event"]["messages"]
+        .as_array()
+        .ok_or_else(
+            || json!({"type":"provider.invalid-output","message":"Missing compaction messages"}),
+        )?
+        .clone();
+    let estimated = estimate_request(&prepared["event"]);
+    let measured = reported_prompt(
+        history.original,
+        if c.model_route.as_deref() == Some("xai-responses") {
+            "xai"
+        } else {
+            "openai"
+        },
+    );
+    let size = measured.map_or(estimated, |(anchor, tokens)| {
+        let tail = history.original[anchor + 1..].to_vec();
+        tokens
+            + conversation(tail).map_or(0, |(_, messages)| {
+                messages.iter().map(estimate_message).sum::<usize>()
+            })
+    });
+    let mut target = 170_000.min((size as f64 * 0.85).floor() as usize);
+    let mut rejected = None;
+    let mut shrink = [0.85, 0.70, 0.50, 0.35].into_iter();
+    loop {
+        if cancel.is_cancelled() {
+            return Err(json!({"type":"aborted","message":"Compaction interrupted"}));
+        }
+        let mut request = prepared.clone();
+        if rejected.is_some() || estimated > target {
+            let Some(transcript) = shrink_transcript(
+                &messages[history.tail_start.min(messages.len())..],
+                history.lead,
+                &prepared["event"]["system"],
+                target,
+            ) else {
+                return Err(
+                    json!({"type":"compaction.failed","message":"The compaction request cannot be reduced further without losing the latest exchange or checkpoint"}),
+                );
+            };
+            request["event"]["messages"] = Value::Array(transcript);
+            request["event"]["tools"] = json!({});
+        }
+        let request_size = estimate_request(&request["event"]);
+        match send_prepared(c, db, bridge, session, request, cancel.clone()).await {
+            Ok(result) => return Ok(result),
+            Err(error) if error.r#type == "provider.context-overflow" => {
+                let Some(factor) = shrink.next() else {
+                    return Err(compaction_error(error));
+                };
+                target = (*rejected.get_or_insert(request_size) as f64 * factor).floor() as usize;
+            }
+            Err(error) => return Err(compaction_error(error)),
+        }
+    }
+}
+
+fn compaction_error(error: opencode_rust::session_step::SessionError) -> Value {
+    let mut value = json!({"type":error.r#type,"message":error.message});
+    if let Some(status) = error.status {
+        value["status"] = json!(status);
+    }
+    value
+}
+
+fn reported_prompt(original: &[Json], provider: &str) -> Option<(usize, usize)> {
+    original
+        .iter()
+        .enumerate()
+        .rev()
+        .find_map(|(index, message)| {
+            let value = message.clone().well_formed().value().ok()?;
+            if value["role"] != "assistant"
+                || value["model"]["providerID"] != provider
+                || !value["error"].is_null()
+                || value["finish"] == "error"
+            {
+                return None;
+            }
+            let usage = value.get("usage")?.as_object()?;
+            let number = |name| usage.get(name).and_then(Value::as_u64).unwrap_or(0) as usize;
+            let input = usage
+                .get("inputTokens")
+                .and_then(Value::as_u64)
+                .map_or_else(
+                    || {
+                        number("nonCachedInputTokens")
+                            + number("cacheReadInputTokens")
+                            + number("cacheWriteInputTokens")
+                    },
+                    |value| value as usize,
+                );
+            let output = usage
+                .get("outputTokens")
+                .and_then(Value::as_u64)
+                .map_or_else(
+                    || number("visibleOutputTokens") + number("reasoningTokens"),
+                    |value| value as usize,
+                );
+            (input > 0).then_some((index, input + output))
+        })
+}
+
+fn estimate_text(text: &str) -> usize {
+    (text.encode_utf16().count() + 2) / 4
+}
+
+fn estimate_request(event: &Value) -> usize {
+    let tools = event["tools"].as_object().map_or(0, |tools| {
+        tools
+            .iter()
+            .map(|(name, tool)| {
+                estimate_text(&format!(
+                    "{}{}{}",
+                    name,
+                    tool["description"].as_str().unwrap_or(""),
+                    tool["input"]
+                ))
+            })
+            .sum::<usize>()
+    });
+    tools
+        + event["system"].as_array().map_or(0, |system| {
+            system
+                .iter()
+                .map(|part| estimate_text(part["text"].as_str().unwrap_or("")))
+                .sum::<usize>()
+        })
+        + event["messages"].as_array().map_or(0, |messages| {
+            messages.iter().map(estimate_message).sum::<usize>()
+        })
+}
+
+fn estimate_message(message: &Value) -> usize {
+    message["content"].as_array().map_or(0, |parts| {
+        parts
+            .iter()
+            .map(|part| match part["type"].as_str() {
+                Some("text" | "reasoning") => estimate_text(part["text"].as_str().unwrap_or("")),
+                Some("compaction") => estimate_text(part["text"].as_str().unwrap_or("")),
+                Some("tool-call") => estimate_text(&format!(
+                    "{}{}",
+                    part["name"].as_str().unwrap_or(""),
+                    part["input"]
+                )),
+                Some("tool-result") => estimate_text(&part["result"]["value"].to_string()),
+                Some("media") => {
+                    let media = &part["media"];
+                    let mime = media["source"]["mediaType"]
+                        .as_str()
+                        .or_else(|| media["mediaType"].as_str())
+                        .unwrap_or("");
+                    if mime.starts_with("image/") {
+                        1500
+                    } else if mime == "application/pdf" {
+                        2000
+                    } else {
+                        0
+                    }
+                }
+                _ => 0,
+            })
+            .sum()
+    })
+}
+
+fn shrink_transcript(
+    messages: &[Value],
+    lead: &[Value],
+    system: &Value,
+    target: usize,
+) -> Option<Vec<Value>> {
+    let mut groups: Vec<Vec<&Value>> = Vec::new();
+    for message in messages {
+        if message["role"] == "user" || groups.is_empty() {
+            groups.push(Vec::new());
+        }
+        groups.last_mut()?.push(message);
+    }
+    let exchanges = groups
+        .into_iter()
+        .map(|group| {
+            (0..5)
+                .map(|level| {
+                    group
+                        .iter()
+                        .map(|message| flatten_message(message, level))
+                        .filter(|text| !text.is_empty())
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                })
+                .collect::<Vec<_>>()
+        })
+        .filter(|renders| !renders[0].is_empty())
+        .collect::<Vec<_>>();
+    if exchanges.is_empty() {
+        return None;
+    }
+    let note = |count| {
+        if count == 0 {
+            String::new()
+        } else {
+            format!(
+                "[{count} older {} omitted]\n\n",
+                if count == 1 { "exchange" } else { "exchanges" }
+            )
+        }
+    };
+    let fixed = estimate_request(&json!({"system":system,"messages":lead}))
+        + estimate_text(&note(exchanges.len()));
+    let room = target.checked_sub(fixed)?;
+    let size = |text: &str| {
+        if text.is_empty() {
+            0
+        } else {
+            estimate_text(text) + 1
+        }
+    };
+    let mut levels = vec![0; exchanges.len()];
+    let mut total = exchanges
+        .iter()
+        .map(|renders| size(&renders[0]))
+        .sum::<usize>();
+    for level in 1..5 {
+        for (index, renders) in exchanges.iter().enumerate() {
+            if total <= room {
+                break;
+            }
+            if index == exchanges.len() - 1 && renders[level].is_empty() {
+                continue;
+            }
+            total = total - size(&renders[levels[index]]) + size(&renders[level]);
+            levels[index] = level;
+        }
+    }
+    if total > room {
+        return None;
+    }
+    let omitted = levels
+        .iter()
+        .enumerate()
+        .filter(|(index, level)| exchanges[*index][**level].is_empty())
+        .count();
+    let text = exchanges
+        .iter()
+        .zip(levels)
+        .map(|(renders, level)| renders[level].as_str())
+        .filter(|text| !text.is_empty())
+        .collect::<Vec<_>>()
+        .join("\n\n");
+    let mut result = lead.to_vec();
+    result.push(json!({"role":"user","content":[{"type":"text","text":note(omitted)+&text}]}));
+    Some(result)
+}
+
+fn flatten_message(message: &Value, level: usize) -> String {
+    if message["role"] == "system" || level == 4 || level >= 3 && message["role"] != "user" {
+        return String::new();
+    }
+    message["content"]
+        .as_array()
+        .map_or_else(String::new, |parts| {
+            parts
+                .iter()
+                .filter_map(|part| match part["type"].as_str() {
+                    Some("text") => {
+                        let text = part["text"].as_str().filter(|text| !text.is_empty())?;
+                        Some(format!(
+                            "[{}]: {}",
+                            if message["role"] == "user" {
+                                "User"
+                            } else {
+                                "Assistant"
+                            },
+                            if level >= 3 {
+                                clip_transcript(text)
+                            } else {
+                                text.to_owned()
+                            }
+                        ))
+                    }
+                    Some("media") if level < 3 => {
+                        let media = &part["media"];
+                        Some(format!(
+                            "[{} omitted]",
+                            media["source"]["mediaType"]
+                                .as_str()
+                                .or_else(|| media["mediaType"].as_str())
+                                .unwrap_or("media")
+                        ))
+                    }
+                    Some("tool-call") if level < 3 => {
+                        let input = part["input"].to_string();
+                        Some(format!(
+                            "[Assistant tool call]: {}({})",
+                            part["name"].as_str().unwrap_or(""),
+                            if level >= 2 {
+                                clip_transcript(&input)
+                            } else {
+                                input
+                            }
+                        ))
+                    }
+                    Some("tool-result") if level < 3 => {
+                        let result = &part["result"];
+                        let label = if result["type"] == "error" {
+                            "Tool error"
+                        } else {
+                            "Tool result"
+                        };
+                        if level >= 2 {
+                            return Some(format!("[{label} omitted]"));
+                        }
+                        let output = result["value"]
+                            .as_str()
+                            .map(str::to_owned)
+                            .unwrap_or_else(|| result["value"].to_string());
+                        Some(format!(
+                            "[{label}]: {}",
+                            if level >= 1 {
+                                clip_transcript(&output)
+                            } else {
+                                output
+                            }
+                        ))
+                    }
+                    _ => None,
+                })
+                .collect::<Vec<_>>()
+                .join("\n")
+        })
+}
+
+fn clip_transcript(text: &str) -> String {
+    if text.encode_utf16().count() <= 2000 {
+        return text.to_owned();
+    }
+    let chars = text.chars().collect::<Vec<_>>();
+    if chars.len() <= 2000 {
+        return text.to_owned();
+    }
+    format!(
+        "{}\n[… {} characters omitted …]\n{}",
+        chars[..1000].iter().collect::<String>(),
+        chars.len() - 2000,
+        chars[chars.len() - 1000..].iter().collect::<String>()
     )
 }
 

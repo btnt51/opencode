@@ -163,6 +163,7 @@ struct Native<'a> {
     progress: Arc<AtomicU64>,
     request: Option<reqwest::RequestBuilder>,
     websocket_request: Option<Value>,
+    compaction_tools: Value,
     messages: Vec<Value>,
     tool_completions: Vec<usize>,
     tool_activity: bool,
@@ -1090,6 +1091,7 @@ impl Driver for Native<'_> {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
             }
             if self.c.model_route.is_some() {
+                self.compaction_tools = body["tools"].clone();
                 let mut prepared = super::prepared_compaction::input(
                     &self.c,
                     &self.session,
@@ -1204,10 +1206,22 @@ impl Driver for Native<'_> {
                 };
                 if self.c.model_route.is_some() && result["completed"] == false {
                     let failure = decode_failure(
-                        &json!({"code":"PROVIDER_FAILED","error":result["error"],"kind":{"type":"terminal"}}),
+                        &json!({"code":"PROVIDER_FAILED","error":result["error"],"kind":{"type":if result["error"]["classification"] == "context-overflow" {"overflow"} else {"terminal"}}}),
                     );
+                    let content = result["content"].as_str().unwrap_or("").to_owned();
+                    let output_started = !content.is_empty() || result["toolActivity"] == true;
+                    self.tool_activity |= result["toolActivity"] == true;
+                    self.bytes += content.len();
+                    if self.bytes > 65536 {
+                        return Err("LIMIT_EXCEEDED");
+                    }
+                    if !content.is_empty() {
+                        emit(
+                            json!({"event":"text.delta","sessionID":self.session,"itemID":self.item,"step":input.step,"content":content}),
+                        );
+                    }
                     self.settle(
-                        (String::new(), Vec::new()),
+                        (content, Vec::new()),
                         &input,
                         Some("PROVIDER_FAILED"),
                         &cancel,
@@ -1218,7 +1232,7 @@ impl Driver for Native<'_> {
                     }
                     return Ok(AttemptResult::Failed {
                         failure,
-                        output_started: false,
+                        output_started,
                         tools_interrupted: false,
                     });
                 }
@@ -1245,13 +1259,21 @@ impl Driver for Native<'_> {
                             (self.messages.first_mut(), result.get("usage"))
                         {
                             assistant["usage"] = usage.clone();
+                            if self.c.model_route.is_some() {
+                                if assistant.get("model").is_none() {
+                                    assistant["model"] = result["provenance"]["model"].clone();
+                                }
+                                if assistant.get("agent").is_none() {
+                                    assistant["agent"] = result["provenance"]["agent"].clone();
+                                }
+                            }
                         }
                     }
                     return Ok(AttemptResult::Completed { needs_continuation });
                 }
                 let failure = if self.c.model_route.is_some() {
                     decode_failure(
-                        &json!({"code":"PROVIDER_FAILED","error":result["error"],"kind":{"type":"terminal"}}),
+                        &json!({"code":"PROVIDER_FAILED","error":result["error"],"kind":{"type":if result["error"]["classification"] == "context-overflow" {"overflow"} else {"terminal"}}}),
                     )
                 } else {
                     decode_failure(&result["failure"])
@@ -1395,9 +1417,22 @@ impl Driver for Native<'_> {
     fn compact(
         &mut self,
         _: session_step::Scope,
-        _: CancelSignal,
+        cancel: CancelSignal,
     ) -> CallbackFuture<'_, Result<bool>> {
-        Box::pin(async { Ok(false) })
+        Box::pin(async move {
+            if self.c.model_route.is_none() {
+                return Ok(false);
+            }
+            super::prepared_compaction::recover_overflow(
+                &self.c,
+                &self.db,
+                &self.bridge,
+                &self.session,
+                &self.compaction_tools,
+                cancel,
+            )
+            .await
+        })
     }
     fn commit(&mut self, state: State, action: Action) -> CallbackFuture<'_, Result<()>> {
         Box::pin(async move {
@@ -1560,6 +1595,7 @@ async fn execute_connected(
         progress: progress.0,
         request: None,
         websocket_request: None,
+        compaction_tools: json!([]),
         messages: Vec::new(),
         tool_completions: Vec::new(),
         tool_activity: resume && saved["logicalToolsStep"].as_u64() == Some(first),

@@ -432,6 +432,21 @@ pub(crate) fn begin_compaction(db: &Connection, session: &str, item: &str) -> Re
     ])
 }
 
+pub(crate) fn begin_auto_compaction(
+    db: &Connection,
+    session: &str,
+    operation: &str,
+) -> Result<Value> {
+    record(
+        db,
+        session,
+        operation,
+        "session.compaction.started",
+        json!({"sessionID":session,"reason":"auto"}),
+        &directory(db, session)?,
+    )
+}
+
 fn compaction_accounting(result: &Value) -> Option<Value> {
     let supplied = result.get("tokens").filter(|value| value.is_object());
     let usage = result.get("usage").filter(|value| value.is_object());
@@ -507,10 +522,33 @@ pub(crate) fn finish_compaction(
     boundary: Value,
     outcome: std::result::Result<Value, Value>,
 ) -> Result<Value> {
+    finish_compaction_operation(db, session, (item, "manual"), model, boundary, outcome)
+}
+
+pub(crate) fn finish_auto_compaction(
+    db: &Connection,
+    session: &str,
+    operation: &str,
+    model: Value,
+    boundary: Value,
+    outcome: std::result::Result<Value, Value>,
+) -> Result<Value> {
+    finish_compaction_operation(db, session, (operation, "auto"), model, boundary, outcome)
+}
+
+fn finish_compaction_operation(
+    db: &Connection,
+    session: &str,
+    operation: (&str, &str),
+    model: Value,
+    boundary: Value,
+    outcome: std::result::Result<Value, Value>,
+) -> Result<Value> {
+    let (item, reason) = operation;
     let source = directory(db, session)?;
     let (kind, data) = match outcome {
         Ok(result) => {
-            let mut data = json!({"sessionID":session,"reason":"manual","model":model,"text":result["summary"].as_str().unwrap_or(""),"boundary":boundary});
+            let mut data = json!({"sessionID":session,"reason":reason,"model":model,"text":result["summary"].as_str().unwrap_or(""),"boundary":boundary});
             if let Some(messages) = result.get("nativeMessages") {
                 data["native"] = json!({"messages":messages});
             } else if let Some(native) = result.get("native").filter(|native| native.is_object()) {
@@ -529,7 +567,10 @@ pub(crate) fn finish_compaction(
             ("session.compaction.ended", data)
         }
         Err(error) => {
-            let mut data = json!({"sessionID":session,"reason":"manual","inputID":item,"error":error,"boundary":boundary});
+            let mut data = json!({"sessionID":session,"reason":reason,"inputID":item,"error":error,"boundary":boundary});
+            if reason == "auto" {
+                data.as_object_mut().unwrap().remove("inputID");
+            }
             let recorded: Option<String> = db.query_row("SELECT event FROM inbox_events WHERE session=?1 AND kind='session.usage.recorded' AND item=?2 ORDER BY seq DESC LIMIT 1", rusqlite::params![session,item], |row| row.get(0)).optional().map_err(|_| "STORAGE_FAILED")?;
             if let Some(recorded) = recorded {
                 let recorded: Value =

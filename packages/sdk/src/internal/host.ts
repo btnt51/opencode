@@ -15,7 +15,7 @@ import { createEmbeddedRoutes } from "@opencode/server/routes"
 import type { ServerOptions } from "@opencode/server/options"
 import type { LayerNode } from "@opencode/util/effect/layer-node"
 import { Context, Effect, Layer, ManagedRuntime, Schema, Scope, Stream } from "effect"
-import { GenerationOptions } from "@opencode/ai"
+import { GenerationOptions, LLMEvent, LLMResponse } from "@opencode/ai"
 import type { GenerationOptionsFields } from "@opencode/ai"
 import { request } from "@opencode/ai/llm"
 import { Auth, LLMClient } from "@opencode/ai/route"
@@ -187,15 +187,27 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
               })
               return HttpClientResponse.fromWeb(sent, after.response)
             }).pipe(Effect.mapError((cause) => cause instanceof Error ? cause : new Error(String(cause))))
-            const result = yield* LLMClient.generate(base, { http })
+            const state = { value: LLMResponse.empty() }
+            const streamed = yield* LLMClient.stream(base, { http }).pipe(
+              Stream.runForEach((event) => Effect.sync(() => { state.value = LLMResponse.reduce(state.value, event) })),
+              Effect.match({
+                onSuccess: () => ({ completed: true as const }),
+                onFailure: (error) => ({ completed: false as const, error: { type: `provider.${error.reason._tag}`, message: error.reason.message, status: error.reason.http?.status, classification: "classification" in error.reason ? error.reason.classification : undefined } }),
+              }),
+            )
+            const content = LLMResponse.text({ events: state.value.events })
+            const toolActivity = state.value.events.some((event) => LLMEvent.is.toolInputStart(event) || LLMEvent.is.toolInputDelta(event) || LLMEvent.is.toolInputEnd(event) || LLMEvent.is.toolInputError(event) || LLMEvent.is.toolCall(event))
+            if (!streamed.completed) return { ...streamed, content, calls: [], toolActivity }
+            const result = LLMResponse.complete(state.value)
+            if (!result) return { completed: false, content, calls: [], toolActivity, error: { type: "provider.Transport", message: "Provider stream ended without a terminal event", classification: "incomplete-stream" } }
             return {
               completed: true,
               content: result.text,
               calls: result.toolCalls.filter((part) => !part.providerExecuted).map((part) => ({ id: part.id, type: "function", function: { name: part.name, arguments: JSON.stringify(part.input) } })),
               usage: result.usage,
+              provenance: { model: prepared.event.model, agent: prepared.event.agent },
             }
           })).pipe(
-            Effect.match({ onSuccess: (result) => result, onFailure: (error) => ({ completed: false, error: { type: `provider.${error.reason._tag}`, message: error.reason.message, status: error.reason.http?.status } }) }),
             Effect.provide(LLMClient.layer.pipe(Layer.provide(RequestExecutor.fetchLayer))),
             Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services),
           ),
