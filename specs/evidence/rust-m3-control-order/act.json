@@ -1,0 +1,32 @@
+{
+  "story": "4-068",
+  "task": "M3.17.r03",
+  "accepted": true,
+  "attempt": 2,
+  "platform": "Linux ARM64",
+  "candidate": "703daa00f9bb1f705c80ce6eb9047eb9cf7670d1",
+  "binary_sha256": "0a9b0c2f0bdefe11dc000822907fcdb90cf22c44ec233e59d82910763aa2dd0d",
+  "build": "specs/evidence/rust-m3-control-order/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-control-order/reference-scope.md",
+    "sha256": "a162941b990e9e2b6bd1d4d7f615f974551eb85a50449f53cad2d82f2f1634b9"
+  },
+  "review": "Independent review confirmed the priority selector integration, proof of queue-to-steer promotion before compaction, exactly-once settlement and stable reopen behavior. Review checked the final isolated fixture setup and cleanup.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-control-order/control-order-r2-public.log.gz",
+      "sha256": "8beddeee9128733309a8d40aecd852578dfba0b6b9370fe3346ef299aff643ae"
+    },
+    {
+      "path": "specs/evidence/rust-m3-control-order/overflow-r5-cargo-test.log.gz",
+      "sha256": "1a2ec43866c5a25698091bcca0fb6b569b43afead25a9592bf1242f3d6002e1a"
+    }
+  ],
+  "verification": {
+    "public_cases": 5,
+    "retained_cases": 1,
+    "rust_passed": 57,
+    "rust_ignored_public_drivers": 10
+  },
+  "scope": "Linux ARM64. Public held-provider boundaries cover prioritized steers, one queued delivery per boundary, queued compaction, cancellation, failure, delivery updates, and persistence across reopen."
+}

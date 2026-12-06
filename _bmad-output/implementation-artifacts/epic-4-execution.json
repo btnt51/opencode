@@ -865,10 +865,13 @@
       "legacy_task_id": "M3.17.r03",
       "title": "Pending control priority and delivery ordering.",
       "dependencies": "M3.17.r01–M3.17.r02",
-      "status": "in-progress",
+      "status": "accepted",
       "acceptance": "Проверять доставку реального compaction control и упорядочение с другими ожидающими элементами.",
       "attempts_used": 2,
-      "budget_id": "M3.17.r03"
+      "budget_id": "M3.17.r03",
+      "qualification": "specs/evidence/rust-m3-control-order/act.json",
+      "candidate": "703daa00f9bb1f705c80ce6eb9047eb9cf7670d1",
+      "binary_sha256": "0a9b0c2f0bdefe11dc000822907fcdb90cf22c44ec233e59d82910763aa2dd0d"
     },
     {
       "id": "4-069",
@@ -888,8 +891,10 @@
       "legacy_task_id": "M3.16.r02",
       "title": "Rejection/interruption paths have bounded terminal state.",
       "dependencies": "M3.16.r01",
-      "status": "planned",
-      "acceptance": "Различать 413 и переполнение контекста, применять политику повторов Session и подтверждать однократное терминальное завершение при отказе или прерывании."
+      "status": "in-progress",
+      "acceptance": "Различать 413 и переполнение контекста, применять политику повторов Session и подтверждать однократное терминальное завершение при отказе или прерывании.",
+      "attempts_used": 1,
+      "budget_id": "M3.16.r02"
     },
     {
       "id": "4-071",
@@ -908,7 +913,7 @@
       "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус."
     }
   ],
-  "accepted": 68,
+  "accepted": 69,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -1062,6 +1067,15 @@
         "4-052"
       ],
       "profile": "Linux ARM64 / 2.3.2 • приоритет steers, одиночная доставка queue и реально исполняемые управляющие запросы сжатия и переноса."
+    },
+    "M3.17": {
+      "status": "accepted",
+      "stories": [
+        "4-060",
+        "4-065",
+        "4-068"
+      ],
+      "profile": "Linux ARM64 / 2.3.2 • реальный перенос и сжатие, порядок ожидания и доставки, отмена и сохранность после повторного запуска."
     }
   },
   "blocking_conditions": {
