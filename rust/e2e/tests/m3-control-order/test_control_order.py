@@ -107,6 +107,7 @@ class ResponsesProvider:
 class ControlOrderTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="m3-control-order-")
+        self.addCleanup(self.cleanup_resources)
         self.root = Path(self.temp.name).resolve()
         self.a, self.b = self.root / "A", self.root / "B"
         self.a.mkdir()
@@ -117,23 +118,29 @@ class ControlOrderTests(unittest.TestCase):
         self.start_server()
         self.create_session(self.sid, self.a)
 
-    def tearDown(self):
-        self.provider.release.set()
+    def cleanup_resources(self):
+        if hasattr(self, "provider"):
+            self.provider.release.set()
         if self.server is not None:
             self.server.close()
-        self.provider.close()
-        self.temp.cleanup()
+        if hasattr(self, "provider"):
+            self.provider.close()
+        if hasattr(self, "temp"):
+            self.temp.cleanup()
 
     def start_server(self, db=None, profile=None):
         if self.server is not None:
             self.server.close()
+            self.server = None
+        profile_path = (Path(profile) if profile is not None else self.root / "profile").resolve()
+        (profile_path / "home").mkdir(parents=True, exist_ok=True)
         config = fixture.manifest(self.root / "locations.json", [
             {"directory": str(self.a), "model": "fixture-A", "modelRoute": "openai-responses", "toolPolicy": "none"},
             {"directory": str(self.b), "model": "fixture-B", "modelRoute": "openai-responses", "toolPolicy": "none"},
         ])
         self.server = fixture.LocationServer(
             self.root, self.provider, config, extra=("--model-route", "openai-responses", "--instructions", "v2", "--tui-compat", "on", "--restart-recovery", "off"),
-            directory=self.a, db=db, profile=profile,
+            directory=self.a, db=db, profile=profile_path,
         )
 
     def request(self, method, path, body=None):
