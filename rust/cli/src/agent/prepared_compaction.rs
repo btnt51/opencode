@@ -931,7 +931,11 @@ fn native_snapshot(c: &Config, db: &Connection, session: &str) -> Result<Value> 
         .sum::<f64>();
     let cost = messages
         .iter()
-        .filter_map(|message| message["cost"].as_f64())
+        .filter_map(|message| {
+            message["cost"]
+                .as_f64()
+                .or_else(|| message["usage"]["cost"].as_f64())
+        })
         .sum::<f64>();
     let mut snapshot = json!({"id":session,"projectID":placement["projectID"].as_str().unwrap_or("prj_rust"),"agent":"m2a","model":{"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}},"location":placement["location"],"time":{"created":created,"updated":updated},"cost":cost,"tokens":{"input":input,"output":output,"reasoning":reasoning,"cache":{"read":read,"write":write}}});
     if let Some(subpath) = placement.get("subpath") {

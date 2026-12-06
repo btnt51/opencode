@@ -301,6 +301,7 @@ const OpenResponsesBody = Schema.Struct({
 export type OpenResponsesBody = Schema.Schema.Type<typeof OpenResponsesBody>
 
 export const OpenResponsesUsage = Schema.Struct({
+  cost: Schema.optional(Schema.Unknown),
   input_tokens: Schema.optional(Schema.Number),
   input_tokens_details: optionalNull(
     Schema.Struct({
@@ -862,6 +863,7 @@ export const mapUsage = (usage: OpenResponsesUsage | null | undefined, providerM
     cacheWriteInputTokens: cacheWrite,
     reasoningTokens: reasoning,
     totalTokens: ProviderShared.totalTokens(usage.input_tokens, usage.output_tokens, usage.total_tokens),
+    ...(typeof usage.cost === "number" && Number.isFinite(usage.cost) && usage.cost >= 0 ? { cost: usage.cost } : {}),
     providerMetadata: { [providerMetadataKey]: usage },
   })
 }
