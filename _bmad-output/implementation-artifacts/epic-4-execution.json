@@ -904,21 +904,26 @@
       "legacy_task_id": "M3.16.r03",
       "title": "Usage/checkpoint survives rebuild.",
       "dependencies": "M3.16.r01",
-      "status": "in-progress",
+      "status": "accepted",
       "acceptance": "Подтверждать сохранение контрольной точки и отчётного расхода автоматического сжатия и продолжения после повторного открытия и аварии.",
-      "attempts_used": 1,
-      "budget_id": "M3.16.r03"
+      "attempts_used": 5,
+      "budget_id": "M3.16.r03",
+      "qualification": "specs/evidence/rust-m3-overflow-durability/act.json",
+      "candidate": "a705b698a1d464e09ecef6928259afad423e53e6",
+      "binary_sha256": "a258ea084714292fff1e19f38e02ff67e54239b49bd6ad13f484241b2d9ceba0"
     },
     {
       "id": "4-072",
       "legacy_task_id": "M3.21.r01",
       "title": "Closure: R3 corpus, Instructions/compaction/controls/jobs, profiles, regression, review and act.",
       "dependencies": "M3.01–20",
-      "status": "planned",
-      "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус."
+      "status": "in-progress",
+      "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус.",
+      "attempts_used": 1,
+      "budget_id": "M3.21.r01"
     }
   ],
-  "accepted": 70,
+  "accepted": 71,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -1081,6 +1086,15 @@
         "4-068"
       ],
       "profile": "Linux ARM64 / 2.3.2 • реальный перенос и сжатие, порядок ожидания и доставки, отмена и сохранность после повторного запуска."
+    },
+    "M3.16": {
+      "status": "accepted",
+      "stories": [
+        "4-069",
+        "4-070",
+        "4-071"
+      ],
+      "profile": "Linux ARM64 / 2.3.2 • ограниченное восстановление и отклонения, фактическое прерывание, сохранение окна и расхода после сбоя."
     }
   },
   "blocking_conditions": {

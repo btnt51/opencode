@@ -1,0 +1,62 @@
+{
+  "story": "4-071",
+  "task": "M3.16.r03",
+  "accepted": true,
+  "attempt": 5,
+  "platform": "Linux ARM64",
+  "candidate": "a705b698a1d464e09ecef6928259afad423e53e6",
+  "binary_sha256": "a258ea084714292fff1e19f38e02ff67e54239b49bd6ad13f484241b2d9ceba0",
+  "build": "specs/evidence/rust-m3-overflow-durability/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-overflow-durability/reference-scope.md",
+    "sha256": "b85ca0386bb110ce43789b29617fecabe59c4ec82da31d98eee446a73b988d5c"
+  },
+  "review": "Independent review and the final public runs confirmed observed prior, compaction and resumed reported costs, zero/missing distinction, actual preserved checkpoint and the new failed receipt. The analyst confirmed the public criterion is no additional charge; empty auxiliary usage representation does not affect qualification.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-overflow-durability/durability-r2-build.log.gz",
+      "sha256": "503cc1977d82066d06a33e9be2fc64ccb1c978e931f7709715354d120f7f3699"
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-durability/durability-r3-cargo.log.gz",
+      "sha256": "47bf40c4c7d642b48aeb39591248b68711111326f6190e3dcc24f0a34a91497c"
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-durability/durability-r3-retained.log.gz",
+      "sha256": "81723c18456f81497dcaa66af460d6e4a2d12f82aed0815db73539d4beb407af"
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-durability/durability-r5-failed-reopen.log.gz",
+      "sha256": "7d5a8b29004afef50889a3c8db5642f2fda3a214f4e5857a1a4a5d344f8f7acb"
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-durability/durability-r3-public.log.gz",
+      "sha256": "39577da12fd93c7c27bf3477644637111324cb8b4b5f86df1d6486401b5e0057",
+      "status": "partial",
+      "resolution": "The exact final product passed DU-R04 crash recovery and exact cumulative accounting. Other cases hit public fixture assertions clarified on r4/r5."
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-durability/durability-r4-affected.log.gz",
+      "sha256": "95096145f3046db77a20fcb1399cd85966dda5f22f856a619c24c5ee76040a18",
+      "status": "partial",
+      "resolution": "DU-R01/02 actual provider costs and DU-R03 double reopen with zero versus absent charge passed. DU-R05 was rerun on the same product after the test recognized the new failed receipt."
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-durability/durability-r2-ai-providers.log.gz",
+      "sha256": "6f172cf0dac2302fca4acc335ae80d289489ff6748882d072ac44c9adbe22b80"
+    }
+  ],
+  "verification": {
+    "public_methods": 4,
+    "public_requirements": 5,
+    "retained_cases": 5,
+    "rust_passed": 57,
+    "rust_ignored_public_drivers": 10,
+    "ai_provider_cases": 170,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets": "PASS",
+    "focused_ai_sdk_and_bridge_typecheck": "PASS"
+  },
+  "scope": "Linux ARM64. Genuine automatic compaction contributed 0.0125 after a prior primary 0.001 and the resumed primary 0.002, totaling 0.0155. Explicit zero and an unreported charge were distinguished on two reopens. A real killed process recovered after compaction with its checkpoint and a distinct completed primary receipt. A settled failed automatic replacement left the earlier checkpoint and totals usable across reopen without inventing a charge."
+}

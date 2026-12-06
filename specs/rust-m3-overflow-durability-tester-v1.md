@@ -1,4 +1,4 @@
-# 4-071 / M3.16.r03 — public tester brief v1.0
+# 4-071 / M3.16.r03 — public tester brief v1.1
 
 Return a plan before edits. Own `rust/e2e/tests/m3-overflow-durability/` in `rust/target/continuation-worktree`, including genuine plugin fixtures. Existing public durability fixtures may be reused. Use real production processes, isolated persistent profiles and loopback providers. Read only through public APIs and existing public test fixtures.
 
@@ -16,5 +16,7 @@ For DU-R01/02 the compaction report may use this example.
 ```
 
 Expect `{"input":28,"output":5,"reasoning":3,"cache":{"read":10,"write":2}}`. Give the resumed primary a distinct report, for example input 20, output 6, cached 4, reasoning 2 and cost 0.002. Its contribution is input 16, output 4, reasoning 2 and cache read 4. With xAI a checkpoint-only replacement is valid. Identify resumed requests by order, operation and the actual replacement.
+
+For DU-R01/02 the prior primary reports cost 0.001, the compaction 0.0125, and the resumed primary 0.002. Verify the three observable receipts and a genuine hook total of 0.0155 with numerical tolerance. Observe stability through repeated reads and reopening. Explicit zero contributes zero. A missing cost must not create a charge.
 
 Run `python3 -m unittest discover -s e2e/tests/m3-overflow-durability -p 'test_*.py' -v` from nested `rust/` with the frozen Rust, Bun and bridge environment. Startup ≤30s, individual operation ≤20s, cleanup ≤10s, multi-reopen case ≤180s. Release holds during cleanup and await owned process exit before reopen.

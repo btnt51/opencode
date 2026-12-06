@@ -1,4 +1,4 @@
-# 4-071 / M3.16.r03 — implementation brief v1.0
+# 4-071 / M3.16.r03 — implementation brief v1.1
 
 4-053, 4-055, 4-059 and 4-069 are accepted. Product edits belong in `rust/target/continuation-worktree` and require a demonstrated gap. The coordinator owns the attempt budget.
 
@@ -11,5 +11,7 @@
 Pinned 2.3.2 `SessionUsage` normalizes provider-reported input, output, reasoning and cache categories and retains reported cost. Compaction records usage before terminal publication. 4-059 observes manual totals and reopen idempotence. 4-055 observes window persistence. 4-053 observes durable primary usage across recovery. 4-069 observes actual automatic compaction and resumed execution. The combined automatic compaction and recovered primary receipt requires an executed Rust case. Existing Original source and observations establish the reference with no additional Original run required.
 
 Current Rust overflow completion uses the existing operation usage recorder and shared terminal finalizer. Successful replacement and instruction epoch projection are transactional. Recovery persists logical rebuild state. Reuse these facilities and preserve the public API. If runtime demonstrates a defect, allowed paths include `rust/cli/src/{session_control.rs,session_storage.rs}`, directly affected `rust/cli/src/agent/{prepared_compaction.rs,logical.rs,execution.rs,projection.rs}`, and existing bridge usage propagation. Keep internal usage events out of public logs.
+
+DU-R01/02 runtime confirmed the supported primary Responses path loses reported cost before native accounting. The prior primary reported 0.001 and the resumed primary 0.002, while the observed Session cost included only the compaction charge of 0.0125. Allow narrow changes in `packages/ai/src/schema/events.ts` and `packages/ai/src/protocols/open-responses.ts`, plus an existing bridge or accounting boundary only if needed. Carry finite nonnegative normalized cost through the existing usage receipt, including explicit zero. Missing or invalid cost remains absent. Keep existing token normalization, compaction billing and idempotence. The expected total is 0.0155. Broader provider billing migration and pricing changes are outside this result.
 
 Check dedicated durable-overflow E2E and affected 4-053, 4-055, 4-059, 4-069 and 4-070 cases. Use affected package checks. The final canonical root check runs at epic closure. Arbitrary pre-completion crash points, exactly-once provider execution, provider-side reconciliation, the full interruption matrix, automatic thresholds and cluster ownership are outside this result.
