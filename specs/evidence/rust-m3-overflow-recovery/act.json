@@ -1,0 +1,54 @@
+{
+  "story": "4-069",
+  "task": "M3.16.r01",
+  "accepted": true,
+  "attempt": 8,
+  "platform": "Linux ARM64",
+  "candidate": "b33561c1c65e6e57310cbcb3ce13b0af37dfec91",
+  "binary_sha256": "0a9b0c2f0bdefe11dc000822907fcdb90cf22c44ec233e59d82910763aa2dd0d",
+  "build": "specs/evidence/rust-m3-overflow-recovery/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-overflow-recovery/reference-scope.md",
+    "sha256": "3ebda21e8574951c6d7fab68a81f2582582929cfe65bad13d857c56db93805eb"
+  },
+  "review": "Independent review confirmed production retry and visibility boundaries, followed the public fixture corrections through final review, and signed off on a unique newly completed answer in the positive case. The product binary and bridge were identical across all public runs.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-overflow-recovery/overflow-r5-build.log.gz",
+      "sha256": "ed74ab79fd79d42c28411152eb34521bbcd43b87bc6ab0439db610e8e068cc6a"
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-recovery/overflow-r5-cargo-test.log.gz",
+      "sha256": "1a2ec43866c5a25698091bcca0fb6b569b43afead25a9592bf1242f3d6002e1a"
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-recovery/overflow-r6-retained.log.gz",
+      "sha256": "d572ad93adb57ff5d459585e2ecc1c305431a8611735108629ca7f4895c8194a"
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-recovery/overflow-r7-affected.log.gz",
+      "sha256": "5abfb898287fa5af3be8872c7c0d475a6b8601341cae937717dabdcd904dcf65"
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-recovery/overflow-r8-positive.log.gz",
+      "sha256": "4dff65d3f79bc6323993057cf5a2e4b06c957c6bd86b317078a3dfb5b274e7c2"
+    },
+    {
+      "path": "specs/evidence/rust-m3-overflow-recovery/overflow-r6-public.log.gz",
+      "sha256": "822e588ee590de691050002079082ba00e4794dcc8a2538c0e71d8017416c712",
+      "status": "partial",
+      "resolution": "The xAI second-overflow oracle had counted only primaries retaining the original prompt text. Both second-overflow paths passed in r7 after using request order and the actual checkpoint. The final positive test in r8 required a new completed answer after the admitted item on both routes. Four unchanged public tests passed in this r6 suite."
+    }
+  ],
+  "verification": {
+    "public_methods": 6,
+    "retained_cases": 6,
+    "rust_passed": 57,
+    "rust_ignored_public_drivers": 10,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets": "PASS",
+    "focused_sdk_and_bridge_typecheck": "PASS"
+  },
+  "scope": "Linux ARM64 automatic recovery for OpenAI trigger and xAI endpoint. Logical recovery is separate from physical compaction retries and from WebSocket checkpoint rejection retry. Partially visible output, prior usable checkpoint, same-provider measurements and terminal second overflow were validated through public interfaces. Detailed rejection and interruption accounting, plus rebuild durability, remain 4-070 and 4-071."
+}

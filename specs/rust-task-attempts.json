@@ -21829,10 +21829,10 @@
     "M3.16.r01": {
       "budget_id": "M3.16.r01",
       "limit": 14,
-      "attempts_used": 2,
-      "active_attempt": 2,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Перенести ограниченное восстановление и фактическое укорочение контекста при переполнении по OpenCode 2.3.2. M3.06–09 и M3.15 приняты.",
       "attempts": [
         {
@@ -21845,9 +21845,66 @@
         },
         {
           "number": 2,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-12-06T16:19:18.190618+00:00",
-          "scope": "Коррекция того же результата после предыдущей проверки."
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:20:47.664449+00:00",
+          "reason": "Warmed release check failed E0425 on a remaining draft argument after bundling overflow history. E0609 was corrected. Format passed and the missing history.draft reference was fixed while checking. Verify current candidate in the next cycle."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T16:20:47.664449+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:27:39.553456+00:00",
+          "reason": "Rust format/check/strict Clippy and focused SDK/bridge typechecks passed. Independent review blocked acceptance because prepared streaming failures discard visible partial output; overflow sizing drops tools and ignores measurement provenance. Public fixture oracles also confused second primary overflow with a new compaction failure and assumed a prior checkpoint without creating one. Analyst confirmed targeted v1.1 corrections."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T16:27:39.553456+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:31:47.782588+00:00",
+          "reason": "Focused SDK typecheck failed TS2339 because the outer Effect.match failure callback became never after stream errors moved into the collector. Keep the inner typed failure shape and remove the obsolete outer match. Bridge and Rust checks were not started."
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T16:31:47.782588+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:41:21.029282+00:00",
+          "reason": "Итоговая независимая проверка подтвердила правки продукта и выявила два дефекта публичного теста. Контрольная точка читалась как wire-элемент вместо canonical part, повторный запуск с тем же openai route не менял поставщика для проверки измерения. Только тестовая коррекция."
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T16:41:21.029282+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:46:35.068384+00:00",
+          "reason": "Публичный прогон: пять методов полностью прошли, шесть проверок включали отдельный провал xAI в ветке повторного переполнения. Проверка считала только запросы с дословным маркером User, хотя xAI endpoint возвращает заменяющее окно с checkpoint без исходного текста. Нужна сверка аналитиком и тест запроса после checkpoint."
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T16:46:35.068384+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:49:07.900741+00:00",
+          "reason": "Ревью подтвердило xAI проверку второго переполнения, но выявило ложноположительный критерий успешного восстановления: поиск общего текста ответа в истории мог засчитать ответ из подготовки. Исправление ограничено уникальным ответом восстановленного запроса и публичным terminal completed."
+        },
+        {
+          "number": 8,
+          "status": "accepted",
+          "started_at": "2026-12-06T16:49:07.900741+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:51:11.882706+00:00",
+          "check_result": "PASS",
+          "outcome": "Два маршрута, ограниченные физические запросы, последнее usable окно, частичный ответ и второй отказ на исходном шаге. Шесть публичных и шесть регрессионных проверок, Cargo 57 PASS.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-overflow-recovery/act.json",
+              "sha256": "73ade17e1467b0751fde528defa05f7263d9fb0c06e05a86e56fa51c5c60c971"
+            }
+          ]
         }
       ],
       "reset": {
@@ -21861,8 +21918,8 @@
     "M3.17.r03": {
       "budget_id": "M3.17.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
+      "attempts_used": 2,
+      "active_attempt": 2,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "Проверить фактическую доставку ожидающих compaction, move, steer и queue после приёмки обеих операций.",
@@ -21870,8 +21927,16 @@
         {
           "number": 1,
           "started_at": "2026-12-06T16:19:42.025582+00:00",
+          "status": "unsuccessful",
+          "scope": "Проверить фактическую доставку ожидающих compaction, move, steer и queue после приёмки обеих операций.",
+          "ended_at": "2026-12-06T16:40:38.542650+00:00",
+          "reason": "Независимая проверка выявила два дефекта публичного доказательства OR-D04. Явный resume может допустимо запустить обычный запрос, а критерий обновления queue→steer не доказывал порядок доставки относительно сжатия. Коррекция ограничена тестом."
+        },
+        {
+          "number": 2,
           "status": "in_progress",
-          "scope": "Проверить фактическую доставку ожидающих compaction, move, steer и queue после приёмки обеих операций."
+          "started_at": "2026-12-06T16:40:38.542650+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки."
         }
       ],
       "reset": {
@@ -21883,5 +21948,5 @@
       }
     }
   },
-  "updated_at": "2026-12-06T16:19:42.025582+00:00"
+  "updated_at": "2026-12-06T16:51:11.882706+00:00"
 }
