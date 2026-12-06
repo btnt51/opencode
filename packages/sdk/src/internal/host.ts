@@ -81,7 +81,7 @@ const prepareNativeModel = (input: PreparedModelInput) => Effect.gen(function* (
   const changed = yield* hooks.trigger("session", "model.request", { sessionID: input.event.sessionID, agent: input.event.agent, model: input.event.model, kind: input.kind, baseURL: input.baseURL, headers: { ...input.headers } })
   return {
     ...(input.kind === "compaction" && shaped.result ? { result: { ...shaped.result, native: shaped.result.native ?? shaped.result.providerState } } : {}),
-    event: { ...shaped, tools, messages: shaped.messages.map((message) => { const copy = { ...message }; Reflect.deleteProperty(copy, "metadata"); return copy }) },
+    event: { ...shaped, tools, messages: shaped.messages.map((message) => { const copy: typeof message & { metadata?: unknown } = { ...message }; delete copy.metadata; return copy }) },
     baseURL: changed.baseURL ?? input.baseURL,
     headers: changed.headers,
   }
