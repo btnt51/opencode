@@ -21709,17 +21709,50 @@
     "M3.14.r01": {
       "budget_id": "M3.14.r01",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Проверить обновление базовых инструкций после успешного нативного сжатия по 2.3.2 и отличить от отказа. Зависимости M3.12 и M3.15 приняты.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-06T15:44:51.847694+00:00",
-          "status": "in_progress",
-          "scope": "Проверить обновление базовых инструкций после успешного нативного сжатия по 2.3.2 и отличить от отказа. Зависимости M3.12 и M3.15 приняты."
+          "status": "unsuccessful",
+          "scope": "Проверить обновление базовых инструкций после успешного нативного сжатия по 2.3.2 и отличить от отказа. Зависимости M3.12 и M3.15 приняты.",
+          "ended_at": "2026-12-06T15:53:25.924344+00:00",
+          "reason": "Cargo release workspace check, format and strict Clippy passed. Independent review approved production but found the E2E setup omitted required logical accounting and the test did not explicitly assert A with chronological B in the prepared compaction request. Correct only the owned public fixture while the unchanged product build finishes."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T15:53:25.924344+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T15:57:48.501034+00:00",
+          "reason": "Strict Clippy, release build and Rust workspace tests passed. All four new E2E cases stopped during standalone fixture startup before a ready frame; its serve argv differs from the accepted explicit Responses public harness. The instruction-state regression additionally requires its existing artifact directory and receipt tool env. Reuse the accepted harness without changing product code."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T15:57:48.501034+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:02:22.883671+00:00",
+          "reason": "Real provider 503, unavailable, restart and Session isolation passed. The primary/compaction structural baseline and change assertions passed before an extra test compared unrelated JSON-property offsets. Suffix revert attempted the experimental HTTP route, which does not forward the existing revert input fields. Analyst kept IE-R01–05 and specified the accepted JSONL agent revert path using the same profile after HTTP process exit."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-06T16:02:22.883671+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:06:17.638252+00:00",
+          "check_result": "PASS",
+          "outcome": "Четыре публичных сценария и восемь проверок совместимости прошли. Успешное сжатие обновляет базу инструкций. Отказ, перезапуск и откат только беседы сохраняют корректную базу и более поздние изменения.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-compaction-epoch/act.json",
+              "sha256": "963a19a29533358f33c14cd8a10f60707bd49d098763c18203f931a6d573f106"
+            }
+          ]
         }
       ],
       "reset": {
@@ -21729,7 +21762,39 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.17.r02": {
+      "budget_id": "M3.17.r02",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": 2,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Проверить приём, конфликт, отмену и фактическое завершение ручного сжатия. M3.15 принята.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-06T15:45:50.860059+00:00",
+          "status": "unsuccessful",
+          "scope": "Проверить приём, конфликт, отмену и фактическое завершение ручного сжатия. M3.15 принята.",
+          "ended_at": "2026-12-06T16:04:53.068153+00:00",
+          "reason": "Release check, format and strict Clippy passed. Independent review found no production blocker. Test corrections must observe active state after DELETE before interrupting, count both terminal event types, and perform cancelled-ID re-admission after real reopen."
+        },
+        {
+          "number": 2,
+          "status": "in_progress",
+          "started_at": "2026-12-06T16:04:53.068153+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-06T15:45:50.860059+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-06T15:44:51.847694+00:00"
+  "updated_at": "2026-12-06T16:06:17.638252+00:00"
 }

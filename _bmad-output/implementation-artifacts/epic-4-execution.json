@@ -810,21 +810,26 @@
       "legacy_task_id": "M3.14.r01",
       "title": "Completed compaction moves instruction epoch.",
       "dependencies": "M3.12,M3.15",
-      "status": "in-progress",
+      "status": "accepted",
       "acceptance": "В переходе epoch учитывать успешную публикацию checkpoint сжатия в Session.",
-      "attempts_used": 1,
-      "budget_id": "M3.14.r01"
+      "attempts_used": 4,
+      "budget_id": "M3.14.r01",
+      "qualification": "specs/evidence/rust-m3-compaction-epoch/act.json",
+      "candidate": "34e50c1eb4b48597427907a034cbaf066946d460",
+      "binary_sha256": "06988efa39d7c3d3ed92c265a78a040e2918910ee9321fd047120aec7e036622"
     },
     {
       "id": "4-065",
       "legacy_task_id": "M3.17.r02",
       "title": "Compaction control conflict/cancel/result.",
       "dependencies": "M3.15",
-      "status": "planned",
+      "status": "in-progress",
       "depends_on_followup": [
         "M3.04.control-admission"
       ],
-      "acceptance": "Проверять pending, конфликт, отмену и фактический терминальный результат control через службу сжатия; отдельно от одного admission."
+      "acceptance": "Проверять pending, конфликт, отмену и фактический терминальный результат control через службу сжатия; отдельно от одного admission.",
+      "attempts_used": 2,
+      "budget_id": "M3.17.r02"
     },
     {
       "id": "4-066",
@@ -890,7 +895,7 @@
       "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус."
     }
   ],
-  "accepted": 64,
+  "accepted": 65,
   "parents": {
     "M3.01": {
       "status": "accepted",
