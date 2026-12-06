@@ -1,0 +1,43 @@
+{
+  "story": "4-047",
+  "task": "M3.15.r02",
+  "accepted": true,
+  "attempt": 7,
+  "platform": "Linux ARM64",
+  "candidate": "8db34b195d729d92e0ce593934a4c0cea1c48db0",
+  "binary_sha256": "651846d97c84c689f0aad19bf1bac8124e41198203c1c00f5a8a8a8457ce6e87",
+  "build": "specs/evidence/rust-m3-prepared-compaction/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-route-compaction/reference.json",
+    "sha256": "ea3340abe9b622832385cdc43a859dce6eb2c93784a389f12e44f0c82c44bc05"
+  },
+  "review": "PQ-R01–05, v1.0–1.5: проверены реальные primary, control, обе ветви сжатия, перенаправление HTTP, unchanged plugin, schema инструментов, native Session context и ошибки. После тестовых поправок ревью принято. При управляемом разрыве HTTP в shutdown фикстура провайдера записала ConnectionResetError; waiter и процессы завершились в пределах проверки.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-prepared-compaction/prepared-r6-cargo.log.gz",
+      "sha256": "9d77b113a8ae732a485bdfcc07f90f35eda2261e9fec3d3f0ec98e9c71c3204d"
+    },
+    {
+      "path": "specs/evidence/rust-m3-prepared-compaction/prepared-r7-public.log.gz",
+      "sha256": "261d7ab473c765b3869cd3b8079e419b535cd6bd901440dbf608787e438ce3d4"
+    },
+    {
+      "path": "specs/evidence/rust-m3-prepared-compaction/prepared-r7-retained.log.gz",
+      "sha256": "4866aa01a004fca3c99dfe4ae21b9defd5dedbd72e438c867a5b562069422902"
+    },
+    {
+      "path": "specs/evidence/rust-m3-prepared-compaction/prepared-r6-bridge-typecheck.log.gz",
+      "sha256": "da6bd10b608a77b6e1a2f6682c67691f4d4a3dbf0670ec1f7a0a98d9f3ae7c9f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-prepared-compaction/observations.jsonl.gz",
+      "sha256": "b90bd954f42afc873d6236bec01569fd6cba50cdb4e603f2388f2f756b30f0b0"
+    },
+    {
+      "path": "specs/evidence/rust-m3-prepared-compaction/sdk-typecheck.log.gz",
+      "sha256": "83e9033370e85cd7886d5beed053e7fb710218f33a0684ac7d387a64fab8210f"
+    }
+  ],
+  "test_revision": "c6af6f66f0663aa6c03faebf6f5b912312b65513",
+  "scope": "Explicit HTTP model-route profiles; opaque root Session reads and immutable request-scoped SDK view. Durable window/restart and fork provenance are not asserted by this act."
+}
