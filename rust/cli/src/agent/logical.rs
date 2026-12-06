@@ -150,6 +150,7 @@ impl ModelHost {
 struct Native<'a> {
     mcp: &'a mut Option<super::mcp::Connection>,
     mcp_available: bool,
+    execute_available: bool,
     c: Arc<Config>,
     db: Arc<Mutex<Connection>>,
     bridge: Arc<tokio::sync::Mutex<Bridge>>,
@@ -565,6 +566,7 @@ impl Native<'_> {
         self.messages.push(assistant);
         for call in &calls {
             let name = match self.c.tool_policy.as_str() {
+                _ if self.mcp.is_some() && call["function"]["name"] == "execute" => "execute",
                 _ if self.mcp.is_some() && call["function"]["name"] == "echo_echo" => "echo_echo",
                 "write" => call["function"]["name"]
                     .as_str()
@@ -584,7 +586,8 @@ impl Native<'_> {
                 return Err("PROVIDER_PROTOCOL");
             }
             let available = match name {
-                "echo_echo" => self.mcp_available,
+                "execute" => self.execute_available,
+                "echo_echo" => self.mcp_available && !self.execute_available,
                 "question" => self.question_available,
                 "glob" => self.glob_available,
                 "grep" => self.grep_available,
@@ -605,6 +608,35 @@ impl Native<'_> {
                 source: json!({"type":"tool","messageID":input.assistant_id,"id":call["id"]}),
                 cancel: cancel.clone(),
             };
+            if name == "execute" {
+                let args = call["function"]["arguments"]
+                    .as_str()
+                    .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
+                    .unwrap_or(Value::Null);
+                let result = super::codemode::execute(
+                    &self.c,
+                    &args,
+                    self.mcp.as_mut().ok_or("TOOL_UNAVAILABLE")?,
+                    &gate,
+                    cancel,
+                )
+                .await;
+                if let Err(code) = result.as_ref() {
+                    if self.permission_failure(code, name, &args, call, input, None)? {
+                        continue;
+                    }
+                    if *code == "INTERRUPTED" {
+                        return Err("INTERRUPTED");
+                    }
+                }
+                let (content, is_error) = match result {
+                    Ok(content) => (content, false),
+                    Err(code) => (self.model_error("tool.execution", code.to_owned()), true),
+                };
+                self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"isError":is_error}));
+                self.tool_completions.push(self.messages.len() - 1);
+                continue;
+            }
             if name == "echo_echo" {
                 let args = call["function"]["arguments"]
                     .as_str()
@@ -971,14 +1003,36 @@ impl Driver for Native<'_> {
                     "echo_echo",
                     "*",
                 )?;
+            self.execute_available = self.mcp_available
+                && self.mcp.as_ref().is_some_and(|mcp| mcp.codemode)
+                && super::permission::available_resource(
+                    &self.c,
+                    &self.db.lock().unwrap(),
+                    &self.session,
+                    "execute",
+                    "*",
+                )?;
             if self.mcp_available {
-                if let Some(instructions) =
-                    self.mcp.as_ref().and_then(|mcp| mcp.instructions.as_ref())
-                {
-                    let rendered = format!("<mcp_instructions>\n  <server name=\"echo\">\n{}\n  </server>\n</mcp_instructions>", instructions.strip_suffix('\n').unwrap_or(instructions).split('\n').map(|line| format!("    {line}")).collect::<Vec<_>>().join("\n"));
+                let connection = self.mcp.as_ref().unwrap();
+                let advice = if self.execute_available {
+                    "Use tools from this server through `execute` under `tools[\"echo\"]`.\n"
+                } else {
+                    ""
+                };
+                if connection.instructions.is_some() || self.execute_available {
+                    let instructions = connection.instructions.as_deref().unwrap_or("");
+                    let rendered = format!("<mcp_instructions>\n  <server name=\"echo\">\n{}\n  </server>\n</mcp_instructions>", format!("{advice}{}", instructions.strip_suffix('\n').unwrap_or(instructions)).split('\n').map(|line| format!("    {line}")).collect::<Vec<_>>().join("\n"));
                     messages.insert(
                         0,
                         super::Json::from_value(&json!({"role":"system","content":rendered})),
+                    );
+                }
+                if self.execute_available {
+                    messages.insert(
+                        0,
+                        super::Json::from_value(
+                            &json!({"role":"system","content":connection.catalog()}),
+                        ),
                     );
                 }
             }
@@ -1002,10 +1056,27 @@ impl Driver for Native<'_> {
             };
             let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools().into_iter().filter(|tool| if tool["function"]["name"] == "glob" { self.glob_available } else { self.grep_available }).collect::<Vec<_>>(), "write" => super::write::tools(), "patch" => vec![super::patch::tool()], "question" if self.question_available => vec![super::form::tool()], "question" => Vec::new(), "shell" if self.shell_available => vec![super::shell::tool()], "shell" => Vec::new(), "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
             if self.mcp_available && !final_allowance && self.c.tool_policy != "none" {
+                body["tools"].as_array_mut().ok_or("MCP_PROTOCOL")?.push(
+                    if self.execute_available {
+                        super::codemode::tool()
+                    } else {
+                        self.mcp.as_ref().unwrap().tool.clone()
+                    },
+                );
+            }
+            if self.mcp.as_ref().is_some_and(|mcp| mcp.codemode)
+                && !super::permission::available_resource(
+                    &self.c,
+                    &self.db.lock().unwrap(),
+                    &self.session,
+                    "echo",
+                    "*",
+                )?
+            {
                 body["tools"]
                     .as_array_mut()
-                    .ok_or("MCP_PROTOCOL")?
-                    .push(self.mcp.as_ref().unwrap().tool.clone());
+                    .ok_or("PROVIDER_PROTOCOL")?
+                    .retain(|tool| tool["function"]["name"] != "echo");
             }
             if let Some((prompt, completion)) = self.c.price_cap {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
@@ -1415,6 +1486,7 @@ async fn execute_connected(
     let mut native = Native {
         mcp,
         mcp_available: false,
+        execute_available: false,
         c: c.clone(),
         db: db.clone(),
         bridge,

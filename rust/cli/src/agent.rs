@@ -1307,6 +1307,7 @@ async fn run(
     // Release the pinned startup borrow before sharing the owned host.
     run_ready(c, db, bridge, input, early, transport).await
 }
+mod codemode;
 mod execution;
 mod form;
 mod formatter;

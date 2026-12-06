@@ -11,6 +11,8 @@ pub(super) struct Connection {
     version: String,
     execution: Duration,
     pub tool: Value,
+    pub codemode: bool,
+    pub title: Option<String>,
     pub instructions: Option<String>,
 }
 impl Connection {
@@ -20,7 +22,7 @@ impl Connection {
         let server = &profile["mcp"]["servers"]["echo"];
         if server["type"] != "remote"
             || server["oauth"] != false
-            || server["codemode"] != false
+            || !server["codemode"].is_boolean()
             || server["protocol"] != "legacy"
             || server["enabled"] == false
             || server["disabled"] == true
@@ -58,11 +60,14 @@ impl Connection {
             version: "2025-03-26".into(),
             execution: timeout("execution"),
             tool: Value::Null,
+            codemode: server["codemode"] == true,
+            title: None,
             instructions: None,
         };
         let result = async {
             let init = connection.rpc(1, "initialize", json!({"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"opencode-rust","version":"0.1.0"}}), timeout("startup")).await?;
             connection.version = init["protocolVersion"].as_str().ok_or("MCP_PROTOCOL")?.to_owned();
+            connection.title = init["serverInfo"]["title"].as_str().map(str::to_owned);
             connection.instructions = init["instructions"].as_str().filter(|s| !s.is_empty()).map(str::to_owned);
             connection.post(json!({"jsonrpc":"2.0","method":"notifications/initialized"}), timeout("startup")).await?;
             let catalog = connection.rpc(2, "tools/list", json!({}), timeout("catalog")).await?;
@@ -76,6 +81,13 @@ impl Connection {
             return None;
         }
         Some(connection)
+    }
+    pub fn catalog(&self) -> String {
+        let field = self.tool["function"]["parameters"]["properties"]["message"]["description"]
+            .as_str()
+            .unwrap_or("");
+        let description = self.tool["function"]["description"].as_str().unwrap_or("");
+        format!("# Code Mode\n\nThe tools listed below cannot be called directly: they only work as JavaScript inside the `execute` tool. Every other tool you have is a normal tool call: call it directly, never inside `execute`.\n\nThe catalog is complete. Do not guess tool names.\n\n## Code Mode tools (call only inside `execute`)\n\n- echo (1 tool)\n  - tools.echo.echo({{\n  /** {field} */\n  message: string,\n}}): Promise<unknown> // {description}")
     }
     async fn post(&mut self, body: Value, timeout: Duration) -> Result<Option<Value>> {
         let request = self
