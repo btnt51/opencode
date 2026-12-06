@@ -245,13 +245,18 @@ class CompactionAccountingTests(unittest.TestCase):
         history_before_repeat = self.server.history(sid)
         conversation_before_repeat = [message for message in history_before_repeat if message.get("role") in ("user", "assistant")]
         checkpoint_before_repeat = [message for message in history_before_repeat if message.get("type") == "compaction" and message.get("status") == "completed"]
+        failed_before_repeat = [message for message in history_before_repeat if message.get("type") == "compaction" and message.get("status") == "failed"]
         ended_before_repeat = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.ended"][-1]
         calls_before_repeat = len(self.provider.requests)
         repeated_item = self.compact(sid)
         repeated = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.failed"]
         self.assertTrue(any(event.get("data", {}).get("inputID") == repeated_item and event.get("data", {}).get("error", {}).get("type") == "compaction.unavailable" for event in repeated))
         self.assertEqual(len(self.provider.requests), calls_before_repeat)
-        self.assertEqual(self.server.history(sid), history_before_repeat)
+        history_after_repeat = self.server.history(sid)
+        self.assertEqual([message for message in history_after_repeat if message.get("role") in ("user", "assistant")], conversation_before_repeat)
+        self.assertEqual([message for message in history_after_repeat if message.get("type") == "compaction" and message.get("status") == "completed"], checkpoint_before_repeat)
+        failed_after_repeat = [message for message in history_after_repeat if message.get("type") == "compaction" and message.get("status") == "failed"]
+        self.assertEqual(len(failed_after_repeat), len(failed_before_repeat) + 1)
         self.server.close()
         self.server = None
         (self.root / "location" / "AGENTS.md").write_text("ACCOUNTING_INSTRUCTIONS_ONLY_CHANGE")
@@ -264,6 +269,7 @@ class CompactionAccountingTests(unittest.TestCase):
         history_after_instruction_retry = self.server.history(sid)
         self.assertEqual([message for message in history_after_instruction_retry if message.get("role") in ("user", "assistant")], conversation_before_repeat)
         self.assertEqual([message for message in history_after_instruction_retry if message.get("type") == "compaction" and message.get("status") == "completed"], checkpoint_before_repeat)
+        self.assertEqual(len([message for message in history_after_instruction_retry if message.get("type") == "compaction" and message.get("status") == "failed"]), len(failed_after_repeat) + 1)
         ended_after_instruction_retry = [event for event in self.server.events(sid) if event.get("type") == "session.compaction.ended"][-1]
         self.assertEqual({key: ended_after_instruction_retry.get("data", {}).get(key) for key in ("tokens", "cost")}, {key: ended_before_repeat.get("data", {}).get(key) for key in ("tokens", "cost")})
 
