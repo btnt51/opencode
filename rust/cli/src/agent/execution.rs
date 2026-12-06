@@ -356,7 +356,7 @@ impl Adapter {
                     }
                 };
                 if let Some(item) = selected {
-                    let (input, original, boundary) = {
+                    let (input, original, boundary, available) = {
                         let db = self.db.lock().unwrap();
                         if let Some(profile) = &c.instructions {
                             instructions::observe(
@@ -392,7 +392,13 @@ impl Adapter {
                             &json!(tools),
                             "compaction",
                         )?;
-                        (input, original, boundary)
+                        let available = session_storage::compaction_available(
+                            &db,
+                            s,
+                            &json!({"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}}),
+                            &original,
+                        )?;
+                        (input, original, boundary, available)
                     };
                     let item_id = item["itemID"].as_str().ok_or("STORAGE_FAILED")?;
                     {
@@ -407,27 +413,39 @@ impl Adapter {
                             emit(event);
                         }
                     }
-                    let outcome = super::prepared_compaction::compact(
-                        &c,
-                        &self.db,
-                        &self.bridge,
-                        s,
-                        input,
-                        request.cancel.clone(),
-                    )
-                    .await
-                    .map_err(|error| {
-                        let mut value = json!({"type":error.r#type,"message":error.message});
-                        if let Some(status) = error.status {
-                            value["status"] = json!(status);
-                        }
-                        value
-                    });
+                    let outcome = if !available {
+                        Err(
+                            json!({"type":"compaction.unavailable","message":"Nothing to compact yet"}),
+                        )
+                    } else {
+                        super::prepared_compaction::compact(
+                            &c,
+                            &self.db,
+                            &self.bridge,
+                            s,
+                            input,
+                            request.cancel.clone(),
+                        )
+                        .await
+                        .map_err(|error| {
+                            let mut value = json!({"type":error.r#type,"message":error.message});
+                            if let Some(status) = error.status {
+                                value["status"] = json!(status);
+                            }
+                            value
+                        })
+                    };
+                    if let Ok(result) = &outcome {
+                        let db = self.db.lock().unwrap();
+                        session_storage::control::record_compaction_usage(&db, s, item_id, result)?;
+                    }
                     let outcome = if request.cancel.is_cancelled() {
                         Err(json!({"type":"aborted","message":"Compaction interrupted"}))
                     } else {
                         outcome.and_then(|mut result| {
+                        if result["mechanism"] != "hook" {
                         result["nativeMessages"] = super::prepared_compaction::native_window(&original,&result).map_err(|message| json!({"type":"provider.invalid-output","message":message}))?;
+                        }
                         Ok(result)
                     })
                     };

@@ -429,6 +429,74 @@ pub(crate) fn begin_compaction(db: &Connection, session: &str, item: &str) -> Re
     ])
 }
 
+fn compaction_accounting(result: &Value) -> Option<Value> {
+    let supplied = result.get("tokens").filter(|value| value.is_object());
+    let usage = result.get("usage").filter(|value| value.is_object());
+    if supplied.is_none() && usage.is_none() {
+        return None;
+    }
+    let safe = |value: &Value| {
+        value
+            .as_f64()
+            .filter(|value| value.is_finite() && *value >= 0.0)
+            .unwrap_or(0.0)
+    };
+    let usage = usage.unwrap_or(&Value::Null);
+    let read = supplied.map_or_else(
+        || safe(&usage["cacheReadInputTokens"]),
+        |tokens| safe(&tokens["cache"]["read"]),
+    );
+    let write = supplied.map_or_else(
+        || safe(&usage["cacheWriteInputTokens"]),
+        |tokens| safe(&tokens["cache"]["write"]),
+    );
+    let reasoning = supplied.map_or_else(
+        || safe(&usage["reasoningTokens"]),
+        |tokens| safe(&tokens["reasoning"]),
+    );
+    let input = supplied.map_or_else(
+        || {
+            usage.get("nonCachedInputTokens").map_or_else(
+                || (safe(&usage["inputTokens"]) - read - write).max(0.0),
+                &safe,
+            )
+        },
+        |tokens| safe(&tokens["input"]),
+    );
+    let output = supplied.map_or_else(
+        || {
+            usage.get("visibleOutputTokens").map_or_else(
+                || (safe(&usage["outputTokens"]) - reasoning).max(0.0),
+                &safe,
+            )
+        },
+        |tokens| safe(&tokens["output"]),
+    );
+    Some(
+        json!({"tokens":{"input":input,"output":output,"reasoning":reasoning,"cache":{"read":read,"write":write}},"cost":safe(&usage["cost"])}),
+    )
+}
+
+pub(crate) fn record_compaction_usage(
+    db: &Connection,
+    session: &str,
+    item: &str,
+    result: &Value,
+) -> Result<()> {
+    let Some(mut data) = compaction_accounting(result) else {
+        return Ok(());
+    };
+    let exists: bool = db.query_row("SELECT EXISTS(SELECT 1 FROM inbox_events WHERE session=?1 AND kind='session.usage.recorded' AND item=?2)", rusqlite::params![session,item], |row| row.get(0)).map_err(|_| "STORAGE_FAILED")?;
+    if exists {
+        return Ok(());
+    }
+    data["sessionID"] = json!(session);
+    data["source"] = json!("compaction");
+    let source = directory(db, session)?;
+    record(db, session, item, "session.usage.recorded", data, &source)?;
+    Ok(())
+}
+
 pub(crate) fn finish_compaction(
     db: &Connection,
     session: &str,
@@ -439,22 +507,36 @@ pub(crate) fn finish_compaction(
 ) -> Result<Value> {
     let source = directory(db, session)?;
     let (kind, data) = match outcome {
-        Ok(mut result) => {
-            let messages = result
-                .as_object_mut()
-                .ok_or("PROVIDER_PROTOCOL")?
-                .remove("nativeMessages")
-                .ok_or("PROVIDER_PROTOCOL")?;
-            let mut data = json!({"sessionID":session,"reason":"manual","model":model,"text":"","native":{"messages":messages},"boundary":boundary});
-            if let Some(usage) = result.get_mut("usage") {
-                data["usage"] = usage.take();
+        Ok(result) => {
+            let mut data = json!({"sessionID":session,"reason":"manual","model":model,"text":result["summary"].as_str().unwrap_or(""),"boundary":boundary});
+            if let Some(messages) = result.get("nativeMessages") {
+                data["native"] = json!({"messages":messages});
+            } else if let Some(native) = result.get("native").filter(|native| native.is_object()) {
+                data["native"] = native.clone();
+            }
+            if let Some(metadata) = result
+                .get("metadata")
+                .filter(|metadata| metadata.is_object())
+            {
+                data["metadata"] = metadata.clone();
+            }
+            if let Some(accounting) = compaction_accounting(&result) {
+                data["tokens"] = accounting["tokens"].clone();
+                data["cost"] = accounting["cost"].clone();
             }
             ("session.compaction.ended", data)
         }
-        Err(error) => (
-            "session.compaction.failed",
-            json!({"sessionID":session,"reason":"manual","error":error}),
-        ),
+        Err(error) => {
+            let mut data = json!({"sessionID":session,"reason":"manual","error":error});
+            let recorded: Option<String> = db.query_row("SELECT event FROM inbox_events WHERE session=?1 AND kind='session.usage.recorded' AND item=?2 ORDER BY seq DESC LIMIT 1", rusqlite::params![session,item], |row| row.get(0)).optional().map_err(|_| "STORAGE_FAILED")?;
+            if let Some(recorded) = recorded {
+                let recorded: Value =
+                    serde_json::from_str(&recorded).map_err(|_| "STORAGE_FAILED")?;
+                data["tokens"] = recorded["data"]["tokens"].clone();
+                data["cost"] = recorded["data"]["cost"].clone();
+            }
+            ("session.compaction.failed", data)
+        }
     };
     record(db, session, item, kind, data, &source)
 }

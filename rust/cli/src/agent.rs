@@ -2,6 +2,7 @@
 #[path = "session_storage.rs"]
 mod session_storage;
 use instruction_json::Json;
+use opencode_rust::session_compaction;
 pub(super) use session_storage::instruction_json;
 use session_storage::{append_json, event_log, projection, raw_messages};
 #[path = "instructions.rs"]

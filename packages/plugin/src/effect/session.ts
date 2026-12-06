@@ -37,6 +37,8 @@ export interface SessionContext extends SessionRequest {
 
 export interface SessionCompactionResult {
   summary: string
+  native?: Record<string, unknown>
+  /** @deprecated Use native. Removed in the next minor. */
   providerState?: SessionMessage.ProviderState
   metadata?: Record<string, unknown>
   tokens?: TokenUsage.Info

@@ -21,7 +21,7 @@ import { request } from "@opencode/ai/llm"
 import { Auth, LLMClient } from "@opencode/ai/route"
 import type { StreamOptions } from "@opencode/ai/route"
 import { RequestExecutor } from "@opencode/ai/route/executor"
-import type { SessionContext } from "@opencode/plugin/effect/session"
+import type { SessionCompaction, SessionContext } from "@opencode/plugin/effect/session"
 import { HttpClientRequest, HttpClientResponse } from "effect/unstable/http"
 import { HttpEffect, HttpRouter, HttpServer, HttpServerRequest } from "effect/unstable/http"
 import { context, layer, type LogOptions } from "../logging"
@@ -66,12 +66,13 @@ const prepareNativeModel = (input: PreparedModelInput) => Effect.gen(function* (
   const hooks = yield* PluginHooks.Service
   const draft = structuredClone(input.event)
   const known = new Map(Object.entries(draft.tools).map(([name, definition]) => [definition, name]))
-  const shaped = input.kind === "compaction"
+  const shaped: SessionCompaction = input.kind === "compaction"
     ? yield* hooks.trigger("session", "compaction", draft)
     : yield* hooks.trigger("session", "context", draft)
   const tools = Object.fromEntries(Object.entries(shaped.tools).filter(([name, definition]) => known.has(definition) || Object.hasOwn(input.event.tools, name)))
   const changed = yield* hooks.trigger("session", "model.request", { sessionID: input.event.sessionID, agent: input.event.agent, model: input.event.model, kind: input.kind, baseURL: input.baseURL, headers: { ...input.headers } })
   return {
+    ...(input.kind === "compaction" && shaped.result ? { result: { ...shaped.result, native: shaped.result.native ?? shaped.result.providerState } } : {}),
     event: { ...shaped, tools, messages: shaped.messages.map((message) => { const copy = { ...message }; Reflect.deleteProperty(copy, "metadata"); return copy }) },
     baseURL: changed.baseURL ?? input.baseURL,
     headers: changed.headers,

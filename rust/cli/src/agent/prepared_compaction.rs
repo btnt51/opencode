@@ -74,20 +74,6 @@ pub(super) async fn compact(
         Some("xai-responses") => Route::XAIResponses,
         _ => Route::OpenAIChat,
     };
-    if route == Route::OpenAIChat {
-        return session_compaction::prepare(
-            &Request {
-                route,
-                model: c.model.clone(),
-                base_url: c.url.to_string(),
-                messages: Vec::new(),
-            },
-            &[],
-            &json!({}),
-            &json!({}),
-        )
-        .map(|_| Value::Null);
-    }
     let prepared = call(
         c,
         db,
@@ -99,6 +85,11 @@ pub(super) async fn compact(
     )
     .await
     .map_err(error)?;
+    if let Some(result) = prepared.get("result") {
+        return Ok(
+            json!({"mechanism":"hook","summary":result["summary"],"native":result["native"],"metadata":result["metadata"],"tokens":result["tokens"]}),
+        );
+    }
     let event = &prepared["event"];
     let wire = session_compaction::prepare(
         &Request {
@@ -137,11 +128,12 @@ pub(super) async fn compact(
 
 fn native_snapshot(c: &Config, db: &Connection, session: &str) -> Result<Value> {
     let placement = super::session_storage::control::placement(db, session)?;
-    let messages = super::raw_messages(db, session)?
+    let mut messages = super::raw_messages(db, session)?
         .into_iter()
         .map(|message| message.well_formed().value())
         .collect::<Result<Vec<_>>>()?;
     let (created,updated): (u64,u64) = db.query_row("SELECT MIN(created),MAX(created) FROM (SELECT CAST(json_extract(event,'$.created') AS INTEGER) AS created FROM admission_events WHERE session=?1 UNION ALL SELECT CAST(json_extract(event,'$.created') AS INTEGER) FROM inbox_events WHERE session=?1)",[session],|row| Ok((row.get(0)?,row.get(1)?))).map_err(|_| "STORAGE_FAILED")?;
+    messages.extend(super::session_storage::compaction_usage(db, session)?.into_iter().map(|data| json!({"usage":{"nonCachedInputTokens":data["tokens"]["input"],"visibleOutputTokens":data["tokens"]["output"],"reasoningTokens":data["tokens"]["reasoning"],"cacheReadInputTokens":data["tokens"]["cache"]["read"],"cacheWriteInputTokens":data["tokens"]["cache"]["write"]},"cost":data["cost"]})));
     let usages = messages
         .iter()
         .filter_map(|message| message.get("usage"))

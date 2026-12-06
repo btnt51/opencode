@@ -138,6 +138,9 @@ pub async fn compact(request: Request) -> Result<Value, SessionError> {
 
 fn usage_value(usage: &Value, provider: &str) -> Value {
     let mut result = json!({"providerMetadata":{(provider):usage}});
+    if let Some(cost) = usage.get("cost") {
+        result["cost"] = cost.clone();
+    }
     for (wire, canonical) in [
         ("input_tokens", "inputTokens"),
         ("output_tokens", "outputTokens"),
@@ -464,6 +467,77 @@ fn add_checkpoint(
     }
     items.push((value, index));
     Ok(())
+}
+
+/// Check replay windows at the canonical boundary before selecting a saved checkpoint.
+pub fn valid_window(messages: &[Value], provider: &str) -> bool {
+    if !messages.iter().all(|message| {
+        matches!(
+            message["role"].as_str(),
+            Some("system" | "user" | "assistant" | "tool")
+        ) && message["content"].as_array().is_some_and(|parts| {
+            parts.iter().all(|part| match part["type"].as_str() {
+                Some("text") => part["text"].is_string(),
+                Some("reasoning") => {
+                    message["role"] == "assistant"
+                        && part["text"].is_string()
+                        && part.get("encrypted").is_none_or(Value::is_string)
+                }
+                Some("tool-call") => {
+                    message["role"] == "assistant"
+                        && part["id"].is_string()
+                        && part["name"].is_string()
+                        && part.get("input").is_some()
+                        && part.get("namespace").is_none_or(Value::is_string)
+                        && part.get("providerExecuted").is_none_or(Value::is_boolean)
+                }
+                Some("tool-result") => {
+                    message["role"] == "tool"
+                        && part["id"].is_string()
+                        && part["name"].is_string()
+                        && part.get("namespace").is_none_or(Value::is_string)
+                        && part.get("providerExecuted").is_none_or(Value::is_boolean)
+                        && part["result"].get("value").is_some()
+                        && match part["result"]["type"].as_str() {
+                            Some("json" | "text" | "error") => true,
+                            Some("content") => part["result"]["value"].is_array(),
+                            _ => false,
+                        }
+                }
+                Some("effort") => {
+                    part.get("effort").is_none_or(|value| value.is_string())
+                        && part.get("previous").is_none_or(|value| value.is_string())
+                }
+                Some("media") => {
+                    message["role"] == "user"
+                        || message["role"] == "assistant"
+                        || message["role"] == "tool"
+                }
+                Some("compaction") => {
+                    message["role"] == "assistant"
+                        && part["provider"].is_string()
+                        && part.get("id").is_none_or(Value::is_string)
+                        && part["encrypted"].is_string()
+                        && part.get("text").is_none()
+                }
+                _ => false,
+            })
+        })
+    }) {
+        return false;
+    }
+    let messages = messages
+        .iter()
+        .cloned()
+        .map(|mut message| {
+            message["content"]
+                .as_array_mut()
+                .unwrap()
+                .retain(|part| part["type"] != "effort");
+            message
+        })
+        .collect::<Vec<_>>();
+    lower_messages(&messages, provider).is_ok()
 }
 
 fn lower_messages(messages: &[Value], provider: &str) -> Result<Vec<Value>, SessionError> {

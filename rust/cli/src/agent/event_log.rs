@@ -23,22 +23,22 @@ pub(crate) fn page(
     if !exists {
         return Err("NOT_FOUND");
     }
-    let watermark = match through {
-        Some(through) => Some(through),
-        None => latest(db, session)?,
-    };
+    let watermark = db.query_row(
+        "SELECT MAX(seq) FROM (SELECT seq FROM admission_events WHERE session=?1 AND (?2 IS NULL OR seq<=?2) UNION ALL SELECT seq FROM inbox_events WHERE session=?1 AND kind!='session.usage.recorded' AND (?2 IS NULL OR seq<=?2))",
+        params![session,through], |row| row.get::<_,Option<u64>>(0),
+    ).map_err(|_| "STORAGE_FAILED")?;
     if let Some((seq, offset)) = fragment {
         if after.is_some_and(|after| seq <= after) || watermark.is_none_or(|through| seq > through)
         {
             return Err("INVALID_REQUEST");
         }
         let (bytes,total): (Vec<u8>,u64) = db.query_row(
-            "SELECT substr(CAST(event AS BLOB),?3+1,196608),length(CAST(event AS BLOB)) FROM (SELECT event FROM admission_events WHERE session=?1 AND seq=?2 UNION ALL SELECT event FROM inbox_events WHERE session=?1 AND seq=?2)",
+            "SELECT substr(CAST(event AS BLOB),?3+1,196608),length(CAST(event AS BLOB)) FROM (SELECT event FROM admission_events WHERE session=?1 AND seq=?2 UNION ALL SELECT event FROM inbox_events WHERE session=?1 AND seq=?2 AND kind!='session.usage.recorded')",
             params![session,seq,offset], |row| Ok((row.get(0)?,row.get(1)?)),
         ).map_err(|_| "STORAGE_FAILED")?;
         return fragment_page(watermark, seq, offset, bytes, total);
     }
-    let mut statement = db.prepare("SELECT seq,substr(CAST(event AS BLOB),1,196608),length(CAST(event AS BLOB)) FROM admission_events WHERE session=?1 AND seq>COALESCE(?2,-1) AND seq<=?3 UNION ALL SELECT seq,substr(CAST(event AS BLOB),1,196608),length(CAST(event AS BLOB)) FROM inbox_events WHERE session=?1 AND seq>COALESCE(?2,-1) AND seq<=?3 ORDER BY seq LIMIT 33")
+    let mut statement = db.prepare("SELECT seq,substr(CAST(event AS BLOB),1,196608),length(CAST(event AS BLOB)) FROM admission_events WHERE session=?1 AND seq>COALESCE(?2,-1) AND seq<=?3 UNION ALL SELECT seq,substr(CAST(event AS BLOB),1,196608),length(CAST(event AS BLOB)) FROM inbox_events WHERE session=?1 AND kind!='session.usage.recorded' AND seq>COALESCE(?2,-1) AND seq<=?3 ORDER BY seq LIMIT 33")
         .map_err(|_| "STORAGE_FAILED")?;
     let rows = statement
         .query_map(params![session, after, watermark], |row| {
