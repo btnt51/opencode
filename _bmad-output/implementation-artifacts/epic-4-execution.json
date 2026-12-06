@@ -651,16 +651,19 @@
       "legacy_task_id": "M3.04.r03",
       "title": "Compaction priority до move.",
       "dependencies": "M3.04.r01,M3.17.r01,M3.17.r02",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M3.04.r03",
-      "attempts_used": 14,
+      "attempts_used": 2,
       "blocking_condition": "Приём и выбор controls и реальный move (4-060) приняты. Полная проверка порядка ждёт обработчик compaction 4-065.",
       "partial_evidence": "specs/evidence/rust-m3-control-order/partial.json",
       "baseline_dependencies": "M3.04.r01",
       "depends_on_followup": [
         "M3.04.control-admission"
       ],
-      "acceptance": "Проверять приоритет фактической доставки compaction control перед move через рабочую службу сжатия."
+      "acceptance": "Проверять приоритет фактической доставки compaction control перед move через рабочую службу сжатия.",
+      "qualification": "specs/evidence/rust-m3-compaction-priority/act.json",
+      "candidate": "703daa00f9bb1f705c80ce6eb9047eb9cf7670d1",
+      "binary_sha256": "0a9b0c2f0bdefe11dc000822907fcdb90cf22c44ec233e59d82910763aa2dd0d"
     },
     {
       "id": "4-052",
@@ -905,7 +908,7 @@
       "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус."
     }
   ],
-  "accepted": 67,
+  "accepted": 68,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -1049,6 +1052,16 @@
         "4-046"
       ],
       "profile": "Linux ARM64, два наблюдаемых EACCES, удержание A и хронологическая смена на B в Session с независимым обновлением."
+    },
+    "M3.04": {
+      "status": "accepted",
+      "stories": [
+        "4-040",
+        "4-050",
+        "4-051",
+        "4-052"
+      ],
+      "profile": "Linux ARM64 / 2.3.2 • приоритет steers, одиночная доставка queue и реально исполняемые управляющие запросы сжатия и переноса."
     }
   },
   "blocking_conditions": {

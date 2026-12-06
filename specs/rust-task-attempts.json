@@ -19946,155 +19946,203 @@
     "M3.04.r03": {
       "budget_id": "M3.04.r03",
       "limit": 14,
-      "attempts_used": 14,
-      "active_attempt": 14,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "M2G оставила полный V2 compaction/move открытым; прежние общие коррекции невозможно отнести к этому результату. M0.44.r07 — Original. 4-040 исключала control ordering.",
       "attempts": [
         {
           "number": 1,
-          "started_at": "2026-12-03T09:48:54.735240+00:00",
-          "status": "blocked-dependency",
-          "scope": "Сверить и проверить приоритет steered compaction до первого move, не выдавая standalone helper за штатное исполнение controls.",
-          "ended_at": "2026-12-03T09:51:20.697169+00:00",
-          "reason": "Нет native durable compaction/move admission и dispatcher. Для runtime 4-051 нужен move, а 4-060 зависит от группы M3.04, включая 4-051. Compaction handler 4-065 зависит от M3.15. Требуется устранение цикла в плане.",
-          "evidence": [
-            {
-              "path": "specs/evidence/rust-m3-control-order/partial.json",
-              "sha256": "f4bcb715310c2adf68737131fb87f5919da2fded1ab4e8b7d4197306a96b1509"
-            }
-          ]
+          "started_at": "2026-12-06T16:53:15.274327+00:00",
+          "status": "unsuccessful",
+          "scope": "Исправить запуск E2E с реальным Instructions v2. Новый отсчёт разрешён пользователем. Журнал исчерпанного бюджета и отдельный принятый акт общей стадии остаются в архиве счётчика.",
+          "ended_at": "2026-12-06T16:56:38.891450+00:00",
+          "reason": "Все три публичных CPY сценария прошли. Итоговое ревью нашло тестовый дефект очистки до создания provider или каталогов: self.server читается до инициализации при раннем исключении. Достаточно переместить инициализацию до регистрации cleanup и подтвердить unchanged happy path."
         },
         {
           "number": 2,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T11:08:08.926303+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Общая поставка durable приёма и выбора typed controls до move/compaction handlers. Для пересекающейся с 4-051 части используется прежний budget_id; интеграционная история остаётся открытой.",
-          "ended_at": "2026-12-04T11:18:40.862418+00:00",
-          "reason": "Cargo check: E0597 lifetime of SQLite statement in session_control::pending. Scope unchanged."
-        },
-        {
-          "number": 3,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T11:18:40.862418+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T11:26:51.971809+00:00",
-          "reason": "Три проверки PATCH/reopen прошли. Проверка отката атомарной доставки не получила M3_DELIVERY_OBSERVER в окружении. Для повтора передать существующий наблюдатель из акта 4-005."
-        },
-        {
-          "number": 4,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T11:26:51.971809+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T11:29:09.439674+00:00",
-          "reason": "Атомарная доставка прошла с наблюдателем 4-005. Четыре HTTP-сценария получили 404 при первом обращении: тест открыл Session через experimental command, тогда как V2 маршруты требуют V2 POST /api/session. Исправить создание fixture; IDs задаются публичным полем id."
-        },
-        {
-          "number": 5,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T11:29:09.439674+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T11:31:05.926516+00:00",
-          "reason": "3 из 4 целевых API-проверок прошли. После reopen GET вернул [compaction,move], fixture ошибочно сравнила с [[compaction,move]]. Исправить только ожидание той же плоской очереди и проверять наличие Session GET после повторного открытия."
-        },
-        {
-          "number": 6,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T11:31:05.926516+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T11:36:53.685160+00:00",
-          "reason": "7 из 11 E2E прошли. Три destination case: serve явно отклоняет сочетание V2 и --locations-config. Held test ожидал вторую pending compaction вопреки singleton. Исправить интеграцию server и setup двух разных controls."
-        },
-        {
-          "number": 7,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T11:36:53.685160+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T11:46:32.641386+00:00",
-          "reason": "Native Git identity/linked worktree и home прошли. Library selector/реальная очередь прошли. В тесте после удаления последнего control явный resume устроил второй запрос; отдельный тест завысил ограничение за пределы срока pending. Проверить положительное продолжение с конкретным отложенным пользовательским вводом."
-        },
-        {
-          "number": 8,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T11:46:32.641386+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T11:47:16.390941+00:00",
-          "reason": "cargo fmt и release check прошли; Clippy -D warnings обнаружил let_and_return у SQL iterator и format_collect в SHA1 formatting. Изменить построение rows/hex без изменения поведения."
-        },
-        {
-          "number": 9,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T11:47:16.390941+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T11:51:57.626469+00:00",
-          "reason": "Независимое review: selector теряет legacy payload/time, remote URL parser смешивает IPv6 hosts/query, нет retained runtime case когда steered control остаётся на границе held stream. Три целевых проверки межкаталожной изоляции, alias, held cancel прошли."
-        },
-        {
-          "number": 10,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T11:51:57.626469+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T12:05:56.528300+00:00",
-          "reason": "Финальные fmt/check/clippy/build/cargo test и review прошли. В retained наборе восемь проверок прошли, тест совместимости БД по symlink пропущен из-за отсутствующего OPENCODE_LOCATION_OLD_BIN. Передать зафиксированную предшествующую multi-location сборку 627ce44 и повторить с тем же новым бинарником."
-        },
-        {
-          "number": 11,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T12:05:56.528300+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T12:12:04.652413+00:00",
-          "reason": "Итоговый прогон 16 тестов: 14 прошли. При завершении активного ответа с ожидающим steered control V2 message вернул 503. В legacy fixture сохранённый receipt сравнился целиком, но отдельное ожидание payload.metadata отсутствует на старом публичном API. Все 9 retained прошли. Исправить завершение реального Assistant и проверять фактический исторический receipt."
-        },
-        {
-          "number": 12,
-          "status": "unsuccessful",
-          "started_at": "2026-12-04T12:12:04.652413+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T12:24:12.295985+00:00",
-          "reason": "Исправление 503 подтверждено: история вернулась 200 на завершённом root. В итоговом тесте User текст ошибочно читается из content вместо публичного поля text; Assistant использует content[]. Прошли 15 из 16 новых и все 9 retained. Исправить только различение форм User и Assistant."
-        },
-        {
-          "number": 13,
-          "status": "accepted-stage",
-          "started_at": "2026-12-04T12:24:12.295985+00:00",
-          "stage": "M3.04.control-admission",
-          "scope": "Correct durable control admission and selection.",
-          "ended_at": "2026-12-04T12:30:24.130419+00:00",
+          "status": "accepted",
+          "started_at": "2026-12-06T16:56:38.891450+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T16:58:20.851143+00:00",
           "check_result": "PASS",
-          "outcome": "Durable control admission and selection qualified; 4-051 integration remains pending.",
+          "outcome": "Реальные сжатие и перенос выполнились по приоритету в двух каталогах. Подтверждены три публичных сценария, две регрессии переноса, итоговая проверка запуска и 57 тестов Cargo.",
           "evidence": [
             {
-              "path": "specs/evidence/rust-m3-control-admission/act.json",
-              "sha256": "5b63d004f727f55cf489f8cc5004f20b6094e2df0ee8856c908b8f5033fcbdfa"
+              "path": "specs/evidence/rust-m3-compaction-priority/act.json",
+              "sha256": "0e6460b93607c94e0364235e78b0539466de7bac6bda5edf1621fb64ab3f16f9"
             }
           ]
-        },
-        {
-          "number": 14,
-          "started_at": "2026-12-06T16:19:41.771563+00:00",
-          "status": "in_progress",
-          "scope": "Проверить приоритет реально исполняемого ручного сжатия перед переносом. Общая стадия приёма уже принята в рамках этого же бюджета."
         }
       ],
       "reset": {
-        "at": "2026-12-03T07:40:05.335902+00:00",
-        "from": "history_unreconciled",
+        "at": "2026-12-06T16:53:14.880925+00:00",
+        "from": 14,
         "to": 0,
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
-      }
+      },
+      "archived_attempt_budgets": [
+        {
+          "archived_at": "2026-12-06T16:53:14.880925+00:00",
+          "state": "exhausted",
+          "attempts_used": 14,
+          "limit": 14,
+          "reset": {
+            "at": "2026-12-03T07:40:05.335902+00:00",
+            "from": "history_unreconciled",
+            "to": 0,
+            "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+            "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "started_at": "2026-12-03T09:48:54.735240+00:00",
+              "status": "blocked-dependency",
+              "scope": "Сверить и проверить приоритет steered compaction до первого move, не выдавая standalone helper за штатное исполнение controls.",
+              "ended_at": "2026-12-03T09:51:20.697169+00:00",
+              "reason": "Нет native durable compaction/move admission и dispatcher. Для runtime 4-051 нужен move, а 4-060 зависит от группы M3.04, включая 4-051. Compaction handler 4-065 зависит от M3.15. Требуется устранение цикла в плане.",
+              "evidence": [
+                {
+                  "path": "specs/evidence/rust-m3-control-order/partial.json",
+                  "sha256": "f4bcb715310c2adf68737131fb87f5919da2fded1ab4e8b7d4197306a96b1509"
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T11:08:08.926303+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Общая поставка durable приёма и выбора typed controls до move/compaction handlers. Для пересекающейся с 4-051 части используется прежний budget_id; интеграционная история остаётся открытой.",
+              "ended_at": "2026-12-04T11:18:40.862418+00:00",
+              "reason": "Cargo check: E0597 lifetime of SQLite statement in session_control::pending. Scope unchanged."
+            },
+            {
+              "number": 3,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T11:18:40.862418+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T11:26:51.971809+00:00",
+              "reason": "Три проверки PATCH/reopen прошли. Проверка отката атомарной доставки не получила M3_DELIVERY_OBSERVER в окружении. Для повтора передать существующий наблюдатель из акта 4-005."
+            },
+            {
+              "number": 4,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T11:26:51.971809+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T11:29:09.439674+00:00",
+              "reason": "Атомарная доставка прошла с наблюдателем 4-005. Четыре HTTP-сценария получили 404 при первом обращении: тест открыл Session через experimental command, тогда как V2 маршруты требуют V2 POST /api/session. Исправить создание fixture; IDs задаются публичным полем id."
+            },
+            {
+              "number": 5,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T11:29:09.439674+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T11:31:05.926516+00:00",
+              "reason": "3 из 4 целевых API-проверок прошли. После reopen GET вернул [compaction,move], fixture ошибочно сравнила с [[compaction,move]]. Исправить только ожидание той же плоской очереди и проверять наличие Session GET после повторного открытия."
+            },
+            {
+              "number": 6,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T11:31:05.926516+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T11:36:53.685160+00:00",
+              "reason": "7 из 11 E2E прошли. Три destination case: serve явно отклоняет сочетание V2 и --locations-config. Held test ожидал вторую pending compaction вопреки singleton. Исправить интеграцию server и setup двух разных controls."
+            },
+            {
+              "number": 7,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T11:36:53.685160+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T11:46:32.641386+00:00",
+              "reason": "Native Git identity/linked worktree и home прошли. Library selector/реальная очередь прошли. В тесте после удаления последнего control явный resume устроил второй запрос; отдельный тест завысил ограничение за пределы срока pending. Проверить положительное продолжение с конкретным отложенным пользовательским вводом."
+            },
+            {
+              "number": 8,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T11:46:32.641386+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T11:47:16.390941+00:00",
+              "reason": "cargo fmt и release check прошли; Clippy -D warnings обнаружил let_and_return у SQL iterator и format_collect в SHA1 formatting. Изменить построение rows/hex без изменения поведения."
+            },
+            {
+              "number": 9,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T11:47:16.390941+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T11:51:57.626469+00:00",
+              "reason": "Независимое review: selector теряет legacy payload/time, remote URL parser смешивает IPv6 hosts/query, нет retained runtime case когда steered control остаётся на границе held stream. Три целевых проверки межкаталожной изоляции, alias, held cancel прошли."
+            },
+            {
+              "number": 10,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T11:51:57.626469+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T12:05:56.528300+00:00",
+              "reason": "Финальные fmt/check/clippy/build/cargo test и review прошли. В retained наборе восемь проверок прошли, тест совместимости БД по symlink пропущен из-за отсутствующего OPENCODE_LOCATION_OLD_BIN. Передать зафиксированную предшествующую multi-location сборку 627ce44 и повторить с тем же новым бинарником."
+            },
+            {
+              "number": 11,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T12:05:56.528300+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T12:12:04.652413+00:00",
+              "reason": "Итоговый прогон 16 тестов: 14 прошли. При завершении активного ответа с ожидающим steered control V2 message вернул 503. В legacy fixture сохранённый receipt сравнился целиком, но отдельное ожидание payload.metadata отсутствует на старом публичном API. Все 9 retained прошли. Исправить завершение реального Assistant и проверять фактический исторический receipt."
+            },
+            {
+              "number": 12,
+              "status": "unsuccessful",
+              "started_at": "2026-12-04T12:12:04.652413+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T12:24:12.295985+00:00",
+              "reason": "Исправление 503 подтверждено: история вернулась 200 на завершённом root. В итоговом тесте User текст ошибочно читается из content вместо публичного поля text; Assistant использует content[]. Прошли 15 из 16 новых и все 9 retained. Исправить только различение форм User и Assistant."
+            },
+            {
+              "number": 13,
+              "status": "accepted-stage",
+              "started_at": "2026-12-04T12:24:12.295985+00:00",
+              "stage": "M3.04.control-admission",
+              "scope": "Correct durable control admission and selection.",
+              "ended_at": "2026-12-04T12:30:24.130419+00:00",
+              "check_result": "PASS",
+              "outcome": "Durable control admission and selection qualified; 4-051 integration remains pending.",
+              "evidence": [
+                {
+                  "path": "specs/evidence/rust-m3-control-admission/act.json",
+                  "sha256": "5b63d004f727f55cf489f8cc5004f20b6094e2df0ee8856c908b8f5033fcbdfa"
+                }
+              ]
+            },
+            {
+              "number": 14,
+              "started_at": "2026-12-06T16:19:41.771563+00:00",
+              "status": "unsuccessful",
+              "scope": "Проверить приоритет реально исполняемого ручного сжатия перед переносом. Общая стадия приёма уже принята в рамках этого же бюджета.",
+              "ended_at": "2026-12-06T16:53:14.880925+00:00",
+              "reason": "Сервер завершился до ready во всех трёх новых случаях. Для включённого instructions v2 тестовая домашняя директория должна существовать перед запуском. Два уже принятых сценария переноса прошли на той же сборке.",
+              "evidence": [
+                {
+                  "path": "specs/evidence/rust-m3-compaction-priority/compaction-priority-r14-public.log.gz",
+                  "sha256": "385167efccfde8f6a0b5f8790f2a1c981ef1da4a7cd028ec2ee58cee7fcb1060"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "M3.04.r04": {
       "budget_id": "M3.04.r04",
@@ -21948,5 +21996,5 @@
       }
     }
   },
-  "updated_at": "2026-12-06T16:51:11.882706+00:00"
+  "updated_at": "2026-12-06T16:58:20.851143+00:00"
 }

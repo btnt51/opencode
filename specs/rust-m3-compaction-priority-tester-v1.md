@@ -1,0 +1,13 @@
+# 4-051 / M3.04.r03 — public tester brief v1.0
+
+Return a plan before edits. Own `rust/e2e/tests/m3-control-order/` under `rust/target/continuation-worktree` together with the separate 4-068 public brief. Keep CPY-R01–03 cases distinct from OR-D01–04. Read only the public `m3-location-host`, `m3-move-control`, `m3-native-window`, `m3-control-admission` and `m3-compaction-control` fixtures. No production/source, database or agent-context inspection.
+
+Use the established `LocationServer` HTTP fixture and one controlled loopback Responses provider, with distinct real directory A and B. Use logical accounting, instructions v2, TUI compatibility, restart recovery off and required explicit model route, tool policy, Bun and bridge. `--locations-config /absolute/locations.json` contains `{"version":1,"locations":[{"directory":"/absolute/A","model":"fixture-A","modelRoute":"openai-responses","toolPolicy":"none"},{"directory":"/absolute/B","model":"fixture-B","modelRoute":"openai-responses","toolPolicy":"none"}]}`. Both entries inherit the provider base URL.
+
+Create the Session in A using public POST `/api/session` with `{id,location:{directory}}` and Basic authentication for `opencode:<token>`. Public prompt, compact, move and inbox update/list use the accepted fixture paths under `/api/session/{sid}`. Stage prompt with `{id,text,delivery,resume:false}`. Compact accepts `{id,delivery}` and move `{directory,delivery}`. Use Bearer native commands for awaitIdle, history and close. Log is SSE GET `/api/experimental/session/{sid}/log?follow=false`. Start ordinary work and hold its actual provider response. Admit pending items while held and release before any awaitIdle.
+
+- CPY-R01. In three fresh profiles, admit steered compaction before, between and after S1/S2. Observe one actual successful compaction whose wire contains neither new marker. After it, S1 then S2 appear verbatim, each delivers once, and pending inbox empties.
+- CPY-R02. Exercise `[S1, move B, compaction, S2]` and `[compaction, S1, S2, move B]`. Require both controls actually settle. In the first, provider model A gets S1, model B compacts and gets S2 afterward. In the second, compaction and both steers use A and move follows. Verify durable sequence, configured model and final Location. Use real preceding ordinary conversation so compaction is available.
+- CPY-R03. Release the hold and allow normal draining through completion. Do not send an extra native resume to drive pending items. Check one delivery per user and one successful terminal per control, empty inbox and expected Location.
+
+Startup ≤30s, command ≤15s and cleanup ≤10s. Bound provider holds and release during cleanup. Coordinator runs unittest discovery at `rust/e2e/tests/m3-control-order/`.
