@@ -154,10 +154,12 @@
         },
         {
           "taskID": "M3.12.r03.mcp-guidance.initial",
-          "status": "blocked-dependency",
+          "status": "qualified",
           "dependency": "Scoped direct MCP ingress/dispatch, result/error and cleanup, M4.10 and M5.15/M5.16",
           "budget_id": "M3.12.r03.mcp-guidance.initial",
-          "attempts_used": 0
+          "attempts_used": 10,
+          "qualification": "specs/evidence/rust-m3-mcp-guidance/act.json",
+          "candidate": "cd5e73c65fe676584269335818a8c97cc0d8f2d1"
         },
         {
           "taskID": "M3.12.r03.reference-guidance.initial",
@@ -201,11 +203,10 @@
           "attempts_used": 6
         }
       ],
-      "qualified_children": 5,
+      "qualified_children": 6,
       "total_children": 7,
       "blocking_children": [
-        "M3.12.r03.codemode.initial",
-        "M3.12.r03.mcp-guidance.initial"
+        "M3.12.r03.codemode.initial"
       ]
     },
     {
@@ -939,8 +940,7 @@
   },
   "blocking_conditions": {
     "dependency_blocked_children": [
-      "M3.12.r03.codemode.initial",
-      "M3.12.r03.mcp-guidance.initial"
+      "M3.12.r03.codemode.initial"
     ],
     "history_unreconciled": [],
     "followup_tasks": {},
@@ -951,11 +951,9 @@
     "awaiting_scope_decision": {
       "story": "4-013",
       "external_prerequisites": [
-        "M4.10",
-        "M5.15/M5.16",
         "M5.20"
       ],
-      "verified_instruction_families": 5,
+      "verified_instruction_families": 6,
       "total_instruction_families": 7,
       "remaining_stories_in_dependency_chain": [
         "4-013",
@@ -979,7 +977,8 @@
         "4-071",
         "4-072"
       ],
-      "decision": "Перенести два минимальных локальных сценария MCP и Code Mode с реальным разрешённым вызовом, либо оставить их в исходных этапах миграции."
+      "decision": "Ожидается решение только по Code Mode.",
+      "mcp_scope": "Пользователь разрешил выбрать бесплатный MCP. Выбран локальный Echo."
     }
   },
   "attempt_reset_authorization": {

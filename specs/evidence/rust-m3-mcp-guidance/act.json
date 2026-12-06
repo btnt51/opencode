@@ -1,0 +1,42 @@
+{
+  "story": "4-013",
+  "task": "M3.12.r03.mcp-guidance.initial",
+  "accepted": true,
+  "attempt": 10,
+  "platform": "Linux ARM64",
+  "candidate": "cd5e73c65fe676584269335818a8c97cc0d8f2d1",
+  "binary_sha256": "d7d14c51ce8eba12a131bf3967dad15bc0ae3e1d571190a94104eb7df831f069",
+  "build": "specs/evidence/rust-m3-mcp-guidance/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-mcp-guidance/reference.json",
+    "sha256": "e4f39bee79a73ddc0e3d4bf9f086ae37709d11c4229da58d174ea48d621faefd"
+  },
+  "review": "MCP-I1–I6: focused independent review accepted permission handling, registered echo dispatch, final public corpus, durable isError, optional aborted history and cleanup. No unresolved blocking findings.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-mcp-guidance/mcp-r10-frozen.log.gz",
+      "sha256": "4f28158f6806202db6adb6e9c19d4a8ccd31aee7cb60fd44965045ec402eb9b3"
+    },
+    {
+      "path": "specs/evidence/rust-m3-mcp-guidance/mcp-r6-retained.log.gz",
+      "sha256": "01f2ea1b191e6104262f1ad442f34c98b8ce548860cc3e0b5b909012dab7739d"
+    },
+    {
+      "path": "specs/evidence/rust-m3-mcp-guidance/mcp-r4-cargo.log.gz",
+      "sha256": "2220f613cf99a27449e769c5dc4e5dc714f6c0f9d7c2d6941eb040f1e0ff8659"
+    }
+  ],
+  "operator": {
+    "package": "@modelcontextprotocol/server-everything@2.4.1",
+    "path": "specs/evidence/rust-m3-mcp-guidance/echo-protocol.json",
+    "native_test": "McpGuidanceTests.test_operator_everything_real_server",
+    "native_transport": "Streamable HTTP on loopback",
+    "outcome": "Echo: MCP-INITIAL-013",
+    "sha256": "0828ade1274a9bae974d5897cbbbffd030ab5fb9c65f248b3886d2c1dffc3c49"
+  },
+  "test_source": {
+    "path": "rust/e2e/tests/m3-mcp-guidance/test_mcp_guidance.py",
+    "revision": "cd5e73c65fe676584269335818a8c97cc0d8f2d1",
+    "sha256": "4af51314998c4894425c6039ebd362b9a4bbfdd9fb89e26658114f30396e2541"
+  }
+}

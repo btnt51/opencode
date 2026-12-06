@@ -19113,12 +19113,100 @@
     "M3.12.r03.mcp-guidance.initial": {
       "budget_id": "M3.12.r03.mcp-guidance.initial",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 10,
       "active_attempt": null,
-      "state": "blocked-dependency",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "McpInstructions filters server instructions by tools visible under permissions. Native Session has no permission-aware direct MCP tool dispatcher; initialize/list alone would promise inaccessible tools. Native status and source checked; a distinct concrete initial producer had no native implementation/qualification. The user reset of 4-004 is not applied here.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-05T23:35:14.330356+00:00",
+          "status": "unsuccessful",
+          "scope": "Минимальный прямой вызов бесплатного локального MCP Echo через Session; видимость инструкции при allow/deny, результат и cleanup.",
+          "ended_at": "2026-12-05T23:42:00.189385+00:00",
+          "reason": "cargo fmt --all -- --check detected formatting in new MCP adapter and logical Session integration (mcp-r1-cargo.log)."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-05T23:42:00.189385+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-05T23:43:33.005597+00:00",
+          "reason": "Эталонный первичный запрос Original показал, что конечный перевод строки инструкций Everything удалён до рендеринга. Сырой initialize имеет 3772 байта, фактически отображено 3771. Параллельная проверка также обнаружила clippy::too_many_arguments в execute_connected (mcp-r2-cargo.log)."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-05T23:43:33.005597+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-05T23:47:57.499301+00:00",
+          "reason": "Проверка публичной точки входа обнаружила, что --permission-config отвергает --tool-policy auto до создания Session. Этот запуск обязателен для проверки прямого MCP с разрешениями."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-05T23:47:57.499301+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-05T23:50:18.995944+00:00",
+          "reason": "Standalone fixture preflight found wrong MCP SDK v2 public package for McpServer; no application test executed in this check."
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-05T23:50:18.995944+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-05T23:53:40.053118+00:00",
+          "reason": "Review: счётчик фактических вызовов читался после assertions, JSON-RPC error тест давал isError, не проверены адресный отказ, удаление MCP сеанса, ask и отсутствие профиля."
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-05T23:53:40.053118+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-05T23:57:04.023465+00:00",
+          "reason": "Stateful standalone SDK fixture completed call and DELETE, then a stale-session 404; assertion still expected its earlier call-log shape. Native operator and four retained tests passed."
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-05T23:57:04.023465+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T00:03:27.371620+00:00",
+          "reason": "Замороженный полный набор: 10 тестов, 3 ошибочных assertions. Два положительных сценария читали кэш счётчика до snapshot; обычный reject корректно прекращает исполнение и не отправляет второй запрос модели."
+        },
+        {
+          "number": 8,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T00:03:27.371620+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T00:05:45.751810+00:00",
+          "reason": "Focused review requested explicit isError in stored tool failures and removal of unconditional lookup of optional aborted tool record in reject scenario."
+        },
+        {
+          "number": 9,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T00:05:45.751810+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T00:06:47.644832+00:00",
+          "reason": "Статическая сверка финального теста: isError ошибочно разбирался внутри строки content; по контракту это булево поле объекта сообщения history. Статус completed уже проверяется."
+        },
+        {
+          "number": 10,
+          "status": "accepted",
+          "started_at": "2026-12-06T00:06:47.644832+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T00:09:40.643343+00:00",
+          "check_result": "PASS",
+          "outcome": "Initial instructions, direct MCP echo allow/deny and error/cleanup qualified against loopback public fixtures and the official Everything server.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-mcp-guidance/act.json",
+              "sha256": "6dd6bd28c70450ecfa1751999e2ece61c2f1528f4c86a1bc5658e355b4e30302"
+            }
+          ]
+        }
+      ]
     },
     "M3.12.r03.reference-guidance.initial": {
       "budget_id": "M3.12.r03.reference-guidance.initial",
@@ -20759,5 +20847,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-04T13:37:17.784634+00:00"
+  "updated_at": "2026-12-06T00:09:40.643343+00:00"
 }
