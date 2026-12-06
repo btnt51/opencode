@@ -1,0 +1,97 @@
+{
+  "story": "4-059",
+  "task": "M3.15.r04",
+  "accepted": true,
+  "attempt": 8,
+  "platform": "Linux ARM64",
+  "candidate": "b2ea05cfdf41d69dab6cf482424a272b5c09e740",
+  "binary_sha256": "a4ba0b0cfc34002e2a37237b4a68d134f22e8f75236d640333c5d0e5dffdf130",
+  "build": "specs/evidence/rust-m3-compaction-accounting/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-compaction-accounting/reference-scope.md",
+    "sha256": "09bb6cde821831cb992e18e3b02cdea59f28055bb97e59495b0c77e6214b0827"
+  },
+  "review": "Independent review approved the pinned 2.3.2 contract, test coverage and the final one-line manual failure correlation. Repeating startup-timeout cases on the identical frozen build changed neither production nor test code.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r7-build.log.gz",
+      "sha256": "8e19f84f120c08eabda559dca83bae89442f1954ddcea892bbc9e0e30667b2d0"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r7-cargo-test.log.gz",
+      "sha256": "ff240ec31c2a429321cd37713a657865b293457ca1e086465868dbf96ed7ceab"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r7-retained-prepared.log.gz",
+      "sha256": "d107752444bd514ad8caa914d1cd83fd1341ab9a8f6e53d8aa17f59884b91231"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r8-affected.log.gz",
+      "sha256": "bb335f8a12d722dc845493ca3f83430b9ca5bd2f61f562a1299c411320434cfe"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r2-plugin-typecheck.log.gz",
+      "sha256": "da6bd10b608a77b6e1a2f6682c67691f4d4a3dbf0670ec1f7a0a98d9f3ae7c9f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r2-bridge-typecheck.log.gz",
+      "sha256": "da6bd10b608a77b6e1a2f6682c67691f4d4a3dbf0670ec1f7a0a98d9f3ae7c9f"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r7-pinned-sdk-log.log.gz",
+      "sha256": "00c1434ef3aa572b3b11cd2f0b0d972d4ef5b6e1fd59e0de1f35d97570cde08b"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r7-public-policy.log.gz",
+      "sha256": "610a8cc3ebef211fb412b908e376f4e58bb87f9e532009cdf073fe352b995335",
+      "status": "partial",
+      "resolution": "Three readiness timeouts were rerun successfully on the same frozen build. Use the completed-case results in this receipt."
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r7-public-usage.log.gz",
+      "sha256": "50a211a973a22ac8aa7a3397cb5242c1da8e31127f4330c28a4569ee47dc64fa",
+      "status": "partial",
+      "resolution": "Three readiness timeouts were rerun successfully on the same frozen build. Use the completed-case results in this receipt."
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r7-retained-window.log.gz",
+      "sha256": "f0413d8d3ed10f6e0438f332b0605b51a8f3312b13daaabbd4c4e30778f7b312",
+      "status": "partial",
+      "resolution": "Three readiness timeouts were rerun successfully on the same frozen build. Use the completed-case results in this receipt."
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r7-check.log.gz",
+      "sha256": "e69b2b0e4cd943336f45b2e81b67dbb3eff0b145d47abc20bb524a33945f02a3"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r7-clippy.log.gz",
+      "sha256": "4498b9aff637005e8795ada58718c9fac9ea707e3d90c37d89fb70debbcc2a69"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-accounting/accounting-r2-sdk-typecheck.log.gz",
+      "sha256": "83e9033370e85cd7886d5beed053e7fb710218f33a0684ac7d387a64fab8210f"
+    }
+  ],
+  "verification": {
+    "accounting_cases": 12,
+    "retained_window_cases": 9,
+    "retained_prepared_cases": 8,
+    "rust_passed": 57,
+    "rust_ignored_public_drivers": 10,
+    "pinned_promise_sdk_log_cases": 2,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets": "PASS",
+    "focused_typescript": [
+      "plugin",
+      "sdk",
+      "bridge-host"
+    ],
+    "startup_retry_cases": [
+      "test_cp_r04_deprecated_provider_state_alias_yields_to_native",
+      "test_cp_r05_supplied_hook_tokens_are_accumulated_once",
+      "test_incompatible_reopen_omits_encrypted_checkpoint_from_wire"
+    ]
+  },
+  "scope": "Manual compaction policy and durable usage ownership on Linux ARM64. Tests use actual OpenCode Rust servers, genuine Effect plugin hooks and local HTTP provider fixtures. Supplementary Promise SDK checks ran before the manual failure inputID fix. The session log implementation is identical in both builds."
+}

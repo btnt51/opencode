@@ -21620,17 +21620,82 @@
     "M3.15.r04": {
       "budget_id": "M3.15.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Перенести владение политикой сжатия, учётом usage и ручным переопределением session.compaction в Core по 2.3.2. Зависимость подтверждена реальными окнами 4-055.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-06T14:54:16.140998+00:00",
-          "status": "in_progress",
-          "scope": "Перенести владение политикой сжатия, учётом usage и ручным переопределением session.compaction в Core по 2.3.2. Зависимость подтверждена реальными окнами 4-055."
+          "status": "unsuccessful",
+          "scope": "Перенести владение политикой сжатия, учётом usage и ручным переопределением session.compaction в Core по 2.3.2. Зависимость подтверждена реальными окнами 4-055.",
+          "ended_at": "2026-12-06T15:02:30.210792+00:00",
+          "reason": "Focused SDK typecheck failed TS2339 at host action normalization. Pinned 2.3.2 source check also found bare assistant textual replay and wrongly conditional textual model/provider matching. Cargo release check and plugin typecheck passed."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T15:02:30.210792+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T15:05:22.080991+00:00",
+          "reason": "Cargo setup exited 126 before checks because the tracked local qualification runner is a readable, non-executable script. Invoking it explicitly via bash in the next cycle. v1.1 product and public corrections ready; Cargo fmt and Python syntax passed."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T15:05:22.080991+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T15:06:50.611013+00:00",
+          "reason": "Cargo release check failed E0507 in compaction_available, consuming borrowed Json. Independent review requested CP-R04 required-part validation with safe invalid hook fallback, and CP-R03/04/05 public corrections for exact decoded wire, omitted usage, explicit cumulative values, alias-only/HTTP-hook/canonical and malformed override coverage."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T15:06:50.611013+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T15:11:00.613795+00:00",
+          "reason": "Release cargo check passed; strict Clippy stopped on two needless borrows in session_control.rs:462,470. Focused review approved prior fixes and private usage paging but rejected CP-R04 role-matrix drift: valid assistant tool results rejected, invalid tool text/media and non-system effort accepted. Analyst rechecked pinned canonical matrix; briefs v1.1 remain valid."
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T15:11:00.613795+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T15:13:02.489058+00:00",
+          "reason": "Independent review confirmed the production matrix. Positive public test fixture needed the hosted OpenAI Responses form providerExecuted:true and expected user content, rather than a client function output with mismatched call ID. Test-only correction. Strict Clippy of unchanged implementation was running at this checkpoint."
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T15:13:02.489058+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T15:27:13.993667+00:00",
+          "reason": "Release build, 57 Rust tests and nine new public cases passed. CP-R01 manual failure result omitted the Original inputID. CP-R04 invalid-window wire retained the old user and omitted the invalid window, but the public provider fixture never streamed the asserted assistant text. Retained held/503 cases used identical pretend pre/post answers after new required prompts. Supplemental log suite passed four raw cases; two SDK cases needed OPENCODE_M3_CLIENT_ENTRY."
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T15:27:13.993667+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T15:41:45.809071+00:00",
+          "reason": "Manual failure correlation, unavailable policy including an instructions update, and malformed hook fallback passed. Two previously passing accounting cases reached the 30-second readiness bound when four HTTP groups ran in parallel with Cargo. The incompatible-route regression also reported a failure. Retry only affected cases on the identical frozen build after background compilation and concurrent groups finish."
+        },
+        {
+          "number": 8,
+          "status": "accepted",
+          "started_at": "2026-12-06T15:41:45.809071+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T15:44:41.583508+00:00",
+          "check_result": "PASS",
+          "outcome": "Приняты 12 публичных сценариев 4-059, 17 проверок совместимости, 57 Rust-тестов и две проверки с закреплённым Promise-клиентом. Доказаны ручная доступность, долговременный учёт токенов, genuine hook override, текстовое и нативное воспроизведение.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-compaction-accounting/act.json",
+              "sha256": "5ca1a2a956cd016ffbc7fc44e746515a4d4ab8032f0417e0f5a0357c26c3be28"
+            }
+          ]
         }
       ],
       "reset": {
@@ -21640,7 +21705,31 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M3.14.r01": {
+      "budget_id": "M3.14.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Проверить обновление базовых инструкций после успешного нативного сжатия по 2.3.2 и отличить от отказа. Зависимости M3.12 и M3.15 приняты.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-06T15:44:51.847694+00:00",
+          "status": "in_progress",
+          "scope": "Проверить обновление базовых инструкций после успешного нативного сжатия по 2.3.2 и отличить от отказа. Зависимости M3.12 и M3.15 приняты."
+        }
+      ],
+      "reset": {
+        "at": "2026-12-06T15:44:51.847694+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-06T14:54:16.140998+00:00"
+  "updated_at": "2026-12-06T15:44:51.847694+00:00"
 }
