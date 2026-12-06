@@ -68,18 +68,61 @@ pub(super) async fn compact(
         message: message.into(),
         status: None,
     };
-    let prepared = call(
+    let (original, lead, tail_start) = {
+        let db = db.lock().unwrap();
+        let original = super::raw_messages(&db, session).map_err(error)?;
+        let model = json!({"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}});
+        let (boundary, lead) =
+            super::session_storage::native_window(&db, session, &model, &original)
+                .map_err(error)?
+                .unwrap_or_default();
+        let suffix = super::normalize_provider_messages(
+            &db,
+            session,
+            true,
+            c.tui_compat,
+            true,
+            original[boundary..].to_vec(),
+        )
+        .map_err(error)?;
+        let (_, suffix) = conversation(suffix).map_err(error)?;
+        let tail_start = input["event"]["messages"]
+            .as_array()
+            .ok_or_else(|| error("PROVIDER_PROTOCOL"))?
+            .len()
+            .saturating_sub(suffix.len());
+        let lead = lead
+            .into_iter()
+            .map(|message| message.well_formed().value())
+            .collect::<Result<Vec<_>>>()
+            .map_err(error)?;
+        (original, lead, tail_start)
+    };
+    bounded_requests(
         c,
         db,
         bridge,
         session,
-        "model.prepare",
-        input,
-        cancel.clone(),
+        CompactionHistory {
+            draft: input,
+            original: &original,
+            lead: &lead,
+            tail_start,
+            overflow: false,
+        },
+        cancel,
     )
     .await
-    .map_err(error)?;
-    send_prepared(c, db, bridge, session, prepared, cancel).await
+    .map_err(|value| opencode_rust::session_step::SessionError {
+        r#type: value["type"].as_str().unwrap_or("provider.error").into(),
+        message: value["message"]
+            .as_str()
+            .unwrap_or("Compaction failed")
+            .into(),
+        status: value["status"]
+            .as_u64()
+            .and_then(|status| u16::try_from(status).ok()),
+    })
 }
 
 async fn send_prepared(
@@ -88,6 +131,7 @@ async fn send_prepared(
     bridge: &Arc<tokio::sync::Mutex<Bridge>>,
     session: &str,
     prepared: Value,
+    policy: &mut CompactionRetry,
     cancel: CancelSignal,
 ) -> std::result::Result<Value, opencode_rust::session_step::SessionError> {
     use opencode_rust::session_compaction::{self, Request, Route};
@@ -128,34 +172,184 @@ async fn send_prepared(
     )?;
     let mut headers = prepared["headers"].clone();
     headers["content-type"] = json!("application/json");
-    let response = call(c,db,bridge,session,"model.http",json!({"scope":{"sessionID":session,"agent":event["agent"],"model":event["model"],"kind":"compaction"},"url":wire.url,"headers":headers,"body":wire.body.to_string()}),cancel).await.map_err(error)?;
-    let status = response["status"]
-        .as_u64()
-        .and_then(|status| u16::try_from(status).ok())
-        .ok_or_else(|| error("BRIDGE_FAILED"))?;
-    let body = response["body"]
-        .as_str()
-        .ok_or_else(|| error("BRIDGE_FAILED"))?;
-    if !(200..300).contains(&status) {
-        let parsed = serde_json::from_str::<Value>(body).ok();
-        let message = parsed
-            .as_ref()
-            .and_then(|value| {
-                value["error"]["message"]
+    loop {
+        let response = call(c,db,bridge,session,"model.http",json!({"scope":{"sessionID":session,"agent":event["agent"],"model":event["model"],"kind":"compaction"},"url":wire.url,"headers":headers,"body":wire.body.to_string()}),cancel.clone()).await.map_err(error)?;
+        let (mut failure, message) = if let Some(failure) = response.get("failure") {
+            (
+                crate::retry::Failure::new(
+                    "PROVIDER_FAILED",
+                    if failure["type"] == "provider.timeout" {
+                        crate::retry::Class::Timeout
+                    } else {
+                        crate::retry::Class::Transport
+                    },
+                    reqwest::header::HeaderMap::new(),
+                    true,
+                ),
+                failure["message"]
                     .as_str()
-                    .or_else(|| value["message"].as_str())
-            })
-            .unwrap_or(body);
-        let classified = crate::retry::classify(Some(status), message, body, parsed.as_ref());
-        if classified == crate::retry::Class::Context {
-            return Err(opencode_rust::session_step::SessionError {
-                r#type: "provider.context-overflow".into(),
-                message: message.to_owned(),
-                status: Some(status),
-            });
+                    .unwrap_or("Provider transport failed")
+                    .to_owned(),
+            )
+        } else {
+            let status = response["status"]
+                .as_u64()
+                .and_then(|status| u16::try_from(status).ok())
+                .ok_or_else(|| error("BRIDGE_FAILED"))?;
+            let body = response["body"]
+                .as_str()
+                .ok_or_else(|| error("BRIDGE_FAILED"))?;
+            if (200..300).contains(&status) {
+                return session_compaction::decode(route, status, body);
+            }
+            let parsed = serde_json::from_str::<Value>(body).ok();
+            let message = parsed
+                .as_ref()
+                .and_then(|value| {
+                    value["error"]["message"]
+                        .as_str()
+                        .or_else(|| value["message"].as_str())
+                })
+                .unwrap_or(body);
+            let classified = crate::retry::classify(Some(status), message, body, parsed.as_ref());
+            let payload = classified != crate::retry::Class::Context
+                && (status == 413
+                    || [
+                        "request entity too large",
+                        "payload too large",
+                        "request too large",
+                    ]
+                    .iter()
+                    .any(|pattern| {
+                        format!("{message}\n{body}")
+                            .to_ascii_lowercase()
+                            .contains(pattern)
+                    }));
+            if classified == crate::retry::Class::Context || payload {
+                return Err(opencode_rust::session_step::SessionError {
+                    r#type: if payload {
+                        "provider.payload-too-large"
+                    } else {
+                        "provider.context-overflow"
+                    }
+                    .into(),
+                    message: message.to_owned(),
+                    status: Some(status),
+                });
+            }
+            let mut headers = reqwest::header::HeaderMap::new();
+            if let Some(values) = response["headers"].as_object() {
+                for (name, value) in values {
+                    if let (Ok(name), Some(value)) = (
+                        reqwest::header::HeaderName::from_bytes(name.as_bytes()),
+                        value.as_str(),
+                    ) {
+                        if let Ok(value) = reqwest::header::HeaderValue::from_str(value) {
+                            headers.insert(name, value);
+                        }
+                    }
+                }
+            }
+            let mut failure =
+                crate::retry::Failure::new("PROVIDER_FAILED", classified, headers, true);
+            failure.status = Some(status);
+            (failure, message.to_owned())
+        };
+        if failure.class == crate::retry::Class::Timeout {
+            failure.eligible = false;
+        }
+        let mut typed = super::logical::failure(&failure, false).error;
+        typed.message = message;
+        if !retry_compaction(
+            c,
+            db,
+            bridge,
+            event,
+            policy,
+            (&failure, &typed),
+            cancel.clone(),
+        )
+        .await?
+        {
+            return Err(typed);
         }
     }
-    session_compaction::decode(route, status, body)
+}
+
+struct CompactionRetry {
+    attempts: u32,
+}
+
+async fn retry_compaction(
+    c: &Config,
+    db: &Arc<Mutex<Connection>>,
+    bridge: &Arc<tokio::sync::Mutex<Bridge>>,
+    event: &Value,
+    policy: &mut CompactionRetry,
+    rejected: (
+        &crate::retry::Failure,
+        &opencode_rust::session_step::SessionError,
+    ),
+    cancel: CancelSignal,
+) -> std::result::Result<bool, opencode_rust::session_step::SessionError> {
+    let (failure, error) = rejected;
+    if policy.attempts >= 10 || cancel.is_cancelled() {
+        return Ok(false);
+    }
+    policy.attempts += 1;
+    let delay = opencode_rust::session_step::scheduled_delay(policy.attempts)
+        .max(crate::retry::hint(failure).ceil() as u64);
+    let selected = selection(
+        &db.lock().unwrap(),
+        event["sessionID"].as_str().unwrap_or(""),
+    )
+    .map_err(|message| opencode_rust::session_step::SessionError {
+        r#type: "provider.error".into(),
+        message: message.into(),
+        status: None,
+    })?;
+    let selected = if selected.is_null() {
+        json!({"mode":"effect","paths":[]})
+    } else {
+        selected
+    };
+    let decision = if failure.retryable() {
+        json!({"retry":true,"delay":delay})
+    } else {
+        json!({"retry":false})
+    };
+    let mut request = json!({"op":"session.retry","event":{"sessionID":event["sessionID"],"agent":event["agent"],"model":event["model"],"error":{"type":error.r#type,"message":error.message},"attempt":policy.attempts+1,"decision":decision},"timeoutMs":c.timeout});
+    if let Some(status) = error.status {
+        request["event"]["error"]["status"] = json!(status);
+    }
+    let result = {
+        let mut bridge = bridge.lock().await;
+        let instance = bridge.instance(c, &selected).await.map_err(|message| {
+            opencode_rust::session_step::SessionError {
+                r#type: "provider.error".into(),
+                message: message.into(),
+                status: None,
+            }
+        })?;
+        if let Some(instance) = instance {
+            request["instance"] = json!(instance);
+        }
+        bridge.retry_call(request, cancel.clone()).await
+    }
+    .map_err(|message| opencode_rust::session_step::SessionError {
+        r#type: "provider.error".into(),
+        message: message.into(),
+        status: None,
+    })?;
+    if cancel.is_cancelled() || result["decision"]["retry"] != true {
+        return Ok(false);
+    }
+    let delay = result["decision"]["delay"]
+        .as_f64()
+        .filter(|delay| delay.is_finite() && *delay >= 0.0)
+        .map(|delay| delay.ceil() as u64)
+        .unwrap_or(delay);
+    tokio::select! { _ = cancel.cancelled() => Ok(false), _ = tokio::time::sleep(std::time::Duration::from_millis(delay)) => Ok(!cancel.is_cancelled()) }
 }
 
 pub(super) async fn recover_overflow(
@@ -212,16 +406,17 @@ pub(super) async fn recover_overflow(
         super::emit(started);
         (original, draft, lead, tail_start, operation)
     };
-    let outcome = overflow_requests(
+    let outcome = bounded_requests(
         c,
         db,
         bridge,
         session,
-        OverflowHistory {
+        CompactionHistory {
             draft,
             original: &original,
             lead: &lead,
             tail_start,
+            overflow: true,
         },
         cancel.clone(),
     )
@@ -235,7 +430,7 @@ pub(super) async fn recover_overflow(
         )?;
     }
     let outcome = if cancel.is_cancelled() {
-        Err(json!({"type":"aborted","message":"Compaction interrupted"}))
+        Err(json!({"type":"compaction.interrupted","message":"Compaction was interrupted"}))
     } else {
         outcome.and_then(|mut result| {
             if result["mechanism"] != "hook" {
@@ -270,19 +465,20 @@ pub(super) async fn recover_overflow(
     Ok(succeeded)
 }
 
-struct OverflowHistory<'a> {
+struct CompactionHistory<'a> {
     draft: Value,
     original: &'a [Json],
     lead: &'a [Value],
     tail_start: usize,
+    overflow: bool,
 }
 
-async fn overflow_requests(
+async fn bounded_requests(
     c: &Config,
     db: &Arc<Mutex<Connection>>,
     bridge: &Arc<tokio::sync::Mutex<Bridge>>,
     session: &str,
-    history: OverflowHistory<'_>,
+    history: CompactionHistory<'_>,
     cancel: CancelSignal,
 ) -> std::result::Result<Value, Value> {
     let prepared = call(
@@ -296,11 +492,6 @@ async fn overflow_requests(
     )
     .await
     .map_err(|message| json!({"type":"provider.error","message":message}))?;
-    if prepared.get("result").is_some() {
-        return send_prepared(c, db, bridge, session, prepared, cancel)
-            .await
-            .map_err(compaction_error);
-    }
     let messages = prepared["event"]["messages"]
         .as_array()
         .ok_or_else(
@@ -323,15 +514,25 @@ async fn overflow_requests(
                 messages.iter().map(estimate_message).sum::<usize>()
             })
     });
-    let mut target = 170_000.min((size as f64 * 0.85).floor() as usize);
+    let mut target = if history.overflow {
+        170_000.min((size as f64 * 0.85).floor() as usize)
+    } else {
+        usize::MAX
+    };
+    let mut as_text = false;
+    let mut policy = CompactionRetry { attempts: 0 };
     let mut rejected = None;
     let mut shrink = [0.85, 0.70, 0.50, 0.35].into_iter();
     loop {
         if cancel.is_cancelled() {
-            return Err(json!({"type":"aborted","message":"Compaction interrupted"}));
+            return Err(
+                json!({"type":"compaction.interrupted","message":"Compaction was interrupted"}),
+            );
         }
         let mut request = prepared.clone();
-        if rejected.is_some() || estimated > target {
+        let flattened = prepared.get("result").is_none()
+            && (as_text || rejected.is_some() || estimated > target);
+        if flattened {
             let Some(transcript) = shrink_transcript(
                 &messages[history.tail_start.min(messages.len())..],
                 history.lead,
@@ -346,9 +547,15 @@ async fn overflow_requests(
             request["event"]["tools"] = json!({});
         }
         let request_size = estimate_request(&request["event"]);
-        match send_prepared(c, db, bridge, session, request, cancel.clone()).await {
+        match send_prepared(c, db, bridge, session, request, &mut policy, cancel.clone()).await {
             Ok(result) => return Ok(result),
-            Err(error) if error.r#type == "provider.context-overflow" => {
+            Err(error) if error.r#type == "provider.payload-too-large" && !flattened => {
+                as_text = true;
+            }
+            Err(error)
+                if error.r#type == "provider.context-overflow"
+                    || error.r#type == "provider.payload-too-large" =>
+            {
                 let Some(factor) = shrink.next() else {
                     return Err(compaction_error(error));
                 };

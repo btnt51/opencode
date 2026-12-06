@@ -194,7 +194,7 @@ fn code(value: &str) -> &'static str {
         _ => "PROVIDER_FAILED",
     }
 }
-fn failure(value: &Failure, output: bool) -> session_step::Failure {
+pub(super) fn failure(value: &Failure, output: bool) -> session_step::Failure {
     let kind = if value.class == Class::Context {
         FailureKind::ContextOverflow
     } else if matches!(

@@ -449,7 +449,7 @@ pub async fn run_step<D: Driver>(
     }
 }
 
-fn scheduled_delay(attempt: u32) -> u64 {
+pub fn scheduled_delay(attempt: u32) -> u64 {
     let random = std::fs::File::open("/dev/urandom")
         .ok()
         .and_then(|mut file| {
