@@ -539,8 +539,10 @@ pub fn valid_window(messages: &[Value], _provider: &str) -> bool {
                                             }
                                     }
                             }
-                            "effort" => ["effort", "previous"].iter().all(|key| part.get(key).is_none_or(Value::is_string)),
-                        "media" => {
+                            "effort" => ["effort", "previous"]
+                                .iter()
+                                .all(|key| part.get(key).is_none_or(Value::is_string)),
+                            "media" => {
                                 valid_media(&part["media"])
                                     && part.get("filename").is_none_or(Value::is_string)
                             }
