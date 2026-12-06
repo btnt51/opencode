@@ -107,13 +107,13 @@ class ResponsesProvider:
 class ControlOrderTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="m3-control-order-")
+        self.server = None
         self.addCleanup(self.cleanup_resources)
         self.root = Path(self.temp.name).resolve()
         self.a, self.b = self.root / "A", self.root / "B"
         self.a.mkdir()
         self.b.mkdir()
         self.provider = ResponsesProvider()
-        self.server = None
         self.sid = "order-" + uuid.uuid4().hex
         self.start_server()
         self.create_session(self.sid, self.a)
