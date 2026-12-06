@@ -529,23 +529,40 @@ async fn bounded_requests(
                 json!({"type":"compaction.interrupted","message":"Compaction was interrupted"}),
             );
         }
-        let mut request = prepared.clone();
-        let flattened = prepared.get("result").is_none()
-            && (as_text || rejected.is_some() || estimated > target);
-        if flattened {
-            let Some(transcript) = shrink_transcript(
+        let flatten = |budget| {
+            shrink_transcript(
                 &messages[history.tail_start.min(messages.len())..],
                 history.lead,
                 &prepared["event"]["system"],
-                target,
-            ) else {
+                budget,
+            )
+        };
+        let transcript = if prepared.get("result").is_none()
+            && (as_text || rejected.is_some() || estimated > target)
+        {
+            flatten(target).or_else(|| {
+                if rejected.is_none() && as_text {
+                    return flatten(usize::MAX);
+                }
+                None
+            })
+        } else {
+            None
+        };
+        let (request, flattened) = match transcript {
+            Some(transcript) => {
+                let mut request = prepared.clone();
+                request["event"]["messages"] = Value::Array(transcript);
+                request["event"]["tools"] = json!({});
+                (request, true)
+            }
+            None if rejected.is_some() || as_text => {
                 return Err(
                     json!({"type":"compaction.failed","message":"The compaction request cannot be reduced further without losing the latest exchange or checkpoint"}),
                 );
-            };
-            request["event"]["messages"] = Value::Array(transcript);
-            request["event"]["tools"] = json!({});
-        }
+            }
+            None => (prepared.clone(), false),
+        };
         let request_size = estimate_request(&request["event"]);
         match send_prepared(c, db, bridge, session, request, &mut policy, cancel.clone()).await {
             Ok(result) => return Ok(result),
