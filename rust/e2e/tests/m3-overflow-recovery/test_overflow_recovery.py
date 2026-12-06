@@ -25,6 +25,7 @@ class OverflowProvider:
         self.compaction_overflow = False
         self.compaction_failures_remaining = 0
         self.reported_usage = None
+        self.reject_checkpoint_resume = False
         self.primary_counts = {}
         self.lock = threading.Lock()
         owner = self
@@ -72,6 +73,14 @@ class OverflowProvider:
                             {"type": "response.failed", "response": {"id": "overflow-after-output", "status": "failed", "error": {"code": "context_length_exceeded", "message": "context length exceeded"}}},
                         ])
                         return
+
+                if owner.reject_checkpoint_resume and any(
+                    item.get("type") == "compaction" and item.get("id") == "overflow-checkpoint"
+                    for item in body.get("input", [])
+                    if isinstance(item, dict)
+                ):
+                    self.send_error_json()
+                    return
 
                 item = {"id": "overflow-answer", "type": "message", "role": "assistant", "status": "completed", "content": [{"type": "output_text", "text": "OVERFLOW_RECOVERED_ANSWER", "annotations": []}]}
                 response = {"id": "overflow-answer-response", "status": "completed", "output": [item]}
@@ -161,8 +170,18 @@ class OverflowRecoveryTests(unittest.TestCase):
     def auto_events(self, session_id):
         return [event for event in self.events(session_id) if event.get("type", "").startswith("session.compaction.") and event.get("data", {}).get("reason") == "auto"]
 
-    def primary_requests(self, marker):
-        return [request for request in self.provider.requests if marker in json.dumps(request["body"]) and not request["path"].endswith("/responses/compact") and not any(item.get("type") == "compaction_trigger" for item in request["body"].get("input", []) if isinstance(item, dict))]
+    def primary_requests(self, marker=None, start=0):
+        return [request for request in self.provider.requests[start:] if (marker is None or marker in json.dumps(request["body"])) and not request["path"].endswith("/responses/compact") and not any(item.get("type") == "compaction_trigger" for item in request["body"].get("input", []) if isinstance(item, dict))]
+
+    @staticmethod
+    def carries_checkpoint(request):
+        return any(
+            item.get("type") == "compaction"
+            and item.get("id") == "overflow-checkpoint"
+            and item.get("encrypted_content") == "overflow-checkpoint-cipher"
+            for item in request["body"].get("input", [])
+            if isinstance(item, dict)
+        )
 
     def compaction_requests(self):
         return [request for request in self.provider.requests if request["path"].endswith("/responses/compact") or any(item.get("type") == "compaction_trigger" for item in request["body"].get("input", []) if isinstance(item, dict))]
@@ -180,13 +199,17 @@ class OverflowRecoveryTests(unittest.TestCase):
                 self.exchange_history(session_id)
                 marker = "OF_R01_SINGLE_ADMISSION_" + uuid.uuid4().hex
                 item_id = "user-" + uuid.uuid4().hex
-                self.provider.always_overflow_markers.add(marker)
+                self.provider.overflow_markers.add(marker)
+                self.provider.reject_checkpoint_resume = True
+                request_start = len(self.provider.requests)
                 self.server.command("session.prompt", sessionID=session_id, itemID=item_id, text=marker)
                 self.server.command("session.awaitIdle", sessionID=session_id)
-                primaries = self.primary_requests(marker)
+                primaries = self.primary_requests(start=request_start)
                 compactions = self.compaction_requests()
                 self.assertEqual(len(primaries), 2)
                 self.assertEqual(len(compactions), 1)
+                self.assertIn(marker, json.dumps(primaries[0]["body"]))
+                self.assertTrue(self.carries_checkpoint(primaries[1]))
                 self.assertEqual(sum(message.get("itemID") == item_id for message in self.history(session_id)), 1)
                 events = self.auto_events(session_id)
                 self.assertTrue(any(event.get("type") == "session.compaction.started" for event in events))
@@ -200,21 +223,32 @@ class OverflowRecoveryTests(unittest.TestCase):
                 self.assertEqual(execution.get("status"), "failed")
 
     def test_of_r01_primary_overflow_before_output_recovers_and_admits_once(self):
-        self.start("openai-responses")
-        session_id = self.create()
-        self.exchange_history(session_id)
-        marker = "OF_R01_RECOVER_" + uuid.uuid4().hex
-        self.provider.overflow_markers.add(marker)
-        item_id = self.prompt(session_id, marker)
-        self.assertEqual(len(self.primary_requests(marker)), 2)
-        self.assertEqual(len(self.compaction_requests()), 1)
-        self.assertEqual(sum(message.get("itemID") == item_id for message in self.history(session_id)), 1)
-        history = json.dumps(self.history(session_id))
-        self.assertIn("OVERFLOW_RECOVERED_ANSWER", history)
-        auto = self.auto_events(session_id)
-        self.assertTrue(any(event.get("type") == "session.compaction.started" for event in auto))
-        self.assertTrue(any(event.get("type") == "session.compaction.ended" for event in auto))
-        self.assertFalse(any(event.get("type") == "session.compaction.failed" for event in auto))
+        for route in ("openai-responses", "xai-responses"):
+            with self.subTest(route=route):
+                if self.server:
+                    self.server.close()
+                self.server = None
+                self.provider.close()
+                self.provider = OverflowProvider()
+                self.start(route)
+                session_id = self.create()
+                self.exchange_history(session_id)
+                marker = "OF_R01_RECOVER_" + uuid.uuid4().hex
+                self.provider.overflow_markers.add(marker)
+                request_start = len(self.provider.requests)
+                item_id = self.prompt(session_id, marker)
+                primaries = self.primary_requests(start=request_start)
+                self.assertEqual(len(primaries), 2)
+                self.assertIn(marker, json.dumps(primaries[0]["body"]))
+                self.assertTrue(self.carries_checkpoint(primaries[1]))
+                self.assertEqual(len(self.compaction_requests()), 1)
+                self.assertEqual(sum(message.get("itemID") == item_id for message in self.history(session_id)), 1)
+                history = json.dumps(self.history(session_id))
+                self.assertIn("OVERFLOW_RECOVERED_ANSWER", history)
+                auto = self.auto_events(session_id)
+                self.assertEqual(sum(event.get("type") == "session.compaction.started" for event in auto), 1)
+                self.assertEqual(sum(event.get("type") == "session.compaction.ended" for event in auto), 1)
+                self.assertFalse(any(event.get("type") == "session.compaction.failed" for event in auto))
 
     def test_of_r02_r03_repeated_context_rejections_are_bounded_and_clip_old_history(self):
         self.start()
