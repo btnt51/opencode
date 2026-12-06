@@ -32,7 +32,7 @@ impl Api {
                 .and_then(|p| p[1].to_str())
                 .ok_or(())
         };
-        if get("--tool-policy")? != "none" {
+        if !super::super::agent::validate_tui(args) {
             return Err(());
         }
         // The native agent holds its database in SQLite EXCLUSIVE locking mode.
@@ -1593,7 +1593,7 @@ async fn session_route(
 }
 
 pub(super) async fn job_route(state: &Arc<State>, request: Request<Incoming>) -> Response<Body> {
-    let auth = if state.tui.is_some() && !state.prepared_route {
+    let auth = if state.tui.is_some() {
         basic(&state.token)
     } else {
         format!("Bearer {}", state.token)

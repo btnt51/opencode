@@ -74,9 +74,13 @@ pub(super) async fn call(
     if let Some(instance) = instance {
         request["instance"] = json!(instance);
     }
-    bridge
-        .cancellable_call(request, cancel, "session.retry.cancel")
-        .await
+    let result = bridge
+        .cancellable_call(request, cancel.clone(), "session.retry.cancel")
+        .await;
+    if cancel.is_cancelled() {
+        return Err("INTERRUPTED");
+    }
+    result
 }
 
 pub(super) async fn compact(

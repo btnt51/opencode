@@ -1194,6 +1194,26 @@ impl Driver for Native<'_> {
                         .exchange(&self.c, request, cancel.clone())
                         .await?
                 };
+                if self.c.model_route.is_some() && result["completed"] == false {
+                    let failure = decode_failure(
+                        &json!({"code":"PROVIDER_FAILED","error":result["error"],"kind":{"type":"terminal"}}),
+                    );
+                    self.settle(
+                        (String::new(), Vec::new()),
+                        &input,
+                        Some("PROVIDER_FAILED"),
+                        &cancel,
+                    )
+                    .await?;
+                    if let Some(assistant) = self.messages.first_mut() {
+                        assistant["error"] = result["error"].clone();
+                    }
+                    return Ok(AttemptResult::Failed {
+                        failure,
+                        output_started: false,
+                        tools_interrupted: false,
+                    });
+                }
                 let content = result["content"]
                     .as_str()
                     .ok_or("PROVIDER_PROTOCOL")?

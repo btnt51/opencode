@@ -297,7 +297,7 @@ async function cancelOwned(request: Envelope) {
   if (
     !job ||
     !(request.op === "session.retry.cancel"
-      ? job.request.op === "session.retry"
+      ? ["session.retry", "model.prepare", "model.http", "model.execute"].includes(job.request.op)
       : job.request.op === "rpc.call" && job.request.rpcID === "opencode.bridge.legacyTools" && job.request.method === "execute" &&
         typeof job.request.input === "object" && job.request.input !== null &&
         (job.request.input as { name?: unknown }).name === "echo") ||

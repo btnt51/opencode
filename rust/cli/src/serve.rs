@@ -65,7 +65,6 @@ struct Subscriber {
     bytes: Arc<std::sync::atomic::AtomicUsize>,
 }
 struct State {
-    prepared_route: bool,
     token: String,
     directory: String,
     profile: std::path::PathBuf,
@@ -113,13 +112,6 @@ pub fn main(args: &[OsString]) -> ExitCode {
             agent_args.extend_from_slice(pair);
         }
     }
-    if tui
-        && agent_args
-            .chunks_exact(2)
-            .any(|pair| pair[0] == "--locations-config")
-    {
-        return invalid();
-    }
     let Ok(token) = std::env::var("OPENCODE_RUST_HTTP_TOKEN") else {
         return invalid();
     };
@@ -144,10 +136,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
             .unwrap()[1],
     );
     let tui = if tui {
-        if !agent_args
-            .chunks_exact(2)
-            .any(|pair| pair[0] == "--tool-policy" && pair[1] == "none")
-        {
+        if !super::agent::validate_tui(&agent_args) {
             return invalid();
         }
         Some(agent_args.clone())
@@ -229,7 +218,6 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 let Ok(address) = listener.local_addr() else { return false };
                 let tui = match tui { Some(args) => match tui_api::Api::new(&args) { Ok(api) => Some(api), Err(_) => return false }, None => None };
                 let state = Arc::new(State {
-                    prepared_route: agent_args.chunks_exact(2).any(|pair| pair[0] == "--model-route"),
                     token, directory, profile, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
                     dispatch: Arc::new(Semaphore::new(10)), commands: Arc::new(Semaphore::new(16)),
                     stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false), sequence: std::sync::atomic::AtomicU64::new(1),

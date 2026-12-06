@@ -457,6 +457,23 @@ fn config(args: &[OsString]) -> Result<Config> {
 pub(super) fn validate(args: &[OsString]) -> bool {
     config(args).is_ok()
 }
+pub(super) fn validate_tui(args: &[OsString]) -> bool {
+    let Ok(config) = config(args) else {
+        return false;
+    };
+    let supported = |profile: &Config| {
+        profile.tool_policy == "none"
+            || profile.model_route.is_some() && profile.logical && profile.tool_policy == "read"
+    };
+    if config.locations.is_empty() {
+        return supported(&config);
+    }
+    config
+        .locations
+        .values()
+        .any(|profile| profile.model_route.is_some())
+        && config.locations.values().all(|profile| supported(profile))
+}
 tokio::task_local! { static PERIOD_ID: String; }
 fn emit(mut value: Value) {
     if matches!(
