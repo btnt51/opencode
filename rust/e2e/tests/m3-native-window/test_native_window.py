@@ -73,11 +73,11 @@ class Provider:
                         events = [{"type": "response.created", "response": {"id": "nw-resp", "status": "in_progress"}}, {"type": "response.output_item.added", "output_index": 0, "item": {"id": item["id"], "type": "message", "role": "assistant", "status": "in_progress", "content": []}}, {"type": "response.content_part.added", "output_index": 0, "content_index": 0, "item_id": item["id"], "part": {"type": "output_text", "text": ""}}, {"type": "response.output_text.delta", "output_index": 0, "content_index": 0, "item_id": item["id"], "delta": answer}, {"type": "response.output_text.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "text": answer}, {"type": "response.content_part.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "part": {"type": "output_text", "text": answer}}, {"type": "response.output_item.done", "output_index": 0, "item": item}, {"type": "response.completed", "response": response}]
                     frames = [("data: " + json.dumps(event) + "\n\n").encode() for event in events]
                 data = b"".join(frames)
-                self.send_response(200)
-                self.send_header("Content-Type", "text/event-stream")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
                 try:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
                     self.wfile.write(data)
                 except (BrokenPipeError, ConnectionResetError):
                     if not (trigger and owner.hold):
@@ -258,7 +258,8 @@ class NativeWindowTests(unittest.TestCase):
         self.start("xai-responses")
         sid = "xai-" + uuid.uuid4().hex
         self.create(sid)
-        self.prompt(sid, "xai window " + "b" * 60000)
+        text = "xai window " + "b" * 60000
+        user_id = self.prompt(sid, text)
         self.compact(sid)
         history = self.history(sid)
         checkpoints = [m for m in history if m.get("type") == "compaction" and m.get("status") == "completed"]
@@ -270,20 +271,25 @@ class NativeWindowTests(unittest.TestCase):
         self.assertEqual(replacement[0].get("providerMetadata", {}).get("xai", {}).get("type"), "message")
         self.assertEqual(replacement[1].get("role"), "assistant")
         self.assertEqual(replacement[1].get("content"), [{"type": "compaction", "provider": "xai", "id": "native-cmp-1", "encrypted": "native-opaque-1"}])
-        self.assertEqual(sum(m.get("type") == "user" for m in history), 1)
+        users = [m for m in history if m.get("role") == "user"]
+        self.assertEqual(len(users), 1)
+        self.assertEqual(users[0].get("itemID"), user_id)
+        self.assertEqual(users[0].get("content"), text)
         self.evidence("xai", sid, replacement, self.server.log(sid))
 
     def test_reopen_uses_updated_instructions_and_replaces_checkpoint(self):
         self.start()
         sid = "restart-" + uuid.uuid4().hex
         self.create(sid)
-        self.prompt(sid, "first window " + "c" * 60000)
+        first_text = "first window " + "c" * 60000
+        first_user_id = self.prompt(sid, first_text)
         self.compact(sid)
         self.server.close()
         (self.server.directory / "AGENTS.md").write_text("NATIVE_WINDOW_CURRENT_INSTRUCTIONS")
         request_count = len(self.provider.requests)
         self.server = Server(self.root, self.provider, "openai-responses")
-        self.prompt(sid, "second window " + "d" * 60000)
+        second_text = "second window " + "d" * 60000
+        second_user_id = self.prompt(sid, second_text)
         self.compact(sid)
         requests = [r["body"] for r in self.provider.requests[request_count:]]
         request_wire = json.dumps(requests)
@@ -300,7 +306,9 @@ class NativeWindowTests(unittest.TestCase):
         self.assertNotIn("native-cmp-1", newest)
         self.assertIn(f"native-cmp-{self.provider.compactions}", newest)
         self.assertIn(f"native-opaque-{self.provider.compactions}", newest)
-        self.assertEqual(sum(m.get("type") == "user" for m in history), 2)
+        users = [m for m in history if m.get("role") == "user"]
+        self.assertEqual([m.get("itemID") for m in users], [first_user_id, second_user_id])
+        self.assertEqual([m.get("content") for m in users], [first_text, second_text])
         self.assertIn("second window", first_reopened)
 
     def test_provider_failure_and_invalid_result_do_not_erase_prior_users(self):
@@ -374,6 +382,7 @@ class NativeWindowTests(unittest.TestCase):
         self.assertTrue(result.get("ok"))
         self.server = Server(self.root, self.provider, "openai-responses")
         request_count = len(self.provider.requests)
+        self.assertIsNone(self.server.command("session.resume", sessionID=sid))
         self.server.command("session.awaitIdle", sessionID=sid)
         delivery_wire = json.dumps([r["body"] for r in self.provider.requests[request_count:]])
         self.assertIn("synthetic excluded marker", delivery_wire)
@@ -382,11 +391,12 @@ class NativeWindowTests(unittest.TestCase):
         checkpoint = next(m for m in reversed(history) if m.get("type") == "compaction" and m.get("status") == "completed")
         window = json.dumps(checkpoint.get("native", {}).get("messages", []))
         self.assertEqual(sum(m.get("type") == "compaction" for m in history), 1)
-        self.assertIn(u1, window)
-        self.assertIn(u2, window)
         self.assertLess(window.index("user one marker"), window.index("user two marker"))
         self.assertNotIn(item_id, window)
         self.assertNotIn("synthetic excluded marker", window)
+        users = [m for m in history if m.get("role") == "user"]
+        self.assertEqual([m.get("itemID") for m in users], [u1, u2])
+        self.assertEqual([m.get("content") for m in users], ["user one marker", "user two marker"])
         self.evidence("synthetic", sid, checkpoint.get("native", {}).get("messages", []), self.server.log(sid))
 
     def test_ascii_15000_token_boundary_keeps_whole_message(self):
