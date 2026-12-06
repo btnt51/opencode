@@ -1,0 +1,62 @@
+{
+  "story": "4-070",
+  "task": "M3.16.r02",
+  "accepted": true,
+  "attempt": 6,
+  "platform": "Linux ARM64",
+  "candidate": "6b62e1bb083959b4d1caa9396d17384c4934eb73",
+  "binary_sha256": "1b48e7064af909d68705e729c6b168cc475109017d78dc0ba69c7a012481d3da",
+  "build": "specs/evidence/rust-m3-compaction-terminal/build.json",
+  "reference": {
+    "path": "specs/evidence/rust-m3-compaction-terminal/reference-scope.md",
+    "sha256": "1d61a0d2d1890b03ea1832bcbc630d090244f46c3b620f7e02c35253b4cd2820"
+  },
+  "review": "Independent review approved the pinned pre-rejection fallback, interruptible response body and actual 429 compaction retry. Final review confirmed the public-only retry-hook filter and exact two-request exhaustion fix. All affected final cases and retained 503 cases were rerun on the same frozen product.",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m3-compaction-terminal/terminal-r4-build.log.gz",
+      "sha256": "3817f6c86ab158e84c76566ef660ad829e10be60157b38116d76b39588659600"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-terminal/terminal-r4-final-cargo.log.gz",
+      "sha256": "0602a94f110059f078c04646f2d4c8c46186c9679519bd178cb99e6cfd5c12ea"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-terminal/terminal-r6-retained-503.log.gz",
+      "sha256": "df9e8e74d21c0ac03f722c10d55a852a60f33df63e22c9f32e8f9455c2d79ffd"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-terminal/terminal-r6-affected.log.gz",
+      "sha256": "c1b1910b8cec8991d0136edc4bdfe3932675b8f9efcb1c82f394b3b43df307ac"
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-terminal/terminal-r4-retained.log.gz",
+      "sha256": "f4015ae47abb48e42557020cd9d11318846dd4b9fd61d650be3e501ed432b98e",
+      "status": "partial",
+      "resolution": "Seven regressions passed. The three retained HTTP 503 expectations were updated to pinned provider.internal and passed in r6 on the same product."
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-terminal/terminal-r5-public-a.log.gz",
+      "sha256": "9451e18311f094992ac953a368def1f8099943b44c478c4b7358e694df10837e",
+      "status": "partial",
+      "resolution": "Eight methods passed, including transport cleanup after headers. The two-request small-history exhaustion oracle was corrected and passed in r6."
+    },
+    {
+      "path": "specs/evidence/rust-m3-compaction-terminal/terminal-r5-public-b.log.gz",
+      "sha256": "b44fa77de710a658661ea98bb104e019922678ffefddcffd5f2ffc95fa694b16",
+      "status": "partial",
+      "resolution": "Four methods passed, including the route and active cancellation matrix. The five 429/retry-wait methods were corrected to register on explicit route provider IDs and passed in r6."
+    }
+  ],
+  "verification": {
+    "public_methods": 18,
+    "retained_cases": 10,
+    "rust_passed": 57,
+    "rust_ignored_public_drivers": 10,
+    "fmt": "PASS",
+    "cargo_check": "PASS",
+    "clippy_all_targets": "PASS",
+    "focused_sdk_and_bridge_typecheck": "PASS"
+  },
+  "scope": "Linux ARM64 manual and automatic compaction on explicit OpenAI and xAI HTTP routes. Verified payload conversion, counted shrink, last-good window, general 429 policy/hook, typed terminal 503, before- and after-headers cancellation, interrupted retry wait and successful continuation. Transport-specific timeout and unreachable schedules follow the existing Rust policy, outside the qualified general retry cases."
+}
