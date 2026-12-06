@@ -26,6 +26,7 @@ class OverflowProvider:
         self.compaction_failures_remaining = 0
         self.reported_usage = None
         self.reject_checkpoint_resume = False
+        self.success_answer = "OVERFLOW_RECOVERED_ANSWER"
         self.primary_counts = {}
         self.lock = threading.Lock()
         owner = self
@@ -82,7 +83,8 @@ class OverflowProvider:
                     self.send_error_json()
                     return
 
-                item = {"id": "overflow-answer", "type": "message", "role": "assistant", "status": "completed", "content": [{"type": "output_text", "text": "OVERFLOW_RECOVERED_ANSWER", "annotations": []}]}
+                answer = owner.success_answer
+                item = {"id": "overflow-answer", "type": "message", "role": "assistant", "status": "completed", "content": [{"type": "output_text", "text": answer, "annotations": []}]}
                 response = {"id": "overflow-answer-response", "status": "completed", "output": [item]}
                 if owner.reported_usage:
                     response["usage"] = owner.reported_usage
@@ -90,9 +92,9 @@ class OverflowProvider:
                     {"type": "response.created", "response": {"id": "overflow-answer-response", "status": "in_progress"}},
                     {"type": "response.output_item.added", "output_index": 0, "item": {"id": item["id"], "type": "message", "role": "assistant", "status": "in_progress", "content": []}},
                     {"type": "response.content_part.added", "output_index": 0, "content_index": 0, "item_id": item["id"], "part": {"type": "output_text", "text": ""}},
-                    {"type": "response.output_text.delta", "output_index": 0, "content_index": 0, "item_id": item["id"], "delta": "OVERFLOW_RECOVERED_ANSWER"},
-                    {"type": "response.output_text.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "text": "OVERFLOW_RECOVERED_ANSWER"},
-                    {"type": "response.content_part.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "part": {"type": "output_text", "text": "OVERFLOW_RECOVERED_ANSWER"}},
+                    {"type": "response.output_text.delta", "output_index": 0, "content_index": 0, "item_id": item["id"], "delta": answer},
+                    {"type": "response.output_text.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "text": answer},
+                    {"type": "response.content_part.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "part": {"type": "output_text", "text": answer}},
                     {"type": "response.output_item.done", "output_index": 0, "item": item},
                     {"type": "response.completed", "response": response},
                 ])
@@ -235,6 +237,8 @@ class OverflowRecoveryTests(unittest.TestCase):
                 self.exchange_history(session_id)
                 marker = "OF_R01_RECOVER_" + uuid.uuid4().hex
                 self.provider.overflow_markers.add(marker)
+                answer = "OF_R01_RESUMED_RESPONSE_" + uuid.uuid4().hex
+                self.provider.success_answer = answer
                 request_start = len(self.provider.requests)
                 item_id = self.prompt(session_id, marker)
                 primaries = self.primary_requests(start=request_start)
@@ -243,8 +247,11 @@ class OverflowRecoveryTests(unittest.TestCase):
                 self.assertTrue(self.carries_checkpoint(primaries[1]))
                 self.assertEqual(len(self.compaction_requests()), 1)
                 self.assertEqual(sum(message.get("itemID") == item_id for message in self.history(session_id)), 1)
-                history = json.dumps(self.history(session_id))
-                self.assertIn("OVERFLOW_RECOVERED_ANSWER", history)
+                history_result = self.server.command("session.history", sessionID=session_id)
+                messages = history_result["messages"]
+                prompt_index = next(index for index, message in enumerate(messages) if message.get("itemID") == item_id)
+                self.assertTrue(any(message.get("role") == "assistant" and answer in json.dumps(message) for message in messages[prompt_index + 1:]))
+                self.assertEqual(history_result.get("lastExecution", {}).get("status"), "completed")
                 auto = self.auto_events(session_id)
                 self.assertEqual(sum(event.get("type") == "session.compaction.started" for event in auto), 1)
                 self.assertEqual(sum(event.get("type") == "session.compaction.ended" for event in auto), 1)
