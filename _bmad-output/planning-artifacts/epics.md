@@ -5244,19 +5244,19 @@ So that пользователь сохраняет правильные inbox, 
 **Источник:** [specs/rust-atomic-plan-m0-m4.md, строка 527](../../specs/rust-atomic-plan-m0-m4.md).
 **Поверхности для brief:** `rust/target/continuation-worktree/rust/cli/src/session_execution.rs`, `rust/target/continuation-worktree/rust/cli/src/session_step.rs`, `rust/target/continuation-worktree/rust/cli/src/instructions.rs`.
 
-### Story 4.36: Native strategy registration and latest-wins selection.
+### Story 4.36: Выбор нативного сжатия по возможностям маршрута модели.
 
 **ID:** `4-036` · **Legacy:** `M3.15.r01` · **Parent:** `M3.15` · **FR:** FR4 · **Статус:** `planned`.
 
 As a пользователь OpenCode,
-I want Native strategy registration and latest-wins selection,
+I want Выбор нативного сжатия по возможностям маршрута модели,
 So that пользователь сохраняет правильные inbox, контекст, продолжение и recovery при steering, restart и compaction.
 
 **Acceptance Criteria:**
 
 **Given** выполнены обязательные входные условия: M3.12.
 **When** выполнен ограниченный результат `M3.15.r01` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Native strategy registration and latest-wins selection.
+**Then** OpenAI Responses выбирает trigger и реально вызывает /responses; xAI Responses выбирает endpoint /responses/compact; Chat без поддержки возвращает provider.unsupported-operation без ввода-вывода. Ошибка поддерживаемого trigger не переключает маршрут на endpoint.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-004 / M3.12.r01, 4-012 / M3.12.r02, 4-013 / M3.12.r03, 4-019 / M3.12.r04.
@@ -5464,19 +5464,19 @@ So that пользователь сохраняет правильные inbox, 
 **Источник:** [specs/rust-atomic-plan-m0-m4.md, строка 523](../../specs/rust-atomic-plan-m0-m4.md).
 **Поверхности для brief:** `rust/target/continuation-worktree/rust/cli/src/session_execution.rs`, `rust/target/continuation-worktree/rust/cli/src/session_step.rs`, `rust/target/continuation-worktree/rust/cli/src/instructions.rs`.
 
-### Story 4.47: Prepared request passed to strategy.
+### Story 4.47: Подготовленный запрос передаётся выбранному механизму маршрута.
 
 **ID:** `4-047` · **Legacy:** `M3.15.r02` · **Parent:** `M3.15` · **FR:** FR4 · **Статус:** `planned`.
 
 As a пользователь OpenCode,
-I want Prepared request passed to strategy,
+I want Подготовленный запрос передаётся выбранному механизму маршрута,
 So that пользователь сохраняет правильные inbox, контекст, продолжение и recovery при steering, restart и compaction.
 
 **Acceptance Criteria:**
 
 **Given** выполнены обязательные входные условия: M3.15.r01.
 **When** выполнен ограниченный результат `M3.15.r02` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Prepared request passed to strategy.
+**Then** В trigger или endpoint попадает подготовленный запрос модели с эффектами применимых request hooks; сверить содержимое на публичной границе.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-036 / M3.15.r01.
@@ -5556,7 +5556,7 @@ So that пользователь сохраняет правильные inbox, 
 
 **Given** выполнены обязательные входные условия: M3.04.r01.
 **When** выполнен ограниченный результат `M3.04.r03` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Compaction priority до move.
+**Then** Проверять приоритет фактической доставки compaction control перед move через рабочую службу сжатия.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-040 / M3.04.r01.
@@ -5624,19 +5624,19 @@ So that пользователь сохраняет правильные inbox, 
 **Источник:** [specs/rust-atomic-plan-m0-m4.md, строка 507](../../specs/rust-atomic-plan-m0-m4.md).
 **Поверхности для brief:** `rust/target/continuation-worktree/rust/cli/src/session_execution.rs`, `rust/target/continuation-worktree/rust/cli/src/session_step.rs`, `rust/target/continuation-worktree/rust/cli/src/instructions.rs`.
 
-### Story 4.55: Replacement window persisted.
+### Story 4.55: Сохранение и повторная загрузка окна нативного сжатия.
 
 **ID:** `4-055` · **Legacy:** `M3.15.r03` · **Parent:** `M3.15` · **FR:** FR4 · **Статус:** `planned`.
 
 As a пользователь OpenCode,
-I want Replacement window persisted,
+I want Сохранение и повторная загрузка окна нативного сжатия,
 So that пользователь сохраняет правильные inbox, контекст, продолжение и recovery при steering, restart и compaction.
 
 **Acceptance Criteria:**
 
 **Given** выполнены обязательные входные условия: M3.15.r02.
 **When** выполнен ограниченный результат `M3.15.r03` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Replacement window persisted.
+**Then** Сохранить и повторно загрузить фактическое окно из trigger checkpoint или endpoint replacement вместе с происхождением модели.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-047 / M3.15.r02.
@@ -5704,19 +5704,19 @@ So that пользователь сохраняет правильные inbox, 
 **Источник:** [specs/rust-atomic-plan-m0-m4.md, строка 508](../../specs/rust-atomic-plan-m0-m4.md).
 **Поверхности для brief:** `rust/target/continuation-worktree/rust/cli/src/session_execution.rs`, `rust/target/continuation-worktree/rust/cli/src/session_step.rs`, `rust/target/continuation-worktree/rust/cli/src/instructions.rs`.
 
-### Story 4.59: Core retains policy/usage/checkpoint ownership.
+### Story 4.59: Политика сжатия, usage и публикация checkpoint принадлежат Core.
 
 **ID:** `4-059` · **Legacy:** `M3.15.r04` · **Parent:** `M3.15` · **FR:** FR4 · **Статус:** `planned`.
 
 As a пользователь OpenCode,
-I want Core retains policy/usage/checkpoint ownership,
+I want Политика сжатия, usage и публикация checkpoint принадлежат Core,
 So that пользователь сохраняет правильные inbox, контекст, продолжение и recovery при steering, restart и compaction.
 
 **Acceptance Criteria:**
 
 **Given** выполнены обязательные входные условия: M3.15.r03.
 **When** выполнен ограниченный результат `M3.15.r04` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Core retains policy/usage/checkpoint ownership.
+**Then** Проверить владение Core вокруг route.compact, включая поддерживаемое переопределение результата хуком session.compaction.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-055 / M3.15.r03.
@@ -5816,7 +5816,7 @@ So that пользователь сохраняет правильные inbox, 
 
 **Given** выполнены обязательные входные условия: M3.12,M3.15.
 **When** выполнен ограниченный результат `M3.14.r01` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Completed compaction moves instruction epoch.
+**Then** В переходе epoch учитывать успешную публикацию checkpoint сжатия в Session.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-004 / M3.12.r01, 4-012 / M3.12.r02, 4-013 / M3.12.r03, 4-019 / M3.12.r04, 4-036 / M3.15.r01, 4-047 / M3.15.r02, 4-055 / M3.15.r03, 4-059 / M3.15.r04.
@@ -5836,7 +5836,7 @@ So that пользователь сохраняет правильные inbox, 
 
 **Given** выполнены обязательные входные условия: M3.15.
 **When** выполнен ограниченный результат `M3.17.r02` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Compaction control conflict/cancel/result.
+**Then** Проверять pending, конфликт, отмену и фактический терминальный результат control через службу сжатия; отдельно от одного admission.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-036 / M3.15.r01, 4-047 / M3.15.r02, 4-055 / M3.15.r03, 4-059 / M3.15.r04.
@@ -5896,7 +5896,7 @@ So that пользователь сохраняет правильные inbox, 
 
 **Given** выполнены обязательные входные условия: M3.17.r01–M3.17.r02.
 **When** выполнен ограниченный результат `M3.17.r03` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Pending control priority and delivery ordering.
+**Then** Проверять доставку реального compaction control и упорядочение с другими ожидающими элементами.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-060 / M3.17.r01, 4-065 / M3.17.r02.
@@ -5904,19 +5904,19 @@ So that пользователь сохраняет правильные inbox, 
 **Источник:** [specs/rust-atomic-plan-m0-m4.md, строка 537](../../specs/rust-atomic-plan-m0-m4.md).
 **Поверхности для brief:** `rust/target/continuation-worktree/rust/cli/src/session_execution.rs`, `rust/target/continuation-worktree/rust/cli/src/session_step.rs`, `rust/target/continuation-worktree/rust/cli/src/instructions.rs`.
 
-### Story 4.69: Overflow detected and one rebuild only.
+### Story 4.69: Ограниченное восстановление после переполнения контекста.
 
 **ID:** `4-069` · **Legacy:** `M3.16.r01` · **Parent:** `M3.16` · **FR:** FR4 · **Статус:** `planned`.
 
 As a пользователь OpenCode,
-I want Overflow detected and one rebuild only,
+I want Ограниченное восстановление после переполнения контекста,
 So that пользователь сохраняет правильные inbox, контекст, продолжение и recovery при steering, restart и compaction.
 
 **Acceptance Criteria:**
 
 **Given** выполнены обязательные входные условия: M3.06–09,M3.15.
 **When** выполнен ограниченный результат `M3.16.r01` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Overflow detected and one rebuild only.
+**Then** На целевом профиле отдельно проверить бюджет логического восстановления и физические запросы укороченной истории при сжатии; установить границы по OpenCode 2.3.2.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-003 / M3.06.r01, 4-010 / M3.06.r02, 4-011 / M3.06.r03, 4-016 / M3.06.r04, 4-027 / M3.07.r01, 4-041 / M3.07.r02, 4-042 / M3.07.r03, 4-053 / M3.07.r04, 4-028 / M3.08.r01, 4-043 / M3.08.r02, 4-054 / M3.08.r03, 4-058 / M3.09.r01, 4-063 / M3.09.r02, 4-067 / M3.09.r03, 4-036 / M3.15.r01, 4-047 / M3.15.r02, 4-055 / M3.15.r03, 4-059 / M3.15.r04.
@@ -5936,7 +5936,7 @@ So that пользователь сохраняет правильные inbox, 
 
 **Given** выполнены обязательные входные условия: M3.16.r01.
 **When** выполнен ограниченный результат `M3.16.r02` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Rejection/interruption paths have bounded terminal state.
+**Then** Сверять пределы и учёт ошибок/прерываний с целевым механизмом маршрута версии 2.3.2.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-069 / M3.16.r01.
@@ -5956,7 +5956,7 @@ So that пользователь сохраняет правильные inbox, 
 
 **Given** выполнены обязательные входные условия: M3.16.r01.
 **When** выполнен ограниченный результат `M3.16.r03` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Usage/checkpoint survives rebuild.
+**Then** Сверять usage и checkpoint после восстановления с реальными результатами целевого маршрута.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-069 / M3.16.r01.
@@ -5976,7 +5976,7 @@ So that пользователь сохраняет правильные inbox, 
 
 **Given** выполнены обязательные входные условия: M3.01–20.
 **When** выполнен ограниченный результат `M3.21.r01` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Closure: R3 corpus, Instructions/compaction/controls/jobs, profiles, regression, review and act.
+**Then** Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 4-001 / M3.01.r01, 4-005 / M3.01.r02, 4-006 / M3.01.r03, 4-014 / M3.02.r01, 4-023 / M3.02.r02, 4-024 / M3.02.r03, 4-015 / M3.03.r01, 4-025 / M3.03.r02, 4-026 / M3.03.r03, 4-040 / M3.04.r01, 4-050 / M3.04.r02, 4-051 / M3.04.r03, 4-052 / M3.04.r04, 4-002 / M3.05.r01, 4-007 / M3.05.r02, 4-008 / M3.05.r03, 4-009 / M3.05.r04, 4-003 / M3.06.r01, 4-010 / M3.06.r02, 4-011 / M3.06.r03, 4-016 / M3.06.r04, 4-027 / M3.07.r01, 4-041 / M3.07.r02, 4-042 / M3.07.r03, 4-053 / M3.07.r04, 4-028 / M3.08.r01, 4-043 / M3.08.r02, 4-054 / M3.08.r03, 4-058 / M3.09.r01, 4-063 / M3.09.r02, 4-067 / M3.09.r03, 4-017 / M3.10.r01, 4-029 / M3.10.r02, 4-030 / M3.10.r03, 4-018 / M3.11.r01, 4-031 / M3.11.r02, 4-044 / M3.11.r03, 4-004 / M3.12.r01, 4-012 / M3.12.r02, 4-013 / M3.12.r03, 4-019 / M3.12.r04, 4-032 / M3.13.r01, 4-045 / M3.13.r02, 4-046 / M3.13.r03, 4-064 / M3.14.r01, 4-033 / M3.14.r02, 4-034 / M3.14.r03, 4-035 / M3.14.r04, 4-036 / M3.15.r01, 4-047 / M3.15.r02, 4-055 / M3.15.r03, 4-059 / M3.15.r04, 4-069 / M3.16.r01, 4-070 / M3.16.r02, 4-071 / M3.16.r03, 4-060 / M3.17.r01, 4-065 / M3.17.r02, 4-068 / M3.17.r03, 4-020 / M3.18.r01, 4-037 / M3.18.r02, 4-048 / M3.18.r03, 4-021 / M3.19.r01, 4-038 / M3.19.r02, 4-049 / M3.19.r03, 4-056 / M3.19.r04, 4-022 / M3.20.r01, 4-039 / M3.20.r02, 4-061 / M3.20.r03, 4-062 / M3.20.r04, 4-057 / M3.20.r05, 4-066 / M3.20.r06.

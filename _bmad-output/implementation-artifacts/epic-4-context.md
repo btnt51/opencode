@@ -43,7 +43,7 @@
 - Story 4.33: Session move retains epoch and destination updates are chronological
 - Story 4.34: Committed revert clears epoch
 - Story 4.35: Fork adopts newest values when history cutoff is earlier
-- Story 4.36: Native strategy registration and latest-wins selection
+- Story 4.36: Выбор нативного сжатия по возможностям маршрута модели
 - Story 4.37: Job cancellation releases owned resources
 - Story 4.38: Projection reconstructs derived state
 - Story 4.39: Crash before/after delivery
@@ -54,7 +54,7 @@
 - Story 4.44: Dispose/cleanup selected instance
 - Story 4.45: Only incomplete initial delta is blocked
 - Story 4.46: Recovery source produces chronological update
-- Story 4.47: Prepared request passed to strategy
+- Story 4.47: Подготовленный запрос передаётся выбранному механизму маршрута
 - Story 4.48: Restart recovers job and Session relation
 - Story 4.49: Replay cursor/order/reconnect
 - Story 4.50: Idle steers priority
@@ -62,11 +62,11 @@
 - Story 4.52: FIFO выдаёт ровно один queued item перед reevaluation
 - Story 4.53: Durable checkpoint сохраняет attempts/usage
 - Story 4.54: Live owner takeover rejected
-- Story 4.55: Replacement window persisted
+- Story 4.55: Сохранение и повторная загрузка окна нативного сжатия
 - Story 4.56: Replay ownership separate from execution ownership
 - Story 4.57: Crash during safe tool and job
 - Story 4.58: Startup обнаруживает claimed top-level Sessions
-- Story 4.59: Core retains policy/usage/checkpoint ownership
+- Story 4.59: Политика сжатия, usage и публикация checkpoint принадлежат Core
 - Story 4.60: Move control conflict/cancel/result
 - Story 4.61: Crash around claim acquisition/release
 - Story 4.62: Crash during provider/stream continuation
@@ -76,7 +76,7 @@
 - Story 4.66: Crash/restart host and reconcile duplicate effects/attempt limit
 - Story 4.67: Exhausted limit terminalizes; repeat effects explicitly at-least-once
 - Story 4.68: Pending control priority and delivery ordering
-- Story 4.69: Overflow detected and one rebuild only
+- Story 4.69: Ограниченное восстановление после переполнения контекста
 - Story 4.70: Rejection/interruption paths have bounded terminal state
 - Story 4.71: Usage/checkpoint survives rebuild
 - Story 4.72: Closure: R3 corpus, Instructions/compaction/controls/jobs, profiles, regression, review and act

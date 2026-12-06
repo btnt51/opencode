@@ -440,7 +440,7 @@
       "title": "Session move retains epoch and destination updates are chronological.",
       "dependencies": "M3.12",
       "status": "in-progress",
-      "attempts_used": 3,
+      "attempts_used": 5,
       "budget_id": "M3.14.r02"
     },
     {
@@ -449,7 +449,7 @@
       "title": "Committed revert clears epoch.",
       "dependencies": "M3.12, Session revert-контракт M0.46 (интеграция файлов позже в M4.14)",
       "status": "in-progress",
-      "attempts_used": 3,
+      "attempts_used": 4,
       "budget_id": "M3.14.r03"
     },
     {
@@ -458,15 +458,18 @@
       "title": "Fork adopts newest values when history cutoff is earlier.",
       "dependencies": "M3.12",
       "status": "in-progress",
-      "attempts_used": 3,
+      "attempts_used": 4,
       "budget_id": "M3.14.r04"
     },
     {
       "id": "4-036",
       "legacy_task_id": "M3.15.r01",
-      "title": "Native strategy registration and latest-wins selection.",
+      "title": "Выбор нативного сжатия по возможностям маршрута модели.",
       "dependencies": "M3.12",
-      "status": "planned"
+      "status": "in-progress",
+      "attempts_used": 1,
+      "budget_id": "M3.15.r01",
+      "acceptance": "OpenAI Responses выбирает trigger и реально вызывает /responses; xAI Responses выбирает endpoint /responses/compact; Chat без поддержки возвращает provider.unsupported-operation без ввода-вывода. Ошибка поддерживаемого trigger не переключает маршрут на endpoint."
     },
     {
       "id": "4-037",
@@ -588,9 +591,10 @@
     {
       "id": "4-047",
       "legacy_task_id": "M3.15.r02",
-      "title": "Prepared request passed to strategy.",
+      "title": "Подготовленный запрос передаётся выбранному механизму маршрута.",
       "dependencies": "M3.15.r01",
-      "status": "planned"
+      "status": "planned",
+      "acceptance": "В trigger или endpoint попадает подготовленный запрос модели с эффектами применимых request hooks; сверить содержимое на публичной границе."
     },
     {
       "id": "4-048",
@@ -638,7 +642,8 @@
       "baseline_dependencies": "M3.04.r01",
       "depends_on_followup": [
         "M3.04.control-admission"
-      ]
+      ],
+      "acceptance": "Проверять приоритет фактической доставки compaction control перед move через рабочую службу сжатия."
     },
     {
       "id": "4-052",
@@ -677,9 +682,10 @@
     {
       "id": "4-055",
       "legacy_task_id": "M3.15.r03",
-      "title": "Replacement window persisted.",
+      "title": "Сохранение и повторная загрузка окна нативного сжатия.",
       "dependencies": "M3.15.r02",
-      "status": "planned"
+      "status": "planned",
+      "acceptance": "Сохранить и повторно загрузить фактическое окно из trigger checkpoint или endpoint replacement вместе с происхождением модели."
     },
     {
       "id": "4-056",
@@ -717,9 +723,10 @@
     {
       "id": "4-059",
       "legacy_task_id": "M3.15.r04",
-      "title": "Core retains policy/usage/checkpoint ownership.",
+      "title": "Политика сжатия, usage и публикация checkpoint принадлежат Core.",
       "dependencies": "M3.15.r03",
-      "status": "planned"
+      "status": "planned",
+      "acceptance": "Проверить владение Core вокруг route.compact, включая поддерживаемое переопределение результата хуком session.compaction."
     },
     {
       "id": "4-060",
@@ -776,7 +783,8 @@
       "legacy_task_id": "M3.14.r01",
       "title": "Completed compaction moves instruction epoch.",
       "dependencies": "M3.12,M3.15",
-      "status": "planned"
+      "status": "planned",
+      "acceptance": "В переходе epoch учитывать успешную публикацию checkpoint сжатия в Session."
     },
     {
       "id": "4-065",
@@ -786,7 +794,8 @@
       "status": "planned",
       "depends_on_followup": [
         "M3.04.control-admission"
-      ]
+      ],
+      "acceptance": "Проверять pending, конфликт, отмену и фактический терминальный результат control через службу сжатия; отдельно от одного admission."
     },
     {
       "id": "4-066",
@@ -816,35 +825,40 @@
       "legacy_task_id": "M3.17.r03",
       "title": "Pending control priority and delivery ordering.",
       "dependencies": "M3.17.r01–M3.17.r02",
-      "status": "planned"
+      "status": "planned",
+      "acceptance": "Проверять доставку реального compaction control и упорядочение с другими ожидающими элементами."
     },
     {
       "id": "4-069",
       "legacy_task_id": "M3.16.r01",
-      "title": "Overflow detected and one rebuild only.",
+      "title": "Ограниченное восстановление после переполнения контекста.",
       "dependencies": "M3.06–09,M3.15",
-      "status": "planned"
+      "status": "planned",
+      "acceptance": "На целевом профиле отдельно проверить бюджет логического восстановления и физические запросы укороченной истории при сжатии; установить границы по OpenCode 2.3.2."
     },
     {
       "id": "4-070",
       "legacy_task_id": "M3.16.r02",
       "title": "Rejection/interruption paths have bounded terminal state.",
       "dependencies": "M3.16.r01",
-      "status": "planned"
+      "status": "planned",
+      "acceptance": "Сверять пределы и учёт ошибок/прерываний с целевым механизмом маршрута версии 2.3.2."
     },
     {
       "id": "4-071",
       "legacy_task_id": "M3.16.r03",
       "title": "Usage/checkpoint survives rebuild.",
       "dependencies": "M3.16.r01",
-      "status": "planned"
+      "status": "planned",
+      "acceptance": "Сверять usage и checkpoint после восстановления с реальными результатами целевого маршрута."
     },
     {
       "id": "4-072",
       "legacy_task_id": "M3.21.r01",
       "title": "Closure: R3 corpus, Instructions/compaction/controls/jobs, profiles, regression, review and act.",
       "dependencies": "M3.01–20",
-      "status": "planned"
+      "status": "planned",
+      "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус."
     }
   ],
   "accepted": 57,
@@ -1096,5 +1110,25 @@
       "candidate": "b2cb3e0420dbc66384456f94432b6302606dc810",
       "binary_sha256": "7bf6f782e1da572cf91bdcae62ca9e2a17f1048549e203138a9560ac819713e4"
     }
+  },
+  "compaction_reference_decision": {
+    "story": "4-036",
+    "target": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "user_decision": "Повторить 2.3.2 и обновить критерии историй",
+    "historical_contract": "M3.15.r01, реестр native-стратегий, последняя подходящая побеждает",
+    "affected": [
+      "4-036",
+      "4-047",
+      "4-051",
+      "4-055",
+      "4-059",
+      "4-064",
+      "4-065",
+      "4-068",
+      "4-069",
+      "4-070",
+      "4-071",
+      "4-072"
+    ]
   }
 }

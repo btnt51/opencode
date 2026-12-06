@@ -11049,10 +11049,10 @@
     {
       "legacy_task_id": "M3.15.r01",
       "parent": "M3.15",
-      "scope": "Native strategy registration and latest-wins selection.",
-      "acceptance": "Native strategy registration and latest-wins selection.",
+      "scope": "Выбор нативного сжатия по возможностям маршрута модели.",
+      "acceptance": "OpenAI Responses выбирает trigger и реально вызывает /responses; xAI Responses выбирает endpoint /responses/compact; Chat без поддержки возвращает provider.unsupported-operation без ввода-вывода. Ошибка поддерживаемого trigger не переключает маршрут на endpoint.",
       "dependency_text": "M3.12",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Native strategy registration and latest-wins selection.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** OpenCode 2.3.2, 0cb1d0f04e; session/compaction.ts, возможности model.route.compact и фактические ответы соответствующего провайдера. **Выход:** OpenAI Responses выбирает trigger и реально вызывает /responses; xAI Responses выбирает endpoint /responses/compact; Chat без поддержки возвращает provider.unsupported-operation без ввода-вывода. Ошибка поддерживаемого trigger не переключает маршрут на endpoint. **Запуск:** применять [правила исходного поведения](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 528
@@ -11494,10 +11494,10 @@
     {
       "legacy_task_id": "M3.15.r02",
       "parent": "M3.15",
-      "scope": "Prepared request passed to strategy.",
-      "acceptance": "Prepared request passed to strategy.",
+      "scope": "Подготовленный запрос передаётся выбранному механизму маршрута.",
+      "acceptance": "В trigger или endpoint попадает подготовленный запрос модели с эффектами применимых request hooks; сверить содержимое на публичной границе.",
       "dependency_text": "M3.15.r01",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Prepared request passed to strategy.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** OpenCode 2.3.2, 0cb1d0f04e; session/compaction.ts, возможности model.route.compact и фактические ответы соответствующего провайдера. **Выход:** В trigger или endpoint попадает подготовленный запрос модели с эффектами применимых request hooks; сверить содержимое на публичной границе. **Запуск:** применять [правила исходного поведения](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 529
@@ -11656,9 +11656,9 @@
       "legacy_task_id": "M3.04.r03",
       "parent": "M3.04",
       "scope": "Compaction priority до move.",
-      "acceptance": "Compaction priority до move.",
+      "acceptance": "Проверять приоритет фактической доставки compaction control перед move через рабочую службу сжатия.",
       "dependency_text": "M3.04.r01",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация Session, inbox events/projections/delivery branches, tests/акты. **Выход для данного case:** таблица input/ID/delivery mode → durable inbox/message, порядок и conflicts; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Compaction priority до move.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация Session, inbox events/projections/delivery branches, tests/акты. **Выход для данного case:** таблица input/ID/delivery mode → durable inbox/message, порядок и conflicts; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Compaction priority до move.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity) Проверять приоритет фактической доставки compaction control перед move через рабочую службу сжатия.",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 491
@@ -11817,10 +11817,10 @@
     {
       "legacy_task_id": "M3.15.r03",
       "parent": "M3.15",
-      "scope": "Replacement window persisted.",
-      "acceptance": "Replacement window persisted.",
+      "scope": "Сохранение и повторная загрузка окна нативного сжатия.",
+      "acceptance": "Сохранить и повторно загрузить фактическое окно из trigger checkpoint или endpoint replacement вместе с происхождением модели.",
       "dependency_text": "M3.15.r02",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Replacement window persisted.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** OpenCode 2.3.2, 0cb1d0f04e; session/compaction.ts, возможности model.route.compact и фактические ответы соответствующего провайдера. **Выход:** Сохранить и повторно загрузить фактическое окно из trigger checkpoint или endpoint replacement вместе с происхождением модели. **Запуск:** применять [правила исходного поведения](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 530
@@ -11981,10 +11981,10 @@
     {
       "legacy_task_id": "M3.15.r04",
       "parent": "M3.15",
-      "scope": "Core retains policy/usage/checkpoint ownership.",
-      "acceptance": "Core retains policy/usage/checkpoint ownership.",
+      "scope": "Политика сжатия, usage и публикация checkpoint принадлежат Core.",
+      "acceptance": "Проверить владение Core вокруг route.compact, включая поддерживаемое переопределение результата хуком session.compaction.",
       "dependency_text": "M3.15.r03",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Core retains policy/usage/checkpoint ownership.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** OpenCode 2.3.2, 0cb1d0f04e; session/compaction.ts, возможности model.route.compact и фактические ответы соответствующего провайдера. **Выход:** Проверить владение Core вокруг route.compact, включая поддерживаемое переопределение результата хуком session.compaction. **Запуск:** применять [правила исходного поведения](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 531
@@ -12199,9 +12199,9 @@
       "legacy_task_id": "M3.14.r01",
       "parent": "M3.14",
       "scope": "Completed compaction moves instruction epoch.",
-      "acceptance": "Completed compaction moves instruction epoch.",
+      "acceptance": "В переходе epoch учитывать успешную публикацию checkpoint сжатия в Session.",
       "dependency_text": "M3.12,M3.15",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация Instructions, producer/state/blob/history/epoch paths, tests/акты. **Выход для данного case:** source/hash/value → assembled request, frozen update и epoch transition; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Completed compaction moves instruction epoch.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация Instructions, producer/state/blob/history/epoch paths, tests/акты. **Выход для данного case:** source/hash/value → assembled request, frozen update и epoch transition; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Completed compaction moves instruction epoch.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity) В переходе epoch учитывать успешную публикацию checkpoint сжатия в Session.",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 524
@@ -12246,9 +12246,9 @@
       "legacy_task_id": "M3.17.r02",
       "parent": "M3.17",
       "scope": "Compaction control conflict/cancel/result.",
-      "acceptance": "Compaction control conflict/cancel/result.",
+      "acceptance": "Проверять pending, конфликт, отмену и фактический терминальный результат control через службу сжатия; отдельно от одного admission.",
       "dependency_text": "M3.15",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация move/compaction/jobs, control/inbox/state paths, tests/акты. **Выход для данного case:** таблица control/job input → pending/progress/terminal state, conflict/cancel порядок; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Compaction control conflict/cancel/result.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация move/compaction/jobs, control/inbox/state paths, tests/акты. **Выход для данного case:** таблица control/job input → pending/progress/terminal state, conflict/cancel порядок; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Compaction control conflict/cancel/result.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity) Проверять pending, конфликт, отмену и фактический терминальный результат control через службу сжатия; отдельно от одного admission.",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 536
@@ -12373,9 +12373,9 @@
       "legacy_task_id": "M3.17.r03",
       "parent": "M3.17",
       "scope": "Pending control priority and delivery ordering.",
-      "acceptance": "Pending control priority and delivery ordering.",
+      "acceptance": "Проверять доставку реального compaction control и упорядочение с другими ожидающими элементами.",
       "dependency_text": "M3.17.r01–M3.17.r02",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация move/compaction/jobs, control/inbox/state paths, tests/акты. **Выход для данного case:** таблица control/job input → pending/progress/terminal state, conflict/cancel порядок; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Pending control priority and delivery ordering.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация move/compaction/jobs, control/inbox/state paths, tests/акты. **Выход для данного case:** таблица control/job input → pending/progress/terminal state, conflict/cancel порядок; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Pending control priority and delivery ordering.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity) Проверять доставку реального compaction control и упорядочение с другими ожидающими элементами.",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 537
@@ -12413,10 +12413,10 @@
     {
       "legacy_task_id": "M3.16.r01",
       "parent": "M3.16",
-      "scope": "Overflow detected and one rebuild only.",
-      "acceptance": "Overflow detected and one rebuild only.",
+      "scope": "Ограниченное восстановление после переполнения контекста.",
+      "acceptance": "На целевом профиле отдельно проверить бюджет логического восстановления и физические запросы укороченной истории при сжатии; установить границы по OpenCode 2.3.2.",
       "dependency_text": "M3.06–09,M3.15",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Overflow detected and one rebuild only.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** OpenCode 2.3.2, 0cb1d0f04e; session/compaction.ts, возможности model.route.compact и фактические ответы соответствующего провайдера. **Выход:** На целевом профиле отдельно проверить бюджет логического восстановления и физические запросы укороченной истории при сжатии; установить границы по OpenCode 2.3.2. **Запуск:** применять [правила исходного поведения](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 532
@@ -12471,9 +12471,9 @@
       "legacy_task_id": "M3.16.r02",
       "parent": "M3.16",
       "scope": "Rejection/interruption paths have bounded terminal state.",
-      "acceptance": "Rejection/interruption paths have bounded terminal state.",
+      "acceptance": "Сверять пределы и учёт ошибок/прерываний с целевым механизмом маршрута версии 2.3.2.",
       "dependency_text": "M3.16.r01",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Rejection/interruption paths have bounded terminal state.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Rejection/interruption paths have bounded terminal state.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity) Сверять пределы и учёт ошибок/прерываний с целевым механизмом маршрута версии 2.3.2.",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 533
@@ -12511,9 +12511,9 @@
       "legacy_task_id": "M3.16.r03",
       "parent": "M3.16",
       "scope": "Usage/checkpoint survives rebuild.",
-      "acceptance": "Usage/checkpoint survives rebuild.",
+      "acceptance": "Сверять usage и checkpoint после восстановления с реальными результатами целевого маршрута.",
       "dependency_text": "M3.16.r01",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Usage/checkpoint survives rebuild.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — документация compaction, strategy registration/core policy/checkpoints, tests/акты. **Выход для данного case:** strategy/prepared request → replacement window, usage/checkpoint/error; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Usage/checkpoint survives rebuild.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity) Сверять usage и checkpoint после восстановления с реальными результатами целевого маршрута.",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 534
@@ -12551,9 +12551,9 @@
       "legacy_task_id": "M3.21.r01",
       "parent": "M3.21",
       "scope": "Closure: R3 corpus, Instructions/compaction/controls/jobs, profiles, regression, review and act.",
-      "acceptance": "Closure: R3 corpus, Instructions/compaction/controls/jobs, profiles, regression, review and act.",
+      "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус.",
       "dependency_text": "M3.01–20",
-      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — исходный inventory и акты зависимостей, затем определения спорного public ID. **Выход:** конечная карта ID/case → источник/акт/конкретный пробел по критерию строки. **Запуск:** сверка сама его не требует; недоказанный runtime-факт передать задаче-владельцу. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
+      "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — исходный inventory и акты зависимостей, затем определения спорного public ID. **Выход:** конечная карта ID/case → источник/акт/конкретный пробел по критерию строки. **Запуск:** сверка сама его не требует; недоказанный runtime-факт передать задаче-владельцу. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity) Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус.",
       "source": {
         "path": "specs/rust-atomic-plan-m0-m4.md",
         "line": 551
