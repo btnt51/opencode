@@ -302,8 +302,8 @@ class OverflowDurabilityTests(unittest.TestCase):
 
     @staticmethod
     def receipt_prefix(history):
-        return [(message.get("id"), message.get("role"), message.get("type"), message.get("usage"),
-                 message.get("cost"), message.get("tokens"), message.get("native"))
+        return [(message.get("id"), message.get("role"), message.get("type"), message.get("status"),
+                 message.get("usage"), message.get("cost"), message.get("tokens"), message.get("native"), message.get("model"))
                 for message in history["messages"] if message.get("role") == "assistant" or message.get("type") == "compaction"]
 
     @staticmethod
@@ -548,20 +548,34 @@ class OverflowDurabilityTests(unittest.TestCase):
         self.assertFalse(rejected["reported_usage"])
         failed_compaction = next(request for request in self.provider.requests[failure_request_count:] if request.get("compact"))
         self.assertIsNone(failed_compaction.get("reported_usage"))
-        before = self.server.command("session.history", sessionID=sid)["messages"]
+        failed_history = self.server.command("session.history", sessionID=sid)
+        before = failed_history["messages"]
         self.assertEqual(1, sum(message.get("itemID") == item for message in before))
         self.assertEqual(prior_checkpoints, [message for message in before if message.get("type") == "compaction" and message.get("status") == "completed"])
         self.assertEqual(self.add_tokens(good_baseline["tokens"], {"input": 44, "output": 9, "reasoning": 5,
                                                                    "cache": {"read": 14, "write": 2}}), baseline.get("tokens"))
         self.assertAlmostEqual(good_baseline["cost"] + 0.0125 + 0.002, baseline["cost"], delta=0.000001)
-        self.assertEqual(prior_receipts, self.receipt_prefix(self.server.command("session.history", sessionID=sid)))
+        failure_receipts = self.receipt_prefix(failed_history)
+        self.assertEqual(prior_receipts, failure_receipts[:len(prior_receipts)])
+        new_receipts = failure_receipts[len(prior_receipts):]
+        self.assertEqual(1, len(new_receipts))
+        failed_receipt = next(message for message in before if message.get("type") == "compaction" and message.get("status") == "failed")
+        self.assertEqual(new_receipts[0][0], failed_receipt.get("id"))
+        self.assertNotIn("tokens", failed_receipt)
+        self.assertNotIn("cost", failed_receipt)
+        self.assertNotIn("native", failed_receipt)
         self.assertEqual(baseline["tokens"], self.observations(sid)[-1]["tokens"])
         self.assertEqual(baseline["cost"], self.observations(sid)[-1]["cost"])
+        settled_events = self.event_identities(self.server.log(sid))
         self.server.close()
         self.server = None
         instruction = "DU_R_FAILURE_CURRENT_INSTRUCTIONS_" + uuid.uuid4().hex
         (self.root / "location" / "AGENTS.md").write_text(instruction)
         self.start()
+        reopened_history = self.server.command("session.history", sessionID=sid)
+        self.assertEqual(failure_receipts, self.receipt_prefix(reopened_history))
+        self.assertEqual(prior_checkpoints, [message for message in reopened_history["messages"] if message.get("type") == "compaction" and message.get("status") == "completed"])
+        self.assertEqual(settled_events, self.event_identities(self.server.log(sid)))
         request_count = len(self.provider.requests)
         self.provider.omit_usage = True
         self.prompt(sid, "DU_R_POST_FAILURE_ORDINARY_REQUEST")
@@ -577,8 +591,8 @@ class OverflowDurabilityTests(unittest.TestCase):
         self.assertTrue(persisted_checkpoint.get("model", {}).get("providerID"))
         self.assertTrue(any(persisted_checkpoint["model"]["id"] == request["body"].get("model")
                             for request in new_requests if not request["compact"]))
-        self.assertEqual(prior_receipts, self.receipt_prefix(after_history)[:len(prior_receipts)])
-        self.assertEqual(prior_events, self.event_identities(self.server.log(sid))[:len(prior_events)])
+        self.assertEqual(failure_receipts, self.receipt_prefix(after_history)[:len(failure_receipts)])
+        self.assertEqual(settled_events, self.event_identities(self.server.log(sid))[:len(settled_events)])
         final_totals = self.observations(sid)[-1]
         self.assertEqual(baseline["tokens"], final_totals["tokens"])
         self.assertEqual(baseline["cost"], final_totals["cost"])
