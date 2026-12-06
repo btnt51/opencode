@@ -458,17 +458,16 @@ fn compaction_accounting(result: &Value) -> Option<Value> {
         || {
             usage.get("nonCachedInputTokens").map_or_else(
                 || (safe(&usage["inputTokens"]) - read - write).max(0.0),
-                &safe,
+                safe,
             )
         },
         |tokens| safe(&tokens["input"]),
     );
     let output = supplied.map_or_else(
         || {
-            usage.get("visibleOutputTokens").map_or_else(
-                || (safe(&usage["outputTokens"]) - reasoning).max(0.0),
-                &safe,
-            )
+            usage
+                .get("visibleOutputTokens")
+                .map_or_else(|| (safe(&usage["outputTokens"]) - reasoning).max(0.0), safe)
         },
         |tokens| safe(&tokens["output"]),
     );

@@ -470,74 +470,120 @@ fn add_checkpoint(
 }
 
 /// Check replay windows at the canonical boundary before selecting a saved checkpoint.
-pub fn valid_window(messages: &[Value], provider: &str) -> bool {
-    if !messages.iter().all(|message| {
-        matches!(
-            message["role"].as_str(),
-            Some("system" | "user" | "assistant" | "tool")
-        ) && message["content"].as_array().is_some_and(|parts| {
-            parts.iter().all(|part| match part["type"].as_str() {
-                Some("text") => part["text"].is_string(),
-                Some("reasoning") => {
-                    message["role"] == "assistant"
-                        && part["text"].is_string()
-                        && part.get("encrypted").is_none_or(Value::is_string)
-                }
-                Some("tool-call") => {
-                    message["role"] == "assistant"
-                        && part["id"].is_string()
-                        && part["name"].is_string()
-                        && part.get("input").is_some()
-                        && part.get("namespace").is_none_or(Value::is_string)
-                        && part.get("providerExecuted").is_none_or(Value::is_boolean)
-                }
-                Some("tool-result") => {
-                    message["role"] == "tool"
-                        && part["id"].is_string()
-                        && part["name"].is_string()
-                        && part.get("namespace").is_none_or(Value::is_string)
-                        && part.get("providerExecuted").is_none_or(Value::is_boolean)
-                        && part["result"].get("value").is_some()
-                        && match part["result"]["type"].as_str() {
-                            Some("json" | "text" | "error") => true,
-                            Some("content") => part["result"]["value"].is_array(),
+pub fn valid_window(messages: &[Value], _provider: &str) -> bool {
+    messages.iter().all(|message| {
+        let Some(role) = message["role"].as_str() else {
+            return false;
+        };
+        matches!(role, "system" | "user" | "assistant" | "tool")
+            && message.get("id").is_none_or(Value::is_string)
+            && message.get("metadata").is_none_or(Value::is_object)
+            && message.get("providerMetadata").is_none_or(Value::is_object)
+            && message["content"].as_array().is_some_and(|parts| {
+                parts.iter().all(|part| {
+                    let Some(kind) = part["type"].as_str() else {
+                        return false;
+                    };
+                    let allowed = match role {
+                        "system" => matches!(kind, "text" | "effort"),
+                        "user" => matches!(kind, "text" | "media"),
+                        "assistant" => matches!(
+                            kind,
+                            "text"
+                                | "reasoning"
+                                | "tool-call"
+                                | "tool-result"
+                                | "media"
+                                | "compaction"
+                        ),
+                        "tool" => kind == "tool-result",
+                        _ => false,
+                    };
+                    allowed
+                        && part.get("metadata").is_none_or(Value::is_object)
+                        && part.get("providerMetadata").is_none_or(Value::is_object)
+                        && match kind {
+                            "text" => part["text"].is_string(),
+                            "reasoning" => {
+                                part["text"].is_string()
+                                    && part.get("encrypted").is_none_or(Value::is_string)
+                            }
+                            "tool-call" | "tool-result" => {
+                                part["id"].is_string()
+                                    && part["name"].is_string()
+                                    && part.get("namespace").is_none_or(Value::is_string)
+                                    && part.get("providerExecuted").is_none_or(Value::is_boolean)
+                                    && if kind == "tool-call" {
+                                        part.get("input").is_some()
+                                    } else {
+                                        part["result"].get("value").is_some()
+                                            && match part["result"]["type"].as_str() {
+                                                Some("json" | "text" | "error") => true,
+                                                Some("content") => part["result"]["value"]
+                                                    .as_array()
+                                                    .is_some_and(|content| {
+                                                        content.iter().all(|item| {
+                                                            match item["type"].as_str() {
+                                                                Some("text") => {
+                                                                    item["text"].is_string()
+                                                                }
+                                                                Some("file") => {
+                                                                    item["uri"].is_string()
+                                                                        && item["mime"].is_string()
+                                                                }
+                                                                _ => false,
+                                                            }
+                                                        })
+                                                    }),
+                                                _ => false,
+                                            }
+                                    }
+                            }
+                            "effort" => ["effort", "previous"].iter().all(|key| part.get(key).is_none_or(Value::is_string)),
+                        "media" => {
+                                valid_media(&part["media"])
+                                    && part.get("filename").is_none_or(Value::is_string)
+                            }
+                            "compaction" => {
+                                part["provider"].is_string()
+                                    && part.get("id").is_none_or(Value::is_string)
+                                    && ((part["encrypted"].is_string()
+                                        && part.get("text").is_none())
+                                        || (part.get("encrypted").is_none()
+                                            && part.get("text").is_some_and(|text| {
+                                                text.is_string() || text.is_null()
+                                            })))
+                            }
                             _ => false,
                         }
-                }
-                Some("effort") => {
-                    part.get("effort").is_none_or(|value| value.is_string())
-                        && part.get("previous").is_none_or(|value| value.is_string())
-                }
-                Some("media") => {
-                    message["role"] == "user"
-                        || message["role"] == "assistant"
-                        || message["role"] == "tool"
-                }
-                Some("compaction") => {
-                    message["role"] == "assistant"
-                        && part["provider"].is_string()
-                        && part.get("id").is_none_or(Value::is_string)
-                        && part["encrypted"].is_string()
-                        && part.get("text").is_none()
-                }
-                _ => false,
+                })
             })
-        })
-    }) {
-        return false;
+    })
+}
+
+fn valid_media(media: &Value) -> bool {
+    let source = media.get("source").unwrap_or(media);
+    match source["type"].as_str() {
+        Some("base64") => source["data"].is_string() && source["mediaType"].is_string(),
+        Some("bytes") => {
+            source["mediaType"].is_string()
+                && (source["data"].is_string()
+                    || source["data"].as_array().is_some_and(|bytes| {
+                        bytes
+                            .iter()
+                            .all(|byte| byte.as_u64().is_some_and(|byte| byte <= 255))
+                    }))
+        }
+        Some("url") => {
+            source["url"].is_string() && source.get("mediaType").is_none_or(Value::is_string)
+        }
+        Some("ref") => {
+            source["provider"].is_string()
+                && source["id"].is_string()
+                && source.get("mediaType").is_none_or(Value::is_string)
+        }
+        _ => false,
     }
-    let messages = messages
-        .iter()
-        .cloned()
-        .map(|mut message| {
-            message["content"]
-                .as_array_mut()
-                .unwrap()
-                .retain(|part| part["type"] != "effort");
-            message
-        })
-        .collect::<Vec<_>>();
-    lower_messages(&messages, provider).is_ok()
 }
 
 fn lower_messages(messages: &[Value], provider: &str) -> Result<Vec<Value>, SessionError> {
