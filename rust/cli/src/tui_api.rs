@@ -234,7 +234,12 @@ impl Api {
                     self.start_span(sid);
                 }
             }
-            "session.moved" | "session.inbox.delivered" | "session.inbox.cancelled" => {
+            "session.moved"
+            | "session.inbox.delivered"
+            | "session.inbox.cancelled"
+            | "session.compaction.started"
+            | "session.compaction.ended"
+            | "session.compaction.failed" => {
                 let mut fact = event.clone();
                 fact.as_object_mut().unwrap().remove("event");
                 fact.as_object_mut().unwrap().remove("sessionID");
@@ -1588,7 +1593,7 @@ async fn session_route(
 }
 
 pub(super) async fn job_route(state: &Arc<State>, request: Request<Incoming>) -> Response<Body> {
-    let auth = if state.tui.is_some() {
+    let auth = if state.tui.is_some() && !state.prepared_route {
         basic(&state.token)
     } else {
         format!("Bearer {}", state.token)

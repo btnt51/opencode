@@ -395,3 +395,70 @@ pub(crate) fn placement(db: &Connection, session: &str) -> Result<Value> {
         None => Ok(json!({"location":{"directory":directory(db,session)?}})),
     }
 }
+
+// The coordinator calls these inside a short transaction, outside model I/O.
+pub(crate) fn begin_compaction(db: &Connection, session: &str, item: &str) -> Result<Vec<Value>> {
+    if db
+        .execute(
+            "UPDATE items SET pending=0 WHERE id=? AND session=? AND pending IN (1,2)",
+            params![item, session],
+        )
+        .map_err(|_| "STORAGE_FAILED")?
+        != 1
+    {
+        return Err("CONFLICT");
+    }
+    let source = directory(db, session)?;
+    Ok(vec![
+        record(
+            db,
+            session,
+            item,
+            "session.inbox.delivered",
+            json!({"sessionID":session,"inboxID":item}),
+            &source,
+        )?,
+        record(
+            db,
+            session,
+            item,
+            "session.compaction.started",
+            json!({"sessionID":session,"reason":"manual","inputID":item}),
+            &source,
+        )?,
+    ])
+}
+
+pub(crate) fn finish_compaction(
+    db: &Connection,
+    session: &str,
+    item: &str,
+    model: Value,
+    outcome: std::result::Result<Value, Value>,
+) -> Result<Value> {
+    let source = directory(db, session)?;
+    let (kind, data) = match outcome {
+        Ok(result) => {
+            let text = result["replacement"]
+                .as_array()
+                .map(|messages| {
+                    messages
+                        .iter()
+                        .flat_map(|message| message["content"].as_array().into_iter().flatten())
+                        .filter_map(|part| part["text"].as_str())
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                })
+                .unwrap_or_default();
+            (
+                "session.compaction.ended",
+                json!({"sessionID":session,"reason":"manual","model":model,"text":text,"result":result}),
+            )
+        }
+        Err(error) => (
+            "session.compaction.failed",
+            json!({"sessionID":session,"reason":"manual","error":error}),
+        ),
+    };
+    record(db, session, item, kind, data, &source)
+}

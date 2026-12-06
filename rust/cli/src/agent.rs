@@ -25,6 +25,7 @@ use tokio::sync::mpsc;
 
 pub(super) type Result<T> = std::result::Result<T, &'static str>;
 struct Config {
+    model_route: Option<String>,
     model_transport_ws: bool,
     model_host: Arc<logical::ModelHost>,
     locations: std::collections::HashMap<String, Arc<Config>>,
@@ -116,6 +117,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         }
         if ![
             "--model-transport",
+            "--model-route",
             "--locations-config",
             "--db",
             "--directory",
@@ -170,7 +172,17 @@ fn config(args: &[OsString]) -> Result<Config> {
         "openai-responses-ws" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
-    if !model_transport_ws {
+    let model_route = values
+        .get("--model-route")
+        .map(|route| {
+            if ["openai-responses", "xai-responses", "openai-chat"].contains(route) {
+                Ok((*route).to_owned())
+            } else {
+                Err("INVALID_ARGUMENTS")
+            }
+        })
+        .transpose()?;
+    if !model_transport_ws && model_route.is_none() {
         url.set_path(&format!(
             "{}/chat/completions",
             url.path().trim_end_matches('/')
@@ -265,6 +277,9 @@ fn config(args: &[OsString]) -> Result<Config> {
         "logical" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
+    if model_route.is_some() && (!logical || model_transport_ws) {
+        return Err("INVALID_ARGUMENTS");
+    }
     if ["shell", "read", "search", "write", "patch", "question"].contains(&tool_policy) && !logical
     {
         return Err("INVALID_ARGUMENTS");
@@ -339,6 +354,7 @@ fn config(args: &[OsString]) -> Result<Config> {
                     ![
                         "directory",
                         "model",
+                        "modelRoute",
                         "toolPolicy",
                         "permissionConfig",
                         "maxSteps",
@@ -360,6 +376,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             for (field, flag) in [
                 ("directory", "--directory"),
                 ("model", "--model"),
+                ("modelRoute", "--model-route"),
                 ("toolPolicy", "--tool-policy"),
                 ("permissionConfig", "--permission-config"),
                 ("maxSteps", "--max-steps"),
@@ -407,6 +424,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         Arc::get_mut(profile).unwrap().model_host = model_host.clone();
     }
     Ok(Config {
+        model_route,
         model_transport_ws,
         model_host,
         locations,
@@ -658,6 +676,9 @@ fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
 }
 fn policy(c: &Config) -> Value {
     let mut value = json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"},"instructions":if c.instructions.is_some() {"v2"} else {"off"},"instructionConfig":c.instructions.as_ref().map(|profile| &profile.config)});
+    if let Some(route) = &c.model_route {
+        value["modelRoute"] = json!(route);
+    }
     if c.model_transport_ws {
         value["modelTransport"] = json!("openai-responses-ws");
     }
@@ -1327,6 +1348,7 @@ mod formatter;
 mod logical;
 mod patch;
 mod permission;
+mod prepared_compaction;
 mod read;
 mod search;
 mod shell;

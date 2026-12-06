@@ -1,3 +1,4 @@
+import type { PreparedHttpInput, PreparedModelInput } from "../../packages/sdk/src/internal/host"
 import { retryResult } from "./retry"
 import type { Location } from "@opencode/schema/location"
 import type { Session } from "@opencode/schema/session"
@@ -19,6 +20,9 @@ export type Active = {
   close: () => Promise<void>
   list: () => Promise<unknown>
   skills?: (signal: AbortSignal) => Promise<unknown>
+  modelPrepare?: (input: PreparedModelInput, signal: AbortSignal) => Promise<unknown>
+  modelHttp?: (input: PreparedHttpInput, signal: AbortSignal) => Promise<unknown>
+  modelExecute?: (input: PreparedModelInput, signal: AbortSignal) => Promise<unknown>
   modelRequest?: (event: SessionModelRequest, signal: AbortSignal) => Promise<unknown>
   retry: (event: SessionRetry, signal: AbortSignal) => Promise<unknown>
   call: (rpcID: string, method: string, input: unknown, signal: AbortSignal) => Promise<unknown>
@@ -353,6 +357,9 @@ export async function createSDK(
         )
         return skillSummaries(await Effect.runPromise(sdk.skill.list({ location })))
       },
+      modelPrepare: (input, signal) => track(Effect.runPromise(sdk.bridge.modelPrepare(input, { location }), { signal })),
+      modelHttp: (input, signal) => track(Effect.runPromise(sdk.bridge.modelHttp(input, { location }), { signal })),
+      modelExecute: (input, signal) => track(Effect.runPromise(sdk.bridge.modelExecute(input, { location }), { signal })),
       modelRequest: (event, signal) => track(Effect.runPromise(sdk.bridge.modelRequest(event, { location }), { signal })),
       async retry(event, signal) {
         return retryResult(await track(Effect.runPromise(sdk.bridge.retry(event, { location }), { signal })))

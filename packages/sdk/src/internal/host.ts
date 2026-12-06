@@ -13,7 +13,15 @@ import { WorkspaceDriver } from "@opencode/core/workspace/driver"
 import { createEmbeddedRoutes } from "@opencode/server/routes"
 import type { ServerOptions } from "@opencode/server/options"
 import type { LayerNode } from "@opencode/util/effect/layer-node"
-import { Context, Effect, Layer, ManagedRuntime, Scope } from "effect"
+import { Context, Effect, Layer, ManagedRuntime, Scope, Stream } from "effect"
+import { GenerationOptions } from "@opencode/ai"
+import type { GenerationOptionsFields } from "@opencode/ai"
+import { request } from "@opencode/ai/llm"
+import { Auth, LLMClient } from "@opencode/ai/route"
+import type { StreamOptions } from "@opencode/ai/route"
+import { RequestExecutor } from "@opencode/ai/route/executor"
+import type { SessionContext } from "@opencode/plugin/effect/session"
+import { HttpClientRequest, HttpClientResponse } from "effect/unstable/http"
 import { HttpEffect, HttpRouter, HttpServer, HttpServerRequest } from "effect/unstable/http"
 import { context, layer, type LogOptions } from "../logging"
 import { OwnedFetch } from "./fetch"
@@ -24,6 +32,38 @@ export interface CreateOptions<R = never> extends Omit<ServerOptions, "hostname"
   readonly workspaceProviders?: Readonly<Record<string, WorkspaceDriver.Interface>>
   readonly instances?: SdkInstances.Options<R>
 }
+
+export interface PreparedModelInput {
+  readonly route: "openai-responses" | "xai-responses" | "openai-chat"
+  readonly kind: "primary" | "compaction"
+  readonly event: SessionContext
+  readonly baseURL: string
+  readonly headers: Record<string, string>
+  readonly toolChoice?: "auto" | "none" | { readonly type: "tool"; readonly name: string }
+}
+
+export interface PreparedHttpInput {
+  readonly scope: Pick<SessionContext, "sessionID" | "agent" | "model"> & { readonly kind: "primary" | "compaction" }
+  readonly url: string
+  readonly headers: Record<string, string>
+  readonly body: string
+}
+
+const prepareNativeModel = (input: PreparedModelInput) => Effect.gen(function* () {
+  const hooks = yield* PluginHooks.Service
+  const draft = structuredClone(input.event)
+  const known = new Map(Object.entries(draft.tools).map(([name, definition]) => [definition, name]))
+  const shaped = input.kind === "compaction"
+    ? yield* hooks.trigger("session", "compaction", draft)
+    : yield* hooks.trigger("session", "context", draft)
+  const tools = Object.fromEntries(Object.entries(shaped.tools).filter(([name, definition]) => known.has(definition) || Object.hasOwn(input.event.tools, name)))
+  const changed = yield* hooks.trigger("session", "model.request", { sessionID: input.event.sessionID, agent: input.event.agent, model: input.event.model, kind: input.kind, baseURL: input.baseURL, headers: { ...input.headers } })
+  return {
+    event: { ...shaped, tools, messages: shaped.messages.map((message) => { const copy = { ...message }; Reflect.deleteProperty(copy, "metadata"); return copy }) },
+    baseURL: changed.baseURL ?? input.baseURL,
+    headers: changed.headers,
+  }
+})
 
 /** Host hooks for embedding opencode on a non-default runtime profile. */
 export interface EmbedOptions {
@@ -67,6 +107,71 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
       sessions: Context.get(services, Session.Service),
       workspace: Context.get(services, Workspace.Service),
       bridge: {
+        modelPrepare: (input: PreparedModelInput, options: { readonly location: Location.Ref }) =>
+          prepareNativeModel(input).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
+        modelHttp: (input: PreparedHttpInput, options: { readonly location: Location.Ref }) =>
+          Effect.gen(function* () {
+            const hooks = yield* PluginHooks.Service
+            const before = yield* hooks.trigger("session", "http.request", { ...input.scope, request: new Request(input.url, { method: "POST", headers: input.headers, body: input.body }) })
+            const response = yield* Effect.tryPromise((signal) => fetch(before.request, { signal }))
+            const after = yield* hooks.trigger("session", "http.response", { ...input.scope, request: before.request, response })
+            return { status: after.response.status, headers: Object.fromEntries(after.response.headers), body: yield* Effect.tryPromise(() => after.response.text()) }
+          }).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
+        modelExecute: (input: PreparedModelInput, options: { readonly location: Location.Ref }) =>
+          Effect.gen(function* () {
+            const prepared = yield* prepareNativeModel(input)
+            const hooks = yield* PluginHooks.Service
+            const { configure } = input.route === "xai-responses"
+              ? yield* Effect.promise(() => import("@opencode/ai/providers/xai"))
+              : yield* Effect.promise(() => import("@opencode/ai/providers/openai"))
+            const provider = configure({ baseURL: prepared.baseURL, auth: Auth.none })
+            const model = input.route === "openai-chat" ? provider.chat(input.event.model.id) : provider.responses(input.event.model.id)
+            const keys = new Set(Object.keys(GenerationOptions.fields))
+            const generation = Object.fromEntries(Object.entries(prepared.event.options).filter(([key]) => keys.has(key))) as GenerationOptionsFields
+            const providerOptions = Object.fromEntries(Object.entries(prepared.event.options).filter(([key]) => !keys.has(key)))
+            const base = request({
+              model,
+              system: prepared.event.system,
+              messages: prepared.event.messages,
+              tools: Object.entries(prepared.event.tools).map(([name, definition]) => ({ name, description: definition.description, inputSchema: definition.input })),
+              generation,
+              toolChoice: input.toolChoice,
+              providerOptions,
+              http: { headers: prepared.headers },
+              cache: "none",
+            })
+            const scope = { sessionID: input.event.sessionID, agent: input.event.agent, model: input.event.model, kind: input.kind }
+            const http: StreamOptions["http"] = (req, handler) => Effect.gen(function* () {
+              const original = yield* HttpClientRequest.toWeb(req)
+              const before = yield* hooks.trigger("session", "http.request", { ...scope, request: original })
+              const sent = before.request === original
+                ? HttpClientRequest.setBody(HttpClientRequest.fromWeb(original), req.body)
+                : before.request.body
+                  ? HttpClientRequest.bodyUint8Array(
+                      HttpClientRequest.fromWeb(before.request),
+                      new Uint8Array(yield* Effect.promise(() => before.request.clone().arrayBuffer())),
+                      before.request.headers.get("content-type") ?? undefined,
+                    )
+                  : HttpClientRequest.fromWeb(before.request)
+              const response = yield* handler(sent)
+              const after = yield* hooks.trigger("session", "http.response", {
+                ...scope, request: before.request,
+                response: new Response([204,205,304].includes(response.status) ? null : yield* Stream.toReadableStreamEffect(response.stream), { status: response.status, headers: response.headers }),
+              })
+              return HttpClientResponse.fromWeb(sent, after.response)
+            }).pipe(Effect.mapError((cause) => cause instanceof Error ? cause : new Error(String(cause))))
+            const result = yield* LLMClient.generate(base, { http })
+            return {
+              completed: true,
+              content: result.text,
+              calls: result.toolCalls.filter((part) => !part.providerExecuted).map((part) => ({ id: part.id, type: "function", function: { name: part.name, arguments: JSON.stringify(part.input) } })),
+              usage: result.usage,
+            }
+          }).pipe(
+            Effect.match({ onSuccess: (result) => result, onFailure: (error) => ({ completed: false, error: { type: `provider.${error.reason._tag}`, message: error.reason.message, status: error.reason.http?.status } }) }),
+            Effect.provide(LLMClient.layer.pipe(Layer.provide(RequestExecutor.fetchLayer))),
+            Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services),
+          ),
         modelRequest: (event: PluginHooks.Domains["session"]["model.request"], input: { readonly location: Location.Ref }) =>
           Effect.gen(function* () {
             const hooks = yield* PluginHooks.Service

@@ -1,0 +1,160 @@
+//! Prepared HTTP model requests use the same Location plugin owner as other Session hooks.
+use super::{selection, Bridge, Config, Json, Result};
+use opencode_rust::session_execution::CancelSignal;
+use rusqlite::Connection;
+use serde_json::{json, Value};
+use std::sync::{Arc, Mutex};
+
+pub(super) fn input(
+    c: &Config,
+    session: &str,
+    messages: Vec<Json>,
+    tools: &Value,
+    kind: &str,
+) -> Result<Value> {
+    let mut system = Vec::new();
+    let mut history = Vec::new();
+    for message in messages {
+        let message = message.well_formed().value()?;
+        let role = message["role"].as_str().ok_or("PROVIDER_PROTOCOL")?;
+        if role == "system" {
+            system.push(json!({"type":"text","text":message["content"].as_str().ok_or("PROVIDER_PROTOCOL")?}));
+            continue;
+        }
+        if role == "tool" {
+            let value = message["content"].as_str().ok_or("PROVIDER_PROTOCOL")?;
+            history.push(json!({"role":"tool","content":[{"type":"tool-result","id":message["tool_call_id"],"name":message["name"],"result":{"type":"text","value":value}}]}));
+            continue;
+        }
+        let mut content = match &message["content"] {
+            Value::String(text) if !text.is_empty() => vec![json!({"type":"text","text":text})],
+            Value::String(_) | Value::Null => Vec::new(),
+            Value::Array(parts) => parts.clone(),
+            _ => return Err("PROVIDER_PROTOCOL"),
+        };
+        if let Some(calls) = message["tool_calls"].as_array() {
+            for call in calls {
+                let arguments: Value = serde_json::from_str(
+                    call["function"]["arguments"]
+                        .as_str()
+                        .ok_or("PROVIDER_PROTOCOL")?,
+                )
+                .map_err(|_| "PROVIDER_PROTOCOL")?;
+                content.push(json!({"type":"tool-call","id":call["id"],"name":call["function"]["name"],"input":arguments}));
+            }
+        }
+        history.push(json!({"role":role,"content":content}));
+    }
+    let definitions = tools.as_array().ok_or("PROVIDER_PROTOCOL")?.iter().map(|tool| {
+        Ok((tool["function"]["name"].as_str().ok_or("PROVIDER_PROTOCOL")?.to_owned(),json!({"description":tool["function"]["description"].as_str().unwrap_or(""),"input":tool["function"]["parameters"]})))
+    }).collect::<Result<serde_json::Map<String,Value>>>()?;
+    Ok(
+        json!({"route":c.model_route,"kind":kind,"baseURL":c.url.as_str(),"headers":{"x-opencode-session-id":session},"event":{"sessionID":session,"agent":"m2a","model":{"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}},"system":system,"messages":history,"options":{"maxTokens":256},"tools":definitions}}),
+    )
+}
+
+pub(super) async fn call(
+    c: &Config,
+    db: &Arc<Mutex<Connection>>,
+    bridge: &Arc<tokio::sync::Mutex<Bridge>>,
+    session: &str,
+    operation: &str,
+    input: Value,
+    cancel: CancelSignal,
+) -> Result<Value> {
+    let selected = selection(&db.lock().unwrap(), session)?;
+    let selected = if selected.is_null() {
+        json!({"mode":"effect","paths":[]})
+    } else {
+        selected
+    };
+    let mut bridge = bridge.lock().await;
+    let instance = bridge.instance(c, &selected).await?;
+    let mut request = json!({"op":operation,"input":input,"timeoutMs":c.timeout});
+    if let Some(instance) = instance {
+        request["instance"] = json!(instance);
+    }
+    bridge
+        .cancellable_call(request, cancel, "session.retry.cancel")
+        .await
+}
+
+pub(super) async fn compact(
+    c: &Config,
+    db: &Arc<Mutex<Connection>>,
+    bridge: &Arc<tokio::sync::Mutex<Bridge>>,
+    session: &str,
+    input: Value,
+    cancel: CancelSignal,
+) -> std::result::Result<Value, opencode_rust::session_step::SessionError> {
+    use opencode_rust::session_compaction::{self, Request, Route};
+    let error = |message: &'static str| opencode_rust::session_step::SessionError {
+        r#type: "provider.error".into(),
+        message: message.into(),
+        status: None,
+    };
+    let route = match c.model_route.as_deref() {
+        Some("openai-responses") => Route::OpenAIResponses,
+        Some("xai-responses") => Route::XAIResponses,
+        _ => Route::OpenAIChat,
+    };
+    if route == Route::OpenAIChat {
+        return session_compaction::prepare(
+            &Request {
+                route,
+                model: c.model.clone(),
+                base_url: c.url.to_string(),
+                messages: Vec::new(),
+            },
+            &[],
+            &json!({}),
+            &json!({}),
+        )
+        .map(|_| Value::Null);
+    }
+    let prepared = call(
+        c,
+        db,
+        bridge,
+        session,
+        "model.prepare",
+        input,
+        cancel.clone(),
+    )
+    .await
+    .map_err(error)?;
+    let event = &prepared["event"];
+    let wire = session_compaction::prepare(
+        &Request {
+            route,
+            model: c.model.clone(),
+            base_url: prepared["baseURL"]
+                .as_str()
+                .ok_or_else(|| error("BRIDGE_FAILED"))?
+                .into(),
+            messages: event["messages"]
+                .as_array()
+                .ok_or_else(|| error("BRIDGE_FAILED"))?
+                .clone(),
+        },
+        event["system"]
+            .as_array()
+            .ok_or_else(|| error("BRIDGE_FAILED"))?,
+        &event["tools"],
+        &event["options"],
+    )?;
+    let mut headers = prepared["headers"].clone();
+    headers["content-type"] = json!("application/json");
+    let response = call(c,db,bridge,session,"model.http",json!({"scope":{"sessionID":session,"agent":event["agent"],"model":event["model"],"kind":"compaction"},"url":wire.url,"headers":headers,"body":wire.body.to_string()}),cancel).await.map_err(error)?;
+    let status = response["status"]
+        .as_u64()
+        .and_then(|status| u16::try_from(status).ok())
+        .ok_or_else(|| error("BRIDGE_FAILED"))?;
+    session_compaction::decode(
+        route,
+        status,
+        response["body"]
+            .as_str()
+            .ok_or_else(|| error("BRIDGE_FAILED"))?,
+    )
+}

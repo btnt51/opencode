@@ -2,6 +2,7 @@ import { mkdtemp, rm } from "node:fs/promises"
 import { statSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { isAbsolute, join } from "node:path"
+import type { PreparedHttpInput, PreparedModelInput } from "../../packages/sdk/src/internal/host"
 import type { SessionModelRequest, SessionRetry } from "@opencode/plugin/effect/session"
 import { validRetry } from "./retry"
 import { generation } from "./generation"
@@ -255,6 +256,12 @@ async function dispatch(request: Envelope, job: Job) {
         ? await selected.list()
         : request.op === "skills.list"
           ? await invoke(selected.skills ? selected.skills(job.abort.signal) : Promise.reject(new Error("Unsupported skill registry")))
+        : request.op === "model.prepare"
+          ? await invoke(selected.modelPrepare ? selected.modelPrepare(request.input as PreparedModelInput, job.abort.signal) : Promise.reject(new Error("Unsupported prepared model hook")))
+        : request.op === "model.http"
+          ? await invoke(selected.modelHttp ? selected.modelHttp(request.input as PreparedHttpInput, job.abort.signal) : Promise.reject(new Error("Unsupported model HTTP hook")))
+        : request.op === "model.execute"
+          ? await invoke(selected.modelExecute ? selected.modelExecute(request.input as PreparedModelInput, job.abort.signal) : Promise.reject(new Error("Unsupported prepared model request")))
         : request.op === "model.request"
           ? await invoke(selected.modelRequest ? selected.modelRequest(request.event as SessionModelRequest, job.abort.signal) : Promise.reject(new Error("Unsupported model hook")))
         : request.op === "session.retry"
@@ -325,7 +332,7 @@ async function control(request: Envelope, eof = false) {
   const deadline = setTimeout(() => process.exit(1), 4500)
   const cancelled =
     ordinary &&
-    ["rpc.call", "session.retry", "model.request"].includes(ordinary.request.op) &&
+    ["rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) &&
     (typeof ordinary.request.instance === "string" || ordinary.request.op === "session.retry") &&
     (request.op === "close" || ordinary.request.instance === request.instance)
       ? ordinary
@@ -403,7 +410,7 @@ async function drain() {
   try {
     while (queue.length) {
       const entry = queue[0]
-      if (!entry.barrier || !ordinary || !["rpc.call", "session.retry", "model.request"].includes(ordinary.request.op) ||
+      if (!entry.barrier || !ordinary || !["rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) ||
         (ordinary.request.instance === undefined && ordinary.request.op !== "session.retry"))
         await ordinary?.done
       queue.shift()
@@ -417,7 +424,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "form.scalar", "close"].includes(
+    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "close"].includes(
       request.op,
     ) &&
     !model
@@ -429,6 +436,8 @@ async function execute(request: Envelope, explicit: boolean) {
     (model && Object.hasOwn(request, "instance")) ||
     (Object.hasOwn(request, "instance") && (typeof request.instance !== "string" || !request.instance.length)) ||
     (request.op === "model.request" && !validModelRequest(request.event)) ||
+    (["model.execute", "model.prepare"].includes(request.op) && !validPreparedModel(request.input)) ||
+    (request.op === "model.http" && !validPreparedHttp(request.input)) ||
     (request.op === "session.retry" && (!validRetry(request.event) ||
       (request.timeoutMs !== undefined && (!Number.isInteger(request.timeoutMs) ||
         Number(request.timeoutMs) < 1 || Number(request.timeoutMs) > 45000)))) ||
@@ -469,7 +478,7 @@ async function execute(request: Envelope, explicit: boolean) {
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }
-  if ((["agents.list", "skills.list", "rpc.call", "session.retry", "model.request"].includes(request.op)) && request.instance === undefined && !active) {
+  if ((["agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
     await failure(request.id, "INVALID_STATE", "SDK is not open")
     return
   }
@@ -565,7 +574,7 @@ async function receive(line: string) {
   }
   const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
   const explicit =
-    request.op === "instance.open" || request.op === "session.retry" || request.op === "model.request" ||
+    request.op === "instance.open" || request.op === "session.retry" || request.op === "model.request" || request.op === "model.execute" || request.op === "model.prepare" || request.op === "model.http" ||
     (["rpc.call", "agents.list", "skills.list"].includes(request.op) && Object.hasOwn(request, "instance"))
   if (controlOp) {
     const work = execute(request, false)
@@ -609,4 +618,20 @@ function validModelRequest(value: unknown): value is SessionModelRequest {
   if (typeof model.id !== "string" || !model.id.length || model.providerID !== "native") return false
   if (event.baseURL !== undefined && typeof event.baseURL !== "string") return false
   return event.headers !== null && typeof event.headers === "object" && !Array.isArray(event.headers) && Object.values(event.headers).every((value) => typeof value === "string")
+}
+
+function validPreparedModel(value: unknown): value is PreparedModelInput {
+  if (value === null || typeof value !== "object") return false
+  const input = value as Record<string, unknown>
+  if (!["openai-responses", "xai-responses", "openai-chat"].includes(String(input.route)) || !["primary", "compaction"].includes(String(input.kind)) || typeof input.baseURL !== "string") return false
+  if (input.headers === null || typeof input.headers !== "object" || Array.isArray(input.headers) || !Object.values(input.headers).every((value) => typeof value === "string")) return false
+  if (input.event === null || typeof input.event !== "object") return false
+  const event = input.event as Record<string, unknown>
+  return typeof event.sessionID === "string" && !!event.sessionID.length && typeof event.agent === "string" && !!event.agent.length && event.model !== null && typeof event.model === "object" && typeof (event.model as Record<string, unknown>).id === "string" && typeof (event.model as Record<string, unknown>).providerID === "string" && Array.isArray(event.system) && Array.isArray(event.messages) && event.tools !== null && typeof event.tools === "object" && event.options !== null && typeof event.options === "object"
+}
+
+function validPreparedHttp(value: unknown): value is PreparedHttpInput {
+  if (value === null || typeof value !== "object") return false
+  const input = value as Record<string, unknown>
+  return typeof input.url === "string" && typeof input.body === "string" && input.headers !== null && typeof input.headers === "object" && !Array.isArray(input.headers) && Object.values(input.headers).every((value) => typeof value === "string") && input.scope !== null && typeof input.scope === "object" && typeof (input.scope as Record<string, unknown>).sessionID === "string" && typeof (input.scope as Record<string, unknown>).agent === "string" && (input.scope as Record<string, unknown>).kind === "compaction"
 }

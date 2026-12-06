@@ -1081,6 +1081,21 @@ impl Driver for Native<'_> {
             if let Some((prompt, completion)) = self.c.price_cap {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
             }
+            if self.c.model_route.is_some() {
+                let mut prepared = super::prepared_compaction::input(
+                    &self.c,
+                    &self.session,
+                    messages,
+                    &body["tools"],
+                    "primary",
+                )?;
+                prepared["toolChoice"] = match body["tool_choice"].as_str() {
+                    Some(choice) => json!(choice),
+                    None => json!({"type":"tool","name":body["tool_choice"]["function"]["name"]}),
+                };
+                self.websocket_request = Some(prepared);
+                return Ok(());
+            }
             let mut body = super::Json::from_value(&body);
             body.set("messages", super::Json::Array(messages));
             let mut url = self.c.url.clone();
@@ -1160,13 +1175,25 @@ impl Driver for Native<'_> {
         cancel: CancelSignal,
     ) -> CallbackFuture<'_, Result<AttemptResult>> {
         Box::pin(async move {
-            if self.c.model_transport_ws {
+            if self.c.model_transport_ws || self.c.model_route.is_some() {
                 let request = self.websocket_request.take().ok_or("PROVIDER_PROTOCOL")?;
-                let result = self
-                    .c
-                    .model_host
-                    .exchange(&self.c, request, cancel.clone())
-                    .await?;
+                let result = if self.c.model_route.is_some() {
+                    super::prepared_compaction::call(
+                        &self.c,
+                        &self.db,
+                        &self.bridge,
+                        &self.session,
+                        "model.execute",
+                        request,
+                        cancel.clone(),
+                    )
+                    .await?
+                } else {
+                    self.c
+                        .model_host
+                        .exchange(&self.c, request, cancel.clone())
+                        .await?
+                };
                 let content = result["content"]
                     .as_str()
                     .ok_or("PROVIDER_PROTOCOL")?
@@ -1180,11 +1207,11 @@ impl Driver for Native<'_> {
                         json!({"event":"text.delta","sessionID":self.session,"itemID":self.item,"step":input.step,"content":content}),
                     );
                 }
-                let output_started = !content.is_empty();
+                let calls = result["calls"].as_array().cloned().unwrap_or_default();
+                let output_started = !content.is_empty() || !calls.is_empty();
                 if result["completed"] == true {
-                    let needs_continuation = self
-                        .settle((content, Vec::new()), &input, None, &cancel)
-                        .await?;
+                    let needs_continuation =
+                        self.settle((content, calls), &input, None, &cancel).await?;
                     if !cancel.is_cancelled() {
                         if let (Some(assistant), Some(usage)) =
                             (self.messages.first_mut(), result.get("usage"))
@@ -1194,7 +1221,13 @@ impl Driver for Native<'_> {
                     }
                     return Ok(AttemptResult::Completed { needs_continuation });
                 }
-                let failure = decode_failure(&result["failure"]);
+                let failure = if self.c.model_route.is_some() {
+                    decode_failure(
+                        &json!({"code":"PROVIDER_FAILED","error":result["error"],"kind":{"type":"terminal"}}),
+                    )
+                } else {
+                    decode_failure(&result["failure"])
+                };
                 self.settle(
                     (content, Vec::new()),
                     &input,

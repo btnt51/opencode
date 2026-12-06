@@ -24,20 +24,25 @@ fn invalid(message: impl Into<String>) -> SessionError {
     }
 }
 
-pub async fn compact(request: Request) -> Result<Value, SessionError> {
-    let (trigger, endpoint, provider) = match request.route {
-        Route::OpenAIResponses => (true, true, "openai"),
-        Route::XAIResponses => (false, true, "xai"),
-        Route::OpenAIChat => (false, false, "openai"),
-    };
-    if !trigger && !endpoint {
-        return Err(SessionError {
-            r#type: "provider.unsupported-operation".into(),
-            message: "Route does not support compaction".into(),
-            status: None,
-        });
+pub struct Prepared {
+    pub url: String,
+    pub body: Value,
+}
+
+/// Lower a prepared canonical draft without performing provider I/O.
+pub fn prepare(
+    request: &Request,
+    system: &[Value],
+    tools: &Value,
+    options: &Value,
+) -> Result<Prepared, SessionError> {
+    let (trigger, provider) = capabilities(request.route)?;
+    let mut messages = Vec::new();
+    if !system.is_empty() {
+        messages.push(json!({"role":"system","content":system}));
     }
-    let mut input = lower_messages(&request.messages, provider)?;
+    messages.extend(request.messages.clone());
+    let mut input = lower_messages(&messages, provider)?;
     if trigger {
         input.push(json!({"type":"compaction_trigger"}));
     }
@@ -45,39 +50,90 @@ pub async fn compact(request: Request) -> Result<Value, SessionError> {
     if trigger {
         body["stream"] = json!(true);
     }
+    if let Some(tools) = tools.as_object().filter(|tools| !tools.is_empty()) {
+        body["tools"] = Value::Array(tools.iter().map(|(name,definition)| json!({"type":"function","name":name,"description":definition["description"],"parameters":definition["input"]})).collect());
+    }
+    for (canonical, wire) in [
+        ("serviceTier", "service_tier"),
+        ("parallelToolCalls", "parallel_tool_calls"),
+        ("reasoning", "reasoning"),
+        ("text", "text"),
+        ("include", "include"),
+    ] {
+        if let Some(value) = options.get(canonical) {
+            body[wire] = value.clone();
+        }
+    }
+    if trigger {
+        for (canonical, wire) in [
+            ("maxTokens", "max_output_tokens"),
+            ("temperature", "temperature"),
+            ("topP", "top_p"),
+        ] {
+            if let Some(value) = options.get(canonical) {
+                body[wire] = value.clone();
+            }
+        }
+    }
+    Ok(Prepared {
+        url: format!(
+            "{}/responses{}",
+            request.base_url.trim_end_matches('/'),
+            if trigger { "" } else { "/compact" }
+        ),
+        body,
+    })
+}
+
+fn capabilities(route: Route) -> Result<(bool, &'static str), SessionError> {
+    match route {
+        Route::OpenAIResponses => Ok((true, "openai")),
+        Route::XAIResponses => Ok((false, "xai")),
+        Route::OpenAIChat => Err(SessionError {
+            r#type: "provider.unsupported-operation".into(),
+            message: "Route does not support compaction".into(),
+            status: None,
+        }),
+    }
+}
+
+/// Validate the actual HTTP result using the same codec as `compact`.
+pub fn decode(route: Route, status: u16, wire: &str) -> Result<Value, SessionError> {
+    let (trigger, provider) = capabilities(route)?;
+    if !(200..300).contains(&status) {
+        return Err(SessionError {
+            r#type: "provider.error".into(),
+            message: "Compaction request failed".into(),
+            status: Some(status),
+        });
+    }
+    if trigger {
+        return parse_stream(wire, provider);
+    }
+    let value = serde_json::from_str::<Value>(wire)
+        .map_err(|error| invalid(format!("Invalid compaction response JSON: {error}")))?;
+    parse_endpoint(&value, provider)
+}
+
+pub async fn compact(request: Request) -> Result<Value, SessionError> {
+    let prepared = prepare(&request, &[], &json!({}), &json!({}))?;
     let client = reqwest::Client::builder()
         .redirect(reqwest::redirect::Policy::none())
         .retry(reqwest::retry::never())
         .build()
         .map_err(|error| invalid(error.to_string()))?;
     let response = client
-        .post(format!(
-            "{}/responses{}",
-            request.base_url.trim_end_matches('/'),
-            if trigger { "" } else { "/compact" }
-        ))
-        .json(&body)
+        .post(prepared.url)
+        .json(&prepared.body)
         .send()
         .await
         .map_err(|error| invalid(error.to_string()))?;
-    let status = response.status();
-    if !status.is_success() {
-        return Err(SessionError {
-            r#type: "provider.error".into(),
-            message: "Compaction request failed".into(),
-            status: Some(status.as_u16()),
-        });
-    }
+    let status = response.status().as_u16();
     let wire = response
         .text()
         .await
         .map_err(|error| invalid(error.to_string()))?;
-    if trigger {
-        return parse_stream(&wire, provider);
-    }
-    let value = serde_json::from_str::<Value>(&wire)
-        .map_err(|error| invalid(format!("Invalid compaction response JSON: {error}")))?;
-    parse_endpoint(&value, provider)
+    decode(request.route, status, &wire)
 }
 
 fn usage_value(usage: &Value, provider: &str) -> Value {

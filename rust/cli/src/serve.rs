@@ -65,6 +65,7 @@ struct Subscriber {
     bytes: Arc<std::sync::atomic::AtomicUsize>,
 }
 struct State {
+    prepared_route: bool,
     token: String,
     directory: String,
     profile: std::path::PathBuf,
@@ -171,7 +172,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
         } else {
             "__serve-agent"
         })
-        .args(agent_args)
+        .args(&agent_args)
         .env_remove("OPENCODE_RUST_HTTP_TOKEN")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -228,6 +229,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 let Ok(address) = listener.local_addr() else { return false };
                 let tui = match tui { Some(args) => match tui_api::Api::new(&args) { Ok(api) => Some(api), Err(_) => return false }, None => None };
                 let state = Arc::new(State {
+                    prepared_route: agent_args.chunks_exact(2).any(|pair| pair[0] == "--model-route"),
                     token, directory, profile, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
                     dispatch: Arc::new(Semaphore::new(10)), commands: Arc::new(Semaphore::new(16)),
                     stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false), sequence: std::sync::atomic::AtomicU64::new(1),
@@ -349,6 +351,9 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
                         | "retry.scheduled"
                         | "text.delta"
                         | "tool.completed"
+                        | "session.compaction.started"
+                        | "session.compaction.ended"
+                        | "session.compaction.failed"
                         | "session.moved"
                         | "session.inbox.delivered"
                         | "session.inbox.cancelled"

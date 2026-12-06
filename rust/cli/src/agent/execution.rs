@@ -321,6 +321,116 @@ impl Adapter {
             } else {
                 Value::Null
             };
+            if c.model_route.is_some() {
+                let selected = {
+                    let placement = self.placement.lock().unwrap();
+                    let entry = placement.entries.get(s).unwrap();
+                    let scope = entry
+                        .checkpoint_wake
+                        .map_or(entry.scope, |wake| widen(entry.scope, wake));
+                    let scope = if entry.observer.is_some() {
+                        Some(Scope::Input)
+                    } else {
+                        scope
+                    };
+                    let db = self.db.lock().unwrap();
+                    if entry.recovery.as_ref().is_none_or(|state| {
+                        at_location_boundary(state)
+                            || state["root"].is_null() && state["rootRunning"] != true
+                    }) {
+                        initial_batch(
+                            &inbox(&db, s)?
+                                .into_iter()
+                                .filter(|item| {
+                                    scope == Some(Scope::Input)
+                                        || scope == Some(Scope::Steer)
+                                            && item["delivery"] == "steer"
+                                })
+                                .collect::<Vec<_>>(),
+                        )
+                        .first()
+                        .filter(|item| item["type"] == "compaction")
+                        .cloned()
+                    } else {
+                        None
+                    }
+                };
+                if let Some(item) = selected {
+                    let input = {
+                        let db = self.db.lock().unwrap();
+                        if let Some(profile) = &c.instructions {
+                            instructions::observe(
+                                &db,
+                                s,
+                                profile,
+                                &skills,
+                                c.references.as_ref().map_err(|error| *error)?,
+                            )?;
+                        }
+                        let mut messages = super::provider_messages(&db, s, true, c.tui_compat)?;
+                        if c.instructions.is_some() {
+                            if let Some(baseline) = instructions::baseline(&db, s)? {
+                                messages.insert(0, baseline);
+                            }
+                        }
+                        let tools = match c.tool_policy.as_str() {
+                            "read" => vec![super::read::tool()],
+                            "write" => super::write::tools(),
+                            "patch" => vec![super::patch::tool()],
+                            "search" => super::search::tools(),
+                            "shell" => vec![super::shell::tool()],
+                            "question" => vec![super::form::tool()],
+                            "none" => Vec::new(),
+                            _ => vec![tool()],
+                        };
+                        super::prepared_compaction::input(
+                            &c,
+                            s,
+                            messages,
+                            &json!(tools),
+                            "compaction",
+                        )?
+                    };
+                    let item_id = item["itemID"].as_str().ok_or("STORAGE_FAILED")?;
+                    {
+                        let mut db = self.db.lock().unwrap();
+                        let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+                        let events =
+                            session_storage::control::begin_compaction(&transaction, s, item_id)?;
+                        transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+                        for mut event in events {
+                            event["event"] = event["type"].clone();
+                            event["sessionID"] = json!(s);
+                            emit(event);
+                        }
+                    }
+                    let outcome = super::prepared_compaction::compact(
+                        &c,
+                        &self.db,
+                        &self.bridge,
+                        s,
+                        input,
+                        request.cancel.clone(),
+                    )
+                    .await
+                    .map_err(|error| json!({"type":error.r#type,"message":error.message}));
+                    let event = {
+                        let db = self.db.lock().unwrap();
+                        session_storage::control::finish_compaction(
+                            &db,
+                            s,
+                            item_id,
+                            json!({"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}}),
+                            outcome,
+                        )?
+                    };
+                    let mut event = event;
+                    event["event"] = event["type"].clone();
+                    event["sessionID"] = json!(s);
+                    emit(event);
+                    return Ok(());
+                }
+            }
             let root = {
                 let mut p = self.placement.lock().unwrap();
                 let e = p.entries.get_mut(s).unwrap();
@@ -1257,11 +1367,24 @@ impl Engine {
                 self.wake(s, Scope::Input).await?;
                 return Ok(Some(Value::Null));
             }
-            if result["admitted"] == true && (kind == "move" || delivery == "steer") {
+            let explicit_compaction = kind == "compaction" && {
+                let directory =
+                    session_storage::runtime_directory(&self.adapter.db.lock().unwrap(), s)?;
+                self.adapter
+                    .c
+                    .location(&directory)
+                    .map(Arc::as_ref)
+                    .unwrap_or(&self.adapter.c)
+                    .model_route
+                    .is_some()
+            };
+            if result["admitted"] == true
+                && (kind == "move" || explicit_compaction || delivery == "steer")
+            {
                 if let Err(code) = self
                     .wake(
                         s,
-                        if kind == "move" {
+                        if kind == "move" || explicit_compaction {
                             Scope::Input
                         } else {
                             Scope::Steer
