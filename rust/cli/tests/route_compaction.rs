@@ -363,19 +363,19 @@ fn xai_endpoint_decodes_replacement_and_preserves_usage() {
         .iter()
         .any(|entry| entry.to_string().contains(MESSAGE)));
     assert_eq!(result["mechanism"], "endpoint");
+    assert_eq!(result["replacement"][0]["role"], "assistant");
     assert_eq!(
-        result["replacement"][0],
-        json!({
-            "role":"assistant",
-            "content":[{"type":"text","text":"summary"}]
-        })
+        result["replacement"][0]["content"],
+        json!([{"type":"text","text":"summary"}])
     );
     assert_eq!(
-        result["replacement"][1],
-        json!({
-            "role":"assistant",
-            "content":[{"type":"compaction","provider":"xai","id":"cmp_x","encrypted":"opaque_x"}]
-        })
+        result["replacement"][0]["providerMetadata"]["xai"]["type"],
+        "message"
+    );
+    assert_eq!(result["replacement"][1]["role"], "assistant");
+    assert_eq!(
+        result["replacement"][1]["content"],
+        json!([{"type":"compaction","provider":"xai","id":"cmp_x","encrypted":"opaque_x"}])
     );
     assert_eq!(result["usage"]["inputTokens"], 12);
     assert_eq!(result["usage"]["outputTokens"], 3);
