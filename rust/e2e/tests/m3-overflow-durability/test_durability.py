@@ -354,6 +354,8 @@ class OverflowDurabilityTests(unittest.TestCase):
         item = "user-" + uuid.uuid4().hex
         self.server.command("session.prompt", sessionID=sid, itemID=item, text=self.provider.marker)
         self.server.command("session.awaitIdle", sessionID=sid)
+        failures = [event for event in self.server.log(sid) if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("reason") == "auto"]
+        self.assertTrue(failures)
         before = self.server.command("session.history", sessionID=sid)["messages"]
         self.assertEqual(1, sum(message.get("type") == "compaction" and message.get("status") == "completed" for message in before))
         self.server.close()
@@ -362,4 +364,5 @@ class OverflowDurabilityTests(unittest.TestCase):
         after = self.server.command("session.history", sessionID=sid)["messages"]
         self.assertEqual([message for message in before if message.get("type") == "compaction" and message.get("status") == "completed"],
                          [message for message in after if message.get("type") == "compaction" and message.get("status") == "completed"])
+        self.assertEqual(2, sum(request["compact"] for request in self.provider.requests))
 
