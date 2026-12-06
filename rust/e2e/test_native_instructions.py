@@ -1643,14 +1643,29 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             primary_failure = None
             cleanup_errors = []
             report = {"sessionID": "ses_native_unavailable", "itemID": "msg_native_unavailable", "projectSource": str(agents.resolve())}
+            eacces = __import__("errno").EACCES
+            binary_path = NATIVE_BIN.resolve()
+            self.assertEqual(sys.platform, "linux")
+            self.assertEqual(os.geteuid(), 1000)
+            self.assertTrue(binary_path.is_file(), "setup failure: OPENCODE_RUST_BIN must name the invoked binary")
+            report["execution"] = {
+                "platform": sys.platform,
+                "uid": os.getuid(),
+                "euid": os.geteuid(),
+                "binary": str(binary_path),
+                "binary_sha256": hashlib.sha256(binary_path.read_bytes()).hexdigest(),
+            }
             try:
                 try:
                     agents.read_text(encoding="utf-8")
-                except PermissionError:
+                except OSError as cause:
                     denied = True
+                    report["initial_denied_read_errno"] = cause.errno
                 else:
                     denied = False
+                    report["initial_denied_read_errno"] = None
                 self.assertTrue(denied, "setup failure: ordinary read did not fail for owned mode-000 AGENTS.md")
+                self.assertEqual(report["initial_denied_read_errno"], eacces)
                 report["permission_denied_before_start"] = denied
                 agent = NativeAgent(provider, root / "agent", directory=project, instruction_config=config, project=project)
                 session_id = "ses_native_unavailable"
@@ -1680,6 +1695,8 @@ class BaselineUnreadableInstructions(unittest.TestCase):
 
                 os.chmod(agents, 0o644)
                 permissions_restored = True
+                report["readback_a"] = agents.read_text(encoding="utf-8")
+                self.assertEqual(report["readback_a"], initial_content)
                 self.assertTrue(agent.command("session.resume", sessionID=session_id)["ok"])
                 first_request = provider.wait_request(1)
                 self.assertTrue(agent.command("session.awaitIdle", sessionID=session_id)["ok"])
@@ -1703,11 +1720,14 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 permissions_restored = False
                 try:
                     agents.read_text(encoding="utf-8")
-                except PermissionError:
+                except OSError as cause:
                     later_denied = True
+                    report["later_denied_read_errno"] = cause.errno
                 else:
                     later_denied = False
+                    report["later_denied_read_errno"] = None
                 self.assertTrue(later_denied, "setup failure: ordinary read did not fail after initialization")
+                self.assertEqual(report["later_denied_read_errno"], eacces)
                 self.assertTrue(agent.command("session.instructions.entry.put", sessionID=session_id, key="independent", value="before")["ok"])
                 self.assertTrue(agent.command("session.instructions.entry.put", sessionID=session_id, key="independent", value="after")["ok"])
                 self.assertTrue(agent.command("session.prompt", sessionID=session_id, itemID="msg_native_retained", text="independent available change")["ok"])
@@ -1732,6 +1752,8 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 os.chmod(agents, 0o644)
                 permissions_restored = True
                 agents.write_text(next_content, encoding="utf-8")
+                report["readback_b"] = agents.read_text(encoding="utf-8")
+                self.assertEqual(report["readback_b"], next_content)
                 self.assertTrue(agent.command("session.prompt", sessionID=session_id, itemID="msg_native_source_restored", text="restored source change")["ok"])
                 third_request = provider.wait_request(3)
                 self.assertTrue(agent.command("session.awaitIdle", sessionID=session_id)["ok"])
@@ -1788,6 +1810,7 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                         cleanup_errors.append({"resource": "provider", "type": type(cause).__name__, "message": str(cause)})
                 report["provider_requests"] = provider.requests
                 report["permissions_restored"] = permissions_restored
+                report["final_file_mode"] = oct(agents.stat().st_mode & 0o777) if agents.exists() else None
                 report["cleanup"] = {"process_stopped": agent is None or agent.process.poll() is not None, "provider_stopped": not provider.thread.is_alive(), "permissions_restored": permissions_restored, "errors": cleanup_errors}
                 try:
                     (artifacts / "native-unavailable-recovery.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
@@ -1799,6 +1822,7 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             self.assertTrue(report["cleanup"]["process_stopped"])
             self.assertTrue(report["cleanup"]["provider_stopped"])
             self.assertTrue(report["cleanup"]["permissions_restored"])
+            self.assertEqual(report["final_file_mode"], "0o644")
 
     def test_native_retry_refreshes_context_within_same_logical_step(self):
         with tempfile.TemporaryDirectory(prefix="ni-native-retry-") as scratch:
