@@ -288,8 +288,8 @@ class OverflowDurabilityTests(unittest.TestCase):
     @staticmethod
     def usage_vector(message):
         usage = message["usage"]
-        return [usage["inputTokens"], usage["outputTokens"], usage["cacheReadInputTokens"],
-                usage["reasoningTokens"], usage["totalTokens"], usage["nonCachedInputTokens"]]
+        return [usage["inputTokens"], usage["outputTokens"], usage.get("cacheReadInputTokens", 0),
+                usage.get("reasoningTokens", 0), usage["totalTokens"], usage["nonCachedInputTokens"]]
 
     @staticmethod
     def assistant_receipts(history):
@@ -533,9 +533,15 @@ class OverflowDurabilityTests(unittest.TestCase):
         failure_request_count = len(self.provider.requests)
         self.server.command("session.prompt", sessionID=sid, itemID=item, text=failed_marker)
         self.server.command("session.awaitIdle", sessionID=sid)
-        failures = [event for event in self.server.log(sid) if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("reason") == "auto"]
+        events_after_prompt = [event for event in self.server.log(sid) if event.get("durable", {}).get("seq", 0) > max((row[2] for row in prior_events), default=0)]
+        failures = [event for event in events_after_prompt if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("reason") == "auto" and event.get("data", {}).get("sessionID") == sid]
         self.assertEqual(1, len(failures))
-        self.assertEqual(item, failures[0].get("data", {}).get("inputID"))
+        started = [event for event in events_after_prompt if event.get("type") == "session.compaction.started" and event.get("data", {}).get("reason") == "auto" and event.get("data", {}).get("sessionID") == sid]
+        delivered = [event for event in events_after_prompt if event.get("type") == "session.inbox.delivered" and event.get("data", {}).get("inboxID") == item]
+        self.assertEqual(1, len(started))
+        self.assertEqual(1, len(delivered))
+        self.assertLess(delivered[0].get("durable", {}).get("seq", 0), started[0].get("durable", {}).get("seq", 0))
+        self.assertLess(started[0].get("durable", {}).get("seq", 0), failures[0].get("durable", {}).get("seq", 0))
         rejected = next(request for request in self.provider.requests if request.get("marker") == failed_marker and not request["compact"])
         self.assertTrue(rejected["resumed"])
         self.assertTrue(self.carries_checkpoint(rejected))
@@ -543,6 +549,7 @@ class OverflowDurabilityTests(unittest.TestCase):
         failed_compaction = next(request for request in self.provider.requests[failure_request_count:] if request.get("compact"))
         self.assertIsNone(failed_compaction.get("reported_usage"))
         before = self.server.command("session.history", sessionID=sid)["messages"]
+        self.assertEqual(1, sum(message.get("itemID") == item for message in before))
         self.assertEqual(prior_checkpoints, [message for message in before if message.get("type") == "compaction" and message.get("status") == "completed"])
         self.assertEqual(self.add_tokens(good_baseline["tokens"], {"input": 44, "output": 9, "reasoning": 5,
                                                                    "cache": {"read": 14, "write": 2}}), baseline.get("tokens"))
