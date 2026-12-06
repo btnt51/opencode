@@ -356,7 +356,7 @@ impl Adapter {
                     }
                 };
                 if let Some(item) = selected {
-                    let input = {
+                    let (input, original, boundary) = {
                         let db = self.db.lock().unwrap();
                         if let Some(profile) = &c.instructions {
                             instructions::observe(
@@ -367,7 +367,9 @@ impl Adapter {
                                 c.references.as_ref().map_err(|error| *error)?,
                             )?;
                         }
-                        let mut messages = super::provider_messages(&db, s, true, c.tui_compat)?;
+                        let original = super::raw_messages(&db, s)?;
+                        let boundary = session_storage::history_boundary(&original);
+                        let mut messages = super::provider_messages_for_model(&c, &db, s)?;
                         if c.instructions.is_some() {
                             if let Some(baseline) = instructions::baseline(&db, s)? {
                                 messages.insert(0, baseline);
@@ -383,13 +385,14 @@ impl Adapter {
                             "none" => Vec::new(),
                             _ => vec![tool()],
                         };
-                        super::prepared_compaction::input(
+                        let input = super::prepared_compaction::input(
                             &c,
                             s,
                             messages,
                             &json!(tools),
                             "compaction",
-                        )?
+                        )?;
+                        (input, original, boundary)
                     };
                     let item_id = item["itemID"].as_str().ok_or("STORAGE_FAILED")?;
                     {
@@ -420,6 +423,14 @@ impl Adapter {
                         }
                         value
                     });
+                    let outcome = if request.cancel.is_cancelled() {
+                        Err(json!({"type":"aborted","message":"Compaction interrupted"}))
+                    } else {
+                        outcome.and_then(|mut result| {
+                        result["nativeMessages"] = super::prepared_compaction::native_window(&original,&result).map_err(|message| json!({"type":"provider.invalid-output","message":message}))?;
+                        Ok(result)
+                    })
+                    };
                     let event = {
                         let db = self.db.lock().unwrap();
                         session_storage::control::finish_compaction(
@@ -427,6 +438,7 @@ impl Adapter {
                             s,
                             item_id,
                             json!({"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}}),
+                            boundary,
                             outcome,
                         )?
                     };

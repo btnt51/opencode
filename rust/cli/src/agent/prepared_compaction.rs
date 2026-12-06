@@ -12,39 +12,7 @@ pub(super) fn input(
     tools: &Value,
     kind: &str,
 ) -> Result<Value> {
-    let mut system = Vec::new();
-    let mut history = Vec::new();
-    for message in messages {
-        let message = message.well_formed().value()?;
-        let role = message["role"].as_str().ok_or("PROVIDER_PROTOCOL")?;
-        if role == "system" {
-            system.push(json!({"type":"text","text":message["content"].as_str().ok_or("PROVIDER_PROTOCOL")?}));
-            continue;
-        }
-        if role == "tool" {
-            let value = message["content"].as_str().ok_or("PROVIDER_PROTOCOL")?;
-            history.push(json!({"role":"tool","content":[{"type":"tool-result","id":message["tool_call_id"],"name":message["name"],"result":{"type":"text","value":value}}]}));
-            continue;
-        }
-        let mut content = match &message["content"] {
-            Value::String(text) if !text.is_empty() => vec![json!({"type":"text","text":text})],
-            Value::String(_) | Value::Null => Vec::new(),
-            Value::Array(parts) => parts.clone(),
-            _ => return Err("PROVIDER_PROTOCOL"),
-        };
-        if let Some(calls) = message["tool_calls"].as_array() {
-            for call in calls {
-                let arguments: Value = serde_json::from_str(
-                    call["function"]["arguments"]
-                        .as_str()
-                        .ok_or("PROVIDER_PROTOCOL")?,
-                )
-                .map_err(|_| "PROVIDER_PROTOCOL")?;
-                content.push(json!({"type":"tool-call","id":call["id"],"name":call["function"]["name"],"input":arguments}));
-            }
-        }
-        history.push(json!({"role":role,"content":content}));
-    }
+    let (system, history) = conversation(messages)?;
     let definitions = tools.as_array().ok_or("PROVIDER_PROTOCOL")?.iter().map(|tool| {
         Ok((tool["function"]["name"].as_str().ok_or("PROVIDER_PROTOCOL")?.to_owned(),json!({"description":tool["function"]["description"].as_str().unwrap_or(""),"input":tool["function"]["parameters"]})))
     }).collect::<Result<serde_json::Map<String,Value>>>()?;
@@ -229,4 +197,103 @@ fn native_snapshot(c: &Config, db: &Connection, session: &str) -> Result<Value> 
         snapshot["subpath"] = subpath.clone();
     }
     Ok(snapshot)
+}
+
+fn conversation(messages: Vec<Json>) -> Result<(Vec<Value>, Vec<Value>)> {
+    let mut system = Vec::new();
+    let mut history = Vec::new();
+    for message in messages {
+        let message = message.well_formed().value()?;
+        let role = message["role"].as_str().ok_or("PROVIDER_PROTOCOL")?;
+        if role == "system" {
+            system.push(json!({"type":"text","text":message["content"].as_str().ok_or("PROVIDER_PROTOCOL")?}));
+            continue;
+        }
+        if role == "tool" {
+            let value = message["content"].as_str().ok_or("PROVIDER_PROTOCOL")?;
+            history.push(json!({"role":"tool","content":[{"type":"tool-result","id":message["tool_call_id"],"name":message["name"],"result":{"type":"text","value":value}}]}));
+            continue;
+        }
+        let mut content = match &message["content"] {
+            Value::String(text) if !text.is_empty() => vec![json!({"type":"text","text":text})],
+            Value::String(_) | Value::Null => Vec::new(),
+            Value::Array(parts) => parts.clone(),
+            _ => return Err("PROVIDER_PROTOCOL"),
+        };
+        if let Some(calls) = message["tool_calls"].as_array() {
+            for call in calls {
+                let arguments: Value = serde_json::from_str(
+                    call["function"]["arguments"]
+                        .as_str()
+                        .ok_or("PROVIDER_PROTOCOL")?,
+                )
+                .map_err(|_| "PROVIDER_PROTOCOL")?;
+                content.push(json!({"type":"tool-call","id":call["id"],"name":call["function"]["name"],"input":arguments}));
+            }
+        }
+        let mut canonical = json!({"role":role,"content":content});
+        if let Some(id) = message.get("id").or_else(|| message.get("itemID")) {
+            canonical["id"] = id.clone();
+        }
+        if let Some(metadata) = message.get("providerMetadata") {
+            canonical["providerMetadata"] = metadata.clone();
+        }
+        history.push(canonical);
+    }
+    Ok((system, history))
+}
+
+pub(super) fn native_window(original: &[Json], result: &Value) -> Result<Value> {
+    if result["mechanism"] == "endpoint" {
+        return result["replacement"]
+            .as_array()
+            .cloned()
+            .map(Value::Array)
+            .ok_or("PROVIDER_PROTOCOL");
+    }
+    let users = original
+        .iter()
+        .filter(|message| {
+            message.get("role").is_some_and(|role| role.is("user"))
+                && !message.get("type").is_some_and(|kind| {
+                    kind.is("synthetic") || kind.is("instructions") || kind.is("compaction")
+                })
+        })
+        .cloned()
+        .collect();
+    let (_, mut retained) = conversation(users)?;
+    let mut budget = 0;
+    let mut start = retained.len();
+    while start > 0 {
+        let size = retained[start - 1]["content"]
+            .as_array()
+            .ok_or("PROVIDER_PROTOCOL")?
+            .iter()
+            .map(|part| {
+                if let Some(text) = part["text"].as_str() {
+                    return (text.encode_utf16().count() + 2) / 4;
+                }
+                let mime = part["media"]["mediaType"]
+                    .as_str()
+                    .or_else(|| part["media"]["source"]["mediaType"].as_str())
+                    .unwrap_or("")
+                    .to_ascii_lowercase();
+                if mime.starts_with("image/") {
+                    1500
+                } else if mime == "application/pdf" {
+                    2000
+                } else {
+                    0
+                }
+            })
+            .sum::<usize>();
+        if budget + size > 15_000 {
+            break;
+        }
+        budget += size;
+        start -= 1;
+    }
+    retained.drain(..start);
+    retained.push(json!({"role":"assistant","content":[result["checkpoint"]]}));
+    Ok(Value::Array(retained))
 }

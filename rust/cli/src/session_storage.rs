@@ -318,3 +318,88 @@ pub(crate) fn runtime_directory(db: &Connection, session: &str) -> Result<String
     }
     directory(db, session)
 }
+
+/// A raw-history ordinal plus its content identity survives legacy records without sequence fields.
+pub(crate) fn history_boundary(messages: &[Json]) -> Value {
+    use base64::{engine::general_purpose::STANDARD, Engine};
+    let digest = ring::digest::digest(
+        &ring::digest::SHA256,
+        Json::Array(messages.to_vec()).compact().as_bytes(),
+    );
+    json!({"length":messages.len(),"digest":STANDARD.encode(digest.as_ref())})
+}
+
+pub(crate) fn native_events(db: &Connection, session: &str) -> Result<Vec<Value>> {
+    let mut statement = db.prepare("SELECT event FROM inbox_events WHERE session=? AND kind='session.compaction.ended' ORDER BY seq").map_err(|_| "STORAGE_FAILED")?;
+    let rows = statement
+        .query_map([session], |row| row.get::<_, String>(0))
+        .map_err(|_| "STORAGE_FAILED")?;
+    rows.map(|row| {
+        serde_json::from_str(&row.map_err(|_| "STORAGE_FAILED")?).map_err(|_| "STORAGE_FAILED")
+    })
+    .collect()
+}
+
+pub(crate) fn native_window(
+    db: &Connection,
+    session: &str,
+    model: &Value,
+    original: &[Json],
+) -> Result<Option<(usize, Vec<Json>)>> {
+    for event in native_events(db, session)?.into_iter().rev() {
+        let data = &event["data"];
+        if data["model"]["id"] != model["id"] || data["model"]["providerID"] != model["providerID"]
+        {
+            continue;
+        }
+        let Some(length) = data["boundary"]["length"]
+            .as_u64()
+            .and_then(|length| usize::try_from(length).ok())
+            .filter(|length| *length <= original.len())
+        else {
+            continue;
+        };
+        let Some(messages) = data["native"]["messages"].as_array() else {
+            continue;
+        };
+        if history_boundary(&original[..length]) != data["boundary"] {
+            continue;
+        }
+        return Ok(Some((
+            length,
+            messages.iter().map(Json::from_value).collect(),
+        )));
+    }
+    Ok(None)
+}
+
+pub(crate) fn projected_history(
+    db: &Connection,
+    session: &str,
+    original: Vec<Json>,
+) -> Result<Vec<Json>> {
+    let mut events = native_events(db, session)?
+        .into_iter()
+        .filter_map(|event| {
+            let length = usize::try_from(event["data"]["boundary"]["length"].as_u64()?).ok()?;
+            if length > original.len()
+                || !event["data"]["native"]["messages"].is_array()
+                || history_boundary(&original[..length]) != event["data"]["boundary"]
+            {
+                return None;
+            }
+            Some((length, event))
+        })
+        .collect::<Vec<_>>();
+    events.sort_by_key(|(length, _)| *length);
+    let mut result = Vec::new();
+    let mut cursor = 0;
+    for (length, event) in events {
+        result.extend(original[cursor..length].iter().cloned());
+        let id = event["id"].as_str().ok_or("STORAGE_FAILED")?;
+        result.push(Json::from_value(&json!({"id":format!("msg_{}",id.strip_prefix("evt_").unwrap_or(id)),"type":"compaction","status":"completed","summary":"","native":event["data"]["native"],"model":event["data"]["model"],"time":{"created":event["created"],"completed":event["created"]}})));
+        cursor = length;
+    }
+    result.extend(original[cursor..].iter().cloned());
+    Ok(result)
+}

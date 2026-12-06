@@ -771,7 +771,7 @@ fn history(db: &Connection, id: &str) -> Result<Value> {
         .collect::<std::result::Result<Vec<_>, _>>()
         .map_err(|_| "STORAGE_FAILED")?;
     let placement = session_storage::control::placement(db, id)?;
-    let mut value = json!({"sessionID":id,"messages":bookkeeping_messages(&row.0)?,"inbox":inbox,"pluginSelection":selection(db,id)?,"lastExecution":row.1.map(|s|serde_json::from_str::<Value>(&s)).transpose().map_err(|_|"STORAGE_FAILED")?,"location":placement["location"]});
+    let mut value = json!({"sessionID":id,"messages":bookkeeping_messages(db,id,&row.0)?,"inbox":inbox,"pluginSelection":selection(db,id)?,"lastExecution":row.1.map(|s|serde_json::from_str::<Value>(&s)).transpose().map_err(|_|"STORAGE_FAILED")?,"location":placement["location"]});
     for key in ["projectID", "subpath"] {
         if let Some(field) = placement.get(key) {
             value[key] = field.clone();
@@ -864,13 +864,13 @@ fn promoted_event(
 }
 // Execution bookkeeping needs inbox/status and ordinary message identities only.
 // Public history, budgets and provider requests always read the full UTF-16 history.
-fn bookkeeping_messages(raw: &str) -> Result<Vec<Value>> {
+fn bookkeeping_messages(db: &Connection, session: &str, raw: &str) -> Result<Vec<Value>> {
     let Json::Array(messages) =
         instruction_json::parse(raw.as_bytes()).map_err(|_| "STORAGE_FAILED")?
     else {
         return Err("STORAGE_FAILED");
     };
-    messages
+    session_storage::projected_history(db, session, messages)?
         .into_iter()
         .filter(|message| {
             !message
@@ -892,16 +892,53 @@ fn public_history(db: &Connection, session: &str) -> Result<Json> {
             messages.push(message);
         }
     }
-    value.set("messages", Json::Array(messages));
+    value.set(
+        "messages",
+        Json::Array(session_storage::projected_history(db, session, messages)?),
+    );
     Ok(value)
 }
+fn provider_messages_for_model(c: &Config, db: &Connection, session: &str) -> Result<Vec<Json>> {
+    let original = raw_messages(db, session)?;
+    let model = json!({"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}});
+    let replay = if c.model_route.is_some() {
+        session_storage::native_window(db, session, &model, &original)?
+    } else {
+        None
+    };
+    let Some((length, window)) = replay else {
+        return provider_messages(db, session, true, c.tui_compat);
+    };
+    // Instruction updates remain chronological even when conversation before the boundary is replaced.
+    let mut messages = original[..length]
+        .iter()
+        .filter(|message| {
+            message
+                .get("type")
+                .is_some_and(|kind| kind.is("instructions"))
+        })
+        .cloned()
+        .collect::<Vec<_>>();
+    messages.extend(window);
+    messages.extend(original[length..].iter().cloned());
+    normalize_provider_messages(db, session, true, c.tui_compat, messages)
+}
+
 fn provider_messages(
     db: &Connection,
     session: &str,
     logical: bool,
     tui_compat: bool,
 ) -> Result<Vec<Json>> {
-    let mut messages = raw_messages(db, session)?;
+    normalize_provider_messages(db, session, logical, tui_compat, raw_messages(db, session)?)
+}
+fn normalize_provider_messages(
+    db: &Connection,
+    session: &str,
+    logical: bool,
+    tui_compat: bool,
+    mut messages: Vec<Json>,
+) -> Result<Vec<Json>> {
     if let Some(epoch) = instructions::epoch_start(db, session)? {
         messages.retain(|message| {
             !message
@@ -942,6 +979,7 @@ fn provider_messages(
             message.remove(key);
         }
         let synthetic = message.get("type").is_some_and(|kind| kind.is("synthetic"));
+        let canonical = matches!(message.get("content"), Some(Json::Array(_)));
         if logical || instructions || synthetic {
             for key in [
                 "id",
@@ -956,7 +994,9 @@ fn provider_messages(
                 "metadata",
                 "status",
             ] {
-                message.remove(key);
+                if key != "id" || !canonical {
+                    message.remove(key);
+                }
             }
         }
     }

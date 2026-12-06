@@ -595,6 +595,7 @@ fn reconcile_history(
     let mut result = Vec::with_capacity(messages.len());
     for message in messages {
         let value = match message["role"].as_str() {
+            None if message["type"] == "compaction" && message["status"] == "completed" => message.clone(),
             Some("assistant") => {
                 let value = assistants[assistant].clone();
                 assistant += 1;

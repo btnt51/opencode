@@ -434,26 +434,22 @@ pub(crate) fn finish_compaction(
     session: &str,
     item: &str,
     model: Value,
+    boundary: Value,
     outcome: std::result::Result<Value, Value>,
 ) -> Result<Value> {
     let source = directory(db, session)?;
     let (kind, data) = match outcome {
-        Ok(result) => {
-            let text = result["replacement"]
-                .as_array()
-                .map(|messages| {
-                    messages
-                        .iter()
-                        .flat_map(|message| message["content"].as_array().into_iter().flatten())
-                        .filter_map(|part| part["text"].as_str())
-                        .collect::<Vec<_>>()
-                        .join("\n")
-                })
-                .unwrap_or_default();
-            (
-                "session.compaction.ended",
-                json!({"sessionID":session,"reason":"manual","model":model,"text":text,"result":result}),
-            )
+        Ok(mut result) => {
+            let messages = result
+                .as_object_mut()
+                .ok_or("PROVIDER_PROTOCOL")?
+                .remove("nativeMessages")
+                .ok_or("PROVIDER_PROTOCOL")?;
+            let mut data = json!({"sessionID":session,"reason":"manual","model":model,"text":"","native":{"messages":messages},"boundary":boundary});
+            if let Some(usage) = result.get_mut("usage") {
+                data["usage"] = usage.take();
+            }
+            ("session.compaction.ended", data)
         }
         Err(error) => (
             "session.compaction.failed",
