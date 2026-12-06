@@ -655,6 +655,26 @@ pub(super) fn observe(
     super::emit_json(event);
     Ok(())
 }
+pub(super) fn advance_epoch(db: &Connection, session: &str, through: usize) -> Result<()> {
+    if epoch_start(db, session)?.is_none() {
+        return Ok(());
+    }
+    let Some(mut state) = state(db, session)? else {
+        return Ok(());
+    };
+    state["initial"] = state["current"].clone();
+    state["epoch"] = json!(state["epoch"].as_u64().unwrap_or(0) + 1);
+    // Filtering starts at the first future raw row; rewind uses the inclusive processed row.
+    state["epoch_start"] = json!(through + 1);
+    state["through_seq"] = json!(through);
+    db.execute(
+        "UPDATE instruction_state SET state=? WHERE session=?",
+        params![state.to_string(), session],
+    )
+    .map_err(|_| "STORAGE_FAILED")?;
+    Ok(())
+}
+
 pub(super) fn baseline(db: &Connection, session: &str) -> Result<Option<Json>> {
     let Some(state) = state(db, session)? else {
         return Ok(None);

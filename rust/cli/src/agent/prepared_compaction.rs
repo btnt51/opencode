@@ -197,11 +197,15 @@ fn conversation(messages: Vec<Json>) -> Result<(Vec<Value>, Vec<Value>)> {
     for message in messages {
         let message = message.well_formed().value()?;
         let role = message["role"].as_str().ok_or("PROVIDER_PROTOCOL")?;
-        if role == "system" {
+        if role == "system"
+            && message["type"] != "instructions"
+            && history.is_empty()
+            && message["content"].is_string()
+        {
             system.push(json!({"type":"text","text":message["content"].as_str().ok_or("PROVIDER_PROTOCOL")?}));
             continue;
         }
-        if role == "tool" {
+        if role == "tool" && message["content"].is_string() {
             let value = message["content"].as_str().ok_or("PROVIDER_PROTOCOL")?;
             history.push(json!({"role":"tool","content":[{"type":"tool-result","id":message["tool_call_id"],"name":message["name"],"result":{"type":"text","value":value}}]}));
             continue;

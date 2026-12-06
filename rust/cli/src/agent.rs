@@ -908,7 +908,14 @@ fn provider_messages_for_model(c: &Config, db: &Connection, session: &str) -> Re
         None
     };
     let Some((length, window)) = replay else {
-        return provider_messages(db, session, true, c.tui_compat);
+        return normalize_provider_messages(
+            db,
+            session,
+            true,
+            c.tui_compat,
+            c.model_route.is_some(),
+            original,
+        );
     };
     // Instruction updates remain chronological even when conversation before the boundary is replaced.
     let mut messages = original[..length]
@@ -922,7 +929,14 @@ fn provider_messages_for_model(c: &Config, db: &Connection, session: &str) -> Re
         .collect::<Vec<_>>();
     messages.extend(window);
     messages.extend(original[length..].iter().cloned());
-    normalize_provider_messages(db, session, true, c.tui_compat, messages)
+    normalize_provider_messages(
+        db,
+        session,
+        true,
+        c.tui_compat,
+        c.model_route.is_some(),
+        messages,
+    )
 }
 
 fn provider_messages(
@@ -931,13 +945,21 @@ fn provider_messages(
     logical: bool,
     tui_compat: bool,
 ) -> Result<Vec<Json>> {
-    normalize_provider_messages(db, session, logical, tui_compat, raw_messages(db, session)?)
+    normalize_provider_messages(
+        db,
+        session,
+        logical,
+        tui_compat,
+        false,
+        raw_messages(db, session)?,
+    )
 }
 fn normalize_provider_messages(
     db: &Connection,
     session: &str,
     logical: bool,
     tui_compat: bool,
+    prepared: bool,
     mut messages: Vec<Json>,
 ) -> Result<Vec<Json>> {
     if let Some(epoch) = instructions::epoch_start(db, session)? {
@@ -995,7 +1017,7 @@ fn normalize_provider_messages(
                 "metadata",
                 "status",
             ] {
-                if key != "id" || !canonical {
+                if (key != "id" || !canonical) && !(prepared && instructions && key == "type") {
                     message.remove(key);
                 }
             }

@@ -450,15 +450,27 @@ impl Adapter {
                     })
                     };
                     let event = {
-                        let db = self.db.lock().unwrap();
-                        session_storage::control::finish_compaction(
-                            &db,
+                        let mut db = self.db.lock().unwrap();
+                        let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+                        let event = session_storage::control::finish_compaction(
+                            &transaction,
                             s,
                             item_id,
                             json!({"id":c.model,"providerID":if c.model_route.as_deref()==Some("xai-responses") {"xai"} else {"openai"}}),
                             boundary,
                             outcome,
-                        )?
+                        )?;
+                        if event["type"] == "session.compaction.ended" {
+                            let through = usize::try_from(
+                                event["data"]["boundary"]["length"]
+                                    .as_u64()
+                                    .ok_or("STORAGE_FAILED")?,
+                            )
+                            .map_err(|_| "STORAGE_FAILED")?;
+                            instructions::advance_epoch(&transaction, s, through)?;
+                        }
+                        transaction.commit().map_err(|_| "STORAGE_FAILED")?;
+                        event
                     };
                     let mut event = event;
                     event["event"] = event["type"].clone();
