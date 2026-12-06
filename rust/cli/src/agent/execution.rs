@@ -333,6 +333,7 @@ impl Adapter {
                     } else {
                         scope
                     };
+                    let scope = location_boundary_scope(scope, entry.recovery.as_ref());
                     let db = self.db.lock().unwrap();
                     if entry.recovery.as_ref().is_none_or(|state| {
                         at_location_boundary(state)
@@ -450,6 +451,8 @@ impl Adapter {
                     })
                     };
                     let event = {
+                        let mut placement = self.placement.lock().unwrap();
+                        let entry = placement.entries.get_mut(s).unwrap();
                         let mut db = self.db.lock().unwrap();
                         let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
                         let event = session_storage::control::finish_compaction(
@@ -469,6 +472,13 @@ impl Adapter {
                             .map_err(|_| "STORAGE_FAILED")?;
                             instructions::advance_epoch(&transaction, s, through)?;
                         }
+                        // A settled control satisfies an explicit resume; only
+                        // eligible durable work should start another model root.
+                        entry.force = false;
+                        if let Some(mut state) = claim(&transaction, s)? {
+                            checkpoint(&mut state, entry);
+                            save_claim(&transaction, s, &state)?;
+                        }
                         transaction.commit().map_err(|_| "STORAGE_FAILED")?;
                         event
                     };
@@ -476,7 +486,7 @@ impl Adapter {
                     event["event"] = event["type"].clone();
                     event["sessionID"] = json!(s);
                     emit(event);
-                    return Ok(());
+                    continue;
                 }
             }
             let root = {
