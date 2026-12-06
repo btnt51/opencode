@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import select
 import signal
+import socket
 import subprocess
 import tempfile
 import threading
@@ -24,12 +25,16 @@ class Provider:
     def __init__(self):
         self.requests = []
         self.mode = "success"
+        self.compaction_mode = "success"
         self.marker = None
         self.primary_attempts = 0
         self.compaction_attempts = 0
         self.compaction_mode_attempts = {}
         self.hold_compaction = False
+        self.hold_after_headers = False
         self.entered = threading.Event()
+        self.headers_sent = threading.Event()
+        self.transport_closed = threading.Event()
         self.release = threading.Event()
         self.lock = threading.Lock()
         owner = self
@@ -47,28 +52,67 @@ class Provider:
                 compact = trigger or self.path.endswith("/responses/compact")
                 if compact:
                     owner.compaction_attempts += 1
-                    owner.compaction_mode_attempts[owner.mode] = owner.compaction_mode_attempts.get(owner.mode, 0) + 1
+                    owner.compaction_mode_attempts[owner.compaction_mode] = owner.compaction_mode_attempts.get(owner.compaction_mode, 0) + 1
                     if owner.hold_compaction:
                         owner.entered.set()
                         owner.release.wait(15)
-                    if owner.mode == "terminal":
+                    if owner.compaction_mode == "rate-once" and owner.compaction_mode_attempts[owner.compaction_mode] == 1:
+                        self.send_error_json(429, "rate_limit_exceeded")
+                        return
+                    if owner.compaction_mode == "rate-deny":
+                        self.send_error_json(429, "rate_limit_exceeded", denied=True)
+                        return
+                    if owner.compaction_mode == "rate-always":
+                        self.send_error_json(429, "rate_limit_exceeded")
+                        return
+                    if owner.compaction_mode == "compact-payload-once" and owner.compaction_mode_attempts[owner.compaction_mode] == 1:
+                        self.send_error_json(413, "payload_too_large")
+                        return
+                    if owner.compaction_mode == "compact-payload-then-reject":
+                        self.send_error_json(413, "payload_too_large")
+                        return
+                    if owner.compaction_mode == "terminal":
                         self.send_error_json(503, "server_error", denied=True)
                         return
-                    if owner.mode == "payload-once" and owner.compaction_mode_attempts[owner.mode] == 1:
+                    if owner.compaction_mode == "payload-once" and owner.compaction_mode_attempts[owner.compaction_mode] == 1:
                         self.send_error_json(413, "payload_too_large")
                         return
-                    if owner.mode == "payload-always":
+                    if owner.compaction_mode == "payload-always":
                         self.send_error_json(413, "payload_too_large")
                         return
-                    if owner.mode == "compact-context-once" and owner.compaction_mode_attempts[owner.mode] == 1:
+                    if owner.compaction_mode == "compact-context-once" and owner.compaction_mode_attempts[owner.compaction_mode] == 1:
                         self.send_error_json(400, "context_length_exceeded")
                         return
-                    if owner.mode == "compact-context-always":
+                    if owner.compaction_mode == "compact-context-always":
                         self.send_error_json(400, "context_length_exceeded")
                         return
-                    if owner.mode == "invalid-checkpoint" and self.path.endswith("/responses/compact"):
+                    if owner.hold_after_headers:
+                        data = b"data: {\"type\":\"response.completed\",\"response\":{\"status\":\"completed\",\"output\":[]}}\n\n"
+                        self.send_response(200)
+                        self.send_header("Content-Type", "text/event-stream")
+                        self.send_header("Content-Length", str(len(data)))
+                        self.end_headers()
+                        self.wfile.flush()
+                        row["status"] = 200
+                        row["headers_sent"] = True
+                        row["body_sent"] = False
+                        owner.headers_sent.set()
+                        deadline = time.monotonic() + 15
+                        while not owner.release.is_set() and time.monotonic() < deadline:
+                            readable, _, _ = select.select([self.connection], [], [], 0.05)
+                            if not readable:
+                                continue
+                            try:
+                                peer_data = self.connection.recv(1, socket.MSG_PEEK | socket.MSG_DONTWAIT)
+                            except OSError:
+                                peer_data = b""
+                            if not peer_data:
+                                owner.transport_closed.set()
+                                return
+                        return
+                    if owner.compaction_mode == "invalid-checkpoint" and self.path.endswith("/responses/compact"):
                         self.send_json({"object": "response.compaction", "output": []})
-                    elif owner.mode == "invalid-checkpoint":
+                    elif owner.compaction_mode == "invalid-checkpoint":
                         self.send_events([{"type": "response.completed", "response": {"id": "invalid-compaction", "status": "completed", "output": []}}])
                     elif self.path.endswith("/responses/compact"):
                         self.send_json({"object": "response.compaction", "output": [{"type": "compaction", "id": "terminal-checkpoint", "encrypted_content": "terminal-cipher"}]})
@@ -79,24 +123,6 @@ class Provider:
                 wire = json.dumps(body)
                 if owner.marker and owner.marker in wire:
                     owner.primary_attempts += 1
-                    if owner.mode == "terminal":
-                        self.send_error_json(503, "server_error", denied=True)
-                        return
-                    if owner.mode == "rate-once" and owner.primary_attempts == 1:
-                        self.send_error_json(429, "rate_limit_exceeded")
-                        return
-                    if owner.mode == "rate-deny":
-                        self.send_error_json(429, "rate_limit_exceeded", denied=True)
-                        return
-                    if owner.mode == "rate-always":
-                        self.send_error_json(429, "rate_limit_exceeded")
-                        return
-                    if owner.mode == "payload-once" and owner.primary_attempts == 1:
-                        self.send_error_json(413, "payload_too_large")
-                        return
-                    if owner.mode == "payload-always":
-                        self.send_error_json(413, "payload_too_large")
-                        return
                     if owner.mode == "context-once" and owner.primary_attempts == 1:
                         self.send_error_json(400, "context_length_exceeded")
                         return
@@ -255,8 +281,8 @@ class TerminalCompactionTests(unittest.TestCase):
         self.server.command("session.awaitIdle", sessionID=sid)
         return item
 
-    def compact(self, sid):
-        item = "manual-" + uuid.uuid4().hex
+    def compact(self, sid, item=None):
+        item = item or "manual-" + uuid.uuid4().hex
         self.server.command("session.compact", sessionID=sid, itemID=item, delivery="steer")
         self.server.command("session.awaitIdle", sessionID=sid)
         return item
@@ -275,12 +301,53 @@ class TerminalCompactionTests(unittest.TestCase):
             if isinstance(item, dict)
         )
 
-    def compaction_events(self, sid, item):
-        return [
-            event for event in self.server.log(sid)
-            if event.get("type", "").startswith("session.compaction.")
-            and event.get("data", {}).get("inputID") == item
+    def latest_event_seq(self, sid):
+        return max((event.get("durable", {}).get("seq", 0) for event in self.server.log(sid)), default=0)
+
+    def compaction_lifecycle(self, sid, *, item=None, reason=None, after_seq=0):
+        events = self.server.log(sid)
+        starts = [
+            (index, event)
+            for index, event in enumerate(events)
+            if event.get("type") == "session.compaction.started"
+            and event.get("durable", {}).get("seq", 0) > after_seq
+            and (item is None or event.get("data", {}).get("inputID") == item)
+            and (reason is None or event.get("data", {}).get("reason") == reason)
         ]
+        self.assertEqual(len(starts), 1)
+        start_index, start = starts[0]
+        start_seq = start.get("durable", {}).get("seq", 0)
+        next_start = next(
+            (
+                event.get("durable", {}).get("seq", 0)
+                for event in events[start_index + 1:]
+                if event.get("type") == "session.compaction.started"
+                and event.get("durable", {}).get("seq", 0) > start_seq
+            ),
+            None,
+        )
+        terminals = [
+            event
+            for event in events[start_index + 1:]
+            if event.get("type") in ("session.compaction.ended", "session.compaction.failed")
+            and event.get("durable", {}).get("seq", 0) > start_seq
+            and (next_start is None or event.get("durable", {}).get("seq", 0) < next_start)
+        ]
+        self.assertEqual(len(terminals), 1)
+        self.assertEqual(terminals[0].get("data", {}).get("sessionID"), sid)
+        return start, terminals[0]
+
+    def exchange_history(self, sid, label):
+        for index in range(8):
+            self.prompt(sid, f"{label}_OLDER_EXCHANGE_{index}_" + chr(97 + index) * 1800)
+
+    def assert_compaction_preserves_checkpoint_and_latest(self, rows, marker):
+        self.assertTrue(rows)
+        self.assertTrue(all(row["path"] == rows[0]["path"] for row in rows))
+        triggers = [any(item.get("type") == "compaction_trigger" for item in row["body"].get("input", []) if isinstance(item, dict)) for row in rows]
+        self.assertTrue(all(trigger == triggers[0] for trigger in triggers))
+        self.assertTrue(all(marker in json.dumps(row["body"]) for row in rows))
+        self.assertTrue(all("terminal-cipher" in json.dumps(row["body"]) for row in rows))
 
     def test_rt_r01_payload_rejection_flattens_without_counted_shrink(self):
         self.start()
@@ -290,20 +357,18 @@ class TerminalCompactionTests(unittest.TestCase):
         prior = self.checkpoint(sid)
         marker = "R01_PAYLOAD_REJECT_" + uuid.uuid4().hex
         self.prompt(sid, marker + " " + "b" * 600)
-        self.provider.mode = "payload-once"
+        self.provider.compaction_mode = "payload-once"
         start = len(self.provider.requests)
         item = self.compact(sid)
         rows = self.provider.requests[start:]
         compactions = [row for row in rows if self.is_compaction_request(row)]
         self.assertEqual(len(compactions), 2)
         self.assertEqual(len(rows), len(compactions))
-        self.assertIn(marker, json.dumps(compactions[0]["body"]))
-        self.assertIn(marker, json.dumps(compactions[1]["body"]))
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
         self.assertNotEqual(compactions[0]["body"].get("input"), compactions[1]["body"].get("input"))
-        events = self.compaction_events(sid, item)
-        self.assertEqual(sum(event.get("type") == "session.compaction.started" for event in events), 1)
-        self.assertEqual(sum(event.get("type") == "session.compaction.ended" for event in events), 1)
-        self.assertFalse(any(event.get("type") == "session.compaction.failed" for event in events))
+        self.assertIn("[User]:", json.dumps(compactions[1]["body"]))
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.ended")
         self.assertEqual(len(self.checkpoint(sid)), len(prior) + 1)
         self.assertNotEqual(self.checkpoint(sid), prior)
 
@@ -313,9 +378,10 @@ class TerminalCompactionTests(unittest.TestCase):
         self.prompt(sid, "R01 context baseline " + "c" * 1200)
         self.compact(sid)
         prior = self.checkpoint(sid)
+        self.exchange_history(sid, "R01_CONTEXT")
         marker = "R01_CONTEXT_REJECT_" + uuid.uuid4().hex
         self.prompt(sid, marker + " " + "d" * 600)
-        self.provider.mode = "compact-context-once"
+        self.provider.compaction_mode = "compact-context-once"
         start = len(self.provider.requests)
         item = self.compact(sid)
         rows = self.provider.requests[start:]
@@ -323,12 +389,79 @@ class TerminalCompactionTests(unittest.TestCase):
         self.assertGreater(len(compactions), 1)
         self.assertLessEqual(len(compactions), 5)
         self.assertEqual(len(rows), len(compactions))
-        self.assertTrue(all(marker in json.dumps(row["body"]) for row in compactions))
-        events = self.compaction_events(sid, item)
-        self.assertEqual(sum(event.get("type") == "session.compaction.started" for event in events), 1)
-        self.assertEqual(sum(event.get("type") == "session.compaction.ended" for event in events), 1)
-        self.assertFalse(any(event.get("type") == "session.compaction.failed" for event in events))
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.ended")
         self.assertEqual(len(self.checkpoint(sid)), len(prior) + 1)
+
+    def test_rt_r01_small_auto_context_compaction_uses_checkpoint_and_latest_exchange(self):
+        self.start()
+        sid = self.create()
+        self.prompt(sid, "R01 small-history checkpoint baseline")
+        self.compact(sid)
+        prior = self.checkpoint(sid)
+        marker = "R01_TINY_CONTEXT_EXCHANGE_" + uuid.uuid4().hex
+        self.provider.mode = "context-once"
+        self.provider.marker = marker
+        start = len(self.provider.requests)
+        event_start = self.latest_event_seq(sid)
+        self.prompt(sid, marker)
+        compactions = [row for row in self.provider.requests[start:] if self.is_compaction_request(row)]
+        self.assertEqual(len(compactions), 1)
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        _, terminal = self.compaction_lifecycle(sid, reason="auto", after_seq=event_start)
+        self.assertEqual(terminal.get("type"), "session.compaction.ended")
+        self.assertEqual(len(self.checkpoint(sid)), len(prior) + 1)
+
+    def test_rt_r01_small_auto_payload_rejection_flattens_full_transcript(self):
+        self.start()
+        sid = self.create()
+        self.prompt(sid, "R01 small-history flatten checkpoint baseline")
+        self.compact(sid)
+        prior = self.checkpoint(sid)
+        marker = "R01_TINY_FLATTEN_EXCHANGE_" + uuid.uuid4().hex
+        self.provider.mode = "context-once"
+        self.provider.marker = marker
+        self.provider.compaction_mode = "compact-payload-once"
+        start = len(self.provider.requests)
+        event_start = self.latest_event_seq(sid)
+        self.prompt(sid, marker)
+        compactions = [row for row in self.provider.requests[start:] if self.is_compaction_request(row)]
+        self.assertEqual(len(compactions), 2)
+        self.assertNotEqual(compactions[0]["body"].get("input"), compactions[1]["body"].get("input"))
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        self.assertIn("[User]:", json.dumps(compactions[1]["body"]))
+        _, terminal = self.compaction_lifecycle(sid, reason="auto", after_seq=event_start)
+        self.assertEqual(terminal.get("type"), "session.compaction.ended")
+        self.assertEqual(len(self.checkpoint(sid)), len(prior) + 1)
+
+    def test_rt_r01_small_auto_flattened_size_rejection_does_not_restore_original(self):
+        self.start()
+        sid = self.create()
+        self.prompt(sid, "R01 small-history exhaustion checkpoint baseline")
+        self.compact(sid)
+        prior = self.checkpoint(sid)
+        marker = "R01_TINY_PROTECTED_EXCHANGE_" + uuid.uuid4().hex
+        self.provider.mode = "context-once"
+        self.provider.marker = marker
+        self.provider.compaction_mode = "compact-payload-then-reject"
+        start = len(self.provider.requests)
+        event_start = self.latest_event_seq(sid)
+        self.prompt(sid, marker)
+        requests = self.provider.requests[start:]
+        compactions = [row for row in requests if self.is_compaction_request(row)]
+        primary = [row for row in requests if not self.is_compaction_request(row)]
+        self.assertGreaterEqual(len(compactions), 3)
+        self.assertLessEqual(len(compactions), 6)
+        self.assertEqual(len(primary), 1)
+        self.assertNotEqual(compactions[0]["body"].get("input"), compactions[1]["body"].get("input"))
+        self.assertNotEqual(compactions[1]["body"].get("input"), compactions[2]["body"].get("input"))
+        self.assertTrue(all(row["body"].get("input") != compactions[0]["body"].get("input") for row in compactions[1:]))
+        self.assertIn("[User]:", json.dumps(compactions[1]["body"]))
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        _, terminal = self.compaction_lifecycle(sid, reason="auto", after_seq=event_start)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
+        self.assertEqual(self.checkpoint(sid), prior)
 
     def test_rt_r01_repeated_payload_rejections_are_bounded_and_keep_protected_window(self):
         self.start()
@@ -338,7 +471,7 @@ class TerminalCompactionTests(unittest.TestCase):
         prior = self.checkpoint(sid)
         marker = "R01_PROTECTED_" + uuid.uuid4().hex
         self.prompt(sid, marker + " " + "z" * 800)
-        self.provider.mode = "payload-always"
+        self.provider.compaction_mode = "payload-always"
         start = len(self.provider.requests)
         item = self.compact(sid)
         attempts = self.provider.requests[start:]
@@ -346,24 +479,31 @@ class TerminalCompactionTests(unittest.TestCase):
         self.assertGreaterEqual(len(compactions), 2)
         self.assertLessEqual(len(compactions), 6)
         self.assertEqual(len(attempts), len(compactions))
-        self.assertTrue(all(marker in json.dumps(row["body"]) for row in compactions))
-        events = self.compaction_events(sid, item)
-        self.assertEqual(sum(event.get("type") == "session.compaction.started" for event in events), 1)
-        self.assertEqual(sum(event.get("type") == "session.compaction.failed" for event in events), 1)
-        self.assertFalse(any(event.get("type") == "session.compaction.ended" for event in events))
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
         self.assertEqual(self.checkpoint(sid), prior)
 
     def test_rt_r02_retry_hook_observes_normalized_rate_limit_and_controls_retry(self):
         self.start(plugin=True)
         sid = self.create()
+        self.prompt(sid, "R02 rate limit baseline")
+        self.compact(sid)
+        prior = self.checkpoint(sid)
         marker = "R02_RATE_LIMIT_" + uuid.uuid4().hex
-        self.provider.mode = "rate-once"
-        self.provider.marker = marker
-        start = len(self.provider.requests)
         self.prompt(sid, marker)
+        self.provider.compaction_mode = "rate-once"
+        start = len(self.provider.requests)
+        item = self.compact(sid)
         rows = self.provider.requests[start:]
-        self.assertEqual(len(rows), 2)
-        self.assertEqual(rows[0]["body"], rows[1]["body"])
+        compactions = [row for row in rows if self.is_compaction_request(row)]
+        self.assertEqual(len(compactions), 2)
+        self.assertEqual(len(rows), len(compactions))
+        self.assertEqual(compactions[0]["body"], compactions[1]["body"])
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        self.assertEqual(len(self.checkpoint(sid)), len(prior) + 1)
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.ended")
         observations = [event for event in self.server.retry_events() if event.get("sessionID") == sid]
         observed = next(event for event in observations if event.get("kind") is None)
         changed = next(event for event in observations if event.get("kind") == "mutated")
@@ -375,15 +515,23 @@ class TerminalCompactionTests(unittest.TestCase):
         self.assertTrue(changed.get("decision", {}).get("retry"))
         self.assertEqual(changed.get("decision", {}).get("delay"), 0)
 
-    def test_rt_r02_hook_preserves_explicitly_denied_retry_decision(self):
+    def test_rt_r02_retry_hook_can_deny_proposed_retry(self):
         self.start(plugin=True, retry_policy="deny")
         sid = self.create()
+        self.prompt(sid, "R02 denied retry baseline")
+        self.compact(sid)
+        prior = self.checkpoint(sid)
         marker = "R02_DENIED_RATE_LIMIT_" + uuid.uuid4().hex
-        self.provider.mode = "rate-once"
-        self.provider.marker = marker
-        start = len(self.provider.requests)
         self.prompt(sid, marker)
-        self.assertEqual(len(self.provider.requests) - start, 1)
+        self.provider.compaction_mode = "rate-once"
+        start = len(self.provider.requests)
+        item = self.compact(sid)
+        compactions = [row for row in self.provider.requests[start:] if self.is_compaction_request(row)]
+        self.assertEqual(len(compactions), 1)
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        self.assertEqual(self.checkpoint(sid), prior)
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
         observations = [event for event in self.server.retry_events() if event.get("sessionID") == sid]
         proposed = next(event for event in observations if event.get("kind") is None)
         denied = next(event for event in observations if event.get("kind") == "mutated")
@@ -394,12 +542,20 @@ class TerminalCompactionTests(unittest.TestCase):
     def test_rt_r02_hook_preserves_header_denied_retry_decision(self):
         self.start(plugin=True)
         sid = self.create()
+        self.prompt(sid, "R02 header denied baseline")
+        self.compact(sid)
+        prior = self.checkpoint(sid)
         marker = "R02_HEADER_DENIED_RATE_LIMIT_" + uuid.uuid4().hex
-        self.provider.mode = "rate-deny"
-        self.provider.marker = marker
-        start = len(self.provider.requests)
         self.prompt(sid, marker)
-        self.assertEqual(len(self.provider.requests) - start, 1)
+        self.provider.compaction_mode = "rate-deny"
+        start = len(self.provider.requests)
+        item = self.compact(sid)
+        compactions = [row for row in self.provider.requests[start:] if self.is_compaction_request(row)]
+        self.assertEqual(len(compactions), 1)
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        self.assertEqual(self.checkpoint(sid), prior)
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
         event = next(event for event in self.server.retry_events() if event.get("sessionID") == sid and event.get("kind") is None)
         self.assertEqual(event.get("attempt"), 2)
         self.assertFalse(event.get("decision", {}).get("retry"))
@@ -407,31 +563,48 @@ class TerminalCompactionTests(unittest.TestCase):
     def test_rt_r02_terminal_rate_limit_decision_is_bounded_and_settles_once(self):
         self.start(plugin=True)
         sid = self.create()
+        self.prompt(sid, "R02 persistent rate baseline")
+        self.compact(sid)
+        prior = self.checkpoint(sid)
         marker = "R02_PERSISTENT_RATE_" + uuid.uuid4().hex
-        self.provider.mode = "rate-always"
-        self.provider.marker = marker
-        start = len(self.provider.requests)
         self.prompt(sid, marker)
-        self.assertLessEqual(len(self.provider.requests) - start, 11)
-        self.assertEqual(self.history(sid).get("lastExecution", {}).get("status"), "failed")
+        self.provider.compaction_mode = "rate-always"
+        start = len(self.provider.requests)
+        item = self.compact(sid)
+        compactions = [row for row in self.provider.requests[start:] if self.is_compaction_request(row)]
+        self.assertLessEqual(len(compactions), 11)
+        self.assertEqual(len(self.provider.requests[start:]), len(compactions))
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        self.assertEqual(self.checkpoint(sid), prior)
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
 
     def test_rt_r04_interrupt_during_retry_wait_prevents_another_request(self):
         self.start(plugin=True, retry_policy="wait")
         sid = self.create()
+        self.prompt(sid, "R04 retry wait baseline")
+        self.compact(sid)
+        prior = self.checkpoint(sid)
         marker = "R04_RETRY_WAIT_" + uuid.uuid4().hex
-        self.provider.mode = "rate-always"
-        self.provider.marker = marker
-        worker = threading.Thread(target=lambda: self.prompt(sid, marker), daemon=True)
+        self.prompt(sid, marker)
+        self.provider.compaction_mode = "rate-always"
+        item = "manual-retry-wait-" + uuid.uuid4().hex
+        start = len(self.provider.requests)
+        worker = threading.Thread(target=lambda: self.compact(sid, item), daemon=True)
         worker.start()
         deadline = time.monotonic() + 10
-        while time.monotonic() < deadline and not any(event.get("kind") == "mutated" for event in self.server.retry_events()):
+        while time.monotonic() < deadline and not any(event.get("kind") == "mutated" and event.get("sessionID") == sid for event in self.server.retry_events()):
             time.sleep(0.02)
-        self.assertTrue(any(event.get("kind") == "mutated" for event in self.server.retry_events()))
+        self.assertTrue(any(event.get("kind") == "mutated" and event.get("sessionID") == sid for event in self.server.retry_events()))
         self.server.command("session.interrupt", sessionID=sid, awaitSettlement=True)
         worker.join(10)
         self.assertFalse(worker.is_alive())
-        self.assertEqual(len(self.provider.requests), 1)
-        self.assertEqual(self.history(sid).get("lastExecution", {}).get("status"), "failed")
+        compactions = [row for row in self.provider.requests[start:] if self.is_compaction_request(row)]
+        self.assertEqual(len(compactions), 1)
+        self.assert_compaction_preserves_checkpoint_and_latest(compactions, marker)
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
+        self.assertEqual(self.checkpoint(sid), prior)
 
     def test_rt_r03_terminal_failure_preserves_completed_checkpoint(self):
         self.start()
@@ -440,16 +613,15 @@ class TerminalCompactionTests(unittest.TestCase):
         self.compact(sid)
         prior = self.checkpoint(sid)
         self.prompt(sid, "R03 exchange before terminal compaction rejection")
-        self.provider.mode = "terminal"
+        self.provider.compaction_mode = "terminal"
         start = len(self.provider.requests)
         item = self.compact(sid)
         self.assertEqual(len(self.provider.requests) - start, 1)
-        events = self.compaction_events(sid, item)
-        self.assertEqual(sum(event.get("type") == "session.compaction.started" for event in events), 1)
-        self.assertEqual(sum(event.get("type") == "session.compaction.failed" for event in events), 1)
-        self.assertFalse(any(event.get("type") == "session.compaction.ended" for event in events))
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
         self.assertEqual(self.checkpoint(sid), prior)
         self.provider.mode = "success"
+        self.provider.compaction_mode = "success"
         before_continue = len(self.provider.requests)
         self.prompt(sid, "R03 continue after provider failure")
         self.assertIn("terminal-cipher", json.dumps(self.provider.requests[before_continue:]))
@@ -461,15 +633,13 @@ class TerminalCompactionTests(unittest.TestCase):
         self.compact(sid)
         prior = self.checkpoint(sid)
         self.prompt(sid, "R03 exchange before unusable checkpoint request")
-        self.provider.mode = "invalid-checkpoint"
+        self.provider.compaction_mode = "invalid-checkpoint"
         start = len(self.provider.requests)
         item = self.compact(sid)
         self.assertEqual(len(self.provider.requests) - start, 1)
-        self.assertEqual(self.history(sid).get("lastExecution", {}).get("status"), "failed")
         self.assertEqual(self.checkpoint(sid), prior)
-        events = [event for event in self.server.log(sid) if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("inputID") == item]
-        self.assertEqual(len(events), 1)
-        self.assertFalse(any(event.get("type") == "session.compaction.ended" and event.get("data", {}).get("inputID") == item for event in self.server.log(sid)))
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
 
     def test_rt_r04_manual_interrupt_settles_once_and_keeps_checkpoint(self):
         self.start()
@@ -477,6 +647,7 @@ class TerminalCompactionTests(unittest.TestCase):
         self.prompt(sid, "R04 retained window")
         self.compact(sid)
         prior = self.checkpoint(sid)
+        self.prompt(sid, "R04 exchange before active manual compaction")
         self.provider.hold_compaction = True
         item = "manual-held-" + uuid.uuid4().hex
         worker = threading.Thread(target=lambda: self.server.command("session.compact", sessionID=sid, itemID=item, delivery="steer"), daemon=True)
@@ -488,13 +659,39 @@ class TerminalCompactionTests(unittest.TestCase):
         self.provider.release.set()
         worker.join(10)
         self.assertFalse(worker.is_alive())
-        events = self.server.log(sid)
-        failed = [event for event in events if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("inputID") == item]
-        self.assertEqual(len(failed), 1)
-        self.assertEqual(failed[0].get("data", {}).get("error", {}).get("type"), "aborted")
-        self.assertFalse(any(event.get("type") == "session.compaction.ended" and event.get("data", {}).get("inputID") == item for event in events))
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
+        self.assertEqual(terminal.get("data", {}).get("error", {}).get("type"), "aborted")
         self.assertEqual(self.checkpoint(sid), prior)
         self.assertEqual(len(self.provider.requests), held_requests)
+
+    def test_rt_r04_interrupt_after_headers_closes_transport_before_body_release(self):
+        self.start()
+        sid = self.create()
+        self.prompt(sid, "R04 headers baseline")
+        self.compact(sid)
+        prior = self.checkpoint(sid)
+        self.prompt(sid, "R04 exchange before headers-held compaction")
+        self.provider.hold_after_headers = True
+        item = "manual-headers-held-" + uuid.uuid4().hex
+        start = len(self.provider.requests)
+        worker = threading.Thread(target=lambda: self.compact(sid, item), daemon=True)
+        worker.start()
+        self.assertTrue(self.provider.headers_sent.wait(10))
+        held_requests = [row for row in self.provider.requests[start:] if self.is_compaction_request(row)]
+        self.assertEqual(len(held_requests), 1)
+        self.assertTrue(held_requests[0].get("headers_sent"))
+        self.assertFalse(held_requests[0].get("body_sent"))
+        self.server.command("session.interrupt", sessionID=sid, awaitSettlement=True)
+        self.assertTrue(self.provider.transport_closed.wait(5))
+        self.assertFalse(self.provider.release.is_set())
+        worker.join(10)
+        self.assertFalse(worker.is_alive())
+        _, terminal = self.compaction_lifecycle(sid, item=item)
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
+        self.assertEqual(terminal.get("data", {}).get("error", {}).get("type"), "aborted")
+        self.assertEqual(self.checkpoint(sid), prior)
+        self.assertEqual(len([row for row in self.provider.requests[start:] if self.is_compaction_request(row)]), 1)
 
     def test_rt_r04_automatic_overflow_interrupt_keeps_checkpoint_and_reports_auto_reason(self):
         self.start()
@@ -502,9 +699,11 @@ class TerminalCompactionTests(unittest.TestCase):
         self.prompt(sid, "R04 automatic baseline")
         self.compact(sid)
         prior = self.checkpoint(sid)
+        self.exchange_history(sid, "R04_AUTO")
         self.provider.mode = "context-once"
         self.provider.marker = "R04_AUTO_CANCEL_" + uuid.uuid4().hex
         self.provider.hold_compaction = True
+        event_start = self.latest_event_seq(sid)
         worker = threading.Thread(target=lambda: self.prompt(sid, self.provider.marker), daemon=True)
         worker.start()
         self.assertTrue(self.provider.entered.wait(10))
@@ -514,10 +713,10 @@ class TerminalCompactionTests(unittest.TestCase):
         self.provider.release.set()
         worker.join(10)
         self.assertFalse(worker.is_alive())
-        events = self.server.log(sid)
-        failed = [event for event in events if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("reason") == "auto"]
-        self.assertEqual(len(failed), 1)
-        self.assertEqual(failed[0].get("data", {}).get("error", {}).get("type"), "compaction.interrupted")
+        started, terminal = self.compaction_lifecycle(sid, reason="auto", after_seq=event_start)
+        self.assertNotIn("inputID", started.get("data", {}))
+        self.assertEqual(terminal.get("type"), "session.compaction.failed")
+        self.assertEqual(terminal.get("data", {}).get("error", {}).get("type"), "compaction.interrupted")
         self.assertEqual(self.checkpoint(sid), prior)
         self.assertEqual(len(self.provider.requests), held_requests)
 
@@ -539,20 +738,20 @@ class TerminalCompactionTests(unittest.TestCase):
                     self.assertTrue(any(any(item.get("type") == "compaction_trigger" for item in row["body"].get("input", []) if isinstance(item, dict)) for row in rows))
                 else:
                     self.assertTrue(any(row["path"].endswith("/responses/compact") for row in rows))
-                events = self.server.log(sid)
-                manual_started = [event for event in events if event.get("type") == "session.compaction.started" and event.get("data", {}).get("inputID") == manual]
-                self.assertEqual(len(manual_started), 1)
-                self.assertEqual(manual_started[0].get("data", {}).get("reason"), "manual")
-                self.assertEqual(manual_started[0].get("data", {}).get("inputID"), manual)
+                manual_started, manual_terminal = self.compaction_lifecycle(sid, item=manual)
+                self.assertEqual(manual_started.get("data", {}).get("reason"), "manual")
+                self.assertEqual(manual_started.get("data", {}).get("inputID"), manual)
+                self.assertEqual(manual_terminal.get("type"), "session.compaction.ended")
                 prior = self.checkpoint(sid)
+                self.exchange_history(sid, "R05_ROUTE_AUTO")
                 self.provider.mode = "context-once"
                 self.provider.marker = "R05_AUTO_" + uuid.uuid4().hex
                 auto_start = len(self.provider.requests)
+                auto_event_start = self.latest_event_seq(sid)
                 self.prompt(sid, self.provider.marker)
-                auto_events = [event for event in self.server.log(sid) if event.get("type", "").startswith("session.compaction.")]
-                auto_started = [event for event in auto_events if event.get("type") == "session.compaction.started" and event.get("data", {}).get("reason") == "auto"]
-                self.assertEqual(len(auto_started), 1)
-                self.assertNotIn("inputID", auto_started[0].get("data", {}))
+                auto_started, auto_terminal = self.compaction_lifecycle(sid, reason="auto", after_seq=auto_event_start)
+                self.assertNotIn("inputID", auto_started.get("data", {}))
+                self.assertEqual(auto_terminal.get("type"), "session.compaction.ended")
                 if endpoint == "trigger":
                     self.assertTrue(any(any(item.get("type") == "compaction_trigger" for item in row["body"].get("input", []) if isinstance(item, dict)) for row in self.provider.requests[auto_start:]))
                 else:
@@ -577,8 +776,9 @@ class TerminalCompactionTests(unittest.TestCase):
                     self.prompt(sid, "R05 cancellation baseline")
                     self.compact(sid)
                     prior = self.checkpoint(sid)
+                    self.exchange_history(sid, f"R05_{reason.upper()}_CANCEL")
                     self.provider.hold_compaction = True
-                    event_start = len(self.server.log(sid))
+                    event_start = self.latest_event_seq(sid)
                     if reason == "manual":
                         item = "R05_MANUAL_CANCEL_" + uuid.uuid4().hex
                         worker = threading.Thread(target=lambda: self.server.command("session.compact", sessionID=sid, itemID=item, delivery="steer"), daemon=True)
@@ -596,20 +796,15 @@ class TerminalCompactionTests(unittest.TestCase):
                     self.provider.release.set()
                     worker.join(10)
                     self.assertFalse(worker.is_alive())
-                    events = self.server.log(sid)[event_start:]
-                    failed = [event for event in events if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("reason") == reason]
-                    self.assertEqual(len(failed), 1)
-                    self.assertEqual(failed[0].get("data", {}).get("error", {}).get("type"), "aborted" if reason == "manual" else "compaction.interrupted")
-                    self.assertFalse(any(event.get("type") == "session.compaction.ended" for event in events))
+                    started, terminal = self.compaction_lifecycle(sid, item=item if reason == "manual" else None, reason=reason, after_seq=event_start)
+                    self.assertEqual(terminal.get("type"), "session.compaction.failed")
+                    self.assertEqual(terminal.get("data", {}).get("error", {}).get("type"), "aborted" if reason == "manual" else "compaction.interrupted")
                     self.assertEqual(len(self.provider.requests), held_requests)
-                    starts = [event for event in events if event.get("type") == "session.compaction.started"]
-                    self.assertEqual(len(starts), 1)
-                    self.assertEqual(starts[0].get("data", {}).get("reason"), reason)
+                    self.assertEqual(started.get("data", {}).get("reason"), reason)
                     if reason == "manual":
-                        self.assertEqual(starts[0].get("data", {}).get("inputID"), item)
+                        self.assertEqual(started.get("data", {}).get("inputID"), item)
                     else:
-                        self.assertNotIn("inputID", starts[0].get("data", {}))
-                        self.assertFalse(any(event.get("type") == "session.inbox.enqueued" and event.get("data", {}).get("inputID") == item for event in events))
+                        self.assertNotIn("inputID", started.get("data", {}))
                     self.assertEqual(self.checkpoint(sid), prior)
                     self.provider.hold_compaction = False
                     self.provider.mode = "success"

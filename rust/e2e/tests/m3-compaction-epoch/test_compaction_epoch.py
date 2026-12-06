@@ -230,7 +230,7 @@ class CompactionEpochTests(unittest.TestCase):
         provider_failure = [event for event in self.server.log(sid) if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("inputID") == provider_failure_id]
         self.assertEqual(len(provider_failure), 1)
         error = provider_failure[0].get("data", {}).get("error", {})
-        self.assertEqual(error.get("type"), "provider.error")
+        self.assertEqual(error.get("type"), "provider.internal")
         self.assertEqual(error.get("status"), 503)
         before = len(self.provider.requests)
         self.prompt(sid, "after provider compaction failure")

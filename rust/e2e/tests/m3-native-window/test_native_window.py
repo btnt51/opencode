@@ -329,7 +329,7 @@ class NativeWindowTests(unittest.TestCase):
         failed_events = [e for e in self.server.log(sid) if e.get("type") == "session.compaction.failed"]
         self.assertEqual(len(failed_events), 1)
         self.assertEqual(failed_events[0].get("data", {}).get("sessionID"), sid)
-        self.assertEqual(failed_events[0].get("data", {}).get("error", {}).get("type"), "provider.error")
+        self.assertEqual(failed_events[0].get("data", {}).get("error", {}).get("type"), "provider.internal")
         self.assertEqual(failed_events[0].get("data", {}).get("error", {}).get("status"), 503)
         after_failure = self.history(sid)
         self.assertTrue(any(m.get("role") == "user" and "provider failure pre-attempt marker" in json.dumps(m) for m in after_failure))

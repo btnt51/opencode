@@ -554,7 +554,7 @@ class PreparedCompactionTests(unittest.TestCase):
         self.assertFalse(any(record["path"].endswith("/responses/compact") for record in self.receiver.requests))
         failure = next(event for event in self.server.log(session_id) if event.get("type") == "session.compaction.failed" and event.get("data", {}).get("reason") == "manual")
         error = failure["data"].get("error", {})
-        self.assertEqual(error.get("type"), "provider.error")
+        self.assertEqual(error.get("type"), "provider.internal")
         self.assertEqual(error.get("status"), 503)
         self.assertTrue(error.get("message"))
         self.save_evidence("PQ-R04-trigger-failure", session_id)
