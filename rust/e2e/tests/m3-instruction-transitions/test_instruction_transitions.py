@@ -418,7 +418,17 @@ class InstructionTransitions(unittest.TestCase):
         unknown_session = self.call("session.history", sessionID=sid)
         self.assertFalse(unknown_session["ok"])
         self.assertEqual(unknown_session["error"]["code"], "NOT_FOUND")
-        self.assert_error_unchanged("session.revert.stage", "NOT_FOUND", sessionID=lambda _sid: sid, messageID="missing", files=False)
+        existing = self.create()
+        self.put(existing, "guard", "preserved")
+        before = self.result("session.history", sessionID=existing)
+        entries = self.entries(existing)
+        missing_message = self.call(
+            "session.revert.stage", sessionID=existing, messageID="missing-" + uuid.uuid4().hex, files=False
+        )
+        self.assertFalse(missing_message["ok"])
+        self.assertEqual(missing_message["error"]["code"], "NOT_FOUND")
+        self.assertEqual(self.result("session.history", sessionID=existing), before)
+        self.assertEqual(self.entries(existing), entries)
 
     def test_ep_guard_01_empty_fork_and_invalid_arguments(self):
         self.start()
@@ -487,10 +497,13 @@ class InstructionTransitions(unittest.TestCase):
         self.assertTrue(prompt.get("ok"), prompt)
         self.provider.wait_request(1, timeout=10)
         self.assertFalse(self.provider.release_gate.is_set())
+        active_history = self.result("session.history", sessionID=sid)
         try:
             reply = self.call("session.revert.commit", sessionID=sid)
             self.assertFalse(reply["ok"])
             self.assertEqual(reply["error"]["code"], "BUSY")
+            self.assertEqual(self.result("session.history", sessionID=sid), active_history)
+            self.assertEqual(self.entries(sid), entries)
         finally:
             self.provider.release_gate.set()
         self.result("session.awaitIdle", sessionID=sid)
