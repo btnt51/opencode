@@ -39,6 +39,7 @@ class Provider:
         self.hold_primary = False
         self.partial_marker = None
         self.zero_cost_next = False
+        self.recovery_mode = False
         self.omit_usage = False
         self.entered = threading.Event()
         self.release = threading.Event()
@@ -61,17 +62,20 @@ class Provider:
                 if owner.zero_cost_next and not compact:
                     usage = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0, "cost": 0}
                     owner.zero_cost_next = False
+                elif resumed and owner.hold_primary:
+                    usage = None
                 elif owner.omit_usage:
                     usage = None
-                elif resumed and not owner.hold_primary:
+                elif resumed and owner.recovery_mode:
                     usage = RECOVERED_USAGE
                 elif resumed:
                     usage = PRIMARY_USAGE
                 else:
                     usage = {"input_tokens": 10, "output_tokens": 4, "total_tokens": 14, "cost": 0.001}
+                reported_usage = None if (compact and owner.fail_compaction) or overflow else COMPACTION_USAGE if compact else usage
                 with owner.lock:
                     owner.requests.append({"path": self.path, "body": body, "compact": compact, "resumed": resumed,
-                                           "marker": marker, "reported_usage": None if (compact and owner.fail_compaction) or overflow or (resumed and owner.hold_primary) or usage is None else usage if not compact else COMPACTION_USAGE,
+                                           "marker": marker, "reported_usage": reported_usage,
                                            "partial_sent": False, "completed": False})
                     request_row = owner.requests[-1]
                 if compact and owner.fail_compaction:
@@ -106,7 +110,6 @@ class Provider:
                     self.wfile.write(data)
                     return
                 answer = "DURABILITY_ANSWER_RECOVERED" if resumed else "DURABILITY_BASELINE_ANSWER"
-                usage = None if owner.omit_usage else (RECOVERED_USAGE if resumed else {"input_tokens": 10, "output_tokens": 4, "total_tokens": 14, "cost": 0.001})
                 item = {"id": f"durability-answer-{len(owner.requests)}", "type": "message", "role": "assistant", "status": "completed", "content": [{"type": "output_text", "text": answer, "annotations": []}]}
                 events = [
                     {"type": "response.created", "response": {"id": "durability-primary", "status": "in_progress"}},
@@ -116,7 +119,7 @@ class Provider:
                     {"type": "response.output_text.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "text": answer},
                     {"type": "response.content_part.done", "output_index": 0, "content_index": 0, "item_id": item["id"], "part": item["content"][0]},
                     {"type": "response.output_item.done", "output_index": 0, "item": item},
-                    {"type": "response.completed", "response": {"id": "durability-primary", "status": "completed", "output": [item], **({"usage": usage} if usage else {})}},
+                    {"type": "response.completed", "response": {"id": "durability-primary", "status": "completed", "output": [item], **({"usage": usage} if usage is not None else {})}},
                 ]
                 if resumed and owner.hold_primary:
                     events[3]["delta"] = owner.partial_marker
@@ -320,10 +323,12 @@ class OverflowDurabilityTests(unittest.TestCase):
         self.start()
         sid = self.create()
         self.prompt(sid, "DU_R_BASELINE_" + "b" * 500)
+        self.provider.omit_usage = True
         self.prompt(sid, "DU_R_BASELINE_TOTALS_" + "c" * 100)
         baseline = self.observations(sid)[-1]
         self.assertEqual({"input": 10, "output": 4, "reasoning": 0, "cache": {"read": 0, "write": 0}}, baseline.get("tokens"))
         self.assertAlmostEqual(0.001, baseline.get("cost"), delta=0.000001)
+        self.provider.omit_usage = False
         marker = "DU_R_OVERFLOW_" + uuid.uuid4().hex
         self.provider.markers.add(marker)
         item = self.prompt(sid, marker)
@@ -340,7 +345,12 @@ class OverflowDurabilityTests(unittest.TestCase):
         self.assertNotEqual(answers[-2].get("id"), resumed_receipt.get("id"))
         resumed = next(request for request in self.provider.requests if request["resumed"])
         self.assertEqual("durability-fixture", resumed["body"].get("model"))
+        self.assertEqual(PRIMARY_USAGE, resumed.get("reported_usage"))
+        self.assertEqual(COMPACTION_USAGE, next(request for request in self.provider.requests if request["compact"]).get("reported_usage"))
         checkpoint = next(message for message in messages if message.get("type") == "compaction" and message.get("status") == "completed")
+        self.assertTrue(checkpoint.get("model", {}).get("id"))
+        self.assertTrue(checkpoint.get("model", {}).get("providerID"))
+        self.assertEqual(checkpoint["model"]["id"], resumed["body"].get("model"))
         self.assertEqual({"input": 28, "output": 5, "reasoning": 3, "cache": {"read": 10, "write": 2}}, checkpoint.get("tokens"))
         self.assertEqual(0.0125, checkpoint.get("cost"))
         auto = [event for event in self.server.log(sid) if event.get("type", "").startswith("session.compaction.") and event.get("data", {}).get("reason") == "auto"]
@@ -361,10 +371,12 @@ class OverflowDurabilityTests(unittest.TestCase):
         self.start()
         sid = self.create()
         self.prompt(sid, "DU_R_BASELINE_" + "b" * 500)
+        self.provider.omit_usage = True
         self.prompt(sid, "DU_R_BASELINE_TOTALS_" + "c" * 100)
         baseline = self.observations(sid)[-1]
         self.assertEqual({"input": 10, "output": 4, "reasoning": 0, "cache": {"read": 0, "write": 0}}, baseline.get("tokens"))
         self.assertAlmostEqual(0.001, baseline.get("cost"), delta=0.000001)
+        self.provider.omit_usage = False
         marker = "DU_R_OVERFLOW_" + uuid.uuid4().hex
         self.provider.markers.add(marker)
         self.prompt(sid, marker)
@@ -399,8 +411,12 @@ class OverflowDurabilityTests(unittest.TestCase):
             self.assertTrue(any(instruction in json.dumps(request["body"]) and self.carries_checkpoint(request) for request in new_requests if not request["compact"]))
             current_prefix = self.receipt_prefix(current_result)
             self.assertEqual(prior_receipts, current_prefix[:len(prior_receipts)])
+            reopened_checkpoint = next(message for message in current if message.get("type") == "compaction" and message.get("status") == "completed")
             latest_assistant = self.assistant_receipts(current_result)[-1]
             latest_provider = next(request for request in reversed(new_requests) if not request["compact"])
+            self.assertTrue(reopened_checkpoint.get("model", {}).get("id"))
+            self.assertTrue(reopened_checkpoint.get("model", {}).get("providerID"))
+            self.assertEqual(reopened_checkpoint["model"]["id"], latest_provider["body"].get("model"))
             if reopen == 0:
                 self.assertEqual([0, 0, 0, 0, 0, 0], self.usage_vector(latest_assistant))
                 self.assertIn("cost", latest_assistant["usage"])
@@ -422,10 +438,12 @@ class OverflowDurabilityTests(unittest.TestCase):
         self.start()
         sid = self.create()
         self.prompt(sid, "DU_R_BASELINE_" + "b" * 500)
+        self.provider.omit_usage = True
         self.prompt(sid, "DU_R_CRASH_BASELINE_TOTALS_" + "c" * 100)
         baseline = self.observations(sid)[-1]
         self.assertEqual({"input": 10, "output": 4, "reasoning": 0, "cache": {"read": 0, "write": 0}}, baseline.get("tokens"))
         self.assertAlmostEqual(0.001, baseline.get("cost"), delta=0.000001)
+        self.provider.omit_usage = False
         marker = "DU_R_CRASH_" + uuid.uuid4().hex
         partial = "DU_R_PARTIAL_PREKILL_" + uuid.uuid4().hex
         self.provider.markers.add(marker)
@@ -449,6 +467,8 @@ class OverflowDurabilityTests(unittest.TestCase):
         auto_ended = next(event for event in self.server.log(sid) if event.get("type") == "session.compaction.ended" and event.get("data", {}).get("reason") == "auto")
         self.assertEqual(prior_checkpoints[0].get("tokens"), auto_ended.get("data", {}).get("tokens"))
         self.assertEqual(prior_checkpoints[0].get("cost"), auto_ended.get("data", {}).get("cost"))
+        self.assertTrue(prior_checkpoints[0].get("model", {}).get("id"))
+        self.assertTrue(prior_checkpoints[0].get("model", {}).get("providerID"))
         partial_records = [message for message in before_kill if partial in json.dumps(message)]
         self.assertFalse(any(message.get("usage") or message.get("finish") == "stop" for message in partial_records))
         incomplete_attempts = [message for message in self.assistant_receipts(before_kill_result) if message.get("id") not in prior_assistant_ids]
@@ -457,6 +477,7 @@ class OverflowDurabilityTests(unittest.TestCase):
         self.server.kill()
         self.server = None
         self.provider.hold_primary = False
+        self.provider.recovery_mode = True
         self.start()
         result = self.server.command("session.history", sessionID=sid)
         self.assertTrue(any(message.get("type") == "compaction" and message.get("status") == "completed" for message in result["messages"]))
@@ -474,6 +495,8 @@ class OverflowDurabilityTests(unittest.TestCase):
         recovered_requests = [request for request in self.provider.requests if request.get("resumed") and request.get("marker") == marker]
         self.assertEqual(2, len(recovered_requests))
         self.assertTrue(all(self.carries_checkpoint(request) for request in recovered_requests))
+        self.assertEqual(prior_checkpoints[0]["model"]["id"], recovered_requests[-1]["body"].get("model"))
+        self.assertEqual(RECOVERED_USAGE, recovered_requests[-1].get("reported_usage"))
         self.provider.omit_usage = True
         self.prompt(sid, "DU_R_CRASH_TOTALS_OBSERVATION")
         totals = self.observations(sid)[-1]
@@ -485,6 +508,10 @@ class OverflowDurabilityTests(unittest.TestCase):
         self.start()
         sid = self.create()
         self.prompt(sid, "DU_R_GOOD_CHECKPOINT_BASELINE_" + "b" * 500)
+        self.provider.omit_usage = True
+        self.prompt(sid, "DU_R_GOOD_CHECKPOINT_TOTALS")
+        good_baseline = self.observations(sid)[-1]
+        self.provider.omit_usage = False
         good_marker = "DU_R_GOOD_OVERFLOW_" + uuid.uuid4().hex
         self.provider.markers.add(good_marker)
         self.prompt(sid, good_marker)
@@ -501,6 +528,7 @@ class OverflowDurabilityTests(unittest.TestCase):
         failed_marker = "DU_R_FAILED_COMPACTION_" + uuid.uuid4().hex
         self.provider.markers.add(failed_marker)
         self.provider.fail_compaction = True
+        self.provider.omit_usage = False
         item = "user-" + uuid.uuid4().hex
         failure_request_count = len(self.provider.requests)
         self.server.command("session.prompt", sessionID=sid, itemID=item, text=failed_marker)
@@ -516,6 +544,9 @@ class OverflowDurabilityTests(unittest.TestCase):
         self.assertIsNone(failed_compaction.get("reported_usage"))
         before = self.server.command("session.history", sessionID=sid)["messages"]
         self.assertEqual(prior_checkpoints, [message for message in before if message.get("type") == "compaction" and message.get("status") == "completed"])
+        self.assertEqual(self.add_tokens(good_baseline["tokens"], {"input": 44, "output": 9, "reasoning": 5,
+                                                                   "cache": {"read": 14, "write": 2}}), baseline.get("tokens"))
+        self.assertAlmostEqual(good_baseline["cost"] + 0.0125 + 0.002, baseline["cost"], delta=0.000001)
         self.assertEqual(prior_receipts, self.receipt_prefix(self.server.command("session.history", sessionID=sid)))
         self.assertEqual(baseline["tokens"], self.observations(sid)[-1]["tokens"])
         self.assertEqual(baseline["cost"], self.observations(sid)[-1]["cost"])
@@ -533,6 +564,11 @@ class OverflowDurabilityTests(unittest.TestCase):
                          [message for message in after if message.get("type") == "compaction" and message.get("status") == "completed"])
         new_requests = self.provider.requests[request_count:]
         self.assertTrue(any(instruction in json.dumps(request["body"]) and self.carries_checkpoint(request)
+                            for request in new_requests if not request["compact"]))
+        persisted_checkpoint = next(message for message in after if message.get("type") == "compaction" and message.get("status") == "completed")
+        self.assertTrue(persisted_checkpoint.get("model", {}).get("id"))
+        self.assertTrue(persisted_checkpoint.get("model", {}).get("providerID"))
+        self.assertTrue(any(persisted_checkpoint["model"]["id"] == request["body"].get("model")
                             for request in new_requests if not request["compact"]))
         self.assertEqual(prior_receipts, self.receipt_prefix(after_history)[:len(prior_receipts)])
         self.assertEqual(prior_events, self.event_identities(self.server.log(sid))[:len(prior_events)])
