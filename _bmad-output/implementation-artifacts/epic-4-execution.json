@@ -475,10 +475,13 @@
       "legacy_task_id": "M3.15.r01",
       "title": "Выбор нативного сжатия по возможностям маршрута модели.",
       "dependencies": "M3.12",
-      "status": "in-progress",
-      "attempts_used": 4,
+      "status": "accepted",
+      "attempts_used": 8,
       "budget_id": "M3.15.r01",
-      "acceptance": "OpenAI Responses выбирает trigger и реально вызывает /responses; xAI Responses выбирает endpoint /responses/compact; Chat без поддержки возвращает provider.unsupported-operation без ввода-вывода. Ошибка поддерживаемого trigger не переключает маршрут на endpoint."
+      "acceptance": "OpenAI Responses выбирает trigger и реально вызывает /responses; xAI Responses выбирает endpoint /responses/compact; Chat без поддержки возвращает provider.unsupported-operation без ввода-вывода. Ошибка поддерживаемого trigger не переключает маршрут на endpoint.",
+      "qualification": "specs/evidence/rust-m3-route-compaction/act.json",
+      "candidate": "926a4627e0a46a94a1ce32e63b9698b7dec14250",
+      "binary_sha256": "b5f677f35706834cac25679dc3089ae2d1d253d37f1f7cbebb2994e0b4ad4058"
     },
     {
       "id": "4-037",
@@ -602,8 +605,10 @@
       "legacy_task_id": "M3.15.r02",
       "title": "Подготовленный запрос передаётся выбранному механизму маршрута.",
       "dependencies": "M3.15.r01",
-      "status": "planned",
-      "acceptance": "В trigger или endpoint попадает подготовленный запрос модели с эффектами применимых request hooks; сверить содержимое на публичной границе."
+      "status": "in-progress",
+      "acceptance": "В trigger или endpoint попадает подготовленный запрос модели с эффектами применимых request hooks; сверить содержимое на публичной границе.",
+      "attempts_used": 1,
+      "budget_id": "M3.15.r02"
     },
     {
       "id": "4-048",
@@ -870,7 +875,7 @@
       "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус."
     }
   ],
-  "accepted": 60,
+  "accepted": 61,
   "parents": {
     "M3.01": {
       "status": "accepted",
