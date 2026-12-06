@@ -10078,12 +10078,92 @@
     "M3.12.r03.codemode.initial": {
       "budget_id": "M3.12.r03.codemode.initial",
       "limit": 14,
-      "attempts_used": 0,
+      "attempts_used": 9,
       "active_attempt": null,
-      "state": "blocked-dependency",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Tool.snapshot binds the catalog to the actual execute tool. Current SDK echo is codemode:false; the native Session has no supported Code Mode executor/permissions for the catalog. A merely inserted description or empty catalog is insufficient. Native status and source checked; a distinct concrete initial producer had no native implementation/qualification. The user reset of 4-004 is not applied here.",
-      "attempts": []
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-06T11:00:52.653073+00:00",
+          "status": "unsuccessful",
+          "scope": "Пользователь подтвердил перенос минимального Code Mode для локального MCP echo. Проверить catalog, sandbox execute и permissions через реальную Session.",
+          "ended_at": "2026-12-06T11:06:59.208741+00:00",
+          "reason": "Первый cargo fmt запущен из внешнего корня без Cargo.toml. Исходный профиль проверен на 2.3.2; код не проверен этой командой."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T11:06:59.208741+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T11:07:45.322093+00:00",
+          "reason": "Проверка типов bridge запущена без /home/btnt51/.bun/bin в PATH и получила exit 127; повторить в правильном окружении."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T11:07:45.322093+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T11:08:21.899632+00:00",
+          "reason": "cargo fmt --all --check выявил порядок объявлений mod codemode в agent.rs. Прежний cargo check успешно."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T11:08:21.899632+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T11:15:04.416775+00:00",
+          "reason": "Ревью production прошло; для приёмки нужны точный каталог, явное прерывание вычисления/вызова и проверки закрытия при штатном завершении и отказе."
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T11:15:04.416775+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T11:18:53.430042+00:00",
+          "reason": "Публичный allow-case SDK прошёл, параллельный operator-case на холодном старте истёк в ожидании ответа session.create; прежняя direct-suite также сообщила один setup ERROR. Проверить последовательно и увеличить только тайм-аут готовности в новом тесте."
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T11:18:53.430042+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T11:21:24.522980+00:00",
+          "reason": "Последовательная проверка: прямой deny прошёл; Everything выполнил execute и передал результат в модель/историю. Ошибка теста сравнивала history.isError=false с отсутствующим полем isError в Chat wire (False != None)."
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T11:21:24.522980+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T11:23:37.177736+00:00",
+          "reason": "Ревью: ожидаемый порядок reply для session.interrupt в тесте неверно помещал interrupt после close, хотя публичная операция выполняется до awaitIdle. Две проверки прерывания требуют исправления ожидания."
+        },
+        {
+          "number": 8,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T11:23:37.177736+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T11:27:46.161839+00:00",
+          "reason": "Полный прогон: 11/12, включая настоящий Everything и обе отмены, прошли. Тест прямого fallback прочитал fixture.calls до загрузки свежего журнала HTTP (0 вместо 1)."
+        },
+        {
+          "number": 9,
+          "status": "accepted",
+          "started_at": "2026-12-06T11:27:46.161839+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T11:31:55.874895+00:00",
+          "check_result": "PASS",
+          "outcome": "Confined execute calls two real local MCP echo operations, returns their observable results and enforces Session permissions. Operator, cleanup, error and retained direct cases qualified.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-codemode/act.json",
+              "sha256": "b2a29229674af5566a732ae18b00dbc1e20be9cacceaaca223c2756f6ae328f5"
+            }
+          ]
+        }
+      ]
     },
     "M3.12.r03.mcp-guidance.initial": {
       "budget_id": "M3.12.r03.mcp-guidance.initial",
@@ -11820,7 +11900,48 @@
           ]
         }
       ]
+    },
+    "M3.12.r03": {
+      "budget_id": "M3.12.r03",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Свести семь подтверждённых публичных листьев в акт 4-013. В общем журнале есть дочерние бюджеты и принятый M3.12.r01, отдельный исходный счётчик агрегата не установлен; применён разрешённый сброс для агрегата, без изменений дочерних историй.",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-06T11:32:05.381091+00:00",
+          "status": "unsuccessful",
+          "scope": "Свести семь подтверждённых публичных листьев в акт 4-013. В общем журнале есть дочерние бюджеты и принятый M3.12.r01, отдельный исходный счётчик агрегата не установлен; применён разрешённый сброс для агрегата, без изменений дочерних историй.",
+          "ended_at": "2026-12-06T11:33:47.975973+00:00",
+          "reason": "Проверка подтвердила 7 семейств и все SHA. Требуется явно разделить в карте setup, expectedObservable, owner, candidateEvidence, observationReferences и добавить привязку к закреплённому Original."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-06T11:33:47.975973+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T11:35:27.584150+00:00",
+          "check_result": "PASS",
+          "outcome": "Подтверждена полная карта семи начальных источников с происхождением и публичным наблюдением для каждого.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-instruction-producers/act.json",
+              "sha256": "f8a6fcacfe172502f0bb7cd9c64ff6aad117ad8c788c9e570496572f689ea80c"
+            }
+          ]
+        }
+      ],
+      "reset": {
+        "at": "2026-12-06T11:32:05.381091+00:00",
+        "from": "history_unreconciled",
+        "to": 0,
+        "authority": "Подтверждаю сброс и на все след задачи которым требуется",
+        "authorization_at": "2026-12-03T07:04:53.631076+00:00"
+      }
     }
   },
-  "updated_at": "2026-12-06T00:09:40.643343+00:00"
+  "updated_at": "2026-12-06T11:35:27.584150+00:00"
 }
