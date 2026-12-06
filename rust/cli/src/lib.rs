@@ -7,3 +7,5 @@ pub mod session_replay;
 mod session_storage;
 
 pub mod session_store;
+
+pub mod session_compaction;
