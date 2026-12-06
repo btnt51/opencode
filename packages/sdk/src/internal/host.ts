@@ -145,16 +145,24 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
         modelPrepare: (input: PreparedModelInput, options: { readonly location: Location.Ref }) =>
           withNativeSession(input.nativeSession, prepareNativeModel(input)).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
         modelHttp: (input: PreparedHttpInput, options: { readonly location: Location.Ref }) =>
-          withNativeSession(input.nativeSession, Effect.gen(function* () {
-            const hooks = yield* PluginHooks.Service
-            const before = yield* hooks.trigger("session", "http.request", { ...input.scope, request: new Request(input.url, { method: "POST", headers: input.headers, body: input.body }) })
-            const fetched = yield* Effect.tryPromise({ try: (signal) => fetch(before.request, { signal }), catch: transportFailure }).pipe(Effect.result)
-            if (fetched._tag === "Failure") return { failure: fetched.failure }
-            const after = yield* hooks.trigger("session", "http.response", { ...input.scope, request: before.request, response: fetched.success })
-            const body = yield* Effect.tryPromise({ try: () => after.response.text(), catch: transportFailure }).pipe(Effect.result)
-            if (body._tag === "Failure") return { failure: body.failure }
-            return { status: after.response.status, headers: Object.fromEntries(after.response.headers), body: body.success }
-          })).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
+          withNativeSession(input.nativeSession, Effect.acquireUseRelease(
+            Effect.sync(() => new AbortController()),
+            (controller) => Effect.gen(function* () {
+              const hooks = yield* PluginHooks.Service
+              const before = yield* hooks.trigger("session", "http.request", { ...input.scope, request: new Request(input.url, { method: "POST", headers: input.headers, body: input.body }) })
+              const request = new Request(before.request, { signal: AbortSignal.any([before.request.signal, controller.signal]) })
+              const fetched = yield* Effect.tryPromise({ try: () => fetch(request), catch: transportFailure }).pipe(Effect.result)
+              if (fetched._tag === "Failure") return { failure: fetched.failure }
+              const after = yield* hooks.trigger("session", "http.response", { ...input.scope, request, response: fetched.success })
+              const source = after.response.body
+              const body = yield* (source
+                ? Stream.fromReadableStream({ evaluate: () => source, onError: transportFailure }).pipe(Stream.decodeText, Stream.mkString)
+                : Effect.succeed("")).pipe(Effect.result)
+              if (body._tag === "Failure") return { failure: body.failure }
+              return { status: after.response.status, headers: Object.fromEntries(after.response.headers), body: body.success }
+            }),
+            (controller) => Effect.sync(() => controller.abort()),
+          )).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
         modelExecute: (input: PreparedModelInput, options: { readonly location: Location.Ref }) =>
           withNativeSession(input.nativeSession, Effect.gen(function* () {
             const prepared = yield* prepareNativeModel(input)
