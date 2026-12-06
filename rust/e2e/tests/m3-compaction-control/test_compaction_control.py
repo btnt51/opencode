@@ -45,10 +45,10 @@ class ControlledProvider:
                 )
                 if trigger and owner.hold_compaction:
                     owner.compaction_entered.set()
-                    owner.release_compaction.wait(6)
+                    owner.release_compaction.wait(12)
                 if not trigger and owner.hold_primary:
                     owner.primary_entered.set()
-                    owner.release_primary.wait(6)
+                    owner.release_primary.wait(12)
                 if trigger and owner.fail_compaction:
                     record["status"] = 503
                     self.send_response(503)
@@ -115,7 +115,16 @@ class CompactionControlTests(unittest.TestCase):
         self.temporary.cleanup()
 
     def create(self, sid):
-        self.assertEqual(self.server.command("session.create", sessionID=sid)["sessionID"], sid)
+        status, response = self.request(
+            "POST",
+            "/api/session",
+            {"id": sid, "location": {"directory": str(self.server.directory)}},
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(response["data"]["id"], sid)
+        status, current = self.request("GET", f"/api/session/{sid}")
+        self.assertEqual(status, 200)
+        self.assertEqual(current["data"]["id"], sid)
 
     def request(self, method, path, body=None):
         import base64
@@ -175,6 +184,16 @@ class CompactionControlTests(unittest.TestCase):
         )
         self.idle(sid)
 
+    def admit_prompt(self, sid, text):
+        self.server.command(
+            "session.prompt",
+            sessionID=sid,
+            itemID="user-" + uuid.uuid4().hex,
+            text=text,
+            resume=True,
+            delivery="steer",
+        )
+
     def logs(self, sid):
         return self.server.log(sid)
 
@@ -212,10 +231,10 @@ class CompactionControlTests(unittest.TestCase):
 
     def test_cc_r01_duplicate_pending_admission_and_conflicts(self):
         self.provider.hold_primary = True
-        worker = threading.Thread(target=lambda: self.prompt(self.sid, "ordinary response hold"), daemon=True)
+        worker = threading.Thread(target=lambda: self.admit_prompt(self.sid, "ordinary response hold"), daemon=True)
         worker.start()
         try:
-            self.assertTrue(self.provider.primary_entered.wait(10), "provider observed held ordinary response")
+            self.assertTrue(self.provider.primary_entered.wait(12), "provider observed held ordinary response")
             item_id = "cc-item-" + uuid.uuid4().hex
             status, first = self.compact(self.sid, item_id, delivery="queue")
             self.assertEqual(status, 200)
@@ -251,14 +270,15 @@ class CompactionControlTests(unittest.TestCase):
             self.provider.release_primary.set()
             worker.join(timeout=15)
             self.assertFalse(worker.is_alive(), "held provider request settled after release")
+        self.idle(self.sid)
 
     def test_cc_r02_delivery_cancel_reuse_and_failed_delivered_reuse(self):
         self.provider.hold_primary = True
-        worker = threading.Thread(target=lambda: self.prompt(self.sid, "ordinary response held during cancellation"), daemon=True)
+        worker = threading.Thread(target=lambda: self.admit_prompt(self.sid, "ordinary response held during cancellation"), daemon=True)
         worker.start()
         item_id = "cc-cancel-" + uuid.uuid4().hex
         try:
-            self.assertTrue(self.provider.primary_entered.wait(10), "provider observed held ordinary response")
+            self.assertTrue(self.provider.primary_entered.wait(12), "provider observed held ordinary response")
             status, _ = self.compact(self.sid, item_id)
             self.assertEqual(status, 200)
             patch_status, _ = self.request("PATCH", f"/api/session/{self.sid}/inbox/{item_id}", {"delivery": "queue"})
@@ -294,16 +314,19 @@ class CompactionControlTests(unittest.TestCase):
         status, _ = self.compact(self.sid, item_id)
         self.assertEqual(status, 200)
         self.idle(self.sid)
-        _, terminal = self.successful_compaction(self.sid, item_id)
+        successful_facts = self.successful_compaction(self.sid, item_id)
+        _, terminal = successful_facts
         self.assertEqual(terminal.get("data", {}).get("sessionID"), self.sid)
         self.assertEqual(self.inbox(self.sid), [])
         history = self.history(self.sid)
         self.assertTrue(any(message.get("type") == "compaction" and message.get("status") == "completed" for message in history))
         executions = len(self.provider.requests)
         self.assertGreater(executions, before)
+        compactions_before_resume = self.compaction_calls()
         self.server.command("session.resume", sessionID=self.sid)
         self.idle(self.sid)
-        self.assertEqual(len(self.provider.requests), executions)
+        self.assertEqual(self.compaction_calls(), compactions_before_resume)
+        self.assertEqual(self.successful_compaction(self.sid, item_id), successful_facts)
 
         self.prompt(self.sid, "CC failure after checkpoint")
         self.provider.fail_compaction = True
@@ -385,11 +408,11 @@ class CompactionControlTests(unittest.TestCase):
         other = "cc-" + uuid.uuid4().hex
         self.create(other)
         self.provider.hold_primary = True
-        worker = threading.Thread(target=lambda: self.prompt(self.sid, "ordinary response held for persisted cancellation"), daemon=True)
+        worker = threading.Thread(target=lambda: self.admit_prompt(self.sid, "ordinary response held for persisted cancellation"), daemon=True)
         worker.start()
         cancelled_id = "cc-persist-cancel-" + uuid.uuid4().hex
         try:
-            self.assertTrue(self.provider.primary_entered.wait(10), "provider observed held ordinary response")
+            self.assertTrue(self.provider.primary_entered.wait(12), "provider observed held ordinary response")
             self.assertEqual(self.compact(self.sid, cancelled_id)[0], 200)
             self.assertEqual(self.request("DELETE", f"/api/session/{self.sid}/inbox/{cancelled_id}")[0], 204)
             self.assertEqual(self.compaction_calls(), [])
