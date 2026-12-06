@@ -48,6 +48,7 @@ class Provider:
                     owner.release.wait(6)
                 if trigger and owner.fail:
                     self.send_response(503)
+                    self.send_header("x-should-retry", "false")
                     self.end_headers()
                     self.wfile.write(b'{"error":{"message":"fixture failure"}}')
                     return

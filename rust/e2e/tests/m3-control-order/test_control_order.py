@@ -53,6 +53,7 @@ class ResponsesProvider:
                 if is_compaction and owner.fail_compaction:
                     row["status"] = 503
                     self.send_response(503)
+                    self.send_header("x-should-retry", "false")
                     self.send_header("Content-Type", "application/json")
                     self.end_headers()
                     self.wfile.write(b'{"error":{"message":"fixture compaction failure"}}')

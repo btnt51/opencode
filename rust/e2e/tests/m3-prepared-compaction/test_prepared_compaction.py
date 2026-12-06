@@ -45,6 +45,7 @@ class LoopbackProvider:
                     if any(item.get("type") == "compaction_trigger" for item in payload.get("input", []) if isinstance(item, dict)):
                         record["status"] = 503
                         self.send_response(503)
+                        self.send_header("x-should-retry", "false")
                         self.send_header("Content-Type", "application/json")
                         self.end_headers()
                         self.wfile.write(b'{"error":{"type":"provider.fixture_failure","message":"PQ_TRIGGER_FAILURE"}}')
@@ -56,6 +57,7 @@ class LoopbackProvider:
                 if owner.fail_primary and not is_trigger and not self.path.endswith("/responses/compact"):
                     record["status"] = 503
                     self.send_response(503)
+                    self.send_header("x-should-retry", "false")
                     self.send_header("Content-Type", "application/json")
                     self.end_headers()
                     self.wfile.write(b'{"error":{"type":"provider.fixture_failure","message":"PQ_PRIMARY_FAILURE"}}')
