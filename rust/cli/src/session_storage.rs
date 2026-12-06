@@ -330,9 +330,13 @@ pub(crate) fn history_boundary(messages: &[Json]) -> Value {
 }
 
 pub(crate) fn native_events(db: &Connection, session: &str) -> Result<Vec<Value>> {
-    let mut statement = db.prepare("SELECT event FROM inbox_events WHERE session=? AND kind='session.compaction.ended' ORDER BY seq").map_err(|_| "STORAGE_FAILED")?;
+    compaction_events(db, session, false)
+}
+
+fn compaction_events(db: &Connection, session: &str, failures: bool) -> Result<Vec<Value>> {
+    let mut statement = db.prepare("SELECT event FROM inbox_events WHERE session=?1 AND (kind='session.compaction.ended' OR (?2 AND kind='session.compaction.failed')) ORDER BY seq").map_err(|_| "STORAGE_FAILED")?;
     let rows = statement
-        .query_map([session], |row| row.get::<_, String>(0))
+        .query_map(params![session, failures], |row| row.get::<_, String>(0))
         .map_err(|_| "STORAGE_FAILED")?;
     rows.map(|row| {
         serde_json::from_str(&row.map_err(|_| "STORAGE_FAILED")?).map_err(|_| "STORAGE_FAILED")
@@ -443,7 +447,7 @@ pub(crate) fn projected_history(
     session: &str,
     original: Vec<Json>,
 ) -> Result<Vec<Json>> {
-    let mut events = native_events(db, session)?
+    let mut events = compaction_events(db, session, true)?
         .into_iter()
         .filter_map(|event| {
             let length = usize::try_from(event["data"]["boundary"]["length"].as_u64()?).ok()?;
@@ -461,7 +465,16 @@ pub(crate) fn projected_history(
     for (length, event) in events {
         result.extend(original[cursor..length].iter().cloned());
         let id = event["id"].as_str().ok_or("STORAGE_FAILED")?;
-        let mut projected = json!({"id":format!("msg_{}",id.strip_prefix("evt_").unwrap_or(id)),"type":"compaction","status":"completed","summary":event["data"]["text"],"model":event["data"]["model"],"time":{"created":event["created"],"completed":event["created"]}});
+        let failed = event["type"] == "session.compaction.failed";
+        let mut projected = json!({"id":format!("msg_{}",id.strip_prefix("evt_").unwrap_or(id)),"type":"compaction","status":if failed {"failed"} else {"completed"},"time":{"created":event["created"],"completed":event["created"]}});
+        if failed {
+            projected["reason"] = event["data"]["reason"].clone();
+            projected["error"] = event["data"]["error"].clone();
+            projected["inputID"] = event["data"]["inputID"].clone();
+        } else {
+            projected["summary"] = event["data"]["text"].clone();
+            projected["model"] = event["data"]["model"].clone();
+        }
         for key in ["native", "metadata", "tokens", "cost"] {
             if let Some(value) = event["data"].get(key) {
                 projected[key] = value.clone();

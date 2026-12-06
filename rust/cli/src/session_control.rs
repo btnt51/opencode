@@ -109,7 +109,10 @@ pub(crate) fn admit(
         {
             return Ok(event);
         }
-        return Err("CONFLICT");
+        if kind != "compaction" || !super::released(db, id)? {
+            return Err("CONFLICT");
+        }
+        super::retire_cancelled(db, id)?;
     }
     if db
         .query_row(
@@ -526,8 +529,7 @@ pub(crate) fn finish_compaction(
             ("session.compaction.ended", data)
         }
         Err(error) => {
-            let mut data =
-                json!({"sessionID":session,"reason":"manual","inputID":item,"error":error});
+            let mut data = json!({"sessionID":session,"reason":"manual","inputID":item,"error":error,"boundary":boundary});
             let recorded: Option<String> = db.query_row("SELECT event FROM inbox_events WHERE session=?1 AND kind='session.usage.recorded' AND item=?2 ORDER BY seq DESC LIMIT 1", rusqlite::params![session,item], |row| row.get(0)).optional().map_err(|_| "STORAGE_FAILED")?;
             if let Some(recorded) = recorded {
                 let recorded: Value =
