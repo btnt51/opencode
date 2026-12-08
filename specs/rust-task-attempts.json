@@ -22198,17 +22198,120 @@
     "M3.21.r01": {
       "budget_id": "M3.21.r01",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 7,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Итоговый корпус R3, совместимость коробочных клиентов, проверки канонического корня рабочего дерева и итоговый review. Новый отсчёт разрешён при несверенной истории.",
       "attempts": [
         {
           "number": 1,
           "started_at": "2026-12-06T18:17:03.246809+00:00",
-          "status": "in_progress",
-          "scope": "Итоговый корпус R3, совместимость коробочных клиентов, проверки канонического корня рабочего дерева и итоговый review. Новый отсчёт разрешён при несверенной истории."
+          "status": "unsuccessful",
+          "scope": "Итоговый корпус R3, совместимость коробочных клиентов, проверки канонического корня рабочего дерева и итоговый review. Новый отсчёт разрешён при несверенной истории.",
+          "ended_at": "2026-12-06T18:18:25.332360+00:00",
+          "reason": "Канонический bun run check завершился на lint: единственный no-restricted-globals для Reflect.deleteProperty в SDK-адаптере, добавленном в 4-047. Типизация пакетов не была запущена. Нужна эквивалентная типизированная операция удаления устаревшего metadata с дальнейшим повтором полной проверки.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-final/closure-r1-bun-check.log.gz",
+              "sha256": "4a4338a5b17d74dac4ac766648e5ebe8e3e9f11ae488643b6363617e11682c6a"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T18:18:25.332360+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-06T18:21:03.246117+00:00",
+          "reason": "Точечная замена Reflect подготовлена, git diff --check прошёл. Вспомогательный прямой вызов scoped oxlint завершился 127 из-за отсутствия node в PATH этого запуска. Канонический bun run check уже успешно запускал сам lint, следующий цикл использует этот путь без прямого вызова бинарника."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-06T18:21:03.246117+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-08T08:45:11.873051+00:00",
+          "reason": "Возобновление 8 декабря. Зафиксированная сборка и корпус сохранились. Процессы канонической проверки и публичного прогона завершились без полного итогового отчёта после 6 декабря. Журнал подтверждает чистый lint, неполную типизацию и два ERROR до завершения Python отчёта; временный /tmp target и MCP fixture недоступны. Запускаем повтор из сохранённого кандидата с записываемым каталогом Wrangler.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-final/closure-r3-bun-check.log.gz",
+              "sha256": "40364ac4668dba0e8e43e11e0547c0c04f4c3787629add86d78dafc348084df4"
+            },
+            {
+              "path": "specs/evidence/rust-m3-final/closure-r3-public.log.gz",
+              "sha256": "5b2e2dae8697db7f1fbff11674680de5d4b29be6b679a143e3009a597aafd687"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-08T08:45:11.873051+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-08T08:48:14.682397+00:00",
+          "reason": "В повторе после возобновления первый публичный тест остановился до готовности Rust-сервера: очередь ready пуста через 30 секунд. Проверка типа пакетов продолжалась параллельно; код кандидата не менялся. Нужно установить причину запуска на точном профиле и повторить публичные проверки отдельно.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-final/closure-r4-post-text.log.gz",
+              "sha256": "4176bda5c171060a2ed4dce183712ae582a328463a66095a12ebc59657180e96"
+            },
+            {
+              "path": "specs/evidence/rust-m3-final/closure-r4-bun-check.log.gz",
+              "sha256": "6b76c9a46a191db017953c3989e4b78232b8a779c4c25e73c9f1cd4e3aec0854"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-08T08:48:14.682397+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-08T08:54:05.431478+00:00",
+          "reason": "The post-text test launcher passed repository-relative artifact paths to tests that launch the binary from isolated fixtures. Resolve and verify both paths before invocation. Canonical full lint and 35 type tasks passed unchanged and retained.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-final/closure-r5-post-text.log.gz",
+              "sha256": "5a22dc5ffe3a796df3c35fb6192958194d01a06c55c4a9ba7b941e39b668dda4"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-08T08:54:05.431478+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-08T08:57:33.421163+00:00",
+          "reason": "The unchanged-client case failed before loading because the isolated launcher omitted the established pyte dependency path; import preflight verified it. Both post-text cases, both actual Everything MCP cases and the three preceding prepared/Instructions cases passed on the same candidate and are retained.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-final/closure-r6-post-text.log.gz",
+              "sha256": "6f5785d77efbf883f02fe45d5283d008ac1221e1abda5b4fa927bc9a731a51ff"
+            },
+            {
+              "path": "specs/evidence/rust-m3-final/closure-r6-mcp-codemode.log.gz",
+              "sha256": "420d9586ffe28c78720b77629c2ae2e42ee73aa6d3d34a55824d4c19ab78db8c"
+            },
+            {
+              "path": "specs/evidence/rust-m3-final/closure-r6-core.log.gz",
+              "sha256": "7856ad6da9af6bff02a636a96cbcdfaefec4ad6201fd247a323085f219af6f46"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "accepted",
+          "started_at": "2026-12-08T08:57:33.421163+00:00",
+          "scope": "Коррекция того же результата после предыдущей проверки.",
+          "ended_at": "2026-12-08T09:05:37.036084+00:00",
+          "check_result": "PASS",
+          "outcome": "R3 verified against OpenCode 2.3.2 on Linux ARM64: 71 predecessors and four followups, clean canonical lint and 35 type tasks, ten representative public checks, matching Rust/AI receipts and independent review.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m3-final/closure-act.json",
+              "sha256": "7d2bfd8197331b8cf7d7c49bbaa1e7bb293334979625ee2d58ec4f8bca35930f"
+            }
+          ]
         }
       ],
       "reset": {
@@ -22220,5 +22323,5 @@
       }
     }
   },
-  "updated_at": "2026-12-06T18:17:03.246809+00:00"
+  "updated_at": "2026-12-08T09:05:37.036084+00:00"
 }

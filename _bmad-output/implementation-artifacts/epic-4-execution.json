@@ -1,7 +1,7 @@
 {
   "epic": 4,
   "platform": "linux-arm64",
-  "status": "in-progress",
+  "status": "accepted",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
   "stories": [
     {
@@ -917,13 +917,16 @@
       "legacy_task_id": "M3.21.r01",
       "title": "Closure: R3 corpus, Instructions/compaction/controls/jobs, profiles, regression, review and act.",
       "dependencies": "M3.01–20",
-      "status": "in-progress",
+      "status": "accepted",
       "acceptance": "Включить подтверждённые механизмы trigger/endpoint и все зависимые результаты в итоговый корпус.",
-      "attempts_used": 1,
-      "budget_id": "M3.21.r01"
+      "attempts_used": 7,
+      "budget_id": "M3.21.r01",
+      "qualification": "specs/evidence/rust-m3-final/closure-act.json",
+      "candidate": "62518460624485be0fe2e5da290526b54f6ba187",
+      "binary_sha256": "a258ea084714292fff1e19f38e02ff67e54239b49bd6ad13f484241b2d9ceba0"
     }
   ],
-  "accepted": 71,
+  "accepted": 72,
   "parents": {
     "M3.01": {
       "status": "accepted",
@@ -1095,6 +1098,33 @@
         "4-071"
       ],
       "profile": "Linux ARM64 / 2.3.2 • ограниченное восстановление и отклонения, фактическое прерывание, сохранение окна и расхода после сбоя."
+    },
+    "M3.14": {
+      "status": "accepted",
+      "stories": [
+        "4-033",
+        "4-034",
+        "4-035",
+        "4-064"
+      ],
+      "profile": "Linux ARM64 / 2.3.2 • epoch инструкций после сжатия, переноса, revert и fork."
+    },
+    "M3.15": {
+      "status": "accepted",
+      "stories": [
+        "4-036",
+        "4-047",
+        "4-055",
+        "4-059"
+      ],
+      "profile": "Linux ARM64 / 2.3.2 • сжатие по возможностям маршрута, подготовка запроса, сохранение окна и учёт Core."
+    },
+    "M3.21": {
+      "status": "accepted",
+      "stories": [
+        "4-072"
+      ],
+      "profile": "Итоговый корпус R3, проверки совместимости и акт Linux ARM64 на закреплённом кандидате."
     }
   },
   "blocking_conditions": {
@@ -1125,7 +1155,11 @@
       "evidence": "specs/evidence/rust-m3-incomplete-counters/reference.json",
       "followup": "M3.07.post-text-context",
       "qualification": "specs/evidence/rust-m3-post-text-context/act.json",
-      "resolved_scope": "HTTP logical V2: повтор использует исходный model context. Ошибочный частичный Assistant остаётся в истории; native/physical, tool и crash профили сохраняют свою семантику."
+      "resolved_scope": "HTTP logical V2: повтор использует исходный model context. Ошибочный частичный Assistant остаётся в истории; native/physical, tool и crash профили сохраняют свою семантику.",
+      "rechecked": {
+        "path": "specs/evidence/rust-m3-final/closure-r6-post-text.log.gz",
+        "sha256": "6f5785d77efbf883f02fe45d5283d008ac1221e1abda5b4fa927bc9a731a51ff"
+      }
     }
   ],
   "followup_tasks": {
@@ -1218,5 +1252,7 @@
       "4-071",
       "4-072"
     ]
-  }
+  },
+  "qualification": "specs/evidence/rust-m3-final/closure-act.json",
+  "candidate": "62518460624485be0fe2e5da290526b54f6ba187"
 }

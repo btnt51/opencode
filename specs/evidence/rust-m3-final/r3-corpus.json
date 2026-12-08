@@ -1,0 +1,1315 @@
+{
+  "epic": "4",
+  "platform": "Linux ARM64",
+  "reference_version": "2.3.2",
+  "reference_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "reference_policy": "specs/rust-original-evidence-policy.md",
+  "families": [
+    "M3.01",
+    "M3.02",
+    "M3.03",
+    "M3.04",
+    "M3.05",
+    "M3.06",
+    "M3.07",
+    "M3.08",
+    "M3.09",
+    "M3.10",
+    "M3.11",
+    "M3.12",
+    "M3.13",
+    "M3.14",
+    "M3.15",
+    "M3.16",
+    "M3.17",
+    "M3.18",
+    "M3.19",
+    "M3.20"
+  ],
+  "stories": [
+    {
+      "story": "4-001",
+      "family": "M3.01",
+      "task": "M3.01.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-durable-enqueue/act.json",
+        "sha256": "29df001178f61243f64a15db783471aa6a41ba211404fcbbb2ba220e4183e941"
+      },
+      "reference": {
+        "path": "specs/rust-m0r1-durable-admission-qualification.json",
+        "sha256": "7c917bed329f831ae2cd2ee2bb9988d59163b89907b4f14c0208f065db27f13b"
+      },
+      "candidate": "6de1c82a46d54f9685fa7fbd97a5b67a2fd0970d",
+      "binary_sha256": "45672b779369c774395c80f1e472b7290989608fecbdaad7a35d46d570d3dd81",
+      "verified_evidence_files": 15,
+      "acceptance": "Durable enqueue опубликован до wake."
+    },
+    {
+      "story": "4-002",
+      "family": "M3.05",
+      "task": "M3.05.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-joined-resume/act.json",
+        "sha256": "da10a05d5239f352f2278db36a991d766635cb2ba59e677e3543c6198f4d3454"
+      },
+      "reference": {
+        "path": "specs/rust-m0r6-user-interruption-qualification.json",
+        "sha256": "4d48177bed95e172f0512e9bf76695b8292f13fa71078542f49d2e5a6163412c"
+      },
+      "candidate": "6125c8ba8f717590d38af30c16406fc3a98a8272",
+      "binary_sha256": "45672b779369c774395c80f1e472b7290989608fecbdaad7a35d46d570d3dd81",
+      "verified_evidence_files": 3,
+      "acceptance": "Same Session resume joins active drain."
+    },
+    {
+      "story": "4-003",
+      "family": "M3.06",
+      "task": "M3.06.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-stream-attempt/act.json",
+        "sha256": "2204ca7009487fd48208e989d8a9cb7d21517425c6d6e5c04f494cd3a8b92fcb"
+      },
+      "reference": {
+        "path": "specs/rust-m0r1-step-attempt-qualification.json",
+        "sha256": "6a82b4a65c7b73903de9dd65ff0e046d7ff584b0a84b578b4724a478bbcfa5d2"
+      },
+      "candidate": "508b8775ab0cdad746830ba84b5ad31370109500",
+      "binary_sha256": "45672b779369c774395c80f1e472b7290989608fecbdaad7a35d46d570d3dd81",
+      "verified_evidence_files": 2,
+      "acceptance": "Один LLM stream на Physical Attempt и logical Step record."
+    },
+    {
+      "story": "4-004",
+      "family": "M3.12",
+      "task": "M3.12.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-instruction-assembly/act.json",
+        "sha256": "5c805ae0c7a77b78e3ba39d74b218b4144886fbf47ab6dda071a8e89d37f04ac"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-instruction-assembly/reference.json",
+        "sha256": "296f07d5d16eb036e5602533e98661a7dc630920f74de0e8ed6bab0673e4b002"
+      },
+      "candidate": "80572ee7209b3b02bf9983756fbc0070938781a9",
+      "binary_sha256": "c1a515fc3c55612c7acea6bb7dbb0e26d92004cb7cd2d7a2bb5c9f6e4808f7e7",
+      "verified_evidence_files": 13,
+      "acceptance": "Compose built-in/discovery/guidance/entries into request."
+    },
+    {
+      "story": "4-005",
+      "family": "M3.01",
+      "task": "M3.01.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-atomic-delivery/act.json",
+        "sha256": "de70933a80468632d26024b8fdbfce5f2c0645e2678c4dbf0749aec3d115db79"
+      },
+      "reference": {
+        "path": "specs/rust-m0r2-durable-delivery-qualification.json",
+        "sha256": "ddff7b2639ac84cf9d467d3310f1e01d0be69e1a4b459f5811fb086e09e020fd"
+      },
+      "candidate": "e648ea1024c1ea1e3b7374343702dfc88b85f753",
+      "binary_sha256": "c1a515fc3c55612c7acea6bb7dbb0e26d92004cb7cd2d7a2bb5c9f6e4808f7e7",
+      "verified_evidence_files": 6,
+      "acceptance": "Inbox consume и visible message атомарны."
+    },
+    {
+      "story": "4-006",
+      "family": "M3.01",
+      "task": "M3.01.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-admit-only/act.json",
+        "sha256": "65f08d919810e2ba8f764cda60487996e47741cc315bba54cf25243570b411ed"
+      },
+      "reference": {
+        "path": "specs/rust-m0r3-admit-only-qualification.json",
+        "sha256": "1974b6eed18cd85b35d6993336327d6345130b050c3311fe01b32ddfabb9d4d1"
+      },
+      "candidate": "7d4d72d9a663878ed67072b02408b4b4923be3a9",
+      "binary_sha256": "c1a515fc3c55612c7acea6bb7dbb0e26d92004cb7cd2d7a2bb5c9f6e4808f7e7",
+      "verified_evidence_files": 1,
+      "acceptance": "resume:false только admit."
+    },
+    {
+      "story": "4-007",
+      "family": "M3.05",
+      "task": "M3.05.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-prompt-wakes/act.json",
+        "sha256": "5308bbdeba38803adcd6f5979b152bdbe509cb2ca5057a19dda5fdc0f4024cc6"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-prompt-wakes/reference.json",
+        "sha256": "9ec47071f8ea2322e020b0fea66e0147881360d78f96ba85749a3679ff0c4ef6"
+      },
+      "candidate": "4cd36c52162b655ba7614dacf77df6d26132da49",
+      "binary_sha256": "b0e466b524475fb32418cdc40bc967265018ba153f008a5ae27f42f629ba6a4c",
+      "verified_evidence_files": 8,
+      "acceptance": "Prompt wakeups coalesce."
+    },
+    {
+      "story": "4-008",
+      "family": "M3.05",
+      "task": "M3.05.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-parallel-sessions/act.json",
+        "sha256": "7b4c7983b155703d5b1fb6414b850f164ab51bd69edca89958e4abafdddad74d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-parallel-sessions/original.json",
+        "sha256": "f216d5b883ed6d4241392dfbbcea17f146dfc4a4fc5372e207e02681363e4f33"
+      },
+      "candidate": "52eb28838021717ab0ab455dcb736de5065fc6a0",
+      "binary_sha256": "c1a515fc3c55612c7acea6bb7dbb0e26d92004cb7cd2d7a2bb5c9f6e4808f7e7",
+      "verified_evidence_files": 4,
+      "acceptance": "Different Sessions run concurrently."
+    },
+    {
+      "story": "4-009",
+      "family": "M3.05",
+      "task": "M3.05.r04",
+      "act": {
+        "path": "specs/evidence/rust-m3-session-location/act.json",
+        "sha256": "ae02fcbc3e6f417bf0b205635f958365bc66523a4db63b3bdc31ff656ff7d851"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-session-location/reference.json",
+        "sha256": "f583345716467c9ac6456447237b176ef04797f5a7925320d36f20e2f4dae2c0"
+      },
+      "candidate": "f5e4aefdb92caf15b7536f63a49c5eca0267ceca",
+      "binary_sha256": "6eea34b29b21c8c02ea0f2444da8318bf5a72ab68cc091295827d927f282c52a",
+      "verified_evidence_files": 5,
+      "acceptance": "Coordinator keyed by Session ID; Location resolved at drain."
+    },
+    {
+      "story": "4-010",
+      "family": "M3.06",
+      "task": "M3.06.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-retry-step/act.json",
+        "sha256": "645d66319d02d38324fa18a697ebec8e8fadd4f3842b431fe90bd22685325ebc"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-retry-step/reference.json",
+        "sha256": "0f83363d32a1a44f9c7fbcd7da771191505df00e12c1ccdcf5c5839b4b63395d"
+      },
+      "candidate": "677d1e73631906c53c8de084c6eb56ac71fce92d",
+      "binary_sha256": "b0e466b524475fb32418cdc40bc967265018ba153f008a5ae27f42f629ba6a4c",
+      "verified_evidence_files": 1,
+      "acceptance": "Generic pre-output retry не расходует следующий Step."
+    },
+    {
+      "story": "4-011",
+      "family": "M3.06",
+      "task": "M3.06.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-steer-allowance/act.json",
+        "sha256": "6db1da566ef2c4f18edc7748d26ec83437a6c56e84d519977becfaf48df7ec91"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-steer-allowance/reference.json",
+        "sha256": "0ddfbe2741c126434759a10af3b5c84cccdea9fbbea98dc38c953b780ed7cf9e"
+      },
+      "candidate": "9d17a021e3136b355ee342413a48a2d0fef34c64",
+      "binary_sha256": "b0e466b524475fb32418cdc40bc967265018ba153f008a5ae27f42f629ba6a4c",
+      "verified_evidence_files": 2,
+      "acceptance": "Новое user input сбрасывает allowance."
+    },
+    {
+      "story": "4-012",
+      "family": "M3.12",
+      "task": "M3.12.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-instruction-state/act.json",
+        "sha256": "2a40b607076b16d37479060d4ec9c687bd67c397395c0dfc87e8f2cbc01ca8c4"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-instruction-state/reference.json",
+        "sha256": "5ac0e92d092a5c82e6f6da432ec9e85dadf9f8e12270ec3a5cad05f02f45af72"
+      },
+      "candidate": "7c24f7fe2432cb443c904990d9e3cb36246e66d9",
+      "binary_sha256": "6eea34b29b21c8c02ea0f2444da8318bf5a72ab68cc091295827d927f282c52a",
+      "verified_evidence_files": 4,
+      "acceptance": "Persist blobs/state/hashes; epoch baseline and chronological updates."
+    },
+    {
+      "story": "4-013",
+      "family": "M3.12",
+      "task": "M3.12.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-instruction-producers/act.json",
+        "sha256": "f8a6fcacfe172502f0bb7cd9c64ff6aad117ad8c788c9e570496572f689ea80c"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-instruction-producers/inventory.json",
+        "sha256": "cb7410e3351bdff9fa6d5669e4f14b32111d8b6e60e6d1724486bc503cbbda82"
+      },
+      "candidate": "d4bce8c29dcbf312053e78a4b494f197a1c62de0",
+      "binary_sha256": "da504c21ba11fa49d36545d781413d6c2402fc2f5ae78085f85e2f45f6ef941d",
+      "verified_evidence_files": 1,
+      "acceptance": "One public producer leaf per M0 NI07 inventory, preserving observed domain."
+    },
+    {
+      "story": "4-014",
+      "family": "M3.02",
+      "task": "M3.02.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-pending-identity/act.json",
+        "sha256": "23a1817338b73fae58fb7e2cdc5c30aa0eb291b12b093d13f1927371ca04e26d"
+      },
+      "reference": {
+        "path": "specs/rust-m0r4-first-admission-qualification.json",
+        "sha256": "cbff3bd9e66b870a1d0b0af8f66fd290505e6cb80da3bfab0ec55ef0c11e7db1"
+      },
+      "candidate": "5320b70f8f2e9eb6e048042ecf0d9267e0fda9fc",
+      "binary_sha256": "fdaac92ff9a422e0a571956f2c71fd09e2aa68f76e7c7e6d8a069ed16503c814",
+      "verified_evidence_files": 9,
+      "acceptance": "Pending user duplicate: first wins."
+    },
+    {
+      "story": "4-015",
+      "family": "M3.03",
+      "task": "M3.03.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-queued-cancel/act.json",
+        "sha256": "b849bb77b74934066d9625c64a4cd504dcfb514c7026bc438113eb41d324d576"
+      },
+      "reference": {
+        "path": "specs/rust-m0r6-pending-mutation-qualification.json",
+        "sha256": "c075c655f7a6de889b980e106b905aa3df12d7c657da2b654d750eb0a13e7e7b"
+      },
+      "candidate": "104e4d67cb3e3c556767b0c0c893f4c08c7ddbf8",
+      "binary_sha256": "aa13c3790293d479f7a201aaebee29c4499e45f35ba0a3804327889f72c4cc32",
+      "verified_evidence_files": 14,
+      "acceptance": "Cancel queued item до delivery."
+    },
+    {
+      "story": "4-016",
+      "family": "M3.06",
+      "task": "M3.06.r04",
+      "act": {
+        "path": "specs/evidence/rust-m3-batch-allowance/act.json",
+        "sha256": "529772707414e662212dfb9a34ae6c7995fecd7441370f8244856d4e76cccb41"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-batch-allowance/reference.json",
+        "sha256": "756c15e1f06e57d7ec201da7a0c1b3492a630fe2fc377d397e88762102403df0"
+      },
+      "candidate": "e026c5c6dcd0bbe1d8f08022fc638425e7b977bb",
+      "binary_sha256": "80a19d6aa256dab020b7b06b67950277b19bcdaa631ecdc36b3e1ac5bfac602a",
+      "verified_evidence_files": 3,
+      "acceptance": "Batch of steers сбрасывает allowance единожды."
+    },
+    {
+      "story": "4-017",
+      "family": "M3.10",
+      "task": "M3.10.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-active-interrupt/act.json",
+        "sha256": "ebd46df6c9f318db1ba9cd03d9d6d7b24efbd33b8882fbbf2b329aa75c27cb0f"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-active-interrupt/reference.json",
+        "sha256": "f86e9c64fb0e31b44cfeb8151dbc267ee0df300f690f9e50d8ffd76e841f9098"
+      },
+      "candidate": "f93fa1eb9f05d89aee423373d72034f8cbe60ef4",
+      "binary_sha256": "3491992ef4ef2fab5af673b2df8fd11633bbb97d1a0281b4e8392c146d994cea",
+      "verified_evidence_files": 2,
+      "acceptance": "Interrupt active local ownership chain."
+    },
+    {
+      "story": "4-018",
+      "family": "M3.11",
+      "task": "M3.11.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-location-scoped-runner/act.json",
+        "sha256": "89aa85d8bff872b475af472d110a08c004826eabe47baebea4ed67c559b61fd5"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-location-host/act.json",
+        "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a"
+      },
+      "candidate": "0546c6127476809bf1734dd8dae9cf76c7828845",
+      "binary_sha256": "5757ffdfb7b74178aba32bfd421d7ef26e16240c26bbeb7e086a714a389fcde9",
+      "verified_evidence_files": 1,
+      "acceptance": "Runner/model/tool/permissions scoped to Location."
+    },
+    {
+      "story": "4-019",
+      "family": "M3.12",
+      "task": "M3.12.r04",
+      "act": {
+        "path": "specs/evidence/rust-m3-instruction-order/act.json",
+        "sha256": "929abbc5807b6a27d6e3b7bef00236f550ac5ffa03bcd110e11a9409c5f37b09"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-instruction-order/reference.json",
+        "sha256": "4265745cff97e653318e022913d7d8ba238bda7dbe1dade79ee3185c643cc83b"
+      },
+      "candidate": "eddca228bf48fae1895c3de742a6fe3029c39688",
+      "binary_sha256": "da504c21ba11fa49d36545d781413d6c2402fc2f5ae78085f85e2f45f6ef941d",
+      "verified_evidence_files": 1,
+      "acceptance": "Reconcile producer inventory and render order."
+    },
+    {
+      "story": "4-020",
+      "family": "M3.18",
+      "task": "M3.18.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-background-job/act.json",
+        "sha256": "21476821de2e931a0ea70697f7a70022f69f79505135f0faceb481ca3ac8a199"
+      },
+      "reference": {
+        "path": "specs/rust-m0r4-background-job-qualification.json",
+        "sha256": "8c5a0779224cfd82f2d1827271ed80dc7fcc2c93cf958f543589e449f762eaac"
+      },
+      "candidate": "51fcd6eecbbdc9f3dc66017fd5c94a3e336ee3c3",
+      "binary_sha256": "570dd658c392bfa3f2e074326c4dc76a7073db8c55d978ee9b9e872a64d1c2c4",
+      "verified_evidence_files": 15,
+      "acceptance": "Background job durable start/progress/result."
+    },
+    {
+      "story": "4-021",
+      "family": "M3.19",
+      "task": "M3.19.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-session-facts/act.json",
+        "sha256": "284e7b0d725f8e6431917150429695c434fca70629290020eb295dfff70d25ee"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-session-facts/inventory.json",
+        "sha256": "a491ae024baaac28ab614abf6389e3d078a2dda4c2bbaa2411d568cc8e5b06ce"
+      },
+      "candidate": "6cad1cf7268ec16f4c6538664b93547e4af76b8a",
+      "binary_sha256": "570dd658c392bfa3f2e074326c4dc76a7073db8c55d978ee9b9e872a64d1c2c4",
+      "verified_evidence_files": 4,
+      "acceptance": "Durable event contains irreducible fact only."
+    },
+    {
+      "story": "4-022",
+      "family": "M3.20",
+      "task": "M3.20.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-admission-crash/act.json",
+        "sha256": "c85b3e4223e3d5162dc32ad0b00f8470a1f939c9522ddbfc4e969848a8c5833e"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-admission-crash/original.json",
+        "sha256": "18ed1fc5bb367cfc0967aa1ea1c2fa91ade3d9c11bea3d64d768bec875934a4e"
+      },
+      "candidate": "9be344e9b998b5c3e035b48663271d912220591a",
+      "binary_sha256": "570dd658c392bfa3f2e074326c4dc76a7073db8c55d978ee9b9e872a64d1c2c4",
+      "verified_evidence_files": 5,
+      "acceptance": "Crash immediately before/after admission."
+    },
+    {
+      "story": "4-023",
+      "family": "M3.02",
+      "task": "M3.02.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-delivered-identity/act.json",
+        "sha256": "9648189b2eb7f10115c402a9227b3ff693ea3176ac15b1d0174efbc37601c608"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-delivered-identity/reference.json",
+        "sha256": "c35e45cf45db95d1272e0cef1e46f17a4f4d5f35479f9acd2bb6bb4275c116a0"
+      },
+      "candidate": "290be1acc02feb5415d4f1d9c9f3441764b19a83",
+      "binary_sha256": "a12f8c562a1862746c63002b1317b51b7136f6737e3fe165d6c26335529a5075",
+      "verified_evidence_files": 5,
+      "acceptance": "Delivered duplicate из projection также first wins."
+    },
+    {
+      "story": "4-024",
+      "family": "M3.02",
+      "task": "M3.02.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-synthetic-identity/act.json",
+        "sha256": "534689d78c53483e75b5e5e807da9703babcc2ec309e7970f90ed8a8ebbfbf7e"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-synthetic-identity/reference.json",
+        "sha256": "13c976c7dd0719c8e363cac92d6429a7162e702b3b52813fd4a7a3db3c0dc74c"
+      },
+      "candidate": "cc3e58ae9b90d4306f30bf61f89839101bd99706",
+      "binary_sha256": "80a19d6aa256dab020b7b06b67950277b19bcdaa631ecdc36b3e1ac5bfac602a",
+      "verified_evidence_files": 8,
+      "acceptance": "Synthetic duplicate и cross-session/type conflicts."
+    },
+    {
+      "story": "4-025",
+      "family": "M3.03",
+      "task": "M3.03.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-pending-update/act.json",
+        "sha256": "02d7dc10d9408de7b851149f8001210c6033b4f852b78eb64ab1c6e7571df7c5"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-pending-update/reference.json",
+        "sha256": "9d0db11cb24561385444d18b842df711565462fed00c94867c996b82bfd455ae"
+      },
+      "candidate": "8f72a662f6c35ab47a75dd55ae8d33ee93df7a3b",
+      "binary_sha256": "811eb03a7d59adfbc5f03af7ee0208908825669e8b72eedb1035fb2b32e2951c",
+      "verified_evidence_files": 3,
+      "acceptance": "Update queued item до delivery."
+    },
+    {
+      "story": "4-026",
+      "family": "M3.03",
+      "task": "M3.03.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-pending-wake/act.json",
+        "sha256": "abb12ebbb4f2e2f9cfc4038863340a0496393bf2bfb90e52b143966279d8eb1b"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-pending-wake/reference.json",
+        "sha256": "f3771bde58521f0eaec497dcb1804b2ffebf218e31fc66c663b9b13a6b215813"
+      },
+      "candidate": "d9471ecb490e4439e3fc5a7a2a11658dfdeab975",
+      "binary_sha256": "811eb03a7d59adfbc5f03af7ee0208908825669e8b72eedb1035fb2b32e2951c",
+      "verified_evidence_files": 2,
+      "acceptance": "Promote queue↔steer до delivery."
+    },
+    {
+      "story": "4-027",
+      "family": "M3.07",
+      "task": "M3.07.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-history-reload/act.json",
+        "sha256": "087065942e158c83cc81d8b97ba14407b4046dde3361f0bbb9fee7c5ecc51388"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-history-reload/reference.json",
+        "sha256": "ec09e08d25b837a4a912998577e78a1e41d2a8462cdf6116dda16106c81cefd6"
+      },
+      "candidate": "627ce44eea4558127c26732dffe5642e01a28df3",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 2,
+      "acceptance": "Reload projected history before continuation."
+    },
+    {
+      "story": "4-028",
+      "family": "M3.08",
+      "task": "M3.08.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-terminal-claim-release/act.json",
+        "sha256": "7c4629ea5b687091e609aac434c22fc48a30eda994e7adc26ebb50e33f7e3c59"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-terminal-claim-release/reference.json",
+        "sha256": "263852eb9fd7204536a1891bbb6000bb2a5cc06affa0831c2120c3a69b3a9559"
+      },
+      "candidate": "2f01acb262aff0c314d3b23bd04273ffd688c9c4",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 3,
+      "acceptance": "Completion/failure/user interrupt release claim."
+    },
+    {
+      "story": "4-029",
+      "family": "M3.10",
+      "task": "M3.10.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-idle-interrupt/act.json",
+        "sha256": "82257d7d4a87d56451956b094f4822db38b1f30c792d85a0e2f19ad3496f0104"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-idle-interrupt/reference.json",
+        "sha256": "2b5994f5e81d40c933a6b7ca95065800f13c437ed72be3ba7e4a146c2c4401e3"
+      },
+      "candidate": "239b1f642e7d7e9d99597c85164c8784652ba2c8",
+      "binary_sha256": "3491992ef4ef2fab5af673b2df8fd11633bbb97d1a0281b4e8392c146d994cea",
+      "verified_evidence_files": 3,
+      "acceptance": "Known idle/unowned session is no-op."
+    },
+    {
+      "story": "4-030",
+      "family": "M3.10",
+      "task": "M3.10.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-unknown-interrupt/act.json",
+        "sha256": "8a8cc1bb76ba862ef6ff162a8b887a5d38391a578ae2a12a3f27e9be18be70e6"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-unknown-interrupt/reference.json",
+        "sha256": "fd6a28e1e096f00908ad720bcf858802be31e9a5d450a1db95a41109b11601e0"
+      },
+      "candidate": "627ce44eea4558127c26732dffe5642e01a28df3",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 2,
+      "acceptance": "Unknown Session public error."
+    },
+    {
+      "story": "4-031",
+      "family": "M3.11",
+      "task": "M3.11.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-plugin-instance-selection/act.json",
+        "sha256": "e11f0d17b4b47bbaf4edb79f102937182829d817c3e18ed5b82becf9b5d0ebad"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-plugin-instance-selection/reference.json",
+        "sha256": "d0ac53860abd1478a8eb1b2d917c5b3dd737869513a7ab7e661e79218e9f6fcc"
+      },
+      "candidate": "9c6eaaea854b5fdb13f8d1e5e397709932cdcc18",
+      "binary_sha256": "5757ffdfb7b74178aba32bfd421d7ef26e16240c26bbeb7e086a714a389fcde9",
+      "verified_evidence_files": 2,
+      "acceptance": "Select plugin instance with isolated cache key."
+    },
+    {
+      "story": "4-032",
+      "family": "M3.13",
+      "task": "M3.13.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-unavailable/4-032.json",
+        "sha256": "c980985d666a91dd61cfeff31d1bc0e00216c4b8523fe1151030d387046cc03b"
+      },
+      "reference": {
+        "path": "specs/rust-m0r4-unavailable-instructions-qualification.json",
+        "sha256": "7b8340b20d414107bfb1814f5b1b72e918a5bb58cb02e2d1f01b522cd62c92a5"
+      },
+      "candidate": "5a81ffe54429fd9c3afb85fb5f38b1c17bcb23ad",
+      "binary_sha256": "da504c21ba11fa49d36545d781413d6c2402fc2f5ae78085f85e2f45f6ef941d",
+      "verified_evidence_files": 3,
+      "acceptance": "Unavailable source retains last known value."
+    },
+    {
+      "story": "4-033",
+      "family": "M3.14",
+      "task": "M3.14.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-instruction-move/act.json",
+        "sha256": "311f29841f44a34c41fe9467936d6b4fd97d56defe275d0121f4cf08e7a068d2"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r6-move-instruction-epoch/projection.json",
+        "sha256": "e005910ca8a553e695ed820bf3725e130b64c350ca535c79d2d5a6d2a3d8e12c"
+      },
+      "candidate": "cd9103533680b4afcc6ac39ed629df9780217eeb",
+      "binary_sha256": "a79728e4378f45e747ca7e69a5da065b6ce693f608d83fc69cb6b74e7de88534",
+      "verified_evidence_files": 3,
+      "acceptance": "Session move retains epoch and destination updates are chronological."
+    },
+    {
+      "story": "4-034",
+      "family": "M3.14",
+      "task": "M3.14.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-instruction-revert/act.json",
+        "sha256": "a8266590ef9d2dbb9ff1b17dc73ae9ca7398931492fa0533c14eeabb69cd7ab4"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-instruction-transitions/revert-reference.json",
+        "sha256": "b0d47945be1c6f58103930a342bd7549a87314597271840af37b8114ff828348"
+      },
+      "candidate": "cd9103533680b4afcc6ac39ed629df9780217eeb",
+      "binary_sha256": "a79728e4378f45e747ca7e69a5da065b6ce693f608d83fc69cb6b74e7de88534",
+      "verified_evidence_files": 5,
+      "acceptance": "Committed revert clears the instruction epoch when the cutoff removes its last observation."
+    },
+    {
+      "story": "4-035",
+      "family": "M3.14",
+      "task": "M3.14.r04",
+      "act": {
+        "path": "specs/evidence/rust-m3-instruction-fork/act.json",
+        "sha256": "26ba60a0d05ddccfd2e14ad59648c86778c2b8698eb2dce01114014985422b66"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-instruction-transitions/fork-reference.json",
+        "sha256": "0755897bc16ada17cedf8f4828ee543d0949075b83f01734ce6e29dce933d954"
+      },
+      "candidate": "cd9103533680b4afcc6ac39ed629df9780217eeb",
+      "binary_sha256": "a79728e4378f45e747ca7e69a5da065b6ce693f608d83fc69cb6b74e7de88534",
+      "verified_evidence_files": 3,
+      "acceptance": "Fork adopts newest values when history cutoff is earlier."
+    },
+    {
+      "story": "4-036",
+      "family": "M3.15",
+      "task": "M3.15.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-route-compaction/act.json",
+        "sha256": "e6442ca800d3bd062027a0d37c65f5d4355784ac05ee1874b8e7b83c05fb85e8"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-route-compaction/reference.json",
+        "sha256": "ea3340abe9b622832385cdc43a859dce6eb2c93784a389f12e44f0c82c44bc05"
+      },
+      "candidate": "926a4627e0a46a94a1ce32e63b9698b7dec14250",
+      "binary_sha256": "b5f677f35706834cac25679dc3089ae2d1d253d37f1f7cbebb2994e0b4ad4058",
+      "verified_evidence_files": 1,
+      "acceptance": "OpenAI Responses выбирает trigger и реально вызывает /responses; xAI Responses выбирает endpoint /responses/compact; Chat без поддержки возвращает provider.unsupported-operation без ввода-вывода. Ошибка поддерживаемого trigger не переключает маршрут на endpoint."
+    },
+    {
+      "story": "4-037",
+      "family": "M3.18",
+      "task": "M3.18.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-job-cancellation/act.json",
+        "sha256": "d20fb627edbe820b658f466f74efdee73b9fc58675e811d5b3ced9ef0d9491a2"
+      },
+      "reference": {
+        "path": "specs/rust-m0r5-job-cancel-qualification.json",
+        "sha256": "0aad7dd4349d2b18a73ce01c03614607ebbf584551ac59a2d154ea6cae7341cf"
+      },
+      "candidate": "3f3427cf0fdba422376a124109cdc0105bc8ef3d",
+      "binary_sha256": "86b71b794f95f5bb48be0d18199bc43e6fcadb5b1ea4efe74828a00743ac269e",
+      "verified_evidence_files": 9,
+      "acceptance": "Job cancellation releases owned resources."
+    },
+    {
+      "story": "4-038",
+      "family": "M3.19",
+      "task": "M3.19.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-session-projection/act.json",
+        "sha256": "04e1cb1b21abe6c985f31a35d72eb0bb0ed43e0bb88069ddc3f632d29acfc345"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-session-projection/reference.json",
+        "sha256": "ef9625bc55bc9c56ecfd0cdddfa67565313455bac6bff6c132a3098b7cd843c6"
+      },
+      "candidate": "9e157c0062455b9fa49f7addc3b0e61f040746ad",
+      "binary_sha256": "00bc0299c93806478b26e6e629bbeb1ec7548746138da9114cc5a0ea519e5268",
+      "verified_evidence_files": 12,
+      "acceptance": "Projection reconstructs derived state."
+    },
+    {
+      "story": "4-039",
+      "family": "M3.20",
+      "task": "M3.20.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-delivery-crash/act.json",
+        "sha256": "b58d3babf40e31482ee44755759369b3ca90abf71001e5d1f7ed9b96eed92581"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-delivery-crash/reference.json",
+        "sha256": "bcb9b6213f80a39e1ecb75d97dc5aace05e8d786731858b68a756d1c414ba634"
+      },
+      "candidate": "ecff5c5e2e88020b5367f1c21c5464c9fb0c21d9",
+      "binary_sha256": "245e1087eb87671aa57987e4feb32d0cd1142a8d27a7bc69862d204adabd35bb",
+      "verified_evidence_files": 5,
+      "acceptance": "Crash before/after delivery."
+    },
+    {
+      "story": "4-040",
+      "family": "M3.04",
+      "task": "M3.04.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-safe-steering/act.json",
+        "sha256": "2cbf5f14d2d321ffcfdef6970227c03dc2f67ec023ff8aec2229e1f46784f63a"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-safe-steering/reference.json",
+        "sha256": "27e44146a3a19c9964c79ce99570525b52a15eac8d53142f4bac2ad756457c3c"
+      },
+      "candidate": "6db7eb74e7fc3a02081dbf43cab7f64f03570d27",
+      "binary_sha256": "3491992ef4ef2fab5af673b2df8fd11633bbb97d1a0281b4e8392c146d994cea",
+      "verified_evidence_files": 3,
+      "acceptance": "Safe boundary steering order."
+    },
+    {
+      "story": "4-041",
+      "family": "M3.07",
+      "task": "M3.07.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-incomplete-counters/act.json",
+        "sha256": "4994be2068462133ed3aee09005a1952884c8552b9a4e862dac68a74125540d2"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-incomplete-counters/reference.json",
+        "sha256": "b3f47cd9166a8f931b9588bd6f8c313931eed8b880e50803e4cf40df1ecb6667"
+      },
+      "candidate": "6369146fa8bfa188417494ca9f1159462f4dc9cc",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 2,
+      "acceptance": "Incomplete stream continuation counters."
+    },
+    {
+      "story": "4-042",
+      "family": "M3.07",
+      "task": "M3.07.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-full-context-retry/act.json",
+        "sha256": "47ef79f9cc538d2c31beef8052cf51d610fc04ac5271237edb6b603ba778ad83"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-model-ws-checkpoint/act.json",
+        "sha256": "b498b20c3ba665f040426bbc996c183111f18be157f4796c44345e3755830923"
+      },
+      "candidate": "5153c90b6f46e35fd5fb6bee840e18a9d51b3e4c",
+      "binary_sha256": "906305754570043f98a74115fa7519a21245613f8706d13c060b72b668122fe0",
+      "verified_evidence_files": 2,
+      "acceptance": "Full-context retry ровно один раз после rejection."
+    },
+    {
+      "story": "4-043",
+      "family": "M3.08",
+      "task": "M3.08.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-claim-preservation/act.json",
+        "sha256": "25f22247cf5ebf6f732160832ef736846d3bf8540257dd864d048348e25100a9"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-claim-preservation/reference.json",
+        "sha256": "4f36a5c31aafe998edf502a4ff39e39e36e3d45708e0648c3e301a20cc8e15be"
+      },
+      "candidate": "dd2d1de743393b62b6dddb2f11e6ba000667c16c",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 3,
+      "acceptance": "Shutdown/death preserves claim."
+    },
+    {
+      "story": "4-044",
+      "family": "M3.11",
+      "task": "M3.11.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-plugin-instance-cleanup/act.json",
+        "sha256": "306713c6a403c3db8ad31d20244211fd9a5a07bf0c02359b916290f2e29af1ea"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-plugin-instance-cleanup/reference.json",
+        "sha256": "a52b97045c9f2780c0becc7aeefee496b4216575c7e03dc36db966f601f1626d"
+      },
+      "candidate": "16db580854bd9de66dab78c77dce4da386143b46",
+      "binary_sha256": "5757ffdfb7b74178aba32bfd421d7ef26e16240c26bbeb7e086a714a389fcde9",
+      "verified_evidence_files": 3,
+      "acceptance": "Dispose/cleanup selected instance."
+    },
+    {
+      "story": "4-045",
+      "family": "M3.13",
+      "task": "M3.13.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-unavailable/4-045.json",
+        "sha256": "9b735fbfc6d096352af574da15dd3eb28e45b0becb15caaf1a9cf2655772cb2d"
+      },
+      "reference": {
+        "path": "specs/rust-m0r4-unavailable-instructions-qualification.json",
+        "sha256": "7b8340b20d414107bfb1814f5b1b72e918a5bb58cb02e2d1f01b522cd62c92a5"
+      },
+      "candidate": "5a81ffe54429fd9c3afb85fb5f38b1c17bcb23ad",
+      "binary_sha256": "da504c21ba11fa49d36545d781413d6c2402fc2f5ae78085f85e2f45f6ef941d",
+      "verified_evidence_files": 3,
+      "acceptance": "Only incomplete initial delta is blocked."
+    },
+    {
+      "story": "4-046",
+      "family": "M3.13",
+      "task": "M3.13.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-unavailable/4-046.json",
+        "sha256": "7dfec10af224b194eb716ff98c517a37100689b1009a383b8213520c46add751"
+      },
+      "reference": {
+        "path": "specs/rust-m0r4-unavailable-instructions-qualification.json",
+        "sha256": "7b8340b20d414107bfb1814f5b1b72e918a5bb58cb02e2d1f01b522cd62c92a5"
+      },
+      "candidate": "5a81ffe54429fd9c3afb85fb5f38b1c17bcb23ad",
+      "binary_sha256": "da504c21ba11fa49d36545d781413d6c2402fc2f5ae78085f85e2f45f6ef941d",
+      "verified_evidence_files": 3,
+      "acceptance": "Recovery source produces chronological update."
+    },
+    {
+      "story": "4-047",
+      "family": "M3.15",
+      "task": "M3.15.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-prepared-compaction/act.json",
+        "sha256": "d1807e62f54fab32c18f020eeaedb4a1ccd9b2354059ecc0f0f37610dbe9bd2a"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-route-compaction/reference.json",
+        "sha256": "ea3340abe9b622832385cdc43a859dce6eb2c93784a389f12e44f0c82c44bc05"
+      },
+      "candidate": "8db34b195d729d92e0ce593934a4c0cea1c48db0",
+      "binary_sha256": "651846d97c84c689f0aad19bf1bac8124e41198203c1c00f5a8a8a8457ce6e87",
+      "verified_evidence_files": 6,
+      "acceptance": "В trigger или endpoint попадает подготовленный запрос модели с эффектами применимых request hooks; сверить содержимое на публичной границе."
+    },
+    {
+      "story": "4-048",
+      "family": "M3.18",
+      "task": "M3.18.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-job-restart/act.json",
+        "sha256": "0dca9a230797343091bcc73c74184c07d4623d211639b2d7a32cff81d340b186"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-job-restart/reference.json",
+        "sha256": "ce93d829d5f02e9f30ac3742927f65caadad853a653fdcae603c12bf89a7e042"
+      },
+      "candidate": "1659d5e8b1bc20dffd43b1fa7184e075a467c375",
+      "binary_sha256": "c4d434529d5b3f7c79e6cf550cbce360a754a73947ba2dd64bf7cb555bbbad6a",
+      "verified_evidence_files": 10,
+      "acceptance": "Restart recovers job and Session relation."
+    },
+    {
+      "story": "4-049",
+      "family": "M3.19",
+      "task": "M3.19.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-session-log/act.json",
+        "sha256": "287b0591987da0ea5abcbde9214417051f7da768cc6585cb3b3cd7fdf67d227d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-session-log/reference.json",
+        "sha256": "af816d91d4a41eed0ff52113de6d0a3df8b000486a1c58e31ef4c8403deeb57b"
+      },
+      "candidate": "67bcf1598e1e1447f2ab1bd4f11299510f7387cf",
+      "binary_sha256": "45ffdeb567bdbbfe6c9ca09540250f6329d9032829b35fb362ad2a46aa6dec20",
+      "verified_evidence_files": 7,
+      "acceptance": "Replay cursor/order/reconnect."
+    },
+    {
+      "story": "4-050",
+      "family": "M3.04",
+      "task": "M3.04.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-idle-steer-priority/act.json",
+        "sha256": "7ddace5d50cb2a18dabdb725cb61563f9b5aba1bf9c7cbf7266bca34a4b168a3"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-idle-steer-priority/reference.json",
+        "sha256": "cf545df418385f121b770d3130a2faa565e4498d927c2002f13cbc3e1718ef16"
+      },
+      "candidate": "1234bce2913318337488acefff4483bac6fa372a",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 2,
+      "acceptance": "Idle steers priority."
+    },
+    {
+      "story": "4-051",
+      "family": "M3.04",
+      "task": "M3.04.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-compaction-priority/act.json",
+        "sha256": "0e6460b93607c94e0364235e78b0539466de7bac6bda5edf1621fb64ab3f16f9"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-compaction-priority/reference-scope.md",
+        "sha256": "2c0df1bac096ddcccdb96fd1e5eabbeebd03f72caf43a9007f607d932abf93d7"
+      },
+      "candidate": "703daa00f9bb1f705c80ce6eb9047eb9cf7670d1",
+      "binary_sha256": "0a9b0c2f0bdefe11dc000822907fcdb90cf22c44ec233e59d82910763aa2dd0d",
+      "verified_evidence_files": 4,
+      "acceptance": "Проверять приоритет фактической доставки compaction control перед move через рабочую службу сжатия."
+    },
+    {
+      "story": "4-052",
+      "family": "M3.04",
+      "task": "M3.04.r04",
+      "act": {
+        "path": "specs/evidence/rust-m3-queued-reevaluation/act.json",
+        "sha256": "081b638bcf46887349df3e9dc50451fac391ccea9a430164cdded5b1f2b8f0eb"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-queued-reevaluation/reference.json",
+        "sha256": "5aa85c9802680d27de7863a92bbb8bbcff9f503399658e3328b6fe2f6531a964"
+      },
+      "candidate": "9f28b9a9177865d09ce936481e619df3323b319d",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 3,
+      "acceptance": "FIFO выдаёт ровно один queued item перед reevaluation."
+    },
+    {
+      "story": "4-053",
+      "family": "M3.07",
+      "task": "M3.07.r04",
+      "act": {
+        "path": "specs/evidence/rust-m3-durable-attempt-usage/act.json",
+        "sha256": "9900fc84af44f599bad514b21f08b5f5119ed1f19b688512a356a64dc26ffa29"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-durable-attempt-usage/reference.json",
+        "sha256": "e5b6a49ac133f871c8b44ad2d37292d3e5c8d9e942e5098120c8186b3df03174"
+      },
+      "candidate": "d5eb73d4c7e8c9da9a988054777ecfc806a47bbc",
+      "binary_sha256": "594434941f771c65392a6a83bdc586b173dd2000b3e8124e15f0c291e6515468",
+      "verified_evidence_files": 4,
+      "acceptance": "Durable checkpoint сохраняет attempts/usage."
+    },
+    {
+      "story": "4-054",
+      "family": "M3.08",
+      "task": "M3.08.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-live-owner/act.json",
+        "sha256": "b520503e6ee7f45fd6d3c4a6b30758175657e67abc65310d27728f04a36c89f5"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-live-owner/reference.json",
+        "sha256": "1568ec2a3c3c991afd3ea3566a44ba2ba159dbe8cc43ca53d86952d941112454"
+      },
+      "candidate": "4b429cbcef6039bf8370d9268e5c595da1e03967",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 1,
+      "acceptance": "Live owner takeover rejected."
+    },
+    {
+      "story": "4-055",
+      "family": "M3.15",
+      "task": "M3.15.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-native-window/act.json",
+        "sha256": "b75827d2626b329248f81c4ae06fff311f9a9f0960129d8e8d53e8a5a3dc27e5"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-native-window/reference.json",
+        "sha256": "4ddddc1e48f1a475a120e7bbddcd328ee078fbcadf8dd8a4d48517c8e649ca7f"
+      },
+      "candidate": "955f7ad7fce00fbaeb2d694570b75f9cffbc84ed",
+      "binary_sha256": "d1f7e16c9103363a869de475b16899a16c383bc5c64473cc57e3ae57e578d04f",
+      "verified_evidence_files": 4,
+      "acceptance": "Сохранить и повторно загрузить фактическое окно из trigger checkpoint или endpoint replacement вместе с происхождением модели."
+    },
+    {
+      "story": "4-056",
+      "family": "M3.19",
+      "task": "M3.19.r04",
+      "act": {
+        "path": "specs/evidence/rust-m3-replay-ownership/act.json",
+        "sha256": "c377a1e7d65b09fb65a2bc70de4a946c29895b106f117c11ba849e9e142f6abf"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-replay-ownership/reference.json",
+        "sha256": "c26d424f4ae1f14ef5dfdff3ff9cb1b388465599085b5944660bb946648d9982"
+      },
+      "candidate": "1e94b11d8b6529b334c7b7225e2e781440cfa77a",
+      "binary_sha256": "2cfb501c3724ae3f6e7bcd6ad96d3ff9717a9d16a00883253625dc841a440f0a",
+      "verified_evidence_files": 4,
+      "acceptance": "Replay ownership separate from execution ownership."
+    },
+    {
+      "story": "4-057",
+      "family": "M3.20",
+      "task": "M3.20.r05",
+      "act": {
+        "path": "specs/evidence/rust-m3-crash-owned-work/act.json",
+        "sha256": "193acccd73c4a7db5dcde41efc38d5423f66da532931c2a8d2c98b18c82f7c27"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-crash-owned-work/reference.json",
+        "sha256": "9bea857e8a7d55c6898b6df56228599b55bcfe6d0dcf1c3ff12ec319bdff2e8f"
+      },
+      "candidate": "17cb65e56e82e90646b67e03c3649a2d59fd76dc",
+      "binary_sha256": "c7830fe6e12099ea69a975642c16d1ef2c411dcddf0f8f3efab32c4e337ffcf5",
+      "verified_evidence_files": 10,
+      "acceptance": "Crash during safe tool and job."
+    },
+    {
+      "story": "4-058",
+      "family": "M3.09",
+      "task": "M3.09.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-startup-claims/act.json",
+        "sha256": "34443be66d292ce03f2094c43ae54a4991a722c12923b6c4438335e4109f6003"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-startup-claims/reference.json",
+        "sha256": "f90a9fb8d6e9b3badb0d33a43d68362b81bf0777e29238fd43aec6538f1f56db"
+      },
+      "candidate": "627ce44eea4558127c26732dffe5642e01a28df3",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 1,
+      "acceptance": "Startup обнаруживает claimed top-level Sessions."
+    },
+    {
+      "story": "4-059",
+      "family": "M3.15",
+      "task": "M3.15.r04",
+      "act": {
+        "path": "specs/evidence/rust-m3-compaction-accounting/act.json",
+        "sha256": "5ca1a2a956cd016ffbc7fc44e746515a4d4ab8032f0417e0f5a0357c26c3be28"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-compaction-accounting/reference-scope.md",
+        "sha256": "09bb6cde821831cb992e18e3b02cdea59f28055bb97e59495b0c77e6214b0827"
+      },
+      "candidate": "b2ea05cfdf41d69dab6cf482424a272b5c09e740",
+      "binary_sha256": "a4ba0b0cfc34002e2a37237b4a68d134f22e8f75236d640333c5d0e5dffdf130",
+      "verified_evidence_files": 13,
+      "acceptance": "Проверить владение Core вокруг route.compact, включая поддерживаемое переопределение результата хуком session.compaction."
+    },
+    {
+      "story": "4-060",
+      "family": "M3.17",
+      "task": "M3.17.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-session-move/act.json",
+        "sha256": "1510e928d62e2073f73991e3c49b0ffc0829837d1d6398abab5e3d414412537f"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-session-move/reference.json",
+        "sha256": "82892fb5e3e61d0c6e9fe60881a1fce06bf624586760b16c9ab734c24d777634"
+      },
+      "candidate": "d81549ade7f437523de3d473c87eb4bf242ffcca",
+      "binary_sha256": "9f169470b702fadc3d81cd3bb005b470d6ffdb0ab70621cdcf129206c7eb192d",
+      "verified_evidence_files": 5,
+      "acceptance": "Move control conflict/cancel/result."
+    },
+    {
+      "story": "4-061",
+      "family": "M3.20",
+      "task": "M3.20.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-claim-crash/act.json",
+        "sha256": "199638856ec81269893586aa31c6366da45681101e2d6991a2fc4b8d5e72b1cc"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-claim-crash/reference.json",
+        "sha256": "f2faac63198e8ed198323ee712297f6efa10db8cd8afd9ba90e4a82bbd62300e"
+      },
+      "candidate": "b768eab66dc8b3d652bb159cfb3fb1fb1fc7aa0b",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 5,
+      "acceptance": "Crash around claim acquisition/release."
+    },
+    {
+      "story": "4-062",
+      "family": "M3.20",
+      "task": "M3.20.r04",
+      "act": {
+        "path": "specs/evidence/rust-m3-crash-stream-continuation/act.json",
+        "sha256": "dcb6f34485803b1bc32d47e36484436415a5637d57c0bbdfbff9ee18436bee24"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-crash-stream-continuation/reference.json",
+        "sha256": "cc98c58bf86ee9a835862ec1ab02b8608ab5ea212841609523f82a70390cd086"
+      },
+      "candidate": "97ed057d4c67ca83885681d13e3a69b9a6267590",
+      "binary_sha256": "a36b2c6be668567c78f30a11df25d480cedb7ae5c4fcf9bb6c9fe657cba68c97",
+      "verified_evidence_files": 3,
+      "acceptance": "Crash during provider/stream continuation."
+    },
+    {
+      "story": "4-063",
+      "family": "M3.09",
+      "task": "M3.09.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-recovery-limit/act.json",
+        "sha256": "09143a911abd10c801cf381f5201144ac8622cc68e30b681b586de99e5ab6ca9"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-recovery-limit/reference.json",
+        "sha256": "970c43441049fce9123b6bde7ec22ba0cf5558580427745d6deef3b17c4373b0"
+      },
+      "candidate": "627ce44eea4558127c26732dffe5642e01a28df3",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 1,
+      "acceptance": "Resume сохраняет per-execution attempt limit."
+    },
+    {
+      "story": "4-064",
+      "family": "M3.14",
+      "task": "M3.14.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-compaction-epoch/act.json",
+        "sha256": "963a19a29533358f33c14cd8a10f60707bd49d098763c18203f931a6d573f106"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-compaction-epoch/reference-scope.md",
+        "sha256": "a27f414069b3c070d02ceca8eb15cab817b31ced202bfb3267a8f1a7a3dbb1a1"
+      },
+      "candidate": "34e50c1eb4b48597427907a034cbaf066946d460",
+      "binary_sha256": "06988efa39d7c3d3ed92c265a78a040e2918910ee9321fd047120aec7e036622",
+      "verified_evidence_files": 7,
+      "acceptance": "В переходе epoch учитывать успешную публикацию checkpoint сжатия в Session."
+    },
+    {
+      "story": "4-065",
+      "family": "M3.17",
+      "task": "M3.17.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-compaction-control/act.json",
+        "sha256": "b106d54a03b8ccd7620e326b48107aa186e0bec1ddeef1e5c806af9062bc44b4"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-compaction-control/reference-scope.md",
+        "sha256": "e4a9ef0f5e324a97210965a3856f9ae089e7952c12cea498becb415ccdbba5e4"
+      },
+      "candidate": "d21d5efc8bdfb735b0e0ea51de5cebb7f278e1ba",
+      "binary_sha256": "5fcc5ccedec0ec52db29c5df852878e1d9984f2bc1aa11803ce2f7f0f628b63a",
+      "verified_evidence_files": 6,
+      "acceptance": "Проверять pending, конфликт, отмену и фактический терминальный результат control через службу сжатия; отдельно от одного admission."
+    },
+    {
+      "story": "4-066",
+      "family": "M3.20",
+      "task": "M3.20.r06",
+      "act": {
+        "path": "specs/evidence/rust-m3-crash-reconciliation/act.json",
+        "sha256": "ee830aa80f1390ea86882069b6f2b0fd26a94e3bc88ab9e88d73cb8b05365b7b"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-crash-reconciliation/reference.json",
+        "sha256": "05a76c354c32b9fca5cda0d09b27edbe30397156ad8624a7bad9af3c6921dc59"
+      },
+      "candidate": "97ed057d4c67ca83885681d13e3a69b9a6267590",
+      "binary_sha256": "a36b2c6be668567c78f30a11df25d480cedb7ae5c4fcf9bb6c9fe657cba68c97",
+      "verified_evidence_files": 4,
+      "acceptance": "Crash/restart host and reconcile duplicate effects/attempt limit."
+    },
+    {
+      "story": "4-067",
+      "family": "M3.09",
+      "task": "M3.09.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-exhausted-recovery/act.json",
+        "sha256": "c1c302c6919bf513b120e27b11b378829c8ce3ffe72b70bbd81bfc7c33c37d9c"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-exhausted-recovery/reference.json",
+        "sha256": "fe7a25d8bb8eaae389bbc422ff9d79e103c4c193e465ae37f30fbed926edf1fe"
+      },
+      "candidate": "da3dfd8c4847b60da12565b0182c4de4dd615e10",
+      "binary_sha256": "089a1452d286b56b1073cbc6dad107e351deaabfe6473c4a4a91329f04a051d8",
+      "verified_evidence_files": 2,
+      "acceptance": "Exhausted limit terminalizes; repeat effects explicitly at-least-once."
+    },
+    {
+      "story": "4-068",
+      "family": "M3.17",
+      "task": "M3.17.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-control-order/act.json",
+        "sha256": "3ff9a9728414bef299bc4e39a4e05f38c3695d4f40cde0b06d2323bb3a334fcb"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-control-order/reference-scope.md",
+        "sha256": "a162941b990e9e2b6bd1d4d7f615f974551eb85a50449f53cad2d82f2f1634b9"
+      },
+      "candidate": "703daa00f9bb1f705c80ce6eb9047eb9cf7670d1",
+      "binary_sha256": "0a9b0c2f0bdefe11dc000822907fcdb90cf22c44ec233e59d82910763aa2dd0d",
+      "verified_evidence_files": 2,
+      "acceptance": "Проверять доставку реального compaction control и упорядочение с другими ожидающими элементами."
+    },
+    {
+      "story": "4-069",
+      "family": "M3.16",
+      "task": "M3.16.r01",
+      "act": {
+        "path": "specs/evidence/rust-m3-overflow-recovery/act.json",
+        "sha256": "73ade17e1467b0751fde528defa05f7263d9fb0c06e05a86e56fa51c5c60c971"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-overflow-recovery/reference-scope.md",
+        "sha256": "3ebda21e8574951c6d7fab68a81f2582582929cfe65bad13d857c56db93805eb"
+      },
+      "candidate": "b33561c1c65e6e57310cbcb3ce13b0af37dfec91",
+      "binary_sha256": "0a9b0c2f0bdefe11dc000822907fcdb90cf22c44ec233e59d82910763aa2dd0d",
+      "verified_evidence_files": 6,
+      "acceptance": "На целевом профиле отдельно проверить бюджет логического восстановления и физические запросы укороченной истории при сжатии; установить границы по OpenCode 2.3.2."
+    },
+    {
+      "story": "4-070",
+      "family": "M3.16",
+      "task": "M3.16.r02",
+      "act": {
+        "path": "specs/evidence/rust-m3-compaction-terminal/act.json",
+        "sha256": "11e840b083dee2a2014c8b29a02e1abbbb3888949efadf6643d352ba2eee58f2"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-compaction-terminal/reference-scope.md",
+        "sha256": "1d61a0d2d1890b03ea1832bcbc630d090244f46c3b620f7e02c35253b4cd2820"
+      },
+      "candidate": "6b62e1bb083959b4d1caa9396d17384c4934eb73",
+      "binary_sha256": "1b48e7064af909d68705e729c6b168cc475109017d78dc0ba69c7a012481d3da",
+      "verified_evidence_files": 7,
+      "acceptance": "Различать 413 и переполнение контекста, применять политику повторов Session и подтверждать однократное терминальное завершение при отказе или прерывании."
+    },
+    {
+      "story": "4-071",
+      "family": "M3.16",
+      "task": "M3.16.r03",
+      "act": {
+        "path": "specs/evidence/rust-m3-overflow-durability/act.json",
+        "sha256": "11dca83b8268858f2d82cc4f920748fea591be684c8cc2bdd65d7afd4a30f373"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-overflow-durability/reference-scope.md",
+        "sha256": "b85ca0386bb110ce43789b29617fecabe59c4ec82da31d98eee446a73b988d5c"
+      },
+      "candidate": "a705b698a1d464e09ecef6928259afad423e53e6",
+      "binary_sha256": "a258ea084714292fff1e19f38e02ff67e54239b49bd6ad13f484241b2d9ceba0",
+      "verified_evidence_files": 7,
+      "acceptance": "Подтверждать сохранение контрольной точки и отчётного расхода автоматического сжатия и продолжения после повторного открытия и аварии."
+    }
+  ],
+  "followups": [
+    {
+      "task": "M3.11.location-host",
+      "act": {
+        "path": "specs/evidence/rust-m3-location-host/act.json",
+        "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-location-host/reference.json",
+        "sha256": "d14febffe4d77b0b0a4ab49b66e8b86f67f8fea9485295622c1548f23f7d427c"
+      },
+      "candidate": "0546c6127476809bf1734dd8dae9cf76c7828845",
+      "binary_sha256": "5757ffdfb7b74178aba32bfd421d7ef26e16240c26bbeb7e086a714a389fcde9",
+      "verified_evidence_files": 4
+    },
+    {
+      "task": "M3.07.model-ws-checkpoint",
+      "act": {
+        "path": "specs/evidence/rust-m3-model-ws-checkpoint/act.json",
+        "sha256": "b498b20c3ba665f040426bbc996c183111f18be157f4796c44345e3755830923"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-model-ws-checkpoint/reference.json",
+        "sha256": "fa60b274fd23072cb0f449e6aa5c7f425c65f90682c1dd24efb794fb4bf731e1"
+      },
+      "candidate": "5153c90b6f46e35fd5fb6bee840e18a9d51b3e4c",
+      "binary_sha256": "906305754570043f98a74115fa7519a21245613f8706d13c060b72b668122fe0",
+      "verified_evidence_files": 5
+    },
+    {
+      "task": "M3.04.control-admission",
+      "act": {
+        "path": "specs/evidence/rust-m3-control-admission/act.json",
+        "sha256": "5b63d004f727f55cf489f8cc5004f20b6094e2df0ee8856c908b8f5033fcbdfa"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-control-admission/reference.json",
+        "sha256": "dc1e025c1f76b12e6e689b7636686a22dff6b69e8f46e98a511a8add6e8e26a2"
+      },
+      "candidate": "3de1c78562d76051cd8f75bb453a19a3c4eea70e",
+      "binary_sha256": "d62a930a626e71a0cc23f53184ca021cdd9bd7aa4e9fcb9fb4284987a06f83e7",
+      "verified_evidence_files": 4
+    },
+    {
+      "task": "M3.07.post-text-context",
+      "act": {
+        "path": "specs/evidence/rust-m3-post-text-context/act.json",
+        "sha256": "468e11357fcbb3635e28b1e87cafdb1a9af5f7d731500e6e158f0101ea8856ea"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m3-post-text-context/reference.json",
+        "sha256": "3a4716ac848e94cd0c5a15804aab935fe93e6c1b323c14db07f57696e36d94f3"
+      },
+      "candidate": "b2cb3e0420dbc66384456f94432b6302606dc810",
+      "binary_sha256": "7bf6f782e1da572cf91bdcae62ca9e2a17f1048549e203138a9560ac819713e4",
+      "verified_evidence_files": 3
+    }
+  ],
+  "parity": [
+    {
+      "id": "post-text-no-tool-retry",
+      "found_in": "4-041",
+      "status": "resolved",
+      "verify_before": "4-072",
+      "scope": "При incomplete stream с частичным текстом без tool Original 2.3.2 повторяет исходный prompt. Текущий совместимый native-профиль добавляет Synthetic continuation. Счётчики и раздельные Assistant spans проверяются отдельно.",
+      "evidence": "specs/evidence/rust-m3-incomplete-counters/reference.json",
+      "followup": "M3.07.post-text-context",
+      "qualification": "specs/evidence/rust-m3-post-text-context/act.json",
+      "resolved_scope": "HTTP logical V2: повтор использует исходный model context. Ошибочный частичный Assistant остаётся в истории; native/physical, tool и crash профили сохраняют свою семантику."
+    }
+  ],
+  "verified": {
+    "cases": 71,
+    "followups": 4,
+    "distinct_candidate_commits": 64,
+    "scoped_evidence_references": 349
+  }
+}
