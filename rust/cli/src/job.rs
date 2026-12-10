@@ -952,7 +952,8 @@ fn admit_notice(
         if !capacity {
             return Err(JobError::Storage);
         }
-        let seq: u64 = db.query_row("SELECT COALESCE(MAX(seq),0)+1 FROM (SELECT seq FROM admission_events WHERE session=?1 UNION ALL SELECT seq FROM inbox_events WHERE session=?1)", [session], |row| row.get(0)).map_err(|_| JobError::Storage)?;
+        let seq = crate::session_storage::projection::sequence(db, session, 0)
+            .map_err(|_| JobError::Storage)?;
         let directory: String = db
             .query_row("SELECT directory FROM identity LIMIT 1", [], |row| {
                 row.get(0)

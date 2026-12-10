@@ -12,7 +12,7 @@ pub(crate) fn initialize(db: &Connection) -> Result<()> {
 
 pub(crate) fn sequence(db: &Connection, session: &str, minimum: u64) -> Result<u64> {
     db.query_row(
-        "SELECT COALESCE(MAX(seq),0)+1 FROM (SELECT seq FROM admission_events WHERE session=?1 UNION ALL SELECT seq FROM inbox_events WHERE session=?1)",
+        "SELECT COALESCE(MAX(seq),0)+1 FROM (SELECT MAX(seq) AS seq FROM admission_events WHERE session=?1 UNION ALL SELECT MAX(seq) AS seq FROM inbox_events WHERE session=?1)",
         [session], |row| row.get::<_, u64>(0),
     ).map(|seq| seq.max(minimum)).map_err(|_| "STORAGE_FAILED")
 }
