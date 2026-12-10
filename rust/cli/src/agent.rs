@@ -1649,6 +1649,44 @@ struct PartialStream {
     eof: bool,
 }
 
+// Framing owns byte cursors; provider interpretation consumes complete UTF-8 lines.
+#[derive(Default)]
+struct ProviderLines {
+    buffer: Vec<u8>,
+    consumed: usize,
+    search: usize,
+}
+impl ProviderLines {
+    fn push(&mut self, chunk: &[u8]) {
+        if self.consumed >= 65536 || self.consumed >= self.buffer.len() / 2 {
+            self.buffer.drain(..self.consumed);
+            self.search -= self.consumed;
+            self.consumed = 0;
+        }
+        self.buffer.extend_from_slice(chunk);
+    }
+    fn next(&mut self) -> Result<Option<(&str, usize)>> {
+        let Some(offset) = self.buffer[self.search..]
+            .iter()
+            .position(|byte| *byte == b'\n')
+        else {
+            self.search = self.buffer.len();
+            return Ok(None);
+        };
+        let end = self.search + offset;
+        let raw = &self.buffer[self.consumed..=end];
+        self.consumed = end + 1;
+        self.search = self.consumed;
+        let line = std::str::from_utf8(&raw[..raw.len() - 1])
+            .map_err(|_| "PROVIDER_PROTOCOL")?
+            .trim_end_matches('\r');
+        Ok(Some((line, raw.len())))
+    }
+    fn pending(&self) -> usize {
+        self.buffer.len() - self.consumed
+    }
+}
+
 async fn provider(
     request: reqwest::RequestBuilder,
     s: &str,
@@ -1704,7 +1742,8 @@ async fn provider(
         failure.status = Some(status);
         return Err(failure);
     }
-    let mut buffer = Vec::new();
+    let mut lines = ProviderLines::default();
+    let mut data_bytes = 0;
     let mut total = 0;
     let mut content = String::new();
     let mut calls = Vec::<Value>::new();
@@ -1726,21 +1765,19 @@ async fn provider(
         if total > 1048576 {
             return Err(Failure::terminal("LIMIT_EXCEEDED"));
         }
-        buffer.extend_from_slice(&chunk);
-        while let Some(end) = buffer.iter().position(|b| *b == b'\n') {
-            let raw = buffer.drain(..=end).collect::<Vec<_>>();
-            let line = std::str::from_utf8(&raw[..raw.len() - 1])
-                .map_err(|_| "PROVIDER_PROTOCOL")?
-                .trim_end_matches('\r');
-            event_bytes += raw.len();
+        lines.push(&chunk);
+        while let Some((line, line_bytes)) = lines.next()? {
+            event_bytes += line_bytes;
             if event_bytes > 65536 {
                 return Err(Failure::terminal("LIMIT_EXCEEDED"));
             }
             if !line.is_empty() {
                 if let Some(v) = line.strip_prefix("data:") {
-                    data.push(v.strip_prefix(' ').unwrap_or(v).into());
+                    let value = v.strip_prefix(' ').unwrap_or(v);
+                    data_bytes += value.len();
+                    data.push(value.into());
                 }
-                if data.iter().map(String::len).sum::<usize>() > 65536 {
+                if data_bytes > 65536 {
                     return Err(Failure::terminal("LIMIT_EXCEEDED"));
                 }
                 continue;
@@ -1751,6 +1788,7 @@ async fn provider(
             }
             let event = data.join("\n");
             data.clear();
+            data_bytes = 0;
             if event == "[DONE]" {
                 if finish.is_none() || done {
                     return Err(Failure::terminal("PROVIDER_PROTOCOL"));
@@ -1948,7 +1986,7 @@ async fn provider(
                 finish = Some(reason.to_owned());
             }
         }
-        if buffer.len() > 65536 {
+        if lines.pending() > 65536 {
             return Err(Failure::terminal("LIMIT_EXCEEDED"));
         }
     }
@@ -1964,7 +2002,7 @@ async fn provider(
         ));
     }
     if !done
-        || !buffer.is_empty()
+        || lines.pending() != 0
         || !data.is_empty()
         || finish.as_deref()
             != Some(if calls.is_empty() {

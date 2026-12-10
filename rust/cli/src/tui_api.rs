@@ -547,11 +547,11 @@ fn preserved_time(value: &Value) -> Option<Value> {
 
 // Completed assistants follow native order. Started spans belong only to the
 // public projection and remain anchored to their preceding projected message.
-fn reconcile_history(
+fn reconcile_history<'a>(
     native: &Value,
-    projected: &[Value],
-    admissions: &[Value],
-    authoritative: &[Value],
+    projected: &'a [Value],
+    admissions: &'a [Value],
+    authoritative: &'a [Value],
     session: &Value,
     notices: &Value,
 ) -> Result<Vec<Value>, ()> {
@@ -590,6 +590,18 @@ fn reconcile_history(
             return Err(());
         }
     }
+    let index = |values: &'a [Value]| {
+        let mut result = std::collections::HashMap::new();
+        for value in values {
+            if let Some(id) = value["id"].as_str() {
+                result.entry(id).or_insert(value);
+            }
+        }
+        result
+    };
+    let projected_by_id = index(projected);
+    let admissions_by_id = index(admissions);
+    let authoritative_by_id = index(authoritative);
     let mut assistant = 0;
     let mut ids = std::collections::HashSet::new();
     let mut result = Vec::with_capacity(messages.len());
@@ -618,10 +630,10 @@ fn reconcile_history(
                     .filter(|id| !id.is_empty())
                     .ok_or(())?;
                 let text = message["content"].as_str().ok_or(())?;
-                let existing = projected.iter().find(|value| value["id"] == id);
-                let current = authoritative.iter().find(|value| value["id"] == id);
+                let existing = projected_by_id.get(id).copied();
+                let current = authoritative_by_id.get(id).copied();
                 let admission =
-                    current.or_else(|| admissions.iter().find(|value| value["id"] == id));
+                    current.or_else(|| admissions_by_id.get(id).copied());
                 let kind = if current.is_some_and(|value| {
                     value["type"] == "synthetic" && value["_user"]["type"] == "synthetic"
                 }) {
@@ -1376,32 +1388,54 @@ async fn session_route(
                 Err(()) => return failure(503, "History unavailable"),
             };
             let mut authoritative = Vec::new();
-            for message in native["messages"]
+            let ids = native["messages"]
                 .as_array()
                 .into_iter()
                 .flatten()
                 .filter(|message| message["role"] == "user")
-            {
-                let Some(id) = message["itemID"].as_str() else {
-                    continue;
-                };
-                match rpc(
+                .filter_map(|message| message["itemID"].as_str())
+                .collect::<Vec<_>>();
+            let mut position = 0;
+            while position < ids.len() {
+                let end = (position + 128).min(ids.len());
+                let page = match rpc(
                     state,
-                    json!({"op":"session.admission.get","sessionID":sid,
-                    "itemID":id,"history":true}),
+                    json!({"op":"session.admission.page",
+                    "sessionID":sid,"itemIDs":&ids[position..end]}),
                 )
                 .await
                 {
-                    Ok(event) if !event.is_null() => {
-                        let mut admission = admission_value(&event);
-                        if let Some(user) = event.get("_delivered_user") {
-                            admission["time"] = user["time"].clone();
-                            admission["_user"] = user.clone();
-                        }
-                        authoritative.push(admission);
-                    }
-                    Ok(_) => {}
+                    Ok(page) => page,
                     Err(status) => return failure(status, "History unavailable"),
+                };
+                let count = page["next"].as_u64().unwrap_or(0) as usize;
+                let events = if count == 0 {
+                    match rpc(
+                        state,
+                        json!({"op":"session.admission.get","sessionID":sid,
+                        "itemID":ids[position],"history":true}),
+                    )
+                    .await
+                    {
+                        Ok(event) => vec![event],
+                        Err(status) => return failure(status, "History unavailable"),
+                    }
+                } else {
+                    match page["items"].as_array() {
+                        Some(items) if items.len() == count && count <= end - position => {
+                            items.clone()
+                        }
+                        _ => return failure(503, "History unavailable"),
+                    }
+                };
+                position += events.len();
+                for event in events.into_iter().filter(|event| !event.is_null()) {
+                    let mut admission = admission_value(&event);
+                    if let Some(user) = event.get("_delivered_user") {
+                        admission["time"] = user["time"].clone();
+                        admission["_user"] = user.clone();
+                    }
+                    authoritative.push(admission);
                 }
             }
             let notices = match rpc(

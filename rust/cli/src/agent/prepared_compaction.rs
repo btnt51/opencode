@@ -705,21 +705,20 @@ fn shrink_transcript(
         }
         groups.last_mut()?.push(message);
     }
-    let exchanges = groups
+    let render = |group: &[&Value], level| {
+        group
+            .iter()
+            .map(|message| flatten_message(message, level))
+            .filter(|text| !text.is_empty())
+            .collect::<Vec<_>>()
+            .join("\n")
+    };
+    let mut exchanges = groups
         .into_iter()
-        .map(|group| {
-            (0..5)
-                .map(|level| {
-                    group
-                        .iter()
-                        .map(|message| flatten_message(message, level))
-                        .filter(|text| !text.is_empty())
-                        .collect::<Vec<_>>()
-                        .join("\n")
-                })
-                .collect::<Vec<_>>()
+        .filter_map(|group| {
+            let text = render(&group, 0);
+            (!text.is_empty()).then_some((group, text))
         })
-        .filter(|renders| !renders[0].is_empty())
         .collect::<Vec<_>>();
     if exchanges.is_empty() {
         return None;
@@ -744,35 +743,31 @@ fn shrink_transcript(
             estimate_text(text) + 1
         }
     };
-    let mut levels = vec![0; exchanges.len()];
-    let mut total = exchanges
-        .iter()
-        .map(|renders| size(&renders[0]))
-        .sum::<usize>();
+    let mut total = exchanges.iter().map(|(_, text)| size(text)).sum::<usize>();
+    let last = exchanges.len() - 1;
     for level in 1..5 {
-        for (index, renders) in exchanges.iter().enumerate() {
+        if total <= room {
+            break;
+        }
+        for (index, (group, text)) in exchanges.iter_mut().enumerate() {
             if total <= room {
                 break;
             }
-            if index == exchanges.len() - 1 && renders[level].is_empty() {
+            let rendered = render(group, level);
+            if index == last && rendered.is_empty() {
                 continue;
             }
-            total = total - size(&renders[levels[index]]) + size(&renders[level]);
-            levels[index] = level;
+            total = total - size(text) + size(&rendered);
+            *text = rendered;
         }
     }
     if total > room {
         return None;
     }
-    let omitted = levels
-        .iter()
-        .enumerate()
-        .filter(|(index, level)| exchanges[*index][**level].is_empty())
-        .count();
+    let omitted = exchanges.iter().filter(|(_, text)| text.is_empty()).count();
     let text = exchanges
         .iter()
-        .zip(levels)
-        .map(|(renders, level)| renders[level].as_str())
+        .map(|(_, text)| text.as_str())
         .filter(|text| !text.is_empty())
         .collect::<Vec<_>>()
         .join("\n\n");

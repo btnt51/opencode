@@ -1036,36 +1036,23 @@ impl Engine {
         self.coordinator.wake(s, scope).await;
         self.adapter.persist(s)
     }
-    fn instruction_command(&self, request: &Json) -> Option<Result<Json>> {
-        let op = request.get("op").and_then(Json::text)?;
-        if ![
-            "session.instructions.entry.list",
-            "session.instructions.entry.put",
-            "session.instructions.entry.remove",
-            "session.history",
-        ]
-        .contains(&op.as_str())
-        {
-            return None;
+    fn instruction_command(&self, request: &Json, op: &str) -> Result<Json> {
+        let session = request
+            .get("sessionID")
+            .and_then(Json::text)
+            .ok_or("INVALID_REQUEST")?;
+        if !identifier(&json!(session)) {
+            return Err("INVALID_REQUEST");
         }
-        Some((|| {
-            let session = request
-                .get("sessionID")
-                .and_then(Json::text)
-                .ok_or("INVALID_REQUEST")?;
-            if !identifier(&json!(session)) {
-                return Err("INVALID_REQUEST");
-            }
-            let db = self.adapter.db.lock().unwrap();
-            if op == "session.history" {
-                return public_history(&db, &session);
-            }
-            history(&db, &session)?;
-            if self.adapter.c.instructions.is_none() {
-                return Err("INVALID_REQUEST");
-            }
-            instructions::command(&db, &session, &op, request)
-        })())
+        let db = self.adapter.db.lock().unwrap();
+        if op == "session.history" {
+            return public_history(&db, &session);
+        }
+        history(&db, &session)?;
+        if self.adapter.c.instructions.is_none() {
+            return Err("INVALID_REQUEST");
+        }
+        instructions::command(&db, &session, op, request)
     }
     async fn command(
         &mut self,
@@ -1276,6 +1263,49 @@ impl Engine {
                 fragment,
             )
             .map(Some);
+        }
+        // A private page is bounded by the serialized reply, including its envelope.
+        if op == "session.admission.page" {
+            if !adapter {
+                return Err("INVALID_REQUEST");
+            }
+            let db = self.adapter.db.lock().unwrap();
+            let exists: bool = db
+                .query_row(
+                    "SELECT EXISTS(SELECT 1 FROM sessions WHERE id=?)",
+                    [s],
+                    |row| row.get(0),
+                )
+                .map_err(|_| "STORAGE_FAILED")?;
+            if !exists {
+                return Err("NOT_FOUND");
+            }
+            let ids = r["itemIDs"].as_array().ok_or("INVALID_REQUEST")?;
+            if ids.is_empty() || ids.len() > 128 || ids.iter().any(|id| !identifier(id)) {
+                return Err("INVALID_REQUEST");
+            }
+            let mut items = Vec::new();
+            let mut bytes = serde_json::to_vec(&json!({"id":id,"ok":true,
+                "result":{"items":[],"next":0}}))
+            .map_err(|_| "STORAGE_FAILED")?
+            .len();
+            for item in ids {
+                let value = stored_admission(&db, s, item.as_str().unwrap(), false)?;
+                let size = serde_json::to_vec(&value)
+                    .map_err(|_| "STORAGE_FAILED")?
+                    .len();
+                let count = items.len() + 1;
+                let digits = count.to_string().len();
+                let previous_digits = items.len().to_string().len();
+                let added = size + usize::from(!items.is_empty()) + digits - previous_digits;
+                if bytes + added > 2_097_152 {
+                    break;
+                }
+                bytes += added;
+                items.push(value);
+            }
+            // An empty page directs the adapter to the pre-existing scalar envelope.
+            return Ok(Some(json!({"next":items.len(),"items":items})));
         }
         // Adapter-only bounded recovery read; not forwarded by the HTTP router.
         if op == "session.admission.get" {
@@ -2137,7 +2167,7 @@ pub(super) async fn run_ready(
             };
             let public_id = request.get("id").cloned().unwrap_or(Json::Null);
             let correlation = envelope.get("correlationID").cloned().unwrap_or(Json::Null);
-            let ni_command = request.get("op").and_then(Json::text).is_some_and(|op| {
+            let ni_command = request.get("op").and_then(Json::text).filter(|op| {
                 [
                     "session.instructions.entry.list",
                     "session.instructions.entry.put",
@@ -2146,7 +2176,7 @@ pub(super) async fn run_ready(
                 ]
                 .contains(&op.as_str())
             });
-            if ni_command
+            if ni_command.is_some()
                 && (!public_id.identifier() || transport && correlation.integer().is_none())
             {
                 reply_json(
@@ -2155,7 +2185,8 @@ pub(super) async fn run_ready(
                 );
                 continue;
             }
-            if let Some(result) = engine.instruction_command(request) {
+            if let Some(op) = ni_command {
+                let result = engine.instruction_command(request, &op);
                 let id = if transport { correlation } else { public_id };
                 let failed = result == Err("STORAGE_FAILED");
                 reply_json(id, result);
