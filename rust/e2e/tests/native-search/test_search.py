@@ -388,10 +388,10 @@ class NativeSearchPublicTests(unittest.TestCase):
             except BaseException as error:
                 capture_errors.append({"stage": "save manifest", "type": type(error).__name__, "message": str(error)})
 
-    def _launch(self, policy="search"):
+    def _launch(self, policy="search", search_binary=None):
         db = self.artifacts / f"native-search-{policy}-{len(self.agents)}.sqlite"
         db.unlink(missing_ok=True)
-        command = [self.bin, "agent", "--db", str(db), "--directory", str(self.root), "--base-url", f"http://127.0.0.1:{self.provider.server_port}/v1", "--model", "fixture", "--bun", self.bun, "--host", self.host, "--step-accounting", "logical", "--restart-recovery", "managed", "--tool-policy", policy, "--search-binary", self.rg, "--max-steps", "4", "--timeout-ms", "5000"]
+        command = [self.bin, "agent", "--db", str(db), "--directory", str(self.root), "--base-url", f"http://127.0.0.1:{self.provider.server_port}/v1", "--model", "fixture", "--bun", self.bun, "--host", self.host, "--step-accounting", "logical", "--restart-recovery", "managed", "--tool-policy", policy, "--search-binary", search_binary or self.rg, "--max-steps", "4", "--timeout-ms", "5000"]
         agent = _Agent(command, self.artifacts, policy)
         self.agents.append(agent)
         record = {"policy": policy, "command": command, "stdout": str(agent.output), "stderr": str(agent.error_output), "launch": "pending"}
@@ -458,9 +458,9 @@ class NativeSearchPublicTests(unittest.TestCase):
             raise AssertionError(f"cleanup had failures: {failures}")
 
     def _case(self, agent, case_id, tool, arguments, expectation=None):
-        entry = next(item for item in self.manifest["cases"] if item["caseID"] == case_id)
+        entry = next(item for item in [*self.manifest["cases"], *self.manifest.get("targetedCases", [])] if item["caseID"] == case_id)
         started_at = time.time()
-        entry.update({"tool": tool, "arguments": arguments, "expected": _expected(case_id), "observed": {"events": [], "history": None, "providerWindows": [], "timings": {}, "cleanup": None}})
+        entry.update({"tool": tool, "arguments": arguments, "expected": expectation or _expected(case_id), "observed": {"events": [], "history": None, "providerWindows": [], "timings": {}, "cleanup": None}})
         self._save_manifest()
         deadline = time.monotonic() + 40
         session = "search-" + case_id.replace("_", "-")
@@ -603,6 +603,45 @@ class NativeSearchPublicTests(unittest.TestCase):
             self.assertTrue(any(m.get("role") == "user" and "NEXT" in str(m.get("content")) for m in recovery_observed["providerWindows"][0]))
         self.assertEqual(len(self.manifest["cases"]), 19)
         self.assertEqual(_snapshot(self.fixture), self.fixture_before)
+
+    def test_grep_split_output_preserves_crlf_empty_and_unterminated_records(self):
+        target = self.root / "split-records.txt"
+        target.write_bytes(b"preamble\r\n\r\nneedle-crlf\r\nskip\nneedle-final")
+        self.addCleanup(target.unlink, missing_ok=True)
+        wrapper = self.artifacts / "split-rg"
+        wrapper.write_text(
+            "#!/usr/bin/env python3\n"
+            "import json, subprocess, sys, time\n"
+            f"result = subprocess.run([{self.rg!r}, *sys.argv[1:]], capture_output=True, check=False)\n"
+            "records = [record for record in result.stdout.split(b'\\n') if record]\n"
+            "matches = [index for index, record in enumerate(records) if json.loads(record).get('type') == 'match']\n"
+            "if not matches:\n"
+            "    raise SystemExit(91)\n"
+            "first = matches[0]\n"
+            "last = matches[-1]\n"
+            "for index, record in enumerate(records[:last + 1]):\n"
+            "    if index == first:\n"
+            "        split = max(1, len(record) // 2)\n"
+            "        sys.stdout.buffer.write(record[:split])\n"
+            "        sys.stdout.buffer.flush()\n"
+            "        time.sleep(0.02)\n"
+            "        sys.stdout.buffer.write(record[split:] + b'\\r\\n')\n"
+            "        sys.stdout.buffer.flush()\n"
+            "        sys.stdout.buffer.write(b'\\r\\n')\n"
+            "        sys.stdout.buffer.flush()\n"
+            "    else:\n"
+            "        ending = b'' if index == last else b'\\n'\n"
+            "        sys.stdout.buffer.write(record + ending)\n"
+            "        sys.stdout.buffer.flush()\n"
+            "sys.stderr.buffer.write(result.stderr)\n"
+            "raise SystemExit(result.returncode)\n",
+            encoding="utf-8",
+        )
+        wrapper.chmod(0o755)
+        agent = self._launch(search_binary=str(wrapper))
+        expected = {"rows": [_grep_row("split-records.txt", 3, 12, "needle-crlf\r\n", "needle"), _grep_row("split-records.txt", 5, 30, "needle-final", "needle")], "metadata": {"matches": 2, "truncated": False}}
+        self.manifest.setdefault("targetedCases", []).append({"caseID": "grep_split_crlf", "expected": expected, "observed": {}})
+        self._case(agent, "grep_split_crlf", "grep", {"pattern": "needle", "path": "split-records.txt", "literal": True}, expectation=expected)
 
     def test_none_policy_guards(self):
         agent = self._launch("none")

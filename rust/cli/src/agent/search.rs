@@ -176,28 +176,29 @@ pub(super) async fn execute(
     let mut timed_out = false;
     let mut interrupted = false;
     let mut parse_failed = false;
+    let mut consumed = 0;
+    let mut scanned = 0;
     loop {
         stdout.drain(None);
         stderr.drain(Some(8192));
         while rows.len() <= limit {
-            let Some(end) = stdout
-                .bytes
+            let end = stdout.bytes[scanned..]
                 .iter()
                 .position(|byte| *byte == b'\n')
-                .or_else(|| {
-                    stdout
-                        .closed
-                        .then_some(stdout.bytes.len())
-                        .filter(|length| *length != 0)
-                })
-            else {
-                break;
+                .map(|offset| scanned + offset);
+            let end = match end {
+                Some(end) => end + 1,
+                None => {
+                    scanned = stdout.bytes.len();
+                    if !stdout.closed || consumed == stdout.bytes.len() {
+                        break;
+                    }
+                    stdout.bytes.len()
+                }
             };
-            let line = stdout
-                .bytes
-                .drain(..end + usize::from(end < stdout.bytes.len()))
-                .collect::<Vec<_>>();
-            let line = String::from_utf8_lossy(&line);
+            let line = String::from_utf8_lossy(&stdout.bytes[consumed..end]);
+            consumed = end;
+            scanned = end;
             if line.trim_end_matches(['\n', '\r']).is_empty() {
                 continue;
             }
@@ -212,6 +213,11 @@ pub(super) async fn execute(
             if rows.len() > limit {
                 break;
             }
+        }
+        if consumed != 0 {
+            stdout.bytes.drain(..consumed);
+            scanned -= consumed;
+            consumed = 0;
         }
         if status.is_none() {
             match child.try_wait() {

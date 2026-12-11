@@ -23,10 +23,30 @@ pub(crate) fn page(
     if !exists {
         return Err("NOT_FOUND");
     }
-    let watermark = db.query_row(
-        "SELECT MAX(seq) FROM (SELECT seq FROM admission_events WHERE session=?1 AND (?2 IS NULL OR seq<=?2) UNION ALL SELECT seq FROM inbox_events WHERE session=?1 AND kind!='session.usage.recorded' AND (?2 IS NULL OR seq<=?2))",
-        params![session,through], |row| row.get::<_,Option<u64>>(0),
-    ).map_err(|_| "STORAGE_FAILED")?;
+    let watermark = match through {
+        Some(through) => db.query_row(
+            "SELECT MAX(seq) FROM (
+                SELECT MAX(seq) AS seq FROM admission_events
+                WHERE session=?1 AND seq<=?2
+                UNION ALL
+                SELECT MAX(seq) AS seq FROM inbox_events
+                WHERE session=?1 AND kind!='session.usage.recorded' AND seq<=?2
+            )",
+            params![session, through],
+            |row| row.get::<_, Option<u64>>(0),
+        ),
+        None => db.query_row(
+            "SELECT MAX(seq) FROM (
+                SELECT MAX(seq) AS seq FROM admission_events WHERE session=?1
+                UNION ALL
+                SELECT MAX(seq) AS seq FROM inbox_events
+                WHERE session=?1 AND kind!='session.usage.recorded'
+            )",
+            [session],
+            |row| row.get::<_, Option<u64>>(0),
+        ),
+    }
+    .map_err(|_| "STORAGE_FAILED")?;
     if let Some((seq, offset)) = fragment {
         if after.is_some_and(|after| seq <= after) || watermark.is_none_or(|through| seq > through)
         {

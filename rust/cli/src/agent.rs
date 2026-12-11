@@ -802,12 +802,18 @@ fn initial_batch(items: &[Value]) -> Vec<Value> {
 }
 
 fn preflight_batch(db: &Connection, session: &str, batch: &[Value]) -> Result<()> {
-    let mut messages = raw_messages(db, session)?;
+    let messages = raw_messages(db, session)?;
+    if batch.is_empty() {
+        return Ok(());
+    }
+    let mut count = messages.len();
+    let mut bytes = Json::Array(messages).compact().len();
     for item in batch {
         let mut message = Json::from_value(&projection::message(db, session, item)?);
-        message.set("seq", Json::Number((messages.len() + 1) as f64));
-        messages.push(message);
-        if Json::Array(messages.clone()).compact().len() > 512 * 1024 {
+        message.set("seq", Json::Number((count + 1) as f64));
+        bytes += message.compact().len() + usize::from(count != 0);
+        count += 1;
+        if bytes > 512 * 1024 {
             return Err("LIMIT_EXCEEDED");
         }
     }
