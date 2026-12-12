@@ -22686,7 +22686,111 @@
           ]
         }
       ]
+    },
+    "M4.01.r04": {
+      "budget_id": "M4.01.r04",
+      "aliases": [
+        "5-004"
+      ],
+      "limit": 14,
+      "attempts_used": 6,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "The same three historical M4.01.a cycles covered the four paging/bounds cases. Later directory, missing and encoding qualifications have separate budgets.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "outcome": "Native corpus stopped at READY; failed run preserved.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-read-v102-r1/exit.json",
+              "sha256": "c30107ff74d5e2c979fe202464fe1713e798ecaa7f63e73040181f895ff2317f"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "reason": "review_required_changes",
+          "outcome": "Legacy shared read corpus completed, but the cycle required corrections to read-argument parity and partial launch cleanup.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-read-v102-r2/review-result.json",
+              "sha256": "5441b34f15c9c5b712196f69230024ec46712ccf41d191f4f469d2a9b3363b4d"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "outcome": "Legacy M4.01.a accepted by independent review; four paging/bounds cases matched the earlier registered Original.",
+          "evidence": [
+            {
+              "path": "specs/rust-native-read-qualification.json",
+              "sha256": "ffaf72ab5f5926381ef5db2e20cf81d29da87e14be0527f7bd5a7ded6c63e0b0"
+            },
+            {
+              "path": "rust/target/qualification/native-read-v103-r3/review-result.json",
+              "sha256": "7035bcc44008c32f351485f91f4c9e8ae87cbf9445443b05c774b82678d32d49"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T09:46:36.218907+00:00",
+          "scope": "Qualify four visible line, byte and clipping bounds cases on pinned Original 2.3.2 and Rust.",
+          "ended_at": "2026-12-12T09:52:18.045625+00:00",
+          "reason": "review_required_changes",
+          "check_result": "PASS",
+          "outcome": "All four observed pages and model contents matched by direct evidence comparison; fixtures unchanged. Independent review identified missing exact Original/lifecycle assertions and incomplete failure handling in the tests. No production defect.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-read-bounds/attempt-04.json",
+              "sha256": "85ed74e665c5c91d6cbbee18c8b0cd45061a40f10291779142ae8f76b7bb023d"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T09:52:18.045625+00:00",
+          "scope": "Fill exact Original/Native PAGE-LIFE assertions and partial evidence/cleanup guarantees. Rerun affected checks and independent review.",
+          "ended_at": "2026-12-12T09:57:15.234845+00:00",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "outcome": "Original with exact assertions passed. Native public traces include the correct call ID on the second request in all four cases, but a new test assertion incorrectly expected it on the first request. Independent review additionally requested preserving the primary exception object during cleanup.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-read-bounds/attempt-05.json",
+              "sha256": "d38044ae46cf847d31bee08d4768f03f324d3ff0e6d290436433a9e1db7e9060"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "accepted",
+          "started_at": "2026-12-12T09:57:15.234845+00:00",
+          "scope": "Assert tool-call linkage on the continuation request only, and preserve the original exception object across cleanup. Rerun affected checks and independent review.",
+          "ended_at": "2026-12-12T09:59:53.002073+00:00",
+          "check_result": "PASS",
+          "outcome": "Four visible paging bounds cases matched the pinned Original under Linux ARM64: 2000-line limit and continuation, 51169 bytes under the 50 KiB page cap, and 2000-character clipping. Fixtures and cleanup verified; canonical 35/35, Original directory regression 3/3, and independent review CLEAR.",
+          "commit": "96f6763128f9f921012aebe6e7f2e1a83fa37061",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-read-bounds/attempt-06.json",
+              "sha256": "e78da43db221ababa80aab7fde08152ddddc60b7dbf9e300d8ffe02db72324bf"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T09:44:21.918803+00:00"
+  "updated_at": "2026-12-12T09:59:53.002073+00:00"
 }

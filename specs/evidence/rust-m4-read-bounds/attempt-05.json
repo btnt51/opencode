@@ -1,0 +1,193 @@
+{
+  "story": "5-004",
+  "legacy": "M4.01.r04",
+  "attempt": 5,
+  "accepted": false,
+  "platform": "Linux ARM64",
+  "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "rust_source": "104b96996da9c0e5a73c2b0bb17f1e0212f8e665",
+  "fixture_unchanged": true,
+  "checks": {
+    "original_public": {
+      "exit": 0,
+      "raw_sha256": "7c4021456c63cb1cdc9e2d03a75f2c184a21210ebc708a4b57e147d84a93e0a3"
+    },
+    "rust_public": {
+      "exit": 1,
+      "seconds": 44.841,
+      "raw_sha256": "622c27e8ae90c47bfaab9c4a7c70267f98b68a20307709a93fd59e8d8a4743cf",
+      "failure": "Test expected the provider-issued assistant call ID before the provider returned it."
+    },
+    "canonical": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35
+    },
+    "staged_diff_check": {
+      "exit": 0
+    }
+  },
+  "cleanup": {
+    "original": {
+      "agent_exit": 143,
+      "method": "owned process group SIGTERM",
+      "elapsed_ms": 522,
+      "provider_closed": true
+    },
+    "rust": {
+      "PAGE01": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 369,
+        "forced": false,
+        "reader_stopped": true
+      },
+      "PAGE02": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 315,
+        "forced": false,
+        "reader_stopped": true
+      },
+      "PAGE03": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 366,
+        "forced": false,
+        "reader_stopped": true
+      },
+      "PAGE04": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 419,
+        "forced": false,
+        "reader_stopped": true
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "PAGE01",
+      "arguments": {
+        "path": "cases/lines.txt",
+        "offset": 1,
+        "limit": 3000
+      },
+      "model_content_sha256": "2cf6cf34adf1b728b14ee083fab28de0aa07c1274e25fd31ae5259ba33299811",
+      "bytes": 11999,
+      "lines": 2000,
+      "output": {
+        "type": "text-page",
+        "mime": "text/plain",
+        "offset": 1,
+        "truncated": true,
+        "next": 2001
+      },
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "assistant_call_id_in_provider_requests": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "PAGE02",
+      "arguments": {
+        "path": "cases/lines.txt",
+        "offset": 2001,
+        "limit": 3000
+      },
+      "model_content_sha256": "4c0937b5171c00405e0c61471905b653d412306e61fb06f0ab32e62eee5b2280",
+      "bytes": 1199,
+      "lines": 200,
+      "output": {
+        "type": "text-page",
+        "mime": "text/plain",
+        "offset": 2001,
+        "truncated": false
+      },
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "assistant_call_id_in_provider_requests": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "PAGE03",
+      "arguments": {
+        "path": "cases/wide.txt",
+        "offset": 1,
+        "limit": 2000
+      },
+      "model_content_sha256": "e335c289d985ffd001e4a1b10ac0e9b820274d639f8fbabaec43cc0a5d312dc6",
+      "bytes": 51169,
+      "lines": 170,
+      "output": {
+        "type": "text-page",
+        "mime": "text/plain",
+        "offset": 1,
+        "truncated": true,
+        "next": 171
+      },
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "assistant_call_id_in_provider_requests": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "PAGE04",
+      "arguments": {
+        "path": "cases/long.txt",
+        "offset": 1,
+        "limit": 10
+      },
+      "model_content_sha256": "2ef56d652c1c3ea90cf840dd49a818dbb56bd3cc75d14db75f25ff64167fd66e",
+      "bytes": 2034,
+      "lines": 1,
+      "output": {
+        "type": "text-page",
+        "mime": "text/plain",
+        "offset": 1,
+        "truncated": false
+      },
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "assistant_call_id_in_provider_requests": [
+        false,
+        true
+      ]
+    }
+  ],
+  "review": {
+    "verdict": "CHANGES_REQUIRED",
+    "requirements": [
+      "PAGE-LIFE"
+    ],
+    "findings": [
+      "Assistant call ID is observed in the continuation request, after the provider emits it.",
+      "Retain the primary exception object after independent cleanup, not only its class name."
+    ]
+  }
+}
