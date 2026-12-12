@@ -274,6 +274,7 @@ class NativeShellTests(unittest.TestCase):
         self.agents = []
         self.launch_count = 0
         self.case_records = []
+        self.outcome_captures = {}
 
     def tearDown(self):
         for agent in self.agents:
@@ -314,6 +315,8 @@ class NativeShellTests(unittest.TestCase):
         self.assertIsInstance(started.get("pid"), int)
         self.assertEqual(started.get("itemID"), f"{case}-input")
         result = json.loads(completed["content"])
+        capture = {"case": case, "completed": completed, "result": result, "provider_requests": self.server.requests[requests_before:]}
+        self.record_outcome_capture(case, capture)
         self.record_case({"case": case, "command": command, "cwd": self.server.cwd, "timeout": timeout, "expected_markers": [], "native": result})
         outputs = [e for e in agent.events if e.get("event") == "tool.output" and e.get("sessionID") == case and e.get("callID") == completed.get("callID")]
         self.assertEqual("".join(e.get("text", "") for e in outputs if e.get("stream") == "stdout"), result["stdout"])
@@ -321,11 +324,29 @@ class NativeShellTests(unittest.TestCase):
         self.assertTrue(all(e.get("itemID") == completed.get("itemID") and e.get("name") == "shell" for e in outputs))
         for key, value in expected.items():
             self.assertEqual(result.get(key), value, f"{case}: {key}")
-        followup = next((request for request in self.server.requests if any(message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID") for message in request.get("messages", []))), None)
-        self.assertIsNotNone(followup, f"{case}: continuation request omitted matching tool result")
-        self.assertEqual(len(self.server.requests) - requests_before, 2)
+        provider_requests = self.server.requests[requests_before:]
         history = agent.send("session.history", sessionID=case)["result"]["messages"]
-        self.assertTrue(any(message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID") for message in history))
+        capture.update({"provider_requests": provider_requests, "history": history})
+        self.record_outcome_capture(case, capture)
+        try:
+            self.assertEqual(len(provider_requests), 2)
+            followup = provider_requests[1] if len(provider_requests) > 1 else None
+            self.assertIsNotNone(followup, f"{case}: continuation request omitted")
+            continuation_tools = [message for message in followup.get("messages", []) if message.get("role") == "tool"]
+            self.assertEqual(len(continuation_tools), 1)
+            self.assertEqual(continuation_tools[0].get("tool_call_id"), completed.get("callID"))
+            self.assertEqual(continuation_tools[0].get("content"), completed.get("content"))
+            history_tools = [message for message in history if message.get("role") == "tool"]
+            matching_history_tools = [message for message in history_tools if message.get("tool_call_id") == completed.get("callID")]
+            self.assertEqual(len(matching_history_tools), 1)
+            self.assertEqual(matching_history_tools[0].get("content"), completed.get("content"))
+        except Exception as error:
+            capture["assertion_error"] = str(error)
+            try:
+                self.record_outcome_capture(case, capture)
+            except Exception:
+                pass
+            raise
         return completed, result
 
     def record_case(self, case, current=None, environment=None):
@@ -339,7 +360,12 @@ class NativeShellTests(unittest.TestCase):
         else:
             self.case_records[prior] = case
         current = current or self.agent
-        payload = {"cases": self.case_records, "synthetic_environment": environment or {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in current.events if e.get("event", "").startswith("tool.")], "native_operations": current.operations}
+        payload = {"cases": self.case_records, "synthetic_environment": environment or {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in current.events if e.get("event", "").startswith("tool.")], "native_operations": current.operations, "outcome03_public_captures": self.outcome_captures}
+        (self.artifacts / "original-comparison-inputs.json").write_text(json.dumps(payload, indent=2) + "\n")
+
+    def record_outcome_capture(self, case, capture):
+        self.outcome_captures[case] = capture
+        payload = {"cases": self.case_records, "synthetic_environment": {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in self.agent.events if e.get("event", "").startswith("tool.")], "native_operations": self.agent.operations, "outcome03_public_captures": self.outcome_captures}
         (self.artifacts / "original-comparison-inputs.json").write_text(json.dumps(payload, indent=2) + "\n")
 
     def run_recorded_success(self, case, command, expected_stdout, cwd, environment=None, expected_markers=(), expected_stderr=""):
@@ -755,7 +781,7 @@ class NativeShellTests(unittest.TestCase):
             disabled.close()
             self.agent = agent
 
-            payload = {"cases": self.case_records, "synthetic_environment": {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in agent.events + disabled.events if e.get("event", "").startswith("tool.")], "native_operations": agent.operations, "disabled_evidence": disabled_evidence, "provider_request_count": len(self.server.requests)}
+            payload = {"cases": self.case_records, "synthetic_environment": {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in agent.events + disabled.events if e.get("event", "").startswith("tool.")], "native_operations": agent.operations, "disabled_evidence": disabled_evidence, "provider_request_count": len(self.server.requests), "outcome03_public_captures": self.outcome_captures}
             (self.artifacts / "original-comparison-inputs.json").write_text(json.dumps(payload, indent=2) + "\n")
         finally:
             self.agent = agent
