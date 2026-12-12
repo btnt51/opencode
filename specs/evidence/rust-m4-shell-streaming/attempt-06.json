@@ -1,0 +1,62 @@
+{
+  "story": "5-010",
+  "legacy": "M4.05.r06",
+  "attempt": 6,
+  "accepted": false,
+  "original": {
+    "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "version": "2.3.2",
+    "fixture_unchanged": true,
+    "original_reaped": true,
+    "profile_removed": true,
+    "case": "stream-live",
+    "command_sha256": "2502e27cbfeba6d597626bab8ce241c4f82c1d31cc00394aa6ea8ed83dbedfdf",
+    "output": "FIRST\nLAST\n",
+    "exit": 0,
+    "exit_present": true,
+    "signal": null,
+    "signal_present": false,
+    "status": "exited",
+    "complete": true,
+    "delete_http": 204,
+    "after_delete_http": 404,
+    "early": {
+      "status": "running",
+      "output": "FIRST\n",
+      "marker_absent": true,
+      "observed_at": 153075.654289764,
+      "released_at": 153075.654942807
+    },
+    "terminal_seen_at": 153077.159839462,
+    "marker_removed": true
+  },
+  "original_raw_sha256": "bb1d5200a741b27b199ffc0b205de3b892a8ad991df5bc2359715d3615854d34",
+  "native_raw_sha256": "b9a102e6ee92446b53db97e7ef15f6e241cc6ffd3d89e72c3ebdfa0b021d2dc8",
+  "checks": {
+    "native_stream": {
+      "exit": 1,
+      "seconds": 19.975,
+      "public_stdout_observed": "NEXT_DONE\n",
+      "failure": "No FIRST event under the recorded fixture."
+    },
+    "canonical": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35
+    },
+    "staged_diff_check": {
+      "exit": 0
+    }
+  },
+  "review": {
+    "verdict": "CHANGES_REQUIRED",
+    "findings": [
+      "Output predicates used literal backslash-n instead of LF.",
+      "Release marker removal and provider cleanup need independent evidence."
+    ]
+  },
+  "coordinator_findings": [
+    "Provider executed its default command instead of the selected gated command.",
+    "Synchronous resume cannot await gated completion before the release controller runs."
+  ]
+}

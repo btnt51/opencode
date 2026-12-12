@@ -1,0 +1,9 @@
+# Реализация 5-010 / M4.05.r06, версия 1
+
+Попытка 6 после пяти общих циклов M4.05.a/b. Формулировка «агента/TUI» в этой атомарной строке допускает реальный `agent --step-accounting logical --tool-policy shell`. Provider выдаёт настоящий model tool call. Полный renderer и tool integration остаются в области M4.05.c и M6.14.
+
+`STREAM01` проверяет ранний `FIRST\n` с живым shell PID до terminal completion и `LAST`. Команда ждёт принадлежащий тесту release marker из `ROOT_SHELL_RELEASE_MARKER` вне проектной фикстуры. Marker создаётся после сохранения раннего наблюдения. `STREAM02` проверяет точный stdout `FIRST\nLAST\n`, пустой stderr, exit 0, signal null, timedOut/cancelled/truncated false. События, история и запрос provider сохраняют содержимое и call ID. Сценарий выполняет два запроса и доходит до `CASE_DONE`. `STREAM03` требует порядка early observation/release/completion, совпадающих снимков fixture, сохранения первичной ошибки и штатного закрытия ресурсов. Marker удаляется владельцем.
+
+Существующий M4.05.a/b corpus и повтор 5-009/a8 показывают живой native child на `OUT` и последующий `LAST`. В pinned Original Shell API читается растущий output, но исторический акт не подтверждает это на 2.3.2. Один новый запуск с той же буквальной командой наблюдает running и `FIRST\n` до release, exited, exit 0 и `FIRST\nLAST\n` после release. Gated fixture определяет порядок по фактическим наблюдениям.
+
+Тестер владеет узким методом в `rust/e2e/tests/native-shell/test_shell.py`. Переиспользовать Agent reader, arrival timestamps, live PID witness, success lifecycle и provider. Новую инфраструктуру транспорта не добавлять. Изменять Rust production только при наблюдаемом расхождении. Нужны bounded Original, Native, canonical check и независимое ревью. При изменении продукта нужны Rust fmt/build/test/clippy.

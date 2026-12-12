@@ -1,0 +1,56 @@
+{
+  "story": "5-010",
+  "legacy": "M4.05.r06",
+  "attempt": 7,
+  "accepted": false,
+  "native_raw_sha256": "4e74cd74e69b260af59cefd09fdeb978d6203de1fac059beb60fc6b7c557ac3e",
+  "native_live_audit": {
+    "marker_initially_absent": true,
+    "event": {
+      "sessionID": "stream-release",
+      "itemID": "stream-release-input",
+      "step": 1,
+      "callID": "shell-call",
+      "name": "shell",
+      "event": "tool.output",
+      "stream": "stdout",
+      "text": "FIRST\n"
+    },
+    "content": "FIRST\n",
+    "live_pid_witness": {
+      "pid": 150287,
+      "received_at": 153502.503805016,
+      "alive": true,
+      "non_zombie": true,
+      "state": "S"
+    },
+    "observed_monotonic": 153502.503805016,
+    "release_monotonic": 153502.505119629,
+    "worker_joined": true,
+    "marker_removed": true,
+    "agent_closed": true,
+    "provider_closed": true,
+    "arrivals": {
+      "FIRST": 153502.503805016,
+      "LAST": 153502.526347525,
+      "terminal": 153502.72722181
+    }
+  },
+  "checks": {
+    "native_stream": {
+      "exit": 0,
+      "seconds": 9.421
+    },
+    "streams_regression": {
+      "exit": 0,
+      "seconds": 9.08
+    },
+    "staged_diff_check": {
+      "exit": 0
+    }
+  },
+  "review": {
+    "verdict": "CHANGES_REQUIRED",
+    "finding": "A public resume exception raised in the worker is lost after join and replaced by a generic no-reply error."
+  }
+}

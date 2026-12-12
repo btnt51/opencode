@@ -1,0 +1,135 @@
+{
+  "story": "5-010",
+  "legacy": "M4.05.r06",
+  "attempt": 8,
+  "accepted": true,
+  "original": {
+    "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "version": "2.3.2",
+    "fixture_unchanged": true,
+    "original_reaped": true,
+    "profile_removed": true,
+    "case": "stream-live",
+    "command_sha256": "2502e27cbfeba6d597626bab8ce241c4f82c1d31cc00394aa6ea8ed83dbedfdf",
+    "output": "FIRST\nLAST\n",
+    "exit": 0,
+    "exit_present": true,
+    "signal": null,
+    "signal_present": false,
+    "status": "exited",
+    "complete": true,
+    "delete_http": 204,
+    "after_delete_http": 404,
+    "early": {
+      "status": "running",
+      "output": "FIRST\n",
+      "marker_absent": true,
+      "observed_at": 153075.654289764,
+      "released_at": 153075.654942807
+    },
+    "terminal_seen_at": 153077.159839462,
+    "marker_removed": true
+  },
+  "original_raw_sha256": "bb1d5200a741b27b199ffc0b205de3b892a8ad991df5bc2359715d3615854d34",
+  "native_raw_sha256": "27b07d5a14b0d6533b6548c4dbf0526a9e27d9c5ddc32615d542603435d45888",
+  "native_early_audit": {
+    "marker_initially_absent": true,
+    "event": {
+      "sessionID": "stream-release",
+      "itemID": "stream-release-input",
+      "step": 1,
+      "callID": "shell-call",
+      "name": "shell",
+      "event": "tool.output",
+      "stream": "stdout",
+      "text": "FIRST\n"
+    },
+    "content": "FIRST\n",
+    "live_pid_witness": {
+      "pid": 150605,
+      "received_at": 153643.825169604,
+      "alive": true,
+      "non_zombie": true,
+      "state": "S"
+    },
+    "observed_monotonic": 153643.825169604,
+    "release_monotonic": 153643.826512974,
+    "worker_joined": true,
+    "marker_removed": true,
+    "agent_closed": true,
+    "provider_closed": true,
+    "arrivals": {
+      "FIRST": 153643.825169604,
+      "LAST": 153643.846792966,
+      "terminal": 153644.056255665
+    }
+  },
+  "native_result": {
+    "stdout": "FIRST\nLAST\n",
+    "stderr": "",
+    "exit": 0,
+    "signal": null,
+    "timedOut": false,
+    "cancelled": false,
+    "truncated": false
+  },
+  "fixture_unchanged": true,
+  "close": {
+    "attempted": true,
+    "request_sent": true,
+    "reply": {
+      "id": 5,
+      "ok": true,
+      "result": null
+    },
+    "exit_code": 0,
+    "method": "public-close",
+    "reader_threads": {
+      "stdout_dispatcher": {
+        "alive_after_initial_join": false
+      },
+      "stderr_reader": {
+        "alive_after_initial_join": false
+      }
+    },
+    "handles": {
+      "stdin": {
+        "closed": true
+      },
+      "stdout": {
+        "closed": true
+      },
+      "stderr": {
+        "closed": true
+      }
+    },
+    "elapsed_seconds": 0.3668114510073792
+  },
+  "provider_close": {
+    "shutdown": true,
+    "server_close": true,
+    "thread_joined": true
+  },
+  "checks": {
+    "native_streaming": {
+      "exit": 0,
+      "seconds": 9.764
+    },
+    "native_streams_regression_a7": {
+      "exit": 0,
+      "seconds": 9.08
+    },
+    "canonical_a6_same_product": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35
+    },
+    "staged_diff_check": {
+      "exit": 0
+    }
+  },
+  "review": {
+    "verdict": "CLEAR"
+  },
+  "test_commit": "c1303c3df57dc7003460b671df8b1fd2eadc52eb"
+}
