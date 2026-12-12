@@ -1,3 +1,5 @@
+use icu_collator::Collator;
+use icu_locale_core::locale;
 use reqwest::Url;
 use serde_json::{json, Value};
 use std::fs;
@@ -85,11 +87,14 @@ fn read(args: &Value, directory: &str) -> ReadResult {
             );
             entries.push((name, kind));
         }
+        let collator = match Collator::try_new(locale!("en-US").into(), Default::default()) {
+            Ok(value) => value,
+            Err(_) => return error("READ_FAILED", format!("Unable to read {input}")),
+        };
         entries.sort_by(|a, b| {
             (a.1 != "directory")
                 .cmp(&(b.1 != "directory"))
-                .then_with(|| a.0.to_lowercase().cmp(&b.0.to_lowercase()))
-                .then_with(|| a.0.cmp(&b.0))
+                .then_with(|| collator.compare(&a.0, &b.0))
         });
         let start = usize::try_from(offset - 1)
             .unwrap_or(usize::MAX)
