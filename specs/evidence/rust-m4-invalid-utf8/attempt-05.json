@@ -1,0 +1,71 @@
+{
+  "story": "5-003",
+  "legacy": "M4.01.r03",
+  "attempt": 5,
+  "accepted": true,
+  "inventory_case": "invalid-utf8",
+  "platform": "Linux ARM64",
+  "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "rust_source": "104b96996da9c0e5a73c2b0bb17f1e0212f8e665",
+  "test_commit": "d8610287128c4ae05693f583735d06b03c8a02ef",
+  "argument": {
+    "path": "cases/invalid.txt",
+    "offset": 1,
+    "limit": 10
+  },
+  "fixture_bytes_hex": "41ff420a",
+  "fixture_unchanged": true,
+  "model_content": "Read file cases/invalid.txt, lines 1-1\n1: A�B",
+  "native_output": {
+    "type": "text-page",
+    "content": "A�B",
+    "mime": "text/plain",
+    "offset": 1,
+    "truncated": false
+  },
+  "checks": {
+    "original_public": {
+      "exit": 0,
+      "raw_sha256": "f005965f6818d7a3640ad8edd6021c7e7be892fadded2fafd9d590b53cdb8212"
+    },
+    "rust_public": {
+      "exit": 0,
+      "seconds": 7.639,
+      "raw_sha256": "de692c9a5477ce9490c663c7d9f7c7201b48ce32118011d655de8f45ac2b6d37"
+    },
+    "canonical": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35
+    },
+    "staged_diff_check": {
+      "exit": 0
+    }
+  },
+  "cleanup": {
+    "original": {
+      "agent_exit": 143,
+      "method": "owned process group SIGTERM",
+      "elapsed_ms": 368,
+      "provider_closed": true
+    },
+    "rust": {
+      "close_reply": {
+        "id": "req-4",
+        "ok": true,
+        "result": null
+      },
+      "exit_code": 0,
+      "reaped": true,
+      "elapsed_ms": 369,
+      "forced": false,
+      "reader_stopped": true
+    }
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "closed_findings": [
+      "ENC02 provider identity and completion",
+      "ENC03 failure evidence"
+    ]
+  }
+}

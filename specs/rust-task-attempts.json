@@ -22593,7 +22593,100 @@
           ]
         }
       ]
+    },
+    "M4.01.r03": {
+      "budget_id": "M4.01.r03",
+      "aliases": [
+        "5-003"
+      ],
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "The same three historical M4.01.a cycles covered the invalid UTF-8 input. Independent directory and missing-file qualifications have separate budgets.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "outcome": "Native corpus stopped at READY; failed run preserved.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-read-v102-r1/exit.json",
+              "sha256": "c30107ff74d5e2c979fe202464fe1713e798ecaa7f63e73040181f895ff2317f"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "reason": "review_required_changes",
+          "outcome": "Legacy shared read corpus completed, but the cycle required corrections to read-argument parity and partial launch cleanup.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-read-v102-r2/review-result.json",
+              "sha256": "5441b34f15c9c5b712196f69230024ec46712ccf41d191f4f469d2a9b3363b4d"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "outcome": "Legacy M4.01.a accepted by independent review; invalid UTF-8 matched the earlier registered Original using the same four-byte input.",
+          "evidence": [
+            {
+              "path": "specs/rust-native-read-qualification.json",
+              "sha256": "ffaf72ab5f5926381ef5db2e20cf81d29da87e14be0527f7bd5a7ded6c63e0b0"
+            },
+            {
+              "path": "rust/target/qualification/native-read-v103-r3/review-result.json",
+              "sha256": "7035bcc44008c32f351485f91f4c9e8ae87cbf9445443b05c774b82678d32d49"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T09:36:20.441546+00:00",
+          "scope": "Qualify one invalid UTF-8 case from the accepted inventory on Original 2.3.2 and Rust, with exact public text, no mutation and cleanup.",
+          "ended_at": "2026-12-12T09:40:51.942205+00:00",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "outcome": "Original 2.3.2 and Rust public invalid-UTF8 cases passed with stable fixture. Canonical verification passed (35/35). Git staged whitespace check failed on one new blank line at the native test EOF.",
+          "evidence": [
+            {
+              "path": "rust/target/epic5-5-003-a4/native-invalid-utf8-read-observations.json",
+              "sha256": "e5289b78da829c7e6a0795efd7382769acbc6784b5796f0075fc07a9b582fdd1"
+            },
+            {
+              "path": "rust/target/epic5-5-003-a4/original-invalid-utf8-observations.json",
+              "sha256": "4f4a3d4b7504fa47cedcc6142c721030f556bdcf6d0e5136b3daeb7fb36d9143"
+            }
+          ],
+          "review": "CHECKS_REQUIRED for ENC02 and ENC03 fixture evidence and assertions; no production defect."
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-12T09:41:13.928920+00:00",
+          "scope": "Correct the EOF whitespace, verify Original provider/terminal identities, and retain actual available snapshots on early runtime failure before rerun.",
+          "ended_at": "2026-12-12T09:44:21.918803+00:00",
+          "check_result": "PASS",
+          "outcome": "One invalid-UTF8 inventory case matched the registered Original 2.3.2 tool on Linux ARM64. Both products preserved the four bytes, completed with FILE_DONE, and closed owned resources. Canonical verification passed (35/35); scoped independent review CLEAR.",
+          "commit": "d8610287128c4ae05693f583735d06b03c8a02ef",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-invalid-utf8/attempt-05.json",
+              "sha256": "dce304a7353e6e0c6b20516c8e46f68a64f4648425dadd6afe470702137b1109"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T09:33:54.309934+00:00"
+  "updated_at": "2026-12-12T09:44:21.918803+00:00"
 }

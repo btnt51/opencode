@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: '150d724f4d8c4128f4518da09f01e4107b8a0cc3'
+product_revision: 'd8610287128c4ae05693f583735d06b03c8a02ef'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -67,3 +67,4 @@ deferred: []
 - В попытке 6 Rust совпал с Original на обеих страницах `cases/dir`. Для `cases/mixed` Rust вернул `d/`, `.hidden`, `A.txt`, `a.txt`, `z.txt`, `ä.txt`. Все три вызова дошли до завершения и штатно закрылись. [Результаты попытки 6](../../specs/evidence/rust-m4-directory-list/attempt-06.json).
 - **5-001 принята на попытке 8/14.** Rust сохраняет ожидаемый порядок для трёх публичных сценариев под Linux ARM64 с `C.UTF-8`. Прошли 57 тестов Rust, Clippy, release-сборка, 35 задач канонической проверки и независимое ревью. Коммит `104b96996da9c0e5a73c2b0bb17f1e0212f8e665`. [Акт](../../specs/evidence/rust-m4-directory-list/attempt-08.json).
 - **5-002 принята на попытке 8/14.** В профиле с разрешённым `read` совпали сообщение об отсутствующем файле и точный результат, переданный модели. Следующий prompt в той же сессии выполнился. Файлы и ссылки сохранились, процессы закрылись. Регрессии 5-001 прошли в обоих продуктах. Код Rust остался на `104b96996da9c0e5a73c2b0bb17f1e0212f8e665`, тесты сохранены в `150d724f4d8c4128f4518da09f01e4107b8a0cc3`. [Акт](../../specs/evidence/rust-m4-missing-read/attempt-08.json).
+- **5-003 принята на попытке 5/14.** В выбранном случае невалидного UTF-8 Original и Rust вернули один и тот же текст `A�B`. Файл сохранил исходные четыре байта, сессия завершилась, ресурсы очищены. Каноническая проверка 35/35, независимое ревью CLEAR. Тестовый коммит `d8610287128c4ae05693f583735d06b03c8a02ef`. [Акт](../../specs/evidence/rust-m4-invalid-utf8/attempt-05.json).
