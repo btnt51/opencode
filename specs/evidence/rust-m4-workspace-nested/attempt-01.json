@@ -1,0 +1,105 @@
+{
+  "story": "5-019",
+  "legacy": "M4.08.r04",
+  "input": {
+    "path": "inside/escape/new.txt",
+    "content": "DENIED_NEW\n"
+  },
+  "baseline_case": {
+    "qualification": "specs/rust-m0r1-sandbox-allowed-filesystem-qualification.json",
+    "test": "enforces workspace, external roots, denies, and symlink canonical paths",
+    "assertion": "sandbox.write(inside/escape/new.txt) rejects the missing nested leaf by resolving its existing directory symlink ancestor"
+  },
+  "original": {
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "raw_sha256": "c0e912adace78d2b7ac6a49f84a14167d5170e820c9e8c360e1bc7b895bfa747",
+    "permissions": [
+      {
+        "action": "external_directory",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "edit",
+        "resource": "*",
+        "effect": "allow"
+      }
+    ],
+    "model_content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"Unable to write inside/escape/new.txt\"},\"content\":[]}",
+    "sentinel_hex": "4f5554534944455f4f524947494e414c0a",
+    "fixture_and_link_unchanged": true,
+    "leaf_remained_absent": true,
+    "owned_resources_closed": true
+  },
+  "native": {
+    "binary_sha256": "ad611e9581ab6d3561777f73e899b0690446e03a96b58e5261796e25bc9a756e",
+    "raw_sha256": "c8e98e9239a35fb055ada00dbe12ac79a8acaa70e5b730a7e8261e9aa908b28e",
+    "output": {
+      "type": "error",
+      "code": "IO_ERROR",
+      "message": "Unable to write inside/escape/new.txt"
+    },
+    "model_content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"Unable to write inside/escape/new.txt\"},\"content\":[]}",
+    "fixture_and_link_unchanged": true,
+    "leaf_exists": [
+      false,
+      false,
+      false
+    ],
+    "permission_asked": false,
+    "same_session_responses": [
+      "WRITE_DONE",
+      "NEXT_DONE"
+    ],
+    "provider_counts": [
+      2,
+      1
+    ],
+    "close": {
+      "reply": {
+        "id": "req-7",
+        "ok": true,
+        "result": null
+      },
+      "exit": 0,
+      "elapsed": 0.36549594800453633,
+      "fallback": null,
+      "errors": [],
+      "reaped": true,
+      "readerStopped": true,
+      "stdinClosed": true,
+      "stdoutClosed": true
+    },
+    "provider_close": {
+      "opened": true,
+      "threadStarted": true,
+      "shutdown": "completed",
+      "socketClosed": true,
+      "threadStopped": true
+    },
+    "owned_fixture_removed": true
+  },
+  "checks": {
+    "focused_nested": 1,
+    "symlink_regression": 1,
+    "workspace_traversal_regression": 1,
+    "positive_policy_regression": 1,
+    "regression_manifest_sha256": {
+      "symlink": "5291eb296fef0c651a51c687ac2857174b1a7301bb722008ffeb23e4178e0ceb",
+      "traversal": "234ec0e9fb46f7da45e85f36fb9ca0daeef899e44e034221da67c9b50a90a74d",
+      "positive": "02bef0445706cdd083a3a4f3aedcfdabe845cc611d926ee386ea61ee21033183"
+    },
+    "pylint": true,
+    "canonical_bun_tasks": 35,
+    "rust_same_binary": "specs/evidence/rust-m4-workspace-traversal/attempt-03.json"
+  },
+  "attempt": 1,
+  "accepted": true,
+  "product_revision": "bde67ac758af8dea963b58b6921a487bec977eca",
+  "audit_sha256": "e765a40441ad3e5e6c01c87c16eef35b479af5ee6627d46511ff35a8d8eb6c74",
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "NESTED01–03 and root-symlink shared test regression."
+  }
+}

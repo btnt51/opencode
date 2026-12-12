@@ -24139,7 +24139,44 @@
         ],
         "result": "First independent enabled-document symlink denial at the registered write boundary."
       }
+    },
+    "M4.08.r04": {
+      "budget_id": "M4.08.r04",
+      "aliases": [
+        "5-019"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-12T15:38:36.870300+00:00",
+          "scope": "Match pinned Original and Native registered write for the exact nested missing-leaf baseline case. Verify same denial, no new file, existing link/sentinel, continuing Session, cleanup and current regressions.",
+          "ended_at": "2026-12-12T15:45:15.528363+00:00",
+          "outcome": "PASS",
+          "product_revision": "bde67ac758af8dea963b58b6921a487bec977eca",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-workspace-nested/attempt-01.json",
+              "sha256": "f2e4fc66770219ea6b0efed20d9254e10cdc27fbf3d9f37631f6f2a391d068f0"
+            }
+          ],
+          "review": "CLEAR"
+        }
+      ],
+      "history_reconciliation": {
+        "searched": "Canonical ledger and Git history of M4.08.r04 and 5-019. M0.57 original boundary qualification and 5-016–018 scoped receipts checked.",
+        "prior_records": [
+          "M0.57.r01 attempt 2 accepted the earlier named Sandbox authority test including nested missing leaf below outside symlink.",
+          "5-016 successful internal write, 5-017 lexical denial and 5-018 root-level symlink to existing file are independent accepted results."
+        ],
+        "result": "First independent registered write qualification for nested missing leaf through an existing directory symlink."
+      }
     }
   },
-  "updated_at": "2026-12-12T15:36:50.971750+00:00"
+  "updated_at": "2026-12-12T15:45:15.528363+00:00"
 }
