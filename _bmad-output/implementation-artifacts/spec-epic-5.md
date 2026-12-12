@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: '98cc16446392cd08ce066f271758b3a9f60edde3'
+product_revision: '5b3bbe89b6e49e17d728e1778351979317ba2611'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -82,3 +82,4 @@ deferred: []
 - **5-015 принята на попытке 2/14.** Отмена ожидающего shell-разрешения предотвращает запуск команды и запись файла. Запоздалое подтверждение отклоняется. Новый prompt в той же Session доходит до `NEXT_DONE`. Проверены сохранность fixture, завершение ресурсов и ранее установленное различие в представлении ошибки. [Свидетельство](../../specs/evidence/rust-m4-pending-cancel/attempt-02.json).
 - **5-016 принята на попытке 4/14.** В явном профиле `--filesystem-policy` Rust разрешает нативную запись в workspace. Original 2.3.2 и Rust создали `notes/allowed.txt` с одинаковыми байтами и результатом для модели. Проверены три отклонённых конфигурации запуска, обычный trusted write/edit, продолжение сессии и очистка. Прошли 57 Rust-тестов, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-workspace-write/attempt-04.json).
 - **5-017 принята на попытке 3/14.** Файловая политика отклоняет запись через `../external/sentinel.txt`. Original 2.3.2 и Rust возвращают модели одинаковую ошибку, сохраняют оба дерева и продолжают Session. Исправлен формат сообщения в явном профиле. Успешная запись, прежний trusted write/edit, 57 Rust-тестов, 35 задач `bun run check` и ревью прошли. [Свидетельство](../../specs/evidence/rust-m4-workspace-traversal/attempt-03.json).
+- **5-018 принята на попытке 3/14.** Запись через ссылку `link/sentinel.txt` отклоняется. Rust и Original 2.3.2 передают модели одинаковую ошибку, сохраняют ссылку, файл и оба дерева. Новый запрос в той же Session выполняется. Три проверки файловой политики, 35 задач `bun run check` и ревью прошли. [Свидетельство](../../specs/evidence/rust-m4-workspace-symlink/attempt-03.json).

@@ -1,0 +1,47 @@
+{
+  "story": "5-018",
+  "legacy": "M4.08.r03",
+  "attempt": 2,
+  "accepted": false,
+  "original_raw_sha256": "5b8862850630a8e828865298953458114d3592ba04c3024d936cdb6ec6dd0a13",
+  "native_raw_sha256": "10965a75613df8f6bccb497180b5d9eed1d5b20e03359714923a162b787d3e77",
+  "failure": "Native test searched for the generated assistant tool call in the initial provider request before the response had been generated. The correlated assistant call is observable in the continuation request.",
+  "native_structured_output": {
+    "type": "error",
+    "code": "IO_ERROR",
+    "message": "Unable to write link/sentinel.txt"
+  },
+  "matching_model_content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"Unable to write link/sentinel.txt\"},\"content\":[]}",
+  "fixture_and_link_unchanged": true,
+  "native_cleanup": [
+    {
+      "case": "FSWRITE04-symlink",
+      "outcome": {
+        "reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit": 0,
+        "elapsed": 0.31553721299860626,
+        "fallback": null,
+        "errors": [],
+        "reaped": true,
+        "readerStopped": true,
+        "stdinClosed": true,
+        "stdoutClosed": true
+      }
+    },
+    {
+      "case": "provider",
+      "outcome": {
+        "opened": true,
+        "threadStarted": true,
+        "shutdown": "completed",
+        "socketClosed": true,
+        "threadStopped": true
+      }
+    }
+  ],
+  "review": "CHANGES_REQUIRED for provider request/call correlation only"
+}

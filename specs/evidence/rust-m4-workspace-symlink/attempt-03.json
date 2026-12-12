@@ -1,0 +1,92 @@
+{
+  "story": "5-018",
+  "legacy": "M4.08.r03",
+  "input": {
+    "path": "link/sentinel.txt",
+    "content": "DENIED_REPLACEMENT\n"
+  },
+  "original": {
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "raw_sha256": "5b8862850630a8e828865298953458114d3592ba04c3024d936cdb6ec6dd0a13",
+    "permissions": [
+      {
+        "action": "external_directory",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "edit",
+        "resource": "*",
+        "effect": "allow"
+      }
+    ],
+    "model_content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"Unable to write link/sentinel.txt\"},\"content\":[]}",
+    "sentinel_hex": "4f5554534944455f4f524947494e414c0a",
+    "fixture_and_link_unchanged": true,
+    "owned_resources_closed": true
+  },
+  "native": {
+    "binary_sha256": "ad611e9581ab6d3561777f73e899b0690446e03a96b58e5261796e25bc9a756e",
+    "raw_sha256": "b23b45f3dba3e5b024d8a487d9db5eefbefd69656fbfcaeb149cda19dbeafd6e",
+    "output": {
+      "type": "error",
+      "code": "IO_ERROR",
+      "message": "Unable to write link/sentinel.txt"
+    },
+    "model_content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"Unable to write link/sentinel.txt\"},\"content\":[]}",
+    "fixture_and_link_unchanged": true,
+    "permission_asked": false,
+    "same_session_responses": [
+      "WRITE_DONE",
+      "NEXT_DONE"
+    ],
+    "provider_counts": [
+      2,
+      1
+    ],
+    "close": {
+      "reply": {
+        "id": "req-7",
+        "ok": true,
+        "result": null
+      },
+      "exit": 0,
+      "elapsed": 0.3152546670171432,
+      "fallback": null,
+      "errors": [],
+      "reaped": true,
+      "readerStopped": true,
+      "stdinClosed": true,
+      "stdoutClosed": true
+    },
+    "provider_close": {
+      "opened": true,
+      "threadStarted": true,
+      "shutdown": "completed",
+      "socketClosed": true,
+      "threadStopped": true
+    },
+    "owned_fixture_removed": true
+  },
+  "checks": {
+    "focused_symlink": 1,
+    "workspace_traversal_regression": 1,
+    "positive_policy_regression": 1,
+    "regression_manifest_sha256": {
+      "traversal": "2bc45fe839cd33e7f0c3bd4af409b34927b12fd201e3f9bd7d00388d0d37b33b",
+      "positive": "856da7cae4200c4bd3dc014b084dbdcdae18ec86f2b15f6c23cbf6d99b214079"
+    },
+    "pylint": true,
+    "canonical_bun_tasks": 35,
+    "rust_same_binary": "specs/evidence/rust-m4-workspace-traversal/attempt-03.json"
+  },
+  "attempt": 3,
+  "accepted": true,
+  "product_revision": "5b3bbe89b6e49e17d728e1778351979317ba2611",
+  "audit_sha256": "149e5c20f77c98a515642c155529075344fa4bfe61c301b6e7fd37b32199f649",
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "SYMLINK01–03 and corrected call correlation."
+  }
+}
