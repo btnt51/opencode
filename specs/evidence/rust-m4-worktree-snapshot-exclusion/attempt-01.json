@@ -1,0 +1,385 @@
+{
+  "story": "5-028",
+  "legacy": "M4.13.r02",
+  "attempt": 1,
+  "original": {
+    "reference": {
+      "story": "5-028",
+      "legacy": "M4.13.r02",
+      "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+      "gap": "The accepted single tracked-file probe had no ignored fixture and established neither path omission nor raw blob absence. Exclusion behavior is visible in pinned source; this runtime fact warrants one exact new Original case.",
+      "probe": "Reuse the single tracked file write and reopen with one 0600 synthetic excluded.key in .git/info/exclude. Check both actual trees, raw synthetic blob hash and untouched fixture/index.",
+      "pinned_source_sha256": {
+        "packages/core/src/snapshot.ts": "78985d64da01ff6403952221a19286222627e3b53bb95a9c5bfa116252f20a53",
+        "packages/core/src/git.ts": "cae4539d1ffe0ab56c612ab0658e0da15754c1fd489b4b7436e54f4f2074e4f2"
+      },
+      "source_sha256": {
+        "/tmp/opencode-epic5-original-snapshot-exclusion.sh": "5d8aafa8e25d368ab0256badc11c7a7abf2e18ccb979ffd3f52238ec7612dcf1",
+        "/tmp/opencode-epic5-original-snapshot-exclusion.py": "5298fa7122d461f1babb692dc6ca22375504f6bf4e330060189acda9afde4028",
+        "/tmp/opencode-epic5-shell-permission-original.py": "29fe3b79c9e6bc9bdc27496149a7c1243b35de2c58b4a8e91f9c3eac5e3f2348"
+      }
+    },
+    "observed": {
+      "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+      "expected": {
+        "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      },
+      "snapshots": [
+        {
+          "id": "msg_26b5a8978001AALhxbo7YPItmV",
+          "snapshot": {
+            "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": [
+              "tracked.txt"
+            ]
+          }
+        },
+        {
+          "id": "msg_26b5a8c680017ZQmxwDhJxCDXm",
+          "snapshot": {
+            "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": []
+          }
+        }
+      ],
+      "snapshots_after_reopen": [
+        {
+          "id": "msg_26b5a8978001AALhxbo7YPItmV",
+          "snapshot": {
+            "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": [
+              "tracked.txt"
+            ]
+          }
+        },
+        {
+          "id": "msg_26b5a8c680017ZQmxwDhJxCDXm",
+          "snapshot": {
+            "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": []
+          }
+        }
+      ],
+      "actual_tree_paths": {
+        "start": [
+          "tracked.txt"
+        ],
+        "end": [
+          "tracked.txt"
+        ]
+      },
+      "trees_read_back": {
+        "start": "one\n",
+        "end": "two\n"
+      },
+      "excluded": {
+        "before": {
+          "path": "excluded.key",
+          "sha256": "10f5f29ff2b980d366e12f6e6050469c55a031ac8169088475ea65835ae9a68a",
+          "bytes": 39,
+          "mode": 384,
+          "exclude_rule_sha256": "3d046a6115ef866eac3f6996a3998c61da5f4f31714d7220e4d168563d8c1a62",
+          "check_ignore": "excluded.key"
+        },
+        "blob_sha1": "d75ad74ef1fd67a6b6c48268959c176e133417a8",
+        "source_blob_status_before": 1,
+        "after_write": {
+          "path": "excluded.key",
+          "sha256": "10f5f29ff2b980d366e12f6e6050469c55a031ac8169088475ea65835ae9a68a",
+          "bytes": 39,
+          "mode": 384,
+          "exclude_rule_sha256": "3d046a6115ef866eac3f6996a3998c61da5f4f31714d7220e4d168563d8c1a62",
+          "check_ignore": "excluded.key"
+        },
+        "store_blob_status": 1,
+        "source_blob_status_after": 1,
+        "after_reopen": {
+          "path": "excluded.key",
+          "sha256": "10f5f29ff2b980d366e12f6e6050469c55a031ac8169088475ea65835ae9a68a",
+          "bytes": 39,
+          "mode": 384,
+          "exclude_rule_sha256": "3d046a6115ef866eac3f6996a3998c61da5f4f31714d7220e4d168563d8c1a62",
+          "check_ignore": "excluded.key"
+        }
+      },
+      "cleanup": [
+        {
+          "reader_joined": true,
+          "event_error": null,
+          "server_reaped": true
+        },
+        {
+          "reader_joined": true,
+          "event_error": null,
+          "server_reaped": true
+        }
+      ],
+      "profile_removed": true,
+      "provider_joined": true
+    },
+    "raw_receipt_sha256": "6df86b41dd6fde37362f619a2bdb3779159bb3671962600bd39b3f2420261180"
+  },
+  "native": {
+    "tree_paths": {
+      "start": [
+        "tracked.txt"
+      ],
+      "end": [
+        "tracked.txt"
+      ]
+    },
+    "tracked_bytes": {
+      "start": "one\n",
+      "end": "two\n"
+    },
+    "snapshots_before_and_after_reopen": [
+      {
+        "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      },
+      {
+        "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      }
+    ],
+    "source": {
+      "before": {
+        "head": "4377daebc2a89829414632ade097d02fe6f4ef65",
+        "indexTree": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "fileBytesHex": "6f6e650a",
+        "fileMode": "0o664",
+        "status": ""
+      },
+      "afterWrite": {
+        "head": "4377daebc2a89829414632ade097d02fe6f4ef65",
+        "indexTree": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "fileBytesHex": "74776f0a",
+        "fileMode": "0o664",
+        "status": " M tracked.txt"
+      }
+    },
+    "source_index_sha256": "069aaefe27a67902be9ad9964f1d80ab98de8e1bba4f33e924c939fe67e43364",
+    "excluded": {
+      "observed": {
+        "before": {
+          "path": "excluded.key",
+          "bytesLength": 39,
+          "sha256": "10f5f29ff2b980d366e12f6e6050469c55a031ac8169088475ea65835ae9a68a",
+          "mode": "0o600",
+          "excludeFileSha256": "3d046a6115ef866eac3f6996a3998c61da5f4f31714d7220e4d168563d8c1a62",
+          "checkIgnore": {
+            "returnCode": 0,
+            "stdout": "excluded.key\n",
+            "stderr": ""
+          },
+          "indexSha256": "069aaefe27a67902be9ad9964f1d80ab98de8e1bba4f33e924c939fe67e43364"
+        },
+        "afterWrite": {
+          "path": "excluded.key",
+          "bytesLength": 39,
+          "sha256": "10f5f29ff2b980d366e12f6e6050469c55a031ac8169088475ea65835ae9a68a",
+          "mode": "0o600",
+          "excludeFileSha256": "3d046a6115ef866eac3f6996a3998c61da5f4f31714d7220e4d168563d8c1a62",
+          "checkIgnore": {
+            "returnCode": 0,
+            "stdout": "excluded.key\n",
+            "stderr": ""
+          },
+          "indexSha256": "069aaefe27a67902be9ad9964f1d80ab98de8e1bba4f33e924c939fe67e43364"
+        },
+        "afterReopen": {
+          "path": "excluded.key",
+          "bytesLength": 39,
+          "sha256": "10f5f29ff2b980d366e12f6e6050469c55a031ac8169088475ea65835ae9a68a",
+          "mode": "0o600",
+          "excludeFileSha256": "3d046a6115ef866eac3f6996a3998c61da5f4f31714d7220e4d168563d8c1a62",
+          "checkIgnore": {
+            "returnCode": 0,
+            "stdout": "excluded.key\n",
+            "stderr": ""
+          },
+          "indexSha256": "069aaefe27a67902be9ad9964f1d80ab98de8e1bba4f33e924c939fe67e43364"
+        }
+      },
+      "blob_sha1": "d75ad74ef1fd67a6b6c48268959c176e133417a8",
+      "cat_file_status": {
+        "source": 1,
+        "snapshot": 1
+      }
+    },
+    "cleanup": [
+      {
+        "agent": "first",
+        "outcome": {
+          "reply": {
+            "id": "req-136",
+            "ok": true,
+            "result": null
+          },
+          "exit": 0,
+          "elapsed": 0.36887944099726155,
+          "fallback": null,
+          "errors": [],
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "agent": "reopened",
+        "outcome": {
+          "reply": {
+            "id": "req-2",
+            "ok": true,
+            "result": null
+          },
+          "exit": 0,
+          "elapsed": 0.47145621801610105,
+          "fallback": null,
+          "errors": [],
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "kind": "provider.shutdown",
+        "ok": true
+      },
+      {
+        "kind": "provider.join",
+        "ok": true
+      },
+      {
+        "kind": "provider.socket-close",
+        "ok": true
+      }
+    ],
+    "evidence": {
+      "rust/target/epic5-5-028-a1/native-excluded/native-snapshot-evidence.json": "c7778af52bd02aea57cd3a122743a395edc088edd6358230d45608ae2b7c656f",
+      "rust/target/epic5-5-028-a1/native-excluded/native-runtime.log": "12e6ceb956895a452e3c1803fd1d2b657ca6c4ffeddc1727d1ae3de87a879070",
+      "rust/target/epic5-5-028-a1/native-excluded/runtime-bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee"
+    }
+  },
+  "regression": {
+    "tree_paths": {
+      "start": [
+        "tracked.txt"
+      ],
+      "end": [
+        "tracked.txt"
+      ]
+    },
+    "tracked_bytes": {
+      "start": "one\n",
+      "end": "two\n"
+    },
+    "snapshots_before_and_after_reopen": [
+      {
+        "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      },
+      {
+        "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      }
+    ],
+    "source": {
+      "before": {
+        "head": "9cc6c9a510c5c71034c2610ac49d6778a6485ea2",
+        "indexTree": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "fileBytesHex": "6f6e650a",
+        "fileMode": "0o664",
+        "status": ""
+      },
+      "afterWrite": {
+        "head": "9cc6c9a510c5c71034c2610ac49d6778a6485ea2",
+        "indexTree": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "fileBytesHex": "74776f0a",
+        "fileMode": "0o664",
+        "status": " M tracked.txt"
+      }
+    },
+    "source_index_sha256": "950a6e8a0624d67f35a27037bb4acaa35735444750a2ca0c0071d3fc0995f32a",
+    "excluded": null,
+    "cleanup": [
+      {
+        "agent": "first",
+        "outcome": {
+          "reply": {
+            "id": "req-83",
+            "ok": true,
+            "result": null
+          },
+          "exit": 0,
+          "elapsed": 0.2148342459986452,
+          "fallback": null,
+          "errors": [],
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "agent": "reopened",
+        "outcome": {
+          "reply": {
+            "id": "req-2",
+            "ok": true,
+            "result": null
+          },
+          "exit": 0,
+          "elapsed": 0.37274032598361373,
+          "fallback": null,
+          "errors": [],
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "kind": "provider.shutdown",
+        "ok": true
+      },
+      {
+        "kind": "provider.join",
+        "ok": true
+      },
+      {
+        "kind": "provider.socket-close",
+        "ok": true
+      }
+    ],
+    "evidence": {
+      "rust/target/epic5-5-028-a1/native-regression/native-snapshot-evidence.json": "1e281183200e2edb39563c3550075d436193d07626eb27d6647a0b92bed40249",
+      "rust/target/epic5-5-028-a1/native-regression/native-runtime.log": "1b2b9bcadaaa0c622df046bc386a1320584d37fe1203424370119887fd76fb2a",
+      "rust/target/epic5-5-028-a1/native-regression/runtime-bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee"
+    }
+  },
+  "checks": {
+    "pinned_original_exclusion": 1,
+    "native_exclusion": 1,
+    "native_regular_snapshot_regression": 1,
+    "canonical_bun_tasks": 35,
+    "pylint": true,
+    "same_binary_and_bridge": "specs/evidence/rust-m4-worktree-snapshot/attempt-02.json",
+    "native_binary_sha256": "dcc4172ae47858cf848063b8cbd2df7264602351b6385b69e2cf0d703cb72ff2",
+    "all_owned_fixtures_removed": true
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "EXCLUDE01–03 and preserved 5-027 default test case."
+  },
+  "accepted": true,
+  "product_revision": "a837db888e88f279c02139f0d257077df1ad3d7a",
+  "audit_sha256": "86416def529c65aca042fdb7de592969e5e2852261b2c1a3f9e28be97c3e9105"
+}
