@@ -1,0 +1,88 @@
+{
+  "story": "5-034",
+  "legacy": "M4.06.r05",
+  "attempt": 1,
+  "accepted": true,
+  "product_commit": "f924e6748c06aa57195099f91792cd9688b5467b",
+  "original_reference": {
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "pinned_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "source_hashes": {
+      "packages/schema/src/shell.ts": "1ed56036245671a9abbac8dd38359c4f4527f72f3ae9fbe2d1c080fee8c24946",
+      "packages/server/src/handlers/shell.ts": "09dced1d179d6529a108f41251d0178ab383d9244cfe3955855f250838c49545"
+    },
+    "gap": "Earlier accepted Original capture ended with successful DELETE and a GET; repeat and unused DELETE with a separate live witness were not observed.",
+    "probe": {
+      "deletes": {
+        "first_delete_http": 204,
+        "repeated_delete_http": 204,
+        "unknown_delete_http": 204
+      },
+      "reads": {
+        "removed_get_http": 404,
+        "unknown_get_http": 404,
+        "unknown_output_http": 404
+      },
+      "second_same_running_pid_generation": true,
+      "second_exit": 0,
+      "second_output": "WITNESS_DONE\n",
+      "owned_leaders_and_service_reaped": true,
+      "profile_removed": true,
+      "fixture_unchanged": true
+    },
+    "raw_capture_sha256": "382400f28f70fe8c6a974df9204dbd2fb2899c362065cf162693494989cd9992",
+    "harness_sha256": "faa856a564430d181603f54f85cace7d74e754c7730de4b8707743d8e536df5b"
+  },
+  "native": {
+    "binary_sha256": "3b87f9941bde5cf0f3844b26af4bc5d507b814791a572d4f8b5df8580f4768d3",
+    "stops": {
+      "first": null,
+      "repeat": null,
+      "unused": null
+    },
+    "stale_reads": {
+      "getA": "NOT_FOUND",
+      "outputA": "NOT_FOUND",
+      "getUnused": "NOT_FOUND",
+      "outputUnused": "NOT_FOUND"
+    },
+    "malformed": {
+      "missing": "INVALID_REQUEST",
+      "nonString": "INVALID_REQUEST",
+      "empty": "INVALID_REQUEST",
+      "unknownField": "INVALID_REQUEST"
+    },
+    "second_same_running_pid_generation": {
+      "pid": 35,
+      "startTick": 18312923
+    },
+    "second_exit": 0,
+    "second_completion_output_observed": true,
+    "first_release_absent": true,
+    "both_reaped": true,
+    "fixture_unchanged": true,
+    "private_net_pid_namespaces": true,
+    "fixtures_removed": true,
+    "raw_capture_sha256": "6a22965726068dba933822fc62d3a3f673ef1ae6985e42a3c2d7902b9c4bccaa"
+  },
+  "verification": {
+    "spawn_regression": "passed",
+    "status_regression": "passed",
+    "output_regression": "passed",
+    "active_stop_regression": "passed",
+    "trusted_shell_regression": "passed",
+    "rust_tests": {
+      "passed": 57,
+      "failed": 0,
+      "ignored_preexisting": 10,
+      "log_sha256": "8584433340139eba93e65101ebefe06ebaf18e4f7df76b938cd5429de6f098f4"
+    },
+    "release_build": "passed",
+    "rustfmt": "passed",
+    "clippy": "passed",
+    "pylint_focused": "passed",
+    "canonical_bun_check": "35 / 35 on the identical packages tree",
+    "independent_review": "CLEAR"
+  },
+  "scope": "Linux ARM64 explicit trusted logical Agent JSONL. Valid unused sh_ handle and repeated stop match managed Original public DELETE. Existing Native malformed field validation and NOT_FOUND reads are retained."
+}
