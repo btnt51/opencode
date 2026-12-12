@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: 'a837db888e88f279c02139f0d257077df1ad3d7a'
+product_revision: '9bb10d9c333551030d30be65ef14ddd93bc97b0d'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -93,3 +93,4 @@ deferred: []
 - **5-026 ожидает решения по контракту.** Original 2.3.2 вернул известный синтетический ключ в stdout/stderr, истории сессии, результате для модели и SSE. Публичный статус команды и служебный журнал значения не содержали. Паритет этого вывода и маскирование задают разные результаты. Две попытки из 14 записаны, Native-изменения для истории не внесены. [Свидетельство](../../specs/evidence/rust-m4-shell-environment-redaction/attempt-02.json).
 - **5-027 принята на попытке 2/14.** `--snapshots true` сохраняет Git-деревья до и после шага с правкой. Идентификаторы и содержимое совпали с Original и сохранились после перезапуска. Git-индекс и HEAD не изменились. Rust build, 57 Rust-тестов, Clippy, bridge typecheck, 35 задач `bun run check`, сетевые и обычные сценарии shell и ревью прошли. [Свидетельство](../../specs/evidence/rust-m4-worktree-snapshot/attempt-02.json).
 - **5-028 принята на попытке 1/14.** Файл, исключённый через `.git/info/exclude`, сохранил байты и права. Ни его путь, ни Git-объект с синтетическим значением не попали в хранилища снимков Original и Rust. Отслеживаемые деревья и история совпали после перезапуска. Прошли прогоны с исключением и без него, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-worktree-snapshot-exclusion/attempt-01.json).
+- **5-029 принята на попытке 1/14.** `session.diff` возвращает записанный diff завершённого запроса в одной Location. Одна правка дала точный Git patch, совпавший с публичным ответом Original, включая результат после перезапуска. История, исходный индекс и содержимое деревьев сохранились. Прошли обе регрессии снимков, 57 Rust-тестов, Clippy, bridge typecheck, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-worktree-snapshot-diff/attempt-01.json).

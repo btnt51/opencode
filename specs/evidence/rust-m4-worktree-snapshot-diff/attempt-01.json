@@ -1,0 +1,467 @@
+{
+  "story": "5-029",
+  "legacy": "M4.13.r03",
+  "original": {
+    "story": "5-029",
+    "legacy": "M4.13.r03",
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "gap": "The accepted tracked snapshot receipt verified state and history, but did not call the Original public Session diff route. Exact status, structured shape and bytes after reopen need one targeted Original observation.",
+    "probe": "Owned tracked.txt one→two, independent Git patch oracle, Original GET session diff with explicit from/context 3 and default, same path after natural reopen, and unchanged recorded state.",
+    "pinned_source_sha256": {
+      "packages/core/src/session/diff.ts": "9f2bce00a75f40276c09194ed4853e9647e53d17d9c737952c6f0102b9029cc3",
+      "packages/core/src/snapshot.ts": "78985d64da01ff6403952221a19286222627e3b53bb95a9c5bfa116252f20a53",
+      "packages/schema/src/file-diff.ts": "4a299caedfe79891ded263a76270650dbd362bb7470fc6033e7eef8d2baec04f",
+      "packages/protocol/src/groups/session.ts": "cd1b7063c80b7c5085c275f4f1f264ac9f04b31d3d58325690d47f68833388fa"
+    },
+    "source_sha256": {
+      "/tmp/opencode-epic5-original-snapshot-diff.sh": "775af128d586bd9df6032b58f3776bddce2ac858c9687786b9316bcefc7f5d0b",
+      "/tmp/opencode-epic5-original-snapshot-diff.py": "9b83b15ec1d065ad47d1998dd22f702219569f5b48da4276532a896f59395cdb",
+      "/tmp/opencode-epic5-shell-permission-original.py": "29fe3b79c9e6bc9bdc27496149a7c1243b35de2c58b4a8e91f9c3eac5e3f2348"
+    },
+    "observed": {
+      "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+      "expected": {
+        "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      },
+      "snapshots": [
+        {
+          "id": "msg_26b62841c001S61P8aHFGMzhFU",
+          "snapshot": {
+            "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": [
+              "tracked.txt"
+            ]
+          }
+        },
+        {
+          "id": "msg_26b62869e001snPQESRRyJkGT0",
+          "snapshot": {
+            "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": []
+          }
+        }
+      ],
+      "snapshots_after_reopen": [
+        {
+          "id": "msg_26b62841c001S61P8aHFGMzhFU",
+          "snapshot": {
+            "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": [
+              "tracked.txt"
+            ]
+          }
+        },
+        {
+          "id": "msg_26b62869e001snPQESRRyJkGT0",
+          "snapshot": {
+            "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": []
+          }
+        }
+      ],
+      "wire": {
+        "explicit": {
+          "status": 200,
+          "body": {
+            "data": [
+              {
+                "file": "tracked.txt",
+                "patch": "diff --git a/tracked.txt b/tracked.txt\nindex 5626abf..f719efd 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-one\n+two\n",
+                "additions": 1,
+                "deletions": 1,
+                "status": "modified"
+              }
+            ]
+          }
+        },
+        "default": {
+          "status": 200,
+          "body": {
+            "data": [
+              {
+                "file": "tracked.txt",
+                "patch": "diff --git a/tracked.txt b/tracked.txt\nindex 5626abf..f719efd 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-one\n+two\n",
+                "additions": 1,
+                "deletions": 1,
+                "status": "modified"
+              }
+            ]
+          }
+        },
+        "expected": {
+          "data": [
+            {
+              "file": "tracked.txt",
+              "status": "modified",
+              "additions": 1,
+              "deletions": 1,
+              "patch": "diff --git a/tracked.txt b/tracked.txt\nindex 5626abf..f719efd 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-one\n+two\n"
+            }
+          ]
+        },
+        "after_reopen": {
+          "status": 200,
+          "body": {
+            "data": [
+              {
+                "file": "tracked.txt",
+                "patch": "diff --git a/tracked.txt b/tracked.txt\nindex 5626abf..f719efd 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-one\n+two\n",
+                "additions": 1,
+                "deletions": 1,
+                "status": "modified"
+              }
+            ]
+          }
+        }
+      },
+      "worktree_before": {
+        "head": "b052e96a5a253cf6fe14fb6665d4526b5bb37491",
+        "index_sha256": "592774a27e3ee37688c76a1c4f9277b0cac9ab30faf76ca9069904d5f7aca9a6",
+        "status": "",
+        "mode": 436,
+        "file": "one\n"
+      },
+      "worktree_after": {
+        "head": "b052e96a5a253cf6fe14fb6665d4526b5bb37491",
+        "index_sha256": "592774a27e3ee37688c76a1c4f9277b0cac9ab30faf76ca9069904d5f7aca9a6",
+        "status": " M tracked.txt\n",
+        "mode": 436,
+        "file": "two\n"
+      },
+      "worktree_after_reopen": {
+        "head": "b052e96a5a253cf6fe14fb6665d4526b5bb37491",
+        "index_sha256": "592774a27e3ee37688c76a1c4f9277b0cac9ab30faf76ca9069904d5f7aca9a6",
+        "status": " M tracked.txt\n",
+        "mode": 436,
+        "file": "two\n"
+      },
+      "history_equal_after_reopen": true,
+      "cleanup": [
+        {
+          "reader_joined": true,
+          "event_error": null,
+          "server_reaped": true
+        },
+        {
+          "reader_joined": true,
+          "event_error": null,
+          "server_reaped": true
+        }
+      ],
+      "profile_removed": true,
+      "provider_joined": true
+    },
+    "owned_fixture_removed": true,
+    "raw_receipt_sha256": "e6ae120ecf0232afbbdde8c93ff1ab0e568c4e8691bd445f040f15b5ae5f2829",
+    "frozen_expected_sha256": "dd9289d37b3f23c6ae114913ef1b58c4b72cee7cf22cc91a249a7adcd32f1e9e"
+  },
+  "native_binary_sha256": "2d187456dc6bc337e3dcd2d2417d8c1c5a82ed147f7a7ed57cec791751037437",
+  "native": {
+    "tree_bytes": {
+      "start": "one\n",
+      "end": "two\n"
+    },
+    "snapshots_before_and_after_reopen": [
+      {
+        "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      },
+      {
+        "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      }
+    ],
+    "source_index_sha256": "3952c8aeb566b3049eef7b45fb5c8c80be598345b3d2b786bd6d9499aa4f9413",
+    "diff": {
+      "wire": {
+        "data": [
+          {
+            "file": "tracked.txt",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1,
+            "patch": "diff --git a/tracked.txt b/tracked.txt\nindex 5626abf..f719efd 100644\n--- a/tracked.txt\n+++ b/tracked.txt\n@@ -1 +1 @@\n-one\n+two\n"
+          }
+        ]
+      },
+      "error_codes": {
+        "unknownSession": "NOT_FOUND",
+        "unknownItem": "NOT_FOUND",
+        "foreignFrom": "NOT_FOUND",
+        "invalidFrom": "INVALID_REQUEST",
+        "unsupportedTo": "INVALID_REQUEST",
+        "unsupportedContext": "INVALID_REQUEST"
+      },
+      "empty_session": {
+        "data": []
+      },
+      "identical_after_reopen": true,
+      "unchanged_fixture": {
+        "head": "3080a39576fcbf3baf0975c1f3554e8f992b3cc2",
+        "indexSha256": "3952c8aeb566b3049eef7b45fb5c8c80be598345b3d2b786bd6d9499aa4f9413",
+        "mode": "0o664",
+        "bytesHex": "74776f0a"
+      },
+      "unchanged_history": true
+    },
+    "excluded": null,
+    "cleanup": [
+      {
+        "agent": "first",
+        "outcome": {
+          "reply": {
+            "id": "req-114",
+            "ok": true,
+            "result": null
+          },
+          "exit": 0,
+          "elapsed": 0.21504210500279441,
+          "fallback": null,
+          "errors": [],
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "agent": "reopened",
+        "outcome": {
+          "reply": {
+            "id": "req-6",
+            "ok": true,
+            "result": null
+          },
+          "exit": 0,
+          "elapsed": 0.2721106850076467,
+          "fallback": null,
+          "errors": [],
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "kind": "provider.shutdown",
+        "ok": true
+      },
+      {
+        "kind": "provider.join",
+        "ok": true
+      },
+      {
+        "kind": "provider.socket-close",
+        "ok": true
+      }
+    ],
+    "evidence": {
+      "rust/target/epic5-5-029-a1/native-diff/native-snapshot-evidence.json": "9c53d047b7e409ac1202528c6eeb4057b0422b8914e49b75b8d622ad9c2a19b4",
+      "rust/target/epic5-5-029-a1/native-diff/native-runtime.log": "492d5561145be3cace34c69810b5e6bed6058f98a2ff84fa959b5ac3230fcc37",
+      "rust/target/epic5-5-029-a1/native-diff/runtime-bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee"
+    }
+  },
+  "regressions": {
+    "ordinary_snapshot": {
+      "tree_bytes": {
+        "start": "one\n",
+        "end": "two\n"
+      },
+      "snapshots_before_and_after_reopen": [
+        {
+          "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+          "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+        },
+        {
+          "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+          "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+        }
+      ],
+      "source_index_sha256": "7fd02d2e93c8c7ee3150564c311f69b61ee1b1a00fa5c5d3dd512ef6176b96c3",
+      "diff": null,
+      "excluded": null,
+      "cleanup": [
+        {
+          "agent": "first",
+          "outcome": {
+            "reply": {
+              "id": "req-97",
+              "ok": true,
+              "result": null
+            },
+            "exit": 0,
+            "elapsed": 0.26624085201183334,
+            "fallback": null,
+            "errors": [],
+            "reaped": true,
+            "readerStopped": true,
+            "stdinClosed": true,
+            "stdoutClosed": true
+          }
+        },
+        {
+          "agent": "reopened",
+          "outcome": {
+            "reply": {
+              "id": "req-2",
+              "ok": true,
+              "result": null
+            },
+            "exit": 0,
+            "elapsed": 0.5772318789968267,
+            "fallback": null,
+            "errors": [],
+            "reaped": true,
+            "readerStopped": true,
+            "stdinClosed": true,
+            "stdoutClosed": true
+          }
+        },
+        {
+          "kind": "provider.shutdown",
+          "ok": true
+        },
+        {
+          "kind": "provider.join",
+          "ok": true
+        },
+        {
+          "kind": "provider.socket-close",
+          "ok": true
+        }
+      ],
+      "evidence": {
+        "rust/target/epic5-5-029-a1/native-regular/native-snapshot-evidence.json": "4fee671dbf36df1ede29cd4b97d608088a860aa8b0f9cf7ee3efa476979029d8",
+        "rust/target/epic5-5-029-a1/native-regular/native-runtime.log": "e3ba82073ec3d02a22049885ff94cc9ae669dd08b27b8d9a55952e67ccd52e12",
+        "rust/target/epic5-5-029-a1/native-regular/runtime-bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee"
+      }
+    },
+    "excluded_snapshot": {
+      "tree_bytes": {
+        "start": "one\n",
+        "end": "two\n"
+      },
+      "snapshots_before_and_after_reopen": [
+        {
+          "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+          "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+        },
+        {
+          "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+          "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+        }
+      ],
+      "source_index_sha256": "82c901c31d591a47e23842ce90bc0c9409a0a477319664634df30374e59439db",
+      "diff": null,
+      "excluded": {
+        "synthetic_blob_absent": true,
+        "unchanged_fixture": {
+          "path": "excluded.key",
+          "bytesLength": 39,
+          "sha256": "10f5f29ff2b980d366e12f6e6050469c55a031ac8169088475ea65835ae9a68a",
+          "mode": "0o600",
+          "excludeFileSha256": "3d046a6115ef866eac3f6996a3998c61da5f4f31714d7220e4d168563d8c1a62",
+          "checkIgnore": {
+            "returnCode": 0,
+            "stdout": "excluded.key\n",
+            "stderr": ""
+          },
+          "indexSha256": "82c901c31d591a47e23842ce90bc0c9409a0a477319664634df30374e59439db"
+        }
+      },
+      "cleanup": [
+        {
+          "agent": "first",
+          "outcome": {
+            "reply": {
+              "id": "req-111",
+              "ok": true,
+              "result": null
+            },
+            "exit": 0,
+            "elapsed": 0.31871123699238524,
+            "fallback": null,
+            "errors": [],
+            "reaped": true,
+            "readerStopped": true,
+            "stdinClosed": true,
+            "stdoutClosed": true
+          }
+        },
+        {
+          "agent": "reopened",
+          "outcome": {
+            "reply": {
+              "id": "req-2",
+              "ok": true,
+              "result": null
+            },
+            "exit": 0,
+            "elapsed": 0.6217385530180763,
+            "fallback": null,
+            "errors": [],
+            "reaped": true,
+            "readerStopped": true,
+            "stdinClosed": true,
+            "stdoutClosed": true
+          }
+        },
+        {
+          "kind": "provider.shutdown",
+          "ok": true
+        },
+        {
+          "kind": "provider.join",
+          "ok": true
+        },
+        {
+          "kind": "provider.socket-close",
+          "ok": true
+        }
+      ],
+      "evidence": {
+        "rust/target/epic5-5-029-a1/native-excluded/native-snapshot-evidence.json": "51cb48330e5fdfedadaa22b6cba56761fec255a4fb5b382ecc8aaa883cc4c239",
+        "rust/target/epic5-5-029-a1/native-excluded/native-runtime.log": "047c5ee832a347735bd03f0df0171c2e0944973404fe661caa0ff7f523dc94f4",
+        "rust/target/epic5-5-029-a1/native-excluded/runtime-bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee"
+      }
+    }
+  },
+  "owned_fixtures_removed": true,
+  "attempt": 1,
+  "accepted": true,
+  "checks": {
+    "pinned_original_diff_http": 3,
+    "native_delta": 1,
+    "native_snapshot_regressions": 2,
+    "rust_release_build": true,
+    "rust_tests_passed": 57,
+    "rust_tests_ignored": 10,
+    "rust_fmt": true,
+    "rust_clippy": true,
+    "bridge_typecheck": true,
+    "retained_actual_broker_lease_smoke": true,
+    "canonical_bun_tasks": 35,
+    "pylint": true
+  },
+  "evidence_sha256": {
+    "reference-audit.json": "188abc069202f90774df23fcc4956cc3aa326d20ded34d630d48a9242f8b8674",
+    "expected-diff.json": "dd9289d37b3f23c6ae114913ef1b58c4b72cee7cf22cc91a249a7adcd32f1e9e",
+    "cargo-build.log": "151aabeff09e25b900dabfbeeca9e5c530d39aeb884a1bba84feae7d1388bad7",
+    "cargo-test.log": "887a02aaf5f16c01b31c3ab79d038a6c1d9c53367f41f4cc721433d760aa2b6b",
+    "cargo-clippy.log": "d737839f4d7b4b6d6e343f3eda026d8bd66ab7779c7c7f6d57bb4dfdc1bb79ad",
+    "bridge-typecheck.log": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "bridge-lease-audit.json": "b7e00a200545af57c3abd1ca269299dbbc540ff4585b0326bb3357993df6c8dc",
+    "bun-check.log": "2bed711eccf7f2258643f781d041fee9c6c8b478322bfface8c8c0a687d15cdc"
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "DIFF01–03. Active and moved policy rejection checked statically; singleton completed positive and typed unknown/unsupported fields exercised."
+  },
+  "product_revision": "9bb10d9c333551030d30be65ef14ddd93bc97b0d",
+  "audit_sha256": "e310582c78eb59e7d36c5ccc8a6eba086975d37ca9fb8c0b08b1bd7d8f39ec0f"
+}
