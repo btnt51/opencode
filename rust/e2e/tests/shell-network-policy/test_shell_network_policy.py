@@ -88,8 +88,18 @@ class UpstreamHandler(BaseHTTPRequestHandler):
         return
 
     def do_GET(self):
+        redirect_to = getattr(self.server, "redirect_to", None) if self.path == "/start" else None
+        if redirect_to:
+            observation = {"method": self.command, "path": self.path, "status": 302, "location": redirect_to, "contentLength": "0", "headers": dict(self.headers.items())}
+            with self.server.lock:
+                self.server.observations.append(observation)
+            self.send_response(302)
+            self.send_header("Location", redirect_to)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         with self.server.lock:
-            self.server.observations.append({"method": self.command, "path": self.path, "headers": dict(self.headers.items())})
+            self.server.observations.append({"method": self.command, "path": self.path, "status": 200, "headers": dict(self.headers.items())})
         body = b"PB_ALLOWED\n"
         self.send_response(200)
         self.send_header("Content-Length", str(len(body)))
@@ -105,6 +115,7 @@ class CountingHTTPServer(ThreadingHTTPServer):
         self.lock = threading.Lock()
         self.observations = []
         self.accepts = 0
+        self.redirect_to = None
 
     def get_request(self):
         sock, address = super().get_request()
@@ -126,6 +137,7 @@ class ShellNetworkPolicyTests(unittest.TestCase):
             "test_allowed_private_destination_and_capability_guard": ("shell-network-policy-evidence.json", "NETALLOW01-03"),
             "test_proxy_denied_destination_and_same_session_recovery": ("shell-network-relay-deny-evidence.json", "RELAYDENY01-03"),
             "test_proxy_environment_normalization_and_denied_probe": ("shell-network-proxy-evidence.json", "PROXY01-03"),
+            "test_redirect_to_denied_destination_is_followed_and_blocked": ("shell-network-redirect-evidence.json", "REDIRECT01-03"),
         }
         manifest_name, contract = manifests.get(self._testMethodName, ("shell-network-proxy-evidence.json", "PROXY01-03"))
         self.manifest_path = self.artifacts / manifest_name
@@ -330,6 +342,48 @@ try:
         if not refused:
             raise
         sys.stdout.write("PROXY_DENIED\\n")
+except Exception as error:
+    save("setup_or_request_error",errorClass=type(error).__module__+"."+type(error).__name__,errorReason=str(error),refusal=False)
+    raise"""
+        return "/usr/bin/python3 -c " + shlex.quote(code)
+
+    def _redirect_probe_command(self, allowed_port, denied_port, witness_path):
+        code = f"""import http.client,json,os,sys,urllib.request
+witness={str(witness_path)!r}
+initial=f"http://{ENDPOINT_HOST}:{allowed_port}/start"
+denied=f"http://{ENDPOINT_HOST}:{denied_port}/final"
+attempted=[]
+redirects=[]
+class AuditHTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, request):
+        attempted.append({{"method":request.get_method(),"url":request.full_url}})
+        return super().http_open(request)
+class AuditRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, newurl):
+        redirects.append({{"status":code,"method":request.get_method(),"from":request.full_url,"location":headers.get("Location"),"contentLength":headers.get("Content-Length"),"to":newurl}})
+        return super().redirect_request(request,response,code,message,headers,newurl)
+def save(stage, **extra):
+    with open(witness,"w",encoding="utf-8") as stream:
+        json.dump({{"stage":stage,"namespace":os.readlink("/proc/self/ns/net"),"attempted":attempted,"redirects":redirects,**extra}},stream)
+opener=urllib.request.build_opener(AuditHTTPHandler(),AuditRedirectHandler())
+try:
+    try:
+        with opener.open(initial,timeout=4) as response:
+            response.read(4096)
+        save("unexpected_response",responseStatus=response.status)
+        raise RuntimeError("redirected denied destination returned an HTTP response")
+    except Exception as error:
+        if isinstance(error,RuntimeError) and str(error)=="redirected denied destination returned an HTTP response":
+            raise
+        reason=getattr(error,"reason",None)
+        cause=reason if isinstance(reason,BaseException) else error
+        cause_name=type(cause).__module__+"."+type(cause).__name__
+        refused=isinstance(cause,(http.client.RemoteDisconnected,ConnectionResetError)) and not isinstance(cause,ConnectionRefusedError)
+        save("request_refused" if refused else "request_failed",errorClass=type(error).__module__+"."+type(error).__name__,errorReason=str(error),causeClass=cause_name,causeReason=str(cause),refusal=refused)
+        if not refused:
+            raise
+        result={{"redirects":len(redirects),"attempted":[entry["url"] for entry in attempted],"denied":True}}
+        sys.stdout.write(json.dumps(result,separators=(",",":"))+"\\n")
 except Exception as error:
     save("setup_or_request_error",errorClass=type(error).__module__+"."+type(error).__name__,errorReason=str(error),refusal=False)
     raise"""
@@ -744,6 +798,79 @@ except Exception as error:
         stdout_events = [entry["frame"] for entry in observation["events"] if entry.get("frame", {}).get("event") == "tool.output" and entry["frame"].get("callID") == call["id"] and entry["frame"].get("stream") == "stdout"]
         stderr_events = [entry["frame"] for entry in observation["events"] if entry.get("frame", {}).get("event") == "tool.output" and entry["frame"].get("callID") == call["id"] and entry["frame"].get("stream") == "stderr"]
         self.assertEqual("".join(frame.get("text", "") for frame in stdout_events), "PROXY_DENIED\n")
+        self.assertEqual("".join(frame.get("text", "") for frame in stderr_events), "")
+        history_tool = self._history_tool(observation, call["id"])
+        provider_tool = next(message for message in observation["providerRequests"][1]["body"]["messages"] if message.get("role") == "tool" and message.get("tool_call_id") == call["id"])
+        self.assertEqual(completions[0]["content"], history_tool["content"])
+        self.assertEqual(provider_tool["content"], history_tool["content"])
+        self.assertEqual(self._assistant_continuation(observation), "NET_DONE")
+        self.assertEqual(observation["providerResponses"][1][0]["choices"][0]["delta"]["content"], "NET_DONE")
+
+    def test_redirect_to_denied_destination_is_followed_and_blocked(self):
+        denied = CountingHTTPServer((ENDPOINT_HOST, 0))
+        self._start_owned_server(denied, "redirect-denied")
+        allowed_port = self.upstream.server_address[1]
+        denied_port = denied.server_address[1]
+        self.assertNotEqual(allowed_port, denied_port)
+        initial_url = f"http://{ENDPOINT_HOST}:{allowed_port}/start"
+        denied_url = f"http://{ENDPOINT_HOST}:{denied_port}/final"
+        self.upstream.redirect_to = denied_url
+        policy = self._policy("redirect-deny", port=allowed_port)
+        witness_path = self.project / ("redirect-witness-" + uuid.uuid4().hex + ".json")
+        command = self._redirect_probe_command(allowed_port, denied_port, witness_path)
+        public_evidence = {
+            "allowedPort": allowed_port,
+            "deniedPort": denied_port,
+            "initialURL": initial_url,
+            "deniedURL": denied_url,
+            "witnessPath": str(witness_path),
+            "sourceBefore": self._listener_snapshot(self.upstream),
+            "deniedBefore": self._listener_snapshot(denied),
+        }
+        observation = self._run_agent_case("redirect-deny", policy, command, public_evidence=public_evidence, assert_calls=False)
+        observation["commandWitness"] = json.loads(witness_path.read_text(encoding="utf-8")) if witness_path.exists() else None
+        observation["sourceFinal"] = self._listener_snapshot(self.upstream)
+        observation["deniedFinal"] = self._listener_snapshot(denied)
+        self._save()
+
+        self.assertTrue(all(call["ok"] for call in observation["calls"]), observation["calls"])
+        self.assertEqual(observation["profile"]["allow"], [{"host": ENDPOINT_HOST, "ports": [allowed_port], "private": True}])
+        self.assertEqual(len(observation["providerRequests"]), 2)
+        self.assertEqual(len(observation["providerResponses"]), 2)
+        self.assertEqual(observation["sourceBefore"], {"accepts": 0, "requests": []})
+        self.assertEqual(observation["sourceFinal"]["accepts"], 1)
+        self.assertEqual(len(observation["sourceFinal"]["requests"]), 1)
+        source_request = observation["sourceFinal"]["requests"][0]
+        self.assertEqual((source_request["method"], source_request["path"], source_request["status"], source_request["location"], source_request["contentLength"]), ("GET", "/start", 302, denied_url, "0"))
+        self.assertEqual(observation["deniedFinal"], {"accepts": 0, "requests": []})
+        witness = observation["commandWitness"]
+        self.assertIsNotNone(witness)
+        self.assertEqual(witness["stage"], "request_refused")
+        self.assertRegex(witness["namespace"], r"^net:\[\d+\]$")
+        self.assertNotEqual(witness["namespace"], observation["transportCapture"]["testNamespace"])
+        self.assertEqual(witness["redirects"], [{"status": 302, "method": "GET", "from": initial_url, "location": denied_url, "contentLength": "0", "to": denied_url}])
+        self.assertEqual(witness["attempted"], [{"method": "GET", "url": initial_url}, {"method": "GET", "url": denied_url}])
+        self.assertIn(witness["causeClass"], ("http.client.RemoteDisconnected", "builtins.ConnectionResetError"))
+        self.assertTrue(witness["errorReason"])
+        self.assertTrue(witness["causeReason"])
+        self.assertTrue(witness["refusal"])
+        call = self._shell_call(observation)
+        self.assertEqual(call["id"], self.provider.call_id)
+        self.assertEqual(call["function"]["name"], "shell")
+        self.assertEqual(json.loads(call["function"]["arguments"]), {"command": command, "timeout": 5000})
+        first_response_call = observation["providerResponses"][0][0]["choices"][0]["delta"]["tool_calls"][0]
+        self.assertEqual(first_response_call["id"], call["id"])
+        self.assertEqual(first_response_call["function"]["name"], call["function"]["name"])
+        self.assertEqual(json.loads(first_response_call["function"]["arguments"]), json.loads(call["function"]["arguments"]))
+        expected_stdout = json.dumps({"redirects": 1, "attempted": [initial_url, denied_url], "denied": True}, separators=(",", ":")) + "\n"
+        result = self._tool_result(observation)
+        self.assertEqual(result, {"stdout": expected_stdout, "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
+        completions = [entry["frame"] for entry in observation["events"] if entry.get("frame", {}).get("event") == "tool.completed" and entry["frame"].get("callID") == call["id"]]
+        self.assertEqual(len(completions), 1)
+        self.assertEqual(json.loads(completions[0]["content"]), result)
+        stdout_events = [entry["frame"] for entry in observation["events"] if entry.get("frame", {}).get("event") == "tool.output" and entry["frame"].get("callID") == call["id"] and entry["frame"].get("stream") == "stdout"]
+        stderr_events = [entry["frame"] for entry in observation["events"] if entry.get("frame", {}).get("event") == "tool.output" and entry["frame"].get("callID") == call["id"] and entry["frame"].get("stream") == "stderr"]
+        self.assertEqual("".join(frame.get("text", "") for frame in stdout_events), expected_stdout)
         self.assertEqual("".join(frame.get("text", "") for frame in stderr_events), "")
         history_tool = self._history_tool(observation, call["id"])
         provider_tool = next(message for message in observation["providerRequests"][1]["body"]["messages"] if message.get("role") == "tool" and message.get("tool_call_id") == call["id"])
