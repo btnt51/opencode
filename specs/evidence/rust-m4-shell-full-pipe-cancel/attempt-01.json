@@ -1,0 +1,57 @@
+{
+  "story": "5-042",
+  "legacy": "M4.12.r04",
+  "attempt": 1,
+  "accepted": true,
+  "product_commit": "25364d5b6a39eae9ec4b70b8d0b4ee11946a853f",
+  "fixture": {
+    "command": "exec /usr/bin/python3 full-pipe-owned.py",
+    "script_sha256": "5f7c470636bdf5beeff4c6860db806a49711f068cd34e07206365fc02fde7a40",
+    "capacity_bytes": 4096,
+    "queued_bytes": 4096,
+    "additional_write_bytes": 1,
+    "positive_wait_witness": "anon_pipe_write",
+    "timeout_ms": 30000,
+    "project_preserved": true
+  },
+  "original": {
+    "bin": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "raw_capture_sha256": "4ec2a3cf5808d03db56023a7e164bc29f68e03f01aa9c0895c22bf337a039285",
+    "DELETE": 204,
+    "subsequent_GET": 404,
+    "seconds_to_reap": 0.0361,
+    "followup_owned_command": {
+      "exit": 0,
+      "output": "AFTER_CANCEL\n"
+    },
+    "process_service_fixture_cleanup": true
+  },
+  "native": {
+    "binary_sha256": "93be625dab17895eda8e56ac98547694c17dcf2f0dd6b41624901362a1594b87",
+    "raw_capture_sha256": "f22bff7f1facbb4d7e3a20803c39e4dcf00a9ce168c7fb7e8306d3013af9e2a2",
+    "cancelled_tool_result": {
+      "stdout": "PIPE_FULL_READY\n",
+      "stderr": "",
+      "exit": null,
+      "signal": 15,
+      "timedOut": false,
+      "cancelled": true,
+      "truncated": false
+    },
+    "history_reason": "user",
+    "matching_tool_history": true,
+    "seconds_to_reap": 0.2252,
+    "next_same_session": "NEXT_DONE",
+    "provider_requests": 2,
+    "clean_process_agent_listeners_fixture": true
+  },
+  "checks": {
+    "original_log_sha256": "b11597309f2d6f28bbfdcbef0c577ce091660a8d329c7e13cdae8781a2c10899",
+    "native_log_sha256": "51e08fef578c13ef1d9752223caaf7f9a51a9923205da2525bd61733913ba671",
+    "independent_public_contract_validation": "CLEAR",
+    "independent_review": "CLEAR",
+    "same_binary_shell_regression": "specs/evidence/rust-m4-shell-deadline/attempt-01.json"
+  },
+  "scope": "One process blocked on its own full Linux anonymous pipe, with one additional one-byte write. The layer carrying stdout differs between Original and Native, and separate app transport backpressure is outside this scope."
+}
