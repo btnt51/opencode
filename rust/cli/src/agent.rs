@@ -26,6 +26,7 @@ use tokio::sync::mpsc;
 
 pub(super) type Result<T> = std::result::Result<T, &'static str>;
 struct Config {
+    provider_disabled: bool,
     model_route: Option<String>,
     model_transport_ws: bool,
     model_host: Arc<logical::ModelHost>,
@@ -122,6 +123,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         if ![
             "--model-transport",
             "--model-route",
+            "--provider-policy",
             "--locations-config",
             "--db",
             "--directory",
@@ -284,6 +286,20 @@ fn config(args: &[OsString]) -> Result<Config> {
         "logical" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
+    let provider_disabled = match values
+        .get("--provider-policy")
+        .copied()
+        .unwrap_or("configured")
+    {
+        "configured" => false,
+        "disabled" => true,
+        _ => return Err("INVALID_ARGUMENTS"),
+    };
+    if values.contains_key("--provider-policy")
+        && (!logical || model_transport_ws || model_route.is_some())
+    {
+        return Err("INVALID_ARGUMENTS");
+    }
     let snapshots = match values.get("--snapshots").copied().unwrap_or("false") {
         "false" => false,
         "true" if logical => true,
@@ -458,6 +474,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         Arc::get_mut(profile).unwrap().model_host = model_host.clone();
     }
     Ok(Config {
+        provider_disabled,
         model_route,
         model_transport_ws,
         model_host,
@@ -730,6 +747,9 @@ fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
 }
 fn policy(c: &Config) -> Value {
     let mut value = json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"},"instructions":if c.instructions.is_some() {"v2"} else {"off"},"instructionConfig":c.instructions.as_ref().map(|profile| &profile.config)});
+    if c.provider_disabled {
+        value["providerPolicy"] = json!("disabled");
+    }
     if c.snapshots {
         value["snapshots"] = json!(true);
     }
@@ -1506,6 +1526,9 @@ async fn execute(
         opencode_rust::session_execution::CancelSignal,
     ),
 ) -> Result<()> {
+    if c.provider_disabled {
+        return Err("PROVIDER_DISABLED");
+    }
     if c.logical {
         return logical::execute(c, db, bridge, client, s, item, progress).await;
     }

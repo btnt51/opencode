@@ -310,7 +310,7 @@ impl Adapter {
                 .first()
                 .is_some_and(|item| item["type"] == "move")
             };
-            let skills = if !moving && c.instructions.is_some() {
+            let skills = if !moving && !c.provider_disabled && c.instructions.is_some() {
                 let selected = selection(&self.db.lock().unwrap(), s)?;
                 let mut bridge = self.bridge.lock().await;
                 let instance = bridge.instance(&c, &selected).await?;
@@ -795,11 +795,11 @@ impl Adapter {
                 } else {
                     result.err().unwrap_or("").to_owned()
                 };
-                save_execution(
-                    &db,
-                    s,
-                    &json!({"itemID":root,"status":if interrupted{"interrupted"}else if result.is_err(){"failed"}else{"completed"},"reason":if result.is_err(){Some(reason.as_str())}else{None},"steps":steps}),
-                )?;
+                let mut execution = json!({"itemID":root,"status":if interrupted{"interrupted"}else if result.is_err(){"failed"}else{"completed"},"reason":if result.is_err(){Some(reason.as_str())}else{None},"steps":steps});
+                if result == Err("PROVIDER_DISABLED") {
+                    execution["error"] = json!({"type":"provider.no-route","message":format!("Model unavailable: native/{}",c.model)});
+                }
+                save_execution(&db, s, &execution)?;
                 let mut event = if interrupted {
                     json!({"event":"execution.interrupted","sessionID":s,"itemID":root,"reason":reason})
                 } else if let Err(code) = result {
