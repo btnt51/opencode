@@ -46,6 +46,7 @@ struct Config {
     tool_policy: String,
     search_binary: Option<String>,
     formatter: Option<formatter::Profile>,
+    filesystem_policy: Option<filesystem_policy::Profile>,
     permission: Option<permission::Profile>,
     forms: form::Service,
     managed: bool,
@@ -134,6 +135,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--tool-policy",
             "--search-binary",
             "--formatter-config",
+            "--filesystem-policy",
             "--permission-config",
             "--restart-recovery",
             "--recovery-max-attempts",
@@ -313,6 +315,19 @@ fn config(args: &[OsString]) -> Result<Config> {
             formatter::Profile::load(path)
         })
         .transpose()?;
+    let filesystem_policy = values
+        .get("--filesystem-policy")
+        .map(|path| {
+            if !cfg!(target_os = "linux")
+                || !logical
+                || tool_policy != "write"
+                || formatter.is_some()
+            {
+                return Err("INVALID_ARGUMENTS");
+            }
+            filesystem_policy::Profile::load(path, &directory)
+        })
+        .transpose()?;
     let instructions = instructions::Profile::resolve(
         values.get("--instructions").copied().unwrap_or("off"),
         values.get("--instruction-config").copied(),
@@ -445,6 +460,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         tool_policy: tool_policy.to_owned(),
         search_binary,
         formatter,
+        filesystem_policy,
         permission,
         forms: form::Service::new(),
         managed,
@@ -702,6 +718,9 @@ fn policy(c: &Config) -> Value {
     }
     if c.tool_policy == "search" {
         value["searchBinary"] = json!(c.search_binary);
+    }
+    if c.filesystem_policy.is_some() {
+        value["filesystemPolicy"] = json!({"enabled":true});
     }
     if let Some(profile) = &c.formatter {
         value["formatterConfig"] = profile.config.clone();
@@ -1429,6 +1448,7 @@ async fn run(
 }
 mod codemode;
 mod execution;
+mod filesystem_policy;
 mod form;
 mod formatter;
 mod logical;

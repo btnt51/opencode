@@ -39,6 +39,14 @@ pub(super) async fn execute(
     let path = normalize(&Path::new(directory).join(input));
     let resource = gate.resource(&path)?;
     let _guards = lock_paths(std::slice::from_ref(&path)).await;
+    if gate
+        .config
+        .filesystem_policy
+        .as_ref()
+        .is_some_and(|profile| !profile.permits(&path))
+    {
+        return Ok(io_error(name, input));
+    }
     let preview = mutate(name, args, directory, false);
     if preview.is_error
         && !["NO_MATCH", "MULTIPLE_MATCHES"]
@@ -51,6 +59,15 @@ pub(super) async fn execute(
         .await?;
     if preview.is_error {
         return Ok(preview);
+    }
+    // Permission prompts may suspend execution while filesystem entries change.
+    if gate
+        .config
+        .filesystem_policy
+        .as_ref()
+        .is_some_and(|profile| !profile.permits(&path))
+    {
+        return Ok(io_error(name, input));
     }
     let before = if formatter && name == "edit" {
         fs::read(&path).ok()
