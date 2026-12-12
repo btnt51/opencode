@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: '1deaba652b095136ceb8c79885e2e14d550caaa9'
+product_revision: '4c87ef95f830ce5d28963de24bfbf7e5bf760d16'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -91,3 +91,4 @@ deferred: []
 - **5-024 принята на попытке 1/14.** Изолированная команда получила разрешённую `LANG=C.UTF-8` через окружение своего запуска. У контроллера осталось `LANG=C`, а файлы и listener не изменились. Совпало принятое наблюдение Original. Прошли пять тестов restricted shell, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-shell-environment-allow/attempt-01.json).
 - **5-025 принята на попытке 1/14.** Синтетическая `OPENCODE_TEST_SECRET` была задана агенту, а изолированная команда подтвердила отсутствие самого ключа. Значение не появилось в публичном результате. Контроллер и файлы не изменились. Совпало принятое наблюдение Original. Прошли шесть тестов restricted shell, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-shell-environment-omit/attempt-01.json).
 - **5-026 ожидает решения по контракту.** Original 2.3.2 вернул известный синтетический ключ в stdout/stderr, истории сессии, результате для модели и SSE. Публичный статус команды и служебный журнал значения не содержали. Паритет этого вывода и маскирование задают разные результаты. Две попытки из 14 записаны, Native-изменения для истории не внесены. [Свидетельство](../../specs/evidence/rust-m4-shell-environment-redaction/attempt-02.json).
+- **5-027 принята на попытке 2/14.** `--snapshots true` сохраняет Git-деревья до и после шага с правкой. Идентификаторы и содержимое совпали с Original и сохранились после перезапуска. Git-индекс и HEAD не изменились. Rust build, 57 Rust-тестов, Clippy, bridge typecheck, 35 задач `bun run check`, сетевые и обычные сценарии shell и ревью прошли. [Свидетельство](../../specs/evidence/rust-m4-worktree-snapshot/attempt-02.json).

@@ -1,0 +1,123 @@
+{
+  "story": "5-027",
+  "legacy": "M4.13.r01",
+  "attempt": 1,
+  "accepted": false,
+  "original_reference": {
+    "story": "5-027",
+    "legacy": "M4.13.r01",
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "gap": "The pinned source and tests describe Git worktree snapshots, but the retained evidence has no actual registered write with exact start/end trees and metadata restart. The previous Session/context checkpoints are separate.",
+    "probe": "Owned Git repository with one tracked text file, real registered write followed by text-only model completion, public history and reopened service, retained tree object bytes, one intended worktree edit.",
+    "pinned_source_sha256": {
+      "packages/core/src/snapshot.ts": "78985d64da01ff6403952221a19286222627e3b53bb95a9c5bfa116252f20a53",
+      "packages/core/src/session/runner/step.ts": "0a0cc4ee22b0c732e8810ad79dd03cdce3f637e5a7d05e6ae41e0f6d69bb7462",
+      "packages/core/src/session/message-updater.ts": "9a2374f6abc96059e2c943c283efc22784862a12e26b7211c2f394771fb033fa",
+      "packages/core/test/snapshot.test.ts": "a708dc85c10911999a02e3705e418427eae5c6b7a7ef7b8473e0d488faaf01d7"
+    },
+    "source_sha256": {
+      "/tmp/opencode-epic5-original-snapshot-runtime.sh": "3bf5b0534a0abcc0916934e5c28e9eeacfe6d84c310d1d17e5e81195554823b9",
+      "/tmp/opencode-epic5-original-snapshot.py": "039344e9fd0e92fd9cfc367146f91b00eb5ed7dee04ff055964dfe83ebb01923",
+      "/tmp/opencode-epic5-shell-permission-original.py": "29fe3b79c9e6bc9bdc27496149a7c1243b35de2c58b4a8e91f9c3eac5e3f2348"
+    },
+    "observed": {
+      "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+      "expected": {
+        "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      },
+      "snapshots": [
+        {
+          "id": "msg_26b4bd243001hNiv5oCKU9QDek",
+          "snapshot": {
+            "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": [
+              "tracked.txt"
+            ]
+          }
+        },
+        {
+          "id": "msg_26b4bdab7001leb7vNfqWO5X2a",
+          "snapshot": {
+            "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": []
+          }
+        }
+      ],
+      "snapshots_after_reopen": [
+        {
+          "id": "msg_26b4bd243001hNiv5oCKU9QDek",
+          "snapshot": {
+            "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": [
+              "tracked.txt"
+            ]
+          }
+        },
+        {
+          "id": "msg_26b4bdab7001leb7vNfqWO5X2a",
+          "snapshot": {
+            "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": []
+          }
+        }
+      ],
+      "trees_read_back": {
+        "start": "one\n",
+        "end": "two\n"
+      },
+      "worktree_before": {
+        "head": "5cde843ae4146d718000b90002fa8c31e45f9222",
+        "index_sha256": "8d6e9ab4648c5440c09831c9ece43944e2dfecb5462d924d04b4fdcf844824d4",
+        "status": "",
+        "mode": 436,
+        "file": "one\n"
+      },
+      "worktree_after": {
+        "head": "5cde843ae4146d718000b90002fa8c31e45f9222",
+        "index_sha256": "8d6e9ab4648c5440c09831c9ece43944e2dfecb5462d924d04b4fdcf844824d4",
+        "status": " M tracked.txt\n",
+        "mode": 436,
+        "file": "two\n"
+      },
+      "worktree_after_reopen": {
+        "head": "5cde843ae4146d718000b90002fa8c31e45f9222",
+        "index_sha256": "8d6e9ab4648c5440c09831c9ece43944e2dfecb5462d924d04b4fdcf844824d4",
+        "status": " M tracked.txt\n",
+        "mode": 436,
+        "file": "two\n"
+      },
+      "history_equal_after_reopen": true,
+      "cleanup": [
+        {
+          "reader_joined": true,
+          "event_error": null,
+          "server_reaped": true
+        },
+        {
+          "reader_joined": true,
+          "event_error": null,
+          "server_reaped": true
+        }
+      ],
+      "profile_removed": true,
+      "provider_joined": true
+    },
+    "owned_fixture_removed": true,
+    "original_observation_sha256": "dde594348f8e72817384eeb0277ae201519232bd465b70e413097e62e0c9d3a8"
+  },
+  "native_e2e_started": false,
+  "canonical_bun_tasks": 35,
+  "review": {
+    "verdict": "correction required",
+    "findings": [
+      "SNAP01: fixture porcelain status was .strip()ped, losing the expected leading Git status column.",
+      "SNAP03: failed setUp teardown and suppressed/skipped cleanup outcomes could hide failure."
+    ]
+  },
+  "reference_audit_sha256": "64d6b6e849f1bade4e64971f7c9d3fcac56fb4e441001ef83c0c1cd233ef3414"
+}

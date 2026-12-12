@@ -1,0 +1,249 @@
+{
+  "story": "5-027",
+  "legacy": "M4.13.r01",
+  "attempt": 2,
+  "original": {
+    "story": "5-027",
+    "legacy": "M4.13.r01",
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "gap": "The pinned source and tests describe Git worktree snapshots, but the retained evidence has no actual registered write with exact start/end trees and metadata restart. The previous Session/context checkpoints are separate.",
+    "probe": "Owned Git repository with one tracked text file, real registered write followed by text-only model completion, public history and reopened service, retained tree object bytes, one intended worktree edit.",
+    "pinned_source_sha256": {
+      "packages/core/src/snapshot.ts": "78985d64da01ff6403952221a19286222627e3b53bb95a9c5bfa116252f20a53",
+      "packages/core/src/session/runner/step.ts": "0a0cc4ee22b0c732e8810ad79dd03cdce3f637e5a7d05e6ae41e0f6d69bb7462",
+      "packages/core/src/session/message-updater.ts": "9a2374f6abc96059e2c943c283efc22784862a12e26b7211c2f394771fb033fa",
+      "packages/core/test/snapshot.test.ts": "a708dc85c10911999a02e3705e418427eae5c6b7a7ef7b8473e0d488faaf01d7"
+    },
+    "source_sha256": {
+      "/tmp/opencode-epic5-original-snapshot-runtime.sh": "3bf5b0534a0abcc0916934e5c28e9eeacfe6d84c310d1d17e5e81195554823b9",
+      "/tmp/opencode-epic5-original-snapshot.py": "039344e9fd0e92fd9cfc367146f91b00eb5ed7dee04ff055964dfe83ebb01923",
+      "/tmp/opencode-epic5-shell-permission-original.py": "29fe3b79c9e6bc9bdc27496149a7c1243b35de2c58b4a8e91f9c3eac5e3f2348"
+    },
+    "observed": {
+      "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+      "expected": {
+        "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      },
+      "snapshots": [
+        {
+          "id": "msg_26b4bd243001hNiv5oCKU9QDek",
+          "snapshot": {
+            "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": [
+              "tracked.txt"
+            ]
+          }
+        },
+        {
+          "id": "msg_26b4bdab7001leb7vNfqWO5X2a",
+          "snapshot": {
+            "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": []
+          }
+        }
+      ],
+      "snapshots_after_reopen": [
+        {
+          "id": "msg_26b4bd243001hNiv5oCKU9QDek",
+          "snapshot": {
+            "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": [
+              "tracked.txt"
+            ]
+          }
+        },
+        {
+          "id": "msg_26b4bdab7001leb7vNfqWO5X2a",
+          "snapshot": {
+            "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+            "files": []
+          }
+        }
+      ],
+      "trees_read_back": {
+        "start": "one\n",
+        "end": "two\n"
+      },
+      "worktree_before": {
+        "head": "5cde843ae4146d718000b90002fa8c31e45f9222",
+        "index_sha256": "8d6e9ab4648c5440c09831c9ece43944e2dfecb5462d924d04b4fdcf844824d4",
+        "status": "",
+        "mode": 436,
+        "file": "one\n"
+      },
+      "worktree_after": {
+        "head": "5cde843ae4146d718000b90002fa8c31e45f9222",
+        "index_sha256": "8d6e9ab4648c5440c09831c9ece43944e2dfecb5462d924d04b4fdcf844824d4",
+        "status": " M tracked.txt\n",
+        "mode": 436,
+        "file": "two\n"
+      },
+      "worktree_after_reopen": {
+        "head": "5cde843ae4146d718000b90002fa8c31e45f9222",
+        "index_sha256": "8d6e9ab4648c5440c09831c9ece43944e2dfecb5462d924d04b4fdcf844824d4",
+        "status": " M tracked.txt\n",
+        "mode": 436,
+        "file": "two\n"
+      },
+      "history_equal_after_reopen": true,
+      "cleanup": [
+        {
+          "reader_joined": true,
+          "event_error": null,
+          "server_reaped": true
+        },
+        {
+          "reader_joined": true,
+          "event_error": null,
+          "server_reaped": true
+        }
+      ],
+      "profile_removed": true,
+      "provider_joined": true
+    },
+    "owned_fixture_removed": true,
+    "original_observation_sha256": "dde594348f8e72817384eeb0277ae201519232bd465b70e413097e62e0c9d3a8"
+  },
+  "native": {
+    "binary_sha256": "dcc4172ae47858cf848063b8cbd2df7264602351b6385b69e2cf0d703cb72ff2",
+    "stored_tree_bytes": {
+      "start": "one\n",
+      "end": "two\n"
+    },
+    "snapshots_before_and_after_reopen": [
+      {
+        "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      },
+      {
+        "start": "fa0b386084e3a6e9c958e7456350eda68d19b8f6",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      }
+    ],
+    "observed_git": {
+      "before": {
+        "head": "90f9398c12e06f89c64195f732f543b1d8df3a57",
+        "indexTree": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "fileBytesHex": "6f6e650a",
+        "fileMode": "0o664",
+        "status": ""
+      },
+      "afterWrite": {
+        "head": "90f9398c12e06f89c64195f732f543b1d8df3a57",
+        "indexTree": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "fileBytesHex": "74776f0a",
+        "fileMode": "0o664",
+        "status": " M tracked.txt"
+      }
+    },
+    "source_index_sha256": "9d594e2fcacef1cc0344aee6dcdf53306380e52a1a40ff49a5c4bb178e203a52",
+    "provider_requests": 2,
+    "snapshot_metadata_in_provider_messages": false,
+    "assistant": "SNAP_DONE",
+    "agent_cleanup": [
+      {
+        "agent": "first",
+        "outcome": {
+          "reply": {
+            "id": "req-100",
+            "ok": true,
+            "result": null
+          },
+          "exit": 0,
+          "elapsed": 0.26507867299369536,
+          "fallback": null,
+          "errors": [],
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "agent": "reopened",
+        "outcome": {
+          "reply": {
+            "id": "req-2",
+            "ok": true,
+            "result": null
+          },
+          "exit": 0,
+          "elapsed": 0.48092323599848896,
+          "fallback": null,
+          "errors": [],
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "kind": "provider.shutdown",
+        "ok": true
+      },
+      {
+        "kind": "provider.join",
+        "ok": true
+      },
+      {
+        "kind": "provider.socket-close",
+        "ok": true
+      }
+    ],
+    "owned_fixture_removed": true,
+    "private_bridge_roots_absent": true
+  },
+  "evidence_sha256": {
+    "rust/target/epic5-5-027-a2/native-snapshot-evidence.json": "49ac7f7bec14de9120cef6beb599c1885887adb37142ba8065b88e51b5d6fffa",
+    "rust/target/epic5-5-027-a2/native-runtime.log": "070083a812b62b4390750d3b2ee6fe6bbdd16ac0d72aec9543cee3c060707229",
+    "rust/target/epic5-5-027-a2/runtime-bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee",
+    "rust/target/epic5-5-027-a1/reference-audit.json": "64d6b6e849f1bade4e64971f7c9d3fcac56fb4e441001ef83c0c1cd233ef3414",
+    "rust/target/epic5-5-027-a1/bridge-typecheck.log": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "rust/target/epic5-5-027-a1/bridge-lease-audit.json": "b7e00a200545af57c3abd1ca269299dbbc540ff4585b0326bb3357993df6c8dc",
+    "rust/target/epic5-5-027-a2/native-source-index-before.txt": "64f1fde638381f8828277f83c1f43e6d588a7ee10c7849b11c87e5f69057b89f",
+    "rust/target/epic5-5-027-a2/native-source-index-after.txt": "64f1fde638381f8828277f83c1f43e6d588a7ee10c7849b11c87e5f69057b89f",
+    "rust/target/epic5-5-027-a2/cargo-test.log": "c1b55c0801ca127c4baec803b264282ef3a84309b54a2a8142fc7ee9ed89cbe7",
+    "rust/target/epic5-5-027-a2/cargo-clippy.log": "111e5b0d721ff35dce1fd0f270aaca1d2078ef45f79b77399a04e6f903e84495",
+    "rust/target/epic5-5-027-a1/cargo-build.log": "9f5499b6d2b1af1164d249c19093fb362e703b18ed536c6c40d51d55654c298c",
+    "rust/target/epic5-5-027-a1/bun-check.log": "c8bd1ce9dc4ca760e6310f653fa6b996ec6a77e8f992cbd3de5857efde0e4223",
+    "rust/target/epic5-5-027-a2/regressions/network-runtime.log": "5fdd81dd869d13fe04b3bfdf6a7ab9b4753f5577f7ea442d2263829c1fd6bffb",
+    "rust/target/epic5-5-027-a2/regressions/trusted-shell.log": "5172f9d8e127532d87bdd9c790caa52ff52377a8b4f2685ca1c835ae713df1c9"
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "SNAP01–03 and A2 test corrections. Slow snapshot capture cancellation was not exercised."
+  },
+  "checks": {
+    "native_snapshot": 1,
+    "native_network_regressions": 6,
+    "trusted_shell_corpus": "passed",
+    "rust_tests_passed": 57,
+    "rust_tests_ignored": 10,
+    "rust_fmt": true,
+    "rust_clippy": true,
+    "rust_release_build": true,
+    "bridge_typecheck": true,
+    "canonical_bun_tasks": 35,
+    "pylint": true,
+    "regression_owned_fixture_removed": true
+  },
+  "regression_manifests_sha256": {
+    "shell-network-redirect-evidence.json": "673cd9bc77681f8e5ccd2c5187e032553ea428490ef81a53535da98dc0815007",
+    "shell-network-proxy-evidence.json": "7af593a48d21985d93b9b78dff75735dddd166e40d89960196ec61b5cbee30b2",
+    "shell-network-relay-deny-evidence.json": "a0a00bd493fc4701aadaf961d2297324a64ab64ce81d39018b4e080b00c21f36",
+    "shell-network-policy-evidence.json": "3c3ceb84719144f5406d7951854c27b227c62a740daa8a1d19aedcb7ac1debb4",
+    "shell-network-envomit-evidence.json": "debe12497a2f14ed4f90e5afcdb565121d3e89caff9428be7643d89e64d1496e",
+    "shell-network-allowenv-evidence.json": "7bd277c72e3689e05e726cde9c5884751f2699e12c48f897b9ee3436ac0ae715",
+    "native-547834372944-operations.json": "eec3d7872f6a008e0ef2325525e2d90611e0b77e6df2f059739ecf1296928759",
+    "original-comparison-inputs.json": "9cb4ef91157af9057b11751d7a15cbb4f4fc3c7a8ae63e47831753a8f96c2ee2",
+    "native-547834725776-operations.json": "c920f6d347a9d9b29a8b21639d7138ec0d28b81200d745aaa93c797d255600b1"
+  },
+  "accepted": true,
+  "product_revision": "4c87ef95f830ce5d28963de24bfbf7e5bf760d16",
+  "audit_sha256": "00ad8d100a711bcc14813de00b1ece30fab25ad4ba3b42424ad91d80b2389205"
+}
