@@ -342,6 +342,145 @@ class NativeShellTests(unittest.TestCase):
         payload = {"cases": self.case_records, "synthetic_environment": environment or {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in current.events if e.get("event", "").startswith("tool.")], "native_operations": current.operations}
         (self.artifacts / "original-comparison-inputs.json").write_text(json.dumps(payload, indent=2) + "\n")
 
+    def run_recorded_success(self, case, command, expected_stdout, cwd, environment=None, expected_markers=()):
+        agent = self.launch(environment=environment)
+        self.server.command = command
+        self.server.cwd = str(cwd)
+        self.server.workdir = str(cwd)
+        self.server.timeout = 5000
+        requests_before = len(self.server.requests)
+        project_before = {
+            str(path.relative_to(self.project)): (
+                {"type": "symlink", "target": os.readlink(path)}
+                if path.is_symlink()
+                else {"type": "directory"}
+                if path.is_dir()
+                else {"type": "file", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                if path.is_file()
+                else {"type": "other"}
+            )
+            for path in sorted(self.project.rglob("*"))
+        }
+        observations = {"case": case, "command": command, "cwd": str(cwd), "timeout": 5000, "expected_stdout": expected_stdout, "expected_stderr": "", "expected_markers": list(expected_markers), "native": {"project_before": project_before}}
+        completed = result = history = resume = continuation = None
+        primary_error = None
+        secondary_errors = []
+        provider_outcome = {"shutdown": None, "server_close": None, "thread_joined": False}
+        try:
+            self.record_case(observations, environment=environment)
+            agent.send("session.create", sessionID=case)
+            agent.send("session.prompt", sessionID=case, itemID=f"{case}-input", text=case, resume=False)
+            resume = agent.send("session.resume", sessionID=case, timeout=10)
+            completed = agent.until_event(lambda event: event.get("event") == "tool.completed" and event.get("sessionID") == case, timeout=12)
+            result = json.loads(completed["content"])
+            requests = self.server.requests[requests_before:]
+            continuation = requests[1] if len(requests) > 1 else None
+            history = agent.send("session.history", sessionID=case)["result"]["messages"]
+            outputs = [event for event in agent.events if event.get("event") == "tool.output" and event.get("sessionID") == case and event.get("callID") == completed.get("callID")]
+            project_after = {
+                str(path.relative_to(self.project)): (
+                    {"type": "symlink", "target": os.readlink(path)}
+                    if path.is_symlink()
+                    else {"type": "directory"}
+                    if path.is_dir()
+                    else {"type": "file", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                    if path.is_file()
+                    else {"type": "other"}
+                )
+                for path in sorted(self.project.rglob("*"))
+            }
+            tool_messages = [message for message in history if message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID")]
+            continuation_tool_messages = [message for message in continuation.get("messages", []) if message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID")] if continuation else []
+            final_assistant = next((message for message in reversed(history) if message.get("role") == "assistant"), None)
+            observations["native"] = {"result": result, "completed": completed, "outputs": outputs, "history": history, "provider_requests": requests, "resume": resume, "history_tool_messages": tool_messages, "continuation_tool_messages": continuation_tool_messages, "final_assistant": final_assistant, "project_before": project_before, "project_after": project_after}
+            self.record_case(observations, environment=environment)
+        except Exception as error:
+            primary_error = error
+            observations["native"].update({"completed": completed, "result": result, "history": history, "provider_requests": self.server.requests[requests_before:], "resume": resume, "error": str(error)})
+            try:
+                observations["native"]["project_after"] = {
+                    str(path.relative_to(self.project)): (
+                        {"type": "symlink", "target": os.readlink(path)}
+                        if path.is_symlink()
+                        else {"type": "directory"}
+                        if path.is_dir()
+                        else {"type": "file", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                        if path.is_file()
+                        else {"type": "other"}
+                    )
+                    for path in sorted(self.project.rglob("*"))
+                }
+            except Exception as snapshot_error:
+                secondary_errors.append(f"failure snapshot: {snapshot_error}")
+            try:
+                self.record_case(observations, environment=environment)
+            except Exception as persist_error:
+                secondary_errors.append(f"evidence persistence: {persist_error}")
+        finally:
+            try:
+                agent.close()
+            except Exception as error:
+                secondary_errors.append(f"agent close: {error}")
+            observations["native"]["close_outcome"] = agent.close_outcome
+            observations["native"]["process_exit_code"] = agent.process.poll()
+            try:
+                self.server.shutdown()
+                provider_outcome["shutdown"] = True
+                self.server.shutdown = lambda: None
+            except Exception as error:
+                provider_outcome["shutdown"] = {"error": str(error)}
+                secondary_errors.append(f"provider shutdown: {error}")
+            try:
+                self.server.server_close()
+                provider_outcome["server_close"] = True
+                self.server.server_close = lambda: None
+            except Exception as error:
+                provider_outcome["server_close"] = {"error": str(error)}
+                secondary_errors.append(f"provider server_close: {error}")
+            try:
+                self.thread.join(timeout=5)
+                provider_outcome["thread_joined"] = not self.thread.is_alive()
+                if not provider_outcome["thread_joined"]:
+                    secondary_errors.append("provider thread remained alive after join")
+            except Exception as error:
+                secondary_errors.append(f"provider thread join: {error}")
+            observations["native"]["provider_close_outcome"] = provider_outcome
+            observations["native"]["agent_reader_threads"] = agent.close_outcome.get("reader_threads", {})
+            observations["native"]["secondary_errors"] = secondary_errors
+            try:
+                self.record_case(observations, environment=environment)
+            except Exception as error:
+                secondary_errors.append(f"final evidence persistence: {error}")
+                if primary_error is None:
+                    primary_error = error
+        if primary_error is not None:
+            raise primary_error
+        if secondary_errors:
+            self.fail("cleanup or evidence persistence failed: " + "; ".join(secondary_errors))
+        self.assertTrue(resume["ok"])
+        self.assertEqual(completed.get("name"), "shell")
+        self.assertEqual(completed.get("itemID"), f"{case}-input")
+        self.assertEqual(completed.get("callID"), "shell-call")
+        self.assertEqual(result, {"stdout": expected_stdout, "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
+        self.assertEqual("".join(event.get("text", "") for event in observations["native"]["outputs"] if event.get("stream") == "stdout"), expected_stdout)
+        self.assertEqual("".join(event.get("text", "") for event in observations["native"]["outputs"] if event.get("stream") == "stderr"), "")
+        self.assertTrue(all(event.get("itemID") == completed.get("itemID") and event.get("name") == "shell" and event.get("callID") == completed.get("callID") for event in observations["native"]["outputs"]))
+        self.assertEqual(len(observations["native"]["provider_requests"]), 2)
+        self.assertEqual(len(observations["native"]["history_tool_messages"]), 1)
+        self.assertEqual(observations["native"]["history_tool_messages"][0].get("content"), completed.get("content"))
+        self.assertEqual(len(observations["native"]["continuation_tool_messages"]), 1)
+        self.assertEqual(observations["native"]["continuation_tool_messages"][0].get("content"), completed.get("content"))
+        self.assertEqual(observations["native"]["final_assistant"].get("content"), "CASE_DONE")
+        self.assertEqual(observations["native"]["project_after"], project_before)
+        self.assertEqual(agent.close_outcome.get("reply", {}).get("ok"), True)
+        self.assertIsNone(agent.close_outcome["reply"].get("result"))
+        self.assertEqual(agent.close_outcome.get("exit_code"), 0)
+        self.assertLessEqual(agent.close_outcome.get("elapsed_seconds", float("inf")), 10)
+        self.assertTrue(all(value.get("closed") for value in agent.close_outcome["handles"].values()))
+        self.assertTrue(all(not value.get("alive_after_final_join", value.get("alive_after_initial_join", False)) for value in agent.close_outcome["reader_threads"].values()))
+        self.assertEqual(provider_outcome, {"shutdown": True, "server_close": True, "thread_joined": True})
+        return observations["native"]
+
     def next_text(self, case):
         self.server.command = "printf 'NEXT_DONE\\n'"
         agent = self.agent
@@ -623,138 +762,25 @@ class NativeShellTests(unittest.TestCase):
 
     def test_shell_command_environment_overrides_are_scoped(self):
         environment = {"SYNTHETIC_OVERRIDE": "parent-value", "SYNTHETIC_UNSET": "parent-present"}
-        agent = self.launch(environment=environment)
-        case = "env-scope"
         work = self.comparison / "env-work"
         work.mkdir(exist_ok=True)
         command = "printf 'parent-override=%s\\nparent-unset=%s\\n' \"$SYNTHETIC_OVERRIDE\" \"$SYNTHETIC_UNSET\"\nenv -u SYNTHETIC_UNSET SYNTHETIC_OVERRIDE=child-value /bin/sh -c 'printf \"child-override=%s\\nchild-unset=%s\\n\" \"$SYNTHETIC_OVERRIDE\" \"${SYNTHETIC_UNSET-absent}\"'\nprintf 'parent-after-override=%s\\nparent-after-unset=%s\\n' \"$SYNTHETIC_OVERRIDE\" \"$SYNTHETIC_UNSET\""
         expected_stdout = "parent-override=parent-value\nparent-unset=parent-present\nchild-override=child-value\nchild-unset=absent\nparent-after-override=parent-value\nparent-after-unset=parent-present\n"
-        self.server.command = command
-        self.server.cwd = str(work)
-        self.server.workdir = str(work)
-        self.server.timeout = 5000
-        requests_before = len(self.server.requests)
+        native = self.run_recorded_success("env-scope", command, expected_stdout, work, environment, ["parent-override=parent-value", "child-override=child-value", "child-unset=absent", "parent-after-unset=parent-present"])
+        self.assertEqual(native["result"]["stdout"], expected_stdout)
+        self.assertEqual(native["result"]["stderr"], "")
+        self.assertTrue(all(marker in expected_stdout for marker in ("parent-override=parent-value", "child-override=child-value", "child-unset=absent", "parent-after-unset=parent-present")))
 
-        def snapshot_project():
-            return {
-                str(path.relative_to(self.project)): (
-                    {"type": "symlink", "target": os.readlink(path)}
-                    if path.is_symlink()
-                    else {"type": "directory"}
-                    if path.is_dir()
-                    else {"type": "file", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-                    if path.is_file()
-                    else {"type": "other"}
-                )
-                for path in sorted(self.project.rglob("*"))
-            }
-
-        project_before = snapshot_project()
-        observations = {"case": case, "command": command, "cwd": str(work), "timeout": 5000, "expected_stdout": expected_stdout, "expected_stderr": "", "expected_markers": ["parent-override=parent-value", "child-override=child-value", "child-unset=absent", "parent-after-unset=parent-present"], "native": {"project_before": project_before}}
-        completed = None
-        result = None
-        history = None
-        resume = None
-        continuation = None
-        primary_error = None
-        secondary_errors = []
-        provider_outcome = {"shutdown": None, "server_close": None, "thread_joined": False}
-        try:
-            self.record_case(observations, environment=environment)
-            agent.send("session.create", sessionID=case)
-            agent.send("session.prompt", sessionID=case, itemID=f"{case}-input", text=case, resume=False)
-            resume = agent.send("session.resume", sessionID=case, timeout=10)
-            completed = agent.until_event(lambda event: event.get("event") == "tool.completed" and event.get("sessionID") == case, timeout=12)
-            result = json.loads(completed["content"])
-            requests = self.server.requests[requests_before:]
-            continuation = requests[1] if len(requests) > 1 else None
-            history = agent.send("session.history", sessionID=case)["result"]["messages"]
-            outputs = [event for event in agent.events if event.get("event") == "tool.output" and event.get("sessionID") == case and event.get("callID") == completed.get("callID")]
-            project_after = snapshot_project()
-            tool_messages = [message for message in history if message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID")]
-            continuation_tool_messages = [message for message in continuation.get("messages", []) if message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID")] if continuation else []
-            final_assistant = next((message for message in reversed(history) if message.get("role") == "assistant"), None)
-            observations["native"] = {"result": result, "completed": completed, "outputs": outputs, "history": history, "provider_requests": requests, "resume": resume, "history_tool_messages": tool_messages, "continuation_tool_messages": continuation_tool_messages, "final_assistant": final_assistant, "project_before": project_before, "project_after": project_after}
-            self.record_case(observations, environment=environment)
-        except Exception as error:
-            primary_error = error
-            observations["native"].update({"completed": completed, "result": result, "history": history, "provider_requests": self.server.requests[requests_before:], "resume": resume, "error": str(error)})
-            try:
-                self.record_case(observations, environment=environment)
-            except Exception as persist_error:
-                secondary_errors.append(f"initial failure evidence persistence: {persist_error}")
-            try:
-                observations["native"]["project_after"] = snapshot_project()
-            except Exception as snapshot_error:
-                secondary_errors.append(f"failure snapshot: {snapshot_error}")
-            try:
-                self.record_case(observations, environment=environment)
-            except Exception as persist_error:
-                secondary_errors.append(f"post-snapshot failure evidence persistence: {persist_error}")
-        finally:
-            try:
-                agent.close()
-            except Exception as error:
-                secondary_errors.append(f"agent close: {error}")
-            observations["native"]["close_outcome"] = agent.close_outcome
-            observations["native"]["process_exit_code"] = agent.process.poll()
-            try:
-                self.server.shutdown()
-                provider_outcome["shutdown"] = True
-                self.server.shutdown = lambda: None
-            except Exception as error:
-                provider_outcome["shutdown"] = {"error": str(error)}
-                secondary_errors.append(f"provider shutdown: {error}")
-            try:
-                self.server.server_close()
-                provider_outcome["server_close"] = True
-                self.server.server_close = lambda: None
-            except Exception as error:
-                provider_outcome["server_close"] = {"error": str(error)}
-                secondary_errors.append(f"provider server_close: {error}")
-            try:
-                self.thread.join(timeout=5)
-                provider_outcome["thread_joined"] = not self.thread.is_alive()
-                if not provider_outcome["thread_joined"]:
-                    secondary_errors.append("provider thread remained alive after join")
-            except Exception as error:
-                secondary_errors.append(f"provider thread join: {error}")
-            observations["native"]["provider_close_outcome"] = provider_outcome
-            observations["native"]["agent_reader_threads"] = agent.close_outcome.get("reader_threads", {})
-            observations["native"]["secondary_errors"] = secondary_errors
-            try:
-                self.record_case(observations, environment=environment)
-            except Exception as error:
-                secondary_errors.append(f"final evidence persistence: {error}")
-                if primary_error is None:
-                    primary_error = error
-
-        if primary_error is not None:
-            raise primary_error
-        if secondary_errors:
-            self.fail("cleanup or evidence persistence failed: " + "; ".join(secondary_errors))
-        self.assertTrue(resume["ok"])
-        self.assertEqual(completed.get("name"), "shell")
-        self.assertEqual(completed.get("itemID"), f"{case}-input")
-        self.assertEqual(completed.get("callID"), "shell-call")
-        self.assertEqual(result, {"stdout": expected_stdout, "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
-        self.assertEqual("".join(event.get("text", "") for event in observations["native"]["outputs"] if event.get("stream") == "stdout"), expected_stdout)
-        self.assertEqual("".join(event.get("text", "") for event in observations["native"]["outputs"] if event.get("stream") == "stderr"), "")
-        self.assertTrue(all(event.get("itemID") == completed.get("itemID") and event.get("name") == "shell" and event.get("callID") == completed.get("callID") for event in observations["native"]["outputs"]))
-        self.assertEqual(len(observations["native"]["provider_requests"]), 2)
-        self.assertEqual(len(observations["native"]["history_tool_messages"]), 1)
-        self.assertEqual(observations["native"]["history_tool_messages"][0].get("content"), completed.get("content"))
-        self.assertEqual(len(observations["native"]["continuation_tool_messages"]), 1)
-        self.assertEqual(observations["native"]["continuation_tool_messages"][0].get("content"), completed.get("content"))
-        self.assertEqual(observations["native"]["final_assistant"].get("content"), "CASE_DONE")
-        self.assertEqual(observations["native"]["project_after"], project_before)
-        self.assertEqual(agent.close_outcome.get("reply", {}).get("ok"), True)
-        self.assertIsNone(agent.close_outcome["reply"].get("result"))
-        self.assertEqual(agent.close_outcome.get("exit_code"), 0)
-        self.assertLessEqual(agent.close_outcome.get("elapsed_seconds", float("inf")), 10)
-        self.assertTrue(all(value.get("closed") for value in agent.close_outcome["handles"].values()))
-        self.assertTrue(all(not value.get("alive_after_final_join", value.get("alive_after_initial_join", False)) for value in agent.close_outcome["reader_threads"].values()))
-        self.assertEqual(provider_outcome, {"shutdown": True, "server_close": True, "thread_joined": True})
+    def test_shell_stdin(self):
+        work = self.comparison / "stdin-work"
+        work.mkdir(exist_ok=True)
+        command = r"""set -o pipefail
+python3 -c 'import sys; data=sys.stdin.buffer.read(); assert data == b"", repr(data); print("EOF")' &&
+printf 'line-one\nline-two\n' |
+python3 -c 'import sys; data=sys.stdin.buffer.read(); assert data == b"line-one\nline-two\n", repr(data); print("DATA=" + data.hex())'"""
+        expected_stdout = "EOF\nDATA=6c696e652d6f6e650a6c696e652d74776f0a\n"
+        native = self.run_recorded_success("stdin", command, expected_stdout, work, expected_markers=["EOF", "DATA=6c696e652d6f6e650a6c696e652d74776f0a"])
+        self.assertEqual(native["result"], {"stdout": expected_stdout, "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
 
     def launch_disabled(self):
         saved = self.agent
