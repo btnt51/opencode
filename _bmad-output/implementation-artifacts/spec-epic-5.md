@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: 'f924e6748c06aa57195099f91792cd9688b5467b'
+product_revision: '4d4e9663bec71ee290aed87282ab8f1a3bb06196'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -99,3 +99,4 @@ deferred: []
 - **5-032 принята на попытке 1/14.** `shell.output` вернул те же восемь окон, что Original, включая порядок stdout и stderr, границы UTF-8 и курсор за концом. Чтение не изменило запись команды или проект. Прошли регрессии spawn, status и обычного shell, 57 Rust-тестов, Clippy, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-owned-process-output/attempt-01.json).
 - **5-033 принята на попытке 1/14.** `shell.stop` завершил группу активной команды и удалил её handle. Лидер освобождён, оба наблюдавшихся потомка завершились, поздняя запись не появилась. Прошли сверка с Original, четыре регрессии shell, 57 Rust-тестов, Clippy, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-owned-process-stop/attempt-01.json).
 - **5-034 принята на попытке 1/14.** Повторный stop и stop неизвестного допустимого ID успешны, как DELETE в Original. Вторая команда сохранила ID и PID, завершилась своим выходом 0. Прошли пять регрессий shell, 57 Rust-тестов, Clippy, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-owned-process-stop-repeat/attempt-01.json).
+- **5-035 принята на попытке 2/14.** Режим configured и запуск без флага отправили по одному запросу провайдеру. Disabled сохранил ошибку `provider.no-route` после перезапуска, без запроса и сообщения ассистента, как в Original. Прошли проверки plugin, клиента и logical provider, 57 Rust-тестов, Clippy, bridge typecheck, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-provider-policy/attempt-02.json).

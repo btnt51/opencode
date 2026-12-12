@@ -1,0 +1,37 @@
+{
+  "story": "5-035",
+  "legacy": "M4.10.r01",
+  "attempt": 1,
+  "accepted": false,
+  "original": {
+    "raw_capture_sha256": "394a0269d022597b6bd3d8f058d645d95f325fb50271e9ebd0dd495988d454a2",
+    "configured": {
+      "accepted_connections": 1,
+      "prompt": "PROVIDER_ALLOWED"
+    },
+    "disabled": {
+      "accepted_connections": 0,
+      "history_outcome": "failed",
+      "public_error": {
+        "type": "provider.no-route",
+        "message": "Model unavailable: native/policy-model"
+      }
+    },
+    "managed_cleanup": "passed"
+  },
+  "native_candidate": {
+    "base": "f924e6748c06aa57195099f91792cd9688b5467b",
+    "binary_sha256": "98d77b585573aba1d9c5a250b1a2c096d4f43edff7e1d0601338bce1596848de",
+    "release_build": "passed",
+    "fmt": "passed",
+    "canonical_bun_check": "35 / 35",
+    "bridge_typecheck": "passed"
+  },
+  "first_failed_check": {
+    "selector": "unchanged public m3-reference-guidance",
+    "phase": "test harness import",
+    "error": "system Python missing pyte module",
+    "log_sha256": "bb9a98a5c7a74f900881d477e7fb01328e5721474712edc89e878e98e42ae6cb"
+  },
+  "outcome": "No Native acceptance on A1. Fix isolated test dependency environment without changing the existing regressions."
+}

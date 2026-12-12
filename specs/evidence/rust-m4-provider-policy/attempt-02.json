@@ -1,0 +1,103 @@
+{
+  "story": "5-035",
+  "legacy": "M4.10.r01",
+  "attempt": 2,
+  "accepted": true,
+  "product_commit": "4d4e9663bec71ee290aed87282ab8f1a3bb06196",
+  "original_reference": {
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "source_manifest_sha256": "11c7de525b3552840d83dbe72dfa870f9f21904526e199e560ece487c1ec5bcb",
+    "new_runtime_reason": "M0.58 endpoint qualification excludes provider/MCP. No matching observed configured vs disabled provider request existed.",
+    "observed": {
+      "configured": {
+        "accepted": 1,
+        "requests": [
+          {
+            "path": "/v1/chat/completions",
+            "model": "policy-model",
+            "synthetic_authorized": true,
+            "stream": true,
+            "response_complete": true
+          }
+        ],
+        "assistant_text": "PROVIDER_ALLOWED"
+      },
+      "disabled": {
+        "accepted": 0,
+        "session_http": 200,
+        "prompt_http": 200,
+        "idle_outcome": "failed",
+        "error": {
+          "type": "provider.no-route",
+          "message": "Model unavailable: native/policy-model"
+        },
+        "assistant_records": 0
+      }
+    },
+    "raw_capture_sha256": "394a0269d022597b6bd3d8f058d645d95f325fb50271e9ebd0dd495988d454a2",
+    "project_unchanged": true,
+    "managed_services_and_owned_listeners_reaped": true,
+    "private_profile_removed": true
+  },
+  "native": {
+    "binary_sha256": "98d77b585573aba1d9c5a250b1a2c096d4f43edff7e1d0601338bce1596848de",
+    "configured_and_omitted": {
+      "accepts_each": 1,
+      "authorized_requests_each": 1,
+      "assistant_text": "PROVIDER_ALLOWED"
+    },
+    "disabled": {
+      "accepts_across_original_and_reopened_agents": 0,
+      "http_requests": 0,
+      "retry_events": 0,
+      "resume_error_code": "PROVIDER_DISABLED",
+      "durable": {
+        "status": "failed",
+        "error": {
+          "type": "provider.no-route",
+          "message": "Model unavailable: native/policy-model"
+        }
+      },
+      "user_history_only": true,
+      "persisted_after_reopen": true
+    },
+    "private_net_pid_namespaces": true,
+    "project_unchanged": true,
+    "fixtures_removed": true,
+    "raw_capture_sha256": "afb46a0191e0526d66e0950fe26b921238383d87af503f6a163d99d238c4860a"
+  },
+  "verification": {
+    "plugin_instance": {
+      "passed": 2,
+      "log_sha256": "ada086755173f6f7c8a3ee5f1dc0f2079ce9740b755e61b0d5eae3ffb587ffb5"
+    },
+    "unchanged_client": {
+      "passed": 5,
+      "log_sha256": "07f1daed1dbaa5ca785c4a74c09b61046f7fdb9aef31e5927e5c9cc98cafe6fd"
+    },
+    "ordinary_logical_provider": {
+      "passed": 1,
+      "log_sha256": "e8ba4e2b0975276115094bf3597edbdc8d960cf7bece296c39d1b7b6e241fbf1"
+    },
+    "rust_tests": {
+      "passed": 57,
+      "failed": 0,
+      "ignored_preexisting": 10,
+      "log_sha256": "49571e49e431d5adb4a429c6f321cbca658e06931ffd0b610c90f637b9d08a25"
+    },
+    "release_build": "passed",
+    "rustfmt": "passed",
+    "clippy": "passed",
+    "bridge_typecheck": "passed",
+    "pylint_focused": "passed",
+    "canonical_bun_check": "35 / 35 on the identical packages tree",
+    "independent_review": "CLEAR",
+    "isolated_test_dependencies": [
+      "python3-pyte 0.8.0-3",
+      "python3-wcwidth 0.2.13+dfsg1-1"
+    ],
+    "dependency_manifest_sha256": "88869b4fb531cf5d3b4b4ed3d2147425b56e06ea84dd4e744617dccbf004f7c6"
+  },
+  "scope": "Linux ARM64 logical HTTP configured/disabled profile, one synthetic owned endpoint and no external network. No URL allowlist, MCP or abort behavior qualified."
+}
