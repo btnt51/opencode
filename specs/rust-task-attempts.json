@@ -25395,7 +25395,42 @@
           ]
         }
       ]
+    },
+    "M4.14.r03": {
+      "budget_id": "M4.14.r03",
+      "aliases": [
+        "5-045"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "open",
+      "accepted": false,
+      "history_reconciliation": {
+        "searched": "Canonical attempt ledger and its Git history, M3.14 history-only instructions revert, M4.13 and the two accepted M4.14 file-revert receipts.",
+        "prior_records": [
+          "M3.14.r03 only validates files:false and explicit session instruction entries. M4.14.r01/r02 validate filesystem rollback and cutoff without tracked instructions. No exact previous attempt found."
+        ],
+        "result": "First independent runtime attempt for the composition."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "failed",
+          "started_at": "2026-12-12T22:01:08.356789+00:00",
+          "scope": "5-045: verify one Git-tracked instructions file edit, file-enabled revert and post-reopen instruction epoch against accepted evidence and pinned Original for the unresolved composition.",
+          "ended_at": "2026-12-12T22:07:18.099154+00:00",
+          "product_revision": "02ff9451fe5a54249eda1f7681c1c10e141d63e0",
+          "outcome": "Rust did not present a discovered instruction delta as user in the compatible model request; the Original comparison passed, including file restore and reopened provider context.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-worktree-revert-instruction-epoch/attempt-01.json",
+              "sha256": "8647a29c5673030c3ec4d57be714e32a2f7906adabf54c53a8434d7e0aecf04e"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T22:00:12.919146+00:00"
+  "updated_at": "2026-12-12T22:07:18.099154+00:00"
 }
