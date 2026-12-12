@@ -1,0 +1,48 @@
+{
+  "story": "5-017",
+  "legacy": "M4.08.r02",
+  "attempt": 2,
+  "accepted": false,
+  "original_raw_sha256": "12811153e4f4c798b7d152a1232f5b77e04c6709f7783373f77064cab6932341",
+  "native_raw_sha256": "a53eee055414ac1af58027712058c50fe7a68a2ba9e1e4eaf0ff162df6e8bda8",
+  "failure": "Rust correctly denied the write and kept both trees intact, but model-facing completion/history/provider content was a plain string without the Original error envelope.",
+  "native_structured_output": {
+    "type": "error",
+    "code": "IO_ERROR",
+    "message": "Unable to write ../external/sentinel.txt"
+  },
+  "native_model_content": "Unable to write ../external/sentinel.txt",
+  "original_model_content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"Unable to write ../external/sentinel.txt\"},\"content\":[]}",
+  "fixture_unchanged": true,
+  "native_cleanup": [
+    {
+      "case": "FSWRITE03-traversal",
+      "outcome": {
+        "reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit": 0,
+        "elapsed": 0.36553696999908425,
+        "fallback": null,
+        "errors": [],
+        "reaped": true,
+        "readerStopped": true,
+        "stdinClosed": true,
+        "stdoutClosed": true
+      }
+    },
+    {
+      "case": "provider",
+      "outcome": {
+        "opened": true,
+        "threadStarted": true,
+        "shutdown": "completed",
+        "socketClosed": true,
+        "threadStopped": true
+      }
+    }
+  ],
+  "review": "CLEAR for the test, production mismatch observed by runtime"
+}

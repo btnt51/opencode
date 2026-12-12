@@ -1,0 +1,96 @@
+{
+  "story": "5-017",
+  "legacy": "M4.08.r02",
+  "input": {
+    "path": "../external/sentinel.txt",
+    "content": "DENIED_REPLACEMENT\n"
+  },
+  "original": {
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "raw_sha256": "12811153e4f4c798b7d152a1232f5b77e04c6709f7783373f77064cab6932341",
+    "permissions": [
+      {
+        "action": "external_directory",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "edit",
+        "resource": "*",
+        "effect": "allow"
+      }
+    ],
+    "model_content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"Unable to write ../external/sentinel.txt\"},\"content\":[]}",
+    "sentinel_hex": "4f5554534944455f4f524947494e414c0a",
+    "fixture_unchanged": true,
+    "owned_resources_closed": true
+  },
+  "native": {
+    "binary_sha256": "ad611e9581ab6d3561777f73e899b0690446e03a96b58e5261796e25bc9a756e",
+    "raw_sha256": "d019941813f09380eaa7e81c2d5851999bb6bba5caeec95967cd8bfd31d7892b",
+    "output": {
+      "type": "error",
+      "code": "IO_ERROR",
+      "message": "Unable to write ../external/sentinel.txt"
+    },
+    "model_content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"Unable to write ../external/sentinel.txt\"},\"content\":[]}",
+    "outside_and_project_unchanged": true,
+    "permission_asked": false,
+    "same_session_responses": [
+      "WRITE_DONE",
+      "NEXT_DONE"
+    ],
+    "provider_counts": [
+      2,
+      1
+    ],
+    "close": {
+      "reply": {
+        "id": "req-7",
+        "ok": true,
+        "result": null
+      },
+      "exit": 0,
+      "elapsed": 0.5779205469880253,
+      "fallback": null,
+      "errors": [],
+      "reaped": true,
+      "readerStopped": true,
+      "stdinClosed": true,
+      "stdoutClosed": true
+    },
+    "provider_close": {
+      "opened": true,
+      "threadStarted": true,
+      "shutdown": "completed",
+      "socketClosed": true,
+      "threadStopped": true
+    },
+    "owned_fixture_removed": true
+  },
+  "checks": {
+    "native_traversal_unittest": 1,
+    "same_enabled_positive_unittest": 1,
+    "trusted_write_unittests": 2,
+    "cargo_test_passed": 57,
+    "cargo_test_ignored": 10,
+    "release_build": true,
+    "clippy": true,
+    "fmt": true,
+    "pylint": true,
+    "bun_check_tasks": 35,
+    "fixture_archives_sha256": {
+      "positive": "ee904f0cca2f140631f7fe0685cac4a798c72459ca07b2d8a6caea6d9f0e169a",
+      "trusted": "f0724fe9d2786953a50aeb3d348c4ac4e8931a6e27fd6d9935880c9dfeaa260c"
+    }
+  },
+  "attempt": 3,
+  "accepted": true,
+  "product_revision": "98cc16446392cd08ce066f271758b3a9f60edde3",
+  "audit_sha256": "f1fed9440ae57cdca4290bb004cc117a5cbb6291fb77b6a83caa851df4e5b6fb",
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "TRAVERSAL01–03 test contract and scoped model error correction."
+  }
+}
