@@ -49,6 +49,9 @@ def make_fixtures(project):
     for name in (".hidden", "A.txt", "a.txt", "ä.txt", "z.txt"):
         (mixed / name).write_text(name + "\n", encoding="utf-8")
     (mixed / "d").mkdir(exist_ok=True)
+    (project / "cases" / "lines.txt").write_text("".join("L%04d\n" % number for number in range(1, 2201)), encoding="utf-8")
+    (project / "cases" / "wide.txt").write_text(("x" * 300 + "\n") * 200, encoding="utf-8")
+    (project / "cases" / "long.txt").write_text("q" * 2001 + "\n", encoding="utf-8")
 
 
 def sse_chunk(value):
@@ -163,46 +166,114 @@ def api(base, password, method, route, payload=None):
         return json.loads(response.read().decode("utf-8"))
 
 
-def register_read(server, provider, state, case_id, args):
+def register_read(server, provider, state, case_id, args, expected_model_content=None, report=None):
     state.active_case = case_id
     state.calls[case_id] = args
-    location = urllib.parse.urlencode({"location[directory]": str(server["project"])})
-    api(server["url"], server["password"], "GET", "/api/integration?" + location)
-    session = api(server["url"], server["password"], "POST", "/api/session", {
-        "agent": "rooth",
-        "model": {"providerID": "rooth", "id": "local"},
-        "location": {"directory": str(server["project"])},
-        "permissions": [{"action": "*", "resource": "*", "effect": "allow"}],
-    })["data"]
-    session_id = session["id"]
-    api(server["url"], server["password"], "POST", "/api/session/" + urllib.parse.quote(session_id, safe="") + "/prompt", {
-        "text": "Inspect the requested directory and report its entries.", "resume": True,
-    })
-    route = "/api/session/" + urllib.parse.quote(session_id, safe="") + "/message?order=asc&limit=100"
-    deadline = time.monotonic() + 10
     messages = []
-    while time.monotonic() < deadline:
-        messages = api(server["url"], server["password"], "GET", route)["data"]
-        completed = any(item.get("type") == "assistant" and item.get("finish") == "stop" for item in messages)
-        if completed and len([item for item in provider.requests if item["case_id"] == case_id]) >= 2:
-            break
-        time.sleep(0.1)
-    if not any(item.get("type") == "assistant" and item.get("finish") == "stop" for item in messages):
+    result = {"arguments": args, "history_messages": messages, "provider_requests": [], "session_id": None}
+    primary_failure = None
+    try:
+        location = urllib.parse.urlencode({"location[directory]": str(server["project"])})
+        api(server["url"], server["password"], "GET", "/api/integration?" + location)
+        session = api(server["url"], server["password"], "POST", "/api/session", {
+            "agent": "rooth", "model": {"providerID": "rooth", "id": "local"},
+            "location": {"directory": str(server["project"])},
+            "permissions": [{"action": "*", "resource": "*", "effect": "allow"}],
+        })["data"]
+        session_id = session["id"]
+        result["session_id"] = session_id
+        api(server["url"], server["password"], "POST", "/api/session/" + urllib.parse.quote(session_id, safe="") + "/prompt", {
+            "text": "Inspect the requested file and report its contents.", "resume": True,
+        })
+        route = "/api/session/" + urllib.parse.quote(session_id, safe="") + "/message?order=asc&limit=100"
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            messages = api(server["url"], server["password"], "GET", route)["data"]
+            result["history_messages"] = messages
+            case_requests = [item for item in provider.requests if item["case_id"] == case_id]
+            result["provider_requests"] = case_requests
+            if any(item.get("type") == "assistant" and item.get("finish") == "stop" for item in messages) and len(case_requests) >= 2:
+                break
+            if report is not None:
+                report["cases"][case_id] = result
+                write_report(state.output_path, report)
+            time.sleep(0.1)
+    except BaseException as error:
+        primary_failure = error
+        raise
+    finally:
+        messages = result["history_messages"]
+        tool_items = [part for item in messages for part in item.get("content", []) if part.get("type") == "tool" and part.get("name") == "read"]
+        tool = tool_items[0] if tool_items else {}
+        model_content = "\n".join(part.get("text", "") for part in tool.get("state", {}).get("content", []) if part.get("type") == "text")
+        case_requests = [item for item in provider.requests if item["case_id"] == case_id]
+        second_messages = case_requests[1].get("messages", []) if len(case_requests) > 1 else []
+        result.update({
+            "call_id": tool.get("id"), "model_content": model_content,
+            "tool_status": tool.get("state", {}).get("status"),
+            "provider_content": provider.calls.get(case_id + "_content"),
+            "provider_request_count": len(case_requests), "provider_requests": case_requests,
+            "provider_second_messages": second_messages,
+            "assistant_call_ids": [call.get("id") for item in second_messages if item.get("role") == "assistant" for call in item.get("tool_calls", [])],
+            "second_request_tool_call_ids": [item.get("tool_call_id") for item in second_messages if item.get("role") == "tool"],
+            "assistant_contents": [part.get("text") for item in messages if item.get("type") == "assistant" for part in item.get("content", []) if part.get("type") == "text"],
+            "assistant_completed": any(item.get("type") == "assistant" and item.get("finish") == "stop" for item in messages),
+        })
+        entries = model_content.splitlines()[1:]
+        result["entries"] = [entry for entry in entries if not entry.startswith("[Output truncated.")]
+        if report is not None:
+            report["cases"][case_id] = result
+            try:
+                write_report(state.output_path, report)
+            except Exception as error:
+                if primary_failure is None:
+                    raise
+                if hasattr(primary_failure, "add_note"):
+                    primary_failure.add_note("Original PAGE observation persistence failed: " + type(error).__name__)
+
+    if not result["assistant_completed"]:
         raise RuntimeError("public session history did not reach a completed assistant message")
-    tool_items = [part for item in messages if item.get("type") == "assistant" for part in item.get("content", []) if part.get("type") == "tool" and part.get("name") == "read"]
-    if len(tool_items) != 1 or tool_items[0].get("state", {}).get("status") != "completed":
+    if len(tool_items) != 1 or result["tool_status"] != "completed":
         raise RuntimeError("public session history did not contain one completed read result")
-    texts = [part.get("text", "") for part in tool_items[0]["state"].get("content", []) if part.get("type") == "text"]
-    model_content = "\n".join(texts)
-    if tool_items[0].get("id") != "read-call-" + case_id:
+    if result["call_id"] != "read-call-" + case_id:
         raise RuntimeError("public session history did not preserve the registered call ID")
-    if provider.calls.get(case_id + "_content") != model_content:
+    if result["provider_content"] != model_content:
         raise RuntimeError("the second public provider request did not receive the public read result")
-    if len([item for item in provider.requests if item["case_id"] == case_id]) != 2:
+    if len(case_requests) != 2:
         raise RuntimeError("expected exactly two public provider requests")
-    entries = model_content.splitlines()[1:]
-    entries = [entry for entry in entries if not entry.startswith("[Output truncated.")]
-    return {"arguments": args, "call_id": tool_items[0]["id"], "model_content": model_content, "entries": entries}
+    if expected_model_content is not None:
+        if model_content != expected_model_content:
+            raise RuntimeError("Original public " + case_id + " model content did not match the accepted page")
+        if "[Output truncated. Continue reading with offset:" in expected_model_content and not model_content.endswith(expected_model_content.rsplit("\n", 1)[-1]):
+            raise RuntimeError("Original public " + case_id + " continuation marker did not match")
+        if result["assistant_call_ids"].count("read-call-" + case_id) != 1 or "read-call-" + case_id not in result["second_request_tool_call_ids"]:
+            raise RuntimeError("Original public " + case_id + " second provider request did not preserve both call IDs")
+        if not result["assistant_contents"] or result["assistant_contents"][-1] != "FILE_DONE":
+            raise RuntimeError("Original public " + case_id + " did not finish with FILE_DONE")
+    return result
+
+
+def expected_page_model_content(case_id):
+    if case_id == "PAGE01":
+        path, start, end = "cases/lines.txt", 1, 2000
+        rows = ["L%04d" % number for number in range(start, end + 1)]
+        next_offset = 2001
+    elif case_id == "PAGE02":
+        path, start, end = "cases/lines.txt", 2001, 2200
+        rows = ["L%04d" % number for number in range(start, end + 1)]
+        next_offset = None
+    elif case_id == "PAGE03":
+        path, start, end = "cases/wide.txt", 1, 170
+        rows = ["x" * 300 for _ in range(start, end + 1)]
+        next_offset = 171
+    else:
+        path, start, end = "cases/long.txt", 1, 1
+        rows = ["q" * 2000 + "... (line truncated to 2000 chars)"]
+        next_offset = None
+    rendered = ["%d: %s" % (start + index, row) for index, row in enumerate(rows)]
+    if next_offset is not None:
+        rendered.append("[Output truncated. Continue reading with offset: %d]" % next_offset)
+    return "Read file %s, lines %d-%d\n%s" % (path, start, end, "\n".join(rendered))
 
 
 def register_invalid_utf8_read(server, provider, state, report):
@@ -350,6 +421,7 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--missing-only", action="store_true")
     parser.add_argument("--invalid-utf8-only", action="store_true")
+    parser.add_argument("--read-bounds-only", action="store_true")
     parser.add_argument("--ready-timeout", type=float)
     args = parser.parse_args()
     project = pathlib.Path(args.project).resolve()
@@ -471,7 +543,25 @@ def main():
         if not password:
             raise RuntimeError("Original owned profile did not publish its local service credential")
         server["password"] = password
-        if args.invalid_utf8_only:
+        if args.read_bounds_only:
+            provider.output_path = args.output
+            bounds = (
+                ("PAGE01", {"path": "cases/lines.txt", "offset": 1, "limit": 3000}),
+                ("PAGE02", {"path": "cases/lines.txt", "offset": 2001, "limit": 3000}),
+                ("PAGE03", {"path": "cases/wide.txt", "offset": 1, "limit": 2000}),
+                ("PAGE04", {"path": "cases/long.txt", "offset": 1, "limit": 10}),
+            )
+            for case_id, arguments in bounds:
+                report["cases"][case_id] = register_read(
+                    server, provider, provider, case_id, arguments,
+                    expected_model_content=expected_page_model_content(case_id), report=report,
+                )
+                report["cases"][case_id].update({"fixture_before": before, "fixture_after": snapshot(project)})
+                write_report(args.output, report)
+            report["provider_requests_per_case"] = {case_id: len([item for item in provider.requests if item["case_id"] == case_id]) for case_id, _ in bounds}
+            if provider.errors:
+                raise RuntimeError("local provider public protocol check failed")
+        elif args.invalid_utf8_only:
             provider.output_path = args.output
             report["cases"]["ENC01"] = register_invalid_utf8_read(server, provider, provider, report)
             report["cases"]["ENC01"].update({
