@@ -138,6 +138,7 @@ class ShellNetworkPolicyTests(unittest.TestCase):
             "test_proxy_denied_destination_and_same_session_recovery": ("shell-network-relay-deny-evidence.json", "RELAYDENY01-03"),
             "test_proxy_environment_normalization_and_denied_probe": ("shell-network-proxy-evidence.json", "PROXY01-03"),
             "test_redirect_to_denied_destination_is_followed_and_blocked": ("shell-network-redirect-evidence.json", "REDIRECT01-03"),
+            "test_agent_lang_is_process_scoped_and_fixture_unchanged": ("shell-network-allowenv-evidence.json", "ALLOWENV01-03"),
         }
         manifest_name, contract = manifests.get(self._testMethodName, ("shell-network-proxy-evidence.json", "PROXY01-03"))
         self.manifest_path = self.artifacts / manifest_name
@@ -243,6 +244,10 @@ class ShellNetworkPolicyTests(unittest.TestCase):
 
     def _snippet_command(self, port):
         code = "import os,sys,urllib.request; req=urllib.request.Request(" + repr(f"http://{ENDPOINT_HOST}:{port}/") + ",headers={'X-Fixture-Netns':os.readlink('/proc/self/ns/net')}); sys.stdout.buffer.write(urllib.request.urlopen(req,timeout=4).read())"
+        return "/usr/bin/python3 -c " + shlex.quote(code)
+
+    def _lang_probe_command(self, outer_namespace):
+        code = f"import os,sys; lang=os.environ.get('LANG'); assert lang == 'C.UTF-8'; assert os.readlink('/proc/self/ns/net') != {outer_namespace!r}; sys.stdout.write(lang + '\\n')"
         return "/usr/bin/python3 -c " + shlex.quote(code)
 
     def _proxy_probe_command(self, blocked_port, witness_path):
@@ -559,7 +564,7 @@ except Exception as error:
         self.assertTrue(any(message.get("role") == "user" and "NEXT" in str(message.get("content")) for message in observation["providerRequests"][2]["body"]["messages"]))
         self.assertEqual(observation["listenersFinal"], {"allowedAccepts": 0, "allowedRequests": [], "blockedAccepts": 0, "blockedRequests": []})
 
-    def _run_agent_case(self, name, policy, command, expected_code=None, marker=None, cli_host=None, startup_env=None, public_evidence=None, assert_calls=True):
+    def _run_agent_case(self, name, policy, command, expected_code=None, marker=None, cli_host=None, startup_env=None, public_evidence=None, assert_calls=True, argv_prefix=None):
         session_id = "net-" + name + "-" + uuid.uuid4().hex[:8]
         item_id = "item-" + name + "-" + uuid.uuid4().hex[:8]
         self.provider.call_id = "call-" + uuid.uuid4().hex[:12]
@@ -570,7 +575,7 @@ except Exception as error:
         with self.upstream.lock:
             upstream_start = len(self.upstream.observations)
         database = self.artifacts / f"{name}-{uuid.uuid4().hex}.db"
-        argv = self._argv(database, policy, cli_host=cli_host)
+        argv = [*(argv_prefix or []), *self._argv(database, policy, cli_host=cli_host)]
         observation = {"name": name, "argv": argv, "profile": json.loads(policy.read_text(encoding="utf-8")), "sessionID": session_id, "itemID": item_id, "command": command, "providerRequests": [], "upstream": [], "calls": [], "events": [], "frames": [], "history": None, "cleanup": None, "marker": str(marker) if marker else None}
         if startup_env is not None:
             observation["startupEnv"] = dict(startup_env)
@@ -648,6 +653,17 @@ except Exception as error:
         self._save()
         return receipt
 
+    def _record_outer_lang_after_cleanup(self, holder):
+        after = os.environ.get("LANG")
+        unchanged = after == holder["before"]
+        result = {"kind": "outer-lang-after-agent-cleanup", "before": holder["before"], "after": after, "unchanged": unchanged}
+        if holder.get("observation") is not None:
+            holder["observation"]["outerLANGAfterCleanup"] = after
+        self.manifest["cleanup"].append(result)
+        self._save()
+        if not unchanged:
+            raise AssertionError("outer LANG changed during the Agent lifecycle")
+
     def _close_agent(self, agent, observation):
         receipt = observation.get("cleanup")
         if receipt is None:
@@ -713,6 +729,69 @@ except Exception as error:
         self.assertEqual(guard_returned.get("content"), guard_tool.get("content"))
         self.assertEqual(self._assistant_continuation(guard), "NET_DONE")
         self._invalid_profiles_reject_before_ready()
+
+    def test_agent_lang_is_process_scoped_and_fixture_unchanged(self):
+        outer_lang_before = os.environ.get("LANG")
+        outer_namespace = os.readlink("/proc/self/ns/net")
+        absent_witness = self.project / ("lang-probe-no-witness-" + uuid.uuid4().hex + ".json")
+        fixture_before = self._project_fixture_snapshot(absent_witness)
+        port = self.upstream.server_address[1]
+        policy = self._policy("allowenv", port=port)
+        argv_prefix = ["/usr/bin/env", "LANG=C.UTF-8"]
+        holder = {"before": outer_lang_before, "observation": None}
+        self.addCleanup(self._record_outer_lang_after_cleanup, holder)
+        observation = self._run_agent_case(
+            "allowenv",
+            policy,
+            self._lang_probe_command(outer_namespace),
+            public_evidence={
+                "argvPrefix": argv_prefix,
+                "outerLANGBefore": outer_lang_before,
+                "outerNamespace": outer_namespace,
+                "fixtureBefore": fixture_before,
+                "noWitnessPath": str(absent_witness),
+                "listenerBefore": self._listener_snapshot(self.upstream),
+            },
+            assert_calls=False,
+            argv_prefix=argv_prefix,
+        )
+        holder["observation"] = observation
+        observation["outerLANGAfterRun"] = os.environ.get("LANG")
+        observation["fixtureAfterRun"] = self._project_fixture_snapshot(absent_witness)
+        observation["noWitnessCreated"] = absent_witness.exists()
+        observation["listenerAfterRun"] = self._listener_snapshot(self.upstream)
+        self._save()
+
+        self.assertEqual(outer_lang_before, "C")
+        self.assertEqual(observation["outerLANGAfterRun"], outer_lang_before)
+        self.assertEqual(observation["argv"][:2], ["/usr/bin/env", "LANG=C.UTF-8"])
+        self.assertEqual(observation["profile"]["allow"], [{"host": ENDPOINT_HOST, "ports": [port], "private": True}])
+        self.assertEqual(observation["fixtureBefore"], observation["fixtureAfterRun"])
+        self.assertFalse(observation["noWitnessCreated"])
+        self.assertEqual(observation["listenerBefore"], {"accepts": 0, "requests": []})
+        self.assertEqual(observation["listenerAfterRun"], {"accepts": 0, "requests": []})
+        self.assertTrue(all(call["ok"] for call in observation["calls"]), observation["calls"])
+        self.assertEqual(len(observation["providerRequests"]), 2)
+        self.assertEqual(len(observation["providerResponses"]), 2)
+        call = self._shell_call(observation)
+        self.assertEqual(call["id"], self.provider.call_id)
+        self.assertEqual(call["function"]["name"], "shell")
+        self.assertEqual(json.loads(call["function"]["arguments"]), {"command": self._lang_probe_command(outer_namespace), "timeout": 5000})
+        first_response_call = observation["providerResponses"][0][0]["choices"][0]["delta"]["tool_calls"][0]
+        self.assertEqual(first_response_call["id"], call["id"])
+        self.assertEqual(first_response_call["function"]["name"], "shell")
+        self.assertEqual(json.loads(first_response_call["function"]["arguments"]), {"command": self._lang_probe_command(outer_namespace), "timeout": 5000})
+        result = self._tool_result(observation)
+        self.assertEqual(result, {"stdout": "C.UTF-8\n", "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
+        completions = [entry["frame"] for entry in observation["events"] if entry.get("frame", {}).get("event") == "tool.completed" and entry["frame"].get("callID") == call["id"]]
+        self.assertEqual(len(completions), 1)
+        self.assertEqual(json.loads(completions[0]["content"]), result)
+        history_tool = self._history_tool(observation, call["id"])
+        provider_tool = next(message for message in observation["providerRequests"][1]["body"]["messages"] if message.get("role") == "tool" and message.get("tool_call_id") == call["id"])
+        self.assertEqual(completions[0]["content"], history_tool["content"])
+        self.assertEqual(provider_tool["content"], history_tool["content"])
+        self.assertEqual(self._assistant_continuation(observation), "NET_DONE")
+        self.assertEqual(observation["providerResponses"][1][0]["choices"][0]["delta"]["content"], "NET_DONE")
 
     def test_proxy_environment_normalization_and_denied_probe(self):
         denied = CountingHTTPServer((ENDPOINT_HOST, 0))
