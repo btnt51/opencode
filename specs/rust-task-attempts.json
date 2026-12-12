@@ -22457,7 +22457,143 @@
           ]
         }
       ]
+    },
+    "M4.01.r02": {
+      "budget_id": "M4.01.r02",
+      "aliases": [
+        "5-002"
+      ],
+      "limit": 14,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "The same three historical M4.01.a cycles covered the missing-file behavior. Later directory-only cycles use M4.01.r01 and do not enter this independent result budget.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "outcome": "Native corpus stopped at READY; failed run preserved.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-read-v102-r1/exit.json",
+              "sha256": "c30107ff74d5e2c979fe202464fe1713e798ecaa7f63e73040181f895ff2317f"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "reason": "review_required_changes",
+          "outcome": "Legacy shared read corpus completed, but the cycle required corrections to read-argument parity and partial launch cleanup.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-read-v102-r2/review-result.json",
+              "sha256": "5441b34f15c9c5b712196f69230024ec46712ccf41d191f4f469d2a9b3363b4d"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "outcome": "Legacy M4.01.a accepted by independent review; missing-file result compared exactly with the earlier Original revision under the final fixture.",
+          "evidence": [
+            {
+              "path": "specs/rust-native-read-qualification.json",
+              "sha256": "ffaf72ab5f5926381ef5db2e20cf81d29da87e14be0527f7bd5a7ded6c63e0b0"
+            },
+            {
+              "path": "rust/target/qualification/native-read-v103-r3/review-result.json",
+              "sha256": "7035bcc44008c32f351485f91f4c9e8ae87cbf9445443b05c774b82678d32d49"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T09:10:29.214055+00:00",
+          "scope": "Qualify one unique missing read with exact public error, no write, provider continuation, same-session recovery and bounded cleanup on Original 2.3.2 and Rust.",
+          "ended_at": "2026-12-12T09:16:10.963039+00:00",
+          "reason": "setup_failed",
+          "check_result": "FAIL",
+          "outcome": "Original 2.3.2 did not publish its loopback READY within 15 seconds. No read case was dispatched; the owned process and provider were cleaned up and the fixture was unchanged. Canonical verification passed (35/35).",
+          "evidence": [
+            {
+              "path": "rust/target/epic5-5-002-a4/original-missing-read-observations.json",
+              "sha256": "289f8dc6800c159a04207e13a78db1e340204a5a24121e486e28bc9a526432d1"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T09:16:10.963039+00:00",
+          "scope": "Give cold Original 60 seconds for fixture startup and retain startup diagnostics, then execute the unchanged public error and recovery contract in both products.",
+          "ended_at": "2026-12-12T09:18:57.903957+00:00",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "outcome": "Original started in 3774 ms and public state.error.message matched the expected user error. The provider assertion incorrectly expected bare content; pinned Original lowers tool errors into a structured JSON string. The observer overwrote the intermediate case projection during finally, leaving only the startup and cleanup summary. No native run.",
+          "evidence": [
+            {
+              "path": "rust/target/epic5-5-002-a5/original-missing-read-observations.json",
+              "sha256": "71061d77bebf324ad3b7151e4c57ea5aaee95e336f41f8ecece479d52da0154b"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T09:19:54.758235+00:00",
+          "scope": "Use the v2 permission-enabled public profile and exact compact Original tool error, and retain actual case data before and after each assertion.",
+          "ended_at": "2026-12-12T09:24:49.470529+00:00",
+          "reason": "review_required_changes",
+          "check_result": "PASS",
+          "outcome": "Both products matched the public error and continued through the follow-up without file effects. Independent review requested two changes to test diagnostics and reader cleanup assertions. No production defect.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-missing-read/attempt-06.json",
+              "sha256": "45f7c14a420ae7335923c56e09f9b03622f6eb18a2fd5f912cedb40c4b69bee2"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T09:24:49.470529+00:00",
+          "scope": "Retain observational output on early request/history failure and explicitly verify output readers closed. Rerun affected public checks and independent review.",
+          "ended_at": "2026-12-12T09:30:42.750065+00:00",
+          "reason": "review_required_changes",
+          "check_result": "PASS",
+          "outcome": "Original and Rust matched error/wire output, follow-up, file snapshots and normal cleanup. Independent review still found that a capture or persist failure could pass a successful native runtime test. No production defect.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-missing-read/attempt-07.json",
+              "sha256": "549dead3c5600a4bf30ccca3cf231d5ecca4c0a34f181b37f1214c855fe65aea"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "status": "accepted",
+          "started_at": "2026-12-12T09:30:42.750065+00:00",
+          "scope": "Fail the test if evidence capture/persistence fails after cleanup and no earlier error exists; preserve the primary error otherwise.",
+          "ended_at": "2026-12-12T09:33:54.309934+00:00",
+          "check_result": "PASS",
+          "outcome": "Original 2.3.2 and Rust had the same missing-file error and model-facing error string in the permission-enabled profile. Both recovered on the next prompt with a stable fixture. Diagnostics and normal cleanup verified, directory regressions 3/3 in both products, canonical 35/35, independent review CLEAR.",
+          "commit": "150d724f4d8c4128f4518da09f01e4107b8a0cc3",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-missing-read/attempt-08.json",
+              "sha256": "d8b3e6a55a3e423977597c438b8aa15542e8c5ae4ff63a62b4daf95b63161def"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T09:08:12.544137+00:00"
+  "updated_at": "2026-12-12T09:33:54.309934+00:00"
 }

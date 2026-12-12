@@ -1,0 +1,68 @@
+{
+  "story": "5-002",
+  "legacy": "M4.01.r02",
+  "attempt": 8,
+  "accepted": true,
+  "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "rust_source": "104b96996da9c0e5a73c2b0bb17f1e0212f8e665",
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "File not found: cases/missing-da77f4975c0049df84df93372a80f2f9.txt"
+  },
+  "matching_provider_content_sha256": "7a610689b7fa45a5b08b704c8a31a120bc539ffc4ff2759c6055b665d29e5318",
+  "provider_requests": {
+    "original": 3,
+    "rust": 3
+  },
+  "fixture_unchanged": {
+    "original": true,
+    "rust": true
+  },
+  "cleanup": {
+    "original": {
+      "agent_exit": 143,
+      "method": "owned process group SIGTERM",
+      "elapsed_ms": 417,
+      "provider_closed": true
+    },
+    "rust": {
+      "close_reply": {
+        "id": "req-6",
+        "ok": true,
+        "result": null
+      },
+      "exit_code": 0,
+      "reaped": true,
+      "elapsed_ms": 418,
+      "forced": false,
+      "reader_stopped": true
+    }
+  },
+  "checks": {
+    "original_public": {
+      "exit": 0,
+      "raw_sha256": "4d911b38997f676d8a5896e93437d5967debf150ce2852e158ed58cc9a5569c2"
+    },
+    "rust_public": {
+      "exit": 0,
+      "seconds": 9.698,
+      "raw_sha256": "77382bdd2f72a753b973277b0169fa638b2bc243b6dbb166228702b867e7cf68"
+    },
+    "canonical": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35
+    },
+    "previous_directory_regressions": {
+      "original_cases_passed": 3,
+      "rust_cases_passed": 3
+    }
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "closed_findings": [
+      "MISS04 failure capture, reader cleanup and persistence result"
+    ],
+    "production_changed": false
+  },
+  "test_commit": "150d724f4d8c4128f4518da09f01e4107b8a0cc3"
+}
