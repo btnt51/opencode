@@ -608,6 +608,40 @@ impl Registry {
         )
     }
 
+    pub(super) fn stop(&mut self, request: &Value) -> Result<Value> {
+        if request.as_object().is_none_or(|object| {
+            object
+                .keys()
+                .any(|key| !["id", "op", "shellID"].contains(&key.as_str()))
+        }) {
+            return Err("INVALID_REQUEST");
+        }
+        let id = request["shellID"]
+            .as_str()
+            .filter(|id| !id.is_empty())
+            .ok_or("INVALID_REQUEST")?;
+        let index = self
+            .entries
+            .iter()
+            .position(|entry| entry.id == id)
+            .ok_or("NOT_FOUND")?;
+        let entry = &mut self.entries[index];
+        // A disconnected receiver may already have completed naturally. Join
+        // either way, and retain the handle if its owner cannot confirm cleanup.
+        let _ = entry.stop.send(());
+        if let Some(worker) = entry.worker.take() {
+            worker.join().map_err(|_| "TOOL_FAILED")?;
+        }
+        {
+            let record = entry.record.lock().map_err(|_| "TOOL_FAILED")?;
+            if record.info.as_ref().map_err(|error| *error)?["status"] == "running" {
+                return Err("TOOL_FAILED");
+            }
+        }
+        self.entries.remove(index);
+        Ok(Value::Null)
+    }
+
     pub(super) fn close(&mut self) {
         for entry in &self.entries {
             let _ = entry.stop.send(());
