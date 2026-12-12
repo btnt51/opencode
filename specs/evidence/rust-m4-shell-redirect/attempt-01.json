@@ -1,0 +1,105 @@
+{
+  "story": "5-023",
+  "legacy": "M4.09.r04",
+  "attempt": 1,
+  "accepted": false,
+  "original_reference": {
+    "story": "5-023",
+    "legacy": "M4.09.r04",
+    "gap": "M0.58.r03 observed separate direct allowed/denied requests and M0.58.r04 observed cancellation. Neither observed whether standard urllib followed a 302 and was denied at the next request.",
+    "new_original_probe": "Two owned TCP endpoints, ordinary GET /start on the allowed port, actual 302 to /final on the unlisted port, ordinary redirect handling and exact attempted GET evidence.",
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "actual_surface": "Foundational TypeScript production Sandbox.command and SandboxNetwork in scoped fixture and actual bwrap child, no packaged CLI activation required.",
+    "pinned_source_sha256": {
+      "packages/core/src/sandbox.ts": "314437599a55e693584dcfc7e2bd2d8778782bcdb086018cbd5e8000e9168c86",
+      "packages/core/src/sandbox/network.ts": "0536fb82c20dc0ecce5e1dbc3f4b328f634ef6007626e5c8b89ab009c4355efe",
+      "packages/core/test/fixture/location.ts": "31adb6bde97261f30f9dcd64c85a2a413b9982383564bec1543de59c2b27fcfc",
+      "bun.lock": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    "Bun_sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+    "probe_sha256": "18e440255a91bc5d7c30cb6452f35d06652a4757e28c88324d72b8a560068b25",
+    "launcher_sha256": "e1142c8cafacbef791b7ed87bae67336796b530c6a4c8f052fc09deaa18ac6ab",
+    "isolation": "private outer network namespace with only lo 10.77.0.1/32 and no default routes",
+    "observed": {
+      "result": {
+        "summary": "{\"redirects\":1,\"attempted\":[\"http://10.77.0.1:33261/start\",\"http://10.77.0.1:34479/final\"],\"denied\":true}\n",
+        "attempts": [
+          {
+            "url": "http://10.77.0.1:33261/start",
+            "method": "GET"
+          },
+          {
+            "url": "http://10.77.0.1:34479/final",
+            "method": "GET"
+          }
+        ],
+        "redirectEvents": [
+          {
+            "from": "http://10.77.0.1:33261/start",
+            "location": "http://10.77.0.1:34479/final",
+            "to": "http://10.77.0.1:34479/final",
+            "status": 302,
+            "method": "GET"
+          }
+        ],
+        "causeClass": "http.client.RemoteDisconnected",
+        "causeReason": "Remote end closed connection without response",
+        "namespace": "net:[4026532990]"
+      },
+      "workspace": "/tmp/opencode-epic5-original-redirect.uI95UhKG/temporary/opencode-core-test-pW7Way",
+      "brokerRoot": "/tmp/opencode-epic5-original-redirect.uI95UhKG/temporary/opencode-network-u1RJDR",
+      "exit": 0,
+      "childReaped": true,
+      "commandIsBwrap": true,
+      "relayUsed": true,
+      "workspaceAbsent": true,
+      "brokerAbsent": true,
+      "outerNamespace": "net:[4026532569]",
+      "profile": {
+        "allow": [
+          {
+            "host": "10.77.0.1",
+            "ports": [
+              33261
+            ],
+            "private": true
+          }
+        ]
+      },
+      "initial": "http://10.77.0.1:33261/start",
+      "target": "http://10.77.0.1:34479/final",
+      "listeners": {
+        "allowed": {
+          "accepts": 1,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/start",
+              "status": 302,
+              "location": "http://10.77.0.1:34479/final"
+            }
+          ]
+        },
+        "denied": {
+          "accepts": 0,
+          "requests": []
+        }
+      },
+      "listenersClosed": [
+        "allowed",
+        "denied"
+      ]
+    },
+    "owned_fixture_removed": true,
+    "observation_sha256": "7b5c1f4b6e8162ebea20e5cbf68014f5b789aae00a8caaf9c7fc7649a24ef06b"
+  },
+  "native_regressions_passed": 3,
+  "canonical_bun_tasks": 35,
+  "cleanup_confirmed": true,
+  "outcome": "The redirect probe did follow a real 302, but a duplicate generated helper overrode the required Content-Length capture and the fourth unittest failed. Reviewer diagnosed the duplicate test method independently.",
+  "evidence_sha256": {
+    "shell-network-redirect-evidence.json": "4c2daec52dd7a07adefb82f3dfbcf8800b804fcf9f6c49b13745aff6d2c50c4e",
+    "network-runtime.log": "3e44a421a5a459ae215a04aba90b26aebbf2b84d3195dc4860515f4707482bae",
+    "reference-audit.json": "92d2acd52a57c6865bbbceb38f2758520b1a29cd52f65a44808e1558738d9d1d"
+  }
+}

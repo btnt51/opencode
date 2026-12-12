@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: 'f38e2c13fd01eb68825722cd382e1d20fee5985a'
+product_revision: '37d5e5dd5eb7ee9f57a35942493b4afd9c2cf631'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -87,3 +87,4 @@ deferred: []
 - **5-020 принята на попытке 5/14.** Rust shell из отдельного сетевого пространства отправил один GET к разрешённому loopback endpoint и получил `PB_ALLOWED`. При недоступном брокере команда не стартовала. Использован принятый M0.58.r03. Прошли сетевые проверки, обычный shell и проверка очистки. [Свидетельство](../../specs/evidence/rust-m4-shell-network-allow/attempt-05.json).
 - **5-021 принята на попытке 2/14.** Relay принял корректный GET к запрещённому порту и закрыл соединение без ответа. У обоих listener ноль TCP-подключений и HTTP-запросов. Исходный файл сохранился на трёх снимках fixture, а новый prompt той же Session дал `NEXT_DONE`. Прошли сетевые регрессии, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-shell-relay-deny/attempt-02.json).
 - **5-022 принята на попытке 1/14.** Стандартный urllib-клиент получил закрытие соединения без ответа. Команда получила адрес штатного proxy и очищенные proxy-переменные. Запрещённый listener и тестовый proxy не приняли ни одного соединения. Прошли три сетевых теста, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-shell-proxy-deny/attempt-01.json).
+- **5-023 принята на попытке 2/14.** Фактический HTTP 302 привёл к двум последовательным попыткам GET в Original и Rust. Получатель перенаправления не принял ни одного соединения, а клиент получил одинаковое закрытие без ответа. Прошли четыре сетевых теста, 35 задач `bun run check`, проверка очистки и ревью. [Свидетельство](../../specs/evidence/rust-m4-shell-redirect/attempt-02.json).

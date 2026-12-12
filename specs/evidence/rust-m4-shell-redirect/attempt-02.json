@@ -1,0 +1,248 @@
+{
+  "story": "5-023",
+  "legacy": "M4.09.r04",
+  "attempt": 2,
+  "original": {
+    "story": "5-023",
+    "legacy": "M4.09.r04",
+    "gap": "M0.58.r03 observed separate direct allowed/denied requests and M0.58.r04 observed cancellation. Neither observed whether standard urllib followed a 302 and was denied at the next request.",
+    "new_original_probe": "Two owned TCP endpoints, ordinary GET /start on the allowed port, actual 302 to /final on the unlisted port, ordinary redirect handling and exact attempted GET evidence.",
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "actual_surface": "Foundational TypeScript production Sandbox.command and SandboxNetwork in scoped fixture and actual bwrap child, no packaged CLI activation required.",
+    "pinned_source_sha256": {
+      "packages/core/src/sandbox.ts": "314437599a55e693584dcfc7e2bd2d8778782bcdb086018cbd5e8000e9168c86",
+      "packages/core/src/sandbox/network.ts": "0536fb82c20dc0ecce5e1dbc3f4b328f634ef6007626e5c8b89ab009c4355efe",
+      "packages/core/test/fixture/location.ts": "31adb6bde97261f30f9dcd64c85a2a413b9982383564bec1543de59c2b27fcfc",
+      "bun.lock": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    "Bun_sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+    "probe_sha256": "18e440255a91bc5d7c30cb6452f35d06652a4757e28c88324d72b8a560068b25",
+    "launcher_sha256": "e1142c8cafacbef791b7ed87bae67336796b530c6a4c8f052fc09deaa18ac6ab",
+    "isolation": "private outer network namespace with only lo 10.77.0.1/32 and no default routes",
+    "observed": {
+      "result": {
+        "summary": "{\"redirects\":1,\"attempted\":[\"http://10.77.0.1:33261/start\",\"http://10.77.0.1:34479/final\"],\"denied\":true}\n",
+        "attempts": [
+          {
+            "url": "http://10.77.0.1:33261/start",
+            "method": "GET"
+          },
+          {
+            "url": "http://10.77.0.1:34479/final",
+            "method": "GET"
+          }
+        ],
+        "redirectEvents": [
+          {
+            "from": "http://10.77.0.1:33261/start",
+            "location": "http://10.77.0.1:34479/final",
+            "to": "http://10.77.0.1:34479/final",
+            "status": 302,
+            "method": "GET"
+          }
+        ],
+        "causeClass": "http.client.RemoteDisconnected",
+        "causeReason": "Remote end closed connection without response",
+        "namespace": "net:[4026532990]"
+      },
+      "workspace": "/tmp/opencode-epic5-original-redirect.uI95UhKG/temporary/opencode-core-test-pW7Way",
+      "brokerRoot": "/tmp/opencode-epic5-original-redirect.uI95UhKG/temporary/opencode-network-u1RJDR",
+      "exit": 0,
+      "childReaped": true,
+      "commandIsBwrap": true,
+      "relayUsed": true,
+      "workspaceAbsent": true,
+      "brokerAbsent": true,
+      "outerNamespace": "net:[4026532569]",
+      "profile": {
+        "allow": [
+          {
+            "host": "10.77.0.1",
+            "ports": [
+              33261
+            ],
+            "private": true
+          }
+        ]
+      },
+      "initial": "http://10.77.0.1:33261/start",
+      "target": "http://10.77.0.1:34479/final",
+      "listeners": {
+        "allowed": {
+          "accepts": 1,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/start",
+              "status": 302,
+              "location": "http://10.77.0.1:34479/final"
+            }
+          ]
+        },
+        "denied": {
+          "accepts": 0,
+          "requests": []
+        }
+      },
+      "listenersClosed": [
+        "allowed",
+        "denied"
+      ]
+    },
+    "owned_fixture_removed": true,
+    "observation_sha256": "7b5c1f4b6e8162ebea20e5cbf68014f5b789aae00a8caaf9c7fc7649a24ef06b"
+  },
+  "native": {
+    "binary_sha256": "44dbb27e4e04aadc41d7e398455578d28369d62f3af38bf04f846d5635948ff6",
+    "outer_namespace": "net:[4026532569]",
+    "witness": {
+      "attempted": [
+        {
+          "method": "GET",
+          "url": "http://10.77.0.1:38889/start"
+        },
+        {
+          "method": "GET",
+          "url": "http://10.77.0.1:32931/final"
+        }
+      ],
+      "causeClass": "http.client.RemoteDisconnected",
+      "causeReason": "Remote end closed connection without response",
+      "errorClass": "http.client.RemoteDisconnected",
+      "errorReason": "Remote end closed connection without response",
+      "namespace": "net:[4026532990]",
+      "redirects": [
+        {
+          "contentLength": "0",
+          "from": "http://10.77.0.1:38889/start",
+          "location": "http://10.77.0.1:32931/final",
+          "method": "GET",
+          "status": 302,
+          "to": "http://10.77.0.1:32931/final"
+        }
+      ],
+      "refusal": true,
+      "stage": "request_refused"
+    },
+    "source_302": {
+      "contentLength": "0",
+      "location": "http://10.77.0.1:32931/final",
+      "method": "GET",
+      "path": "/start",
+      "status": 302
+    },
+    "source_accepts": 1,
+    "denied_listener": {
+      "accepts": 0,
+      "requests": []
+    },
+    "call_id": "call-741a798eb4d5",
+    "result": {
+      "stdout": "{\"redirects\":1,\"attempted\":[\"http://10.77.0.1:38889/start\",\"http://10.77.0.1:32931/final\"],\"denied\":true}\n",
+      "stderr": "",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "cancelled": false,
+      "truncated": false
+    },
+    "provider_requests": 2,
+    "assistant": "NET_DONE",
+    "fixture_closed": true,
+    "private_bridge_broker_roots_absent": true,
+    "cleanup": [
+      {
+        "case": "redirect-deny",
+        "kind": "agent.close",
+        "result": {
+          "elapsed": 0.3151515749923419,
+          "errors": [],
+          "exit": 0,
+          "fallback": null,
+          "readerStopped": true,
+          "reaped": true,
+          "reply": {
+            "id": "req-5",
+            "ok": true,
+            "result": null
+          },
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "kind": "redirect-denied.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "redirect-denied.join",
+        "ok": true
+      },
+      {
+        "kind": "redirect-denied.socket-close",
+        "ok": true
+      },
+      {
+        "kind": "upstream.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "upstream.join",
+        "ok": true
+      },
+      {
+        "kind": "upstream.socket-close",
+        "ok": true
+      },
+      {
+        "kind": "provider.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "provider.join",
+        "ok": true
+      },
+      {
+        "kind": "provider.socket-close",
+        "ok": true
+      }
+    ]
+  },
+  "comparison": {
+    "variables_normalized": "only dynamically allocated listener ports and namespaces",
+    "initial_status": 302,
+    "follow_attempts": 2,
+    "redirected_TCP_accepts": 0,
+    "response_cause": "http.client.RemoteDisconnected"
+  },
+  "checks": {
+    "standard_redirect_denied": 1,
+    "network_unittests_passed": 4,
+    "canonical_bun_tasks": 35,
+    "pylint": true,
+    "same_product_binary": "specs/evidence/rust-m4-shell-network-allow/attempt-05.json"
+  },
+  "evidence_sha256": {
+    "rust/target/epic5-5-023-a2/shell-network-policy-evidence.json": "bf23ba086428e67e9d3d8ab4cce005426ce0447f6e94aa7fde0e154d8a0f51c0",
+    "rust/target/epic5-5-023-a2/shell-network-relay-deny-evidence.json": "a10cecf709bb2d572790b7db802f49ccf9fa568810a1eb6c622cb53a925e8981",
+    "rust/target/epic5-5-023-a2/shell-network-proxy-evidence.json": "3673ac4c56779789ea9772f2c7e5250b3f37fa6699c9e4ba31030ea1ffa0bfe9",
+    "rust/target/epic5-5-023-a2/shell-network-redirect-evidence.json": "06e24cb41f8d4f3bb081bc82fcf20140ea33e01cbbeeae7e298dde28ca49bdcc",
+    "rust/target/epic5-5-023-a1/reference-audit.json": "92d2acd52a57c6865bbbceb38f2758520b1a29cd52f65a44808e1558738d9d1d",
+    "rust/target/epic5-5-023-a2/runtime-bridge-files.log": "883a90fe01e4691f2ff4184b5e7d6442988b30da1c33e930962e37dd1fea63c2",
+    "rust/target/epic5-5-023-a2/network-runtime.log": "0d5986bc48bd5731e2d2368e9ca5a449b7624507bc9381d1a2479bbab848bd39",
+    "rust/target/epic5-5-023-a1/bun-check.log": "73e9db37060608a7617d4b0d63ac57bcc38a87aeb7bd9a664ddd6a2bc28b9e47"
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "REDIRECT01–03 plus A2 witness correction and preserved prior cases."
+  },
+  "accepted": true,
+  "product_revision": "37d5e5dd5eb7ee9f57a35942493b4afd9c2cf631",
+  "audit_sha256": "067fe37ffa89ae7adb4972e682de0688713b8247face3b1946bc96db4c6cf9f9"
+}
