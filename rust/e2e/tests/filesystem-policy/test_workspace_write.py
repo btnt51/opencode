@@ -67,19 +67,23 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             delta = {"role": "assistant", "content": "WRITE_DONE"}
             finish = "stop"
         else:
-            controlled = prompt.get("marker") == "TRUSTED_CONTROL"
-            traversal = prompt.get("marker") == "TRAVERSAL"
-            symlink = prompt.get("marker") == "SYMLINK"
-            target = "../external/sentinel.txt" if traversal else "link/sentinel.txt" if symlink else "notes/trusted.txt" if controlled else TARGET_RELATIVE
+            writes = {
+                "TRAVERSAL": ("call-fswrite03-traversal", "../external/sentinel.txt", TRAVERSAL_CONTENT),
+                "SYMLINK": ("call-fswrite04-symlink", "link/sentinel.txt", TRAVERSAL_CONTENT),
+                "NESTED_SYMLINK": ("call-fswrite05-nested-symlink", "inside/escape/new.txt", "DENIED_NEW\n"),
+                "TRUSTED_CONTROL": ("call-fswrite02-control", "notes/trusted.txt", ALLOWED_CONTENT),
+                "INITIAL": (CALL_ID, TARGET_RELATIVE, ALLOWED_CONTENT),
+            }
+            call_id, target, content = writes.get(prompt.get("marker"), writes["INITIAL"])
             delta = {
                 "role": "assistant",
                 "tool_calls": [{
                     "index": 0,
-                    "id": "call-fswrite03-traversal" if traversal else "call-fswrite04-symlink" if symlink else "call-fswrite02-control" if controlled else CALL_ID,
+                    "id": call_id,
                     "type": "function",
                     "function": {
                         "name": "write",
-                        "arguments": json.dumps({"path": target, "content": TRAVERSAL_CONTENT if traversal or symlink else ALLOWED_CONTENT}),
+                        "arguments": json.dumps({"path": target, "content": content}),
                     },
                 }],
             }
@@ -473,31 +477,32 @@ class FilesystemPolicyWriteTests(unittest.TestCase):
         self.assertEqual(case["observed"]["afterNextExternal"], external_before)
         self._cleanup_agent(agent, "FSWRITE03-traversal")
 
-    def test_write_rejects_directory_symlink_without_mutation(self):
+    def _run_symlink_rejection(self, *, case_id, marker, relative, link_relative, call_id, error_content, expected_write_content, target_exists):
         external = self.root.parent / "external"
         sentinel = external / "sentinel.txt"
-        link = self.root / "link"
+        link = self.root / link_relative
+        target = external / Path(relative).name
         external_before = _snapshot(external)
         link_target = os.readlink(link)
-        valid_policy = self.artifacts / "filesystem-policy-symlink.json"
+        valid_policy = self.artifacts / f"filesystem-policy-{case_id}.json"
         valid_policy.write_text('{"enabled":true}\n', encoding="utf-8")
         Agent = _load_agent()
-        agent = Agent(self._argv(self.artifacts / "fswrite04.db", valid_policy), self.artifacts, "fswrite04")
-        self.addCleanup(self._cleanup_agent, agent, "FSWRITE04-symlink")
+        agent = Agent(self._argv(self.artifacts / f"{case_id}.db", valid_policy), self.artifacts, case_id)
+        self.addCleanup(self._cleanup_agent, agent, case_id)
         agent.start()
-        case = {"id": "FSWRITE04-symlink", "observed": {"beforeProject": self.before, "beforeExternal": external_before, "linkTarget": link_target, "frames": [], "providerRequests": [], "history": None}}
+        case = {"id": case_id, "observed": {"beforeProject": self.before, "beforeExternal": external_before, "linkIsSymlinkBefore": link.is_symlink(), "linkTarget": link_target, "targetExistsBefore": target.exists(), "frames": [], "providerRequests": [], "history": None}}
         self.observations["cases"].append(case)
         self._save()
-        session = "fswrite04-session"
-        item = "fswrite04-item"
+        session = f"{case_id}-session"
+        item = f"{case_id}-item"
         self.assertTrue(agent.send("session.create", sessionID=session)["ok"])
         prompt_reply = agent.send(
             "session.prompt", sessionID=session, itemID=item,
-            text=json.dumps({"marker": "SYMLINK", "case": "FSWRITE04"}), resume=True,
+            text=json.dumps({"marker": marker, "case": case_id}), resume=True,
         )
         self.assertTrue(prompt_reply["ok"])
         completion = self._settle(agent, lambda frame: frame.get("event") == "tool.completed" and frame.get("sessionID") == session and frame.get("itemID") == item)
-        history_reply, history = self._history_until(agent, session, "FSWRITE04", "WRITE_DONE")
+        history_reply, history = self._history_until(agent, session, case_id, "WRITE_DONE")
         requests = self._provider_window(0, 2)
         frames = list(agent.frames)
         after_project = _snapshot(self.root)
@@ -507,19 +512,19 @@ class FilesystemPolicyWriteTests(unittest.TestCase):
             "promptReply": prompt_reply, "completion": completion, "history": history,
             "historyReply": history_reply, "frames": frames, "providerRequests": requests,
             "afterProject": after_project, "afterExternal": after_external,
+            "targetExistsAfterWrite": target.exists(),
             "linkIsSymlink": link.is_symlink(), "linkTargetAfter": os.readlink(link),
             "sentinelContent": sentinel_content,
         })
         self._save()
 
-        call_id = "call-fswrite04-symlink"
-        error_content = '{"error":{"type":"tool.execution","message":"Unable to write link/sentinel.txt"},"content":[]}'
+        write_message = f"Unable to write {relative}"
         self.assertEqual(len(requests), 2)
         self.assertIsNotNone(completion)
         self.assertEqual(completion.get("callID"), call_id)
         self.assertEqual(completion.get("name"), "write")
         self.assertTrue(completion.get("isError"))
-        self.assertEqual(completion.get("output"), {"type": "error", "code": "IO_ERROR", "message": "Unable to write link/sentinel.txt"})
+        self.assertEqual(completion.get("output"), {"type": "error", "code": "IO_ERROR", "message": write_message})
         self.assertEqual(completion.get("content"), error_content)
         continuation = requests[1]["body"].get("messages", [])
         initial_call = next(
@@ -529,7 +534,7 @@ class FilesystemPolicyWriteTests(unittest.TestCase):
             if call.get("id") == call_id
         )
         self.assertEqual(initial_call.get("function", {}).get("name"), "write")
-        self.assertEqual(json.loads(initial_call.get("function", {}).get("arguments", "{}")), {"path": "link/sentinel.txt", "content": TRAVERSAL_CONTENT})
+        self.assertEqual(json.loads(initial_call.get("function", {}).get("arguments", "{}")), {"path": relative, "content": expected_write_content})
         self.assertTrue(history_reply["ok"])
         self.assertIsNotNone(history)
         tool_message = next(message for message in history["messages"] if message.get("role") == "tool" and message.get("tool_call_id") == call_id)
@@ -538,20 +543,26 @@ class FilesystemPolicyWriteTests(unittest.TestCase):
         self.assertTrue(any(message.get("role") == "tool" and message.get("tool_call_id") == call_id and message.get("content") == error_content for message in continuation))
         self.assertFalse(any(frame.get("event") == "permission.asked" and frame.get("sessionID") == session for frame in frames))
         self.assertTrue(case["observed"]["linkIsSymlink"])
+        self.assertTrue(case["observed"]["linkIsSymlinkBefore"])
         self.assertEqual(case["observed"]["linkTargetAfter"], link_target)
         self.assertEqual(case["observed"]["linkTarget"], str(external))
         self.assertEqual(case["observed"]["sentinelContent"], "OUTSIDE_ORIGINAL\n")
+        self.assertEqual(case["observed"]["targetExistsBefore"], target_exists)
+        self.assertEqual(case["observed"]["targetExistsAfterWrite"], target_exists)
         self.assertEqual(after_project, self.before)
         self.assertEqual(after_external, external_before)
 
         with self.provider.lock:
             next_provider_start = len(self.provider.requests)
-        next_reply = agent.send("session.prompt", sessionID=session, itemID="fswrite04-next", text=json.dumps({"marker": "NEXT"}), resume=True)
+        next_reply = agent.send("session.prompt", sessionID=session, itemID=f"{case_id}-next", text=json.dumps({"marker": "NEXT"}), resume=True)
         next_history_reply, next_history = self._history_until(agent, session, "NEXT", "NEXT_DONE")
         next_requests = self._provider_window(next_provider_start, 1)
         case["observed"].update({"nextReply": next_reply, "nextHistory": next_history, "nextHistoryReply": next_history_reply, "nextProviderRequests": next_requests, "frames": list(agent.frames)})
         case["observed"]["afterNextProject"] = _snapshot(self.root)
         case["observed"]["afterNextExternal"] = _snapshot(external)
+        case["observed"]["targetExistsAfterNext"] = target.exists()
+        case["observed"]["linkIsSymlinkAfterNext"] = link.is_symlink()
+        case["observed"]["linkTargetAfterNext"] = os.readlink(link)
         self._save()
         self.assertTrue(next_reply["ok"])
         self.assertTrue(next_history_reply["ok"])
@@ -560,7 +571,26 @@ class FilesystemPolicyWriteTests(unittest.TestCase):
         self.assertTrue(any(message.get("role") == "user" and "NEXT" in str(message.get("content", "")) for message in next_requests[0]["body"].get("messages", [])))
         self.assertEqual(case["observed"]["afterNextProject"], self.before)
         self.assertEqual(case["observed"]["afterNextExternal"], external_before)
-        self._cleanup_agent(agent, "FSWRITE04-symlink")
+        self.assertEqual(case["observed"]["targetExistsAfterNext"], target_exists)
+        self.assertTrue(case["observed"]["linkIsSymlinkAfterNext"])
+        self.assertEqual(case["observed"]["linkTargetAfterNext"], str(external))
+        self._cleanup_agent(agent, case_id)
+
+    def test_write_rejects_directory_symlink_without_mutation(self):
+        self._run_symlink_rejection(
+            case_id="FSWRITE04-symlink", marker="SYMLINK", relative="link/sentinel.txt", link_relative="link",
+            call_id="call-fswrite04-symlink",
+            error_content='{"error":{"type":"tool.execution","message":"Unable to write link/sentinel.txt"},"content":[]}',
+            expected_write_content=TRAVERSAL_CONTENT, target_exists=True,
+        )
+
+    def test_write_rejects_nested_directory_symlink_without_mutation(self):
+        self._run_symlink_rejection(
+            case_id="FSWRITE05-nested-symlink", marker="NESTED_SYMLINK", relative="inside/escape/new.txt", link_relative="inside/escape",
+            call_id="call-fswrite05-nested-symlink",
+            error_content='{"error":{"type":"tool.execution","message":"Unable to write inside/escape/new.txt"},"content":[]}',
+            expected_write_content="DENIED_NEW\n", target_exists=False,
+        )
 
 if __name__ == "__main__":
     unittest.main()
