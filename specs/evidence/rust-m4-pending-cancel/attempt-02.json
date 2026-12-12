@@ -1,0 +1,116 @@
+{
+  "story": "5-015",
+  "budget_id": "M4.07.r04",
+  "revision": "0081b560a836b1f4c37b84e065b5a56880a75d2d",
+  "original_targeted_observation": {
+    "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "arguments": {
+      "command": "printf 'WAIT\\n' > markers/wait.txt"
+    },
+    "call": "shperm15",
+    "pending": {
+      "action": "shell",
+      "resources": [
+        "printf 'WAIT\\n' > markers/wait.txt"
+      ],
+      "save": [
+        "printf *"
+      ]
+    },
+    "ask_correlated": true,
+    "before_any_child_record": true,
+    "interrupt": {
+      "interrupted": true
+    },
+    "stale": {
+      "status": 404,
+      "tag": "PermissionNotFoundError",
+      "request_correlated": true
+    },
+    "pending_after": [],
+    "terminal": {
+      "status": "error",
+      "input": {
+        "command": "printf 'WAIT\\n' > markers/wait.txt"
+      },
+      "error": {
+        "type": "tool.execution",
+        "message": "Command interrupted by the user before it started."
+      }
+    },
+    "provider_requests_before_fresh": 1,
+    "fresh": {
+      "admission_id": "msg_epic5_pending_cancel_fresh",
+      "assistant_id": "msg_26a98fb5d001X6ISdA0iLHhW57",
+      "next_done": true,
+      "same_session": true,
+      "provider_count": 1
+    },
+    "marker_absent": true,
+    "no_child_record_after": true,
+    "sse_close": {
+      "reader_joined": true,
+      "event_error": null
+    },
+    "fixture_after": {
+      "seed.txt": "b6d8bae2f1c5d40c1bbc610ac69f7e648733d617fd57b33473990499dabd5777",
+      "markers": "directory"
+    },
+    "fixture_before": {
+      "seed.txt": "b6d8bae2f1c5d40c1bbc610ac69f7e648733d617fd57b33473990499dabd5777",
+      "markers": "directory"
+    },
+    "service_close": {
+      "exit": 143,
+      "reaped": true
+    },
+    "provider_joined": true,
+    "profile_removed": true,
+    "pass": true,
+    "raw_sha256": "75a1f3b1b45a99b57f1be6ecbc5a82c8baefabe389429efbd555749dbf28ee1a",
+    "reason": "A10 case15 completed but the later aborted batch omitted a reap record for that generation. Rechecked this case alone with its own teardown and a correlated fresh admission."
+  },
+  "native_accepted_c2_case15": {
+    "raw_sha256": "f3327169284a3787d26aa529fcd5a8f69bf351dc323701cdec46de92e02ec6b9",
+    "acceptance": "specs/evidence/rust-m4-shell-permission/attempt-12.json",
+    "product_revision": "1704605d07980368ef91a927e1cf630a733e0961",
+    "call_id": "shperm15",
+    "permission_asked": true,
+    "interrupted": true,
+    "stale_reply": "PERMISSION_NOT_FOUND",
+    "observed_tool_start_output_or_completed": false,
+    "fixture_unchanged": true,
+    "marker_absent": true,
+    "durable_content": "{\"error\":{\"type\":\"aborted\",\"message\":\"Tool execution interrupted\"},\"content\":[]}",
+    "provider_requests_before_fresh": 1,
+    "same_session_next_done": true,
+    "fresh_provider_requests": 1,
+    "agent_close": {
+      "elapsed": 0.3183594009897206,
+      "errors": [],
+      "exit": 0,
+      "fallback": null,
+      "readerStopped": true,
+      "reaped": true,
+      "reply": {
+        "id": "req-11",
+        "ok": true,
+        "result": null
+      },
+      "stdinClosed": true,
+      "stdoutClosed": true
+    },
+    "provider_closed": true
+  },
+  "applicability": "Current candidate changes external glob denial and search error encoding. Shell pre-launch cancellation, session interruption, permission replies, and the tool corpus used for this case have no intervening change.",
+  "scope": "Exact matching pre-launch interruption effects, scoped stale replies and a successful next prompt. Established representations are Original tool.execution and Native aborted.",
+  "attempt": 2,
+  "accepted": true,
+  "audit_sha256": "3d7c006c83bb358dc1650ea5c5367030fe999df3daef0496c2cc02feb0a5c1df",
+  "public_evidence_review": "PASS",
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "PENDING01–03"
+  }
+}

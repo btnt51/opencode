@@ -1,0 +1,75 @@
+{
+  "story": "5-015",
+  "budget_id": "M4.07.r04",
+  "attempt": 1,
+  "accepted": false,
+  "original_targeted_observation": {
+    "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "arguments": {
+      "command": "printf 'WAIT\\n' > markers/wait.txt"
+    },
+    "call": "shperm15",
+    "pending": {
+      "action": "shell",
+      "resources": [
+        "printf 'WAIT\\n' > markers/wait.txt"
+      ],
+      "save": [
+        "printf *"
+      ]
+    },
+    "ask_correlated": true,
+    "before_any_child_record": true,
+    "interrupt": {
+      "interrupted": true
+    },
+    "stale": {
+      "status": 404,
+      "tag": "PermissionNotFoundError",
+      "request_correlated": true
+    },
+    "pending_after": [],
+    "terminal": {
+      "status": "error",
+      "input": {
+        "command": "printf 'WAIT\\n' > markers/wait.txt"
+      },
+      "error": {
+        "type": "tool.execution",
+        "message": "Command interrupted by the user before it started."
+      }
+    },
+    "provider_requests_before_fresh": 1,
+    "fresh": {
+      "admission_id": "msg_epic5_pending_cancel_fresh",
+      "assistant_id": "msg_26a98fb5d001X6ISdA0iLHhW57",
+      "next_done": true,
+      "same_session": true,
+      "provider_count": 1
+    },
+    "marker_absent": true,
+    "no_child_record_after": true,
+    "sse_close": {
+      "reader_joined": true,
+      "event_error": null
+    },
+    "fixture_after": {
+      "seed.txt": "b6d8bae2f1c5d40c1bbc610ac69f7e648733d617fd57b33473990499dabd5777",
+      "markers": "directory"
+    },
+    "fixture_before": {
+      "seed.txt": "b6d8bae2f1c5d40c1bbc610ac69f7e648733d617fd57b33473990499dabd5777",
+      "markers": "directory"
+    },
+    "service_close": {
+      "exit": 143,
+      "reaped": true
+    },
+    "provider_joined": true,
+    "profile_removed": true,
+    "pass": true
+  },
+  "original_raw_sha256": "75a1f3b1b45a99b57f1be6ecbc5a82c8baefabe389429efbd555749dbf28ee1a",
+  "failure": "Qualification checker accessed the case-15 Native close reply before entering the receipt field. Current Original and accepted runtime passed; no production defect."
+}
