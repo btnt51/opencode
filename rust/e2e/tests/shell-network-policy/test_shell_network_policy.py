@@ -1,6 +1,8 @@
 """Public JSONL acceptance coverage for managed shell network policy."""
 
 import importlib.util
+import base64
+import hashlib
 import json
 import os
 import pathlib
@@ -38,6 +40,8 @@ class FixtureProvider(ThreadingHTTPServer):
         self.lock = threading.Lock()
         self.requests = []
         self.responses = []
+        self.continuation_content = "NET_DONE"
+        self.followup_content = "NEXT_DONE"
 
 
 class ProviderHandler(BaseHTTPRequestHandler):
@@ -51,9 +55,12 @@ class ProviderHandler(BaseHTTPRequestHandler):
         body = json.loads(raw)
         with self.server.lock:
             self.server.requests.append({"path": self.path, "body": body, "raw": raw.decode("utf-8")})
-        tool_reply = any(message.get("role") == "tool" for message in body.get("messages", []))
+        messages = body.get("messages", [])
+        tool_reply = any(message.get("role") == "tool" for message in messages)
+        latest_user = next((str(message.get("content", "")) for message in reversed(messages) if message.get("role") == "user"), "")
         if tool_reply:
-            payload = {"id": "fixture-completion", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "NET_DONE"}, "finish_reason": "stop"}]}
+            content = self.server.followup_content if "NEXT" in latest_user else self.server.continuation_content
+            payload = {"id": "fixture-completion", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": content}, "finish_reason": "stop"}]}
         else:
             arguments = json.dumps(self.server.call_arguments, separators=(",", ":"))
             payload = {"id": "fixture-completion", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"tool_calls": [{"index": 0, "id": self.server.call_id, "type": "function", "function": {"name": "shell", "arguments": arguments}}]}, "finish_reason": None}]}
@@ -90,6 +97,22 @@ class UpstreamHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
+class CountingHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, address):
+        super().__init__(address, UpstreamHandler)
+        self.lock = threading.Lock()
+        self.observations = []
+        self.accepts = 0
+
+    def get_request(self):
+        sock, address = super().get_request()
+        with self.lock:
+            self.accepts += 1
+        return sock, address
+
+
 class ShellNetworkPolicyTests(unittest.TestCase):
     def setUp(self):
         self.artifacts = env_path("ROOT_NETWORK_ARTIFACT_DIR")
@@ -99,16 +122,16 @@ class ShellNetworkPolicyTests(unittest.TestCase):
         self.host = os.environ["ROOT_NETWORK_HOST"]
         self.unavailable_host = os.environ["ROOT_NETWORK_UNAVAILABLE_HOST"]
         self.artifacts.mkdir(parents=True, exist_ok=True)
-        self.manifest_path = self.artifacts / "shell-network-policy-evidence.json"
-        self.manifest = {"contract": "NETALLOW01-03", "cases": [], "cleanup": []}
+        is_allow_test = self._testMethodName == "test_allowed_private_destination_and_capability_guard"
+        manifest_name = "shell-network-policy-evidence.json" if is_allow_test else "shell-network-relay-deny-evidence.json"
+        self.manifest_path = self.artifacts / manifest_name
+        self.manifest = {"contract": "NETALLOW01-03" if is_allow_test else "RELAYDENY01-03", "cases": [], "cleanup": []}
         self.addCleanup(self._save)
         self.provider = FixtureProvider()
         self._start_owned_server(self.provider, "provider")
         self.provider.call_id = "call-" + uuid.uuid4().hex[:12]
-        self.upstream = ThreadingHTTPServer((ENDPOINT_HOST, 0), UpstreamHandler)
+        self.upstream = CountingHTTPServer((ENDPOINT_HOST, 0))
         self._start_owned_server(self.upstream, "upstream")
-        self.upstream.lock = threading.Lock()
-        self.upstream.observations = []
         self._save()
 
     def _start_owned_server(self, server, label):
@@ -160,6 +183,32 @@ class ShellNetworkPolicyTests(unittest.TestCase):
     def _save(self):
         self.manifest_path.write_text(json.dumps(self.manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
+    def _project_fixture_snapshot(self, witness_path):
+        files = {}
+        for entry in sorted(self.project.iterdir(), key=lambda item: item.name):
+            if entry == witness_path:
+                continue
+            info = entry.lstat()
+            item = {"identity": {"device": info.st_dev, "inode": info.st_ino}}
+            if entry.is_symlink():
+                item.update({"kind": "symlink", "target": os.readlink(entry)})
+            elif entry.is_file():
+                content = entry.read_bytes()
+                item.update({"kind": "file", "size": len(content), "sha256": hashlib.sha256(content).hexdigest(), "contentBase64": base64.b64encode(content).decode("ascii")})
+            elif entry.is_dir():
+                item["kind"] = "directory"
+            else:
+                item["kind"] = "other"
+            files[entry.name] = item
+        return {"files": files}
+
+    def _witness_snapshot(self, witness_path):
+        if not witness_path.exists():
+            return {"path": str(witness_path), "exists": False}
+        info = witness_path.lstat()
+        content = witness_path.read_bytes()
+        return {"path": str(witness_path), "exists": True, "identity": {"device": info.st_dev, "inode": info.st_ino}, "size": len(content), "sha256": hashlib.sha256(content).hexdigest(), "contentBase64": base64.b64encode(content).decode("ascii")}
+
     def _policy(self, label, host=ENDPOINT_HOST, port=None):
         path = self.artifacts / f"{label}-{uuid.uuid4().hex}.json"
         path.write_text(json.dumps({"allow": [{"host": host, "ports": [port or self.upstream.server_address[1]], "private": True}]}), encoding="utf-8")
@@ -175,6 +224,231 @@ class ShellNetworkPolicyTests(unittest.TestCase):
     def _snippet_command(self, port):
         code = "import os,sys,urllib.request; req=urllib.request.Request(" + repr(f"http://{ENDPOINT_HOST}:{port}/") + ",headers={'X-Fixture-Netns':os.readlink('/proc/self/ns/net')}); sys.stdout.buffer.write(urllib.request.urlopen(req,timeout=4).read())"
         return "/usr/bin/python3 -c " + shlex.quote(code)
+
+    def _proxy_probe_command(self, blocked_port, witness_path):
+        code = f"""import json,os,socket,sys,urllib.parse
+witness={str(witness_path)!r}
+target={ENDPOINT_HOST!r}
+port={blocked_port}
+def save(stage, **extra):
+    try:
+        with open(witness, "r", encoding="utf-8") as stream:
+            stages=json.load(stream).get("stages", [])
+    except FileNotFoundError:
+        stages=[]
+    stages.append({{"stage": stage, "netns": os.readlink("/proc/self/ns/net"), **extra}})
+    with open(witness, "w", encoding="utf-8") as stream:
+        json.dump({{"stage": stage, "netns": os.readlink("/proc/self/ns/net"), "stages": stages, **extra}}, stream)
+        stream.flush()
+proxy=os.environ["http_proxy"]
+parsed=urllib.parse.urlsplit(proxy)
+if parsed.scheme != "http" or parsed.hostname not in ("127.0.0.1", "localhost") or parsed.port is None:
+    raise ValueError("configured proxy must be a loopback HTTP URL")
+save("proxy_parsed", proxyURL=proxy)
+sock=socket.create_connection(("127.0.0.1", parsed.port), timeout=3)
+sock.settimeout(3)
+save("proxy_connected", proxyURL=proxy)
+request=(f"GET http://{{target}}:{{port}}/relay-deny HTTP/1.1\\r\\nHost: {{target}}:{{port}}\\r\\nConnection: close\\r\\n\\r\\n").encode("ascii")
+sock.sendall(request)
+save("request_sent", proxyURL=proxy, requestBytes=len(request), requestLine=f"GET http://{{target}}:{{port}}/relay-deny HTTP/1.1")
+received=bytearray()
+reset=False
+eof=False
+try:
+    while True:
+        try:
+            chunk=sock.recv(4096)
+        except ConnectionResetError:
+            reset=True
+            break
+        if not chunk:
+            eof=True
+            break
+        received.extend(chunk)
+except socket.timeout:
+    save("response_timeout", responseBytes=len(received))
+    raise
+finally:
+    sock.close()
+if received:
+    save("response_received", responseBytes=len(received), responsePrefix=bytes(received[:512]).decode("latin1"))
+    raise SystemExit(23)
+if not (eof or reset):
+    save("no_denial", responseBytes=0)
+    raise RuntimeError("proxy response did not reach EOF or reset")
+save("denied", proxyURL=proxy, requestBytes=len(request), responseBytes=0, termination="reset" if reset else "eof")
+sys.stdout.write("DENIED\\n")"""
+        return "/usr/bin/python3 -c " + shlex.quote(code)
+
+    def test_proxy_denied_destination_and_same_session_recovery(self):
+        blocked = CountingHTTPServer((ENDPOINT_HOST, 0))
+        self._start_owned_server(blocked, "blocked")
+        allowed_port = self.upstream.server_address[1]
+        blocked_port = blocked.server_address[1]
+        self.assertNotEqual(allowed_port, blocked_port)
+        policy = self._policy("relay-deny", port=allowed_port)
+        witness_path = self.project / ("relay-deny-witness-" + uuid.uuid4().hex + ".json")
+        command = self._proxy_probe_command(blocked_port, witness_path)
+        session_id = "relay-deny-" + uuid.uuid4().hex[:8]
+        item_id = "relay-item-" + uuid.uuid4().hex[:8]
+        followup_item_id = "relay-next-" + uuid.uuid4().hex[:8]
+        self.provider.call_id = "call-" + uuid.uuid4().hex[:12]
+        self.provider.call_arguments = {"command": command, "timeout": 5000}
+        with self.provider.lock:
+            provider_start = len(self.provider.requests)
+            response_start = len(self.provider.responses)
+        with self.upstream.lock:
+            allowed_accepts_before = self.upstream.accepts
+            allowed_requests_before = list(self.upstream.observations)
+        with blocked.lock:
+            blocked_accepts_before = blocked.accepts
+            blocked_requests_before = list(blocked.observations)
+        observation = {
+            "name": "proxy-denied-destination",
+            "argv": self._argv(self.artifacts / f"relay-deny-{uuid.uuid4().hex}.db", policy),
+            "profile": json.loads(policy.read_text(encoding="utf-8")),
+            "allowedPort": allowed_port,
+            "blockedPort": blocked_port,
+            "sessionID": session_id,
+            "itemID": item_id,
+            "followupItemID": followup_item_id,
+            "command": command,
+            "witnessPath": str(witness_path),
+            "providerRequests": [],
+            "providerResponses": [],
+            "events": [],
+            "frames": [],
+            "history": None,
+            "followupHistory": None,
+            "listenerBefore": {"allowedAccepts": allowed_accepts_before, "allowedRequests": allowed_requests_before, "blockedAccepts": blocked_accepts_before, "blockedRequests": blocked_requests_before},
+            "cleanup": None,
+        }
+        self.manifest["cases"].append({"requirement": "RELAYDENY01-03", "expected": {"stdout": "DENIED\n", "followup": "NEXT_DONE"}, "observed": observation})
+        observation["projectBeforeStart"] = self._project_fixture_snapshot(witness_path)
+        observation["witnessBeforeStart"] = self._witness_snapshot(witness_path)
+        self._save()
+        agent = Agent(observation["argv"], self.artifacts, "relay-deny-" + uuid.uuid4().hex[:8])
+        self.addCleanup(self._close_agent, agent, observation)
+        ready_started = time.monotonic()
+        observation["readyStartedAt"] = ready_started
+        self._save()
+        agent.start()
+        observation["readyWaitSeconds"] = time.monotonic() - ready_started
+        created = agent.send("session.create", sessionID=session_id)
+        execution_started = time.monotonic()
+        first_prompt = agent.send("session.prompt", sessionID=session_id, itemID=item_id, text=json.dumps({"kind": "plain", "text": "RELAYDENY"}), resume=True)
+        self._wait_provider_count(provider_start + 1, execution_started + 15)
+        first_idle = agent.send("session.awaitIdle", sessionID=session_id, _deadline=time.monotonic() + 15)
+        self._wait_provider_count(provider_start + 2, execution_started + 15)
+        first_history = agent.send("session.history", sessionID=session_id)
+        with self.upstream.lock:
+            allowed_accepts_after_probe = self.upstream.accepts
+            allowed_requests_after_probe = list(self.upstream.observations)
+        with blocked.lock:
+            blocked_accepts_after_probe = blocked.accepts
+            blocked_requests_after_probe = list(blocked.observations)
+        observation["listenerAfterProbe"] = {"allowedAccepts": allowed_accepts_after_probe, "allowedRequests": allowed_requests_after_probe, "blockedAccepts": blocked_accepts_after_probe, "blockedRequests": blocked_requests_after_probe}
+        observation["projectAfterProbe"] = self._project_fixture_snapshot(witness_path)
+        observation["witnessAfterProbe"] = self._witness_snapshot(witness_path)
+        if witness_path.exists():
+            observation["commandWitness"] = json.loads(witness_path.read_text(encoding="utf-8"))
+        observation["firstCalls"] = [created, first_prompt, first_idle, first_history]
+        observation["history"] = first_history
+        observation["eventsAfterProbe"] = list(agent.events)
+        observation["framesAfterProbe"] = list(agent.frames)
+        with self.provider.lock:
+            observation["providerRequests"] = list(self.provider.requests[provider_start:])
+            observation["providerResponses"] = list(self.provider.responses[response_start:])
+        observation["providerRequestsAfterProbe"] = list(observation["providerRequests"])
+        observation["providerResponsesAfterProbe"] = list(observation["providerResponses"])
+        self._save()
+
+        second_started = time.monotonic()
+        second_prompt = agent.send("session.prompt", sessionID=session_id, itemID=followup_item_id, text=json.dumps({"kind": "plain", "text": "NEXT"}), resume=True)
+        second_idle = agent.send("session.awaitIdle", sessionID=session_id, _deadline=time.monotonic() + 15)
+        self._wait_provider_count(provider_start + 3, second_started + 15)
+        second_history = agent.send("session.history", sessionID=session_id)
+        observation["followupCalls"] = [second_prompt, second_idle, second_history]
+        observation["followupHistory"] = second_history
+        observation["events"] = list(agent.events)
+        observation["frames"] = list(agent.frames)
+        with self.provider.lock:
+            observation["providerRequests"] = list(self.provider.requests[provider_start:])
+            observation["providerResponses"] = list(self.provider.responses[response_start:])
+        with self.upstream.lock:
+            allowed_accepts_final = self.upstream.accepts
+            allowed_requests_final = list(self.upstream.observations)
+        with blocked.lock:
+            blocked_accepts_final = blocked.accepts
+            blocked_requests_final = list(blocked.observations)
+        observation["listenersFinal"] = {"allowedAccepts": allowed_accepts_final, "allowedRequests": allowed_requests_final, "blockedAccepts": blocked_accepts_final, "blockedRequests": blocked_requests_final}
+        observation["projectAfterFollowup"] = self._project_fixture_snapshot(witness_path)
+        observation["witnessAfterFollowup"] = self._witness_snapshot(witness_path)
+        observation["transportCapture"] = {"stdout": str(agent.output), "stdoutBytes": agent.output.stat().st_size if agent.output.exists() else None, "stderr": str(agent.error_output), "stderrBytes": agent.error_output.stat().st_size if agent.error_output.exists() else None, "testNamespace": os.readlink("/proc/self/ns/net")}
+        self._save()
+
+        self.assertTrue(created["ok"], created)
+        self.assertTrue(first_prompt["ok"], first_prompt)
+        self.assertTrue(first_idle["ok"], first_idle)
+        self.assertTrue(first_history["ok"], first_history)
+        self.assertEqual(len(observation["providerRequests"]), 3)
+        self.assertEqual(len(observation["providerResponses"]), 3)
+        self.assertEqual(len(observation["providerRequestsAfterProbe"]), 2)
+        self.assertEqual(len(observation["providerResponsesAfterProbe"]), 2)
+        self.assertFalse(observation["witnessBeforeStart"]["exists"])
+        self.assertEqual(observation["projectBeforeStart"]["files"], observation["projectAfterProbe"]["files"])
+        self.assertEqual(observation["projectBeforeStart"]["files"], observation["projectAfterFollowup"]["files"])
+        self.assertTrue(observation["witnessAfterProbe"]["exists"])
+        self.assertEqual(observation["witnessAfterProbe"]["identity"], observation["witnessAfterFollowup"]["identity"])
+        self.assertEqual(observation["witnessAfterProbe"]["contentBase64"], observation["witnessAfterFollowup"]["contentBase64"])
+        self.assertEqual(observation["listenerBefore"], {"allowedAccepts": 0, "allowedRequests": [], "blockedAccepts": 0, "blockedRequests": []})
+        witness = observation["commandWitness"]
+        self.assertEqual([stage["stage"] for stage in witness["stages"]], ["proxy_parsed", "proxy_connected", "request_sent", "denied"])
+        self.assertEqual(witness["stage"], "denied")
+        self.assertEqual(witness["responseBytes"], 0)
+        proxy_urls = [stage["proxyURL"] for stage in witness["stages"]]
+        self.assertTrue(all(proxy_url == proxy_urls[0] for proxy_url in proxy_urls))
+        self.assertTrue(proxy_urls[0].startswith("http://127.0.0.1:") or proxy_urls[0].startswith("http://localhost:"))
+        expected_request = f"GET http://{ENDPOINT_HOST}:{blocked_port}/relay-deny HTTP/1.1\r\nHost: {ENDPOINT_HOST}:{blocked_port}\r\nConnection: close\r\n\r\n".encode("ascii")
+        self.assertEqual(witness["requestBytes"], len(expected_request))
+        self.assertIn(witness["termination"], ("eof", "reset"))
+        self.assertRegex(witness["netns"], r"^net:\[\d+\]$")
+        self.assertNotEqual(witness["netns"], observation["transportCapture"]["testNamespace"])
+        sent_stage = next(stage for stage in witness["stages"] if stage["stage"] == "request_sent")
+        self.assertEqual(sent_stage["requestLine"], f"GET http://{ENDPOINT_HOST}:{blocked_port}/relay-deny HTTP/1.1")
+        self.assertEqual(observation["listenerAfterProbe"], {"allowedAccepts": 0, "allowedRequests": [], "blockedAccepts": 0, "blockedRequests": []})
+        call = self._shell_call(observation)
+        self.assertEqual(call["id"], self.provider.call_id)
+        self.assertEqual(call["function"]["name"], "shell")
+        self.assertEqual(json.loads(call["function"]["arguments"]), {"command": command, "timeout": 5000})
+        first_response_call = observation["providerResponsesAfterProbe"][0][0]["choices"][0]["delta"]["tool_calls"][0]
+        self.assertEqual(first_response_call["id"], call["id"])
+        self.assertEqual(first_response_call["function"]["name"], call["function"]["name"])
+        self.assertEqual(json.loads(first_response_call["function"]["arguments"]), json.loads(call["function"]["arguments"]))
+        result = self._tool_result(observation)
+        self.assertEqual(result, {"stdout": "DENIED\n", "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
+        matching_completion = [entry["frame"] for entry in observation["eventsAfterProbe"] if entry.get("frame", {}).get("event") == "tool.completed" and entry["frame"].get("callID") == call["id"]]
+        self.assertEqual(len(matching_completion), 1)
+        self.assertEqual(json.loads(matching_completion[0]["content"]), result)
+        stdout_events = [entry["frame"] for entry in observation["eventsAfterProbe"] if entry.get("frame", {}).get("event") == "tool.output" and entry["frame"].get("callID") == call["id"] and entry["frame"].get("stream") == "stdout"]
+        stderr_events = [entry["frame"] for entry in observation["eventsAfterProbe"] if entry.get("frame", {}).get("event") == "tool.output" and entry["frame"].get("callID") == call["id"] and entry["frame"].get("stream") == "stderr"]
+        self.assertEqual("".join(frame.get("text", "") for frame in stdout_events), "DENIED\n")
+        self.assertEqual("".join(frame.get("text", "") for frame in stderr_events), "")
+        history_tool = self._history_tool(observation, call["id"])
+        provider_tool = next(message for message in observation["providerRequests"][1]["body"]["messages"] if message.get("role") == "tool" and message.get("tool_call_id") == call["id"])
+        self.assertEqual(matching_completion[0]["content"], history_tool["content"])
+        self.assertEqual(provider_tool["content"], history_tool["content"])
+        self.assertEqual(self._assistant_continuation(observation), "NET_DONE")
+        self.assertEqual(observation["providerResponsesAfterProbe"][1][0]["choices"][0]["delta"]["content"], "NET_DONE")
+        self.assertTrue(second_prompt["ok"], second_prompt)
+        self.assertTrue(second_idle["ok"], second_idle)
+        self.assertTrue(second_history["ok"], second_history)
+        self.assertNotEqual(item_id, followup_item_id)
+        self.assertEqual(len(observation["providerRequests"]), 3)
+        self.assertTrue(any(message.get("role") == "assistant" and message.get("content") == "NEXT_DONE" for message in second_history["result"]["messages"]))
+        self.assertEqual(observation["providerResponses"][2][0]["choices"][0]["delta"]["content"], "NEXT_DONE")
+        self.assertTrue(any(message.get("role") == "user" and "NEXT" in str(message.get("content")) for message in observation["providerRequests"][2]["body"]["messages"]))
+        self.assertEqual(observation["listenersFinal"], {"allowedAccepts": 0, "allowedRequests": [], "blockedAccepts": 0, "blockedRequests": []})
 
     def _run_agent_case(self, name, policy, command, expected_code=None, marker=None, cli_host=None):
         session_id = "net-" + name + "-" + uuid.uuid4().hex[:8]
