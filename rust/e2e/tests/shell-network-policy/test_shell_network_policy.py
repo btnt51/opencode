@@ -1,0 +1,366 @@
+"""Public JSONL acceptance coverage for managed shell network policy."""
+
+import importlib.util
+import json
+import os
+import pathlib
+import shlex
+import subprocess
+import threading
+import time
+import unittest
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+ENDPOINT_HOST = "10.77.0.1"
+TRANSPORT_PATH = pathlib.Path(
+    "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/e2e/tests/native-search/test_search.py"
+)
+spec = importlib.util.spec_from_file_location("approved_agent_transport", TRANSPORT_PATH)
+transport = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(transport)
+Agent = transport.Agent
+
+
+def env_path(name):
+    value = os.environ.get(name)
+    if not value:
+        raise RuntimeError(f"missing required environment variable {name}")
+    return pathlib.Path(value).resolve()
+
+
+class FixtureProvider(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self):
+        super().__init__(("127.0.0.1", 0), ProviderHandler)
+        self.lock = threading.Lock()
+        self.requests = []
+        self.responses = []
+
+
+class ProviderHandler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, _format, *_args):
+        return
+
+    def do_POST(self):
+        raw = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+        body = json.loads(raw)
+        with self.server.lock:
+            self.server.requests.append({"path": self.path, "body": body, "raw": raw.decode("utf-8")})
+        tool_reply = any(message.get("role") == "tool" for message in body.get("messages", []))
+        if tool_reply:
+            payload = {"id": "fixture-completion", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "NET_DONE"}, "finish_reason": "stop"}]}
+        else:
+            arguments = json.dumps(self.server.call_arguments, separators=(",", ":"))
+            payload = {"id": "fixture-completion", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"tool_calls": [{"index": 0, "id": self.server.call_id, "type": "function", "function": {"name": "shell", "arguments": arguments}}]}, "finish_reason": None}]}
+        if not tool_reply:
+            terminal = {"id": "fixture-completion", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {}, "finish_reason": "tool_calls"}]}
+        else:
+            terminal = None
+        chunks = [payload]
+        if terminal:
+            chunks.append(terminal)
+        chunks.append("[DONE]")
+        with self.server.lock:
+            self.server.responses.append(chunks)
+        wire = "".join("data: " + (chunk if isinstance(chunk, str) else json.dumps(chunk, separators=(",", ":"))) + "\n\n" for chunk in chunks).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Content-Length", str(len(wire)))
+        self.end_headers()
+        self.wfile.write(wire)
+
+
+class UpstreamHandler(BaseHTTPRequestHandler):
+    def log_message(self, _format, *_args):
+        return
+
+    def do_GET(self):
+        with self.server.lock:
+            self.server.observations.append({"method": self.command, "path": self.path, "headers": dict(self.headers.items())})
+        body = b"PB_ALLOWED\n"
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+class ShellNetworkPolicyTests(unittest.TestCase):
+    def setUp(self):
+        self.artifacts = env_path("ROOT_NETWORK_ARTIFACT_DIR")
+        self.project = env_path("ROOT_NETWORK_PROJECT_DIR")
+        self.rust_bin = str(env_path("ROOT_NETWORK_RUST_BIN"))
+        self.bun = str(env_path("ROOT_NETWORK_BUN"))
+        self.host = os.environ["ROOT_NETWORK_HOST"]
+        self.unavailable_host = os.environ["ROOT_NETWORK_UNAVAILABLE_HOST"]
+        self.artifacts.mkdir(parents=True, exist_ok=True)
+        self.manifest_path = self.artifacts / "shell-network-policy-evidence.json"
+        self.manifest = {"contract": "NETALLOW01-03", "cases": [], "cleanup": []}
+        self.addCleanup(self._save)
+        self.provider = FixtureProvider()
+        self._start_owned_server(self.provider, "provider")
+        self.provider.call_id = "call-" + uuid.uuid4().hex[:12]
+        self.upstream = ThreadingHTTPServer((ENDPOINT_HOST, 0), UpstreamHandler)
+        self._start_owned_server(self.upstream, "upstream")
+        self.upstream.lock = threading.Lock()
+        self.upstream.observations = []
+        self._save()
+
+    def _start_owned_server(self, server, label):
+        state = {"started": False}
+        self.addCleanup(self._close_socket, server, label)
+        thread = threading.Thread(target=server.serve_forever, daemon=True, name=f"shell-network-{label}")
+        self.addCleanup(self._join_thread, thread, label)
+        thread.start()
+        state["started"] = True
+        self.addCleanup(self._shutdown_server, server, state, label)
+        setattr(self, f"{label}_thread", thread)
+
+    def _shutdown_server(self, server, state, label):
+        result = {"kind": f"{label}.shutdown", "started": state["started"], "ok": True}
+        try:
+            if state["started"]:
+                server.shutdown()
+        except Exception as error:
+            result.update({"ok": False, "error": f"{type(error).__name__}: {error}"})
+        self.manifest["cleanup"].append(result)
+        self._save()
+        if not result["ok"]:
+            raise AssertionError(f"{label} server shutdown failed")
+
+    def _join_thread(self, thread, label):
+        result = {"kind": f"{label}.join", "ok": True}
+        try:
+            thread.join(timeout=10)
+            result["alive"] = thread.is_alive()
+            result["ok"] = not result["alive"]
+        except RuntimeError as error:
+            result.update({"ok": False, "error": f"{type(error).__name__}: {error}"})
+        self.manifest["cleanup"].append(result)
+        self._save()
+        if not result["ok"]:
+            raise AssertionError(f"{label} thread join failed")
+
+    def _close_socket(self, server, label):
+        result = {"kind": f"{label}.socket-close", "ok": True}
+        try:
+            server.server_close()
+        except Exception as error:
+            result.update({"ok": False, "error": f"{type(error).__name__}: {error}"})
+        self.manifest["cleanup"].append(result)
+        self._save()
+        if not result["ok"]:
+            raise AssertionError(f"{label} socket close failed")
+
+    def _save(self):
+        self.manifest_path.write_text(json.dumps(self.manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    def _policy(self, label, host=ENDPOINT_HOST, port=None):
+        path = self.artifacts / f"{label}-{uuid.uuid4().hex}.json"
+        path.write_text(json.dumps({"allow": [{"host": host, "ports": [port or self.upstream.server_address[1]], "private": True}]}), encoding="utf-8")
+        return path
+
+    def _argv(self, db_path, policy_path, extra=(), cli_host=None):
+        argv = [self.rust_bin, "agent", "--db", str(db_path), "--directory", str(self.project), "--base-url", f"http://127.0.0.1:{self.provider.server_address[1]}/v1", "--model", "local-shell-network", "--bun", self.bun, "--host", cli_host or self.host, "--step-accounting", "logical", "--restart-recovery", "managed", "--tool-policy", "shell", "--shell-network-policy", str(policy_path), "--max-steps", "4", "--timeout-ms", "5000"]
+        if "--tool-policy" in extra:
+            argv[argv.index("--tool-policy") + 1] = extra[extra.index("--tool-policy") + 1]
+            return argv
+        return [*argv, *extra]
+
+    def _snippet_command(self, port):
+        code = "import os,sys,urllib.request; req=urllib.request.Request(" + repr(f"http://{ENDPOINT_HOST}:{port}/") + ",headers={'X-Fixture-Netns':os.readlink('/proc/self/ns/net')}); sys.stdout.buffer.write(urllib.request.urlopen(req,timeout=4).read())"
+        return "/usr/bin/python3 -c " + shlex.quote(code)
+
+    def _run_agent_case(self, name, policy, command, expected_code=None, marker=None, cli_host=None):
+        session_id = "net-" + name + "-" + uuid.uuid4().hex[:8]
+        item_id = "item-" + name + "-" + uuid.uuid4().hex[:8]
+        self.provider.call_id = "call-" + uuid.uuid4().hex[:12]
+        self.provider.call_arguments = {"command": command, "timeout": 5000}
+        with self.provider.lock:
+            provider_start = len(self.provider.requests)
+            response_start = len(self.provider.responses)
+        with self.upstream.lock:
+            upstream_start = len(self.upstream.observations)
+        database = self.artifacts / f"{name}-{uuid.uuid4().hex}.db"
+        argv = self._argv(database, policy, cli_host=cli_host)
+        observation = {"name": name, "argv": argv, "profile": json.loads(policy.read_text(encoding="utf-8")), "sessionID": session_id, "itemID": item_id, "command": command, "providerRequests": [], "upstream": [], "calls": [], "events": [], "frames": [], "history": None, "cleanup": None, "marker": str(marker) if marker else None}
+        record = {"expected": {"code": expected_code}, "observed": observation}
+        self.manifest["cases"].append(record)
+        self._save()
+        agent = Agent(argv, self.artifacts, "network-" + name + "-" + uuid.uuid4().hex[:8])
+        self.addCleanup(self._close_agent, agent, observation)
+        ready_started = time.monotonic()
+        observation["readyStartedAt"] = ready_started
+        self._save()
+        agent.start()
+        observation["readyWaitSeconds"] = time.monotonic() - ready_started
+        self._save()
+        created = agent.send("session.create", sessionID=session_id)
+        execution_started = time.monotonic()
+        prompted = agent.send("session.prompt", sessionID=session_id, itemID=item_id, text=json.dumps({"kind": "plain", "text": "NET " + name}), resume=True)
+        observation["executionStartedAt"] = execution_started
+        self._wait_provider_count(provider_start + 1, execution_started + 15)
+        idle = agent.send("session.awaitIdle", sessionID=session_id, _deadline=time.monotonic() + 15)
+        history = agent.send("session.history", sessionID=session_id)
+        observation["calls"] = [created, prompted, idle, history]
+        observation["events"] = list(agent.events)
+        observation["frames"] = list(agent.frames)
+        observation["history"] = history
+        with self.provider.lock:
+            observation["providerRequests"] = list(self.provider.requests[provider_start:])
+            observation["providerResponses"] = list(self.provider.responses[response_start:])
+        with self.upstream.lock:
+            observation["upstream"] = list(self.upstream.observations[upstream_start:])
+        if marker:
+            observation["markerExists"] = marker.exists()
+        observation["transportCapture"] = {
+            "stdout": str(agent.output),
+            "stdoutBytes": agent.output.stat().st_size if agent.output.exists() else None,
+            "stderr": str(agent.error_output),
+            "stderrBytes": agent.error_output.stat().st_size if agent.error_output.exists() else None,
+            "processExit": agent.process.poll() if agent.process else None,
+            "testNamespace": os.readlink("/proc/self/ns/net"),
+        }
+        observation["elapsed"] = time.monotonic() - execution_started
+        self._save()
+        self.assertTrue(created["ok"], created)
+        self.assertTrue(prompted["ok"], prompted)
+        self.assertTrue(idle["ok"], idle)
+        self.assertTrue(history["ok"], history)
+        return observation
+
+    def _close_agent(self, agent, observation):
+        try:
+            receipt = agent.close()
+        except Exception as error:
+            receipt = {"error": f"{type(error).__name__}: {error}"}
+        observation["cleanup"] = receipt
+        self.manifest["cleanup"].append({"kind": "agent.close", "case": observation["name"], "result": receipt})
+        self._save()
+        natural = isinstance(receipt, dict) and receipt.get("reply", {}).get("ok") is True and receipt.get("exit") == 0 and receipt.get("elapsed", 999) <= 10 and receipt.get("fallback") is None and not receipt.get("errors") and all(receipt.get(key) is True for key in ("reaped", "readerStopped", "stdinClosed", "stdoutClosed"))
+        if not natural:
+            raise AssertionError(f"Agent cleanup was not a successful natural close for {observation['name']}")
+
+    def _wait_provider_count(self, count, deadline):
+        while time.monotonic() < deadline:
+            with self.provider.lock:
+                if len(self.provider.requests) >= count:
+                    return
+            time.sleep(0.02)
+        self.fail(f"fixture provider did not receive {count} request(s) before deadline")
+
+    def test_allowed_private_destination_and_capability_guard(self):
+        port = self.upstream.server_address[1]
+        allow_policy = self._policy("allow", port=port)
+        success = self._run_agent_case("allow", allow_policy, self._snippet_command(port))
+        self._save()
+        self.assertEqual(len(success["providerRequests"]), 2)
+        self.assertEqual(len(success["upstream"]), 1)
+        self.assertEqual((success["upstream"][0]["method"], success["upstream"][0]["path"]), ("GET", "/"))
+        headers = {k.lower(): v for k, v in success["upstream"][0]["headers"].items()}
+        witness = headers.get("x-fixture-netns", "")
+        self.assertRegex(witness, r"^net:\[\d+\]$")
+        self.assertNotEqual(witness, os.readlink("/proc/self/ns/net"))
+        self.assertEqual(self._shell_result(success), {"stdout": "PB_ALLOWED\n", "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
+        self.assertEqual(self._assistant_continuation(success), "NET_DONE")
+        self.assertEqual(len(success["providerRequests"]), 2)
+        completed = [entry["frame"] for entry in success["events"] if entry.get("frame", {}).get("event") == "tool.completed"]
+        self.assertEqual(len(completed), 1)
+        first_call = self._shell_call(success)
+        self.assertEqual(first_call["id"], self.provider.call_id)
+        self.assertEqual(first_call["function"]["name"], "shell")
+        self.assertEqual(json.loads(first_call["function"]["arguments"]), {"command": self._snippet_command(port), "timeout": 5000})
+        self.assertEqual(completed[0].get("callID"), first_call["id"])
+        shell_result = self._shell_result(success)
+        self.assertEqual(json.loads(completed[0].get("content", "{}")), shell_result)
+        second_request = success["providerRequests"][1]["body"]
+        returned_tool = next(message for message in second_request["messages"] if message.get("role") == "tool" and message.get("tool_call_id") == first_call["id"])
+        history_tool = self._history_tool(success, first_call["id"])
+        self.assertEqual(returned_tool.get("content"), history_tool.get("content"))
+        self.assertEqual(self._assistant_continuation(success), "NET_DONE")
+
+        marker = self.project / ("network-guard-" + uuid.uuid4().hex + ".txt")
+        self.assertFalse(marker.exists())
+        guard = self._run_agent_case("unavailable", allow_policy, f"printf 'UNEXPECTED\\n' > {shlex.quote(str(marker))}", "NETWORK_POLICY_UNAVAILABLE", marker, cli_host=self.unavailable_host)
+        self._save()
+        self.assertFalse(guard["markerExists"])
+        self.assertEqual(guard["upstream"], [])
+        self.assertEqual(len(guard["providerRequests"]), 2)
+        self.assertFalse(self._has_event(guard, "tool.started"))
+        self.assertEqual(self._tool_error_code(guard), "NETWORK_POLICY_UNAVAILABLE")
+        guard_call = self._shell_call(guard)
+        self.assertEqual(guard_call["id"], self.provider.call_id)
+        self.assertEqual(guard_call["function"]["name"], "shell")
+        self.assertEqual(json.loads(guard_call["function"]["arguments"]), {"command": f"printf 'UNEXPECTED\\n' > {shlex.quote(str(marker))}", "timeout": 5000})
+        guard_tool = self._history_tool(guard, guard_call["id"])
+        guard_second = guard["providerRequests"][1]["body"]
+        guard_returned = next(message for message in guard_second["messages"] if message.get("role") == "tool" and message.get("tool_call_id") == guard_call["id"])
+        self.assertEqual(guard_returned.get("content"), guard_tool.get("content"))
+        self.assertEqual(self._assistant_continuation(guard), "NET_DONE")
+        self._invalid_profiles_reject_before_ready()
+
+    def _invalid_profiles_reject_before_ready(self):
+        base = self._policy("invalid-base")
+        malformed = self.artifacts / ("malformed-" + uuid.uuid4().hex + ".json")
+        malformed.write_text("{broken", encoding="utf-8")
+        cases = [("malformed", malformed, ()), ("incompatible-mode", base, ("--tool-policy", "read"))]
+        with self.provider.lock:
+            provider_start = len(self.provider.requests)
+        for name, policy, extra in cases:
+            argv = self._argv(self.artifacts / f"{name}-{uuid.uuid4().hex}.db", policy, extra)
+            completed = subprocess.run(argv, cwd=self.project, capture_output=True, text=True, timeout=70, check=False)
+            observed = {"name": name, "argv": argv, "exitCode": completed.returncode, "stdout": completed.stdout, "stderr": completed.stderr, "readySeen": "event:ready" in completed.stdout or '"event":"ready"' in completed.stdout, "providerRequests": []}
+            with self.provider.lock:
+                observed["providerRequests"] = list(self.provider.requests[provider_start:])
+            self.manifest["cases"].append({"expected": {"exitCode": 2, "error": "INVALID_ARGUMENTS", "readySeen": False}, "observed": observed})
+            self._save()
+            self.assertEqual(completed.returncode, 2, observed)
+            self.assertIn("INVALID_ARGUMENTS", completed.stdout + completed.stderr, observed)
+            self.assertFalse(observed["readySeen"], observed)
+            self.assertEqual(observed["providerRequests"], [], observed)
+
+    def _shell_result(self, observation):
+        return self._tool_result(observation)
+
+    def _tool_result(self, observation):
+        call = self._shell_call(observation)
+        if call is None:
+            return None
+        tool = self._history_tool(observation, call["id"])
+        return json.loads(tool.get("content", "{}")) if tool else None
+
+    def _shell_call(self, observation):
+        messages = observation["history"].get("result", {}).get("messages", [])
+        for message in reversed(messages):
+            for call in message.get("tool_calls", []):
+                if call.get("function", {}).get("name") == "shell":
+                    return call
+        return None
+
+    def _history_tool(self, observation, call_id):
+        return next((message for message in reversed(observation["history"].get("result", {}).get("messages", [])) if message.get("role") == "tool" and message.get("tool_call_id") == call_id), None)
+
+    def _assistant_continuation(self, observation):
+        for message in reversed(observation["history"].get("result", {}).get("messages", [])):
+            if message.get("role") == "assistant" and message.get("content") == "NET_DONE":
+                return message["content"]
+        return None
+
+    def _tool_error_code(self, observation):
+        for entry in reversed(observation["events"]):
+            frame = entry.get("frame", {})
+            if frame.get("event") == "tool.completed" and isinstance(frame.get("output"), dict):
+                return frame["output"].get("code")
+        value = self._tool_result(observation)
+        return value.get("code") if value else None
+
+    def _has_event(self, observation, name):
+        return any(entry.get("frame", {}).get("event") == name for entry in observation["events"])
+
+if __name__ == "__main__":
+    unittest.main()

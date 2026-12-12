@@ -7,6 +7,8 @@ import type { SessionModelRequest, SessionRetry } from "@opencode/plugin/effect/
 import { validRetry } from "./retry"
 import { generation } from "./generation"
 import { Console } from "node:console"
+import { isIPv4 } from "node:net"
+import type { ShellNetwork } from "./shell-network"
 
 // Capture the protocol writer before routing plugin and application logging.
 const output = process.stdout.write.bind(process.stdout)
@@ -37,6 +39,7 @@ process.env.XDG_CACHE_HOME = join(temporary, "cache")
 process.env.XDG_STATE_HOME = join(temporary, "state")
 
 import { createSDK, type Active } from "./sdk"
+let networks: ShellNetwork | undefined
 let active: Active | undefined
 const instances = new Map<
   string,
@@ -145,7 +148,7 @@ async function cleanup() {
     (async () => {
       for (const abort of constructions) abort.abort()
       const controlled = await Promise.allSettled(controls)
-      const closing = [modelSockets?.close(), streams.close(), ...(active ? [active.close()] : [])]
+      const closing = [networks?.shutdown(), modelSockets?.close(), streams.close(), ...(active ? [active.close()] : [])]
       active = undefined
       for (const [instance, entry] of instances) {
         closing.push(entry.active.close().finally(() => entry.formatter === undefined ? reverse("instance.release", instance).then(() => {}) : Promise.resolve()))
@@ -228,6 +231,22 @@ async function dispatch(request: Envelope, job: Job) {
         if (instance && request.formatter === undefined) await reverse("instance.release", instance)
         throw new BridgeError(instance ? "INSTANCE_FAILED" : "OPEN_FAILED")
       }
+      return
+    }
+    if (request.op === "shell.network.open") {
+      // execute validates the entire policy before importing broker capabilities.
+      try {
+        const { ShellNetwork } = await import("./shell-network")
+        networks ??= new ShellNetwork()
+        await reply(await networks.open(request.policy as { allow: [{ host: string; ports: [number]; private: true }] }))
+      } catch {
+        throw new BridgeError("NETWORK_POLICY_UNAVAILABLE")
+      }
+      return
+    }
+    if (request.op === "shell.network.close") {
+      if (!networks || !await networks.close(request.lease as string)) throw new BridgeError("INVALID_HANDLE")
+      await reply(null)
       return
     }
     if (request.op === "form.scalar") {
@@ -424,7 +443,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "close"].includes(
+    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
       request.op,
     ) &&
     !model
@@ -433,6 +452,10 @@ async function execute(request: Envelope, explicit: boolean) {
     return
   }
   if (
+    (request.op === "shell.network.open" && (!validNetworkPolicy(request.policy) ||
+      Object.keys(request).some((key) => !["id", "op", "policy"].includes(key)))) ||
+    (request.op === "shell.network.close" && (typeof request.lease !== "string" || !request.lease.length ||
+      Object.keys(request).some((key) => !["id", "op", "lease"].includes(key)))) ||
     (model && Object.hasOwn(request, "instance")) ||
     (Object.hasOwn(request, "instance") && (typeof request.instance !== "string" || !request.instance.length)) ||
     (request.op === "model.request" && !validModelRequest(request.event)) ||
@@ -604,6 +627,7 @@ try {
   await failure(null, "FRAME_TOO_LARGE", "Frame exceeds limit")
   status = 1
 } finally {
+  await networks?.shutdown()
   await rm(temporary, { recursive: true, force: true })
 }
 await writing
@@ -635,4 +659,19 @@ function validPreparedHttp(value: unknown): value is PreparedHttpInput {
   if (value === null || typeof value !== "object") return false
   const input = value as Record<string, unknown>
   return input.nativeSession !== null && typeof input.nativeSession === "object" && !Array.isArray(input.nativeSession) && typeof input.url === "string" && typeof input.body === "string" && input.headers !== null && typeof input.headers === "object" && !Array.isArray(input.headers) && Object.values(input.headers).every((value) => typeof value === "string") && input.scope !== null && typeof input.scope === "object" && typeof (input.scope as Record<string, unknown>).sessionID === "string" && typeof (input.scope as Record<string, unknown>).agent === "string" && (input.scope as Record<string, unknown>).kind === "compaction"
+}
+
+function validNetworkPolicy(value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false
+  const policy = value as Record<string, unknown>
+  if (Object.keys(policy).length !== 1 || !Array.isArray(policy.allow) || policy.allow.length !== 1) return false
+  const rule = policy.allow[0]
+  if (!rule || typeof rule !== "object" || Array.isArray(rule)) return false
+  const entry = rule as Record<string, unknown>
+  if (Object.keys(entry).length !== 3 || typeof entry.host !== "string" || !isIPv4(entry.host) ||
+    entry.private !== true || !Array.isArray(entry.ports) || entry.ports.length !== 1 ||
+    !Number.isInteger(entry.ports[0]) || entry.ports[0] < 1 || entry.ports[0] > 65535) return false
+  const octets = entry.host.split(".").map(Number)
+  return octets[0] === 10 || (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) ||
+    (octets[0] === 192 && octets[1] === 168)
 }

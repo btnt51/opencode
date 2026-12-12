@@ -95,6 +95,7 @@ pub(super) async fn execute(
     cancel: &CancelSignal,
     context: Value,
     gate: &super::permission::Gate,
+    bridge: &std::sync::Arc<tokio::sync::Mutex<super::Bridge>>,
 ) -> std::result::Result<Value, super::permission::Failure> {
     let object = args.as_object().ok_or("TOOL_FAILED")?;
     if object
@@ -164,15 +165,60 @@ pub(super) async fn execute(
     if cancel.is_cancelled() {
         return Err("INTERRUPTED".into());
     }
-    let mut child = Command::new("/bin/bash")
-        .args(["--noprofile", "--norc", "-c", command])
-        .current_dir(&workdir)
+    let network = gate.config.shell_network_policy.as_ref();
+    let workdir = match network {
+        Some(profile) => profile.workdir(&workdir)?,
+        None => workdir,
+    };
+    let lease = match network {
+        Some(profile) => Some(super::shell_network::open(bridge, profile).await?),
+        None => None,
+    };
+    let process = match (network, &lease) {
+        (Some(profile), Some(lease)) => profile.command(&lease.root, &workdir, command),
+        (None, None) => {
+            let mut process = Command::new("/bin/bash");
+            process
+                .args(["--noprofile", "--norc", "-c", command])
+                .current_dir(&workdir);
+            process
+        }
+        _ => return Err("NETWORK_POLICY_UNAVAILABLE".into()),
+    };
+    let result = run(process, network.is_some(), timeout, cancel, context).await;
+    if let Some(lease) = lease {
+        let closed = super::shell_network::close(bridge, &lease.id).await;
+        // Always release the broker, while retaining the command's primary error.
+        if result.is_ok() {
+            closed?;
+        }
+    }
+    result
+}
+
+async fn run(
+    mut process: Command,
+    restricted: bool,
+    timeout: u64,
+    cancel: &CancelSignal,
+    context: Value,
+) -> std::result::Result<Value, super::permission::Failure> {
+    if cancel.is_cancelled() {
+        return Err("INTERRUPTED".into());
+    }
+    let mut child = process
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .process_group(0)
         .spawn()
-        .map_err(|_| "TOOL_FAILED")?;
+        .map_err(|_| {
+            if restricted {
+                "NETWORK_POLICY_UNAVAILABLE"
+            } else {
+                "TOOL_FAILED"
+            }
+        })?;
     drop(child.stdin.take());
     let mut event = context.clone();
     event["event"] = json!("tool.started");
@@ -203,7 +249,16 @@ pub(super) async fn execute(
         stdout.drain("stdout", &context);
         stderr.drain("stderr", &context);
         if status.is_none() {
-            status = child.try_wait().map_err(|_| "TOOL_FAILED")?;
+            status = match child.try_wait() {
+                Ok(status) => status,
+                Err(_) => {
+                    unsafe {
+                        libc::kill(-(child.id() as i32), libc::SIGKILL);
+                    }
+                    let _ = child.wait();
+                    return Err("TOOL_FAILED".into());
+                }
+            };
         }
         cancelled |= cancel.is_cancelled();
         timed_out |= termination.is_none() && started.elapsed() >= Duration::from_millis(timeout);

@@ -47,6 +47,7 @@ struct Config {
     search_binary: Option<String>,
     formatter: Option<formatter::Profile>,
     filesystem_policy: Option<filesystem_policy::Profile>,
+    shell_network_policy: Option<shell_network::Profile>,
     permission: Option<permission::Profile>,
     forms: form::Service,
     managed: bool,
@@ -136,6 +137,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--search-binary",
             "--formatter-config",
             "--filesystem-policy",
+            "--shell-network-policy",
             "--permission-config",
             "--restart-recovery",
             "--recovery-max-attempts",
@@ -328,6 +330,15 @@ fn config(args: &[OsString]) -> Result<Config> {
             filesystem_policy::Profile::load(path, &directory)
         })
         .transpose()?;
+    let shell_network_policy = values
+        .get("--shell-network-policy")
+        .map(|path| {
+            if !cfg!(target_os = "linux") || !logical || tool_policy != "shell" {
+                return Err("INVALID_ARGUMENTS");
+            }
+            shell_network::Profile::load(path, &directory)
+        })
+        .transpose()?;
     let instructions = instructions::Profile::resolve(
         values.get("--instructions").copied().unwrap_or("off"),
         values.get("--instruction-config").copied(),
@@ -461,6 +472,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         search_binary,
         formatter,
         filesystem_policy,
+        shell_network_policy,
         permission,
         forms: form::Service::new(),
         managed,
@@ -718,6 +730,9 @@ fn policy(c: &Config) -> Value {
     }
     if c.tool_policy == "search" {
         value["searchBinary"] = json!(c.search_binary);
+    }
+    if let Some(profile) = &c.shell_network_policy {
+        value["shellNetworkPolicy"] = profile.policy.clone();
     }
     if c.filesystem_policy.is_some() {
         value["filesystemPolicy"] = json!({"enabled":true});
@@ -1458,6 +1473,7 @@ mod prepared_compaction;
 mod read;
 mod search;
 mod shell;
+mod shell_network;
 mod shell_parse;
 mod usage;
 mod write;

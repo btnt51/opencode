@@ -413,6 +413,7 @@ impl Native<'_> {
     fn model_error(&self, kind: &str, message: String) -> String {
         if self.c.permission.is_none()
             && self.c.filesystem_policy.is_none()
+            && self.c.shell_network_policy.is_none()
             && self.c.tool_policy != "question"
         {
             return message;
@@ -819,12 +820,12 @@ impl Native<'_> {
                 if self.c.permission.is_none() && args.is_null() {
                     return Err("TOOL_FAILED");
                 }
-                let output = super::shell::execute(&args, &self.c.directory, cancel, json!({"sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":"shell"}), &gate).await;
+                let output = super::shell::execute(&args, &self.c.directory, cancel, json!({"sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":"shell"}), &gate, &self.bridge).await;
                 let output = match output {
                     Ok(output) => output,
                     Err(error) => {
                         let code = error.code;
-                        if self.c.permission.is_none() {
+                        if self.c.permission.is_none() && self.c.shell_network_policy.is_none() {
                             return Err(code);
                         }
                         if code == "PERMISSION_CORRECTED" {
