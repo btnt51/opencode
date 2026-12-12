@@ -620,11 +620,9 @@ impl Registry {
             .as_str()
             .filter(|id| !id.is_empty())
             .ok_or("INVALID_REQUEST")?;
-        let index = self
-            .entries
-            .iter()
-            .position(|entry| entry.id == id)
-            .ok_or("NOT_FOUND")?;
+        let Some(index) = self.entries.iter().position(|entry| entry.id == id) else {
+            return Ok(Value::Null);
+        };
         let entry = &mut self.entries[index];
         // A disconnected receiver may already have completed naturally. Join
         // either way, and retain the handle if its owner cannot confirm cleanup.
