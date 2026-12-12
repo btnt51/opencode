@@ -1740,7 +1740,7 @@ pub(super) async fn execute(
     progress: (Arc<AtomicU64>, CancelSignal),
 ) -> Result<()> {
     let mut mcp = if c.instructions.is_some() && !c.model_transport_ws {
-        super::mcp::Connection::discover(&c.directory).await
+        super::mcp::Connection::discover(&c.directory, c.mcp_policy.as_ref()).await
     } else {
         None
     };

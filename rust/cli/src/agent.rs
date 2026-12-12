@@ -27,6 +27,7 @@ use tokio::sync::mpsc;
 pub(super) type Result<T> = std::result::Result<T, &'static str>;
 struct Config {
     provider_disabled: bool,
+    mcp_policy: Option<mcp::Policy>,
     model_route: Option<String>,
     model_transport_ws: bool,
     model_host: Arc<logical::ModelHost>,
@@ -124,6 +125,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--model-transport",
             "--model-route",
             "--provider-policy",
+            "--mcp-policy",
             "--locations-config",
             "--db",
             "--directory",
@@ -362,6 +364,10 @@ fn config(args: &[OsString]) -> Result<Config> {
             shell_network::Profile::load(path, &directory)
         })
         .transpose()?;
+    let mcp_policy = values
+        .get("--mcp-policy")
+        .map(|path| mcp::Policy::load(path, &directory))
+        .transpose()?;
     let instructions = instructions::Profile::resolve(
         values.get("--instructions").copied().unwrap_or("off"),
         values.get("--instruction-config").copied(),
@@ -475,6 +481,7 @@ fn config(args: &[OsString]) -> Result<Config> {
     }
     Ok(Config {
         provider_disabled,
+        mcp_policy,
         model_route,
         model_transport_ws,
         model_host,
@@ -747,6 +754,9 @@ fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
 }
 fn policy(c: &Config) -> Value {
     let mut value = json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"},"instructions":if c.instructions.is_some() {"v2"} else {"off"},"instructionConfig":c.instructions.as_ref().map(|profile| &profile.config)});
+    if let Some(policy) = &c.mcp_policy {
+        value["mcpPolicy"] = json!({"enabled":true,"allow":policy.allow});
+    }
     if c.provider_disabled {
         value["providerPolicy"] = json!("disabled");
     }

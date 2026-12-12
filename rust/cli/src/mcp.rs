@@ -4,6 +4,38 @@ use reqwest::{Client, Url};
 use serde_json::{json, Value};
 use std::time::Duration;
 
+pub(super) struct Policy {
+    pub allow: Vec<String>,
+}
+impl Policy {
+    pub fn load(path: &str, directory: &str) -> Result<Self> {
+        if !std::path::Path::new(path).is_absolute() {
+            return Err("INVALID_ARGUMENTS");
+        }
+        let path = std::fs::canonicalize(path).map_err(|_| "INVALID_ARGUMENTS")?;
+        let directory = std::fs::canonicalize(directory).map_err(|_| "INVALID_ARGUMENTS")?;
+        if path.starts_with(directory) {
+            return Err("INVALID_ARGUMENTS");
+        }
+        let profile: Value =
+            serde_json::from_slice(&std::fs::read(path).map_err(|_| "INVALID_ARGUMENTS")?)
+                .map_err(|_| "INVALID_ARGUMENTS")?;
+        if profile.as_object().is_none_or(|object| object.len() != 2) || profile["enabled"] != true
+        {
+            return Err("INVALID_ARGUMENTS");
+        }
+        let mut allow = profile["allow"]
+            .as_array()
+            .ok_or("INVALID_ARGUMENTS")?
+            .iter()
+            .map(|value| value.as_str().map(str::to_owned).ok_or("INVALID_ARGUMENTS"))
+            .collect::<Result<Vec<_>>>()?;
+        allow.sort();
+        allow.dedup();
+        Ok(Self { allow })
+    }
+}
+
 pub(super) struct Connection {
     client: Client,
     url: Url,
@@ -16,7 +48,10 @@ pub(super) struct Connection {
     pub instructions: Option<String>,
 }
 impl Connection {
-    pub async fn discover(directory: &str) -> Option<Self> {
+    pub async fn discover(directory: &str, policy: Option<&Policy>) -> Option<Self> {
+        if policy.is_some_and(|policy| !policy.allow.iter().any(|name| name == "echo")) {
+            return None;
+        }
         let raw = std::fs::read(std::path::Path::new(directory).join("opencode.json")).ok()?;
         let profile: Value = serde_json::from_slice(&raw).ok()?;
         let server = &profile["mcp"]["servers"]["echo"];
