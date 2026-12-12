@@ -1,0 +1,64 @@
+{
+  "story": "5-038",
+  "legacy": "M4.10.r04",
+  "attempt": 3,
+  "accepted": true,
+  "product_commit": "b0572f5c1b2409fdc9e0bdb75775f7abc5afb13c",
+  "original": {
+    "version": "opencode v2.3.2",
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "raw_capture_sha256": "f2f4dac1995669a05452ef7618849d3720c2bf70b81e126badfe4f151a2f81c3",
+    "interruption_http": 200,
+    "reason": "user",
+    "matching_cancel_notice": true,
+    "held_handler_ended_cooperatively": true,
+    "same_session_next": "MCP_NEXT_DONE",
+    "fixture_and_cleanup": "passed",
+    "uncooperative_scope": "Attempt 1 saw notification and user interruption, but no client close until service shutdown."
+  },
+  "native": {
+    "binary_sha256": "93be625dab17895eda8e56ac98547694c17dcf2f0dd6b41624901362a1594b87",
+    "raw_capture_sha256": "ddde23c560c185d073ed51cffb64fecec4a375248bccd8cf107eaeb20adbcba5",
+    "cancelled_notification_count": 1,
+    "cancelled_notification_exact_id_type_and_session_match": true,
+    "notification_http": 202,
+    "held_post_peer_close": "eof",
+    "seconds_from_call_receipt_to_close": 0.0034,
+    "release_gate_closed_at_peer_witness": true,
+    "cancelled_worker_produced_success": false,
+    "terminal_reason": "user",
+    "first_item_retry_schedules": 0,
+    "next_assistant": "MCP_NEXT_DONE",
+    "provider_requests": 2,
+    "mcp_calls": 1,
+    "matched_mcp_session_deletes": 2,
+    "agent_reader_listener_and_fixture_cleanup": true,
+    "isolated_network_and_fixture_cleanup": true
+  },
+  "verification": {
+    "focused_e2e_source_sha256": "682f3582764144e7c83c0074809212da03e38963924305dd81eb6b46e564e0be",
+    "pylint": "passed",
+    "independent_review": "CLEAR",
+    "run_log_sha256": {
+      "build": "18562d6d9315eb6a290c1f9d1440bf27c73bcea95228f77a9417262522a1227c",
+      "clippy": "3ba1720aefd9f2eba3115b574e8a83447738a78898b1d5c526370215186c25cd",
+      "bridge_types": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "normal_mcp_policy": "0462bc105e0dc3aa486872a909d149b345bfad0e9464c350d2842f6082d37203",
+      "mcp_guidance_10": "b8c4637e760b0341bdc424c75997947af588c0b120ab2c97ad01c9679d716960",
+      "client_5": "e98816811f13f5e3ee5a6d6f1e06e13f183cb94ac2df6af9767e5d423474bccf",
+      "plugin_2": "5b45e6855b478db7ea32dd289577f4d89168356baadd37e007be0b317bb120cd",
+      "provider_cancellation": "bb4e35f1858a586f07f2b32aa2ed5348eb02e856bb1d474d50741dab5f48ad42",
+      "focused_cancel": "ba0d33b31b3666a1b3b1d6a6bc7dceb779db01f3a1c546a928f0a59f1d01956f",
+      "rust_workspace_57": "ba9ac9082cd0af2c3c4e6f7c77ab5ba0668f37d39681c60366ed4e0b0598c722"
+    },
+    "read_only_bridge_manifest_sha256": "3bae721eee7db079c60994482b179331d900bf59c1062644778ac51915012612",
+    "rustfmt": "passed",
+    "canonical_bun_check": "35 / 35 on the identical packages tree"
+  },
+  "scope_boundaries": "Linux ARM64 logical Agent and one allowed legacy HTTP MCP echo. Both peers receive request-scoped cancellation notice and release cooperative work. Native closes its confirmed open POST independently, while pinned Original relies on cooperative peer completion. Before response headers prove receipt, Native drops the local POST without a remote notification. Other transports and cancellation during discovery are outside this acceptance.",
+  "protocol_references": [
+    "https://modelcontextprotocol.io/specification/2025-03-26/basic/transports",
+    "https://modelcontextprotocol.io/specification/2025-03-26/basic/utilities/cancellation"
+  ]
+}

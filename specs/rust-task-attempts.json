@@ -25054,7 +25054,64 @@
           "outcome": "Original and Native provider observed closure of the owned response connection during explicit user interruption, followed by one successful same-Session request."
         }
       ]
+    },
+    "M4.10.r04": {
+      "budget_id": "M4.10.r04",
+      "aliases": [
+        "5-038"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Canonical attempt ledger and repository implementation-artifact Git history for 5-038 / M4.10.r04 / MCP cancel.",
+        "prior_records": [
+          "M4.10.r02 qualified MCP normal HTTP tool and cleanup; M4.10.r03 qualified ordinary provider closure. Neither accepts MCP cancellation."
+        ],
+        "result": "No previous exact attempt found."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "failed",
+          "started_at": "2026-12-12T20:25:34.762477+00:00",
+          "scope": "Verify explicit Session interruption closes one pending MCP HTTP response at the owned peer, with no external routes and normal subsequent Session progress.",
+          "ended_at": "2026-12-12T20:31:18.438312+00:00",
+          "evidence": {
+            "path": "specs/evidence/rust-m4-mcp-cancel/attempt-01.json",
+            "sha256": "6b598db5e4b08f9e3299b62bc0a1a1a823d739c36d141e31e040a77046236a3d"
+          },
+          "outcome": "Original legacy MCP interrupts the tool semantically and sends a cancellation notification, but its held POST persisted through the observation window and reset after service cleanup."
+        },
+        {
+          "number": 2,
+          "status": "failed",
+          "started_at": "2026-12-12T20:31:42.262591+00:00",
+          "scope": "Reconcile the A1 legacy POST finding with pinned Original and MCP 2025-03-26. Verify request-specific protocol cancellation and resource closure with an acknowledging test peer, preserving the direct Rust socket closure as separately observed.",
+          "ended_at": "2026-12-12T20:48:05.914124+00:00",
+          "evidence": {
+            "path": "specs/evidence/rust-m4-mcp-cancel/attempt-02.json",
+            "sha256": "942bbf4e22f2b74282864f20a3f4eb2a7cb88ca6d3471d74f52d6d3258c959fc"
+          },
+          "outcome": "Focused assertion incorrectly required no tool history row. Candidate has correlated aborted result, exact cancellation and fresh completion."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-12T20:48:53.868054+00:00",
+          "scope": "Correct two public test expectations: distinguish correlated aborted history from success and check separate negotiated MCP session cleanup for interrupted and fresh executions. Product unchanged. Reuse A2 Original/retained checks and re-run affected test/review.",
+          "ended_at": "2026-12-12T20:55:31.291658+00:00",
+          "product_revision": "b0572f5c1b2409fdc9e0bdb75775f7abc5afb13c",
+          "evidence": {
+            "path": "specs/evidence/rust-m4-mcp-cancel/attempt-03.json",
+            "sha256": "25fc30541e2d8dd03c6870897f1b0837cd5fb0218b8a4082fdecde500071662f"
+          },
+          "outcome": "Qualified one interrupted legacy MCP call, matched cancellation notification, client close, normal next prompt and distinct MCP session cleanup."
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T20:24:53.209684+00:00"
+  "updated_at": "2026-12-12T20:55:31.291658+00:00"
 }
