@@ -1,0 +1,86 @@
+{
+  "story": "5-013",
+  "legacy": "M4.07.r02.search-permission.12-glob-deny",
+  "attempt": 2,
+  "accepted": true,
+  "product_revision": "0081b560a836b1f4c37b84e065b5a56880a75d2d",
+  "paired_audit_sha256": "c78f9a26ba8faeb2b7f1dc09e65e4ace7a3fb1d03e4767c4513e7fa5095dff78",
+  "paired_observations": {
+    "source_reference": {
+      "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+      "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+      "raw_sha256": "4c8ca5874c1725ef1024558d3ef58b0fe6970b4be7b6bd75af5ce0ad3c7a8029",
+      "model_content": "{\"error\":{\"type\":\"permission.rejected\",\"message\":\"Permission denied: external_directory\"},\"content\":[]}",
+      "continuation": "SEARCH_DONE",
+      "next_prompt": "NEXT_DONE",
+      "asked": false,
+      "fixture_unchanged": true,
+      "owned_resources_closed": true
+    },
+    "native_result": {
+      "code": "PERMISSION_DENIED",
+      "message": "Permission denied: external_directory",
+      "type": "error"
+    },
+    "native_model_content": "{\"error\":{\"type\":\"permission.rejected\",\"message\":\"Permission denied: external_directory\"},\"content\":[]}",
+    "glob_advertised": true,
+    "permission_asked": false,
+    "fixture_unchanged": true,
+    "fresh_history": {
+      "initial": "SEARCH_DONE",
+      "followup": "NEXT_DONE"
+    },
+    "agent_close": {
+      "elapsed": 0.3153948549879715,
+      "errors": [],
+      "exit": 0,
+      "fallback": null,
+      "readerStopped": true,
+      "reaped": true,
+      "reply": {
+        "id": "req-10",
+        "ok": true,
+        "result": null
+      },
+      "stdinClosed": true,
+      "stdoutClosed": true
+    },
+    "provider_close": {
+      "errors": [],
+      "shutdown": true,
+      "shutdown_attempted": true,
+      "socket_close_attempted": true,
+      "socket_closed": true,
+      "thread_join_attempted": true,
+      "thread_joined": true,
+      "thread_stopped": true
+    },
+    "native_artifact_sha256": "905dcdd12e9a8f0ed4b25d7a6e78f102c78b23b0ca31a62619af02218c05a0ec",
+    "rust_binary_sha256": "2ec95b99d73088955f38b25cad43f75d68986fc14eb65ae0d237565179f264a5",
+    "checks": {
+      "focused_native": {
+        "exit": 0,
+        "tests": 1,
+        "seconds": 7.492
+      },
+      "search_regression": {
+        "exit": 0,
+        "tests": 4,
+        "seconds": 22.197
+      },
+      "cargo": {
+        "build": 0,
+        "fmt": 0,
+        "clippy": 0,
+        "passed": 57
+      },
+      "canonical_typecheck_tasks": 35,
+      "pylint": 0
+    }
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "explicit glob advertisement, absent permission request, settled history and cleanup, with production review unchanged"
+  },
+  "scope": "Configured external_directory deny for one absolute sibling-directory glob case from search corpus case 12."
+}

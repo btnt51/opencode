@@ -1,0 +1,25 @@
+{
+  "story": "5-013",
+  "legacy": "M4.07.r02.search-permission.12-glob-deny",
+  "attempt": 1,
+  "accepted": false,
+  "original_public": {
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "raw_sha256": "4c8ca5874c1725ef1024558d3ef58b0fe6970b4be7b6bd75af5ce0ad3c7a8029",
+    "model_content": "{\"error\":{\"type\":\"permission.rejected\",\"message\":\"Permission denied: external_directory\"},\"content\":[]}",
+    "continuation": "SEARCH_DONE",
+    "next_prompt": "NEXT_DONE",
+    "asked": false,
+    "fixture_unchanged": true,
+    "owned_resources_closed": true
+  },
+  "original_audit_sha256": "23c7948d16370b46a7ba1443eb655683de1517f9d4d1bfebbfbccc16f8e08614",
+  "staged_diff_check": {
+    "exit": 0
+  },
+  "review": {
+    "verdict": "CHANGES_REQUIRED",
+    "finding": "Native test did not explicitly require glob advertisement, absence of permission.asked events, or settled SEARCH_DONE and NEXT_DONE in the corresponding public history windows. No production defects identified."
+  }
+}
