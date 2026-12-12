@@ -205,6 +205,71 @@ def register_read(server, provider, state, case_id, args):
     return {"arguments": args, "call_id": tool_items[0]["id"], "model_content": model_content, "entries": entries}
 
 
+def register_invalid_utf8_read(server, provider, state, report):
+    case_id = "ENC01"
+    args = {"path": "cases/invalid.txt", "offset": 1, "limit": 10}
+    state.active_case = case_id
+    state.calls[case_id] = args
+    messages = []
+    result = {"arguments": args, "history_messages": messages, "provider_requests": [], "session_id": None}
+    primary_failure = None
+    try:
+        location = urllib.parse.urlencode({"location[directory]": str(server["project"])})
+        api(server["url"], server["password"], "GET", "/api/integration?" + location)
+        session = api(server["url"], server["password"], "POST", "/api/session", {
+            "agent": "rooth", "model": {"providerID": "rooth", "id": "local"},
+            "location": {"directory": str(server["project"])},
+            "permissions": [{"action": "*", "resource": "*", "effect": "allow"}],
+        })["data"]
+        session_id = session["id"]
+        result["session_id"] = session_id
+        api(server["url"], server["password"], "POST", "/api/session/" + urllib.parse.quote(session_id, safe="") + "/prompt", {
+            "text": "Read the requested file.", "resume": True,
+        })
+        route = "/api/session/" + urllib.parse.quote(session_id, safe="") + "/message?order=asc&limit=100"
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            messages = api(server["url"], server["password"], "GET", route)["data"]
+            result["history_messages"] = messages
+            case_requests = [item for item in provider.requests if item["case_id"] == case_id]
+            result["provider_requests"] = case_requests
+            if any(item.get("type") == "assistant" and item.get("finish") == "stop" for item in messages) and len(case_requests) >= 2:
+                break
+            time.sleep(0.1)
+    except BaseException as error:
+        primary_failure = error
+        raise
+    finally:
+        messages = result["history_messages"]
+        tool_items = [part for item in messages for part in item.get("content", []) if part.get("type") == "tool" and part.get("name") == "read"]
+        tool = tool_items[0] if tool_items else {}
+        model_content = "\n".join(part.get("text", "") for part in tool.get("state", {}).get("content", []) if part.get("type") == "text")
+        case_requests = [item for item in provider.requests if item["case_id"] == case_id]
+        second_messages = case_requests[1].get("messages", []) if len(case_requests) > 1 else []
+        result.update({
+            "call_id": tool.get("id"),
+            "model_content": model_content,
+            "tool_status": tool.get("state", {}).get("status"),
+            "provider_content": provider.calls.get(case_id + "_content"),
+            "provider_request_count": len(case_requests),
+            "provider_requests": case_requests,
+            "provider_second_messages": second_messages,
+            "assistant_call_ids": [call.get("id") for item in second_messages if item.get("role") == "assistant" for call in item.get("tool_calls", [])],
+            "second_request_tool_call_ids": [item.get("tool_call_id") for item in second_messages if item.get("role") == "tool"],
+            "assistant_contents": [part.get("text") for item in messages if item.get("type") == "assistant" for part in item.get("content", []) if part.get("type") == "text"],
+            "assistant_completed": any(item.get("type") == "assistant" and item.get("finish") == "stop" for item in messages),
+        })
+        report["cases"][case_id] = result
+        try:
+            write_report(state.output_path, report)
+        except Exception as error:
+            if primary_failure is None:
+                raise
+            if hasattr(primary_failure, "add_note"):
+                primary_failure.add_note("Original observation persistence failed: " + type(error).__name__)
+    return result
+
+
 def register_missing_read(server, provider, state, report):
     case_id = "MISS01"
     args = {"path": "cases/missing-da77f4975c0049df84df93372a80f2f9.txt"}
@@ -284,12 +349,15 @@ def main():
     parser.add_argument("--project", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--missing-only", action="store_true")
+    parser.add_argument("--invalid-utf8-only", action="store_true")
     parser.add_argument("--ready-timeout", type=float)
     args = parser.parse_args()
     project = pathlib.Path(args.project).resolve()
     project.mkdir(parents=True, exist_ok=True)
     pathlib.Path(args.output).resolve().parent.mkdir(parents=True, exist_ok=True)
     make_fixtures(project)
+    if args.invalid_utf8_only:
+        (project / "cases" / "invalid.txt").write_bytes(bytes((0x41, 0xFF, 0x42, 0x0A)))
     before = snapshot(project)
     report = {
         "source": "Original 2.3.2 public HTTP observer",
@@ -403,7 +471,31 @@ def main():
         if not password:
             raise RuntimeError("Original owned profile did not publish its local service credential")
         server["password"] = password
-        if args.missing_only:
+        if args.invalid_utf8_only:
+            provider.output_path = args.output
+            report["cases"]["ENC01"] = register_invalid_utf8_read(server, provider, provider, report)
+            report["cases"]["ENC01"].update({
+                "fixture_before": before,
+                "fixture_after": snapshot(project),
+                "fixture_bytes_hex": (project / "cases" / "invalid.txt").read_bytes().hex(),
+            })
+            write_report(args.output, report)
+            report["provider_requests_per_case"] = {"ENC01": len([item for item in provider.requests if item["case_id"] == "ENC01"])}
+            observed = report["cases"]["ENC01"]
+            expected_content = "Read file cases/invalid.txt, lines 1-1\n1: A�B"
+            if observed["call_id"] != "read-call-ENC01" or observed["tool_status"] != "completed" or not observed["assistant_completed"]:
+                raise RuntimeError("Original public invalid-UTF-8 read did not publish one completed read result")
+            if observed["model_content"] != expected_content or observed["provider_content"] != expected_content or observed["provider_request_count"] != 2:
+                raise RuntimeError("Original public invalid-UTF-8 read did not match its accepted model-visible result")
+            if "read-call-ENC01" not in observed["assistant_call_ids"] or "read-call-ENC01" not in observed["second_request_tool_call_ids"]:
+                raise RuntimeError("Original second provider request did not preserve the read call IDs")
+            if not observed["assistant_contents"] or observed["assistant_contents"][-1] != "FILE_DONE":
+                raise RuntimeError("Original model did not complete with the exact FILE_DONE response")
+            if observed["fixture_before"] != observed["fixture_after"] or observed["fixture_bytes_hex"] != "41ff420a":
+                raise RuntimeError("Original invalid-UTF-8 fixture changed during the public read")
+            if provider.errors:
+                raise RuntimeError("local provider public protocol check failed")
+        elif args.missing_only:
             provider.output_path = args.output
             report["cases"]["MISS01"] = register_missing_read(server, provider, provider, report)
             write_report(args.output, report)
