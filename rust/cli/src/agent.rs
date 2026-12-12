@@ -1486,6 +1486,7 @@ mod search;
 mod shell;
 mod shell_network;
 mod shell_parse;
+mod snapshot;
 mod usage;
 mod write;
 use execution::run_ready;

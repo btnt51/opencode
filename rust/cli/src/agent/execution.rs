@@ -1095,6 +1095,7 @@ impl Engine {
             {
                 Ok(profile) => profile,
                 Err("NOT_FOUND") => self.adapter.c.clone(),
+                Err("DIRECTORY_MISMATCH") if op == "session.diff" => return Err("INVALID_REQUEST"),
                 Err(code) => return Err(code),
             }
         } else {
@@ -1340,6 +1341,30 @@ impl Engine {
         let h = history(&self.adapter.db.lock().unwrap(), s)?;
         if op == "session.history" {
             return Ok(Some(h));
+        }
+        if op == "session.diff" {
+            if self.coordinator.is_active(s).await || h["lastExecution"]["status"] == "running" {
+                return Err("INVALID_REQUEST");
+            }
+            let selected = snapshot::select(&self.adapter.db.lock().unwrap(), s, r)?;
+            let Some(selected) = selected else {
+                return Ok(Some(json!({"data":[]})));
+            };
+            let result = self
+                .adapter
+                .bridge
+                .lock()
+                .await
+                .call(json!({
+                    "op":"snapshot.diff",
+                    "directory":selected["directory"],
+                    "database":c.db,
+                    "from":selected["from"],
+                    "to":selected["to"],
+                }))
+                .await
+                .map_err(|_| "INVALID_REQUEST")?;
+            return Ok(Some(result));
         }
         if op == "session.control.admit" && adapter
             || matches!(op, "session.move" | "session.compact")

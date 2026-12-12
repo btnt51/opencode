@@ -82,6 +82,8 @@ class NativeSnapshotPublicTests(unittest.TestCase):
         self.host = os.environ["ROOT_SNAPSHOT_HOST"]
         self.expected = json.loads(Path(os.environ["ROOT_SNAPSHOT_EXPECTED"]).read_text(encoding="utf-8"))
         self.excluded_sha256 = os.environ.get("ROOT_SNAPSHOT_EXCLUDED_SHA256")
+        diff_manifest = os.environ.get("ROOT_SNAPSHOT_DIFF_EXPECTED")
+        self.diff_expected = json.loads(Path(diff_manifest).read_text(encoding="utf-8")) if diff_manifest is not None else None
         self.database = self.artifacts / "native-snapshot.db"
         self.evidence_path = self.artifacts / "native-snapshot-evidence.json"
         self.artifacts.mkdir(parents=True, exist_ok=True)
@@ -129,6 +131,30 @@ class NativeSnapshotPublicTests(unittest.TestCase):
             "checkIgnore": {"returnCode": check_ignore.returncode, "stdout": check_ignore.stdout, "stderr": check_ignore.stderr},
             "indexSha256": hashlib.sha256(index).hexdigest(),
         }
+
+    def _diff_fixture_state(self):
+        index = (self.root / ".git" / "index").read_bytes()
+        path = self.root / "tracked.txt"
+        return {
+            "head": self._git("rev-parse", "HEAD"),
+            "indexSha256": hashlib.sha256(index).hexdigest(),
+            "mode": oct(path.stat().st_mode & 0o777),
+            "bytesHex": path.read_bytes().hex(),
+        }
+
+    def _diff(self, agent, session, fields=None):
+        request_fields = {"sessionID": session}
+        request_fields.update(fields or {})
+        try:
+            reply = agent.send("session.diff", **request_fields)
+        except BaseException as error:
+            reply = {"transportError": type(error).__name__}
+            self.observed.setdefault("operations", []).append({"op": "session.diff", "fields": request_fields, "reply": reply})
+            self._save()
+            raise
+        self.observed.setdefault("operations", []).append({"op": "session.diff", "fields": request_fields, "reply": reply})
+        self._save()
+        return reply
 
     def _argv(self):
         return [
@@ -213,6 +239,8 @@ class NativeSnapshotPublicTests(unittest.TestCase):
         session = "snapshot-session"
         before = self._state()
         self.observed["git"]["before"] = before
+        if self.diff_expected is not None:
+            self.observed["diff"] = {"expected": self.diff_expected}
         excluded_before = self._excluded_state() if self.excluded_sha256 is not None else None
         if excluded_before is not None:
             self.observed["excluded"] = {"before": excluded_before}
@@ -277,6 +305,69 @@ class NativeSnapshotPublicTests(unittest.TestCase):
             self.assertEqual(excluded_after, excluded_before)
             self.assertEqual(excluded_before["checkIgnore"]["returnCode"], 0)
             self.assertEqual(excluded_before["checkIgnore"]["stdout"].strip(), "excluded.key")
+        diff_before_state = None
+        if self.diff_expected is not None:
+            await_idle = first.send("session.awaitIdle", sessionID=session, _deadline=time.monotonic() + 25)
+            self.observed["operations"].append({"op": "session.awaitIdle", "reply": await_idle})
+            diff_before_state = self._diff_fixture_state()
+            diff_history_before_reply = self._history(first, session)
+            diff_history_before = diff_history_before_reply.get("result") if diff_history_before_reply.get("ok") else None
+            explicit = self._diff(first, session, {"from": "snapshot-item"})
+            omitted = self._diff(first, session)
+            empty_session = "snapshot-empty-session"
+            empty_create = first.send("session.create", sessionID=empty_session)
+            self.observed["operations"].append({"op": "session.create", "reply": empty_create})
+            empty_diff = self._diff(first, empty_session)
+            foreign_session = "snapshot-foreign-session"
+            foreign_item = "snapshot-foreign-item"
+            foreign_create = first.send("session.create", sessionID=foreign_session)
+            self.observed["operations"].append({"op": "session.create", "reply": foreign_create})
+            foreign_prompt = first.send("session.prompt", sessionID=foreign_session, itemID=foreign_item, text="FOREIGN", resume=True)
+            self.observed["operations"].append({"op": "session.prompt", "reply": foreign_prompt})
+            foreign_idle = first.send("session.awaitIdle", sessionID=foreign_session, _deadline=time.monotonic() + 25)
+            self.observed["operations"].append({"op": "session.awaitIdle", "reply": foreign_idle})
+            unknown_session = self._diff(first, "snapshot-unknown-session")
+            unknown_item = self._diff(first, session, {"from": "snapshot-unknown-item"})
+            foreign_from = self._diff(first, session, {"from": foreign_item})
+            invalid_from = self._diff(first, session, {"from": []})
+            unsupported_to = self._diff(first, session, {"to": "snapshot-item"})
+            unsupported_context = self._diff(first, session, {"context": 3})
+            diff_history_after_reply = self._history(first, session)
+            diff_history_after = diff_history_after_reply.get("result") if diff_history_after_reply.get("ok") else None
+            diff_after_state = self._diff_fixture_state()
+            self.observed["diff"].update({
+                "before": {"fixture": diff_before_state, "historyReply": diff_history_before_reply, "history": diff_history_before},
+                "observed": {
+                    "explicitFrom": explicit, "omittedFrom": omitted, "emptySession": empty_diff,
+                    "unknownSession": unknown_session, "unknownItem": unknown_item, "foreignFrom": foreign_from,
+                    "invalidFrom": invalid_from, "unsupportedTo": unsupported_to, "unsupportedContext": unsupported_context,
+                },
+                "after": {"fixture": diff_after_state, "historyReply": diff_history_after_reply, "history": diff_history_after},
+            })
+            self._save()
+            self.assertTrue(await_idle.get("ok"))
+            self.assertTrue(empty_create.get("ok"))
+            self.assertTrue(foreign_create.get("ok"))
+            self.assertTrue(foreign_prompt.get("ok"))
+            self.assertTrue(foreign_idle.get("ok"))
+            expected_data = self.diff_expected["data"]
+            self.assertEqual(explicit.get("result"), {"data": expected_data})
+            self.assertEqual(omitted.get("result"), {"data": expected_data})
+            self.assertEqual(explicit.get("result"), omitted.get("result"))
+            self.assertTrue(expected_data)
+            self.assertTrue(expected_data[0]["patch"].endswith("\n"))
+            self.assertEqual(expected_data[0]["file"], "tracked.txt")
+            self.assertEqual(empty_diff.get("result"), {"data": []})
+            self.assertEqual(unknown_session.get("error", {}).get("code"), "NOT_FOUND")
+            self.assertEqual(unknown_item.get("error", {}).get("code"), "NOT_FOUND")
+            self.assertEqual(foreign_from.get("error", {}).get("code"), "NOT_FOUND")
+            self.assertEqual(invalid_from.get("error", {}).get("code"), "INVALID_REQUEST")
+            self.assertEqual(unsupported_to.get("error", {}).get("code"), "INVALID_REQUEST")
+            self.assertEqual(unsupported_context.get("error", {}).get("code"), "INVALID_REQUEST")
+            self.assertTrue(diff_history_before_reply.get("ok"))
+            self.assertTrue(diff_history_after_reply.get("ok"))
+            self.assertEqual(diff_history_after, diff_history_before)
+            self.assertEqual(diff_after_state, diff_before_state)
         self._close_agent(first, "first", first_state)
 
         reopened = Agent(self._argv(), self.artifacts, "snapshot-reopened")
@@ -294,6 +385,25 @@ class NativeSnapshotPublicTests(unittest.TestCase):
         self.assertEqual(reopened_snapshots[:2], [first_snapshot, second_snapshot])
         if excluded_before is not None:
             self.assertEqual(excluded_reopened, excluded_before)
+        if self.diff_expected is not None:
+            reopened_idle = reopened.send("session.awaitIdle", sessionID=session, _deadline=time.monotonic() + 25)
+            reopened_diff = self._diff(reopened, session, {"from": "snapshot-item"})
+            reopened_default_diff = self._diff(reopened, session)
+            reopened_history_reply = self._history(reopened, session)
+            reopened_diff_history = reopened_history_reply.get("result") if reopened_history_reply.get("ok") else None
+            reopened_diff_state = self._diff_fixture_state()
+            self.observed["diff"]["reopened"] = {
+                "awaitIdle": reopened_idle, "explicitFrom": reopened_diff,
+                "omittedFrom": reopened_default_diff, "historyReply": reopened_history_reply,
+                "history": reopened_diff_history, "fixture": reopened_diff_state,
+            }
+            self._save()
+            self.assertTrue(reopened_idle.get("ok"))
+            self.assertEqual(reopened_diff.get("result"), {"data": self.diff_expected["data"]})
+            self.assertEqual(reopened_default_diff.get("result"), {"data": self.diff_expected["data"]})
+            self.assertTrue(reopened_history_reply.get("ok"))
+            self.assertEqual(reopened_diff_history, reopened_history)
+            self.assertEqual(reopened_diff_state, diff_before_state)
         self._close_agent(reopened, "reopened", reopened_state)
 
 

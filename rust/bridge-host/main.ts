@@ -233,6 +233,11 @@ async function dispatch(request: Envelope, job: Job) {
       }
       return
     }
+    if (request.op === "snapshot.diff") {
+      const { diff } = await import("./snapshot")
+      await reply(await diff(request.directory as string, request.database as string, temporary, job.abort.signal, request.from as string, request.to as string))
+      return
+    }
     if (request.op === "snapshot.capture") {
       const { capture } = await import("./snapshot")
       await reply(await capture(request.directory as string, request.database as string, temporary, job.abort.signal))
@@ -448,7 +453,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["snapshot.capture", "open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
+    !["snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
       request.op,
     ) &&
     !model
@@ -457,6 +462,11 @@ async function execute(request: Envelope, explicit: boolean) {
     return
   }
   if (
+    (request.op === "snapshot.diff" && (typeof request.directory !== "string" || !isAbsolute(request.directory) ||
+      typeof request.database !== "string" || !isAbsolute(request.database) ||
+      typeof request.from !== "string" || !/^[0-9a-f]{40,64}$/.test(request.from) ||
+      typeof request.to !== "string" || !/^[0-9a-f]{40,64}$/.test(request.to) ||
+      Object.keys(request).some((key) => !["id", "op", "directory", "database", "from", "to"].includes(key)))) ||
     (request.op === "snapshot.capture" && (typeof request.directory !== "string" || !isAbsolute(request.directory) ||
       typeof request.database !== "string" || !isAbsolute(request.database) ||
       Object.keys(request).some((key) => !["id", "op", "directory", "database"].includes(key)))) ||
