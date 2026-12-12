@@ -717,10 +717,7 @@ impl Native<'_> {
                     return Err(code);
                 }
                 let connection = self.mcp.as_mut().ok_or("TOOL_UNAVAILABLE")?;
-                let result = tokio::select! {
-                    result = connection.call(args) => result,
-                    _ = cancel.cancelled() => Err("INTERRUPTED"),
-                };
+                let result = connection.call_cancellable(args, Some(cancel)).await;
                 if matches!(result, Err("INTERRUPTED")) {
                     self.permission_failure("INTERRUPTED", name, &Value::Null, call, input, None)?;
                     return Err("INTERRUPTED");

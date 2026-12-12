@@ -1,7 +1,9 @@
 //! Deliberately narrow direct, loopback MCP echo adapter.
 use super::Result;
+use opencode_rust::session_execution::CancelSignal;
 use reqwest::{Client, Url};
 use serde_json::{json, Value};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 pub(super) struct Policy {
@@ -100,12 +102,12 @@ impl Connection {
             instructions: None,
         };
         let result = async {
-            let init = connection.rpc(1, "initialize", json!({"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"opencode-rust","version":"0.1.0"}}), timeout("startup")).await?;
+            let init = connection.rpc(1, "initialize", json!({"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"opencode-rust","version":"0.1.0"}}), timeout("startup"), None).await?;
             connection.version = init["protocolVersion"].as_str().ok_or("MCP_PROTOCOL")?.to_owned();
             connection.title = init["serverInfo"]["title"].as_str().map(str::to_owned);
             connection.instructions = init["instructions"].as_str().filter(|s| !s.is_empty()).map(str::to_owned);
-            connection.post(json!({"jsonrpc":"2.0","method":"notifications/initialized"}), timeout("startup")).await?;
-            let catalog = connection.rpc(2, "tools/list", json!({}), timeout("catalog")).await?;
+            connection.post(json!({"jsonrpc":"2.0","method":"notifications/initialized"}), timeout("startup"), None).await?;
+            let catalog = connection.rpc(2, "tools/list", json!({}), timeout("catalog"), None).await?;
             let tool = catalog["tools"].as_array().ok_or("MCP_PROTOCOL")?.iter()
                 .find(|tool| tool["name"] == "echo" && tool["inputSchema"].is_object()).ok_or("MCP_PROTOCOL")?;
             connection.tool = json!({"type":"function","function":{"name":"echo_echo","description":tool["description"].as_str().unwrap_or("Echo a message"),"parameters":tool["inputSchema"]}});
@@ -124,7 +126,12 @@ impl Connection {
         let description = self.tool["function"]["description"].as_str().unwrap_or("");
         format!("# Code Mode\n\nThe tools listed below cannot be called directly: they only work as JavaScript inside the `execute` tool. Every other tool you have is a normal tool call: call it directly, never inside `execute`.\n\nThe catalog is complete. Do not guess tool names.\n\n## Code Mode tools (call only inside `execute`)\n\n- echo (1 tool)\n  - tools.echo.echo({{\n  /** {field} */\n  message: string,\n}}): Promise<unknown> // {description}")
     }
-    async fn post(&mut self, body: Value, timeout: Duration) -> Result<Option<Value>> {
+    async fn post(
+        &mut self,
+        body: Value,
+        timeout: Duration,
+        issued: Option<&AtomicBool>,
+    ) -> Result<Option<Value>> {
         let request = self
             .client
             .post(self.url.clone())
@@ -138,6 +145,9 @@ impl Connection {
             request
         };
         let mut response = request.send().await.map_err(|_| "MCP_FAILED")?;
+        if let Some(issued) = issued {
+            issued.store(true, Ordering::Relaxed);
+        }
         if !response.status().is_success() {
             return Err("MCP_FAILED");
         }
@@ -187,11 +197,13 @@ impl Connection {
         method: &str,
         params: Value,
         timeout: Duration,
+        issued: Option<&AtomicBool>,
     ) -> Result<Value> {
         let value = self
             .post(
                 json!({"jsonrpc":"2.0","id":id,"method":method,"params":params}),
                 timeout,
+                issued,
             )
             .await?
             .ok_or("MCP_PROTOCOL")?;
@@ -201,17 +213,53 @@ impl Connection {
         value.get("result").cloned().ok_or("MCP_PROTOCOL")
     }
     pub async fn call(&mut self, args: Value) -> Result<(String, bool)> {
+        self.call_cancellable(args, None).await
+    }
+    pub async fn call_cancellable(
+        &mut self,
+        args: Value,
+        cancel: Option<&CancelSignal>,
+    ) -> Result<(String, bool)> {
         if args.as_object().is_none_or(|args| args.len() != 1) || !args["message"].is_string() {
             return Err("MCP_INVALID_INPUT");
         }
-        let result = self
-            .rpc(
-                3,
+        if cancel.is_some_and(CancelSignal::is_cancelled) {
+            return Err("INTERRUPTED");
+        }
+        let issued = AtomicBool::new(false);
+        let id = 3;
+        let result = {
+            let work = self.rpc(
+                id,
                 "tools/call",
                 json!({"name":"echo","arguments":args}),
                 self.execution,
-            )
-            .await?;
+                Some(&issued),
+            );
+            tokio::pin!(work);
+            tokio::select! {
+                biased;
+                result = &mut work => result,
+                _ = async {
+                    match cancel {
+                        Some(cancel) => cancel.cancelled().await,
+                        None => std::future::pending::<()>().await,
+                    }
+                } => Err("INTERRUPTED"),
+            }
+        };
+        // Dropping work above closes the active POST before the advisory
+        // notification. Headers are the transport's positive receipt witness;
+        // cancellation while waiting for them still closes locally, without one.
+        if result == Err("INTERRUPTED") && issued.load(Ordering::Relaxed) {
+            let bound = Duration::from_millis(250);
+            let _ = tokio::time::timeout(bound, self.post(
+                json!({"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":id}}),
+                bound,
+                None,
+            )).await;
+        }
+        let result = result?;
         let content = result["content"].as_array().ok_or("MCP_PROTOCOL")?;
         let text = content
             .iter()
