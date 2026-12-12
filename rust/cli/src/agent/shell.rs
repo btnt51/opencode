@@ -302,7 +302,8 @@ pub(super) struct Registry {
     sequence: u64,
 }
 struct OwnedProcess {
-    info: Value,
+    id: String,
+    info: std::sync::Arc<std::sync::Mutex<Result<Value>>>,
     stop: std::sync::mpsc::Sender<()>,
     worker: Option<std::thread::JoinHandle<()>>,
 }
@@ -349,13 +350,20 @@ impl ChildOwner {
             }
         }
     }
+    fn finish(&mut self) -> std::io::Result<std::process::ExitStatus> {
+        self.signal(libc::SIGKILL);
+        if !self.owned {
+            return Err(std::io::Error::from_raw_os_error(libc::ECHILD));
+        }
+        let result = self.child.wait();
+        self.owned = false;
+        result
+    }
 }
 impl Drop for ChildOwner {
     fn drop(&mut self) {
-        self.signal(libc::SIGKILL);
         if self.owned {
-            let _ = self.child.wait();
-            self.owned = false;
+            let _ = self.finish();
         }
     }
 }
@@ -403,53 +411,89 @@ impl Registry {
         let mut stdout = Pipe::new(child.child.stdout.take().ok_or("TOOL_FAILED")?)?;
         let mut stderr = Pipe::new(child.child.stderr.take().ok_or("TOOL_FAILED")?)?;
         self.sequence += 1;
-        let info = json!({"id":format!("sh_{}",self.sequence),"command":command,"cwd":cwd,"metadata":{},"time":{"started":started},"pid":child.child.id()});
+        let id = format!("sh_{}", self.sequence);
+        let info = json!({"id":id,"command":command,"cwd":cwd,"metadata":{},"time":{"started":started},"pid":child.child.id(),"status":"running"});
+        let record = std::sync::Arc::new(std::sync::Mutex::new(Ok(info.clone())));
+        let published = record.clone();
+        let mut terminal = info.clone();
         let (stop, receive) = std::sync::mpsc::channel();
         let worker = std::thread::Builder::new()
             .name("owned-shell".to_owned())
             .spawn(move || {
-                let started = Instant::now();
+                let begun = Instant::now();
                 let mut termination = None;
                 let mut exited = false;
                 loop {
                     stdout.drain("stdout", None);
                     stderr.drain("stderr", None);
+                    let closing = match receive.recv_timeout(Duration::from_millis(10)) {
+                        Ok(()) | Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => true,
+                        Err(std::sync::mpsc::RecvTimeoutError::Timeout) => false,
+                    };
                     if !exited {
                         match child.exited() {
                             Ok(status) => exited = status,
                             Err(_) => break,
                         }
                     }
-                    let closing = match receive.recv_timeout(Duration::from_millis(10)) {
-                        Ok(()) | Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => true,
-                        Err(std::sync::mpsc::RecvTimeoutError::Timeout) => false,
-                    };
-                    if termination.is_none()
-                        && (closing
-                            || exited
-                            || started.elapsed() >= Duration::from_millis(timeout))
-                    {
-                        child.signal(libc::SIGTERM);
-                        termination = Some(Instant::now());
+                    if termination.is_none() {
+                        let reason = match (
+                            exited,
+                            closing,
+                            begun.elapsed() >= Duration::from_millis(timeout),
+                        ) {
+                            (true, _, _) => Some("exited"),
+                            (_, true, _) => Some("killed"),
+                            (_, _, true) => Some("timeout"),
+                            _ => None,
+                        };
+                        if let Some(reason) = reason {
+                            child.signal(libc::SIGTERM);
+                            termination = Some((Instant::now(), reason));
+                        }
                     }
-                    if termination
-                        .is_some_and(|at: Instant| at.elapsed() >= Duration::from_millis(200))
-                    {
+                    if termination.is_some_and(|(at, _): (Instant, &str)| {
+                        at.elapsed() >= Duration::from_millis(200)
+                    }) {
                         child.signal(libc::SIGKILL);
                         if exited && stdout.closed && stderr.closed {
                             break;
                         }
                     }
-                    if termination.is_some_and(|at| at.elapsed() >= Duration::from_millis(1000)) {
+                    if termination
+                        .is_some_and(|(at, _)| at.elapsed() >= Duration::from_millis(1000))
+                    {
                         break;
                     }
                 }
-                // ChildOwner kills remaining group members and reaps before the worker exits.
+                let outcome = child.finish();
                 drop(child);
+                drop(stdout);
+                drop(stderr);
+                let result = outcome.map_err(|_| "TOOL_FAILED").and_then(|outcome| {
+                    let completed = std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .map_err(|_| "TOOL_FAILED")?
+                        .as_millis()
+                        .max(started);
+                    terminal["status"] = json!(termination.ok_or("TOOL_FAILED")?.1);
+                    terminal["time"]["completed"] = json!(completed);
+                    if let Some(exit) = outcome.code() {
+                        terminal["exit"] = json!(exit);
+                    }
+                    if let Some(signal) = outcome.signal().and_then(signal_name) {
+                        terminal["signal"] = json!(signal);
+                    }
+                    Ok(terminal)
+                });
+                // Publish one complete outcome only after final group cleanup,
+                // leader reap and pipe closure. Ownership failure remains an error.
+                *published.lock().unwrap() = result;
             })
             .map_err(|_| "TOOL_FAILED")?;
         self.entries.push(OwnedProcess {
-            info: info.clone(),
+            id,
+            info: record,
             stop,
             worker: Some(worker),
         });
@@ -469,9 +513,12 @@ impl Registry {
             .ok_or("INVALID_REQUEST")?;
         self.entries
             .iter()
-            .find(|entry| entry.info["id"] == id)
-            .map(|entry| entry.info.clone())
-            .ok_or("NOT_FOUND")
+            .find(|entry| entry.id == id)
+            .ok_or("NOT_FOUND")?
+            .info
+            .lock()
+            .map_err(|_| "TOOL_FAILED")?
+            .clone()
     }
     pub(super) fn close(&mut self) {
         for entry in &self.entries {
@@ -488,4 +535,41 @@ impl Drop for Registry {
     fn drop(&mut self) {
         self.close();
     }
+}
+
+fn signal_name(signal: i32) -> Option<&'static str> {
+    Some(match signal {
+        libc::SIGHUP => "SIGHUP",
+        libc::SIGINT => "SIGINT",
+        libc::SIGQUIT => "SIGQUIT",
+        libc::SIGILL => "SIGILL",
+        libc::SIGTRAP => "SIGTRAP",
+        libc::SIGABRT => "SIGABRT",
+        libc::SIGBUS => "SIGBUS",
+        libc::SIGFPE => "SIGFPE",
+        libc::SIGKILL => "SIGKILL",
+        libc::SIGUSR1 => "SIGUSR1",
+        libc::SIGSEGV => "SIGSEGV",
+        libc::SIGUSR2 => "SIGUSR2",
+        libc::SIGPIPE => "SIGPIPE",
+        libc::SIGALRM => "SIGALRM",
+        libc::SIGTERM => "SIGTERM",
+        libc::SIGSTKFLT => "SIGSTKFLT",
+        libc::SIGCHLD => "SIGCHLD",
+        libc::SIGCONT => "SIGCONT",
+        libc::SIGSTOP => "SIGSTOP",
+        libc::SIGTSTP => "SIGTSTP",
+        libc::SIGTTIN => "SIGTTIN",
+        libc::SIGTTOU => "SIGTTOU",
+        libc::SIGURG => "SIGURG",
+        libc::SIGXCPU => "SIGXCPU",
+        libc::SIGXFSZ => "SIGXFSZ",
+        libc::SIGVTALRM => "SIGVTALRM",
+        libc::SIGPROF => "SIGPROF",
+        libc::SIGWINCH => "SIGWINCH",
+        libc::SIGIO => "SIGIO",
+        libc::SIGPWR => "SIGPWR",
+        libc::SIGSYS => "SIGSYS",
+        _ => return None,
+    })
 }
