@@ -23930,7 +23930,86 @@
         ],
         "result": "First independent r04 qualification cycle. Existing accepted case observations are reused where their effect and lifecycle provenance applies."
       }
+    },
+    "M4.08.r01": {
+      "budget_id": "M4.08.r01",
+      "aliases": [
+        "5-016"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T14:18:54.162765+00:00",
+          "scope": "Implement explicitly enabled native document write policy and verify one nested in-workspace write against one pinned Original probe. Preserve trusted write, validate startup and independently review.",
+          "ended_at": "2026-12-12T14:30:10.436533+00:00",
+          "outcome": "Native test asserted wrong public field placement",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-workspace-write/attempt-01.json",
+              "sha256": "cb6e5a984dfe4033b21ab166ca4aea3a40bad23fe31617aa0fa20232cada51d2"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T14:30:15.155018+00:00",
+          "scope": "Correct public JSONL field placement and wait for committed histories. Reuse unchanged Original probe and release build; verify Rust focused and trusted-regression suite and review.",
+          "ended_at": "2026-12-12T14:34:04.265396+00:00",
+          "outcome": "Independent review requested FSWRITE03 test lifecycle correction",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-workspace-write/attempt-02.json",
+              "sha256": "6453dd220cd60c437761a8c72bdebd231809b225c79595319230524856b99268"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T14:34:04.371156+00:00",
+          "scope": "Correct failure-safe tester cleanup only. Re-run the affected focused public test and review FSWRITE03. Reuse unchanged product, Original, regressed behavior and checked production.",
+          "ended_at": "2026-12-12T14:42:49.484437+00:00",
+          "outcome": "Coordinator evidence aggregation addressed obsolete startup field",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-workspace-write/attempt-03.json",
+              "sha256": "7d6adf421383cebf8b219020f28e039cf0a79f48033008f887fde789c11e160f"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-12T14:44:03.385069+00:00",
+          "scope": "Evidence-only after analyst recheck. Bind corrected A3 provider lifetime fields to hashed public observations and retained PASS results. No code change or duplicate runtime.",
+          "ended_at": "2026-12-12T14:45:18.124398+00:00",
+          "outcome": "PASS",
+          "product_revision": "3140cbb6aff90a03299d5a1b241bd59ba65c5ad3",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-workspace-write/attempt-04.json",
+              "sha256": "e4fcfbd4ba12c06618c61a3e13b0b9c6cd55f95d2af35b6ea3ecd6ceb19b6a7e"
+            }
+          ],
+          "review": "CLEAR"
+        }
+      ],
+      "history_reconciliation": {
+        "searched": "Canonical attempt ledger and history of ledger/spec/accepted native write result; Rust CLI history and candidate source for a native filesystem-policy implementation.",
+        "prior_records": [
+          "M0.57.r01 accepted on attempt 2, both Original reference attempts remain in M0.57.r01.",
+          "M4.03.a accepted trusted native write/edit, without sandbox; its work remains in its prior qualification."
+        ],
+        "result": "First independent enabled document-policy implementation cycle; no unresolved equivalent prior candidate was found."
+      }
     }
   },
-  "updated_at": "2026-12-12T14:15:11.495354+00:00"
+  "updated_at": "2026-12-12T14:45:18.124398+00:00"
 }

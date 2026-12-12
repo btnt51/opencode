@@ -1,0 +1,99 @@
+{
+  "story": "5-016",
+  "legacy": "M4.08.r01",
+  "arguments": {
+    "path": "notes/allowed.txt",
+    "content": "M057_ALLOWED\n"
+  },
+  "original": {
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "raw_sha256": "0e85fc2a20adf7e7556f06ac632c00779afc922efd08b50f850cf2c30fcb3c24",
+    "sandbox": true,
+    "formatter": false,
+    "model_content": "Created file successfully: notes/allowed.txt",
+    "file_hex": "4d3035375f414c4c4f5745440a",
+    "next_done": true,
+    "permission_asks": 0,
+    "other_fixture_unchanged": true,
+    "service_reaped": true,
+    "event_reader_joined": true,
+    "provider_joined": true,
+    "owned_roots_removed": true
+  },
+  "native": {
+    "rust_binary_sha256": "8ae7e03f4641c36fd4299ec6fc01d99c3a6b2e706d48972875bb42307878b14e",
+    "raw_sha256": "3af6eafefb2db660edd3c510e2d761fdd4bd680131ce50dd64fa1b6461190b66",
+    "configuration": {
+      "filesystem_policy": {
+        "enabled": true
+      },
+      "tool_policy": "write",
+      "formatter": false
+    },
+    "structured_output": {
+      "operation": "write",
+      "target_scope": "owned project/notes/allowed.txt",
+      "resource": "notes/allowed.txt",
+      "existed": false
+    },
+    "model_content": "Created file successfully: notes/allowed.txt",
+    "file_hex": "4d3035375f414c4c4f5745440a",
+    "provider_counts": [
+      2,
+      1
+    ],
+    "same_session_responses": [
+      "WRITE_DONE",
+      "NEXT_DONE"
+    ],
+    "other_fixture_unchanged": true,
+    "agents_reaped": 2,
+    "provider_cleanup": {
+      "opened": true,
+      "threadStarted": true,
+      "shutdown": "completed",
+      "socketClosed": true,
+      "threadStopped": true
+    },
+    "owned_root_removed": true,
+    "invalid_startup": {
+      "FSWRITE02-malformed": {
+        "returncode": 2,
+        "readyObserved": false,
+        "invalidArgumentsObserved": true
+      },
+      "FSWRITE02-invalid": {
+        "returncode": 2,
+        "readyObserved": false,
+        "invalidArgumentsObserved": true
+      },
+      "FSWRITE02-incompatible": {
+        "returncode": 2,
+        "readyObserved": false,
+        "invalidArgumentsObserved": true
+      }
+    }
+  },
+  "checks": {
+    "focused_native_unittest": 1,
+    "trusted_write_unittests": 2,
+    "trusted_corpus_sha256": "3bf89c51b1ec2ae832683f4a1f6af80cc9e3dc9e5137142715a30218f388c56f",
+    "cargo_release_build": true,
+    "cargo_tests_passed": 57,
+    "cargo_tests_ignored": 10,
+    "fmt": true,
+    "clippy": true,
+    "canonical_bun_tasks": 35,
+    "pylint": true
+  },
+  "scope": "Explicit workspace-only filesystem policy for native document write/edit. Verified one registered successful write, trusted write and startup validation. Process sandbox and extended path cases are outside this result.",
+  "attempt": 4,
+  "accepted": true,
+  "product_revision": "3140cbb6aff90a03299d5a1b241bd59ba65c5ad3",
+  "audit_sha256": "0e03643fc83fbf0ed3ac7737c8a81f564ad62128803772e45a0c73ad5c8d6fc8",
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "Production, FSWRITE03 correction and final evidence binding."
+  }
+}

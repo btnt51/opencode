@@ -1,0 +1,21 @@
+{
+  "story": "5-016",
+  "legacy": "M4.08.r01",
+  "attempt": 2,
+  "accepted": false,
+  "native_raw_sha256": "59d38b447414ef883e267014763dc9b145f696fb5198aa59fcc3bd92750df5a0",
+  "staged_diff_sha256": "45a781fb2c0782944f57e3e8567f7df9dda338ae71acb25851512704359e7419",
+  "checks": {
+    "focused_native_unittest": 1,
+    "invalid_config_decisions": 3,
+    "trusted_write_unittests": 2,
+    "cargo_test_passed": 57,
+    "cargo_fmt": true,
+    "clippy": true,
+    "bun_check_tasks": 35
+  },
+  "review": {
+    "verdict": "CHANGES_REQUIRED",
+    "finding": "FSWRITE03 failure-path cleanup. Provider acquisition must register cleanup before thread startup, later teardown actions must be independent, and cleanup/persistence must preserve primary evidence instead of replacing its error. Production review clear."
+  }
+}

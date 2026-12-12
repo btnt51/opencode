@@ -1,0 +1,45 @@
+{
+  "story": "5-016",
+  "legacy": "M4.08.r01",
+  "attempt": 1,
+  "accepted": false,
+  "original_raw_sha256": "0e85fc2a20adf7e7556f06ac632c00779afc922efd08b50f850cf2c30fcb3c24",
+  "original_pass": true,
+  "native_raw_sha256": "fe66681544785ece9e5fda6d047f3c667bfcb8df89b420586f3a1e0fd7dd2713",
+  "native_outcome": {
+    "code": "TEST_FAILURE",
+    "observation": "tool.completed.output is structured; test asserted a nonexistent top-level target and string output. The write produced expected bytes, exact content and completed history.",
+    "model_content": "Created file successfully: notes/allowed.txt",
+    "resource": "notes/allowed.txt",
+    "cleanup": [
+      {
+        "case": "FSWRITE01",
+        "outcome": {
+          "reply": {
+            "id": "req-4",
+            "ok": true,
+            "result": null
+          },
+          "exit": 0,
+          "elapsed": 0.31522218298050575,
+          "fallback": null,
+          "errors": [],
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "case": "provider",
+        "outcome": {
+          "threadStopped": true
+        }
+      }
+    ]
+  },
+  "reusable_checks": {
+    "release_build": true,
+    "canonical_bun_tasks": 35
+  }
+}
