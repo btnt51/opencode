@@ -1,0 +1,163 @@
+{
+  "story": "5-024",
+  "legacy": "M4.11.r01",
+  "attempt": 1,
+  "original": {
+    "story": "5-024",
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "source_comparison": "Equivalent ordered safe environment allowlist in accepted Original source, pinned 2.3.2 and Rust network-restricted shell. Original source differs only by the Effect process import. Both assemble the wrapper environment anew.",
+    "source_safe_allowlist": [
+      "COLORTERM",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "PATH",
+      "TERM",
+      "TZ"
+    ],
+    "source_scope": "One LANG value only. PATH in the archived reference was a command-option readback, not a separately observed child value.",
+    "refs_sha256": {
+      "specs/rust-m0r4-sandbox-env-qualification.json": "2d2348404416f852661ffe6f505619233c3c7ef50bacb5f0b0c55aa44db50813",
+      "specs/evidence/rust-m0r4-sandbox-env/projection.json": "c20fbda9bf9ecc1d119ff035385b47907560cae57c7290c845ffdb4a660634c2",
+      "specs/evidence/rust-m0r4-sandbox-env/runtime-attempt2-child.log": "1e10f463457dde876bb628278b0dc3acdfb04097284c3514a4ec4f68b5d4d8a1",
+      "rust/e2e/tests/sandbox-filesystem/fs04-child-environment.ts": "820e9e442f36724e4f66707a79caffcb16fa95eb4f93ecf7dfaf339cf1fc1dca"
+    },
+    "original_observed": {
+      "effective_LANG": "C.UTF-8",
+      "actual_child_marker": "safe-lang=yes",
+      "child_exit": 0,
+      "sandbox_wrapper_used": true,
+      "owned_workspace_removed": true
+    },
+    "new_original_executions": 0
+  },
+  "native": {
+    "binary_sha256": "44dbb27e4e04aadc41d7e398455578d28369d62f3af38bf04f846d5635948ff6",
+    "per_process_argv_prefix": [
+      "/usr/bin/env",
+      "LANG=C.UTF-8"
+    ],
+    "controller_LANG": [
+      "C",
+      "C",
+      "C"
+    ],
+    "actual_restricted_command_LANG": "C.UTF-8",
+    "separate_namespace_assertion_passed": true,
+    "outer_namespace": "net:[4026532830]",
+    "fixture_snapshot": {
+      "files": {
+        "seed.txt": {
+          "contentBase64": "bmV0d29yayBwb2xpY3kgZml4dHVyZSBzZWVkCg==",
+          "identity": {
+            "device": 31,
+            "inode": 73430
+          },
+          "kind": "file",
+          "sha256": "9e9fe73eb69f4c1ca6e2471b942d07027161d64099e444e44e8101570a60f589",
+          "size": 28
+        }
+      }
+    },
+    "listener_counts": {
+      "accepts": 0,
+      "requests": []
+    },
+    "call_id": "call-e38412f11cca",
+    "result": {
+      "stdout": "C.UTF-8\n",
+      "stderr": "",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "cancelled": false,
+      "truncated": false
+    },
+    "provider_requests": 2,
+    "assistant": "NET_DONE",
+    "owned_fixture_removed": true,
+    "private_bridge_broker_roots_absent": true,
+    "cleanup": [
+      {
+        "case": "allowenv",
+        "kind": "agent.close",
+        "result": {
+          "elapsed": 0.31530685600591823,
+          "errors": [],
+          "exit": 0,
+          "fallback": null,
+          "readerStopped": true,
+          "reaped": true,
+          "reply": {
+            "id": "req-5",
+            "ok": true,
+            "result": null
+          },
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "after": "C",
+        "before": "C",
+        "kind": "outer-lang-after-agent-cleanup",
+        "unchanged": true
+      },
+      {
+        "kind": "upstream.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "upstream.join",
+        "ok": true
+      },
+      {
+        "kind": "upstream.socket-close",
+        "ok": true
+      },
+      {
+        "kind": "provider.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "provider.join",
+        "ok": true
+      },
+      {
+        "kind": "provider.socket-close",
+        "ok": true
+      }
+    ]
+  },
+  "checks": {
+    "current_restricted_unittests_passed": 5,
+    "trusted_same_binary": {
+      "receipt": "specs/evidence/rust-m4-shell-network-allow/attempt-05.json",
+      "runtime_receipt_sha256": "e5e6fa6b17d54372ec5495170d2674e9a2fc24309418d65bb66d7494371ced39"
+    },
+    "canonical_bun_tasks": 35,
+    "pylint": true
+  },
+  "evidence_sha256": {
+    "shell-network-allowenv-evidence.json": "7b15db3bc8b63c906f34529263ad9fe99117f88fb84a9e389466f77a603d0da6",
+    "shell-network-policy-evidence.json": "21e6cdf3cc4886a6993f9a09e504654a69efecc40a2f0e1c00cf181852dfa201",
+    "shell-network-proxy-evidence.json": "212da3709128ece32326227734c71e1e07858033c80da6dd2e70902da437dac0",
+    "shell-network-redirect-evidence.json": "8722690039de5ff593db3fdea8a7799e258b20f240db1efe3ca91a0041044cdc",
+    "shell-network-relay-deny-evidence.json": "5e595aef600832080b0be153c226b5d1494fb387d70d8c82e774c25511c0ce07",
+    "reference-audit.json": "802215106d60951ad95c8aa0b11eeac47e129da8016af398a3a223ad4c8ff796",
+    "runtime-bridge-files.log": "883a90fe01e4691f2ff4184b5e7d6442988b30da1c33e930962e37dd1fea63c2",
+    "network-runtime.log": "7424c2e4d1c5b81a2c5fbc65483352c64b01ae48bd5e1e6cd740d1bfd3f09cb1",
+    "bun-check.log": "0f35f8a569aec0356327cddb5eca4bacb52c60d2f32fabdb8bca49d7862c6d72"
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "ALLOWENV01–03 and preserved older cases."
+  },
+  "accepted": true,
+  "product_revision": "29f58910c54a41af280f0b67261af63a33c71317",
+  "audit_sha256": "af86a76b77ad7a740520b3ee40600f7c1c771f501b090f025ab07cefa1a7d394"
+}
