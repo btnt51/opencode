@@ -1025,16 +1025,37 @@ fn provider_messages(
     session: &str,
     logical: bool,
     tui_compat: bool,
+    instruction_updates: bool,
 ) -> Result<Vec<Json>> {
-    normalize_provider_messages(
-        db,
-        session,
-        logical,
-        tui_compat,
-        false,
-        raw_messages(db, session)?,
-    )
+    let mut messages = raw_messages(db, session)?;
+    if instruction_updates {
+        for message in &mut messages {
+            if message
+                .get("type")
+                .is_some_and(|kind| kind.is("instructions"))
+            {
+                if let Some(Json::String(text)) = message.get("content") {
+                    // Match Chat's system-update envelope without round-tripping
+                    // durable UTF-16 through a Rust UTF-8 string.
+                    let mut wrapped = "<system-update>\n".encode_utf16().collect::<Vec<_>>();
+                    for unit in text {
+                        match unit {
+                            0x26 => wrapped.extend("&amp;".encode_utf16()),
+                            0x3c => wrapped.extend("&lt;".encode_utf16()),
+                            0x3e => wrapped.extend("&gt;".encode_utf16()),
+                            _ => wrapped.push(*unit),
+                        }
+                    }
+                    wrapped.extend("\n</system-update>".encode_utf16());
+                    message.set("content", Json::String(wrapped));
+                    message.set("role", Json::string("user"));
+                }
+            }
+        }
+    }
+    normalize_provider_messages(db, session, logical, tui_compat, false, messages)
 }
+
 fn normalize_provider_messages(
     db: &Connection,
     session: &str,
@@ -1562,7 +1583,7 @@ async fn execute(
             return Err("LIMIT_EXCEEDED");
         }
         epoch_steps += 1;
-        let messages = provider_messages(&db.lock().unwrap(), s, false, false)?;
+        let messages = provider_messages(&db.lock().unwrap(), s, false, false, false)?;
         let mut body = json!({"model":c.model,"stream":true,"max_tokens":256,"messages":[],"tools":[tool()],"tool_choice":"auto"});
         body["tool_choice"] = match c.tool_policy.as_str() {
             "echo-once" if step == 1 => json!({"type":"function","function":{"name":"echo"}}),

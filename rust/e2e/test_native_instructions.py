@@ -95,6 +95,11 @@ def chat_message_contents(body, role):
                     yield part["text"]
 
 
+def instruction_update_wrapper(text):
+    escaped = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return f"<system-update>\n{escaped}\n</system-update>"
+
+
 def public_strings(value):
     if isinstance(value, str):
         yield value
@@ -1472,12 +1477,13 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 system_second = "\n".join(second_systems)
                 nearest_block = f"Instructions from: {nearest_file.resolve()}\n{nearest_content}"
                 self.assertLess(system_second.index(global_block), system_second.index(farther_block))
-                self.assertEqual(sum(content.count(nearest_block) for content in second_systems), 1)
                 self.assertTrue(any(global_block in content and farther_block in content for content in second_systems))
-                self.assertTrue(any(nearest_block in content for content in second_systems))
+                self.assertNotIn(nearest_block, system_second)
                 add_update = instruction_updates([event for event in agent.events if event_session(event) == session_id])[-1]
                 add_data = public_event_data(add_update)
                 add_text = f"New instructions apply from:\n{nearest_block}"
+                add_wrapper = instruction_update_wrapper(add_text)
+                self.assertEqual(sum(content.count(add_wrapper) for content in chat_message_contents(second_body, "user")), 1)
                 self.assertEqual(add_data.get("revision"), 2)
                 self.assertEqual(add_data.get("text"), add_text)
                 sources_three = [*sources[:1], {"path": str(nearest_file.resolve()), "content": nearest_content}, *sources[1:]]
@@ -1515,10 +1521,12 @@ class BaselineUnreadableInstructions(unittest.TestCase):
 
                 nearest_content = "NEAR-B\n"
                 nearest_file.write_text(nearest_content, encoding="utf-8")
-                prepare("msg_ni04_replace", "NI04 small replacement")
+                replacement_body = prepare("msg_ni04_replace", "NI04 small replacement")
                 replacement_update = instruction_updates([event for event in agent.events if event_session(event) == session_id])[-1]
                 replacement_data = public_event_data(replacement_update)
                 replacement_text = f"The instructions changed:\nInstructions from: {nearest_file.resolve()}\n{nearest_content}"
+                replacement_wrapper = instruction_update_wrapper(replacement_text)
+                self.assertEqual(sum(content.count(replacement_wrapper) for content in chat_message_contents(replacement_body, "user")), 1)
                 self.assertEqual(replacement_data.get("revision"), 3)
                 self.assertEqual(replacement_data.get("text"), replacement_text)
                 self.assertEqual(replacement_data["delta"]["core/instructions"], public_hash([sources[0], {"path": str(nearest_file.resolve()), "content": nearest_content}, sources[1]]))
@@ -1527,12 +1535,14 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 long_new_lines[6] = "line-06-" + "Z" * 80
                 long_new_content = "\n".join(long_new_lines) + "\n"
                 farther_file.write_text(long_new_content, encoding="utf-8")
-                prepare("msg_ni04_diff", "NI04 long source compact diff")
+                diff_body = prepare("msg_ni04_diff", "NI04 long source compact diff")
                 diff_update = instruction_updates([event for event in agent.events if event_session(event) == session_id])[-1]
                 diff_data = public_event_data(diff_update)
                 hunk_lines = ["@@ -4,7 +4,7 @@"] + [f" {farther_lines[index]}" for index in (3, 4, 5)] + [f"-{farther_lines[6]}", f"+{long_new_lines[6]}"] + [f" {farther_lines[index]}" for index in (7, 8, 9)]
                 golden_hunk = "\n".join(hunk_lines)
                 diff_text = f"The instructions from {farther_file.resolve()} changed. Here's the diff:\n```diff\n{golden_hunk}\n```"
+                diff_wrapper = instruction_update_wrapper(diff_text)
+                self.assertEqual(sum(content.count(diff_wrapper) for content in chat_message_contents(diff_body, "user")), 1)
                 replacement_candidate = f"The instructions changed:\nInstructions from: {farther_file.resolve()}\n{long_new_content}"
                 utf16_length = lambda value: len(value.encode("utf-16-le", "surrogatepass")) // 2
                 self.assertEqual(diff_data.get("revision"), 4)
@@ -1541,11 +1551,14 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 self.assertEqual(diff_data["delta"]["core/instructions"], public_hash([sources[0], {"path": str(nearest_file.resolve()), "content": nearest_content}, {"path": str(farther_file.resolve()), "content": long_new_content}]))
 
                 nearest_file.unlink()
-                prepare("msg_ni04_remove", "NI04 remove nearest source")
+                remove_body = prepare("msg_ni04_remove", "NI04 remove nearest source")
                 remove_update = instruction_updates([event for event in agent.events if event_session(event) == session_id])[-1]
                 remove_data = public_event_data(remove_update)
+                remove_text = f"The instructions from {nearest_file.resolve()} no longer apply."
+                remove_wrapper = instruction_update_wrapper(remove_text)
+                self.assertEqual(sum(content.count(remove_wrapper) for content in chat_message_contents(remove_body, "user")), 1)
                 self.assertEqual(remove_data.get("revision"), 5)
-                self.assertEqual(remove_data.get("text"), f"The instructions from {nearest_file.resolve()} no longer apply.")
+                self.assertEqual(remove_data.get("text"), remove_text)
                 self.assertEqual(remove_data["delta"]["core/instructions"], public_hash([sources[0], {"path": str(farther_file.resolve()), "content": long_new_content}]))
                 self.assertEqual(len(instruction_updates([event for event in agent.events if event_session(event) == session_id])), 5)
 
@@ -1745,7 +1758,10 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 self.assertEqual(set(second_update["delta"]), {"api/independent"})
                 second_system = "\n".join(chat_message_contents(json.loads(second_request["body"]), "system"))
                 self.assertIn(f"Instructions from: {agents.resolve()}\n{initial_content}", second_system)
-                self.assertIn("<context key=\"independent\">\nafter\n</context>", second_system)
+                self.assertNotIn("<context key=\"independent\">\nafter\n</context>", second_system)
+                independent_update = '<context key="independent">\nafter\n</context>'
+                independent_wrapper = instruction_update_wrapper(independent_update)
+                self.assertEqual(sum(content.count(independent_wrapper) for content in chat_message_contents(json.loads(second_request["body"]), "user")), 1)
                 self.assertNotIn("PROJECT-AGENT-B", second_system)
                 self.assertEqual(sum(1 for message in second_history["messages"] if message.get("itemID") == item_id or message.get("id") == item_id), 1)
 
@@ -1769,7 +1785,10 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 self.assertIn("core/instructions", third_update["delta"])
                 self.assertEqual(third_update.get("text"), f"The instructions changed:\nInstructions from: {agents.resolve()}\n{next_content}")
                 third_system = "\n".join(chat_message_contents(json.loads(third_request["body"]), "system"))
-                self.assertIn(f"Instructions from: {agents.resolve()}\n{next_content}", third_system)
+                self.assertIn(f"Instructions from: {agents.resolve()}\n{initial_content}", third_system)
+                self.assertNotIn(next_content, third_system)
+                third_wrapper = instruction_update_wrapper(f"The instructions changed:\nInstructions from: {agents.resolve()}\n{next_content}")
+                self.assertEqual(sum(content.count(third_wrapper) for content in chat_message_contents(json.loads(third_request["body"]), "user")), 1)
                 expected_users = {item_id: "native unavailable root", "msg_native_retained": "independent available change", "msg_native_source_restored": "restored source change"}
                 for expected_id, expected_text in expected_users.items():
                     user_messages = [message for message in final_history["messages"] if message.get("itemID") == expected_id or message.get("id") == expected_id]
@@ -1871,7 +1890,9 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 second_body = json.loads(second_request["body"])
                 second_system = list(chat_message_contents(second_body, "system"))
                 self.assertEqual(sum(content.count(baseline_block) for content in second_system), 1)
-                self.assertEqual(sum(content.count(wire_update_block) for content in second_system), 1)
+                self.assertNotIn(wire_update_block, "\n".join(second_system))
+                wire_update_wrapper = instruction_update_wrapper(wire_update_block)
+                self.assertEqual(sum(content.count(wire_update_wrapper) for content in chat_message_contents(second_body, "user")), 1)
                 wire_text = "\n".join(public_strings(second_body))
                 self.assertIn("wide-\ufffd-tail", wire_text)
                 self.assertNotIn("wide-\ud800-tail", wire_text)
@@ -1945,7 +1966,9 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 recovered_body = json.loads(second_request["body"])
                 recovered_system = list(chat_message_contents(recovered_body, "system"))
                 self.assertEqual(sum(content.count(baseline_block) for content in recovered_system), 1)
-                self.assertEqual(sum(content.count(wire_update_block) for content in recovered_system), 1)
+                self.assertNotIn(wire_update_block, "\n".join(recovered_system))
+                wire_update_wrapper = instruction_update_wrapper(wire_update_block)
+                self.assertEqual(sum(content.count(wire_update_wrapper) for content in chat_message_contents(recovered_body, "user")), 1)
                 wire_text = "\n".join(public_strings(recovered_body))
                 self.assertIn("wide-\ufffd-tail", wire_text)
                 self.assertNotIn("wide-\ud800-tail", wire_text)
@@ -2263,6 +2286,9 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 self.assertEqual(update_data["revision"], 2)
                 self.assertTrue(jsonl_hash(update_data["delta"]["api/json.high"]))
                 self.assertIn(changed, update_data.get("text", ""))
+                wire_update_text = 'The context under "json.high" changed and supersedes the previous value:\n<context key="json.high">\nchanged-\ufffd-value\n</context>'
+                wire_update_wrapper = instruction_update_wrapper(wire_update_text)
+                self.assertEqual(sum(content.count(wire_update_wrapper) for content in chat_message_contents(second_body, "user")), 1)
                 history_system = "\n".join(chat_message_contents({"messages": history["messages"]}, "system"))
                 self.assertIn(changed, history_system)
                 self.assertEqual(history["lastExecution"]["status"], "completed")

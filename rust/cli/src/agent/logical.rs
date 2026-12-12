@@ -1044,6 +1044,7 @@ impl Driver for Native<'_> {
                     &self.session,
                     true,
                     self.c.tui_compat,
+                    !self.c.model_transport_ws && self.c.model_route.is_none(),
                 )?
             };
             if self.c.instructions.is_some() {
