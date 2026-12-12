@@ -1,0 +1,200 @@
+{
+  "story": "5-020",
+  "legacy": "M4.09.r01",
+  "attempt": 5,
+  "original": {
+    "source_comparison": {
+      "broker_source": "packages/core/src/sandbox/network.ts",
+      "source_revisions": [
+        "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "0cb1d0f04eade50562487292f53f5146cb07734d",
+        "bde67ac758af8dea963b58b6921a487bec977eca"
+      ],
+      "broker_sha256": "0536fb82c20dc0ecce5e1dbc3f4b328f634ef6007626e5c8b89ab009c4355efe",
+      "original_accepted_projection": "specs/evidence/rust-m0r3-proxy-boundary/projection.json",
+      "original_observation": {
+        "requirementIds": [
+          "PB01",
+          "PB02",
+          "PB03",
+          "PB04"
+        ],
+        "commandIsBwrap": true,
+        "relayUsed": true,
+        "hostNetworkNotShared": true,
+        "proxyEnvironmentClean": true,
+        "childCompleted": true,
+        "allowed": true,
+        "blocked": true,
+        "directDenied": true,
+        "counts": {
+          "allowed": 1,
+          "blocked": 0,
+          "fakeProxy": 0
+        },
+        "workspaceAbsent": true
+      },
+      "original_fixture": {
+        "interfaces": [
+          "lo"
+        ],
+        "fixtureAddress": "10.77.0.1/32",
+        "defaultRoutes": 0,
+        "rootAbsent": true,
+        "namespaceReaped": true
+      },
+      "host_preflight": {
+        "outer_and_inner_netns_distinct": true,
+        "default_routes": 0,
+        "outer_interface": "lo",
+        "sha256": "d0363f75ec5f0c311980726deb1c637bcc12242a8d749b6d395af72d0a8c8ee7"
+      }
+    },
+    "accepted_child_receipt_sha256": "914c3ca540cd2af6beb1c933bc40a20819274eb2c80a400df14a9f3c571a6c86",
+    "new_executions": 0
+  },
+  "native": {
+    "binary_sha256": "44dbb27e4e04aadc41d7e398455578d28369d62f3af38bf04f846d5635948ff6",
+    "allow": {
+      "result": {
+        "stdout": "PB_ALLOWED\n",
+        "stderr": "",
+        "exit": 0,
+        "signal": null,
+        "timedOut": false,
+        "cancelled": false,
+        "truncated": false
+      },
+      "upstream_requests": 1,
+      "observed_namespace": "net:[4026532987]",
+      "fixture_namespace": "net:[4026532573]",
+      "default_routes": 0,
+      "provider_calls": 2,
+      "assistant": "NET_DONE",
+      "call_id": "call-11962423dd23"
+    },
+    "unavailable": {
+      "code": "NETWORK_POLICY_UNAVAILABLE",
+      "tool_started": false,
+      "marker_exists": false,
+      "upstream_requests": 0,
+      "same_profile": true,
+      "provider_calls": 2,
+      "assistant": "NET_DONE",
+      "call_id": "call-bfafca5d38f8"
+    },
+    "invalid_profiles": {
+      "malformed": 2,
+      "incompatible_mode": 2,
+      "ready": false,
+      "provider_requests": 0
+    },
+    "cleanup": {
+      "fixture_removed": true,
+      "bridge_mount_read_only": true,
+      "broker_lease": {
+        "broker_acquired": true,
+        "explicit_scope_removed": true,
+        "close_drained_outstanding_lease": true,
+        "bridge_exit": 0,
+        "root_removed": true
+      },
+      "public": [
+        {
+          "case": "unavailable",
+          "kind": "agent.close",
+          "result": {
+            "elapsed": 0.3153766820032615,
+            "errors": [],
+            "exit": 0,
+            "fallback": null,
+            "readerStopped": true,
+            "reaped": true,
+            "reply": {
+              "id": "req-5",
+              "ok": true,
+              "result": null
+            },
+            "stdinClosed": true,
+            "stdoutClosed": true
+          }
+        },
+        {
+          "case": "allow",
+          "kind": "agent.close",
+          "result": {
+            "elapsed": 0.3153489780088421,
+            "errors": [],
+            "exit": 0,
+            "fallback": null,
+            "readerStopped": true,
+            "reaped": true,
+            "reply": {
+              "id": "req-5",
+              "ok": true,
+              "result": null
+            },
+            "stdinClosed": true,
+            "stdoutClosed": true
+          }
+        },
+        {
+          "kind": "upstream.shutdown",
+          "ok": true,
+          "started": true
+        },
+        {
+          "alive": false,
+          "kind": "upstream.join",
+          "ok": true
+        },
+        {
+          "kind": "upstream.socket-close",
+          "ok": true
+        },
+        {
+          "kind": "provider.shutdown",
+          "ok": true,
+          "started": true
+        },
+        {
+          "alive": false,
+          "kind": "provider.join",
+          "ok": true
+        },
+        {
+          "kind": "provider.socket-close",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "checks": {
+    "focused_egress_cases": 4,
+    "trusted_shell_public_corpus": "passed",
+    "rust_tests_passed": 57,
+    "rust_tests_ignored": 10,
+    "rust_build": true,
+    "rust_clippy": true,
+    "rust_fmt": true,
+    "bridge_typecheck": true,
+    "canonical_bun_tasks": 35,
+    "pylint": true
+  },
+  "evidence_sha256": {
+    "rust/target/epic5-5-020-a5/shell-network-policy-evidence.json": "e0f7ffdba5772c11c94e86cc20868d52c8a4e36786ce74a6af1a695ec3c0575a",
+    "rust/target/epic5-5-020-a5/network-runtime.log": "f88002ab6c6a10b34ac849ee4035e845dbdd0c5831e0bc2561cf4714dc7d3e5f",
+    "rust/target/epic5-5-020-a5/trusted-shell.log": "2fbcc4657d94b47924ad761171274d9330e5ec0040c068499ab45157c4910cbf",
+    "rust/target/epic5-5-020-a5/runtime-interfaces.json": "a87212ccbf6bd1c2c86f5161c284db1b15c125272396475eeb361c479d8acca7",
+    "rust/target/epic5-5-020-a5/runtime-default-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "rust/target/epic5-5-020-a3/bridge-overlay.sha256": "42fde49aabf24576fa0d7fc9861f281aa02f0ffda6dd25a02c3cb5614d3e4435",
+    "rust/target/epic5-5-020-a3/bridge-lease-audit.json": "b7e00a200545af57c3abd1ca269299dbbc540ff4585b0326bb3357993df6c8dc"
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "NETALLOW01–03 production A4; NETALLOW03 corrected cleanup A5. Combined shell nonzero and lease-close error remains outside scoped runtime checks."
+  },
+  "accepted": true,
+  "product_revision": "b853ae3146002ddedeacfa840c5598edd4cdefc2",
+  "audit_sha256": "f775a8a2bce1fd7804aff9daf234c68913f19a763bef5af8139f41ca1b3a5465"
+}
