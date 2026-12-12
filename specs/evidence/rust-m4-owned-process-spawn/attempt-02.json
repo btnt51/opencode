@@ -1,0 +1,51 @@
+{
+  "story": "5-030",
+  "legacy": "M4.06.r01",
+  "attempt": 2,
+  "accepted": true,
+  "product_commit": "cf2a209e7433807ad0e449e9006ae01a13c0a22e",
+  "original_reference": {
+    "reused": "specs/evidence/rust-m4-owned-process-spawn/attempt-01.json",
+    "sha256": "25953776f1c66012464b2b80163045c2dd1b607d165b5d142777de474034b52c",
+    "basis": "Create returned a live shell and a separate sh_ ID. Two gated GETs and terminal GET returned the same ID/command. PID was reaped and the managed service/profile were cleaned."
+  },
+  "native": {
+    "binary_sha256": "ec10b128e9d3f9f6560418ea3a97451b21a8553dc15679c8254d45fb20b7e4af",
+    "checks": {
+      "before_release_identity": "sh_1",
+      "separate_pid": 33,
+      "stable_get_count": 3,
+      "natural_exit": "completed\n",
+      "pid_reaped": true,
+      "unknown_id": "NOT_FOUND",
+      "invalid_typed_create": "INVALID_REQUEST",
+      "disabled_create": "INVALID_REQUEST",
+      "disabled_effect": false,
+      "live_agent_close_reaped": true,
+      "late_marker": false,
+      "project_unchanged": true
+    },
+    "evidence_sha256": "0ff019a555e46d114d9be31dbf9b9278785b41fb7c5a90709ba5a1ea36252462",
+    "private_net_pid_namespaces": true,
+    "read_only_unchanged_bridge": true,
+    "fixtures_removed": true,
+    "native_harness_sha256": "e96b5ccb12a591e7bc1be0c90d64a338606e0db170ac028f9659e52b069c1b45"
+  },
+  "verification": {
+    "foreground_shell_public_regression": "passed",
+    "foreground_shell_log_sha256": "2afecd71d999cbf40ce30591d82cf72ba413065941045d48d39b57ae56d3791b",
+    "release_workspace_tests": {
+      "passed": 57,
+      "failed": 0,
+      "ignored_preexisting": 10,
+      "log_sha256": "bda96ad19dfddc0f044a0fa518d93f583e9e7f2db740b0136fa796130aa4464d"
+    },
+    "release_build": "passed",
+    "rustfmt": "passed",
+    "clippy": "passed",
+    "pylint_focused": "passed",
+    "canonical_bun_check": "35 / 35 on the identical packages tree 96d693ae962f9314d270270d70399989abc46a44",
+    "independent_review": "CLEAR on all three original findings after corrections"
+  },
+  "scope": "Linux ARM64, public logical Agent JSONL and explicit trusted shell profile. Process-local identity only. Real direct create/get and close, with status/output/stop acceptance deferred to their stories."
+}

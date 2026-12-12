@@ -1,0 +1,105 @@
+{
+  "story": "5-030",
+  "legacy": "M4.06.r01",
+  "attempt": 1,
+  "accepted": false,
+  "original_reference": {
+    "observed": {
+      "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+      "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+      "version": "opencode v2.3.2",
+      "command": "while test ! -f /tmp/opencode-original-epic5-process.lzwvyle0/release; do sleep 0.02; done; printf 'OWNED_DONE\\n'",
+      "create": {
+        "id": "sh_26b72213a0016mTT3EENy11Yha",
+        "status": "running",
+        "command": "while test ! -f /tmp/opencode-original-epic5-process.lzwvyle0/release; do sleep 0.02; done; printf 'OWNED_DONE\\n'",
+        "cwd": "/tmp/opencode-original-epic5-process.lzwvyle0/project",
+        "shell": "/bin/bash",
+        "file": "/tmp/opencode-original-epic5-process.lzwvyle0/xdg_data_home/opencode/shell/925875069df38fbc19caaa1a5bbf11980e636409/sh_26b72213a0016mTT3EENy11Yha.out",
+        "pid": 39,
+        "metadata": {},
+        "time": {
+          "started": 1797098974199
+        }
+      },
+      "pid_at_creation": {
+        "pid": 39,
+        "state": "S",
+        "start_tick": 17949015
+      },
+      "before_release": [
+        {
+          "id": "sh_26b72213a0016mTT3EENy11Yha",
+          "status": "running",
+          "command": "while test ! -f /tmp/opencode-original-epic5-process.lzwvyle0/release; do sleep 0.02; done; printf 'OWNED_DONE\\n'",
+          "cwd": "/tmp/opencode-original-epic5-process.lzwvyle0/project",
+          "shell": "/bin/bash",
+          "file": "/tmp/opencode-original-epic5-process.lzwvyle0/xdg_data_home/opencode/shell/925875069df38fbc19caaa1a5bbf11980e636409/sh_26b72213a0016mTT3EENy11Yha.out",
+          "pid": 39,
+          "metadata": {},
+          "time": {
+            "started": 1797098974199
+          }
+        },
+        {
+          "id": "sh_26b72213a0016mTT3EENy11Yha",
+          "status": "running",
+          "command": "while test ! -f /tmp/opencode-original-epic5-process.lzwvyle0/release; do sleep 0.02; done; printf 'OWNED_DONE\\n'",
+          "cwd": "/tmp/opencode-original-epic5-process.lzwvyle0/project",
+          "shell": "/bin/bash",
+          "file": "/tmp/opencode-original-epic5-process.lzwvyle0/xdg_data_home/opencode/shell/925875069df38fbc19caaa1a5bbf11980e636409/sh_26b72213a0016mTT3EENy11Yha.out",
+          "pid": 39,
+          "metadata": {},
+          "time": {
+            "started": 1797098974199
+          }
+        }
+      ],
+      "marker_absent_before_release": true,
+      "after_release": {
+        "id": "sh_26b72213a0016mTT3EENy11Yha",
+        "status": "exited",
+        "command": "while test ! -f /tmp/opencode-original-epic5-process.lzwvyle0/release; do sleep 0.02; done; printf 'OWNED_DONE\\n'",
+        "cwd": "/tmp/opencode-original-epic5-process.lzwvyle0/project",
+        "shell": "/bin/bash",
+        "file": "/tmp/opencode-original-epic5-process.lzwvyle0/xdg_data_home/opencode/shell/925875069df38fbc19caaa1a5bbf11980e636409/sh_26b72213a0016mTT3EENy11Yha.out",
+        "pid": 39,
+        "exit": 0,
+        "metadata": {},
+        "time": {
+          "started": 1797098974199,
+          "completed": 1797098974255
+        }
+      },
+      "output": {
+        "output": "OWNED_DONE\n",
+        "cursor": 11,
+        "size": 11,
+        "truncated": false
+      },
+      "pid_reaped": true,
+      "delete_http": 204,
+      "after_delete_http": 404,
+      "service_reaped": true,
+      "project_unchanged": true,
+      "profile_removed": true
+    },
+    "raw_capture_sha256": "b8202a1af82ab63809553262febf12bfbbc150b20d2ba4ca37d7606411c4d3e7",
+    "runner_sha256": "b6c1b82c7b46a324f64ce878bb131e967e30f8343d68606dfa9756ace926d459",
+    "namespace_runner_sha256": "e5d309c105ecc8b3dbbb0f0dd1b3c657d0e01d7dd4ae6f0cfd79f32cc0e0d90f",
+    "default_routes": []
+  },
+  "candidate": {
+    "base": "9bb10d9c33",
+    "reviewed_diff_sha256": "29fd6e8062f753dde5a78a54e98e1fe786a4b48a76f9eb6fe003e12b6dd3ca5e",
+    "format": "passed",
+    "pylint_focused": "passed",
+    "canonical_bun_check": "35 / 35"
+  },
+  "review": [
+    "P1 SPAWN03: try_wait reaped the leader before TERM/KILL and the destructor could signal the same numeric group again after ownership ended. Keep the leader unreaped through final group signals.",
+    "P2 SPAWN01: empty string incorrectly treated as malformed by the test. Use a typed invalid input.",
+    "P2 SPAWN02: the test also has to compare the original command after natural exit."
+  ],
+  "native_runtime": "Stopped at required review before Native acceptance run."
+}

@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: '9bb10d9c333551030d30be65ef14ddd93bc97b0d'
+product_revision: 'cf2a209e7433807ad0e449e9006ae01a13c0a22e'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -94,3 +94,4 @@ deferred: []
 - **5-027 принята на попытке 2/14.** `--snapshots true` сохраняет Git-деревья до и после шага с правкой. Идентификаторы и содержимое совпали с Original и сохранились после перезапуска. Git-индекс и HEAD не изменились. Rust build, 57 Rust-тестов, Clippy, bridge typecheck, 35 задач `bun run check`, сетевые и обычные сценарии shell и ревью прошли. [Свидетельство](../../specs/evidence/rust-m4-worktree-snapshot/attempt-02.json).
 - **5-028 принята на попытке 1/14.** Файл, исключённый через `.git/info/exclude`, сохранил байты и права. Ни его путь, ни Git-объект с синтетическим значением не попали в хранилища снимков Original и Rust. Отслеживаемые деревья и история совпали после перезапуска. Прошли прогоны с исключением и без него, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-worktree-snapshot-exclusion/attempt-01.json).
 - **5-029 принята на попытке 1/14.** `session.diff` возвращает записанный diff завершённого запроса в одной Location. Одна правка дала точный Git patch, совпавший с публичным ответом Original, включая результат после перезапуска. История, исходный индекс и содержимое деревьев сохранились. Прошли обе регрессии снимков, 57 Rust-тестов, Clippy, bridge typecheck, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-worktree-snapshot-diff/attempt-01.json).
+- **5-030 принята на попытке 2/14.** Публичный JSONL Agent возвращает стабильный ID команды и отдельный PID. Повторный get сохранил ID и команду до и после выхода. Закрытие агента завершило живой процесс без побочных эффектов, а отключённый профиль отклонил запуск. Прошли сверка с Original, регрессия обычного shell, 57 Rust-тестов, Clippy, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-owned-process-spawn/attempt-02.json).
