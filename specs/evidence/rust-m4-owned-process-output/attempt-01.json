@@ -1,0 +1,178 @@
+{
+  "story": "5-032",
+  "legacy": "M4.06.r03",
+  "attempt": 1,
+  "accepted": true,
+  "product_commit": "a28fdba844c9538da358a71b04f7adc544702c13",
+  "original_reference": {
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "pinned_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "source_hashes": {
+      "packages/schema/src/shell.ts": "1ed56036245671a9abbac8dd38359c4f4527f72f3ae9fbe2d1c080fee8c24946",
+      "packages/core/src/shell.ts": "8ee8d9242371ad2bbbd6ca59a2a53e39f562d6100004772920c5e36c095e14e0"
+    },
+    "gap": "Earlier accepted Original capture showed a default page, with no measured UTF-8/partial byte windows.",
+    "probe": {
+      "command": "printf 'A\\n'; /usr/bin/sleep 0.15; printf 'B\\n' >&2; /usr/bin/sleep 0.15; printf 'ЯZ\\n'",
+      "windows": {
+        "default": {
+          "output": "A\nB\nЯZ\n",
+          "cursor": 8,
+          "size": 8,
+          "truncated": false
+        },
+        "stdout": {
+          "output": "A\n",
+          "cursor": 2,
+          "size": 8,
+          "truncated": false
+        },
+        "stderr": {
+          "output": "B\n",
+          "cursor": 4,
+          "size": 8,
+          "truncated": false
+        },
+        "whole-character": {
+          "output": "Я",
+          "cursor": 6,
+          "size": 8,
+          "truncated": false
+        },
+        "inside-character": {
+          "output": "Z",
+          "cursor": 7,
+          "size": 8,
+          "truncated": false
+        },
+        "zero-limit": {
+          "output": "",
+          "cursor": 4,
+          "size": 8,
+          "truncated": false
+        },
+        "eof": {
+          "output": "",
+          "cursor": 8,
+          "size": 8,
+          "truncated": false
+        },
+        "past-eof": {
+          "output": "",
+          "cursor": 8,
+          "size": 8,
+          "truncated": false
+        }
+      },
+      "repeated_whole_character": {
+        "output": "Я",
+        "cursor": 6,
+        "size": 8,
+        "truncated": false
+      },
+      "terminal_unchanged": true,
+      "pid_and_service_reaped": true,
+      "profile_removed": true,
+      "delete_http": 204,
+      "after_delete_http": 404
+    },
+    "raw_capture_sha256": "d53f49e473cd5deb1459a97f17f20410b7bc84eb7adc60ab856ec99fdfb2205a",
+    "frozen_expected_sha256": "400f3999153e8f0e442de2a55ddb4e2291dda481916eeb8555efdf91e4a3dd91",
+    "harness_sha256": "c39d0ecaf34f4183605726a0817004e0b0e2eb602873fb748b076606cd2e6906"
+  },
+  "native": {
+    "binary_sha256": "51b6e7f2def02ade20a2c778010d2b4ede52610ec67a0adfe3304a87f3720644",
+    "windows": {
+      "default": {
+        "output": "A\nB\nЯZ\n",
+        "cursor": 8,
+        "size": 8,
+        "truncated": false
+      },
+      "stdout": {
+        "output": "A\n",
+        "cursor": 2,
+        "size": 8,
+        "truncated": false
+      },
+      "stderr": {
+        "output": "B\n",
+        "cursor": 4,
+        "size": 8,
+        "truncated": false
+      },
+      "whole-character": {
+        "output": "Я",
+        "cursor": 6,
+        "size": 8,
+        "truncated": false
+      },
+      "inside-character": {
+        "output": "Z",
+        "cursor": 7,
+        "size": 8,
+        "truncated": false
+      },
+      "zero-limit": {
+        "output": "",
+        "cursor": 4,
+        "size": 8,
+        "truncated": false
+      },
+      "eof": {
+        "output": "",
+        "cursor": 8,
+        "size": 8,
+        "truncated": false
+      },
+      "past-eof": {
+        "output": "",
+        "cursor": 8,
+        "size": 8,
+        "truncated": false
+      }
+    },
+    "repeated_whole_character": true,
+    "source_derived_additional_case": {
+      "cursor": 2,
+      "limit": 3,
+      "result": {
+        "output": "B\n",
+        "cursor": 4,
+        "size": 8,
+        "truncated": false
+      }
+    },
+    "invalid_and_unknown": {
+      "negativeCursor": "INVALID_REQUEST",
+      "negativeLimit": "INVALID_REQUEST",
+      "wrongCursorType": "INVALID_REQUEST",
+      "wrongLimitType": "INVALID_REQUEST",
+      "unknownShell": "NOT_FOUND"
+    },
+    "terminal_unchanged": true,
+    "project_unchanged": true,
+    "pid_reaped": true,
+    "fixtures_removed": true,
+    "private_net_pid_namespaces": true,
+    "raw_capture_sha256": "4eee1b6fb9485b37ba38774b64eee614faef7ff36dc8cde89e7af15b0c8d837d"
+  },
+  "verification": {
+    "spawn_regression": "passed",
+    "status_regression": "passed",
+    "trusted_shell_regression": "passed",
+    "rust_tests": {
+      "passed": 57,
+      "failed": 0,
+      "ignored_preexisting": 10,
+      "log_sha256": "2e4c272d1009c8145e7f253ec50e16fee99a6d4e303e898bd1cbf62cbf9a4be5"
+    },
+    "release_build": "passed",
+    "rustfmt": "passed",
+    "clippy": "passed",
+    "pylint_focused": "passed",
+    "canonical_bun_check": "35 / 35 on the identical packages tree",
+    "independent_review": "CLEAR"
+  },
+  "scope": "Linux ARM64 explicit trusted logical Agent JSONL. Bounded capture retains the first 256 KiB and exposes truncation when bytes were discarded. Actual paired corpus is eight bytes; output overflow qualification remains 5-040. No new public stop."
+}
