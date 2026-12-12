@@ -1,0 +1,160 @@
+{
+  "story": "5-025",
+  "legacy": "M4.11.r02",
+  "attempt": 1,
+  "original": {
+    "story": "5-025",
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "original_observed": {
+      "input": "synthetic OPENCODE_TEST_SECRET set in the command environment",
+      "runtime_marker": "secret-absent=yes",
+      "wrapper_extend_env": false,
+      "child_exit": 0,
+      "owned_workspace_removed": true
+    },
+    "source_comparison": "Pinned Original safe assembly drops keys outside the runtime allowlist. Rust restricted assembly clears inherited environment and reconstructs the same safe keys, with separate fixed operational settings.",
+    "source_safe_allowlist": [
+      "COLORTERM",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "PATH",
+      "TERM",
+      "TZ"
+    ],
+    "refs_sha256": {
+      "specs/rust-m0r4-sandbox-env-qualification.json": "2d2348404416f852661ffe6f505619233c3c7ef50bacb5f0b0c55aa44db50813",
+      "specs/evidence/rust-m0r4-sandbox-env/projection.json": "c20fbda9bf9ecc1d119ff035385b47907560cae57c7290c845ffdb4a660634c2",
+      "specs/evidence/rust-m0r4-sandbox-env/runtime-attempt2-child.log": "1e10f463457dde876bb628278b0dc3acdfb04097284c3514a4ec4f68b5d4d8a1",
+      "rust/e2e/tests/sandbox-filesystem/fs04-child-environment.ts": "820e9e442f36724e4f66707a79caffcb16fa95eb4f93ecf7dfaf339cf1fc1dca",
+      "rust/target/epic5-5-024-a1/reference-audit.json": "802215106d60951ad95c8aa0b11eeac47e129da8016af398a3a223ad4c8ff796"
+    },
+    "fixture_adaptation": "The fake variable is supplied to the Native Agent on a per-process exec, and the same effective shell boundary is observed. No user credentials are consulted.",
+    "new_original_executions": 0
+  },
+  "native": {
+    "binary_sha256": "44dbb27e4e04aadc41d7e398455578d28369d62f3af38bf04f846d5635948ff6",
+    "synthetic_key": "OPENCODE_TEST_SECRET",
+    "synthetic_exec_mapping_verified": true,
+    "controller_key_present": [
+      false,
+      false,
+      false
+    ],
+    "actual_child_key_absent": true,
+    "separate_namespace_assertion_passed": true,
+    "fixture_snapshot": {
+      "files": {
+        "seed.txt": {
+          "contentBase64": "bmV0d29yayBwb2xpY3kgZml4dHVyZSBzZWVkCg==",
+          "identity": {
+            "device": 31,
+            "inode": 73933
+          },
+          "kind": "file",
+          "sha256": "9e9fe73eb69f4c1ca6e2471b942d07027161d64099e444e44e8101570a60f589",
+          "size": 28
+        }
+      }
+    },
+    "listener_counts": {
+      "accepts": 0,
+      "requests": []
+    },
+    "call_id": "call-96e6043f245f",
+    "result": {
+      "stdout": "secret-absent=yes\n",
+      "stderr": "",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "cancelled": false,
+      "truncated": false
+    },
+    "provider_requests": 2,
+    "assistant": "NET_DONE",
+    "owned_fixture_removed": true,
+    "private_bridge_broker_roots_absent": true,
+    "cleanup": [
+      {
+        "case": "envomit",
+        "kind": "agent.close",
+        "result": {
+          "elapsed": 0.36543050399632193,
+          "errors": [],
+          "exit": 0,
+          "fallback": null,
+          "readerStopped": true,
+          "reaped": true,
+          "reply": {
+            "id": "req-5",
+            "ok": true,
+            "result": null
+          },
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "key": "OPENCODE_TEST_SECRET",
+        "kind": "outer-secret-membership-after-agent-cleanup",
+        "presentAfter": false,
+        "presentBefore": false,
+        "unchanged": true
+      },
+      {
+        "kind": "upstream.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "upstream.join",
+        "ok": true
+      },
+      {
+        "kind": "upstream.socket-close",
+        "ok": true
+      },
+      {
+        "kind": "provider.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "provider.join",
+        "ok": true
+      },
+      {
+        "kind": "provider.socket-close",
+        "ok": true
+      }
+    ]
+  },
+  "checks": {
+    "current_restricted_unittests_passed": 6,
+    "retained_LANG_positive": true,
+    "canonical_bun_tasks": 35,
+    "pylint": true
+  },
+  "evidence_sha256": {
+    "shell-network-allowenv-evidence.json": "e312a20b42e2c275144a4f0c0ec1c7a9658a30d623653ccab521b534538b9ef9",
+    "shell-network-envomit-evidence.json": "9f33215df027b303245d7e3ce4b5058ffe07d8115c42c23d2924fb5bee173249",
+    "shell-network-policy-evidence.json": "ca891b89850b7c3a70dc35fd221e4bc6e30720279d0da25049b82008b4b03b80",
+    "shell-network-proxy-evidence.json": "821e3b9b363da345f194b606b534edbbcb5f37607b560611bc811e665e7a80e7",
+    "shell-network-redirect-evidence.json": "2c90f8cd6d5af22f7b528e6ca8e3533d9ec2cde907c9ea737684f76df89d00e9",
+    "shell-network-relay-deny-evidence.json": "c7d72948ad8f4e0887d801188a0774b9849edd1e6ee2c73b16823760736afb81",
+    "reference-audit.json": "2f7071b5067bc6982cbda5bcc736606b48a39e80a708c11b54a88f1309672dd9",
+    "runtime-bridge-files.log": "883a90fe01e4691f2ff4184b5e7d6442988b30da1c33e930962e37dd1fea63c2",
+    "network-runtime.log": "87a638707247a47d3a1cb1859fd8f53283b98e5da0b6bd54f7ae264bd88b2dfd",
+    "bun-check.log": "c285671c37e97d9e02fe07122e94d75a8df34822d8361d324cc86382063cd16d"
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "ENVOMIT01–03 and all preserved older test methods."
+  },
+  "accepted": true,
+  "product_revision": "1deaba652b095136ceb8c79885e2e14d550caaa9",
+  "audit_sha256": "f3c277e03bc5e6b619180a724c0b308b40c97f1ca794e5cad6b0532eefafead2"
+}
