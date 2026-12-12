@@ -22321,7 +22321,143 @@
         "authority": "Подтверждаю сброс и на все след задачи которым требуется",
         "authorization_at": "2026-12-03T07:04:53.631076+00:00"
       }
+    },
+    "M4.01.r01": {
+      "budget_id": "M4.01.r01",
+      "aliases": [
+        "5-001"
+      ],
+      "limit": 14,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Imported all three recorded M4.01.a cycles that covered the directory-read result. The accepted cycle used the earlier Original revision; M4.01.r01 requires qualification against OpenCode 2.3.2.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "outcome": "Native corpus stopped at READY; failed run preserved.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-read-v102-r1/exit.json",
+              "sha256": "c30107ff74d5e2c979fe202464fe1713e798ecaa7f63e73040181f895ff2317f"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "reason": "review_required_changes",
+          "outcome": "Legacy directory observations matched; review requested read-argument parity and partial launch cleanup fixes for the shared cycle.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-read-v102-r2/review-result.json",
+              "sha256": "5441b34f15c9c5b712196f69230024ec46712ccf41d191f4f469d2a9b3363b4d"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "outcome": "Legacy M4.01.a accepted by independent review on its earlier Original revision; two model-facing directory pages passed.",
+          "evidence": [
+            {
+              "path": "specs/rust-native-read-qualification.json",
+              "sha256": "ffaf72ab5f5926381ef5db2e20cf81d29da87e14be0527f7bd5a7ded6c63e0b0"
+            },
+            {
+              "path": "rust/target/qualification/native-read-v103-r3/review-result.json",
+              "sha256": "7035bcc44008c32f351485f91f4c9e8ae87cbf9445443b05c774b82678d32d49"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T08:27:44.093921+00:00",
+          "scope": "Observe registered read on pinned 2.3.2 for ASCII directory pages and the mixed-case/Unicode directory, then check the candidate at the public boundary.",
+          "ended_at": "2026-12-12T08:41:16.070407+00:00",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "outcome": "Original 2.3.2 returned both ASCII pages and the mixed-case/Unicode order, but the observer blocked before shutting down the live stdout reader. An independently verified owned process group received SIGTERM manually and was reaped; the fixture was unchanged. No native run.",
+          "evidence": [
+            {
+              "path": "rust/target/epic5-5-001-a4/original-directory.json",
+              "sha256": "e3dcd458117cd0aee82039beed4fd16f6e65ba2c9ad64e3b653e4b8eed41c4f1"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T08:41:16.070407+00:00",
+          "scope": "Fix the public observer shutdown, verify automatic cleanup against the pinned Original, and compare the candidate via public JSONL in the same fixture.",
+          "ended_at": "2026-12-12T08:44:14.080403+00:00",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "outcome": "The Original observer was corrected and all three scenarios passed including bounded owned cleanup. Canonical verification command exited 127 before lint because the evaluated shell PATH lacked Bun for nested commands. The native candidate had built, but the new public Rust test had not run.",
+          "evidence": [
+            {
+              "path": "rust/target/epic5-5-001-a5/original-directory.json",
+              "sha256": "2b37c0d0b30fd867c6d183c7387b05dd39ea096ac7c9e29a8e3ab65f6cc351fd"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T08:44:14.080403+00:00",
+          "scope": "Reuse the passing pinned Original observation, supply Bun on PATH for canonical verification, and test the Rust candidate through public JSONL.",
+          "ended_at": "2026-12-12T08:50:01.863016+00:00",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "outcome": "Canonical check passed (35/35). The two ASCII directory pages matched Original in the public Rust JSONL and model requests. The mixed-case/Unicode directory returned a different order. No production code was changed. Raw witness and sanitized outcome retained.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-directory-list/attempt-06.json",
+              "sha256": "403d8cd1a1fac66ce97f78177121cc6cdb8df21421d249d51f3b444f07139c21"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T08:51:26.722080+00:00",
+          "scope": "Correct the observed DIR04 ordering with Unicode collation of directory entry names. Preserve DIR01–03 and verify before independent review.",
+          "ended_at": "2026-12-12T09:04:18.122347+00:00",
+          "reason": "review_required_changes",
+          "check_result": "FAIL",
+          "outcome": "The corrected Rust candidate passed all three directory scenarios, formatting, release build, and the 35 canonical tasks. Independent review requested two explicit public test assertions; no production defect was found. The same cycle’s workspace runner later reported 19 socket bind denials in the default sandbox; the release binary was unaffected.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-directory-list/attempt-07.json",
+              "sha256": "e8eff8ed60139c821fe31630205f8232cdea6177e92edef78a5c94811f49cccf"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "status": "accepted",
+          "started_at": "2026-12-12T09:04:18.122347+00:00",
+          "scope": "Assert explicit false on the tool event and success/normal exit for public close, rerun public validation and review affected requirements.",
+          "ended_at": "2026-12-12T09:08:12.544137+00:00",
+          "check_result": "PASS",
+          "outcome": "All three registered directory-read cases matched the pinned Original public results in the Linux ARM64 C.UTF-8 profile. Public close and exit zero verified. Release build, 57 Rust tests, clippy, fmt, canonical 35/35, and independent review CLEAR.",
+          "commit": "104b96996da9c0e5a73c2b0bb17f1e0212f8e665",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-directory-list/attempt-08.json",
+              "sha256": "a39113b37766eca1a4a9dca176601b6690f2348b3f5967d6eb9e84493797dadf"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-08T09:05:37.036084+00:00"
+  "updated_at": "2026-12-12T09:08:12.544137+00:00"
 }

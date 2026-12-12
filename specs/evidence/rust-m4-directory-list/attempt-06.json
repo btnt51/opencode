@@ -1,0 +1,135 @@
+{
+  "story": "5-001",
+  "legacy": "M4.01.r01",
+  "attempt": 6,
+  "accepted": false,
+  "platform": "Linux ARM64",
+  "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "rust_source": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+  "rust_binary_sha256": "c2c1e1a9335c7c087216c1c1dfff45df48ef6b3ea554486ccb4878847b9aca6b",
+  "raw_sha256": {
+    "original": "2b37c0d0b30fd867c6d183c7387b05dd39ea096ac7c9e29a8e3ab65f6cc351fd",
+    "native": "97da289f9ccb790e578c576f09390fdd03577fd7f274c25c1ae3e95383c0097d"
+  },
+  "canonical": {
+    "exit": 0,
+    "successful_typecheck_tasks": 35
+  },
+  "native_unittest": {
+    "exit": 1,
+    "seconds": 26.933,
+    "failures": 1
+  },
+  "original_cleanup": {
+    "agent_exit": 143,
+    "method": "owned process group SIGTERM",
+    "elapsed_ms": 470,
+    "provider_closed": true
+  },
+  "original_fixture_unchanged": true,
+  "native_fixture_unchanged": true,
+  "native_provider_closed": true,
+  "cases": [
+    {
+      "id": "DIR01A",
+      "arguments": {
+        "path": "cases/dir",
+        "offset": 2,
+        "limit": 2
+      },
+      "original_entries": [
+        "a.txt",
+        "b.txt"
+      ],
+      "rust_entries": [
+        "a.txt",
+        "b.txt"
+      ],
+      "model_content_equal": true,
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "rust_execution": "execution.completed",
+      "rust_cleanup": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 370,
+        "forced": false,
+        "reader_stopped": true
+      }
+    },
+    {
+      "id": "DIR01B",
+      "arguments": {
+        "path": "cases/dir",
+        "offset": 4,
+        "limit": 2
+      },
+      "original_entries": [
+        "link"
+      ],
+      "rust_entries": [
+        "link"
+      ],
+      "model_content_equal": true,
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "rust_execution": "execution.completed",
+      "rust_cleanup": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 324,
+        "forced": false,
+        "reader_stopped": true
+      }
+    },
+    {
+      "id": "DIR04",
+      "arguments": {
+        "path": "cases/mixed"
+      },
+      "original_entries": [
+        "d/",
+        ".hidden",
+        "a.txt",
+        "A.txt",
+        "ä.txt",
+        "z.txt"
+      ],
+      "rust_entries": [
+        "d/",
+        ".hidden",
+        "A.txt",
+        "a.txt",
+        "z.txt",
+        "ä.txt"
+      ],
+      "model_content_equal": false,
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "rust_execution": "execution.completed",
+      "rust_cleanup": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 415,
+        "forced": false,
+        "reader_stopped": true
+      }
+    }
+  ]
+}

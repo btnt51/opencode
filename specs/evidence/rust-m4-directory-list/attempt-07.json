@@ -1,0 +1,157 @@
+{
+  "story": "5-001",
+  "legacy": "M4.01.r01",
+  "attempt": 7,
+  "accepted": false,
+  "platform": "Linux ARM64",
+  "locale": "C.UTF-8",
+  "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "rust_parent": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+  "rust_inputs_sha256": {
+    "rust/cli/src/agent/read.rs": "3ba10fd21c5a7c67a39e35a0fe30545e61af8aeb602d1f71a8eb0b8404fea8bd",
+    "rust/cli/Cargo.toml": "e9e201e1485488323c0cc5d8d09e892368321e4b156b3813f989996b43879ccc",
+    "rust/Cargo.lock": "9dcdf6ad7013d55f76d99996d1e33c88ead0b9fe0ef3e3b30b716cf6fded902b",
+    "rust/e2e/tests/epic5-directory/original_directory_observer.py": "c429e3da1d2a54e3eb55fc61518c408bcbcffc5186bc6765dab1b1632a68a807",
+    "rust/e2e/tests/epic5-directory/test_native_directory_read.py": "4447b8eac003be1e3ddab030b326a1c6bf4a28a25254577c3d51cfd7df59b4d6"
+  },
+  "rust_binary_sha256": "8d303d83d000b9b23214ec5cd0285651ea372168508429fc0cdb97839bc89c00",
+  "host_sha256": "bcc6352104b2afb0fcefa0a3175a76e6fd4466a6ff609df5540c3c7dad217a7c",
+  "raw_sha256": {
+    "original": "2b37c0d0b30fd867c6d183c7387b05dd39ea096ac7c9e29a8e3ab65f6cc351fd",
+    "native": "f29a6e3ba96c124acc1aa80aa0b471fe5c962e613c5a7a7832186947628d4322"
+  },
+  "checks": {
+    "rust_fmt": {
+      "exit": 0
+    },
+    "rust_release_build_offline_locked": {
+      "exit": 0
+    },
+    "canonical": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35,
+      "log_sha256": "fb2be7a7b31eab0337db3deaa12b1a9a1483862bb5c0f4b9094c381ec11fb09c"
+    },
+    "public_unittest": {
+      "exit": 0,
+      "seconds": 28.565,
+      "cases_passed": 3
+    },
+    "rust_workspace_default_sandbox": {
+      "exit": 101,
+      "loopback_bind_denials": 19,
+      "log_sha256": "2b7df100c88a071d88a511787db254e7451e4e8881ad3066ea6243e556a9717d"
+    }
+  },
+  "original_cleanup": {
+    "agent_exit": 143,
+    "method": "owned process group SIGTERM",
+    "elapsed_ms": 470,
+    "provider_closed": true
+  },
+  "original_fixture_unchanged": true,
+  "native_fixture_unchanged": true,
+  "native_provider_closed": true,
+  "cases": [
+    {
+      "id": "DIR01A",
+      "arguments": {
+        "path": "cases/dir",
+        "offset": 2,
+        "limit": 2
+      },
+      "entries": [
+        "a.txt",
+        "b.txt"
+      ],
+      "model_content_equal": true,
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "rust_execution": "execution.completed",
+      "rust_cleanup": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 367,
+        "forced": false,
+        "reader_stopped": true
+      }
+    },
+    {
+      "id": "DIR01B",
+      "arguments": {
+        "path": "cases/dir",
+        "offset": 4,
+        "limit": 2
+      },
+      "entries": [
+        "link"
+      ],
+      "model_content_equal": true,
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "rust_execution": "execution.completed",
+      "rust_cleanup": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 315,
+        "forced": false,
+        "reader_stopped": true
+      }
+    },
+    {
+      "id": "DIR04",
+      "arguments": {
+        "path": "cases/mixed"
+      },
+      "entries": [
+        "d/",
+        ".hidden",
+        "a.txt",
+        "A.txt",
+        "ä.txt",
+        "z.txt"
+      ],
+      "model_content_equal": true,
+      "original_provider_requests": 2,
+      "rust_provider_requests": 2,
+      "rust_execution": "execution.completed",
+      "rust_cleanup": {
+        "close_reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "reaped": true,
+        "elapsed_ms": 366,
+        "forced": false,
+        "reader_stopped": true
+      }
+    }
+  ],
+  "review": {
+    "verdict": "CHANGES_REQUIRED",
+    "production_findings": 0,
+    "test_findings": [
+      {
+        "requirement": "DIR03",
+        "expected": "Public close reply is successful and process exits normally; record cleanup before assertions."
+      },
+      {
+        "requirement": "DIR02",
+        "expected": "Public tool.completed explicitly reports boolean isError false."
+      }
+    ]
+  }
+}
