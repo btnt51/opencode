@@ -1,0 +1,85 @@
+{
+  "story": "5-009",
+  "legacy": "M4.05.r05",
+  "attempt": 6,
+  "accepted": false,
+  "original": {
+    "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "version": "2.3.2",
+    "fixture_unchanged": true,
+    "original_reaped": true,
+    "profile_removed": true,
+    "same_managed_service": true,
+    "cases": [
+      {
+        "case": "exit7",
+        "command_sha256": "1d454c26dbdfed3837d8565d251157766aba54b94b5a1e93d0c3d3e5c5d90f08",
+        "output": "BEFORE\nERR7\n",
+        "exit": 7,
+        "exit_present": true,
+        "signal": null,
+        "signal_present": false,
+        "status": "exited",
+        "complete": true,
+        "delete_http": 204,
+        "after_delete_http": 404
+      },
+      {
+        "case": "after-exit7",
+        "command_sha256": "3e934dd70ef005bdb08dd9a8826d296d10503d5ab667a79c9902fee5261950af",
+        "output": "SURVIVED\n",
+        "exit": 0,
+        "exit_present": true,
+        "signal": null,
+        "signal_present": false,
+        "status": "exited",
+        "complete": true,
+        "delete_http": 204,
+        "after_delete_http": 404
+      },
+      {
+        "case": "crash",
+        "command_sha256": "b45d70ffa6672f049872561a10339ac7b0895f09e8b7b881cd9a05f5a3c3ee0e",
+        "output": "",
+        "exit": null,
+        "exit_present": false,
+        "signal": "SIGSEGV",
+        "signal_present": true,
+        "status": "exited",
+        "complete": true,
+        "delete_http": 204,
+        "after_delete_http": 404
+      },
+      {
+        "case": "after-crash",
+        "command_sha256": "3e934dd70ef005bdb08dd9a8826d296d10503d5ab667a79c9902fee5261950af",
+        "output": "SURVIVED\n",
+        "exit": 0,
+        "exit_present": true,
+        "signal": null,
+        "signal_present": false,
+        "status": "exited",
+        "complete": true,
+        "delete_http": 204,
+        "after_delete_http": 404
+      }
+    ]
+  },
+  "original_raw_sha256": "a3ab49b5887db704f123025242bfa49a2d80278812177885056847fd0f00bdd2",
+  "native_raw_sha256": "d26df3e8f045b74704f8c2426c1a9d197349b26cc86beb1d4de9ed669d5adbb5",
+  "checks": {
+    "native_corpus": {
+      "exit": 0,
+      "seconds": 26.017
+    },
+    "canonical": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35
+    }
+  },
+  "review": {
+    "verdict": "CHANGES_REQUIRED",
+    "finding": "The existing public test can use a prior provider request with the same call ID and checks only history ID, so current result correlation is insufficient."
+  }
+}

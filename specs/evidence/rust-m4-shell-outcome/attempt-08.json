@@ -1,0 +1,193 @@
+{
+  "story": "5-009",
+  "legacy": "M4.05.r05",
+  "attempt": 8,
+  "accepted": true,
+  "original": {
+    "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "version": "2.3.2",
+    "fixture_unchanged": true,
+    "original_reaped": true,
+    "profile_removed": true,
+    "same_managed_service": true,
+    "cases": [
+      {
+        "case": "exit7",
+        "command_sha256": "1d454c26dbdfed3837d8565d251157766aba54b94b5a1e93d0c3d3e5c5d90f08",
+        "output": "BEFORE\nERR7\n",
+        "exit": 7,
+        "exit_present": true,
+        "signal": null,
+        "signal_present": false,
+        "status": "exited",
+        "complete": true,
+        "delete_http": 204,
+        "after_delete_http": 404
+      },
+      {
+        "case": "after-exit7",
+        "command_sha256": "3e934dd70ef005bdb08dd9a8826d296d10503d5ab667a79c9902fee5261950af",
+        "output": "SURVIVED\n",
+        "exit": 0,
+        "exit_present": true,
+        "signal": null,
+        "signal_present": false,
+        "status": "exited",
+        "complete": true,
+        "delete_http": 204,
+        "after_delete_http": 404
+      },
+      {
+        "case": "crash",
+        "command_sha256": "b45d70ffa6672f049872561a10339ac7b0895f09e8b7b881cd9a05f5a3c3ee0e",
+        "output": "",
+        "exit": null,
+        "exit_present": false,
+        "signal": "SIGSEGV",
+        "signal_present": true,
+        "status": "exited",
+        "complete": true,
+        "delete_http": 204,
+        "after_delete_http": 404
+      },
+      {
+        "case": "after-crash",
+        "command_sha256": "3e934dd70ef005bdb08dd9a8826d296d10503d5ab667a79c9902fee5261950af",
+        "output": "SURVIVED\n",
+        "exit": 0,
+        "exit_present": true,
+        "signal": null,
+        "signal_present": false,
+        "status": "exited",
+        "complete": true,
+        "delete_http": 204,
+        "after_delete_http": 404
+      }
+    ]
+  },
+  "original_raw_sha256": "a3ab49b5887db704f123025242bfa49a2d80278812177885056847fd0f00bdd2",
+  "native_raw_sha256": "79b437fd1293771ea0ba0eb34fe0652b337fdc59a0c30fca86869f039f85a738",
+  "native_audit": {
+    "matched": {
+      "exit7": {
+        "command_sha256": "1d454c26dbdfed3837d8565d251157766aba54b94b5a1e93d0c3d3e5c5d90f08",
+        "result": {
+          "stdout": "BEFORE\n",
+          "stderr": "ERR7\n",
+          "exit": 7,
+          "signal": null,
+          "timedOut": false,
+          "cancelled": false,
+          "truncated": false
+        },
+        "call_id": "shell-call",
+        "next_input_item": "exit7-next",
+        "next_assistant": "NEXT_DONE",
+        "current_content": "{\"stdout\":\"BEFORE\\n\",\"stderr\":\"ERR7\\n\",\"exit\":7,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}"
+      },
+      "crash": {
+        "command_sha256": "b45d70ffa6672f049872561a10339ac7b0895f09e8b7b881cd9a05f5a3c3ee0e",
+        "result": {
+          "stdout": "",
+          "stderr": "",
+          "exit": null,
+          "signal": 11,
+          "timedOut": false,
+          "cancelled": false,
+          "truncated": false
+        },
+        "call_id": "shell-call",
+        "next_input_item": "crash-next",
+        "next_assistant": "NEXT_DONE",
+        "current_content": "{\"stdout\":\"\",\"stderr\":\"\",\"exit\":null,\"signal\":11,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}"
+      }
+    },
+    "close": [
+      {
+        "role": "none",
+        "attempted": true,
+        "request_sent": true,
+        "reply": {
+          "id": 7,
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "method": "public-close",
+        "reader_threads": {
+          "stdout_dispatcher": {
+            "alive_after_initial_join": false
+          },
+          "stderr_reader": {
+            "alive_after_initial_join": false
+          }
+        },
+        "handles": {
+          "stdin": {
+            "closed": true
+          },
+          "stdout": {
+            "closed": true
+          },
+          "stderr": {
+            "closed": true
+          }
+        },
+        "elapsed_seconds": 0.4712532009871211
+      },
+      {
+        "role": "shell",
+        "attempted": true,
+        "request_sent": true,
+        "reply": {
+          "id": 37,
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "method": "public-close",
+        "reader_threads": {
+          "stdout_dispatcher": {
+            "alive_after_initial_join": false
+          },
+          "stderr_reader": {
+            "alive_after_initial_join": false
+          }
+        },
+        "handles": {
+          "stdin": {
+            "closed": true
+          },
+          "stdout": {
+            "closed": true
+          },
+          "stderr": {
+            "closed": true
+          }
+        },
+        "elapsed_seconds": 0.3851315919891931
+      }
+    ]
+  },
+  "checks": {
+    "native_corpus": {
+      "exit": 0,
+      "seconds": 27.397
+    },
+    "canonical_a7_same_product": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35
+    },
+    "staged_diff_check": {
+      "exit": 0
+    },
+    "final_provider_capture": {
+      "exact_current_result_and_call_id": true
+    }
+  },
+  "review": {
+    "verdict": "CLEAR"
+  },
+  "test_commit": "c8614096c1c5bc034bfdf5fd496530a16ea5a09c"
+}

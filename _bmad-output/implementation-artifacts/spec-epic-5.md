@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: '8b910cffcd851dd57ffe111e2abd469006a5e91e'
+product_revision: 'c8614096c1c5bc034bfdf5fd496530a16ea5a09c'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -73,3 +73,4 @@ deferred: []
 - `5-006` (`M4.05.r02`) принят, попытка **7/14**. Original и Rust исполнили один и тот же скрипт. Значения родителя сохранились, переопределение и удаление переменных видны только в дочернем процессе. Проверены вывод, фикстура и очистка. [Акт](../../specs/evidence/rust-m4-shell-env/attempt-07.json).
 - **5-007 принята на попытке 7/14.** Original и Rust подтвердили EOF для пустого stdin и точную передачу двух строк через pipe. Проверены события, история, следующий ответ модели, сохранность fixture и штатное закрытие. Регрессия 5-006 прошла, каноническая проверка 35/35, ревью CLEAR. [Акт](../../specs/evidence/rust-m4-shell-stdin/attempt-07.json).
 - **5-008 принята на попытке 6/14.** Rust сохранил оба потока раздельно в событиях и результате. Те же две строки с LF получены в объединённом выводе Original. Проверены история, следующий ответ модели, сохранность fixture и штатное закрытие. Регрессии 5-006 и 5-007 прошли, каноническая проверка 35/35, ревью CLEAR. [Акт](../../specs/evidence/rust-m4-shell-streams/attempt-06.json).
+- **5-009 принята на попытке 8/14.** Проверены exit 7 и SIGSEGV. Original 2.3.2 вернул сигнал строкой без поля exit, Rust вернул числовой signal 11 и exit null. После каждого случая Rust ответил на новый prompt в той же Session, а Original выполнил контрольную команду в том же Shell API. Итоговый акт сохраняет корреляцию, история и завершение процессов проверены. [Акт](../../specs/evidence/rust-m4-shell-outcome/attempt-08.json).
