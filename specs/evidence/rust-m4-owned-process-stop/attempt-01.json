@@ -1,0 +1,102 @@
+{
+  "story": "5-033",
+  "legacy": "M4.06.r04",
+  "attempt": 1,
+  "accepted": true,
+  "product_commit": "88c0c1c713c1b7e8e5294895c6b396cdce9c988b",
+  "original_reference": {
+    "observations": "specs/evidence/rust-m4-shell-cancel/attempt-07.json",
+    "sha256": "2e4b448ad6d11c2b4aa1c6c8740682b9b784960b3db67be174c837538dd4e1e9",
+    "source_sha256": "8ee8d9242371ad2bbbd6ca59a2a53e39f562d6100004772920c5e36c095e14e0",
+    "case": "managed active DELETE",
+    "running": true,
+    "owned_descendant_witness": true,
+    "delete_http": 204,
+    "post_delete_get_http": 404,
+    "observed_original_processes_running_after_delete": [],
+    "no_late_marker": true,
+    "new_runtime": "Reused exact accepted active command, bounded timeout, descendant and cleanup."
+  },
+  "native": {
+    "binary_sha256": "54e84693a4e652f87221220b4a215ced7e667d0d03cf1491dc36bd827fe8eeb5",
+    "public_result": null,
+    "ready": "READY\n",
+    "leader_before": {
+      "pid": 33,
+      "state": "R",
+      "parentPid": 14,
+      "processGroup": 33,
+      "startTick": 18255870
+    },
+    "descendants_before": [
+      {
+        "pid": 35,
+        "state": "S",
+        "parentPid": 33,
+        "processGroup": 33,
+        "startTick": 18255871
+      },
+      {
+        "pid": 36,
+        "state": "S",
+        "parentPid": 35,
+        "processGroup": 33,
+        "startTick": 18255871
+      }
+    ],
+    "same_generations_after": {
+      "leaderReaped": true,
+      "leaderCurrent": null,
+      "descendants": [
+        {
+          "identity": {
+            "pid": 35,
+            "state": "S",
+            "parentPid": 33,
+            "processGroup": 33,
+            "startTick": 18255871
+          },
+          "current": null,
+          "stopped": true
+        },
+        {
+          "identity": {
+            "pid": 36,
+            "state": "S",
+            "parentPid": 35,
+            "processGroup": 33,
+            "startTick": 18255871
+          },
+          "current": null,
+          "stopped": true
+        }
+      ]
+    },
+    "post_stop_get": "NOT_FOUND",
+    "post_stop_output": "NOT_FOUND",
+    "marker_absent_through_three_seconds": true,
+    "project_unchanged": true,
+    "fixtures_removed": true,
+    "private_net_pid_namespaces": true,
+    "raw_capture_sha256": "0eaec2b502467488d9d0ebf735af55a583041a0f645ddb7999492084f8739e1a"
+  },
+  "verification": {
+    "spawn_regression": "passed",
+    "status_regression": "passed",
+    "output_regression": "passed",
+    "trusted_shell_regression": "passed",
+    "rust_tests": {
+      "passed": 57,
+      "failed": 0,
+      "ignored_preexisting": 10,
+      "log_sha256": "f69f11efbbe61fe88ba2e703634e6c581475982820b8c57e075517c044436f89"
+    },
+    "release_build": "passed",
+    "rustfmt": "passed",
+    "clippy": "passed",
+    "pylint_focused": "passed",
+    "canonical_bun_check": "35 / 35 on the identical packages tree",
+    "independent_review": "CLEAR"
+  },
+  "scope": "Linux ARM64 explicit trusted logical Agent JSONL. Stop only one registered handle and its owned group. Repeat and unknown stop qualification remains 5-034."
+}
