@@ -11,6 +11,7 @@ pub(super) struct SearchResult {
     pub output: Value,
     pub content: String,
     pub is_error: bool,
+    pub error_type: &'static str,
     pub metadata: Value,
 }
 pub(super) fn tools() -> Vec<Value> {
@@ -66,6 +67,23 @@ pub(super) async fn execute(
     let input = requested.unwrap_or(".");
     let root = normalize(&Path::new(directory).join(input));
     if gate.config.permission.is_some() && !internal_target(&root, Path::new(directory)) {
+        if name == "glob"
+            && !super::permission::available_resource(
+                &gate.config,
+                &gate.db.lock().unwrap(),
+                &gate.session,
+                "external_directory",
+                &root.join("*").to_string_lossy().replace('\\', "/"),
+            )?
+        {
+            return Ok(SearchResult {
+                error_type: "permission.rejected",
+                ..error(
+                    "PERMISSION_DENIED",
+                    "Permission denied: external_directory".into(),
+                )
+            });
+        }
         return Ok(error(
             "EXTERNAL_DIRECTORY_UNSUPPORTED",
             "External-directory search is not supported by this permission profile".into(),
@@ -286,6 +304,7 @@ pub(super) async fn execute(
         output: json!(rows),
         content,
         is_error: false,
+        error_type: "tool.execution",
         metadata,
     })
 }
@@ -480,6 +499,7 @@ fn error(code: &str, message: String) -> SearchResult {
         output: json!({"type":"error","code":code,"message":message}),
         content: message,
         is_error: true,
+        error_type: "tool.execution",
         metadata: Value::Null,
     }
 }

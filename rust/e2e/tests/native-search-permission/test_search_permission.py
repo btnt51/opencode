@@ -30,7 +30,7 @@ ASK = [{"action": "*", "resource": "*", "effect": "ask"}]
 ALLOW = [{"action": "*", "resource": "*", "effect": "allow"}]
 
 class Provider:
-    CALL_ITEMS = {"c01":"i01","c02":"i02","c03":"i03","c04":"i04","c051":"f05aitem","c052":"f05bitem","c061":"i061","c062":"i062","c063":"i063","c071":"i071","c072":"i072","c073":"i073","c074":"i074","c075":"i075","c081":"i081","c082":"i082","c090":"i090","c091":"i091","c092":"i092","c093":"i093","c101":"i101","c102":"i102","c111":"i111","c120":"i120","c121":"i121"}
+    CALL_ITEMS = {"c01":"i01","c02":"i02","c03":"i03","c04":"i04","c051":"f05aitem","c052":"f05bitem","c061":"i061","c062":"i062","c063":"i063","c071":"i071","c072":"i072","c073":"i073","c074":"i074","c075":"i075","c081":"i081","c082":"i082","c090":"i090","c091":"i091","c092":"i092","c093":"i093","c101":"i101","c102":"i102","c111":"i111","c120":"i120","c121":"i121","c130":"i130"}
     def __init__(self, steps):
         self.routes={}
         current_item=None
@@ -144,6 +144,7 @@ class SearchPermission(unittest.TestCase):
                 {"name":"glob","arguments":{"pattern":"*","path":str(cls.project.parent/"external")}},
                 {"name":"grep","arguments":{"pattern":"OUTSIDE_SENTINEL","path":"outside-link/outside.txt","literal":True}},
             ]},
+            {"flow": 13, "calls": [{"name":"glob","arguments":{"pattern":"*","path":str(cls.project.parent/"external")}}]},
         ]
         cls.manifest["provider_sequences"] = {
             "flow1":[{"tool":G,"id":"c01"},{"text":"SEARCH_DONE"}],
@@ -159,6 +160,7 @@ class SearchPermission(unittest.TestCase):
             "flow10":[{"tool":G,"id":"c101"},{"tool":R,"id":"c102"},{"text":"SEARCH_DONE"}],
             "flow11_waiting":[{"tool":R,"id":"c111"},{"text":"SEARCH_DONE"}], "flow11_fresh":[{"text":"NEXT_DONE","itemID":"i112"}],
             "flow12":[{"tool":{"name":"glob","arguments":{"pattern":"*","path":str(cls.project.parent/"external")}},"id":"c120"},{"tool":{"name":"grep","arguments":{"pattern":"OUTSIDE_SENTINEL","path":"outside-link/outside.txt","literal":True}},"id":"c121"}],
+            "flow13":[{"tool":{"name":"glob","arguments":{"pattern":"*","path":str(cls.project.parent/"external")}},"id":"c130"},{"text":"SEARCH_DONE"},{"text":"NEXT_DONE","itemID":"i131"}],
         }
         cls.manifest["rules"] = {
             "ask": ASK, "allow": ALLOW,
@@ -167,6 +169,7 @@ class SearchPermission(unittest.TestCase):
             "flow4_session": [{"action":"glob","resource":"*","effect":"allow"}],
             "flow5_sessions": [[{"action":"glob","resource":"cases/a.txt","effect":"deny"}],[{"action":"grep","resource":"needle","effect":"deny"}]],
             "flow7_session": [{"action":"glob","resource":"a.txt","effect":"deny"}],
+            "flow13": [{"action":"glob","resource":"*","effect":"allow"},{"action":"external_directory","resource":str(cls.project.parent/"external")+"/*","effect":"deny"}],
         }
         cls.manifest["decisions"] = [
             {"flow":6,"sequence":["once","once","once"]},
@@ -178,7 +181,7 @@ class SearchPermission(unittest.TestCase):
             "glob": {"output": G_OUT, "metadata": {"count":1,"truncated":False}},
             "grep": {"output": R_OUT, "metadata": {"matches":1,"truncated":False}, "content": R_CONTENT},
             "errors": {"not_found": {"code":"NOT_FOUND","message":"Search path does not exist: missing"}, "not_directory": {"code":"NOT_DIRECTORY","message":"Search path is not a directory: cases/a.txt"}, "invalid_pattern": {"code":"INVALID_PATTERN","message_prefix":"Invalid regex pattern:"}, "invalid_arguments": {"code":"INVALID_ARGUMENTS","message":"Invalid search arguments"}, "permission_denied": {"code":"PERMISSION_DENIED","native_messages":{"glob":"Unable to find files matching cases/a.txt","grep":"Unable to grep for needle"},"model_messages":{"glob":"Permission denied: glob","grep":"Permission denied: grep"}}, "permission_corrected": {"code":"PERMISSION_CORRECTED","native_message":"Unable to grep for needle","model_message":"Unable to grep for needle"}, "tool_unavailable": {"code":"TOOL_UNAVAILABLE","message":"No tool named \"glob\" is currently available. Please use a tool from the available tool list."}, "external": {"code":"EXTERNAL_DIRECTORY_UNSUPPORTED","message":"External-directory search is not supported by this permission profile"}},
-            "tool_calls":25, "internal_comparisons":23, "native_only_guards":2,
+            "tool_calls":26, "internal_comparisons":24, "native_only_guards":2,
         }
         cls.manifest["fixtures"]["before"] = cls.fixture_snapshot()
         cls.save()
@@ -626,6 +629,59 @@ class SearchPermission(unittest.TestCase):
             provider_rows=[message for message in p.bodies[1].get("messages",[]) if message.get("role")=="tool" and message.get("tool_call_id")=="c12"+str(i)]
             self.assertEqual(len(provider_rows),1); self.assertEqual(provider_rows[0].get("content"),row[0].get("content"))
             self.assertEqual(a.send("permission.saved.list",_deadline=time.monotonic()+2,projectID=name)["result"],[])
+    def test_13_external_directory_glob_denied(self):
+        name="f13"; external=(self.project.parent/"external").resolve(); call={"name":"glob","arguments":{"pattern":"*","path":str(external)}}
+        config=self.artifacts/(name+".permission.json"); config.write_text(json.dumps({"projectID":name,"agentRules":[{"action":"glob","resource":"*","effect":"allow"},{"action":"external_directory","resource":str(external)+"/*","effect":"deny"}]}))
+        provider=self.create_provider([{"tool":call,"id":"c130"},{"text":"SEARCH_DONE"},{"text":"NEXT_DONE","itemID":"i131"}]); db=self.fresh_database(self.artifacts/(name+".sqlite")); agent=Agent(self.command(db,provider,config),self.artifacts,name); self.register(agent,provider,db); agent.start(); sid="s_"+name; self.assertTrue(self.create_session(agent,sid)["ok"])
+        start=len(agent.events); admission=agent.send("session.prompt",_deadline=time.monotonic()+15,sessionID=sid,itemID="i130",text="external denial marker i130",resume=True); deadline=time.monotonic()+15
+        self.assertTrue(admission["ok"],admission); self.wait_provider(provider,1,deadline); self.assert_newest_user(provider,"external denial marker i130")
+        rows={"result":[]}
+        while time.monotonic()<deadline:
+            rows=self.permissions(agent,sid,min(deadline,time.monotonic()+2)); self.assertTrue(rows["ok"],rows)
+            if rows["result"]: break
+            history=self.history(agent,sid,deadline); self.assertTrue(history["ok"],history)
+            last=history["result"].get("lastExecution",{})
+            if last.get("itemID")=="i130" and last.get("status") in ("completed","failed","interrupted"): break
+            time.sleep(.03)
+        event_rows=[entry["frame"] for entry in agent.events[start:] if entry["frame"].get("event")=="tool.completed" and entry["frame"].get("callID")=="c130"]
+        history=self.history(agent,sid,deadline); provider_window=list(provider.bodies)
+        advertised=[tool.get("function",{}).get("name") for tool in provider_window[0].get("tools",[])]
+        permission_asks=[entry["frame"] for entry in agent.events[start:] if entry["frame"].get("event")=="permission.asked" and entry["frame"].get("sessionID")==sid]
+        observation={"flow":13,"call":call,"permissions":rows["result"],"events":list(agent.events[start:]),"permission_asks":permission_asks,"completion":event_rows,"history":history,"advertised_tools":advertised,"provider_bodies":provider_window,"provider_responses":list(provider.responses),"provider_response_items":list(provider.response_items)}
+        self.manifest["actual"].append(observation); self.manifest["provider_windows"].append(provider_window); self.save()
+        self.assertIn("glob",advertised); self.assertFalse(rows["result"]); self.assertFalse(permission_asks); self.assertTrue(history["ok"],history); self.assertEqual(len(event_rows),1)
+        expected_output={"type":"error","code":"PERMISSION_DENIED","message":"Permission denied: external_directory"}
+        event=event_rows[0]; self.assertEqual(event.get("output"),expected_output); self.assertTrue(event.get("isError")); self.assertEqual(event.get("callID"),"c130"); self.assertEqual(event.get("sessionID"),sid); self.assertEqual(event.get("itemID"),"i130")
+        content=json.dumps({"error":{"type":"permission.rejected","message":"Permission denied: external_directory"},"content":[]},separators=(",",":"))
+        final=self.wait_item(agent,sid,"i130",deadline); self.assertEqual(final.get("lastExecution",{}).get("status"),"completed")
+        tool_rows=[message for message in final["messages"] if message.get("role")=="tool" and message.get("tool_call_id")=="c130"]
+        self.assertEqual(len(tool_rows),1); row=tool_rows[0]; self.assertEqual(row.get("content"),content); self.assertEqual(row.get("output"),expected_output); self.assertTrue(row.get("isError"))
+        for field in ("content","output","metadata","isError"): self.assertEqual(event.get(field),row.get(field))
+        self.assertEqual(len(provider.bodies),2); self.assertEqual(provider.response_items,["i130","i130"]); self.assertEqual(provider.responses[1].get("text"),"SEARCH_DONE")
+        model_tool_rows=[message for message in provider.bodies[1].get("messages",[]) if message.get("role")=="tool" and message.get("tool_call_id")=="c130"]
+        self.assertEqual(len(model_tool_rows),1); self.assertEqual(model_tool_rows[0].get("content"),content)
+        for body in provider.bodies:
+            self.assertNotIn("outside.txt",json.dumps(body)); self.assertNotIn("OUTSIDE_SENTINEL",json.dumps(body))
+        fresh=agent.send("session.prompt",_deadline=time.monotonic()+15,sessionID=sid,itemID="i131",text="fresh marker i131",resume=True); self.manifest["actual"].append({"flow":13,"fresh_admission":fresh}); self.save(); self.assertTrue(fresh["ok"],fresh)
+        fresh_deadline=time.monotonic()+15; self.wait_provider_item(provider,"i131",2,fresh_deadline); fresh_history=self.wait_item(agent,sid,"i131",fresh_deadline)
+        self.manifest["actual"].append({"flow":13,"fresh_response":provider.responses[-1],"fresh_item":provider.response_items[-1],"fresh_history":fresh_history,"provider_bodies":list(provider.bodies)}); self.save()
+        self.assertEqual(provider.responses[-1].get("text"),"NEXT_DONE"); self.assertEqual(provider.response_items[-1],"i131"); self.assert_newest_user(provider,"fresh marker i131",-1)
+        self.assertEqual(fresh_history.get("lastExecution",{}).get("status"),"completed")
+        self.assertEqual(len(provider.bodies),3); self.assertEqual(provider.response_items,["i130","i130","i131"])
+        messages=fresh_history["messages"]
+        user_i130=[i for i,message in enumerate(messages) if message.get("role")=="user" and "external denial marker i130" in json.dumps(message.get("content"))]
+        user_i131=[i for i,message in enumerate(messages) if message.get("role")=="user" and "fresh marker i131" in json.dumps(message.get("content"))]
+        self.assertEqual(len(user_i130),1); self.assertEqual(len(user_i131),1); self.assertLess(user_i130[0],user_i131[0])
+        assistant_i130=[i for i in range(user_i130[0]+1,user_i131[0]) if messages[i].get("role")=="assistant" and "SEARCH_DONE" in json.dumps(messages[i].get("content"))]
+        assistant_i131=[i for i in range(user_i131[0]+1,len(messages)) if messages[i].get("role")=="assistant" and "NEXT_DONE" in json.dumps(messages[i].get("content"))]
+        tool_i130=[i for i,message in enumerate(messages) if message.get("role")=="tool" and message.get("tool_call_id")=="c130"]
+        self.assertEqual(len(tool_i130),1); self.assertEqual(len(assistant_i130),1); self.assertEqual(len(assistant_i131),1)
+        self.assertLess(tool_i130[0],assistant_i130[0]); self.assertLess(user_i131[0],assistant_i131[0])
+        for body in provider.bodies:
+            self.assertNotIn("outside.txt",json.dumps(body)); self.assertNotIn("OUTSIDE_SENTINEL",json.dumps(body))
+        self.assertEqual(self.fixture_snapshot(),self.manifest["fixtures"]["before"])
+        self.assertEqual(agent.send("permission.saved.list",_deadline=time.monotonic()+2,projectID=name)["result"],[])
+        closed=self.attempt_agent_close(agent); self.assert_close(closed); self.assertIsNone(closed.get("reply",{}).get("result"))
     def assert_close(self,result):
         self.assertTrue(result.get("reply",{}).get("ok"),result); self.assertEqual(result.get("exit"),0,result); self.assertLessEqual(result.get("elapsed",99),10,result); self.assertIsNone(result.get("fallback"),result); self.assertEqual(result.get("errors"),[],result)
         for key in ("reaped","readerStopped","stdinClosed","stdoutClosed"): self.assertTrue(result.get(key),result)

@@ -776,7 +776,7 @@ impl Native<'_> {
                     }
                 };
                 let content = if result.is_error {
-                    self.model_error("tool.execution", result.content)
+                    self.model_error(result.error_type, result.content)
                 } else {
                     result.content
                 };
