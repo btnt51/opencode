@@ -10,6 +10,16 @@ pub(super) fn command(
     request: &Value,
     active: bool,
 ) -> Result<Value> {
+    command_files(db, session, op, request, active, None)
+}
+fn command_files(
+    db: &mut Connection,
+    session: &str,
+    op: &str,
+    request: &Value,
+    active: bool,
+    files: Option<&Value>,
+) -> Result<Value> {
     let messages = raw_messages(db, session)?;
     if op != "session.fork" && active {
         return Err("BUSY");
@@ -49,6 +59,7 @@ pub(super) fn command(
     }
     let tx = db.transaction().map_err(|_| "STORAGE_FAILED")?;
     tx.execute_batch("CREATE TABLE IF NOT EXISTS session_revert_boundaries(session TEXT PRIMARY KEY, boundary INTEGER NOT NULL, message TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")?;
+    tx.execute_batch("CREATE TABLE IF NOT EXISTS session_revert_files(session TEXT PRIMARY KEY, data TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")?;
     let result = if op == "session.fork" {
         fork(
             &tx,
@@ -57,6 +68,15 @@ pub(super) fn command(
         )?
     } else if op == "session.revert.stage" {
         tx.execute("INSERT INTO session_revert_boundaries VALUES (?,?,?) ON CONFLICT(session) DO UPDATE SET boundary=excluded.boundary,message=excluded.message",params![session,boundary.ok_or("INVALID_REQUEST")? + 1,request["messageID"].as_str().unwrap()]).map_err(|_| "STORAGE_FAILED")?;
+        if let Some(files) = files {
+            tx.execute("INSERT INTO session_revert_files VALUES (?,?) ON CONFLICT(session) DO UPDATE SET data=excluded.data",params![session,files.to_string()]).map_err(|_| "STORAGE_FAILED")?;
+        } else {
+            tx.execute(
+                "DELETE FROM session_revert_files WHERE session=?",
+                [session],
+            )
+            .map_err(|_| "STORAGE_FAILED")?;
+        }
         transition(&tx, session, op, json!({"messageID":request["messageID"]}))?;
         json!({"messageID":request["messageID"]})
     } else {
@@ -101,6 +121,11 @@ pub(super) fn command(
                     .map_err(|_| "STORAGE_FAILED")?;
                 }
             }
+            tx.execute(
+                "DELETE FROM session_revert_files WHERE session=?",
+                [session],
+            )
+            .map_err(|_| "STORAGE_FAILED")?;
             tx.execute(
                 "DELETE FROM session_revert_boundaries WHERE session=?",
                 [session],
@@ -282,4 +307,111 @@ fn copy_receipt(
         db.execute("INSERT INTO inbox_generations(enqueue_id,session,item,mode,native_rowid,native_pending,terminal_id) SELECT ?1,session,id,'baseline',rowid,?2,?3 FROM items WHERE id=?4 AND session=?5",params![enqueue_id,if enqueue["data"]["item"]["delivery"] == "steer" {2} else {1},terminal,copied,child]).map_err(|_| "STORAGE_FAILED")?;
     }
     Ok(())
+}
+
+pub(super) async fn file_command(
+    db: &std::sync::Arc<std::sync::Mutex<Connection>>,
+    bridge: &std::sync::Arc<tokio::sync::Mutex<super::Bridge>>,
+    config: &super::Config,
+    session: &str,
+    op: &str,
+    request: &Value,
+    active: bool,
+) -> Result<Value> {
+    let (previous, pairs, directory) = {
+        let db = db.lock().unwrap();
+        let messages = raw_messages(&db, session)?;
+        if active {
+            return Err("BUSY");
+        }
+        let restoring = if op == "session.revert.stage" {
+            match request.get("files") {
+                None | Some(Value::Bool(true)) if config.snapshots => true,
+                None | Some(Value::Bool(true)) => return Err("UNSUPPORTED_FILES"),
+                Some(Value::Bool(false)) => false,
+                _ => return Err("INVALID_REQUEST"),
+            }
+        } else {
+            false
+        };
+        let cutoff = if op == "session.revert.stage" {
+            if !super::identifier(&request["messageID"]) {
+                return Err("INVALID_REQUEST");
+            }
+            Some(
+                messages
+                    .iter()
+                    .position(|message| {
+                        ["id", "itemID"].iter().any(|key| {
+                            message
+                                .get(key)
+                                .is_some_and(|id| id.is(request["messageID"].as_str().unwrap()))
+                        })
+                    })
+                    .ok_or("NOT_FOUND")?,
+            )
+        } else {
+            None
+        };
+        let previous = if table(&db, "session_revert_files")? {
+            db.query_row(
+                "SELECT data FROM session_revert_files WHERE session=?",
+                [session],
+                |row| row.get::<_, String>(0),
+            )
+            .optional()
+            .map_err(|_| "STORAGE_FAILED")?
+            .map(|raw| serde_json::from_str::<Value>(&raw).map_err(|_| "STORAGE_FAILED"))
+            .transpose()?
+        } else {
+            None
+        };
+        let directory = session_storage::directory(&db, session)?;
+        let pairs = if restoring {
+            let moved: bool = db.query_row("SELECT EXISTS(SELECT 1 FROM inbox_events WHERE session=? AND kind='session.moved')",[session],|row|row.get(0)).map_err(|_| "STORAGE_FAILED")?;
+            if moved {
+                return Err("INVALID_REQUEST");
+            }
+            messages[cutoff.unwrap()..].iter().filter_map(|message| message.get("snapshot"))
+                .map(|snapshot| Ok(json!({"from":snapshot.get("start").and_then(Json::text).ok_or("INVALID_REQUEST")?,"to":snapshot.get("end").and_then(Json::text).ok_or("INVALID_REQUEST")?})))
+                .collect::<Result<Vec<_>>>()?
+        } else {
+            Vec::new()
+        };
+        (previous, pairs, directory)
+    };
+    if previous
+        .as_ref()
+        .is_some_and(|previous| previous["directory"] != directory)
+    {
+        return Err("INVALID_REQUEST");
+    }
+    let mut plain = request.clone();
+    if op == "session.revert.stage" {
+        plain["files"] = json!(false);
+    }
+    if op == "session.revert.commit" || previous.is_none() && pairs.is_empty() {
+        return command_files(&mut db.lock().unwrap(), session, op, &plain, false, None);
+    }
+    let projection = bridge.lock().await.call(json!({"op":"snapshot.project","directory":directory,"database":config.db,"pairs":pairs,"previous":previous.as_ref().map(|value| &value["files"]).unwrap_or(&Value::Null)})).await.map_err(|_| "RESTORE_FAILED")?;
+    let files = if op == "session.revert.stage"
+        && request["files"] != false
+        && !projection["files"].as_array().is_none_or(Vec::is_empty)
+    {
+        Some(json!({"directory":directory,"files":projection["files"]}))
+    } else {
+        None
+    };
+    let result = command_files(
+        &mut db.lock().unwrap(),
+        session,
+        op,
+        &plain,
+        false,
+        files.as_ref(),
+    );
+    if result.is_err() {
+        bridge.lock().await.call(json!({"op":"snapshot.restore","directory":directory,"database":config.db,"files":projection["rollback"]})).await.map_err(|_| "RESTORE_FAILED")?;
+    }
+    result
 }

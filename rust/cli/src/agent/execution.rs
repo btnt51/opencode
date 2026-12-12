@@ -1188,6 +1188,19 @@ impl Engine {
                 | "session.revert.commit"
         ) {
             let active = self.coordinator.is_active(s).await;
+            if op != "session.fork" {
+                return session_transitions::file_command(
+                    &self.adapter.db,
+                    &self.adapter.bridge,
+                    &c,
+                    s,
+                    op,
+                    r,
+                    active,
+                )
+                .await
+                .map(Some);
+            }
             return session_transitions::command(
                 &mut self.adapter.db.lock().unwrap(),
                 s,

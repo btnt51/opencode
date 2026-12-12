@@ -233,6 +233,18 @@ async function dispatch(request: Envelope, job: Job) {
       }
       return
     }
+    if (request.op === "snapshot.project" || request.op === "snapshot.restore") {
+      const { project, restore, validFiles, validPairs } = await import("./snapshot")
+      if (typeof request.directory !== "string" || !isAbsolute(request.directory) || typeof request.database !== "string" || !isAbsolute(request.database)) throw new BridgeError("INVALID_REQUEST")
+      if (request.op === "snapshot.restore") {
+        if (!validFiles(request.files) || Object.keys(request).some((key) => !["id", "op", "directory", "database", "files"].includes(key))) throw new BridgeError("INVALID_REQUEST")
+        await reply(await restore(request.directory, request.database, temporary, job.abort.signal, request.files))
+        return
+      }
+      if (!validPairs(request.pairs) || request.previous !== null && !validFiles(request.previous) || Object.keys(request).some((key) => !["id", "op", "directory", "database", "pairs", "previous"].includes(key))) throw new BridgeError("INVALID_REQUEST")
+      await reply(await project(request.directory, request.database, temporary, job.abort.signal, request.pairs, request.previous === null ? [] : request.previous as { path: string; tree: string }[]))
+      return
+    }
     if (request.op === "snapshot.diff") {
       const { diff } = await import("./snapshot")
       await reply(await diff(request.directory as string, request.database as string, temporary, job.abort.signal, request.from as string, request.to as string))
@@ -453,7 +465,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
+    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
       request.op,
     ) &&
     !model
