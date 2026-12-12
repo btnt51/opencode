@@ -23018,7 +23018,113 @@
           ]
         }
       ]
+    },
+    "M4.05.r03": {
+      "budget_id": "M4.05.r03",
+      "aliases": [
+        "5-007"
+      ],
+      "limit": 14,
+      "attempts_used": 7,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "The five shared M4.05.a/b runs recorded in the sibling budget included the existing stdin EOF case. CWD- and ENV-only cycles did not cover this result. The accepted act limits interactive input and omits the child pipeline case on pinned Original 2.3.2.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "outcome": "Native shell corpus found loss of the synthetic inherited environment.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v101-r1/exit.json",
+              "sha256": "854788b9ccdd6894f789b6c4aebd704793fc0df756ddac9fb23aa7bf07d9283e"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "outcome": "Measurement did not verify live streaming output timing.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v102-r2/exit.json",
+              "sha256": "5edb66c037899c3f109c3557ef897693dec97e794cafe46f849cdc72e4371173"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "outcome": "Cases ran but test-resource warnings required cleanup correction.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v103-r3/exit.json",
+              "sha256": "fa7ac4596353f89ce9c83d6b5576e13789934e58b7bc0a6fed0b68e63a21279a"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "outcome": "Review found split UTF-8 output defect in the shared shell corpus.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v103-r4/review-result.json",
+              "sha256": "24bc54f162ddc9f2316fe143777c5bf0fa795c3b296d740e8599629225258c80"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "outcome": "Shared M4.05.a/b corpus accepted; explicit EOF observed on its prior Original version. No case for piped data.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v104-r5/review-result.json",
+              "sha256": "ea2f8adae657c30355f2d6a4d54b568ad19af819633f26c1e0c30d44e91f638d"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T10:24:40.267531+00:00",
+          "scope": "Verify default EOF and explicitly piped synthetic data, with matched shell command, zero exit and unchanged fixture on the pinned Original/Rust public surfaces.",
+          "ended_at": "2026-12-12T10:27:58.039122+00:00",
+          "reason": "setup_failure",
+          "check_result": "NOT_RUN",
+          "outcome": "Original preflight assertion stopped before service launch; canonical log directory absent.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-stdin/attempt-06.json",
+              "sha256": "06b83ac9f113a84bc3c6d8141725aa2c84e1da0504cc1f67240bc867f960217c"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "accepted",
+          "started_at": "2026-12-12T10:27:58.039122+00:00",
+          "scope": "Correct standalone version parsing and artifact-directory creation, retain the same public fixture and accepted scope, then verify matched Rust and pinned Original.",
+          "ended_at": "2026-12-12T10:31:13.478046+00:00",
+          "check_result": "PASS",
+          "outcome": "Pinned Original and native ran identical script and returned exact EOF and piped bytes. Native event/message/provider linkage, unchanged fixtures, shutdown and ENV regression passed. Review CLEAR, canonical 35/35.",
+          "commit": "fbe89cdc000e91114c08a2c8c10cb022774b846c",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-stdin/attempt-07.json",
+              "sha256": "7fcb9d8946100779e4e29e71fd775805245025241aa92940389407157127e90e"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T10:23:36.544259+00:00"
+  "updated_at": "2026-12-12T10:31:13.478046+00:00"
 }
