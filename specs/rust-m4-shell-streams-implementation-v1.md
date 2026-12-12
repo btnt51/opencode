@@ -1,0 +1,9 @@
+# Реализация 5-008 / M4.05.r04, версия 1
+
+Попытка 6 после пяти общих циклов M4.05.a/b. `PIPE01` проверяет одну безопасную команду из публичного брифа. Native результат содержит точные `PIPE_OUT\n` в stdout и `PIPE_ERR\n` в stderr, exit 0, signal null, timedOut/cancelled/truncated false. События с теми же session/item/call ID сохраняют вывод каждого потока. Порядок между потоками может различаться.
+
+`PIPE02` сверяет JSON из `tool.completed.content` с полным результатом. История и фактический provider continuation должны содержать ту же строку и call ID. Сценарий выполняет два запроса модели и доходит до `CASE_DONE`. `PIPE03` проверяет сохранность fixture, запись наблюдений до смысловых assertions, сохранение исходной ошибки в случае ошибки capture/persist и независимый cleanup. Нужны успешный публичный close, exit 0/reap за десять секунд, закрытие provider/pipes/readers.
+
+Pinned Original `0cb1d0f04eade50562487292f53f5146cb07734d` документирует merged output и записывает `handle.all` в `packages/core/src/shell.ts`. Принятый M4.05.a/b подтвердил 131 072 байта stderr до stdout, split UTF-8 и cleanup, а также совпадение компонентов с combined output в предыдущей версии Original. Один новый запуск 2.3.2 подтверждает точное мультимножество двух строк и сохранность fixture. Сравнение сохраняет переносы и кратность строк. Имеющийся стресс-тест служит источником исторических наблюдений.
+
+Тестер владеет узкой проверкой в `rust/e2e/tests/native-shell/test_shell.py`. В `run_recorded_success` нужен параметр `expected_stderr` с пустым default для существующих вызовов. Использовать заранее заданное ожидание для записи, результата и сверки событий каждого потока. Production-файл `rust/cli/src/agent/shell.rs` требует вмешательства только при наблюдаемом расхождении. Нужны Original, Native, регрессии ENV и STDIN, canonical check и независимое ревью. При изменении продукта нужны Rust fmt/build/test/clippy.
