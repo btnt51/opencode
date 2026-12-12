@@ -22790,7 +22790,129 @@
           ]
         }
       ]
+    },
+    "M4.05.r01": {
+      "budget_id": "M4.05.r01",
+      "aliases": [
+        "5-005"
+      ],
+      "limit": 14,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Five recorded cycles of shared M4.05.a/b included the explicit working directory. Later shell permission-specific cycles are excluded.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "outcome": "Native shell corpus found loss of the synthetic inherited environment.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v101-r1/exit.json",
+              "sha256": "854788b9ccdd6894f789b6c4aebd704793fc0df756ddac9fb23aa7bf07d9283e"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "outcome": "Measurement did not verify live streaming output timing.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v102-r2/exit.json",
+              "sha256": "5edb66c037899c3f109c3557ef897693dec97e794cafe46f849cdc72e4371173"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "outcome": "Cases ran but test-resource warnings required cleanup correction.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v103-r3/exit.json",
+              "sha256": "fa7ac4596353f89ce9c83d6b5576e13789934e58b7bc0a6fed0b68e63a21279a"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "outcome": "Review found split UTF-8 output defect in the shared shell corpus.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v103-r4/review-result.json",
+              "sha256": "24bc54f162ddc9f2316fe143777c5bf0fa795c3b296d740e8599629225258c80"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "outcome": "Shared M4.05.a/b corpus accepted; explicit cwd matched the prior Original.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v104-r5/review-result.json",
+              "sha256": "ea2f8adae657c30355f2d6a4d54b568ad19af819633f26c1e0c30d44e91f638d"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T10:02:47.993860+00:00",
+          "scope": "Verify explicit working directory with pwd through pinned Original Shell API and Rust public shell tool.",
+          "ended_at": "2026-12-12T10:07:31.309473+00:00",
+          "reason": "review_required_changes",
+          "check_result": "PASS",
+          "outcome": "Original and Rust both ran pwd in the exact requested directory. Canonical verification passed (35/35). Review requested exact result linkage, full fixture witness and independent failure-safe cleanup. No production defect.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-cwd/attempt-06.json",
+              "sha256": "c9eda581c9518e8a02a9ba44c8d0807bd5127c3733ec583a1c712c6446a69684"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T10:07:31.309473+00:00",
+          "scope": "Fill exact CWD02 tool linkage and CWD03 fixture and shutdown assertions; rerun native public check, reuse the pinned passing Original result.",
+          "ended_at": "2026-12-12T10:11:28.503998+00:00",
+          "reason": "review_required_changes",
+          "check_result": "PASS",
+          "outcome": "Exact CWD and linkage passed with new recursive snapshots and independent cleanup. Review found final evidence still omitted the pre-command project snapshot. No production defect.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-cwd/attempt-07.json",
+              "sha256": "8c5c2b23fd188689cd7721b9a4b297ddb29a17312a7c86f7e6fd3a7579f16d5a"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "status": "accepted",
+          "started_at": "2026-12-12T10:11:28.503998+00:00",
+          "scope": "Retain the already observed project_before snapshot in final evidence. Rerun affected native check and re-review.",
+          "ended_at": "2026-12-12T10:13:24.598610+00:00",
+          "check_result": "PASS",
+          "outcome": "Original 2.3.2 and Rust each ran pwd in the exact requested directory, exited 0, and preserved the fixture. Tool result links and cleanup were verified on the Rust public boundary. Canonical 35/35, independent review CLEAR.",
+          "commit": "9174fcd229b1158c0796879199b89b24be9daa8e",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-cwd/attempt-08.json",
+              "sha256": "f41a6fb64eb71bc05f57115ea5a2d71a335ececb3db3274e4939aece76406cde"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T09:59:53.002073+00:00"
+  "updated_at": "2026-12-12T10:13:24.598610+00:00"
 }
