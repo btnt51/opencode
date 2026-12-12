@@ -1,0 +1,42 @@
+{
+  "story": "5-036",
+  "legacy": "M4.10.r02",
+  "attempt": 1,
+  "accepted": false,
+  "original": {
+    "raw_capture_sha256": "c7b971d1681a1d67e34e1b8e42cc4f7ee69cb72f7de0f8e28af45c1338946190",
+    "allow": {
+      "catalog": "connected",
+      "echo_result": "Echo: MCP_ALLOWED",
+      "assistant": "MCP_DONE",
+      "closed_mcp_session": true
+    },
+    "deny": {
+      "catalog": "failed",
+      "tcp_accepts": 0,
+      "http_requests": 0,
+      "assistant": "MCP_UNAVAILABLE"
+    }
+  },
+  "native_candidate": {
+    "base": "4d4e9663bec71ee290aed87282ab8f1a3bb06196",
+    "binary_sha256": "f3f0847e96be049f86c5152155b4325004349ece3cf4ccf991bc654aab6f33c5",
+    "release_build": "passed",
+    "fmt": "passed",
+    "canonical_bun_check": "35 / 35",
+    "bridge_typecheck": "passed",
+    "retained_plugin_selection_cleanup": "2 passed"
+  },
+  "first_failed_check": {
+    "selector": "unchanged M3 MCP guidance",
+    "phase": "correlated JSONL session.create wait",
+    "error": "15 second startup/reply deadline expired in the concurrent suite",
+    "log_sha256": "2a78c026792ae559282b7c704649aaf0f3e983702970f0a21863d8438c2f9167"
+  },
+  "other_retained_result": {
+    "selector": "unchanged reference guidance client",
+    "result": "4 passed, 1 service readiness timeout",
+    "log_sha256": "b805a6fe3b7d3667fa0c7c4b4e0abefdea2fc73b794792bb6bf7658208175915"
+  },
+  "outcome": "No Native acceptance on A1. Run retained checks serially on the same release and unchanged tests. The standalone SDK fixture preflight passed."
+}

@@ -24892,7 +24892,112 @@
           ]
         }
       ]
+    },
+    "M4.10.r02": {
+      "budget_id": "M4.10.r02",
+      "aliases": [
+        "5-036"
+      ],
+      "limit": 14,
+      "attempts_used": 6,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Canonical attempt ledger and repository implementation-artifact Git history for M4.10.r02 / 5-036. Compare M0.58 endpoint qualification and earlier actual MCP local reference fixtures.",
+        "prior_records": [
+          "M4.09 shell network cases and M4.10.r01 provider access accepted. M0.58 explicitly did not qualify MCP/provider access."
+        ],
+        "result": "First independent Native MCP allow/deny controlled endpoint cycle."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "failed",
+          "started_at": "2026-12-12T19:36:42.513035+00:00",
+          "scope": "Establish and verify one authorised and one unavailable MCP endpoint under explicit owned local policy. Use only a targeted Original run for unmatched runtime facts.",
+          "ended_at": "2026-12-12T19:52:22.266632+00:00",
+          "outcome": "Concurrent unchanged regressions hit session reply and service readiness deadlines.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-mcp-policy/attempt-01.json",
+              "sha256": "b77c7b9f066bce31e9a78797bfa7bfd600a492be80ade44baf2df09f6dd40e4e"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "failed",
+          "started_at": "2026-12-12T19:52:22.417335+00:00",
+          "scope": "Run Native policy and retained guidance/client checks serially without modifying checks or their deadlines, reusing exact Original and the same release candidate.",
+          "ended_at": "2026-12-12T19:54:20.164661+00:00",
+          "outcome": "Independent review and Native test found MCP wire name mismatch in the new test fixture.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-mcp-policy/attempt-02.json",
+              "sha256": "22d515de8602cb00287bd93ed1736437735b29e84a9dc068f4530e6a5e331007"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "failed",
+          "started_at": "2026-12-12T19:54:20.306892+00:00",
+          "scope": "Correct wire echo name in test-only fixture/catalog assertion. Keep qualified provider name echo_echo and rerun all required checks serially on the same release.",
+          "ended_at": "2026-12-12T19:57:33.185725+00:00",
+          "outcome": "Native allowed MCP call succeeded but the provider fixture produced a protocol failure before continuation; analyst recheck requested.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-mcp-policy/attempt-03.json",
+              "sha256": "a196dafa765e159d8a41267035c890098de0665ba1a5afd0768968007cf1bb96"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "failed",
+          "started_at": "2026-12-12T19:57:53.754734+00:00",
+          "scope": "Analyst confirmed duplicated provider terminal frame in fake provider. Correct only SSE fixture framing and run Native focused and unchanged regressions serially using the same release.",
+          "ended_at": "2026-12-12T19:59:49.747920+00:00",
+          "outcome": "Native outcomes matched, but an extra check incorrectly required DELETE to occur during Agent close rather than within the owned session lifecycle.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-mcp-policy/attempt-04.json",
+              "sha256": "5f36862c34df8314d90077303e198f85c1ad458752bcde5a0fa32997194dafac"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "failed",
+          "started_at": "2026-12-12T19:59:51.155253+00:00",
+          "scope": "Check exactly one matching MCP DELETE after the echo call and by Agent close, without assuming which public operation triggers it. Rerun focused and retained regressions serially.",
+          "ended_at": "2026-12-12T20:02:29.959114+00:00",
+          "outcome": "Independent review found that the close witness could not distinguish a DELETE lacking the session header.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-mcp-policy/attempt-05.json",
+              "sha256": "3c813109a0f06a604a9760f2c873e0ff11adba66bba97f72b9fd29db3ab8bd2d"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "accepted",
+          "started_at": "2026-12-12T20:02:58.282758+00:00",
+          "scope": "Analyst rechecked existing public fixture contract. Require exact session header on DELETE and correlate tool result/continuation to the same qualified provider tool call. Keep release and scope unchanged.",
+          "ended_at": "2026-12-12T20:07:56.629442+00:00",
+          "outcome": "Native trusted MCP policy matched allow tool result/continuation/session close and zero denied MCP transport, with ordinary provider success in both.",
+          "commit": "6e51f0f8805694f9051bbbec1cf5e0c9980d43b2",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-mcp-policy/attempt-06.json",
+              "sha256": "5dbf707b33665b287808d1aac40e4607c6bb79edf773be37abaed1661177bab5"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T19:36:10.849356+00:00"
+  "updated_at": "2026-12-12T20:07:56.629547+00:00"
 }

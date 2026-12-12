@@ -1,0 +1,137 @@
+{
+  "story": "5-036",
+  "legacy": "M4.10.r02",
+  "attempt": 6,
+  "accepted": true,
+  "product_commit": "6e51f0f8805694f9051bbbec1cf5e0c9980d43b2",
+  "original_reference": {
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "pinned_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "source_manifest_sha256": "955ff63a0b33572b61737954e61e92af689bf0c9c83b165275820922536cf0d1",
+    "new_runtime_reason": "M0.58 endpoint qualification excludes MCP and accepted M3 runtime did not exercise the sandbox allowlist.",
+    "observed": {
+      "allow": {
+        "catalog": "connected",
+        "mcp_methods": [
+          {
+            "http": "POST",
+            "path": "/mcp",
+            "method": "initialize"
+          },
+          {
+            "http": "POST",
+            "path": "/mcp",
+            "method": "notifications/initialized"
+          },
+          {
+            "http": "GET",
+            "path": "/mcp"
+          },
+          {
+            "http": "POST",
+            "path": "/mcp",
+            "method": "tools/list"
+          },
+          {
+            "http": "POST",
+            "path": "/mcp",
+            "method": "tools/call",
+            "arguments": {
+              "message": "MCP_ALLOWED"
+            }
+          },
+          {
+            "http": "DELETE",
+            "path": "/mcp"
+          }
+        ],
+        "tool_result": "Echo: MCP_ALLOWED",
+        "assistant": "MCP_DONE",
+        "provider_requests": 2
+      },
+      "deny": {
+        "catalog": "failed",
+        "mcp_tcp_accepts": 0,
+        "mcp_http_requests": 0,
+        "provider_requests": 1,
+        "assistant": "MCP_UNAVAILABLE"
+      }
+    },
+    "raw_capture_sha256": "c7b971d1681a1d67e34e1b8e42cc4f7ee69cb72f7de0f8e28af45c1338946190",
+    "service_and_listeners_reaped": true,
+    "fixture_removed": true
+  },
+  "native": {
+    "binary_sha256": "f3f0847e96be049f86c5152155b4325004349ece3cf4ccf991bc654aab6f33c5",
+    "allow": {
+      "mcp_tcp_accepts": 2,
+      "mcp_methods": [
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "tools/call",
+        "DELETE"
+      ],
+      "exact_session_id_on_final_delete": true,
+      "provider_tool": "echo_echo",
+      "mcp_tool": "echo",
+      "correlated_history_and_continuation_result": "Echo: MCP_ALLOWED",
+      "provider_requests": 2,
+      "assistant": "MCP_DONE"
+    },
+    "deny": {
+      "mcp_tcp_accepts": 0,
+      "mcp_http_requests": 0,
+      "no_echo_tool_or_instructions": true,
+      "provider_requests": 1,
+      "assistant": "MCP_UNAVAILABLE"
+    },
+    "invalid_startup": {
+      "malformed": {
+        "exitCode": 2,
+        "stderrInvalidArguments": true,
+        "readyEvent": false
+      },
+      "unreadable": {
+        "exitCode": 2,
+        "stderrInvalidArguments": true,
+        "readyEvent": false
+      }
+    },
+    "project_and_policy_unchanged": true,
+    "processes_and_listeners_cleaned": true,
+    "private_net_pid_namespaces": true,
+    "fixtures_removed": true,
+    "raw_capture_sha256": "ab778cdcd844951e36ea13182a796caa46c3ec6c366b8941c3a51768b75bb00f"
+  },
+  "verification": {
+    "mcp_guidance": {
+      "passed": 10,
+      "log_sha256": "5d164fb62e118a7d8e45df040695f80ceb91a7e14a875ca6fec45f1d9c571ac2"
+    },
+    "plugin_instance": {
+      "passed": 2,
+      "log_sha256": "e10b668c3b20a7068aac08e3c27920c4412397ce1c8959f4b66008e4bd9d2d15"
+    },
+    "unchanged_client": {
+      "passed": 5,
+      "log_sha256": "696ac6365b12674a2000c5f631f72070a6fdf6b2cf0bf9c0a643078190602028"
+    },
+    "serial_retained_evidence": "All three passed in attempt 5 with identical production binary, bridge and untouched regression sources. Attempt 6 tightened only the focused test witness.",
+    "rust_tests": {
+      "passed": 57,
+      "failed": 0,
+      "ignored_preexisting": 10,
+      "log_sha256": "062f417327295d32cc354ce530bb501766f7a7677cc5c92776b4f134b944d026"
+    },
+    "release_build": "passed",
+    "rustfmt": "passed",
+    "clippy": "passed",
+    "bridge_typecheck": "passed",
+    "pylint_focused": "passed",
+    "canonical_bun_check": "35 / 35 on the identical packages tree",
+    "independent_review": "CLEAR",
+    "node_fixture_manifest_sha256": "b93c1a4dd489663149f016ba53af9ef08e69964a142b0976206eb7be28cdc76a"
+  },
+  "scope": "Linux ARM64 Native logical Agent with instructions v2 and one remote HTTP loopback legacy echo. Original and Native match capability, tool result and effects. Original also opened a legacy GET; no new Native status endpoint or cancellation coverage."
+}
