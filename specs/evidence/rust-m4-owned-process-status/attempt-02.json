@@ -1,0 +1,71 @@
+{
+  "story": "5-031",
+  "legacy": "M4.06.r02",
+  "attempt": 2,
+  "accepted": true,
+  "product_commit": "d3b5618d9adad6ef3225f14200ce75f2bd68fb00",
+  "original_references": {
+    "observations": {
+      "specs/evidence/rust-m4-owned-process-spawn/attempt-01.json": "25953776f1c66012464b2b80163045c2dd1b607d165b5d142777de474034b52c",
+      "specs/evidence/rust-m4-owned-process-spawn/attempt-02.json": "e80e5be967462bed2591f7d5682aeed97f40f25e4990462f933c67225e20ebab",
+      "specs/evidence/rust-m4-shell-cancel/attempt-07.json": "2e4b448ad6d11c2b4aa1c6c8740682b9b784960b3db67be174c837538dd4e1e9"
+    },
+    "pinned_source": {
+      "packages/schema/src/shell.ts": "1ed56036245671a9abbac8dd38359c4f4527f72f3ae9fbe2d1c080fee8c24946",
+      "packages/core/src/shell.ts": "8ee8d9242371ad2bbbd6ca59a2a53e39f562d6100004772920c5e36c095e14e0"
+    },
+    "runtime": "Reused create/running/natural-exit and timeout/SIGTERM. Timeout exit field omission derives from source and the actual normalized observation of no exit value. No repeated Original run."
+  },
+  "native": {
+    "binary_sha256": "2db204a04be251cdf72031363c8083fa2aa9d6a794e1b28daffec5fbc517fdb9",
+    "natural": {
+      "running": "running",
+      "terminal": {
+        "status": "exited",
+        "exit": 0,
+        "time": {
+          "started": 1797100706050,
+          "completed": 1797100706702
+        }
+      },
+      "signal_present": false,
+      "reaped": true
+    },
+    "timeout": {
+      "terminal": {
+        "status": "timeout",
+        "signal": "SIGTERM",
+        "time": {
+          "started": 1797100706769,
+          "completed": 1797100708480
+        }
+      },
+      "exit_present": false,
+      "reaped": true
+    },
+    "unknown_id": "NOT_FOUND",
+    "invalid_typed_get": "INVALID_REQUEST",
+    "coherent_repeated_status": true,
+    "project_unchanged": true,
+    "fixtures_removed": true,
+    "private_net_pid_namespaces": true,
+    "raw_capture_sha256": "81046a6fba2c0ac4b21275967fd9ae912314a4ab64aa866176522577a33bdc20"
+  },
+  "verification": {
+    "spawn_regression": "passed",
+    "foreground_shell_regression": "passed",
+    "rust_tests": {
+      "passed": 57,
+      "failed": 0,
+      "ignored_preexisting": 10,
+      "log_sha256": "38c3707432d32049671105515fc71857dcd9b6b59afc923f0ed2e20ddaf222e3"
+    },
+    "release_build": "passed",
+    "rustfmt": "passed",
+    "clippy": "passed",
+    "pylint_focused": "passed",
+    "canonical_bun_check": "35 / 35 on the identical packages tree",
+    "independent_review": "CLEAR on both initial findings after corrections"
+  },
+  "scope": "Linux ARM64 direct logical Agent JSONL. Runtime covers natural success and timeout SIGTERM. Close and ordinary foreground effects are covered by regressions. Output/stop are separate stories."
+}

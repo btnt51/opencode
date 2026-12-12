@@ -1,0 +1,24 @@
+{
+  "story": "5-031",
+  "legacy": "M4.06.r02",
+  "attempt": 1,
+  "accepted": false,
+  "original_references": {
+    "manifest_sha256": "e80087e01a4a3d7b4d51d16a779e0aaeb9c1be0b4c17b235f50ee8152b868dab",
+    "pinned_source_manifest_sha256": "bcc594b1548f629181945b29abe72928b85894f004132081b3698543189336a3",
+    "new_runtime": "No repeat of accepted Original natural/timeout observations."
+  },
+  "candidate": {
+    "base": "cf2a209e7433807ad0e449e9006ae01a13c0a22e",
+    "brief": "v1.1",
+    "reviewed_diff_sha256": "07e4065c4100cfded2741a4aa41d868ca39c44500acb2a63cfa790b516cb84f7",
+    "format": "passed",
+    "pylint_focused": "passed",
+    "canonical_bun_check": "35 / 35"
+  },
+  "review": [
+    "P2 STATUS02: a poll that observes the child before sleeping can classify a natural exit during that sleep as timeout or killed. Refresh non-reaping observation before settling the reason.",
+    "P2 STATUS03: in both probe loops the test masks the primary request/capture failure when it records and then breaks. Re-raise after best-effort capture and rely on registered cleanup."
+  ],
+  "native_runtime": "Stopped at required review before Native acceptance run."
+}
