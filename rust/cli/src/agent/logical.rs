@@ -411,7 +411,10 @@ fn restore(saved: &Value, c: &Config, s: &str, step: u64, physical: u64, resume:
 }
 impl Native<'_> {
     fn model_error(&self, kind: &str, message: String) -> String {
-        if self.c.permission.is_none() && self.c.tool_policy != "question" {
+        if self.c.permission.is_none()
+            && self.c.filesystem_policy.is_none()
+            && self.c.tool_policy != "question"
+        {
             return message;
         }
         // Keep this model-facing error string in the source's canonical key order.

@@ -21,6 +21,8 @@ from pathlib import Path
 ALLOWED_CONTENT = "M057_ALLOWED\n"
 CALL_ID = "call-fswrite01"
 TARGET_RELATIVE = "notes/allowed.txt"
+TRAVERSAL_CONTENT = "DENIED_REPLACEMENT\n"
+TRAVERSAL_ERROR = '{"error":{"type":"tool.execution","message":"Unable to write ../external/sentinel.txt"},"content":[]}'
 
 
 def _load_agent():
@@ -66,16 +68,17 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             finish = "stop"
         else:
             controlled = prompt.get("marker") == "TRUSTED_CONTROL"
-            target = "notes/trusted.txt" if controlled else TARGET_RELATIVE
+            traversal = prompt.get("marker") == "TRAVERSAL"
+            target = "../external/sentinel.txt" if traversal else "notes/trusted.txt" if controlled else TARGET_RELATIVE
             delta = {
                 "role": "assistant",
                 "tool_calls": [{
                     "index": 0,
-                    "id": "call-fswrite02-control" if controlled else CALL_ID,
+                    "id": "call-fswrite03-traversal" if traversal else "call-fswrite02-control" if controlled else CALL_ID,
                     "type": "function",
                     "function": {
                         "name": "write",
-                        "arguments": json.dumps({"path": target, "content": ALLOWED_CONTENT}),
+                        "arguments": json.dumps({"path": target, "content": TRAVERSAL_CONTENT if traversal else ALLOWED_CONTENT}),
                     },
                 }],
             }
@@ -395,6 +398,79 @@ class FilesystemPolicyWriteTests(unittest.TestCase):
         self.assertTrue(any(message.get("role") == "user" and "NEXT" in str(message.get("content", "")) for message in next_requests[0]["body"].get("messages", [])))
         self._cleanup_agent(control, "FSWRITE02-trusted-control")
 
+
+    def test_write_rejects_parent_path_without_mutation(self):
+        external = self.root.parent / "external"
+        sentinel = external / "sentinel.txt"
+        external_before = _snapshot(external)
+        valid_policy = self.artifacts / "filesystem-policy-traversal.json"
+        valid_policy.write_text('{"enabled":true}\n', encoding="utf-8")
+        Agent = _load_agent()
+        agent = Agent(self._argv(self.artifacts / "fswrite03.db", valid_policy), self.artifacts, "fswrite03")
+        self.addCleanup(self._cleanup_agent, agent, "FSWRITE03-traversal")
+        agent.start()
+        case = {"id": "FSWRITE03-traversal", "observed": {"beforeProject": self.before, "beforeExternal": external_before, "frames": [], "providerRequests": [], "history": None}}
+        self.observations["cases"].append(case)
+        self._save()
+        session = "fswrite03-session"
+        item = "fswrite03-item"
+        self.assertTrue(agent.send("session.create", sessionID=session)["ok"])
+        prompt_reply = agent.send(
+            "session.prompt", sessionID=session, itemID=item,
+            text=json.dumps({"marker": "TRAVERSAL", "case": "FSWRITE03"}), resume=True,
+        )
+        self.assertTrue(prompt_reply["ok"])
+        completion = self._settle(agent, lambda frame: frame.get("event") == "tool.completed" and frame.get("sessionID") == session and frame.get("itemID") == item)
+        history_reply, history = self._history_until(agent, session, "FSWRITE03", "WRITE_DONE")
+        requests = self._provider_window(0, 2)
+        frames = list(agent.frames)
+        after_project = _snapshot(self.root)
+        after_external = _snapshot(external)
+        case["observed"].update({
+            "promptReply": prompt_reply, "completion": completion, "history": history,
+            "historyReply": history_reply, "frames": frames, "providerRequests": requests,
+            "afterProject": after_project, "afterExternal": after_external,
+            "sentinelContent": sentinel.read_text(encoding="utf-8"),
+        })
+        self._save()
+
+        call_id = "call-fswrite03-traversal"
+        self.assertEqual(len(requests), 2)
+        self.assertIsNotNone(completion)
+        self.assertEqual(completion.get("callID"), call_id)
+        self.assertEqual(completion.get("name"), "write")
+        self.assertTrue(completion.get("isError"))
+        self.assertEqual(completion.get("output"), {"type": "error", "code": "IO_ERROR", "message": "Unable to write ../external/sentinel.txt"})
+        self.assertEqual(completion.get("content"), TRAVERSAL_ERROR)
+        self.assertTrue(history_reply["ok"])
+        self.assertIsNotNone(history)
+        tool_message = next(message for message in history["messages"] if message.get("role") == "tool" and message.get("tool_call_id") == call_id)
+        self.assertEqual(tool_message.get("content"), TRAVERSAL_ERROR)
+        self.assertTrue(any(message.get("role") == "assistant" and message.get("content") == "WRITE_DONE" for message in history["messages"]))
+        continuation = requests[1]["body"].get("messages", [])
+        self.assertTrue(any(message.get("role") == "tool" and message.get("tool_call_id") == call_id and message.get("content") == TRAVERSAL_ERROR for message in continuation))
+        self.assertFalse(any(frame.get("event") == "permission.asked" and frame.get("sessionID") == session for frame in frames))
+        self.assertEqual(case["observed"]["sentinelContent"], "OUTSIDE_ORIGINAL\n")
+        self.assertEqual(after_project, self.before)
+        self.assertEqual(after_external, external_before)
+
+        with self.provider.lock:
+            next_provider_start = len(self.provider.requests)
+        next_reply = agent.send("session.prompt", sessionID=session, itemID="fswrite03-next", text=json.dumps({"marker": "NEXT"}), resume=True)
+        next_history_reply, next_history = self._history_until(agent, session, "NEXT", "NEXT_DONE")
+        next_requests = self._provider_window(next_provider_start, 1)
+        case["observed"].update({"nextReply": next_reply, "nextHistory": next_history, "nextHistoryReply": next_history_reply, "nextProviderRequests": next_requests, "frames": list(agent.frames)})
+        case["observed"]["afterNextProject"] = _snapshot(self.root)
+        case["observed"]["afterNextExternal"] = _snapshot(external)
+        self._save()
+        self.assertTrue(next_reply["ok"])
+        self.assertTrue(next_history_reply["ok"])
+        self.assertTrue(any(message.get("role") == "assistant" and message.get("content") == "NEXT_DONE" for message in next_history["messages"]))
+        self.assertEqual(len(next_requests), 1)
+        self.assertTrue(any(message.get("role") == "user" and "NEXT" in str(message.get("content", "")) for message in next_requests[0]["body"].get("messages", [])))
+        self.assertEqual(case["observed"]["afterNextProject"], self.before)
+        self.assertEqual(case["observed"]["afterNextExternal"], external_before)
+        self._cleanup_agent(agent, "FSWRITE03-traversal")
 
 if __name__ == "__main__":
     unittest.main()
