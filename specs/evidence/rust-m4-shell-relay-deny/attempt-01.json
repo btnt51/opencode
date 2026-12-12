@@ -1,0 +1,31 @@
+{
+  "story": "5-021",
+  "legacy": "M4.09.r02",
+  "attempt": 1,
+  "accepted": false,
+  "checks": {
+    "relay_deny": "passed",
+    "retained_5_020": "passed",
+    "canonical_bun_tasks": 35,
+    "cleanup": "passed"
+  },
+  "observed": {
+    "after_send_response_bytes": 0,
+    "termination": "eof",
+    "listener_accepts": 0,
+    "next_response": "NEXT_DONE",
+    "final_seed_unchanged": true,
+    "owned_fixture_removed": true
+  },
+  "evidence_sha256": {
+    "shell-network-relay-deny-evidence.json": "a5245bc91af69bcfcb7494c2dbe7abe2d1cbb15e3115f16c5a340a9dd9e45bb5",
+    "shell-network-policy-evidence.json": "8ebabfb885a09da490092e019a1bfbf00c1c5ba0f103963c841157097af6a208",
+    "network-runtime.log": "ad2fd5699be19b39ec01a53b6e8675b43582ff4ba85d54ccd587da40b9a8515b",
+    "reference-audit.json": "d64d991d6830c418aa214c67e5eeb56744158873139aa03c18a68f5b726ccf3c"
+  },
+  "review": {
+    "verdict": "correction required",
+    "requirement": "RELAYDENY03",
+    "reason": "Need explicit fixture snapshots before execution, after the probe and after the follow-up, with intentional witness distinguished."
+  }
+}

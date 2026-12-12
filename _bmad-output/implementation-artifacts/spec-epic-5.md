@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: 'b853ae3146002ddedeacfa840c5598edd4cdefc2'
+product_revision: 'f610fa6471389127bf9e41f178612251502a0418'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -84,4 +84,5 @@ deferred: []
 - **5-017 принята на попытке 3/14.** Файловая политика отклоняет запись через `../external/sentinel.txt`. Original 2.3.2 и Rust возвращают модели одинаковую ошибку, сохраняют оба дерева и продолжают Session. Исправлен формат сообщения в явном профиле. Успешная запись, прежний trusted write/edit, 57 Rust-тестов, 35 задач `bun run check` и ревью прошли. [Свидетельство](../../specs/evidence/rust-m4-workspace-traversal/attempt-03.json).
 - **5-018 принята на попытке 3/14.** Запись через ссылку `link/sentinel.txt` отклоняется. Rust и Original 2.3.2 передают модели одинаковую ошибку, сохраняют ссылку, файл и оба дерева. Новый запрос в той же Session выполняется. Три проверки файловой политики, 35 задач `bun run check` и ревью прошли. [Свидетельство](../../specs/evidence/rust-m4-workspace-symlink/attempt-03.json).
 - **5-019 принята на попытке 1/14.** Повторён исходный случай `inside/escape/new.txt` через фактический write. Rust и Original 2.3.2 вернули одинаковую ошибку. Внешний файл не появился, ссылка и контрольный файл сохранились. Прошли четыре проверки файловой политики, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-workspace-nested/attempt-01.json).
-- 5-020 / `M4.09.r01` accepted on `b853ae3146`. The Rust shell GET sent one request from a separate network namespace to the owned loopback fixture and returned `PB_ALLOWED`; the unavailable broker guard did not start a command. Reused the accepted M0.58.r03 reference. Focused, trusted-shell and cleanup checks passed. [Evidence](../../specs/evidence/rust-m4-shell-network-allow/attempt-05.json).
+- **5-020 принята на попытке 5/14.** Rust shell из отдельного сетевого пространства отправил один GET к разрешённому loopback endpoint и получил `PB_ALLOWED`. При недоступном брокере команда не стартовала. Использован принятый M0.58.r03. Прошли сетевые проверки, обычный shell и проверка очистки. [Свидетельство](../../specs/evidence/rust-m4-shell-network-allow/attempt-05.json).
+- **5-021 принята на попытке 2/14.** Relay принял корректный GET к запрещённому порту и закрыл соединение без ответа. У обоих listener ноль TCP-подключений и HTTP-запросов. Исходный файл сохранился на трёх снимках fixture, а новый prompt той же Session дал `NEXT_DONE`. Прошли сетевые регрессии, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-shell-relay-deny/attempt-02.json).

@@ -1,0 +1,260 @@
+{
+  "story": "5-021",
+  "legacy": "M4.09.r02",
+  "attempt": 2,
+  "original": {
+    "story": "5-021",
+    "owner_source": "packages/core/src/sandbox/network.ts",
+    "owner_sha256_by_revision": {
+      "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a": "0536fb82c20dc0ecce5e1dbc3f4b328f634ef6007626e5c8b89ab009c4355efe",
+      "0cb1d0f04eade50562487292f53f5146cb07734d": "0536fb82c20dc0ecce5e1dbc3f4b328f634ef6007626e5c8b89ab009c4355efe",
+      "b853ae3146002ddedeacfa840c5598edd4cdefc2": "0536fb82c20dc0ecce5e1dbc3f4b328f634ef6007626e5c8b89ab009c4355efe"
+    },
+    "reused_original_refs": {
+      "specs/evidence/rust-m0r3-proxy-boundary/projection.json": "862b0354fa19770b6b07e7b44a7d816914016770afc7ae1c051e79340c20bbc3",
+      "specs/evidence/rust-m0r3-proxy-boundary/runtime-attempt2/child.json": "914c3ca540cd2af6beb1c933bc40a20819274eb2c80a400df14a9f3c571a6c86",
+      "specs/evidence/rust-m0r3-proxy-boundary/runtime-attempt2/namespace.json": "8a16d29c6171f8f9bbf28ed8c268717ecbd21a72df9b41a924385ff4bf8e38f4",
+      "specs/evidence/rust-m0r2-sandbox-denied-destination/projection.json": "b0075345086ff1a3e09a850e1f0a9cd3da3c20418154b4f9c8d6d39b6a99d617",
+      "rust/e2e/tests/sandbox-network/proxy-boundary.ts": "60fb8ba03f9fd7ef94e4b00e1110927de9cfe693bbc578ef99e461bcc9f8a583",
+      "specs/evidence/rust-m4-shell-network-allow/attempt-05.json": "e5e6fa6b17d54372ec5495170d2674e9a2fc24309418d65bb66d7494371ced39"
+    },
+    "historical_original_observation": "isolated bwrap/relay blocked HTTP GET to a second port on 10.77.0.1; zero blocked HTTP requests",
+    "source_derived_contract": "the numeric host matches and the denied port fails rule selection before address lookup and dial; the connected client gets no HTTP response",
+    "independent_original_supplement": "controlled unmatched-rule CONNECT returned zero bytes with no DNS",
+    "new_original_executions": 0
+  },
+  "native": {
+    "binary_sha256": "44dbb27e4e04aadc41d7e398455578d28369d62f3af38bf04f846d5635948ff6",
+    "host": "10.77.0.1",
+    "default_routes": 0,
+    "outer_namespace": "net:[4026532571]",
+    "policy": {
+      "allow": [
+        {
+          "host": "10.77.0.1",
+          "ports": [
+            35921
+          ],
+          "private": true
+        }
+      ]
+    },
+    "denied_port": 43611,
+    "command_witness": {
+      "netns": "net:[4026532990]",
+      "proxyURL": "http://127.0.0.1:18080",
+      "requestBytes": 92,
+      "responseBytes": 0,
+      "stage": "denied",
+      "stages": [
+        {
+          "netns": "net:[4026532990]",
+          "proxyURL": "http://127.0.0.1:18080",
+          "stage": "proxy_parsed"
+        },
+        {
+          "netns": "net:[4026532990]",
+          "proxyURL": "http://127.0.0.1:18080",
+          "stage": "proxy_connected"
+        },
+        {
+          "netns": "net:[4026532990]",
+          "proxyURL": "http://127.0.0.1:18080",
+          "requestBytes": 92,
+          "requestLine": "GET http://10.77.0.1:43611/relay-deny HTTP/1.1",
+          "stage": "request_sent"
+        },
+        {
+          "netns": "net:[4026532990]",
+          "proxyURL": "http://127.0.0.1:18080",
+          "requestBytes": 92,
+          "responseBytes": 0,
+          "stage": "denied",
+          "termination": "eof"
+        }
+      ],
+      "termination": "eof"
+    },
+    "listeners": {
+      "allowedAccepts": 0,
+      "allowedRequests": [],
+      "blockedAccepts": 0,
+      "blockedRequests": []
+    },
+    "result": {
+      "stdout": "DENIED\n",
+      "stderr": "",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "cancelled": false,
+      "truncated": false
+    },
+    "call_id": "call-d6727968aeb8",
+    "correlation": true,
+    "same_session_responses": [
+      "NET_DONE",
+      "NEXT_DONE"
+    ],
+    "provider_requests": [
+      2,
+      1
+    ],
+    "fixture_snapshots": {
+      "projectBeforeStart": {
+        "files": {
+          "seed.txt": {
+            "contentBase64": "bmV0d29yayBwb2xpY3kgZml4dHVyZSBzZWVkCg==",
+            "identity": {
+              "device": 31,
+              "inode": 70069
+            },
+            "kind": "file",
+            "sha256": "9e9fe73eb69f4c1ca6e2471b942d07027161d64099e444e44e8101570a60f589",
+            "size": 28
+          }
+        }
+      },
+      "projectAfterProbe": {
+        "files": {
+          "seed.txt": {
+            "contentBase64": "bmV0d29yayBwb2xpY3kgZml4dHVyZSBzZWVkCg==",
+            "identity": {
+              "device": 31,
+              "inode": 70069
+            },
+            "kind": "file",
+            "sha256": "9e9fe73eb69f4c1ca6e2471b942d07027161d64099e444e44e8101570a60f589",
+            "size": 28
+          }
+        }
+      },
+      "projectAfterFollowup": {
+        "files": {
+          "seed.txt": {
+            "contentBase64": "bmV0d29yayBwb2xpY3kgZml4dHVyZSBzZWVkCg==",
+            "identity": {
+              "device": 31,
+              "inode": 70069
+            },
+            "kind": "file",
+            "sha256": "9e9fe73eb69f4c1ca6e2471b942d07027161d64099e444e44e8101570a60f589",
+            "size": 28
+          }
+        }
+      },
+      "witnessBeforeStart": {
+        "exists": false,
+        "path": "/tmp/opencode-epic5-shell-network-run.dWE5FXJR/project/relay-deny-witness-ca2fb8d075c1418f8cc6de43e41af807.json"
+      },
+      "witnessAfterProbe": {
+        "exists": true,
+        "identity": {
+          "device": 31,
+          "inode": 70177
+        },
+        "path": "/tmp/opencode-epic5-shell-network-run.dWE5FXJR/project/relay-deny-witness-ca2fb8d075c1418f8cc6de43e41af807.json",
+        "sha256": "dadbdb823befc6a4fab196becaf36332b25a242e0b6fd820b2fe6f061af881ab",
+        "size": 680
+      },
+      "witnessAfterFollowup": {
+        "exists": true,
+        "identity": {
+          "device": 31,
+          "inode": 70177
+        },
+        "path": "/tmp/opencode-epic5-shell-network-run.dWE5FXJR/project/relay-deny-witness-ca2fb8d075c1418f8cc6de43e41af807.json",
+        "sha256": "dadbdb823befc6a4fab196becaf36332b25a242e0b6fd820b2fe6f061af881ab",
+        "size": 680
+      }
+    },
+    "fixture_seed_unchanged": true,
+    "cleanup": [
+      {
+        "case": "proxy-denied-destination",
+        "kind": "agent.close",
+        "result": {
+          "elapsed": 0.5752370179980062,
+          "errors": [],
+          "exit": 0,
+          "fallback": null,
+          "readerStopped": true,
+          "reaped": true,
+          "reply": {
+            "id": "req-8",
+            "ok": true,
+            "result": null
+          },
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "kind": "blocked.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "blocked.join",
+        "ok": true
+      },
+      {
+        "kind": "blocked.socket-close",
+        "ok": true
+      },
+      {
+        "kind": "upstream.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "upstream.join",
+        "ok": true
+      },
+      {
+        "kind": "upstream.socket-close",
+        "ok": true
+      },
+      {
+        "kind": "provider.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "provider.join",
+        "ok": true
+      },
+      {
+        "kind": "provider.socket-close",
+        "ok": true
+      }
+    ],
+    "owned_fixture_removed": true,
+    "private_bridge_broker_roots_absent": true
+  },
+  "checks": {
+    "relay_deny": 1,
+    "preserved_allow_guard_invalid_cases": 4,
+    "canonical_bun_tasks": 35,
+    "pylint": true,
+    "rust_and_bridge_production_unchanged": "specs/evidence/rust-m4-shell-network-allow/attempt-05.json"
+  },
+  "evidence_sha256": {
+    "rust/target/epic5-5-021-a2/shell-network-relay-deny-evidence.json": "36cf3255b97b031e6b9f6946936611a79dfe48d438e15afa1098f451dec462e5",
+    "rust/target/epic5-5-021-a2/shell-network-policy-evidence.json": "d3779910727591fa6a5ac9cd03eed71913d862072d7c664659c52c57dc0612ee",
+    "rust/target/epic5-5-021-a2/network-runtime.log": "0d8d54bb7df20c909d315b32f967532e984e50672b07c04ae96d182e065cf858",
+    "rust/target/epic5-5-021-a2/runtime-default-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "rust/target/epic5-5-021-a2/runtime-bridge-files.log": "883a90fe01e4691f2ff4184b5e7d6442988b30da1c33e930962e37dd1fea63c2",
+    "rust/target/epic5-5-021-a1/reference-audit.json": "d64d991d6830c418aa214c67e5eeb56744158873139aa03c18a68f5b726ccf3c"
+  },
+  "accepted": true,
+  "product_revision": "f610fa6471389127bf9e41f178612251502a0418",
+  "audit_sha256": "4f420cbde474c0a9fa0db8066de94433a09c46815f695824284616a02cc455cc",
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "RELAYDENY01–03, with corrected project snapshots in A2."
+  }
+}
