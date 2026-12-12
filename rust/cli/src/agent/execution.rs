@@ -49,6 +49,7 @@ struct Wait {
     resume: bool,
 }
 struct Engine {
+    shells: shell::Registry,
     adapter: Arc<Adapter>,
     coordinator: Arc<Coordinator<&'static str>>,
     waits: BTreeMap<u64, Wait>,
@@ -961,6 +962,7 @@ impl Engine {
         let coordinator = Arc::new(coordinator);
         adapter.coordinator.set(Arc::downgrade(&coordinator)).ok();
         Self {
+            shells: shell::Registry::default(),
             adapter,
             coordinator,
             waits: BTreeMap::new(),
@@ -1062,6 +1064,25 @@ impl Engine {
         adapter: bool,
     ) -> Result<Option<Value>> {
         let op = r["op"].as_str().ok_or("INVALID_REQUEST")?;
+        if op == "shell.create" {
+            let profile = &self.adapter.c;
+            if adapter
+                || !profile.logical
+                || profile.tool_policy != "shell"
+                || profile.permission.is_some()
+                || profile.filesystem_policy.is_some()
+                || profile.shell_network_policy.is_some()
+            {
+                return Err("INVALID_REQUEST");
+            }
+            return self.shells.create(r, &profile.directory).map(Some);
+        }
+        if op == "shell.get" {
+            if adapter {
+                return Err("INVALID_REQUEST");
+            }
+            return self.shells.get(r).map(Some);
+        }
         // The adapter capability comes from the private transport envelope,
         // never from public JSONL or HTTP request fields.
         let admission = adapter && r["admission"] == true;
@@ -2027,6 +2048,7 @@ impl Engine {
         Ok(Some(Value::Null))
     }
     async fn shutdown(&mut self) -> Result<()> {
+        self.shells.close();
         for profile in self.adapter.c.locations.values() {
             profile.forms.close();
             if let Some(permission) = &profile.permission {

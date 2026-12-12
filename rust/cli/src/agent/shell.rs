@@ -62,27 +62,33 @@ impl Pipe {
         emit(event);
         self.emitted = end;
     }
-    fn drain(&mut self, stream: &str, context: &Value) {
+    fn drain(&mut self, stream: &str, context: Option<&Value>) {
         // Bound each pass so continuous output cannot starve cancellation.
         for _ in 0..16 {
             let mut chunk = [0; 8192];
             match self.reader.read(&mut chunk) {
                 Ok(0) => {
                     self.closed = true;
-                    self.output(stream, context, true);
+                    if let Some(context) = context {
+                        self.output(stream, context, true);
+                    }
                     break;
                 }
                 Ok(count) => {
                     let keep = count.min(LIMIT.saturating_sub(self.bytes.len()));
                     self.bytes.extend_from_slice(&chunk[..keep]);
                     self.truncated |= keep != count;
-                    self.output(stream, context, self.bytes.len() == LIMIT);
+                    if let Some(context) = context {
+                        self.output(stream, context, self.bytes.len() == LIMIT);
+                    }
                 }
                 Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => break,
                 Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
                 Err(_) => {
                     self.closed = true;
-                    self.output(stream, context, true);
+                    if let Some(context) = context {
+                        self.output(stream, context, true);
+                    }
                     break;
                 }
             }
@@ -246,8 +252,8 @@ async fn run(
     let mut cancelled = false;
     let mut status = None;
     loop {
-        stdout.drain("stdout", &context);
-        stderr.drain("stderr", &context);
+        stdout.drain("stdout", Some(&context));
+        stderr.drain("stderr", Some(&context));
         if status.is_none() {
             status = match child.try_wait() {
                 Ok(status) => status,
@@ -288,4 +294,198 @@ async fn run(
     Ok(
         json!({"stdout":String::from_utf8_lossy(&stdout.bytes),"stderr":String::from_utf8_lossy(&stderr.bytes),"exit":status.and_then(|s| s.code()),"signal":status.and_then(|s| s.signal()),"timedOut":timed_out,"cancelled":cancelled,"truncated":stdout.truncated || stderr.truncated}),
     )
+}
+
+#[derive(Default)]
+pub(super) struct Registry {
+    entries: Vec<OwnedProcess>,
+    sequence: u64,
+}
+struct OwnedProcess {
+    info: Value,
+    stop: std::sync::mpsc::Sender<()>,
+    worker: Option<std::thread::JoinHandle<()>>,
+}
+// Ownership begins immediately after spawn, including failures while preparing pipes
+// or transferring the child to its worker.
+struct ChildOwner {
+    child: std::process::Child,
+    owned: bool,
+}
+impl ChildOwner {
+    fn exited(&mut self) -> std::io::Result<bool> {
+        if !self.owned {
+            return Err(std::io::Error::from_raw_os_error(libc::ECHILD));
+        }
+        loop {
+            let mut status = unsafe { std::mem::zeroed::<libc::siginfo_t>() };
+            // WNOWAIT keeps the group leader unreaped and its numeric identity
+            // reserved until all process-group signals have been sent.
+            let result = unsafe {
+                libc::waitid(
+                    libc::P_PID,
+                    self.child.id() as libc::id_t,
+                    &mut status,
+                    libc::WEXITED | libc::WNOHANG | libc::WNOWAIT,
+                )
+            };
+            if result == 0 {
+                return Ok(unsafe { status.si_pid() } != 0);
+            }
+            let error = std::io::Error::last_os_error();
+            if error.kind() == std::io::ErrorKind::Interrupted {
+                continue;
+            }
+            // No later cleanup may signal an identity whose ownership we
+            // cannot establish, including ECHILD from an external reaper.
+            self.owned = false;
+            return Err(error);
+        }
+    }
+    fn signal(&mut self, signal: i32) {
+        if self.exited().is_ok() {
+            unsafe {
+                libc::kill(-(self.child.id() as i32), signal);
+            }
+        }
+    }
+}
+impl Drop for ChildOwner {
+    fn drop(&mut self) {
+        self.signal(libc::SIGKILL);
+        if self.owned {
+            let _ = self.child.wait();
+            self.owned = false;
+        }
+    }
+}
+impl Registry {
+    pub(super) fn create(&mut self, request: &Value, directory: &str) -> Result<Value> {
+        if request.as_object().is_none_or(|object| {
+            object
+                .keys()
+                .any(|key| !["id", "op", "command", "cwd", "timeout"].contains(&key.as_str()))
+        }) {
+            return Err("INVALID_REQUEST");
+        }
+        let command = request["command"].as_str().ok_or("INVALID_REQUEST")?;
+        let cwd = request.get("cwd").map_or(Ok(directory), |value| {
+            value.as_str().ok_or("INVALID_REQUEST")
+        })?;
+        if !Path::new(cwd).is_absolute() || !Path::new(cwd).is_dir() {
+            return Err("INVALID_REQUEST");
+        }
+        let cwd = std::fs::canonicalize(cwd).map_err(|_| "INVALID_REQUEST")?;
+        let cwd = cwd.to_str().ok_or("INVALID_REQUEST")?;
+        let timeout = request.get("timeout").map_or(Ok(120000), |value| {
+            value
+                .as_u64()
+                .filter(|timeout| (1..=120000).contains(timeout))
+                .ok_or("INVALID_REQUEST")
+        })?;
+        let started = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(|_| "TOOL_FAILED")?
+            .as_millis();
+        let mut child = ChildOwner {
+            child: Command::new("/bin/bash")
+                .args(["--noprofile", "--norc", "-c", command])
+                .current_dir(cwd)
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .process_group(0)
+                .spawn()
+                .map_err(|_| "TOOL_FAILED")?,
+            owned: true,
+        };
+        drop(child.child.stdin.take());
+        let mut stdout = Pipe::new(child.child.stdout.take().ok_or("TOOL_FAILED")?)?;
+        let mut stderr = Pipe::new(child.child.stderr.take().ok_or("TOOL_FAILED")?)?;
+        self.sequence += 1;
+        let info = json!({"id":format!("sh_{}",self.sequence),"command":command,"cwd":cwd,"metadata":{},"time":{"started":started},"pid":child.child.id()});
+        let (stop, receive) = std::sync::mpsc::channel();
+        let worker = std::thread::Builder::new()
+            .name("owned-shell".to_owned())
+            .spawn(move || {
+                let started = Instant::now();
+                let mut termination = None;
+                let mut exited = false;
+                loop {
+                    stdout.drain("stdout", None);
+                    stderr.drain("stderr", None);
+                    if !exited {
+                        match child.exited() {
+                            Ok(status) => exited = status,
+                            Err(_) => break,
+                        }
+                    }
+                    let closing = match receive.recv_timeout(Duration::from_millis(10)) {
+                        Ok(()) | Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => true,
+                        Err(std::sync::mpsc::RecvTimeoutError::Timeout) => false,
+                    };
+                    if termination.is_none()
+                        && (closing
+                            || exited
+                            || started.elapsed() >= Duration::from_millis(timeout))
+                    {
+                        child.signal(libc::SIGTERM);
+                        termination = Some(Instant::now());
+                    }
+                    if termination
+                        .is_some_and(|at: Instant| at.elapsed() >= Duration::from_millis(200))
+                    {
+                        child.signal(libc::SIGKILL);
+                        if exited && stdout.closed && stderr.closed {
+                            break;
+                        }
+                    }
+                    if termination.is_some_and(|at| at.elapsed() >= Duration::from_millis(1000)) {
+                        break;
+                    }
+                }
+                // ChildOwner kills remaining group members and reaps before the worker exits.
+                drop(child);
+            })
+            .map_err(|_| "TOOL_FAILED")?;
+        self.entries.push(OwnedProcess {
+            info: info.clone(),
+            stop,
+            worker: Some(worker),
+        });
+        Ok(info)
+    }
+    pub(super) fn get(&self, request: &Value) -> Result<Value> {
+        if request.as_object().is_none_or(|object| {
+            object
+                .keys()
+                .any(|key| !["id", "op", "shellID"].contains(&key.as_str()))
+        }) {
+            return Err("INVALID_REQUEST");
+        }
+        let id = request["shellID"]
+            .as_str()
+            .filter(|id| !id.is_empty())
+            .ok_or("INVALID_REQUEST")?;
+        self.entries
+            .iter()
+            .find(|entry| entry.info["id"] == id)
+            .map(|entry| entry.info.clone())
+            .ok_or("NOT_FOUND")
+    }
+    pub(super) fn close(&mut self) {
+        for entry in &self.entries {
+            let _ = entry.stop.send(());
+        }
+        for entry in &mut self.entries {
+            if let Some(worker) = entry.worker.take() {
+                let _ = worker.join();
+            }
+        }
+    }
+}
+impl Drop for Registry {
+    fn drop(&mut self) {
+        self.close();
+    }
 }
