@@ -23458,7 +23458,113 @@
           ]
         }
       ]
+    },
+    "M4.05.r07": {
+      "budget_id": "M4.05.r07",
+      "aliases": [
+        "5-011"
+      ],
+      "limit": 14,
+      "attempts_used": 7,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "The five shared M4.05.a/b cycles covered timeout and cancel. Later atomic CWD/environment/stdin/streams/outcome work does not reset this budget. The reused 5-009/a8 full native pass is current runtime evidence, while the combined Original reference initially predates 2.3.2.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "outcome": "Native shell corpus found loss of the synthetic inherited environment.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v101-r1/exit.json",
+              "sha256": "854788b9ccdd6894f789b6c4aebd704793fc0df756ddac9fb23aa7bf07d9283e"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "outcome": "Measurement did not verify live streaming output timing.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v102-r2/exit.json",
+              "sha256": "5edb66c037899c3f109c3557ef897693dec97e794cafe46f849cdc72e4371173"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "outcome": "Cases ran but test-resource warnings required cleanup correction.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v103-r3/exit.json",
+              "sha256": "fa7ac4596353f89ce9c83d6b5576e13789934e58b7bc0a6fed0b68e63a21279a"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "outcome": "Review found split UTF-8 output defect in the shared shell corpus.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v103-r4/review-result.json",
+              "sha256": "24bc54f162ddc9f2316fe143777c5bf0fa795c3b296d740e8599629225258c80"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "outcome": "Shared M4.05.a/b corpus accepted; active cancel, timeout, next prompt and no delayed child marker on both then-matched public surfaces.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v104-r5/review-result.json",
+              "sha256": "ea2f8adae657c30355f2d6a4d54b568ad19af819633f26c1e0c30d44e91f638d"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T11:00:26.916226+00:00",
+          "scope": "Reuse accepted timeout/cancel native corpus and outcomes; resolve any still-open pinned Original 2.3.2 parity and owned descendant cleanup bound.",
+          "ended_at": "2026-12-12T11:04:42.097511+00:00",
+          "reason": "setup_failure",
+          "check_result": "NOT_RUN",
+          "outcome": "Original Shell API request did not return HTTP headers in 12 seconds; no terminal parity conclusion. Reused native implementation hash and canonical verified.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-cancel/attempt-06.json",
+              "sha256": "502ece8468ec2a3f11e9ba64c65250893c600728b93709d64b0d77cf692269c0"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "accepted",
+          "started_at": "2026-12-12T11:04:42.097511+00:00",
+          "scope": "Warm and verify pinned public location before first shell POST, capture bounded HTTP stages and diagnose cancellation only after actual readiness.",
+          "ended_at": "2026-12-12T11:07:32.344166+00:00",
+          "check_result": "PASS",
+          "outcome": "Native exact matching timeout/cancel results, next prompts, settlement, cleanup and absence of delayed marker reused from same production binary. Pinned Original managed timeout SIGTERM and active DELETE matched READY, no delayed marker or surviving owned command/child. Review CLEAR.",
+          "commit": "c1303c3df57dc7003460b671df8b1fd2eadc52eb",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-cancel/attempt-07.json",
+              "sha256": "2e4b448ad6d11c2b4aa1c6c8740682b9b784960b3db67be174c837538dd4e1e9"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T10:59:51.733736+00:00"
+  "updated_at": "2026-12-12T11:07:32.344166+00:00"
 }

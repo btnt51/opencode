@@ -1,0 +1,170 @@
+{
+  "story": "5-011",
+  "legacy": "M4.05.r07",
+  "attempt": 7,
+  "accepted": true,
+  "original": {
+    "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "command_sha256": "f3aa6915c59c661c8454b3b0d61a08f42882ef1c2354811f38115fa5e503723c",
+    "cases": [
+      {
+        "case": "timeout",
+        "timeout_ms": 200,
+        "pid_reported": 152791,
+        "pid_at_creation": {
+          "pid": 152791,
+          "state": "S",
+          "parent": 152784,
+          "group": 152791,
+          "start_tick": 15406484
+        },
+        "cwd_matches_native": true,
+        "terminal_status": "timeout",
+        "exit": null,
+        "signal": "SIGTERM",
+        "output": "READY\n",
+        "delete_http": 204,
+        "after_delete_http": 404,
+        "marker_absent_after_three_seconds": true,
+        "service_alive": true
+      },
+      {
+        "case": "cancel",
+        "timeout_ms": 10000,
+        "pid_reported": 152804,
+        "pid_at_creation": {
+          "pid": 152804,
+          "state": "S",
+          "parent": 152784,
+          "group": 152804,
+          "start_tick": 15407088
+        },
+        "cwd_matches_native": true,
+        "pre_delete_status": "running",
+        "output": "READY\n",
+        "shell_before_delete": {
+          "pid": 152804,
+          "state": "S",
+          "parent": 152784,
+          "group": 152804,
+          "start_tick": 15407088
+        },
+        "children_before_delete": [
+          {
+            "pid": 152806,
+            "state": "S",
+            "parent": 152804,
+            "group": 152804,
+            "start_tick": 15407089
+          }
+        ],
+        "process_path": "child-of-another-owned-process",
+        "delete_http": 204,
+        "after_delete_http": 404,
+        "marker_absent_after_three_seconds": true,
+        "service_alive": true,
+        "same_owned_processes_still_running": []
+      }
+    ],
+    "version": "2.3.2",
+    "serve_service": true,
+    "last_public_stage": {
+      "path": [
+        "api",
+        "shell"
+      ],
+      "method": "GET"
+    },
+    "shell_list_ready": true,
+    "fixture_unchanged": true,
+    "original_seed_unchanged": true,
+    "original_reaped": true,
+    "profile_removed": true
+  },
+  "original_raw_sha256": "35a2247b62564b2830e21308a567dd2085c42e96aebbcb2db58e7a86bef286c3",
+  "original_scope": "Managed service profile. The observed shell parent differed from the service PID. Direct fallback behavior was outside the observed profile.",
+  "native_raw_sha256": "79b437fd1293771ea0ba0eb34fe0652b337fdc59a0c30fca86869f039f85a738",
+  "native_audit": {
+    "matched": {
+      "timeout": {
+        "result": {
+          "stdout": "READY\n",
+          "stderr": "",
+          "exit": null,
+          "signal": 15,
+          "timedOut": true,
+          "cancelled": false,
+          "truncated": false
+        },
+        "next_prompt": "NEXT_DONE",
+        "marker_absent": true,
+        "exact_history": true
+      },
+      "cancel": {
+        "result": {
+          "stdout": "READY\n",
+          "stderr": "",
+          "exit": null,
+          "signal": 15,
+          "timedOut": false,
+          "cancelled": true,
+          "truncated": false
+        },
+        "next_prompt": "NEXT_DONE",
+        "marker_absent": true,
+        "exact_history": true,
+        "interrupted": true,
+        "resume_error": "INTERRUPTED"
+      }
+    },
+    "public_close": {
+      "attempted": true,
+      "request_sent": true,
+      "reply": {
+        "id": 37,
+        "ok": true,
+        "result": null
+      },
+      "exit_code": 0,
+      "method": "public-close",
+      "reader_threads": {
+        "stdout_dispatcher": {
+          "alive_after_initial_join": false
+        },
+        "stderr_reader": {
+          "alive_after_initial_join": false
+        }
+      },
+      "handles": {
+        "stdin": {
+          "closed": true
+        },
+        "stdout": {
+          "closed": true
+        },
+        "stderr": {
+          "closed": true
+        }
+      },
+      "elapsed_seconds": 0.3851315919891931
+    }
+  },
+  "checks": {
+    "reused_native_corpus_5_009_a8": {
+      "exit": 0,
+      "seconds": 27.397,
+      "test_commit": "c8614096c1c5bc034bfdf5fd496530a16ea5a09c",
+      "same_production_and_binary": true,
+      "binary_sha256": "8d303d83d000b9b23214ec5cd0285651ea372168508429fc0cdb97839bc89c00"
+    },
+    "canonical_a6_same_product": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35
+    }
+  },
+  "review": {
+    "verdict": "CLEAR"
+  },
+  "candidate_commit": "c1303c3df57dc7003460b671df8b1fd2eadc52eb"
+}
