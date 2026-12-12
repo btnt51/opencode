@@ -10,6 +10,7 @@ import http.server
 import hashlib
 import json
 import os
+import shlex
 import subprocess
 import tempfile
 import threading
@@ -368,8 +369,10 @@ class NativeShellTests(unittest.TestCase):
         payload = {"cases": self.case_records, "synthetic_environment": {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in self.agent.events if e.get("event", "").startswith("tool.")], "native_operations": self.agent.operations, "outcome03_public_captures": self.outcome_captures}
         (self.artifacts / "original-comparison-inputs.json").write_text(json.dumps(payload, indent=2) + "\n")
 
-    def run_recorded_success(self, case, command, expected_stdout, cwd, environment=None, expected_markers=(), expected_stderr=""):
+    def run_recorded_success(self, case, command, expected_stdout, cwd, environment=None, expected_markers=(), expected_stderr="", setup_agent=None, resume_action=None, early_receipt=None):
         agent = self.launch(environment=environment)
+        if setup_agent:
+            setup_agent(agent)
         self.server.command = command
         self.server.cwd = str(cwd)
         self.server.workdir = str(cwd)
@@ -387,7 +390,7 @@ class NativeShellTests(unittest.TestCase):
             )
             for path in sorted(self.project.rglob("*"))
         }
-        observations = {"case": case, "command": command, "cwd": str(cwd), "timeout": 5000, "expected_stdout": expected_stdout, "expected_stderr": expected_stderr, "expected_markers": list(expected_markers), "native": {"project_before": project_before}}
+        observations = {"case": case, "command": command, "cwd": str(cwd), "timeout": 5000, "expected_stdout": expected_stdout, "expected_stderr": expected_stderr, "expected_markers": list(expected_markers), "native": {"project_before": project_before, "early_receipt": early_receipt}}
         completed = result = history = resume = continuation = None
         primary_error = None
         secondary_errors = []
@@ -396,7 +399,7 @@ class NativeShellTests(unittest.TestCase):
             self.record_case(observations, environment=environment)
             agent.send("session.create", sessionID=case)
             agent.send("session.prompt", sessionID=case, itemID=f"{case}-input", text=case, resume=False)
-            resume = agent.send("session.resume", sessionID=case, timeout=10)
+            resume = resume_action(agent, case) if resume_action else agent.send("session.resume", sessionID=case, timeout=10)
             completed = agent.until_event(lambda event: event.get("event") == "tool.completed" and event.get("sessionID") == case, timeout=12)
             result = json.loads(completed["content"])
             requests = self.server.requests[requests_before:]
@@ -418,7 +421,7 @@ class NativeShellTests(unittest.TestCase):
             tool_messages = [message for message in history if message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID")]
             continuation_tool_messages = [message for message in continuation.get("messages", []) if message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID")] if continuation else []
             final_assistant = next((message for message in reversed(history) if message.get("role") == "assistant"), None)
-            observations["native"] = {"result": result, "completed": completed, "outputs": outputs, "history": history, "provider_requests": requests, "resume": resume, "history_tool_messages": tool_messages, "continuation_tool_messages": continuation_tool_messages, "final_assistant": final_assistant, "project_before": project_before, "project_after": project_after}
+            observations["native"] = {"result": result, "completed": completed, "outputs": outputs, "history": history, "provider_requests": requests, "resume": resume, "history_tool_messages": tool_messages, "continuation_tool_messages": continuation_tool_messages, "final_assistant": final_assistant, "project_before": project_before, "project_after": project_after, "early_receipt": early_receipt}
             self.record_case(observations, environment=environment)
         except Exception as error:
             primary_error = error
@@ -472,6 +475,17 @@ class NativeShellTests(unittest.TestCase):
                 secondary_errors.append(f"provider thread join: {error}")
             observations["native"]["provider_close_outcome"] = provider_outcome
             observations["native"]["agent_reader_threads"] = agent.close_outcome.get("reader_threads", {})
+            if early_receipt is not None:
+                try:
+                    Path(early_receipt["marker_path"]).unlink(missing_ok=True)
+                    early_receipt["marker_removed"] = not Path(early_receipt["marker_path"]).exists()
+                except Exception as marker_error:
+                    early_receipt["marker_cleanup_error"] = str(marker_error)
+                    secondary_errors.append(f"marker cleanup: {marker_error}")
+                early_receipt["worker_joined"] = early_receipt.get("worker_joined", False)
+                early_receipt["agent_closed"] = agent.process.poll() is not None and agent.close_outcome.get("exit_code") == 0
+                early_receipt["provider_closed"] = provider_outcome == {"shutdown": True, "server_close": True, "thread_joined": True}
+                observations["native"]["early_receipt"] = early_receipt
             observations["native"]["secondary_errors"] = secondary_errors
             try:
                 self.record_case(observations, environment=environment)
@@ -785,6 +799,109 @@ class NativeShellTests(unittest.TestCase):
             (self.artifacts / "original-comparison-inputs.json").write_text(json.dumps(payload, indent=2) + "\n")
         finally:
             self.agent = agent
+
+    def test_shell_stdout_streams_before_process_exit(self):
+        marker = Path(os.environ["ROOT_SHELL_RELEASE_MARKER"])
+        self.assertTrue(marker.is_absolute())
+        self.assertFalse(marker.exists())
+        command = (
+            "printf 'FIRST\\n' &&\n"
+            f"while [ ! -f {shlex.quote(str(marker))} ]; do sleep 0.02; done &&\n"
+            "printf 'LAST\\n'"
+        )
+        receipt = {
+            "marker_path": str(marker),
+            "marker_initially_absent": True,
+            "event": None,
+            "content": None,
+            "live_pid_witness": None,
+            "observed_monotonic": None,
+            "release_monotonic": None,
+            "worker_joined": False,
+        }
+
+        def setup_agent(agent):
+            agent.watch_output = {"sessionID": "stream-release", "text": "FIRST"}
+
+        def resume_while_observing(agent, case):
+            worker_outcome = {"reply": None, "exception": None}
+
+            def resume():
+                try:
+                    worker_outcome["reply"] = agent.send("session.resume", sessionID=case, timeout=10)
+                except Exception as error:
+                    worker_outcome["exception"] = error
+
+            worker = threading.Thread(target=resume)
+            worker.start()
+            observation_error = None
+            try:
+                first = agent.until_event(lambda event: event.get("event") == "tool.output" and event.get("sessionID") == case and event.get("stream") == "stdout" and "FIRST\n" in event.get("text", ""), timeout=12)
+                event_index = agent.events.index(first)
+                receipt.update({
+                    "event": first,
+                    "content": first.get("text"),
+                    "live_pid_witness": agent.live_progress,
+                    "observed_monotonic": agent.event_times[event_index],
+                })
+                self.record_outcome_capture(case, {"case": case, "early_receipt": receipt})
+                self.assertEqual(agent.live_progress["pid"], next(event["pid"] for event in agent.events if event.get("event") == "tool.started" and event.get("sessionID") == case and event.get("callID") == first.get("callID")))
+                self.assertTrue(agent.live_progress["alive"])
+                self.assertTrue(agent.live_progress["non_zombie"])
+                self.assertIsNone(agent.process.poll())
+                self.assertFalse(any(event.get("event") == "tool.completed" and event.get("sessionID") == case for event in agent.events))
+                self.assertFalse(marker.exists())
+                receipt["release_monotonic"] = time.monotonic()
+                marker.write_text("release\n")
+                self.record_outcome_capture(case, {"case": case, "early_receipt": receipt})
+                worker.join(timeout=8)
+                receipt["worker_joined"] = not worker.is_alive()
+                if worker.is_alive():
+                    raise TimeoutError("public resume did not settle after marker release")
+            except Exception as error:
+                observation_error = error
+                receipt["observation_exception"] = {"type": type(error).__name__, "message": str(error)}
+            finally:
+                if not marker.exists() and agent.process.poll() is None:
+                    try:
+                        agent.send("session.interrupt", sessionID=case, awaitSettlement=True, timeout=8)
+                    except Exception as error:
+                        receipt["release_cleanup_error"] = str(error)
+                worker.join(timeout=2)
+                receipt["worker_joined"] = not worker.is_alive()
+                if worker_outcome["exception"] is not None:
+                    error = worker_outcome["exception"]
+                    receipt["resume_exception"] = {"type": type(error).__name__, "message": str(error), "repr": repr(error)}
+                if observation_error is not None and worker_outcome["exception"] is not None:
+                    receipt["worker_exception_diagnostic"] = receipt["resume_exception"]
+            if observation_error is not None:
+                raise observation_error
+            if worker_outcome["exception"] is not None:
+                raise worker_outcome["exception"]
+            if worker_outcome["reply"] is None:
+                error = RuntimeError("public resume worker returned no reply")
+                receipt["resume_exception"] = {"type": type(error).__name__, "message": str(error), "repr": repr(error)}
+                raise error
+            return worker_outcome["reply"]
+
+        native = self.run_recorded_success(
+            "stream-release",
+            command,
+            "FIRST\nLAST\n",
+            self.project,
+            expected_markers=["FIRST", "LAST"],
+            setup_agent=setup_agent,
+            resume_action=resume_while_observing,
+            early_receipt=receipt,
+        )
+        self.assertLess(receipt["observed_monotonic"], receipt["release_monotonic"])
+        last_event = next(event for event in native["outputs"] if event.get("stream") == "stdout" and "LAST\n" in event.get("text", ""))
+        self.assertLess(receipt["release_monotonic"], self.agent.event_times[self.agent.events.index(last_event)])
+        self.assertLess(self.agent.events.index(last_event), self.agent.events.index(native["completed"]))
+        self.assertTrue(receipt["marker_removed"])
+        self.assertTrue(receipt["worker_joined"])
+        self.assertTrue(receipt["agent_closed"])
+        self.assertTrue(receipt["provider_closed"])
 
     def test_shell_command_environment_overrides_are_scoped(self):
         environment = {"SYNTHETIC_OVERRIDE": "parent-value", "SYNTHETIC_UNSET": "parent-present"}
