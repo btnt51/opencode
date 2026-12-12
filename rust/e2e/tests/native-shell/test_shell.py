@@ -7,6 +7,7 @@ uses only the public JSONL protocol and a deterministic loopback SSE provider.
 from __future__ import annotations
 
 import http.server
+import hashlib
 import json
 import os
 import subprocess
@@ -355,6 +356,154 @@ class NativeShellTests(unittest.TestCase):
         input_index = next(index for index, message in enumerate(history) if message.get("role") == "user" and message.get("itemID") == f"{case}-next")
         self.assertTrue(any(message.get("role") == "assistant" and "NEXT_DONE" in message.get("content", "") for message in history[input_index + 1 :]))
         self.assertTrue(any(message.get("role") == "tool" for message in history))
+
+    def test_shell_pwd_uses_requested_working_directory(self):
+        agent = self.launch()
+        case = "cwd"
+        work = self.comparison / "cwd-work"
+        work.mkdir(exist_ok=True)
+        fixture_file = work / "preserved.txt"
+        fixture_link = work / "preserved-link"
+        if fixture_file.exists():
+            if fixture_file.read_bytes() != b"cwd fixture\n":
+                raise AssertionError("cwd fixture file has unexpected contents")
+        else:
+            fixture_file.write_bytes(b"cwd fixture\n")
+        if fixture_link.is_symlink():
+            if os.readlink(fixture_link) != fixture_file.name:
+                raise AssertionError("cwd fixture symlink has unexpected target")
+        elif fixture_link.exists():
+            raise AssertionError("cwd fixture link path is not a symlink")
+        else:
+            fixture_link.symlink_to(fixture_file.name)
+        command = "pwd"
+        expected_stdout = f"{work}\n"
+        self.server.command = command
+        self.server.cwd = str(work)
+        self.server.workdir = str(work)
+        self.server.timeout = 5000
+        requests_before = len(self.server.requests)
+        def snapshot_project():
+            snapshot = {}
+            for path in sorted(self.project.rglob("*")):
+                relative = str(path.relative_to(self.project))
+                if path.is_symlink():
+                    snapshot[relative] = {"type": "symlink", "target": os.readlink(path)}
+                elif path.is_dir():
+                    snapshot[relative] = {"type": "directory"}
+                elif path.is_file():
+                    snapshot[relative] = {"type": "file", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                else:
+                    snapshot[relative] = {"type": "other"}
+            return snapshot
+
+        project_before = snapshot_project()
+        observations = {"case": case, "command": command, "cwd": str(work), "timeout": 5000, "expected_stdout": expected_stdout, "expected_stderr": "", "expected_markers": [str(work)], "native": {"project_before": project_before}}
+        completed = None
+        result = None
+        history = None
+        continuation = None
+        resume = None
+        primary_error = None
+        secondary_errors = []
+        try:
+            self.record_case(observations)
+            agent.send("session.create", sessionID=case)
+            agent.send("session.prompt", sessionID=case, itemID=f"{case}-input", text=case, resume=False)
+            resume = agent.send("session.resume", sessionID=case, timeout=10)
+            completed = agent.until_event(lambda event: event.get("event") == "tool.completed" and event.get("sessionID") == case, timeout=12)
+            result = json.loads(completed["content"])
+            requests = self.server.requests[requests_before:]
+            continuation = requests[1] if len(requests) > 1 else None
+            history = agent.send("session.history", sessionID=case)["result"]["messages"]
+            outputs = [event for event in agent.events if event.get("event") == "tool.output" and event.get("sessionID") == case and event.get("callID") == completed.get("callID")]
+            project_after = snapshot_project()
+            tool_messages = [message for message in history if message.get("role") == "tool" and message.get("tool_call_id") == "shell-call"]
+            continuation_tool_messages = [message for message in continuation.get("messages", []) if message.get("role") == "tool" and message.get("tool_call_id") == "shell-call"] if continuation else []
+            final_assistant = next((message for message in reversed(history) if message.get("role") == "assistant"), None)
+            observations["native"] = {"result": result, "completed": completed, "outputs": outputs, "history": history, "provider_requests": requests, "resume": resume, "history_tool_messages": tool_messages, "continuation_tool_messages": continuation_tool_messages, "final_assistant": final_assistant, "project_before": project_before, "project_after": project_after}
+            self.record_case(observations)
+        except Exception as error:
+            primary_error = error
+            try:
+                project_after = snapshot_project()
+            except Exception as snapshot_error:
+                project_after = {"error": str(snapshot_error)}
+                secondary_errors.append(f"failure snapshot: {snapshot_error}")
+            observations["native"].update({"completed": completed, "history": history, "provider_requests": self.server.requests[requests_before:], "resume": resume, "project_after": project_after, "error": str(error)})
+            try:
+                self.record_case(observations)
+            except Exception as persist_error:
+                secondary_errors.append(f"evidence persistence: {persist_error}")
+        finally:
+            try:
+                agent.close()
+            except Exception as error:
+                secondary_errors.append(f"agent close: {error}")
+            observations["native"]["close_outcome"] = agent.close_outcome
+            observations["native"]["process_exit_code"] = agent.process.poll()
+            provider_outcome = {"shutdown": None, "server_close": None, "thread_joined": False}
+            try:
+                self.server.shutdown()
+                provider_outcome["shutdown"] = True
+                # tearDown also calls shutdown; keep this completed cleanup idempotent.
+                self.server.shutdown = lambda: None
+            except Exception as error:
+                provider_outcome["shutdown"] = {"error": str(error)}
+                secondary_errors.append(f"provider shutdown: {error}")
+            try:
+                self.server.server_close()
+                provider_outcome["server_close"] = True
+                self.server.server_close = lambda: None
+            except Exception as error:
+                provider_outcome["server_close"] = {"error": str(error)}
+                secondary_errors.append(f"provider server_close: {error}")
+            try:
+                self.thread.join(timeout=5)
+                provider_outcome["thread_joined"] = not self.thread.is_alive()
+                if not provider_outcome["thread_joined"]:
+                    secondary_errors.append("provider thread remained alive after join")
+            except Exception as error:
+                provider_outcome["thread_join_error"] = str(error)
+                secondary_errors.append(f"provider thread join: {error}")
+            observations["native"]["provider_close_outcome"] = provider_outcome
+            observations["native"]["agent_reader_threads"] = agent.close_outcome.get("reader_threads", {})
+            observations["native"]["secondary_errors"] = secondary_errors
+            try:
+                self.record_case(observations)
+            except Exception as error:
+                secondary_errors.append(f"final evidence persistence: {error}")
+                if primary_error is None:
+                    primary_error = error
+
+        if primary_error is not None:
+            raise primary_error
+        if secondary_errors:
+            self.fail("cleanup or evidence persistence failed: " + "; ".join(secondary_errors))
+        self.assertTrue(resume["ok"])
+        self.assertEqual(completed.get("name"), "shell")
+        self.assertEqual(completed.get("itemID"), f"{case}-input")
+        self.assertEqual(completed.get("callID"), "shell-call")
+        self.assertEqual(result, {"stdout": expected_stdout, "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
+        self.assertEqual("".join(event.get("text", "") for event in observations["native"]["outputs"] if event.get("stream") == "stdout"), expected_stdout)
+        self.assertEqual("".join(event.get("text", "") for event in observations["native"]["outputs"] if event.get("stream") == "stderr"), "")
+        self.assertTrue(all(event.get("itemID") == completed.get("itemID") and event.get("name") == "shell" for event in observations["native"]["outputs"]))
+        self.assertEqual(len(observations["native"]["provider_requests"]), 2)
+        self.assertNotIn("shell-call", json.dumps(observations["native"]["provider_requests"][0]))
+        self.assertIsNotNone(continuation)
+        self.assertEqual(len(observations["native"]["history_tool_messages"]), 1)
+        self.assertEqual(observations["native"]["history_tool_messages"][0].get("content"), completed.get("content"))
+        self.assertEqual(len(observations["native"]["continuation_tool_messages"]), 1)
+        self.assertEqual(observations["native"]["continuation_tool_messages"][0].get("content"), completed.get("content"))
+        self.assertEqual(observations["native"]["final_assistant"].get("content"), "CASE_DONE")
+        self.assertEqual(observations["native"]["project_after"], project_before)
+        self.assertEqual(agent.close_outcome.get("reply", {}).get("ok"), True)
+        self.assertIsNone(agent.close_outcome["reply"].get("result"))
+        self.assertEqual(agent.close_outcome.get("exit_code"), 0)
+        self.assertLessEqual(agent.close_outcome.get("elapsed_seconds", float("inf")), 10)
+        self.assertTrue(all(value.get("closed") for value in agent.close_outcome["handles"].values()))
+        self.assertTrue(all(not value.get("alive_after_final_join", value.get("alive_after_initial_join", False)) for value in agent.close_outcome["reader_threads"].values()))
+        self.assertEqual(observations["native"]["provider_close_outcome"], {"shutdown": True, "server_close": True, "thread_joined": True})
 
     def test_native_shell_public_scenarios(self):
         agent = self.launch()
