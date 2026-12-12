@@ -1,0 +1,44 @@
+{
+  "story": "5-012",
+  "legacy": "M4.07.c2",
+  "attempt": 10,
+  "accepted": false,
+  "reused_native_attempt": 8,
+  "original_public": {
+    "exit": 1,
+    "raw_sha256": "1f475705605f32197b868a4a12157e27747b71d07ca1bb8212efb9729312cb41",
+    "ready_generations": 2,
+    "structurally_completed_cases": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "case_13_content_mismatch": {
+      "original_content": "{\"error\":{\"type\":\"permission.rejected\",\"message\":\"Use a narrower command\"},\"content\":[]}",
+      "native_content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"Unable to execute command: printf 'FEEDBACK\\\\n' > markers/feedback.txt\"},\"content\":[]}",
+      "no_effect_both": true
+    },
+    "case_16": {
+      "running_ready": true,
+      "interrupt_ack": true,
+      "effect_absent": true,
+      "fresh_provider_request_observed": true,
+      "fresh_provider_response_finish_reason": "stop",
+      "committed_next_response": "unresolved; observer only read the last message",
+      "terminal_error_type": "tool.execution"
+    }
+  },
+  "reason": "Current Original feeds rejection feedback verbatim to the model. The carried Native shell path sends a generic execution error. The Original case 16 follow-up also requires a correlated history observation."
+}

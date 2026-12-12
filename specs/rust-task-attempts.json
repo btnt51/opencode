@@ -23564,7 +23564,222 @@
           ]
         }
       ]
+    },
+    "M4.07.c2": {
+      "budget_id": "M4.07.c2",
+      "aliases": [
+        "M4.07.r01",
+        "5-012"
+      ],
+      "limit": 14,
+      "attempts_used": 12,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Reconciled the production/test review correction, failed HTTP setup witness, corrected witness plus failed public corpus, and incomplete v1.0.2 continuation across the retained checkpoint and qualification artifacts. Original stable task ID stays M4.07.c2.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Seven-file production checkpoint passed, but independent review required public test corrections before the main corpus.",
+          "evidence": [
+            {
+              "path": "specs/rust-native-shell-permission-progress.json",
+              "sha256": "fa31f6b8817e383769bc657f120ea6697a9a928e613e7be2c9b3f13e912c5f73"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "First supplemental Case 3 HTTP witness assumed tool.started forwarding and failed; its recovery operation records the failed assumption.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-permission-v100-r1/http-witness/operation.json",
+              "sha256": "9e86dbc90338afb4c659525eb3288769268ee878d635808d8c0baccdfd26e4f3"
+            },
+            {
+              "path": "rust/target/qualification/native-shell-permission-v100-r1/http-witness-r2/operation.json",
+              "sha256": "1457c275b050c312ac7bfd2e9502304c17b335aa141e3db50a8bd4e196bb55bc"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "Corrected supplemental Case 3 witness and permission regression completed; the main corpus then failed at the Case 16 cancellation-result count.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-permission-v100-r1/http-witness-r2/operation.json",
+              "sha256": "1457c275b050c312ac7bfd2e9502304c17b335aa141e3db50a8bd4e196bb55bc"
+            },
+            {
+              "path": "rust/target/qualification/native-shell-permission-v100-r1/permission-regression/exit.json",
+              "sha256": "9d8967c3b21868d090d4b95a3dd4ecdfa0aca2c60addc162dd9210927025bbaf"
+            },
+            {
+              "path": "rust/target/qualification/native-shell-permission-v100-r1/exit.json",
+              "sha256": "3e9473925b5f507ebe3376bc94a742e3f419fc0e19abe5fe532518e925ffa290"
+            },
+            {
+              "path": "rust/target/qualification/native-shell-permission-v100-r1/unittest.log",
+              "sha256": "164fe369043bade1d6d4523864a92b713cfa7d99310fed55e9592be5d4c47e4f"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "imported": true,
+          "outcome": "The next configured-cancel correction has a v1.0.2 runtime manifest and build hashes, but no completed run or exit record. Reconciled as interrupted preparation, never as acceptance.",
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-permission-v102-r2/runtime-inputs.json",
+              "sha256": "b40f28454597933d6daba9e27518fc4e17a640cdfe0d311c70c122cfb47cfc50"
+            },
+            {
+              "path": "rust/target/qualification/native-shell-permission-v102-r2/build-source-hashes.json",
+              "sha256": "015654658c1784540e4029dcb2770a07c1dee8b682df379d4826ecf8836aacfa"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T11:10:13.153967+00:00",
+          "scope": "Reconcile already carried parser implementation and saved v1.0.2 public corpus; validate current Native and pinned Original shell allow/deny and effects before any corrective production edit.",
+          "ended_at": "2026-12-12T11:24:16.871809+00:00",
+          "reason": "failed_check",
+          "check_result": "FAIL",
+          "outcome": "Native case6 controller failed waiting for session.history. Actual shell and execution completed and history replied later. No Original run or established product defect. Re-run the same public corpus in isolation with fixed deadlines.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-permission/attempt-05.json",
+              "sha256": "1cae905f686c57755bb78a7d98499dea9684d790a539a2c58b0a8c8ab5f1104f"
+            },
+            {
+              "path": "specs/evidence/rust-m4-shell-permission/attempt-05-regressions.json",
+              "sha256": "a3e9da2c1ea152e4213053034f05e2c97f8bef5205e367d8bf7d6ea4f3d9ffde"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T11:26:41.149546+00:00",
+          "scope": "Repeat the unchanged Native permission corpus on a fresh isolated fixture without concurrent workload, preserving the documented deadlines. Then verify the still-applicable pinned Original and regression coverage.",
+          "ended_at": "2026-12-12T11:42:52.973765+00:00",
+          "reason": "failed_check",
+          "check_result": "FAIL",
+          "outcome": "Native cases 1–10 passed in isolation, including case6. Case11 always exceeded the public deadline in workspace-backed fixture DB; later actual success was recorded.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-permission/attempt-06.json",
+              "sha256": "6c600b38b1d74685b1b967411b735e01ba4f977e91c3b337ece621644ea49ffc"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T11:42:52.973765+00:00",
+          "scope": "Run the same Native corpus in isolation with SQLite and hot captures in own /tmp tmpfs, preserving exact public limits and process restart. Archive evidence before advancing to pinned comparison.",
+          "ended_at": "2026-12-12T12:00:54.140818+00:00",
+          "reason": "failed_check",
+          "check_result": "FAIL",
+          "outcome": "Native 1–17 passed with tmpfs and existing deadlines, including always/restart and configured active cancellation. Case18 natural close reached, then the saved Python test raised NameError before cases19/20.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-permission/attempt-07.json",
+              "sha256": "21f9f33f85f61861b85e902e7d9460e2f9dadd6ac414d21d49cd5a34a9fd5d94"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T12:02:06.104459+00:00",
+          "scope": "Analyst confirmed unchanged SHELLPERM01–06 after two failed correction rounds. Correct case18 verifier variable and preserve primary failure across evidence/cleanup; repeat full Native20 on tmpfs before pinned comparison.",
+          "ended_at": "2026-12-12T12:23:59.969097+00:00",
+          "reason": "setup_failure",
+          "check_result": "NOT_RUN",
+          "outcome": "Native full 20-call corpus accepted as runtime evidence with complete cleanup. Original observer stopped at setup before sending a scenario because it did not look in the explicit owned config directory.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-permission/attempt-08.json",
+              "sha256": "8bc3afcf490456ba4eea43f2b6b9ee8e17e46f34e13a939ef6f2cd955a60fe5a"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T12:23:59.969097+00:00",
+          "scope": "Reuse the verified A8 20-call Native receipt and exact fixture; source the managed credential from its actual owned config directory, compare remaining pinned Original cases, and verify pending regressions.",
+          "ended_at": "2026-12-12T12:25:50.475632+00:00",
+          "reason": "setup_failure",
+          "check_result": "NOT_RUN",
+          "outcome": "Explicit isolated auth worked and server event stream connected. Initial /api/model returned documented plugin-activation 503; no tool-case evidence. Diagnose bounded readiness/client profile before retry.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-permission/attempt-09.json",
+              "sha256": "78add115183bf68f86cfe47a5d3b109c08cc423b59b56d59f7bbd8a29ffead9f"
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T12:27:19.291828+00:00",
+          "scope": "Analyst confirmed unchanged SHELLPERM01–06 and reuse of Native20 A8. Poll pinned location plugin/model readiness by exact documented transient status and a shared absolute deadline, then compare Original18.",
+          "ended_at": "2026-12-12T12:31:27.932849+00:00",
+          "reason": "failed_check",
+          "check_result": "FAIL",
+          "outcome": "Pinned Original completed cases 1–15 structurally. Actual comparison found case13 feedback message/type mismatch. Case16 reached active cancellation and fresh provider request, but the observer did not prove committed next response. Preserve verified reference evidence and revise both briefs for the mismatch.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-permission/attempt-10.json",
+              "sha256": "6945579625480cfb17c397523b6d487a5edb62a6af52d9fe65e15aa1cb154fcd"
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T12:33:43.476080+00:00",
+          "scope": "Implement v2 shell-only corrective feedback parity, update public case13 witness, run full current Native20 and unresolved Original16–18 plus regressions, and review.",
+          "ended_at": "2026-12-12T12:39:49.935185+00:00",
+          "reason": "review_required_changes",
+          "check_result": "NOT_RUN",
+          "outcome": "Pinned Original reference now covers all 18 cases, including case16 correlated next response. Production review found no defects. Test review requires initial resource acquisition/snapshot to fall under independent cleanup and primary error capture.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-permission/attempt-11.json",
+              "sha256": "75e983ab20aa5c36e5cbcf57f3a60ab82d7955793fc386943caedc6471308790"
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "status": "accepted",
+          "started_at": "2026-12-12T12:39:49.935185+00:00",
+          "scope": "Protect initial public fixture and provider lifecycle; reuse unchanged production and verified Original18, then run full current Rust and affected runtime/regressions and targeted re-review.",
+          "ended_at": "2026-12-12T12:58:11.659122+00:00",
+          "check_result": "PASS",
+          "outcome": "Native20 and pinned Original18 parity verified within scope. Shell corrective feedback matches pinned reference in result, history and provider with code PERMISSION_CORRECTED; no unauthorized command effect. Full applicable regressions and Rust qualification PASS, review CLEAR.",
+          "commit": "1704605d07980368ef91a927e1cf630a733e0961",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-permission/attempt-12.json",
+              "sha256": "2d91e451fa5cbea45b229b0d86fb1ce6821f6c0118f3c0627b7a96013a9128fc"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T11:07:32.344166+00:00"
+  "updated_at": "2026-12-12T12:58:11.659122+00:00"
 }

@@ -1,0 +1,219 @@
+{
+  "story": "5-012",
+  "legacy": "M4.07.c2",
+  "attempt": 12,
+  "accepted": true,
+  "candidate_commit": "1704605d07980368ef91a927e1cf630a733e0961",
+  "build": {
+    "rust_binary_sha256": "7fb4b7c07b217d3bf1510c58ba0e065a6d3c98d37c9be0d4ffda2be8b43a5215",
+    "changed_rust_sources_sha256": {
+      "rust/cli/src/agent/permission.rs": "1336a93e08227c051cefbc65a92bec66983e295c8e4f92cfadc466b15ba15e2a",
+      "rust/cli/src/agent/logical.rs": "6f16041ec649f73177f05649f31556e664669cb4e04b174a2bed37142566951d",
+      "rust/cli/src/agent/shell.rs": "dd30a74b90201f99d26a80a9da3964fbe006d9c76d2f72c0838346e4e766e4ff"
+    },
+    "release_checks": {
+      "cargo-build": {
+        "exit": 0,
+        "raw_sha256": "17e14b9ef66f60b3aa0d975296c906c2e34943ea90a7fca3fad798375508a25b"
+      },
+      "cargo-test": {
+        "exit": 0,
+        "raw_sha256": "2fe92ac8ee13f002cf985411b4201af4dcce95f6d2ae7402f840c8387bbfa0ab",
+        "passed": 57,
+        "ignored": 10,
+        "failed": 0
+      },
+      "cargo-clippy": {
+        "exit": 0,
+        "raw_sha256": "eafe90130d02b1cf1b9977c2551744b9ae3eadaa8a3fae1c7145b9413db5f474"
+      },
+      "cargo-fmt": {
+        "exit": 0,
+        "same_rust_sources": true
+      },
+      "canonical": {
+        "exit": 0,
+        "successful_typecheck_tasks": 35,
+        "same_typescript_tree": true,
+        "raw_sha256": "d80c0e46f2365329c99fbf18b9faef4fb86aa07f7f6d4847b7ec0d7bb4fee72b"
+      },
+      "bridge_typecheck": {
+        "exit": 0,
+        "same_bridge_sources": true,
+        "raw_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87"
+      }
+    },
+    "sources_audited_against": "A11 staged production, unchanged for A12"
+  },
+  "feedback": {
+    "native_tool_content": "{\"error\":{\"type\":\"permission.rejected\",\"message\":\"Use a narrower command\"},\"content\":[]}",
+    "native_structured_output": {
+      "code": "PERMISSION_CORRECTED",
+      "message": "Use a narrower command",
+      "type": "error"
+    },
+    "native_error": true,
+    "exact_original_match": true,
+    "provider_tool_record_count": 2,
+    "feedback_marker_absent": true
+  },
+  "paired_runtime": {
+    "native_cases": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "reference_cases": [
+      {
+        "case": 1,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 2,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 3,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 4,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 5,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 6,
+        "observed": "exact_configured_fixture_subdirectory_on_each_product"
+      },
+      {
+        "case": 7,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 8,
+        "observed": "equal_error"
+      },
+      {
+        "case": 9,
+        "observed": "equal_error"
+      },
+      {
+        "case": 10,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 11,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 12,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 13,
+        "observed": "equal_error"
+      },
+      {
+        "case": 14,
+        "observed": "equal_error"
+      },
+      {
+        "case": 15,
+        "observed": "matching_interruption_effects",
+        "native_type": "aborted",
+        "original_type": "tool.execution"
+      },
+      {
+        "case": 16,
+        "observed": "matching_interruption_effects",
+        "native_type": "aborted",
+        "original_type": "tool.execution"
+      },
+      {
+        "case": 17,
+        "observed": "equal_effective_output_and_exit"
+      },
+      {
+        "case": 18,
+        "observed": "matching_close_pending_without_effect"
+      }
+    ],
+    "native_only_guards": [
+      19,
+      20
+    ],
+    "native_agents_closed": 19,
+    "native_provider_closed": true,
+    "native_manifest_sha256": "f3327169284a3787d26aa529fcd5a8f69bf351dc323701cdec46de92e02ec6b9",
+    "original_manifest_sha256": [
+      "1f475705605f32197b868a4a12157e27747b71d07ca1bb8212efb9729312cb41",
+      "23533aada0961ad029fc7466ca1e6c72ac59a8a210fc06b8ee8e9a246c72bfe3"
+    ]
+  },
+  "source_audit_sha256": "06dd0840ffa8b6279fa0d7a01935c6efc8e33156b3823a47e7b67be3292024cb",
+  "working_directory_scope": "Correct relative subdirectory in each owned fixture. Native fresh project and Original reused frozen reference project.",
+  "checks": {
+    "native-corpus": {
+      "exit": 0,
+      "unittest_passed": 1,
+      "seconds": 184.263,
+      "log_sha256": "c88fbec339aff56abcb2c9f1be7b784022759a821cde1b38514d8bb094032202",
+      "scenario_count": 20
+    },
+    "permission-regression": {
+      "exit": 0,
+      "unittest_passed": 16,
+      "seconds": 165.474,
+      "log_sha256": "08f12866bd3fdfdb37c47f205e79ad83cdea569c5cd2d27b4efe8be39d963f9c"
+    },
+    "search-regression": {
+      "exit": 0,
+      "unittest_passed": 3,
+      "seconds": 36.916,
+      "log_sha256": "3205f967d116fbf014c86b1151e27e657d24c9c2ae48c9de48a989c67f626bf0"
+    },
+    "form-regression": {
+      "exit": 0,
+      "unittest_passed": 2,
+      "seconds": 18.563,
+      "log_sha256": "27a4929afa7aaffa03e1ffbbc28cee1deaec9911f7cbe3439ec0971e6dce75f6"
+    },
+    "trusted-shell-regression": {
+      "exit": 0,
+      "unittest_passed": 1,
+      "seconds": 23.69,
+      "log_sha256": "8d20fbd410008b481c643e4579d114eca38373918e0d30b3e81684528bf6a799",
+      "scenario_count": 6
+    }
+  },
+  "staged_diff_check": {
+    "exit": 0
+  },
+  "pylint_undefined_and_use_before_assignment": {
+    "exit": 0
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "closed_finding": "Initial fixture capture and provider activation are under cleanup and retain the primary failure."
+  }
+}

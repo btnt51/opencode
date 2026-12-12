@@ -1,6 +1,6 @@
 {
   "task": "M4.07.c2",
-  "accepted": false,
+  "accepted": true,
   "contract_version": "1.0.1",
   "corpus_version": "1.0.0",
   "implementation_parent": "6f9d50b77a",
@@ -114,16 +114,32 @@
     "production": "No confirmed defects; all137ARITY entries match Original",
     "test": "Public timing/expected-bytes/count/cleanup gaps routed to tester; main not run"
   },
-  "pending": [
+  "limits": [
+    "M4.07.c3 external_directory/worktree authorization open",
+    "M4.08 sandbox open",
+    "c2 guards limited to workdir/static directory-changing targets"
+  ],
+  "checkpoint_pending": [
     "Correct independent public tests",
     "Native20",
     "Original18 after Native",
     "Affected regressions incl full file-permission suite",
     "Final review and acceptance commit"
   ],
-  "limits": [
-    "M4.07.c3 external_directory/worktree authorization open",
-    "M4.08 sandbox open",
-    "c2 guards limited to workdir/static directory-changing targets"
-  ]
+  "acceptance": {
+    "candidate_commit": "1704605d07980368ef91a927e1cf630a733e0961",
+    "contract_version": "2",
+    "corpus_version": "1.0.3",
+    "legacy_budget_id": "M4.07.c2",
+    "attempt": 12,
+    "native_calls": 20,
+    "paired_original_calls": 18,
+    "reference_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "receipt": {
+      "path": "specs/evidence/rust-m4-shell-permission/attempt-12.json",
+      "sha256": "2d91e451fa5cbea45b229b0d86fb1ce6821f6c0118f3c0627b7a96013a9128fc"
+    },
+    "review": "CLEAR",
+    "remaining_parent_scope": "M4.07.c3"
+  }
 }

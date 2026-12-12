@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: 'c1303c3df57dc7003460b671df8b1fd2eadc52eb'
+product_revision: '1704605d07980368ef91a927e1cf630a733e0961'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -76,3 +76,4 @@ deferred: []
 - **5-009 принята на попытке 8/14.** Проверены exit 7 и SIGSEGV. Original 2.3.2 вернул сигнал строкой без поля exit, Rust вернул числовой signal 11 и exit null. После каждого случая Rust ответил на новый prompt в той же Session, а Original выполнил контрольную команду в том же Shell API. Итоговый акт сохраняет корреляцию, история и завершение процессов проверены. [Акт](../../specs/evidence/rust-m4-shell-outcome/attempt-08.json).
 - **5-010 принята на попытке 8/14.** Настоящий Rust-агент получил `FIRST` при живом процессе, а `LAST` — после release и до завершения. Original 2.3.2 вернул `FIRST` в `running` и тот же финальный вывод. Проверены точная команда, история, следующий ответ модели, снимки fixture и закрытие ресурсов. [Акт](../../specs/evidence/rust-m4-shell-streaming/attempt-08.json).
 - **5-011 принята на попытке 7/14.** Повторно использован принятый Rust-корпус на той же сборке. Original 2.3.2 подтвердил timeout с SIGTERM и активную отмену через DELETE204 с последующим GET404 в наблюдавшемся managed-профиле. Через три секунды marker отсутствовал, наблюдавшиеся процессы завершились. В Rust после обоих исходов выполнен новый prompt в той же Session. [Акт](../../specs/evidence/rust-m4-shell-cancel/attempt-07.json).
+- **5-012 принята на попытке 12/14.** Закрыт сохранённый результат `M4.07.c2`. Rust передаёт точный комментарий из отказа в завершение инструмента, историю и запрос модели. Проверены 20 сценариев Rust и 18 сопоставимых сценариев Original, отсутствие побочных эффектов при отказе и штатное закрытие. Прошли 57 тестов Rust, 16 регрессий разрешений, 3 поиска, 2 Form и trusted-shell corpus. [Акт](../../specs/evidence/rust-m4-shell-permission/attempt-12.json).

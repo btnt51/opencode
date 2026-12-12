@@ -1,0 +1,78 @@
+{
+  "story": "5-012",
+  "legacy": "M4.07.c2",
+  "attempt": 8,
+  "accepted": false,
+  "native_corpus": {
+    "exit": 0,
+    "seconds": 754.272,
+    "audit": {
+      "cases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "case_16_result": {
+        "cancelled": true,
+        "exit": null,
+        "signal": 15,
+        "stderr": "",
+        "stdout": "READY\n",
+        "timedOut": false,
+        "truncated": false
+      },
+      "case_18_natural_close": true,
+      "non_running_external_guards": [
+        19,
+        20
+      ],
+      "fixture_changes": {
+        "markers/redirect.txt": {
+          "hex": "52454449520a",
+          "sha256": "6a0a59a398c504dbffe3e381ccbde4214e104ea27f0be291de026fd1e381a839",
+          "type": "file"
+        }
+      },
+      "closed_agents": 19,
+      "provider_closed": true,
+      "unittest_seconds": 754.272,
+      "manifest_sha256": "7cf0dab0c808001368423b35d589c8ed94a1b5555772096840ba6e33cf621d9c",
+      "public_inputs_sha256": {
+        "rust/e2e/tests/native-shell-permission/test_shell_permission.py": "86b24290ee04b2249a5b9e59648b5af066e77b8e2b8059f68c90fb7419896fbf",
+        "rust/e2e/tests/native-permission/test_permission.py": "f4cc333baa37debd03b3a4cf1a7921b35b504100831665efc1776770bb62ecbc",
+        "specs/rust-native-shell-permission-public-corpus.json": "55761b96c691ee8a1fd81514c08078e88ac8d36b2ebfd23d9ab93cfc863bfa18"
+      }
+    },
+    "audit_sha256": "2ca751b1c3778e481cced870a16d26ecf1b0218032b90126a302237c057d9902"
+  },
+  "checks": {
+    "pylint_undefined_and_use_before_assignment": {
+      "exit": 0
+    },
+    "staged_diff_check": {
+      "exit": 0
+    }
+  },
+  "original_public": {
+    "exit": 1,
+    "observed_cases": 0,
+    "failure": "The observer searched XDG_CONFIG_HOME only, but the explicit isolated OPENCODE_CONFIG_DIR controls Global.config in this pinned service. Owned provider closed."
+  }
+}

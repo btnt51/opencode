@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "requirements": [
     "SHELLPERM01",
     "SHELLPERM02",
@@ -435,8 +435,8 @@
     },
     "feedback": {
       "native_code": "PERMISSION_CORRECTED",
-      "model_type": "tool.execution",
-      "message": "Unable to execute command: COMPLETE_LITERAL_COMMAND"
+      "model_type": "permission.rejected",
+      "message": "Use a narrower command"
     },
     "plain_reject": {
       "future_model_type": "aborted",
@@ -453,7 +453,7 @@
     }
   },
   "model_errors": "compact JSON STRING: {error:{type:TYPE,message:MESSAGE},content:[]}; compare exact completion/history/provider, except aborted have no ordinary continuation",
-  "native_error_output": "{type:error,code:CODE,message:MESSAGE}, isError:true; native denial/feedback leaf message includes complete command",
+  "native_error_output": "{type:error,code:CODE,message:MESSAGE}, isError:true; native denial leaf message includes complete command; feedback preserves the provided correction text",
   "limits": [
     "c3 external_directory/worktree approval remains open",
     "c2 guards cover supplied workdir/static directory targets only; no arbitrary file argument or dynamic directory detector",
