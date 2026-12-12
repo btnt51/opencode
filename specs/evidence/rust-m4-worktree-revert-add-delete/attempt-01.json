@@ -1,0 +1,370 @@
+{
+  "story": "5-044",
+  "legacy": "M4.14.r02",
+  "attempt": 1,
+  "accepted": true,
+  "product_commit": "02ff9451fe5a54249eda1f7681c1c10e141d63e0",
+  "evidence_only": true,
+  "command": "rm -- removed.txt; printf 'added\\n' > added.txt",
+  "original": {
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "statuses": [
+      200,
+      204,
+      200,
+      204
+    ]
+  },
+  "native": {
+    "binary_sha256": "21db1605f9a76381b3ce06d31e4775bfd2e370bd60d3e616e3a9600a6461c91b",
+    "bridge_manifest_sha256": "766a9f93e0038d71fdfe21b79b41ea693a2e7d204b4625d545fc3dc247bd6e05",
+    "operations": [
+      {
+        "op": "session.create",
+        "reply": {
+          "id": "req-1",
+          "ok": true,
+          "result": {
+            "sessionID": "revert-added-deleted"
+          }
+        }
+      },
+      {
+        "op": "session.prompt",
+        "reply": {
+          "id": "req-2",
+          "ok": true,
+          "result": {
+            "sessionID": "revert-added-deleted",
+            "itemID": "revert-added-deleted-input"
+          }
+        }
+      },
+      {
+        "op": "session.awaitIdle",
+        "reply": {
+          "id": "req-3",
+          "ok": true,
+          "result": null
+        }
+      },
+      {
+        "op": "session.history",
+        "reply": {
+          "id": "req-4",
+          "ok": true,
+          "result": {
+            "sessionID": "revert-added-deleted",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Add and remove the two owned files.",
+                "itemID": "revert-added-deleted-input",
+                "seq": 1
+              },
+              {
+                "id": "assistant-23-1797112524783-0",
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "shell-call",
+                    "type": "function",
+                    "function": {
+                      "name": "shell",
+                      "arguments": "{\"command\": \"rm -- removed.txt; printf 'added\\\\n' > added.txt\", \"workdir\": \"/tmp/opencode-epic5-native-revert-added-deleted.3TkFf6Iu/project\", \"timeout\": 5000}"
+                    }
+                  }
+                ],
+                "snapshot": {
+                  "start": "31078b57955917886c27a690ea6e3e967a42a131",
+                  "end": "9aed34cebaa8e6ba0db4b140057ea771935d3502"
+                },
+                "seq": 2
+              },
+              {
+                "role": "tool",
+                "content": "{\"stdout\":\"\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}",
+                "tool_call_id": "shell-call",
+                "name": "shell",
+                "seq": 3
+              },
+              {
+                "id": "assistant-23-1797112527359-1",
+                "role": "assistant",
+                "content": "CASE_DONE",
+                "tool_calls": [],
+                "snapshot": {
+                  "start": "9aed34cebaa8e6ba0db4b140057ea771935d3502",
+                  "end": "9aed34cebaa8e6ba0db4b140057ea771935d3502"
+                },
+                "seq": 4
+              }
+            ],
+            "inbox": [],
+            "pluginSelection": null,
+            "lastExecution": {
+              "itemID": "revert-added-deleted-input",
+              "status": "completed",
+              "reason": null,
+              "steps": 2,
+              "physicalAttempts": 2
+            },
+            "location": {
+              "directory": "/tmp/opencode-epic5-native-revert-added-deleted.3TkFf6Iu/project"
+            }
+          }
+        }
+      },
+      {
+        "op": "session.revert.stage",
+        "reply": {
+          "id": "req-5",
+          "ok": true,
+          "result": {
+            "messageID": "revert-added-deleted-input"
+          }
+        }
+      },
+      {
+        "op": "session.history",
+        "reply": {
+          "id": "req-6",
+          "ok": true,
+          "result": {
+            "sessionID": "revert-added-deleted",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Add and remove the two owned files.",
+                "itemID": "revert-added-deleted-input",
+                "seq": 1
+              },
+              {
+                "id": "assistant-23-1797112524783-0",
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "shell-call",
+                    "type": "function",
+                    "function": {
+                      "name": "shell",
+                      "arguments": "{\"command\": \"rm -- removed.txt; printf 'added\\\\n' > added.txt\", \"workdir\": \"/tmp/opencode-epic5-native-revert-added-deleted.3TkFf6Iu/project\", \"timeout\": 5000}"
+                    }
+                  }
+                ],
+                "snapshot": {
+                  "start": "31078b57955917886c27a690ea6e3e967a42a131",
+                  "end": "9aed34cebaa8e6ba0db4b140057ea771935d3502"
+                },
+                "seq": 2
+              },
+              {
+                "role": "tool",
+                "content": "{\"stdout\":\"\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}",
+                "tool_call_id": "shell-call",
+                "name": "shell",
+                "seq": 3
+              },
+              {
+                "id": "assistant-23-1797112527359-1",
+                "role": "assistant",
+                "content": "CASE_DONE",
+                "tool_calls": [],
+                "snapshot": {
+                  "start": "9aed34cebaa8e6ba0db4b140057ea771935d3502",
+                  "end": "9aed34cebaa8e6ba0db4b140057ea771935d3502"
+                },
+                "seq": 4
+              }
+            ],
+            "inbox": [],
+            "pluginSelection": null,
+            "lastExecution": {
+              "itemID": "revert-added-deleted-input",
+              "status": "completed",
+              "reason": null,
+              "steps": 2,
+              "physicalAttempts": 2
+            },
+            "location": {
+              "directory": "/tmp/opencode-epic5-native-revert-added-deleted.3TkFf6Iu/project"
+            }
+          }
+        }
+      },
+      {
+        "op": "session.revert.clear",
+        "reply": {
+          "id": "req-7",
+          "ok": true,
+          "result": null
+        }
+      },
+      {
+        "op": "session.history",
+        "reply": {
+          "id": "req-8",
+          "ok": true,
+          "result": {
+            "sessionID": "revert-added-deleted",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Add and remove the two owned files.",
+                "itemID": "revert-added-deleted-input",
+                "seq": 1
+              },
+              {
+                "id": "assistant-23-1797112524783-0",
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "shell-call",
+                    "type": "function",
+                    "function": {
+                      "name": "shell",
+                      "arguments": "{\"command\": \"rm -- removed.txt; printf 'added\\\\n' > added.txt\", \"workdir\": \"/tmp/opencode-epic5-native-revert-added-deleted.3TkFf6Iu/project\", \"timeout\": 5000}"
+                    }
+                  }
+                ],
+                "snapshot": {
+                  "start": "31078b57955917886c27a690ea6e3e967a42a131",
+                  "end": "9aed34cebaa8e6ba0db4b140057ea771935d3502"
+                },
+                "seq": 2
+              },
+              {
+                "role": "tool",
+                "content": "{\"stdout\":\"\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}",
+                "tool_call_id": "shell-call",
+                "name": "shell",
+                "seq": 3
+              },
+              {
+                "id": "assistant-23-1797112527359-1",
+                "role": "assistant",
+                "content": "CASE_DONE",
+                "tool_calls": [],
+                "snapshot": {
+                  "start": "9aed34cebaa8e6ba0db4b140057ea771935d3502",
+                  "end": "9aed34cebaa8e6ba0db4b140057ea771935d3502"
+                },
+                "seq": 4
+              }
+            ],
+            "inbox": [],
+            "pluginSelection": null,
+            "lastExecution": {
+              "itemID": "revert-added-deleted-input",
+              "status": "completed",
+              "reason": null,
+              "steps": 2,
+              "physicalAttempts": 2
+            },
+            "location": {
+              "directory": "/tmp/opencode-epic5-native-revert-added-deleted.3TkFf6Iu/project"
+            }
+          }
+        }
+      },
+      {
+        "op": "session.revert.stage",
+        "reply": {
+          "id": "req-9",
+          "ok": true,
+          "result": {
+            "messageID": "revert-added-deleted-input"
+          }
+        }
+      },
+      {
+        "op": "session.revert.commit",
+        "reply": {
+          "id": "req-10",
+          "ok": true,
+          "result": null
+        }
+      },
+      {
+        "op": "session.history",
+        "reply": {
+          "id": "req-11",
+          "ok": true,
+          "result": {
+            "sessionID": "revert-added-deleted",
+            "messages": [],
+            "inbox": [],
+            "pluginSelection": null,
+            "lastExecution": null,
+            "location": {
+              "directory": "/tmp/opencode-epic5-native-revert-added-deleted.3TkFf6Iu/project"
+            }
+          }
+        }
+      },
+      {
+        "op": "session.history",
+        "reply": {
+          "id": "req-1",
+          "ok": true,
+          "result": {
+            "sessionID": "revert-added-deleted",
+            "messages": [],
+            "inbox": [],
+            "pluginSelection": null,
+            "lastExecution": null,
+            "location": {
+              "directory": "/tmp/opencode-epic5-native-revert-added-deleted.3TkFf6Iu/project"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "observed_pairs": {
+    "stage": {
+      "removed": "removed-original\n",
+      "added": null,
+      "sentinel": "manual\n"
+    },
+    "clear": {
+      "removed": null,
+      "added": "added\n",
+      "sentinel": "manual\n"
+    },
+    "restage": {
+      "removed": "removed-original\n",
+      "added": null,
+      "sentinel": "manual\n"
+    },
+    "commit": {
+      "removed": "removed-original\n",
+      "added": null,
+      "sentinel": "manual\n"
+    },
+    "reopen": {
+      "removed": "removed-original\n",
+      "added": null,
+      "sentinel": "manual\n"
+    }
+  },
+  "unchanged_git_head_index_and_unrelated_edit": true,
+  "history_cutoff_persists_in_both": true,
+  "private_fixtures_cleaned": true,
+  "independent_public_validation": "PASS",
+  "independent_review": "CLEAR",
+  "retained_regression": "specs/evidence/rust-m4-worktree-revert-file/attempt-05.json (identical implementation build)",
+  "evidence_sha256": {
+    "original-revert-added-deleted.json": "67a504b4da10f55a35ed30370fac9ccb0f57de452290d7b5664130ae673d68a6",
+    "revert-added-deleted-evidence.json": "0a3130175118099d92797eb56a6769bc511abeb511c992e046bdd72d9bceca08",
+    "cleanup.json": "7aacea3ba6be355b0da2321edd19e5138f41b81a22e852bf878745f0013a0e53",
+    "original-default-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "runtime-default-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "native-runtime.log": "c1fcc8800d16bdf9a80d042b40afcf339a35cf3b863e0a6f61befb3bfcd5cae1",
+    "original.log": "c5cd1fa138a8ff2ed12c49464bfbccd6b7fef9df20c2755d0e8dc6960f929f8f"
+  }
+}

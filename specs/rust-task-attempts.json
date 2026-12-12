@@ -25360,7 +25360,42 @@
           "outcome": "Selected tracked bytes restored and un-restored across Stage/Clear, Commit survives reopen and preserves unrelated changes, direct scope review passed."
         }
       ]
+    },
+    "M4.14.r02": {
+      "budget_id": "M4.14.r02",
+      "aliases": [
+        "5-044"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Canonical ledger and accepted M3.14 / M4.13 / M4.14.r01 file restore snapshots.",
+        "prior_records": [
+          "M4.14.r01 proves one modified tracked file, persist/clear/commit. No add/delete runtime case accepted for r02."
+        ],
+        "result": "No previous exact attempt found."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-12T21:51:48.353974+00:00",
+          "scope": "Qualify restoring one added and one deleted owned file through existing opt-in Session revert and matching Original scope. Preserve unrelated paths and real Git index.",
+          "ended_at": "2026-12-12T22:00:12.919146+00:00",
+          "product_revision": "02ff9451fe5a54249eda1f7681c1c10e141d63e0",
+          "outcome": "In both isolated runtime surfaces, stage restored one deleted file and removed one addition, clear reversed that pair, and commit and reopen retained the restored pair and history cutoff. The later unrelated edit, actual Git index and HEAD remained intact. Independent public validation and review passed.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-worktree-revert-add-delete/attempt-01.json",
+              "sha256": "0f5f5a6e7b457e709d9d81c77c22cc32be24c0c082f3f43707a4a3d16cb53128"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T21:51:16.821517+00:00"
+  "updated_at": "2026-12-12T22:00:12.919146+00:00"
 }
