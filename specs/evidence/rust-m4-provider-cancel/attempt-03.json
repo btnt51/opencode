@@ -1,0 +1,90 @@
+{
+  "story": "5-037",
+  "legacy": "M4.10.r03",
+  "attempt": 3,
+  "accepted": true,
+  "product_commit": "01827b61b66453ffe316c758df4fe956f131b4a7",
+  "original": {
+    "version": "opencode v2.3.2",
+    "pinned_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "raw_capture_sha256": "0e7e39bfbb20538ec993be70a6f3419e6386ed998c96fcfbda8deda0c244247b",
+    "interrupt_http": 200,
+    "interrupted": true,
+    "reason": "user",
+    "peer_close": "reset",
+    "seconds_from_interrupt": 0.05,
+    "gate_open_at_close": false,
+    "requests_before_close": 1,
+    "final_request_count": 2,
+    "same_session_next": "PROVIDER_NEXT_DONE",
+    "fixture_and_cleanup": "passed",
+    "justification": "Previously accepted interruptions did not observe the provider peer close. A1 captured a held HTTP stream in the pinned Original service."
+  },
+  "native": {
+    "binary_sha256": "f3f0847e96be049f86c5152155b4325004349ece3cf4ccf991bc654aab6f33c5",
+    "raw_capture_sha256": "d6017ece6e3496a62fe65e801fbe6c2806f53bef18c708a0bc3cd32944c1ed6e",
+    "first_public_delta": "PROVIDER_FIRST",
+    "interrupted": true,
+    "reason": "user",
+    "peer_close": "eof",
+    "seconds_from_interrupt": 0.002,
+    "gate_open_at_close": false,
+    "requests_before_close": 1,
+    "final_request_count": 2,
+    "same_session_next": "PROVIDER_NEXT_DONE",
+    "first_item_successes": 0,
+    "first_item_retry_schedules": 0,
+    "cleanup": [
+      {
+        "agent": {
+          "replyOk": true,
+          "exit": 0,
+          "fallback": false,
+          "errorCount": 0,
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "providerGateReleased": true
+      },
+      {
+        "providerThread": {
+          "threadStopped": true,
+          "activeHandlers": 0
+        }
+      },
+      {
+        "providerSocketClosed": true
+      }
+    ],
+    "isolated_network_and_fixture_cleanup": true
+  },
+  "verification": {
+    "focused_e2e_source_sha256": "9baf6072f14d6c0db64eaa937138437747f9c920acc25c748d1fb5858ebc47c2",
+    "pylint": "passed",
+    "independent_review": "CLEAR",
+    "run_log_sha256": {
+      "active": "3b49a64db5e1acace6b0fed39df9bf4436f3ee9d9fe43375b2fc4f60df9238f3",
+      "focused": "49f506c46b380f8b406899792a846b56d2950bc798bb9b15bc46e6a66b119268",
+      "logical": "88944c0cb2764ac62dbe40693bece380c46c65606648db3036013e1013aa1327",
+      "cancel": "6e9b164540d6832b373e99027f5435eef0f0dc2392e0ae66d99d6913aeacaea3"
+    },
+    "read_only_bridge_manifest_sha256": "3bae721eee7db079c60994482b179331d900bf59c1062644778ac51915012612",
+    "unchanged_binary_receipt": "specs/evidence/rust-m4-mcp-policy/attempt-06.json",
+    "prior_checks_same_candidate": [
+      "release build",
+      "57 Rust tests with 10 existing ignored",
+      "rustfmt",
+      "clippy",
+      "bridge typecheck",
+      "35 canonical Bun tasks",
+      "5 client tests",
+      "2 plugin tests"
+    ]
+  },
+  "scope": "Explicit Session user interrupt during one ordinary owned HTTP provider response, Linux ARM64. Original socket reset and Native EOF both closed the outstanding stream with no retry. MCP transport cancellation is 5-038."
+}

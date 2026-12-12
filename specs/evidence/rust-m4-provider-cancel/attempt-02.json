@@ -1,0 +1,24 @@
+{
+  "story": "5-037",
+  "legacy": "M4.10.r03",
+  "attempt": 2,
+  "accepted": false,
+  "native": {
+    "binary_sha256": "f3f0847e96be049f86c5152155b4325004349ece3cf4ccf991bc654aab6f33c5",
+    "raw_capture_sha256": "45678a191412515a62b56491b2ae4f82d5f41a636c7bbe116b727b3f12967c01",
+    "peer_close": "EOF at +0.002s with gate closed and one request",
+    "next": "Same Session completed second request, two total",
+    "ordinary_cleanup": "passed"
+  },
+  "verification": {
+    "active": "3b49a64db5e1acace6b0fed39df9bf4436f3ee9d9fe43375b2fc4f60df9238f3",
+    "focused": "49f506c46b380f8b406899792a846b56d2950bc798bb9b15bc46e6a66b119268",
+    "logical": "88944c0cb2764ac62dbe40693bece380c46c65606648db3036013e1013aa1327",
+    "cancel": "f5ff58794bd08829144d0611d5a70fbbc3f01837200d86de8bca2f69aaba73c4"
+  },
+  "findings": [
+    "Register provider listener socket cleanup before any subsequent fallible setup or finish initial capture before opening it.",
+    "Assert absence of correlated retry.scheduled public events for the first item, in addition to connection/request counts."
+  ],
+  "outcome": "Focused and retained runtime passed. Independent review requires two test-only corrections before acceptance."
+}

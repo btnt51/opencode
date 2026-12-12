@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: '6e51f0f8805694f9051bbbec1cf5e0c9980d43b2'
+product_revision: '01827b61b66453ffe316c758df4fe956f131b4a7'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -101,3 +101,4 @@ deferred: []
 - **5-034 принята на попытке 1/14.** Повторный stop и stop неизвестного допустимого ID успешны, как DELETE в Original. Вторая команда сохранила ID и PID, завершилась своим выходом 0. Прошли пять регрессий shell, 57 Rust-тестов, Clippy, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-owned-process-stop-repeat/attempt-01.json).
 - **5-035 принята на попытке 2/14.** Режим configured и запуск без флага отправили по одному запросу провайдеру. Disabled сохранил ошибку `provider.no-route` после перезапуска, без запроса и сообщения ассистента, как в Original. Прошли проверки plugin, клиента и logical provider, 57 Rust-тестов, Clippy, bridge typecheck, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-provider-policy/attempt-02.json).
 - **5-036 принята на попытке 6/14.** Доверенный MCP-профиль пропустил `echo` и закрыл его сессию ровно один раз. Вызов, результат в истории и сообщение для модели связаны одним ID. При запрете MCP не получил соединений, а обычный ответ модели сохранился. Прошли сверка с Original, 10 MCP-, 5 клиентских и 2 плагинных теста, 57 Rust-тестов, Clippy, bridge typecheck, 35 задач `bun run check` и ревью. [Свидетельство](../../specs/evidence/rust-m4-mcp-policy/attempt-06.json).
+- **5-037 принята на попытке 3/14.** При штатной отмене запроса локальный провайдер Original и Rust увидел закрытие соединения до снятия блокировки ответа. Первый запрос не повторился, следующий в той же Session завершился. Прошли проверки прерывания, политики доступа к провайдеру, стандартной маршрутизации, очистки и ревью. [Свидетельство](../../specs/evidence/rust-m4-provider-cancel/attempt-03.json).
