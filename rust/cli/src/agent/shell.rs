@@ -95,13 +95,13 @@ pub(super) async fn execute(
     cancel: &CancelSignal,
     context: Value,
     gate: &super::permission::Gate,
-) -> Result<Value> {
+) -> std::result::Result<Value, super::permission::Failure> {
     let object = args.as_object().ok_or("TOOL_FAILED")?;
     if object
         .keys()
         .any(|key| !["command", "workdir", "timeout"].contains(&key.as_str()))
     {
-        return Err("TOOL_FAILED");
+        return Err("TOOL_FAILED".into());
     }
     let command = args["command"].as_str().ok_or("TOOL_FAILED")?;
     let requested = match args.get("workdir") {
@@ -115,7 +115,7 @@ pub(super) async fn execute(
         Path::new(requested).to_path_buf()
     };
     if !configured && (!workdir.is_absolute() || !workdir.is_dir()) {
-        return Err("TOOL_FAILED");
+        return Err("TOOL_FAILED".into());
     }
     let timeout = match args.get("timeout") {
         Some(value) => value
@@ -134,10 +134,10 @@ pub(super) async fn execute(
                 )
             })
         {
-            return Err("EXTERNAL_DIRECTORY_UNSUPPORTED");
+            return Err("EXTERNAL_DIRECTORY_UNSUPPORTED".into());
         }
         if !parsed.commands.is_empty() {
-            gate.authorize_with_save(
+            gate.authorize_with_feedback(
                 "shell",
                 parsed
                     .commands
@@ -158,11 +158,11 @@ pub(super) async fn execute(
         // A decision can outlive the target directory. Validate after approval,
         // immediately before launch, rather than starting the command's timeout while waiting.
         if !workdir.is_dir() {
-            return Err("TOOL_FAILED");
+            return Err("TOOL_FAILED".into());
         }
     }
     if cancel.is_cancelled() {
-        return Err("INTERRUPTED");
+        return Err("INTERRUPTED".into());
     }
     let mut child = Command::new("/bin/bash")
         .args(["--noprofile", "--norc", "-c", command])
@@ -191,7 +191,7 @@ pub(super) async fn execute(
                 libc::kill(-(child.id() as i32), libc::SIGKILL);
             }
             let _ = child.wait();
-            return Err(error);
+            return Err(error.into());
         }
     };
     let started = Instant::now();

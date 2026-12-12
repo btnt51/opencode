@@ -330,8 +330,8 @@ class NativePermission(unittest.TestCase):
         project_id = "owned-" + label
         rules = [{"action": "*", "resource": "*", "effect": "ask"}]
         config_path = self._config(project_id, rules)
-        argv = [self.bin, "agent", "--db", str(self.db_root / f"{label}.sqlite"), "--directory", str(self.project_root), "--base-url", self.provider.url, "--model", "local-permission", "--bun", self.bun, "--host", self.host, "--step-accounting", "logical", "--restart-recovery", "managed", "--tool-policy", "shell", "--permission-config", str(config_path), "--max-steps", "4", "--timeout-ms", "5000"]
-        self.manifest["profiles"].append({"label": label, "argv": argv, "projectID": project_id, "agentRules": rules, "toolPolicy": "shell", "model": "local-permission", "configPath": str(config_path), "database": str(self.db_root / f"{label}.sqlite")})
+        argv = [self.bin, "agent", "--db", str(self.db_root / f"{label}.sqlite"), "--directory", str(self.project_root), "--base-url", self.provider.url, "--model", "local-permission", "--bun", self.bun, "--host", self.host, "--step-accounting", "logical", "--restart-recovery", "managed", "--tool-policy", "echo-once", "--permission-config", str(config_path), "--max-steps", "4", "--timeout-ms", "5000"]
+        self.manifest["profiles"].append({"label": label, "argv": argv, "projectID": project_id, "agentRules": rules, "toolPolicy": "echo-once", "model": "local-permission", "configPath": str(config_path), "database": str(self.db_root / f"{label}.sqlite")})
         self._save_manifest()
         self.operation_log.append({"profileLabel": label, "database": str(self.db_root / f"{label}.sqlite"), "startupProbe": {"argv": argv}})
         self._persist_controller_trace()

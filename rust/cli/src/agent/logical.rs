@@ -819,9 +819,19 @@ impl Native<'_> {
                 let output = super::shell::execute(&args, &self.c.directory, cancel, json!({"sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":"shell"}), &gate).await;
                 let output = match output {
                     Ok(output) => output,
-                    Err(code) => {
+                    Err(error) => {
+                        let code = error.code;
                         if self.c.permission.is_none() {
                             return Err(code);
+                        }
+                        if code == "PERMISSION_CORRECTED" {
+                            if let Some(message) = error.feedback {
+                                let content =
+                                    self.model_error("permission.rejected", message.clone());
+                                self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":code,"message":message},"isError":true}));
+                                self.tool_completions.push(self.messages.len() - 1);
+                                continue;
+                            }
                         }
                         if self.permission_failure(code, name, &args, call, input, None)? {
                             continue;

@@ -15,7 +15,20 @@ pub(super) struct Profile {
 }
 struct Pending {
     request: Value,
-    signal: watch::Sender<Option<&'static str>>,
+    signal: watch::Sender<Option<std::result::Result<(), Failure>>>,
+}
+#[derive(Clone)]
+pub(super) struct Failure {
+    pub code: &'static str,
+    pub feedback: Option<String>,
+}
+impl From<&'static str> for Failure {
+    fn from(code: &'static str) -> Self {
+        Self {
+            code,
+            feedback: None,
+        }
+    }
 }
 pub(super) struct Gate {
     pub config: Arc<Config>,
@@ -48,7 +61,7 @@ impl Profile {
     pub fn close(&self) {
         self.closed.store(true, Ordering::SeqCst);
         for pending in self.pending.lock().unwrap().drain(..) {
-            resolve(pending, "reject", "PERMISSION_DECLINED");
+            resolve(pending, "reject", "PERMISSION_DECLINED", None);
         }
     }
 }
@@ -245,14 +258,25 @@ impl Gate {
         metadata: Value,
         save: Option<Vec<String>>,
     ) -> Result<()> {
+        self.authorize_with_feedback(action, resources, metadata, save)
+            .await
+            .map_err(|error| error.code)
+    }
+    pub async fn authorize_with_feedback(
+        &self,
+        action: &str,
+        resources: Vec<String>,
+        metadata: Value,
+        save: Option<Vec<String>>,
+    ) -> std::result::Result<(), Failure> {
         let Some(profile) = &self.config.permission else {
             return Ok(());
         };
         if profile.closed.load(Ordering::SeqCst) {
-            return Err("PERMISSION_DECLINED");
+            return Err("PERMISSION_DECLINED".into());
         }
         if self.cancel.is_cancelled() {
-            return Err("INTERRUPTED");
+            return Err("INTERRUPTED".into());
         }
         let mut input = json!({"sessionID":self.session,"action":action,"resources":resources,"source":self.source});
         if let Some(save) = save {
@@ -264,7 +288,7 @@ impl Gate {
         let request = request(&input);
         let decision = effect(profile, &self.db.lock().unwrap(), &request)?;
         if decision == "deny" {
-            return Err("PERMISSION_DENIED");
+            return Err("PERMISSION_DENIED".into());
         }
         if decision == "allow" {
             return Ok(());
@@ -278,16 +302,12 @@ impl Gate {
         event["event"] = json!("permission.asked");
         emit(event);
         let result = loop {
-            if let Some(result) = *receiver.borrow_and_update() {
-                break if result == "allow" {
-                    Ok(())
-                } else {
-                    Err(result)
-                };
+            if let Some(result) = receiver.borrow_and_update().clone() {
+                break result;
             }
             tokio::select! {
-                changed = receiver.changed() => if changed.is_err() { break Err("INTERRUPTED"); },
-                _ = self.cancel.cancelled() => break Err("INTERRUPTED"),
+                changed = receiver.changed() => if changed.is_err() { break Err("INTERRUPTED".into()); },
+                _ = self.cancel.cancelled() => break Err("INTERRUPTED".into()),
             }
         };
         profile
@@ -304,11 +324,15 @@ fn saved(db: &Connection, project: &str) -> Result<Vec<Value>> {
     rows.collect::<std::result::Result<Vec<_>, _>>()
         .map_err(|_| "STORAGE_FAILED")
 }
-fn resolve(item: Pending, reply: &str, outcome: &'static str) {
+fn resolve(item: Pending, reply: &str, code: &'static str, feedback: Option<String>) {
     emit(
         json!({"event":"permission.replied","sessionID":item.request["sessionID"],"requestID":item.request["id"],"reply":reply}),
     );
-    item.signal.send_replace(Some(outcome));
+    item.signal.send_replace(Some(if code == "allow" {
+        Ok(())
+    } else {
+        Err(Failure { code, feedback })
+    }));
 }
 pub(super) fn control(config: &Config, db: &Connection, input: &Value) -> Result<Value> {
     let op = input["op"].as_str().ok_or("INVALID_REQUEST")?;
@@ -426,12 +450,17 @@ pub(super) fn control(config: &Config, db: &Connection, input: &Value) -> Result
     } else {
         "allow"
     };
-    resolve(item, reply, outcome);
+    resolve(
+        item,
+        reply,
+        outcome,
+        (outcome == "PERMISSION_CORRECTED").then(|| input["message"].as_str().unwrap().to_owned()),
+    );
     if reply == "reject" {
         let mut index = 0;
         while index < pending.len() {
             if pending[index].request["sessionID"] == session {
-                resolve(pending.remove(index), "reject", "PERMISSION_DECLINED");
+                resolve(pending.remove(index), "reject", "PERMISSION_DECLINED", None);
             } else {
                 index += 1;
             }
@@ -441,7 +470,7 @@ pub(super) fn control(config: &Config, db: &Connection, input: &Value) -> Result
         let mut index = 0;
         while index < pending.len() {
             if effect(profile, db, &pending[index].request)? == "allow" {
-                resolve(pending.remove(index), "always", "allow");
+                resolve(pending.remove(index), "always", "allow", None);
             } else {
                 index += 1;
             }
