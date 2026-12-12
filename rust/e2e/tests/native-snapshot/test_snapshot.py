@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import http.server
+import hashlib
 import importlib.util
 import json
 import os
@@ -80,6 +81,7 @@ class NativeSnapshotPublicTests(unittest.TestCase):
         self.bun = os.environ["ROOT_SNAPSHOT_BUN"]
         self.host = os.environ["ROOT_SNAPSHOT_HOST"]
         self.expected = json.loads(Path(os.environ["ROOT_SNAPSHOT_EXPECTED"]).read_text(encoding="utf-8"))
+        self.excluded_sha256 = os.environ.get("ROOT_SNAPSHOT_EXCLUDED_SHA256")
         self.database = self.artifacts / "native-snapshot.db"
         self.evidence_path = self.artifacts / "native-snapshot-evidence.json"
         self.artifacts.mkdir(parents=True, exist_ok=True)
@@ -110,6 +112,22 @@ class NativeSnapshotPublicTests(unittest.TestCase):
             "fileBytesHex": (self.root / "tracked.txt").read_bytes().hex(),
             "fileMode": oct((self.root / "tracked.txt").stat().st_mode & 0o777),
             "status": self._git("status", "--porcelain"),
+        }
+
+    def _excluded_state(self):
+        path = self.root / "excluded.key"
+        content = path.read_bytes()
+        exclude_file = self.root / ".git" / "info" / "exclude"
+        check_ignore = subprocess.run(["git", "check-ignore", "excluded.key"], cwd=self.root, capture_output=True, text=True, check=False)
+        index = (self.root / ".git" / "index").read_bytes()
+        return {
+            "path": "excluded.key",
+            "bytesLength": len(content),
+            "sha256": hashlib.sha256(content).hexdigest(),
+            "mode": oct(path.stat().st_mode & 0o777),
+            "excludeFileSha256": hashlib.sha256(exclude_file.read_bytes()).hexdigest(),
+            "checkIgnore": {"returnCode": check_ignore.returncode, "stdout": check_ignore.stdout, "stderr": check_ignore.stderr},
+            "indexSha256": hashlib.sha256(index).hexdigest(),
         }
 
     def _argv(self):
@@ -195,6 +213,9 @@ class NativeSnapshotPublicTests(unittest.TestCase):
         session = "snapshot-session"
         before = self._state()
         self.observed["git"]["before"] = before
+        excluded_before = self._excluded_state() if self.excluded_sha256 is not None else None
+        if excluded_before is not None:
+            self.observed["excluded"] = {"before": excluded_before}
         self._save()
         Agent = _load_agent()
         provider_start = len(self.provider.requests)
@@ -219,6 +240,9 @@ class NativeSnapshotPublicTests(unittest.TestCase):
         with self.provider.lock:
             requests = list(self.provider.requests[provider_start:])
         after = self._state()
+        excluded_after = self._excluded_state() if excluded_before is not None else None
+        if excluded_after is not None:
+            self.observed["excluded"]["afterWrite"] = excluded_after
         self.observed["captures"].append({"history": history, "historyReply": history_reply, "providerRequests": requests, "agentFrames": [entry["frame"] for entry in first.frames], "agentRequests": [entry["request"] for entry in first.requests]})
         self.observed["git"]["afterWrite"] = after
         self._save()
@@ -248,6 +272,11 @@ class NativeSnapshotPublicTests(unittest.TestCase):
         self.assertEqual(after["indexTree"], self.expected["start"])
         self.assertEqual(after["status"], " M tracked.txt")
         self.assertFalse(any("snapshot" in message for request in requests for message in request["body"].get("messages", [])))
+        if excluded_before is not None:
+            self.assertEqual(excluded_before["sha256"], self.excluded_sha256)
+            self.assertEqual(excluded_after, excluded_before)
+            self.assertEqual(excluded_before["checkIgnore"]["returnCode"], 0)
+            self.assertEqual(excluded_before["checkIgnore"]["stdout"].strip(), "excluded.key")
         self._close_agent(first, "first", first_state)
 
         reopened = Agent(self._argv(), self.artifacts, "snapshot-reopened")
@@ -255,11 +284,16 @@ class NativeSnapshotPublicTests(unittest.TestCase):
         reopened.start()
         reopened_reply = self._history(reopened, session)
         reopened_history = reopened_reply.get("result") if reopened_reply.get("ok") else None
+        excluded_reopened = self._excluded_state() if excluded_before is not None else None
+        if excluded_reopened is not None:
+            self.observed["excluded"]["afterReopen"] = excluded_reopened
         self.observed["captures"].append({"reopenedHistoryReply": reopened_reply, "reopenedHistory": reopened_history})
         self._save()
         self.assertTrue(reopened_reply.get("ok"))
         reopened_snapshots = [message.get("snapshot") for message in reopened_history["messages"] if message.get("snapshot") is not None]
         self.assertEqual(reopened_snapshots[:2], [first_snapshot, second_snapshot])
+        if excluded_before is not None:
+            self.assertEqual(excluded_reopened, excluded_before)
         self._close_agent(reopened, "reopened", reopened_state)
 
 
