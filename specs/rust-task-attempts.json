@@ -25279,7 +25279,88 @@
           "outcome": "Both engines cancelled an independently witnessed writer blocked on its full anonymous pipe and reclaimed it. Follow-up and isolated cleanup passed."
         }
       ]
+    },
+    "M4.14.r01": {
+      "budget_id": "M4.14.r01",
+      "aliases": [
+        "5-043"
+      ],
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Canonical ledger and accepted M3.14 / M4.13 evidence, existing Native history-only transition source and Original Snapshot.",
+        "prior_records": [
+          "All four M3.14 atomic tasks are accepted in the ledger, including r03 instruction rewind. M4.13.r01–r03 accepted snapshot capture/exclusion/diff. No exact M4.14.r01 file restore attempt."
+        ],
+        "result": "M3.14 atomic evidence satisfies the dependency despite stale parent listing; file restore scope is separate."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "failed",
+          "started_at": "2026-12-12T21:27:34.768206+00:00",
+          "scope": "Implement and qualify file restore for one modified tracked file through the normal Rust Session revert surface and existing opt-in snapshots, using exact accepted Original evidence first.",
+          "ended_at": "2026-12-12T21:33:34.890011+00:00",
+          "evidence": {
+            "path": "specs/evidence/rust-m4-worktree-revert-file/attempt-01.json",
+            "sha256": "44e43be242f931523853f57f6af5f3adc77d4273a1fe63512a072bae5eafbdfb"
+          },
+          "outcome": "Original observer launcher filename typo before execution."
+        },
+        {
+          "number": 2,
+          "status": "failed",
+          "started_at": "2026-12-12T21:33:35.668754+00:00",
+          "scope": "Use exact observer path for paired Original. Validate persisted file stage restore and all affected checks on Native candidate.",
+          "ended_at": "2026-12-12T21:36:04.100878+00:00",
+          "evidence": {
+            "path": "specs/evidence/rust-m4-worktree-revert-file/attempt-02.json",
+            "sha256": "051c6e4cbfd450333ca6497e85b608e945c980d926afac4cdabeadbd58e5c5ec"
+          },
+          "outcome": "Original file restore and reversal observed; paired observer stopped after raw history object comparison."
+        },
+        {
+          "number": 3,
+          "status": "failed",
+          "started_at": "2026-12-12T21:36:57.645196+00:00",
+          "scope": "Capture before/after durable Original history projections and guard actual selected path ancestors in restore, undo and rollback. Validate exact focused lifecycle and affected regressions.",
+          "ended_at": "2026-12-12T21:38:45.489530+00:00",
+          "evidence": {
+            "path": "specs/evidence/rust-m4-worktree-revert-file/attempt-03.json",
+            "sha256": "d79d50b9900f762f4051bb6165eff1d66c31600026c9a14281a491f6bd332825"
+          },
+          "outcome": "Identified exact extra Original idle event after clear; all previous history entries stayed unchanged."
+        },
+        {
+          "number": 4,
+          "status": "failed",
+          "started_at": "2026-12-12T21:39:32.195734+00:00",
+          "scope": "Compare exact Original conversation prefix while recording permitted appended succeeded idle marker. Complete the paired revert lifecycle, guarded workspace restore, and affected checks.",
+          "ended_at": "2026-12-12T21:41:31.206187+00:00",
+          "evidence": {
+            "path": "specs/evidence/rust-m4-worktree-revert-file/attempt-04.json",
+            "sha256": "d492af7d8916426b123213df2e9c5bf184092ecf94e0ca5674830175eb4fba3a"
+          },
+          "outcome": "Exact Original lifecycle passed; focused Native wrapper stopped before launching candidate due to inherited selector."
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-12T21:41:39.329976+00:00",
+          "scope": "Use focused Native-only wrapper, preserve validated Original lifecycle and reviewed bridge/Rust candidate, run focused Native and regressions.",
+          "ended_at": "2026-12-12T21:51:16.821517+00:00",
+          "product_revision": "02ff9451fe5a54249eda1f7681c1c10e141d63e0",
+          "evidence": {
+            "path": "specs/evidence/rust-m4-worktree-revert-file/attempt-05.json",
+            "sha256": "64b5e70d4b23872da2a3daae536ad67af6f1a3047e7130e31690efd349464310"
+          },
+          "outcome": "Selected tracked bytes restored and un-restored across Stage/Clear, Commit survives reopen and preserves unrelated changes, direct scope review passed."
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T21:27:09.652631+00:00"
+  "updated_at": "2026-12-12T21:51:16.821517+00:00"
 }

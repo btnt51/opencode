@@ -1,0 +1,73 @@
+{
+  "story": "5-043",
+  "legacy": "M4.14.r01",
+  "attempt": 5,
+  "accepted": true,
+  "product_commit": "02ff9451fe5a54249eda1f7681c1c10e141d63e0",
+  "original": {
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "raw_capture_sha256": "2e6782a1723d0b56fefb8c2c7adcea8156901a3c10ad9ea0073690cd289db996",
+    "http": [
+      200,
+      204,
+      200,
+      204
+    ],
+    "bytes_after_stage_clear_stage_commit": [
+      "one\n",
+      "two\n",
+      "one\n",
+      "one\n"
+    ],
+    "unchanged_existing_history_prefix": true,
+    "new_succeeded_idle_records_only": true,
+    "committed_cutoff_persists": true,
+    "fresh_session_response": "RESTORE_NEXT_DONE",
+    "unrelated_tracking_index_and_head_preserved": true,
+    "three_services_and_all_fixtures_cleaned": true
+  },
+  "native": {
+    "binary_sha256": "21db1605f9a76381b3ce06d31e4775bfd2e370bd60d3e616e3a9600a6461c91b",
+    "raw_capture_sha256": "4db43ce971452bc9d38aa0cdb50ce37168202b2fabfdd144a85d9eaca566b7ec",
+    "bytes_after_stage_clear_stage_commit": [
+      "one\n",
+      "two\n",
+      "one\n",
+      "one\n"
+    ],
+    "verified_stage_reopen_clear": true,
+    "verified_commit_reopen_cutoff": true,
+    "unchanged_unrelated_edit_and_real_index": true,
+    "fresh_session_response": "RESTORE_NEXT_DONE",
+    "explicit_disabled_and_default_disabled_reject_file_stage": true,
+    "processes_readers_and_fixture_closed": true
+  },
+  "implementation_scope": "Scoped existing Snapshot.restore via additive revert-file undo mapping and canonical worktree parent guards. The source Git index is untouched. Rollback is attempted for normal errors; cross-resource process-crash atomicity is outside qualification.",
+  "verification": {
+    "log_sha256": {
+      "rust-build": "51da62f84812e2fb74405906a2a765768112239d103dc6b07c9416b5da04b758",
+      "bridge-typecheck": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "focused": "e2c9219f5556caeb4a79910936d660e8f42e894beb2f788f5c0ab1b945dba6ae",
+      "rust-tests": "4f3c1f7ab528666012d1317a292facd5847f9a5b756c61943ba87118a2128e3b",
+      "clippy": "4d40d325ca7aa6c2d875b62ab3344f3b0bd4beeb344c6cbbc1f8106619faba1b",
+      "transitions": "92b3176ca612c0305df608b1a81d413078e43ef9fa40b31933eab05568e87ad5",
+      "client": "b8d85d7e99bbb6042b6d0cde5d69c1a1abc04cc9bb79d6e2d47a2bc44c41b933",
+      "plugin": "526b7db3e85a56160e965e7ac50600a5f6d73a2657d5f3ecd354ca2fccfa608a",
+      "snapshot-regular": "ebf0c07d5a1d6eaf12b8117bc8b149b57977bed1eaa658bfda4cd54bb8aca310",
+      "snapshot-diff": "c1477e44bcb0f4b90dcaf4f1218a84b4adbd29f1b008f1dfb11855d86dce825e",
+      "snapshot-excluded": "d057d93c92f4f8391f7733fc09ee1610e6f6f827e39604c186f16a2d06ab1972"
+    },
+    "bridge_manifest_sha256": "766a9f93e0038d71fdfe21b79b41ea693a2e7d204b4625d545fc3dc247bd6e05",
+    "pylint": "passed",
+    "rustfmt": "passed",
+    "independent_review": "CLEAR",
+    "rust_workspace": {
+      "passed": 57,
+      "failed": 0,
+      "ignored_preexisting": 10
+    },
+    "canonical_bun_check": "35 / 35 on identical packages tree"
+  },
+  "scope": "One modified tracked file in single Git Location, logical Agent, snapshots opt-in. Add/delete, instruction epoch and denial/cancellation receive separate acceptance."
+}

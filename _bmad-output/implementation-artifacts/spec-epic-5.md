@@ -4,7 +4,7 @@ type: feature
 created: '2026-12-12'
 status: in-progress
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: '25364d5b6a39eae9ec4b70b8d0b4ee11946a853f'
+product_revision: '02ff9451fe5a54249eda1f7681c1c10e141d63e0'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -107,3 +107,4 @@ deferred: []
 - **5-040 принята на попытке 2/14.** При 262 146 байтах вывода Original и Rust опубликовали признак усечения и завершили shell с кодом 0. В Rust признак сохранился в результате, в истории и в сообщении провайдеру. Rust хранит префикс 256 КиБ, Original возвращает хвост и сохраняет полный файл. Следующий prompt, регрессии вывода и очистка прошли. [Свидетельство](../../specs/evidence/rust-m4-shell-output-limit/attempt-02.json).
 - **5-041 принята на попытке 3/14.** Linux отклонил с EAGAIN единственную попытку создать дочерний процесс при локальном `RLIMIT_NPROC=(1,1)`. Original и Rust вернули одинаковый вывод и код 0. Родительский процесс завершился, проект сохранился, следующий запрос Rust прошёл. История квалифицирует лимит Linux, применённый к команде. [Свидетельство](../../specs/evidence/rust-m4-shell-process-limit/attempt-03.json).
 - **5-042 принята на попытке 1/14.** Перед отменой ядро показало `anon_pipe_write` у процесса с заполненным pipe 4 КиБ. Original и Rust завершили процесс менее чем за секунду, до таймаута 30 с. Rust сохранил результат отмены в истории, та же Session ответила `NEXT_DONE`. Проверка охватывает pipe тестовой команды. [Свидетельство](../../specs/evidence/rust-m4-shell-full-pipe-cancel/attempt-01.json).
+- **5-043 принята на попытке 5/14.** `stage` восстановил отслеживаемый файл, `clear` после перезапуска вернул правку, `commit` сохранил восстановленные байты и обрезал историю. Более поздняя правка соседнего файла, HEAD и Git-индекс сохранились. Прошли сверка с Original, проверки снимков и инструкций, 57 Rust-тестов и ревью. [Свидетельство](../../specs/evidence/rust-m4-worktree-revert-file/attempt-05.json).

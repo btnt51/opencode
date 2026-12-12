@@ -1,0 +1,22 @@
+{
+  "story": "5-043",
+  "legacy": "M4.14.r01",
+  "attempt": 3,
+  "accepted": false,
+  "original": {
+    "raw_capture_sha256": "fc06ca59891ffc7230a319b3a21007ab58cea71d69af51c0c5667461a82b4a5d",
+    "stage_restore": true,
+    "clear_restore": true,
+    "existing_messages_exact_after_clear": true,
+    "appended_row": {
+      "type": "idle",
+      "outcome": "succeeded"
+    },
+    "fixture_removed": true
+  },
+  "first_failed_check": {
+    "phase": "Original public history comparison",
+    "error": "Comparator still treated a new idle record as a changed conversation. Every prior row remained byte-for-byte identical."
+  },
+  "outcome": "Keep exact original message prefix and allow identifiable newly appended idle records, preserving the history boundary and actual trace."
+}
