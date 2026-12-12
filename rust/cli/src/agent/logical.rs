@@ -469,18 +469,22 @@ impl Native<'_> {
                 }
                 self.messages.push(json!({"role":"tool","name":call["function"]["name"],"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}}));
             }
-            append(
-                &self.db.lock().unwrap(),
-                &self.session,
-                self.messages.clone(),
-            )?;
+            if !self.c.snapshots {
+                append(
+                    &self.db.lock().unwrap(),
+                    &self.session,
+                    self.messages.clone(),
+                )?;
+            }
             let mut event = json!({"event":"tool.aborted","sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":name,"message":message});
             if let Some(output) = output {
                 event["output"] = output.clone();
             }
             emit(event);
-            self.messages.clear();
-            self.tool_completions.clear();
+            if !self.c.snapshots {
+                self.messages.clear();
+                self.tool_completions.clear();
+            }
             self.post_text_eof = false;
             return Err("INTERRUPTED");
         }
@@ -530,7 +534,63 @@ impl Native<'_> {
         self.tool_completions.push(self.messages.len() - 1);
         Ok(true)
     }
+    async fn capture_snapshot(&self) -> Option<String> {
+        if !self.c.snapshots {
+            return None;
+        }
+        let captured = self
+            .bridge
+            .lock()
+            .await
+            .call(
+                json!({"op":"snapshot.capture","directory":self.c.directory,"database":self.c.db}),
+            )
+            .await;
+        let id = captured
+            .ok()
+            .and_then(|value| value["id"].as_str().map(str::to_owned));
+        if id.is_none() {
+            eprintln!("Snapshot capture unavailable");
+        }
+        id
+    }
     async fn settle(
+        &mut self,
+        span: (String, Vec<Value>),
+        input: &AttemptInput,
+        failed: Option<&str>,
+        cancel: &CancelSignal,
+    ) -> Result<bool> {
+        let start = self.capture_snapshot().await;
+        let result = self.settle_inner(span, input, failed, cancel).await;
+        let end = self.capture_snapshot().await;
+        if let Some(assistant) = self.messages.first_mut() {
+            if start.is_some() || end.is_some() {
+                let mut snapshot = json!({});
+                if let Some(start) = start {
+                    snapshot["start"] = json!(start);
+                }
+                if let Some(end) = end {
+                    snapshot["end"] = json!(end);
+                }
+                assistant["snapshot"] = snapshot;
+            }
+        }
+        if self.c.snapshots
+            && (result == Err("INTERRUPTED") || cancel.is_cancelled())
+            && !self.messages.is_empty()
+        {
+            append(
+                &self.db.lock().unwrap(),
+                &self.session,
+                self.messages.clone(),
+            )?;
+            self.messages.clear();
+            self.tool_completions.clear();
+        }
+        result
+    }
+    async fn settle_inner(
         &mut self,
         span: (String, Vec<Value>),
         input: &AttemptInput,
@@ -869,16 +929,20 @@ impl Native<'_> {
                 self.tool_completions.push(self.messages.len() - 1);
                 if cancel.is_cancelled() {
                     // Preserve the trusted shell's accepted cleanup/result encoding.
-                    append(
-                        &self.db.lock().unwrap(),
-                        &self.session,
-                        self.messages.clone(),
-                    )?;
+                    if !self.c.snapshots {
+                        append(
+                            &self.db.lock().unwrap(),
+                            &self.session,
+                            self.messages.clone(),
+                        )?;
+                    }
                     emit(
                         json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":"shell","content":output.to_string()}),
                     );
-                    self.messages.clear();
-                    self.tool_completions.clear();
+                    if !self.c.snapshots {
+                        self.messages.clear();
+                        self.tool_completions.clear();
+                    }
                     return Ok(false);
                 }
                 continue;

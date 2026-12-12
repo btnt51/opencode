@@ -53,6 +53,7 @@ struct Config {
     managed: bool,
     recovery_max: u64,
     logical: bool,
+    snapshots: bool,
     plugins: Value,
     instructions: Option<instructions::Profile>,
     references: Result<Value>,
@@ -142,6 +143,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--restart-recovery",
             "--recovery-max-attempts",
             "--step-accounting",
+            "--snapshots",
             "--plugin-mode",
             "--instructions",
             "--instruction-config",
@@ -280,6 +282,11 @@ fn config(args: &[OsString]) -> Result<Config> {
     {
         "physical" => false,
         "logical" => true,
+        _ => return Err("INVALID_ARGUMENTS"),
+    };
+    let snapshots = match values.get("--snapshots").copied().unwrap_or("false") {
+        "false" => false,
+        "true" if logical => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
     if model_route.is_some() && (!logical || model_transport_ws) {
@@ -478,6 +485,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         managed,
         recovery_max,
         logical,
+        snapshots,
         plugins,
         instructions,
         references,
@@ -722,6 +730,9 @@ fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
 }
 fn policy(c: &Config) -> Value {
     let mut value = json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"},"instructions":if c.instructions.is_some() {"v2"} else {"off"},"instructionConfig":c.instructions.as_ref().map(|profile| &profile.config)});
+    if c.snapshots {
+        value["snapshots"] = json!(true);
+    }
     if let Some(route) = &c.model_route {
         value["modelRoute"] = json!(route);
     }
@@ -1038,7 +1049,7 @@ fn normalize_provider_messages(
         let instructions = message
             .get("type")
             .is_some_and(|kind| kind.is("instructions"));
-        for key in ["seq", "itemID", "usage"] {
+        for key in ["seq", "itemID", "usage", "snapshot"] {
             message.remove(key);
         }
         let synthetic = message.get("type").is_some_and(|kind| kind.is("synthetic"));
