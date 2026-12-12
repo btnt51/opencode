@@ -33,11 +33,14 @@ CASES = {
 
 
 class JsonlAgent:
-    def __init__(self, binary, db, project, base_url, bun, host):
+    def __init__(self, binary, db, project, base_url, bun, host, permission_config=None):
+        command = [binary, "agent", "--db", str(db), "--directory", str(project), "--base-url", base_url,
+                   "--model", "fixture", "--bun", bun, "--host", host, "--step-accounting", "logical",
+                   "--restart-recovery", "managed", "--tool-policy", "read", "--max-steps", "4", "--timeout-ms", "5000"]
+        if permission_config is not None:
+            command.extend(["--permission-config", str(permission_config)])
         self.process = subprocess.Popen(
-            [binary, "agent", "--db", str(db), "--directory", str(project), "--base-url", base_url,
-             "--model", "fixture", "--bun", bun, "--host", host, "--step-accounting", "logical",
-             "--restart-recovery", "managed", "--tool-policy", "read", "--max-steps", "4", "--timeout-ms", "5000"],
+            command,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1,
         )
         self.frames = queue.Queue()

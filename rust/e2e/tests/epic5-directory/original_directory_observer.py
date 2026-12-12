@@ -2,6 +2,7 @@
 """Capture Original's public directory-read behavior using only local fixtures."""
 
 import argparse
+import datetime
 import base64
 import hashlib
 import http.server
@@ -121,6 +122,21 @@ def provider_handler(state):
                         "model": "local",
                         "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}],
                     }) + "data: [DONE]\n\n"
+                elif case_id == "MISS01" and request_index == 3:
+                    response_body = sse_chunk({
+                        "id": "directory-" + case_id,
+                        "object": "chat.completion.chunk",
+                        "created": 1,
+                        "model": "local",
+                        "choices": [{"index": 0, "delta": {"role": "assistant", "content": "NEXT_DONE"}, "finish_reason": None}],
+                    })
+                    response_body += sse_chunk({
+                        "id": "directory-" + case_id,
+                        "object": "chat.completion.chunk",
+                        "created": 1,
+                        "model": "local",
+                        "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}],
+                    }) + "data: [DONE]\n\n"
                 else:
                     state.errors.append("unexpected extra provider request")
                     self.send_error(500)
@@ -189,6 +205,75 @@ def register_read(server, provider, state, case_id, args):
     return {"arguments": args, "call_id": tool_items[0]["id"], "model_content": model_content, "entries": entries}
 
 
+def register_missing_read(server, provider, state, report):
+    case_id = "MISS01"
+    args = {"path": "cases/missing-da77f4975c0049df84df93372a80f2f9.txt"}
+    state.active_case = case_id
+    state.calls[case_id] = args
+    location = urllib.parse.urlencode({"location[directory]": str(server["project"])})
+    api(server["url"], server["password"], "GET", "/api/integration?" + location)
+    session = api(server["url"], server["password"], "POST", "/api/session", {
+        "agent": "rooth", "model": {"providerID": "rooth", "id": "local"},
+        "location": {"directory": str(server["project"])},
+        "permissions": [{"action": "*", "resource": "*", "effect": "allow"}],
+    })["data"]
+    session_id = session["id"]
+    route = "/api/session/" + urllib.parse.quote(session_id, safe="") + "/message?order=asc&limit=100"
+    api(server["url"], server["password"], "POST", "/api/session/" + urllib.parse.quote(session_id, safe="") + "/prompt", {"text": "Read the requested file.", "resume": True})
+    deadline = time.monotonic() + 10
+    messages = []
+    while time.monotonic() < deadline:
+        messages = api(server["url"], server["password"], "GET", route)["data"]
+        if any(item.get("type") == "assistant" and item.get("finish") == "stop" for item in messages) and len([item for item in provider.requests if item["case_id"] == case_id]) >= 2:
+            break
+        time.sleep(0.1)
+    tools = [part for item in messages if item.get("type") == "assistant" for part in item.get("content", []) if part.get("type") == "tool" and part.get("name") == "read"]
+    tool = tools[0] if tools else {}
+    state_error = tool.get("state", {}).get("error", {})
+    case_requests = [item for item in provider.requests if item.get("case_id") == case_id]
+    second_request = case_requests[1] if len(case_requests) > 1 else {}
+    second_messages = second_request.get("messages", [])
+    error_message = state_error.get("message") if isinstance(state_error.get("message"), str) else ""
+    projected = {"arguments": args, "call_id": tool.get("id"), "tool_status": tool.get("state", {}).get("status"),
+                 "tool_error_message": {"length": len(error_message), "sha256": hashlib.sha256(error_message.encode("utf-8")).hexdigest()},
+                 "assistant_contents": [part.get("text") for item in messages if item.get("type") == "assistant" for part in item.get("content", []) if part.get("type") == "text"],
+                 "second_request_tool_messages": [{"tool_call_id": item.get("tool_call_id"), "content_length": len(item.get("content", "")) if isinstance(item.get("content"), str) else 0, "content_sha256": hashlib.sha256(item.get("content", "").encode("utf-8") if isinstance(item.get("content"), str) else b"").hexdigest()} for item in second_messages if item.get("role") == "tool"],
+                 "second_request_tool_calls": [call for item in second_messages if item.get("role") == "assistant" for call in item.get("tool_calls", [])]}
+    report["cases"][case_id] = projected
+    write_report(state.output_path, report)
+    expected_error = "File not found: " + args["path"]
+    expected_model_error = json.dumps({"error": {"type": "tool.execution", "message": expected_error}, "content": []}, separators=(",", ":"))
+    second_tool = next((item for item in second_messages if item.get("role") == "tool"), {})
+    second_calls = [call for item in second_messages if item.get("role") == "assistant" for call in item.get("tool_calls", [])]
+    if projected["tool_status"] != "error" or state_error.get("message") != expected_error:
+        raise RuntimeError("Original public read error did not match the accepted missing-path contract")
+    if projected["call_id"] != "read-call-" + case_id or second_tool.get("tool_call_id") != projected["call_id"] or second_tool.get("content") != expected_model_error:
+        raise RuntimeError("Original provider continuation did not receive the registered missing read error")
+    if not any(call.get("id") == projected["call_id"] for call in second_calls):
+        raise RuntimeError("Original provider continuation did not preserve the missing read call ID")
+    if projected["assistant_contents"][-1:] != ["FILE_DONE"]:
+        raise RuntimeError("Original model did not complete the first missing-read request")
+    api(server["url"], server["password"], "POST", "/api/session/" + urllib.parse.quote(session_id, safe="") + "/prompt", {"text": "Continue with the next check.", "resume": True})
+    deadline = time.monotonic() + 10
+    messages = []
+    while time.monotonic() < deadline:
+        messages = api(server["url"], server["password"], "GET", route)["data"]
+        assistant_text = [part.get("text") for item in messages if item.get("type") == "assistant" for part in item.get("content", []) if part.get("type") == "text"]
+        if assistant_text and assistant_text[-1] == "NEXT_DONE" and len([item for item in provider.requests if item["case_id"] == case_id]) >= 3:
+            break
+        time.sleep(0.1)
+    projected["assistant_contents_after_next"] = [part.get("text") for item in messages if item.get("type") == "assistant" for part in item.get("content", []) if part.get("type") == "text"]
+    case_requests = [item for item in provider.requests if item.get("case_id") == case_id]
+    third_request = case_requests[2] if len(case_requests) > 2 else {}
+    projected["provider_request_count"] = len(case_requests)
+    projected["third_request_roles"] = [item.get("role") for item in third_request.get("messages", [])]
+    report["cases"][case_id] = projected
+    write_report(state.output_path, report)
+    if projected["assistant_contents_after_next"][-1:] != ["NEXT_DONE"] or projected["provider_request_count"] != 3:
+        raise RuntimeError("Original fresh prompt did not complete with the third provider request")
+    return projected
+
+
 def write_report(path, report):
     pathlib.Path(path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -198,6 +283,8 @@ def main():
     parser.add_argument("--original", required=True)
     parser.add_argument("--project", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--missing-only", action="store_true")
+    parser.add_argument("--ready-timeout", type=float)
     args = parser.parse_args()
     project = pathlib.Path(args.project).resolve()
     project.mkdir(parents=True, exist_ok=True)
@@ -217,6 +304,7 @@ def main():
             "provider": "local OpenAI-compatible HTTP fixture",
         },
         "cases": {},
+        "startup": {"started_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "ready": False, "early_exit": False},
     }
     owned = tempfile.TemporaryDirectory(prefix="epic5-original-")
     profile = pathlib.Path(owned.name)
@@ -236,7 +324,7 @@ def main():
         "default_agent": "rooth",
         "compaction": {"auto": False},
         "agents": {
-            "rooth": {"mode": "primary", "model": "rooth/local", "system": "Return plain text.", "steps": 2},
+            "rooth": {"mode": "primary", "model": "rooth/local", "system": "Return plain text.", "steps": 4 if args.missing_only else 2},
             "title": {"disabled": True},
         },
         "providers": {
@@ -261,6 +349,7 @@ def main():
         "OPENCODE_DISABLE_MODELS_FETCH": "1",
         "OPENCODE_DISABLE_AUTOUPDATE": "1",
     })
+    started_monotonic = time.monotonic()
     process = subprocess.Popen(
         [args.original, "serve", "--service", "--hostname", "127.0.0.1", "--port", "0"],
         cwd=project, env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1,
@@ -279,17 +368,23 @@ def main():
         marker = "server listening on http://"
         deadline = time.monotonic() + 15
         line = None
+        ready_timeout = args.ready_timeout if args.ready_timeout is not None else (60 if args.missing_only else 15)
+        deadline = time.monotonic() + ready_timeout
         while time.monotonic() < deadline:
             try:
                 candidate = ready.get(timeout=max(0.01, deadline - time.monotonic()))
             except queue.Empty:
                 break
             if candidate is None:
+                report["startup"].update({"elapsed_ms": round((time.monotonic() - started_monotonic) * 1000), "early_exit": True, "exit_code": process.poll()})
+                write_report(args.output, report)
                 raise RuntimeError("Original exited before announcing a loopback server address")
             if marker in candidate:
                 line = candidate.strip()
                 break
+        report["startup"].update({"elapsed_ms": round((time.monotonic() - started_monotonic) * 1000), "ready": line is not None, "early_exit": process.poll() is not None and line is None, "exit_code": process.poll() if line is None else None})
         if line is None:
+            write_report(args.output, report)
             raise RuntimeError("Original did not announce a loopback server address before the readiness deadline")
         server["url"] = line[line.index(marker) + len(marker):].strip()
         if not server["url"].startswith("127.0.0.1:"):
@@ -308,22 +403,30 @@ def main():
         if not password:
             raise RuntimeError("Original owned profile did not publish its local service credential")
         server["password"] = password
-        report["cases"]["DIR01_offset_2_limit_2"] = register_read(server, provider, provider, "DIR01A", {"path": "cases/dir", "offset": 2, "limit": 2})
-        write_report(args.output, report)
-        report["cases"]["DIR01_offset_4_limit_2"] = register_read(server, provider, provider, "DIR01B", {"path": "cases/dir", "offset": 4, "limit": 2})
-        write_report(args.output, report)
-        expected = {
-            "DIR01_offset_2_limit_2": "Read directory cases/dir, entries 2-3\na.txt\nb.txt\n[Output truncated. Continue reading with offset: 4]",
-            "DIR01_offset_4_limit_2": "Read directory cases/dir, entries 4-4\nlink",
-        }
-        for case_id, content in expected.items():
-            if report["cases"][case_id]["model_content"] != content:
-                raise RuntimeError("Original public DIR01 model content did not match the accepted contract")
-        report["cases"]["DIR04_mixed_unpaged"] = register_read(server, provider, provider, "DIR04", {"path": "cases/mixed"})
-        write_report(args.output, report)
-        report["provider_requests_per_case"] = {case_id: len([item for item in provider.requests if item["case_id"] == case_id]) for case_id in ("DIR01A", "DIR01B", "DIR04")}
-        if provider.errors:
-            raise RuntimeError("local provider public protocol check failed")
+        if args.missing_only:
+            provider.output_path = args.output
+            report["cases"]["MISS01"] = register_missing_read(server, provider, provider, report)
+            write_report(args.output, report)
+            report["provider_requests_per_case"] = {"MISS01": len([item for item in provider.requests if item["case_id"] == "MISS01"])}
+            if provider.errors:
+                raise RuntimeError("local provider public protocol check failed")
+        else:
+            report["cases"]["DIR01_offset_2_limit_2"] = register_read(server, provider, provider, "DIR01A", {"path": "cases/dir", "offset": 2, "limit": 2})
+            write_report(args.output, report)
+            report["cases"]["DIR01_offset_4_limit_2"] = register_read(server, provider, provider, "DIR01B", {"path": "cases/dir", "offset": 4, "limit": 2})
+            write_report(args.output, report)
+            expected = {
+                "DIR01_offset_2_limit_2": "Read directory cases/dir, entries 2-3\na.txt\nb.txt\n[Output truncated. Continue reading with offset: 4]",
+                "DIR01_offset_4_limit_2": "Read directory cases/dir, entries 4-4\nlink",
+            }
+            for case_id, content in expected.items():
+                if report["cases"][case_id]["model_content"] != content:
+                    raise RuntimeError("Original public DIR01 model content did not match the accepted contract")
+            report["cases"]["DIR04_mixed_unpaged"] = register_read(server, provider, provider, "DIR04", {"path": "cases/mixed"})
+            write_report(args.output, report)
+            report["provider_requests_per_case"] = {case_id: len([item for item in provider.requests if item["case_id"] == case_id]) for case_id in ("DIR01A", "DIR01B", "DIR04")}
+            if provider.errors:
+                raise RuntimeError("local provider public protocol check failed")
     finally:
         started = time.monotonic()
         if os.getpgid(process.pid) == process.pid:
