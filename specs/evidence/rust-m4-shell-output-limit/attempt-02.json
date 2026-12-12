@@ -1,0 +1,61 @@
+{
+  "story": "5-040",
+  "legacy": "M4.12.r02",
+  "attempt": 2,
+  "accepted": true,
+  "product_commit": "25364d5b6a39eae9ec4b70b8d0b4ee11946a853f",
+  "identical_command": "python3 -c 'import sys; sys.stdout.write(\"X\" * 262145 + \"\\n\")'",
+  "original": {
+    "bin": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "raw_capture_sha256": "76e268bf595a5e980b3131da4cbb3441b813a1965d2208cc865aad50ce9a87e0",
+    "declared_marker": true,
+    "exit": 0,
+    "preview_bytes_including_notice": 51421,
+    "notice": "[showing the last 50 KB of line 1 (256 KB); full output saved to OWNED_OUTPUT_FILE]",
+    "retained_full_output": {
+      "bytes": 262146,
+      "sha256": "3d28a145a4ed6b39f4ad9be1b7d075374d4e0717f11eea96fb1716b310123f13",
+      "owned_profile": true
+    },
+    "completed_and_next": true,
+    "fixture_removed": true
+  },
+  "native": {
+    "binary_sha256": "93be625dab17895eda8e56ac98547694c17dcf2f0dd6b41624901362a1594b87",
+    "raw_capture_sha256": "7a4f06be7f0dd9a25d1fee90ca4d36e11de3bded9315d8598815dc91259ac5c4",
+    "result": {
+      "stdout": {
+        "bytes": 262144,
+        "sha256": "ce025cafda7f72a18470aa22f1649d4d3bcba46d50da01a878e6191704844c89"
+      },
+      "stdoutPrefix": "XXXXXXXXXXXXXXXX",
+      "stdoutSuffix": "XXXXXXXXXXXXXXXX",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "cancelled": false,
+      "truncated": true
+    },
+    "matching_completion_history_provider_result": true,
+    "same_prompt": "LIMIT_DONE",
+    "same_session_next": "NEXT_DONE",
+    "no_second_tool_call": true,
+    "shell_reaped": true,
+    "clean_agent_and_provider": true,
+    "fixture_removed": true
+  },
+  "checks": {
+    "focused_e2e_sha256": "cdcc9ba5fe193eb197fd7ccfe5b30ee8f50b4f75ca2e7e98345de7d7878d4003",
+    "focused_log_sha256": "797614350a7d6dd39a9a813f895c820413ad35a34d943236366dde8f3a4b787a",
+    "pylint": "passed",
+    "independent_review": "CLEAR",
+    "direct_output_windows_log_sha256": "1f02b969900e0c0f99575118be60de59c0b8690d77cb868e2c170a710f40bfc7",
+    "trusted_128k_and_process_status_reference": "specs/evidence/rust-m4-shell-deadline/attempt-01.json"
+  },
+  "scope": "Registered shell tool boolean truncation marker, successful completion and continuation with synthetic excess output. Original retains full disk capture and returns a bounded tail with text notice. Native retains a bounded per-stream prefix. Direct shell.output windows have independent semantics."
+}
