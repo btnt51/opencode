@@ -342,7 +342,7 @@ class NativeShellTests(unittest.TestCase):
         payload = {"cases": self.case_records, "synthetic_environment": environment or {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in current.events if e.get("event", "").startswith("tool.")], "native_operations": current.operations}
         (self.artifacts / "original-comparison-inputs.json").write_text(json.dumps(payload, indent=2) + "\n")
 
-    def run_recorded_success(self, case, command, expected_stdout, cwd, environment=None, expected_markers=()):
+    def run_recorded_success(self, case, command, expected_stdout, cwd, environment=None, expected_markers=(), expected_stderr=""):
         agent = self.launch(environment=environment)
         self.server.command = command
         self.server.cwd = str(cwd)
@@ -361,7 +361,7 @@ class NativeShellTests(unittest.TestCase):
             )
             for path in sorted(self.project.rglob("*"))
         }
-        observations = {"case": case, "command": command, "cwd": str(cwd), "timeout": 5000, "expected_stdout": expected_stdout, "expected_stderr": "", "expected_markers": list(expected_markers), "native": {"project_before": project_before}}
+        observations = {"case": case, "command": command, "cwd": str(cwd), "timeout": 5000, "expected_stdout": expected_stdout, "expected_stderr": expected_stderr, "expected_markers": list(expected_markers), "native": {"project_before": project_before}}
         completed = result = history = resume = continuation = None
         primary_error = None
         secondary_errors = []
@@ -461,9 +461,9 @@ class NativeShellTests(unittest.TestCase):
         self.assertEqual(completed.get("name"), "shell")
         self.assertEqual(completed.get("itemID"), f"{case}-input")
         self.assertEqual(completed.get("callID"), "shell-call")
-        self.assertEqual(result, {"stdout": expected_stdout, "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
+        self.assertEqual(result, {"stdout": expected_stdout, "stderr": expected_stderr, "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
         self.assertEqual("".join(event.get("text", "") for event in observations["native"]["outputs"] if event.get("stream") == "stdout"), expected_stdout)
-        self.assertEqual("".join(event.get("text", "") for event in observations["native"]["outputs"] if event.get("stream") == "stderr"), "")
+        self.assertEqual("".join(event.get("text", "") for event in observations["native"]["outputs"] if event.get("stream") == "stderr"), expected_stderr)
         self.assertTrue(all(event.get("itemID") == completed.get("itemID") and event.get("name") == "shell" and event.get("callID") == completed.get("callID") for event in observations["native"]["outputs"]))
         self.assertEqual(len(observations["native"]["provider_requests"]), 2)
         self.assertEqual(len(observations["native"]["history_tool_messages"]), 1)
@@ -781,6 +781,20 @@ python3 -c 'import sys; data=sys.stdin.buffer.read(); assert data == b"line-one\
         expected_stdout = "EOF\nDATA=6c696e652d6f6e650a6c696e652d74776f0a\n"
         native = self.run_recorded_success("stdin", command, expected_stdout, work, expected_markers=["EOF", "DATA=6c696e652d6f6e650a6c696e652d74776f0a"])
         self.assertEqual(native["result"], {"stdout": expected_stdout, "stderr": "", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
+
+    def test_shell_stdout_and_stderr_streams(self):
+        work = self.comparison / "streams-work"
+        work.mkdir(exist_ok=True)
+        command = "printf 'PIPE_OUT\\n' && printf 'PIPE_ERR\\n' >&2"
+        native = self.run_recorded_success(
+            "streams",
+            command,
+            "PIPE_OUT\n",
+            work,
+            expected_markers=["PIPE_OUT", "PIPE_ERR"],
+            expected_stderr="PIPE_ERR\n",
+        )
+        self.assertEqual(native["result"], {"stdout": "PIPE_OUT\n", "stderr": "PIPE_ERR\n", "exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
 
     def launch_disabled(self):
         saved = self.agent
