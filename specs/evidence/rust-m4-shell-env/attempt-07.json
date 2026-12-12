@@ -1,0 +1,95 @@
+{
+  "story": "5-006",
+  "legacy": "M4.05.r02",
+  "attempt": 7,
+  "accepted": true,
+  "original": {
+    "case": "ENV01",
+    "original_source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "command_sha256": "a589b9b2197d88eb8c3cb1d0d10fea73e72b3c263e732744b26b42094d136dc7",
+    "version": "2.3.2",
+    "stdout": "parent-override=parent-value\nparent-unset=parent-present\nchild-override=child-value\nchild-unset=absent\nparent-after-override=parent-value\nparent-after-unset=parent-present\n",
+    "exit": 0,
+    "status": "exited",
+    "output_complete": true,
+    "delete_http": 204,
+    "after_delete_http": 404,
+    "original_reaped": true,
+    "fixture_unchanged": true,
+    "profile_removed": true
+  },
+  "original_receipt_sha256": "2c1c7f55901ed22286f9926e1f123a4ea382d0d08f30f4755b5468815d89cfe7",
+  "native_receipt_sha256": "99c499c0cb153625c39cb6ec08ea3190fccdca176af39b07880c85eb2a3916ce",
+  "matched_command_sha256": "a589b9b2197d88eb8c3cb1d0d10fea73e72b3c263e732744b26b42094d136dc7",
+  "native_result": {
+    "stdout": "parent-override=parent-value\nparent-unset=parent-present\nchild-override=child-value\nchild-unset=absent\nparent-after-override=parent-value\nparent-after-unset=parent-present\n",
+    "stderr": "",
+    "exit": 0,
+    "signal": null,
+    "timedOut": false,
+    "cancelled": false,
+    "truncated": false
+  },
+  "fixture_unchanged": true,
+  "close": {
+    "attempted": true,
+    "request_sent": true,
+    "reply": {
+      "id": 5,
+      "ok": true,
+      "result": null
+    },
+    "exit_code": 0,
+    "method": "public-close",
+    "reader_threads": {
+      "stdout_dispatcher": {
+        "alive_after_initial_join": false
+      },
+      "stderr_reader": {
+        "alive_after_initial_join": false
+      }
+    },
+    "handles": {
+      "stdin": {
+        "closed": true
+      },
+      "stdout": {
+        "closed": true
+      },
+      "stderr": {
+        "closed": true
+      }
+    },
+    "elapsed_seconds": 0.31963787399581634
+  },
+  "provider_close": {
+    "shutdown": true,
+    "server_close": true,
+    "thread_joined": true
+  },
+  "checks": {
+    "native_env": {
+      "exit": 0,
+      "seconds": 9.998
+    },
+    "native_cwd_regression_a6": {
+      "exit": 0,
+      "seconds": 9.756
+    },
+    "canonical_a6_same_product": {
+      "exit": 0,
+      "successful_typecheck_tasks": 35
+    },
+    "staged_diff_check": {
+      "exit": 0
+    }
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "closed_findings": [
+      "Failure capture retains primary error and available observations",
+      "Literal command matches the public fixture"
+    ]
+  },
+  "test_commit": "4597a604eb594352d78b136a2df75b386e11708e"
+}

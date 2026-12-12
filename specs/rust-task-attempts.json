@@ -22912,7 +22912,113 @@
           ]
         }
       ]
+    },
+    "M4.05.r02": {
+      "budget_id": "M4.05.r02",
+      "aliases": [
+        "5-006"
+      ],
+      "limit": 14,
+      "attempts_used": 7,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Five recorded cycles of shared M4.05.a/b included synthetic environment inheritance, including the first cycle’s real env regression. Later CWD-only cycles are separate.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "outcome": "Native shell corpus found loss of the synthetic inherited environment.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v101-r1/exit.json",
+              "sha256": "854788b9ccdd6894f789b6c4aebd704793fc0df756ddac9fb23aa7bf07d9283e"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "outcome": "Measurement did not verify live streaming output timing.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v102-r2/exit.json",
+              "sha256": "5edb66c037899c3f109c3557ef897693dec97e794cafe46f849cdc72e4371173"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "outcome": "Cases ran but test-resource warnings required cleanup correction.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v103-r3/exit.json",
+              "sha256": "fa7ac4596353f89ce9c83d6b5576e13789934e58b7bc0a6fed0b68e63a21279a"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "outcome": "Review found split UTF-8 output defect in the shared shell corpus.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v103-r4/review-result.json",
+              "sha256": "24bc54f162ddc9f2316fe143777c5bf0fa795c3b296d740e8599629225258c80"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "outcome": "Shared M4.05.a/b corpus accepted; explicit cwd matched the prior Original.",
+          "imported": true,
+          "evidence": [
+            {
+              "path": "rust/target/qualification/native-shell-v104-r5/review-result.json",
+              "sha256": "ea2f8adae657c30355f2d6a4d54b568ad19af819633f26c1e0c30d44e91f638d"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-12T10:15:25.719467+00:00",
+          "scope": "Verify controlled inherited, overridden and unset environment keys in matched Original/Rust shell invocations and unchanged Bash parent.",
+          "ended_at": "2026-12-12T10:21:27.167638+00:00",
+          "reason": "review_required_changes",
+          "check_result": "PASS",
+          "outcome": "Native and Original printed identical values. Review requested failure-safe capture. The coordinator found the native script used semicolon separators while the Original script used newlines.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-env/attempt-06.json",
+              "sha256": "a16957bb0194d8973cd271b67aafd661240dcdfec2398c6ec9f302cfe7df3a23"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "accepted",
+          "started_at": "2026-12-12T10:21:27.167638+00:00",
+          "scope": "Retain primary failure evidence if fixture capture fails; match the Original script bytes; rerun native focused checks and review.",
+          "ended_at": "2026-12-12T10:23:36.544259+00:00",
+          "check_result": "PASS",
+          "outcome": "Identical script and exact stdout on Original and Rust. Confirmed inherited parent, child-only override/unset, parent preservation, public tool linkage, unchanged fixtures, and cleanup. Independent review CLEAR.",
+          "commit": "4597a604eb594352d78b136a2df75b386e11708e",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-env/attempt-07.json",
+              "sha256": "f3905405c8f7849806f8552a1880adeaf5947f7b6008802392e078d6d4bfd195"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T10:13:24.598610+00:00"
+  "updated_at": "2026-12-12T10:23:36.544259+00:00"
 }
