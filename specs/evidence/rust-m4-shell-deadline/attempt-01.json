@@ -1,0 +1,85 @@
+{
+  "story": "5-039",
+  "legacy": "M4.12.r01",
+  "attempt": 1,
+  "accepted": true,
+  "product_commit": "b0572f5c1b2409fdc9e0bdb75775f7abc5afb13c",
+  "original": {
+    "accepted_acts": {
+      "specs/evidence/rust-m4-shell-cancel/attempt-07.json": "2e4b448ad6d11c2b4aa1c6c8740682b9b784960b3db67be174c837538dd4e1e9",
+      "specs/evidence/rust-m4-owned-process-status/attempt-02.json": "0a20fc7ded98758a681a0e565e76677999be1107b67218221cab48fe4efdda41"
+    },
+    "surface": "Original 2.3.2 managing /api/shell",
+    "timeout_ms": 200,
+    "terminal": "timeout",
+    "signal": "SIGTERM",
+    "captured_output": "READY\n",
+    "service_alive": true,
+    "delayed_marker_absent": true,
+    "new_original_run_needed": false,
+    "separate_foreground_wait_source": {
+      "pin": "0cb1d0f04eade50562487292f53f5146cb07734d",
+      "path": "packages/core/src/tool/plugin/shell.ts",
+      "sha256": "50c8d6fe9aaafec078f705e4b6d346071d5bdfefce4f54f7cdb96e027dbdbfb3",
+      "behavior": "Registered Original foreground tool wait timeout sends running job to background."
+    }
+  },
+  "native": {
+    "binary_sha256": "93be625dab17895eda8e56ac98547694c17dcf2f0dd6b41624901362a1594b87",
+    "timeout_ms": 200,
+    "tool_result": {
+      "stdout": "READY\n",
+      "stderr": "",
+      "exit": null,
+      "signal": 15,
+      "timedOut": true,
+      "cancelled": false,
+      "truncated": false
+    },
+    "matching_durable_tool_history": true,
+    "explicit_interrupt": false,
+    "after_three_seconds_delayed_marker_absent": true,
+    "same_session_next": "NEXT_DONE",
+    "raw_capture_sha256": "1515b0f35fad1b6ce979cef0bacb8b9554631e89750b1d7e2ed9f1f7da805a6d",
+    "public_operations_sha256": "2507a9b6c4eac2198ea9536ffa3a55ea4a7305bc66d4f774c78faec577a391e3",
+    "close": {
+      "attempted": true,
+      "request_sent": true,
+      "reply": {
+        "id": 37,
+        "ok": true,
+        "result": null
+      },
+      "exit_code": 0,
+      "method": "public-close",
+      "reader_threads": {
+        "stdout_dispatcher": {
+          "alive_after_initial_join": false
+        },
+        "stderr_reader": {
+          "alive_after_initial_join": false
+        }
+      },
+      "handles": {
+        "stdin": {
+          "closed": true
+        },
+        "stdout": {
+          "closed": true
+        },
+        "stderr": {
+          "closed": true
+        }
+      },
+      "elapsed_seconds": 0.46061452000867575
+    },
+    "fixture_removed": true
+  },
+  "checks": {
+    "existing_native_shell_corpus": "passed",
+    "log_sha256": "2332ad1678abdad2a6392a42dcc070e1e45b016cba04c7e69793e539a722b7bd",
+    "independent_review": "CLEAR",
+    "same_binary_regression_receipt": "specs/evidence/rust-m4-mcp-cancel/attempt-03.json"
+  },
+  "scope": "Hard execution deadline for a benign owned process and observed Native same-Session continuation. The Original managed shell endpoint confirms timeout/SIGTERM/process effects; registered foreground tool wait timeout has separate semantics."
+}
