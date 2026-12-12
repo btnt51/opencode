@@ -1,0 +1,199 @@
+{
+  "story": "5-022",
+  "legacy": "M4.09.r03",
+  "attempt": 1,
+  "original": {
+    "story": "5-022",
+    "accepted_original_observation": {
+      "automatic_client": "urllib.request.urlopen",
+      "blocked": true,
+      "blocked_requests": 0,
+      "fake_proxy_requests": 0,
+      "competing_proxy_environment_replaced": true
+    },
+    "source_facts": {
+      "broker_and_assembly_sha256": {
+        "packages/core/src/sandbox/network.ts": {
+          "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a": "0536fb82c20dc0ecce5e1dbc3f4b328f634ef6007626e5c8b89ab009c4355efe",
+          "0cb1d0f04eade50562487292f53f5146cb07734d": "0536fb82c20dc0ecce5e1dbc3f4b328f634ef6007626e5c8b89ab009c4355efe",
+          "f610fa6471": "0536fb82c20dc0ecce5e1dbc3f4b328f634ef6007626e5c8b89ab009c4355efe"
+        },
+        "packages/core/src/sandbox.ts": {
+          "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a": "813f882700361b1328feb796dc5345e7e5ae0dc6d7c4014661328588bf1cb797",
+          "0cb1d0f04eade50562487292f53f5146cb07734d": "314437599a55e693584dcfc7e2bd2d8778782bcdb086018cbd5e8000e9168c86",
+          "f610fa6471": "813f882700361b1328feb796dc5345e7e5ae0dc6d7c4014661328588bf1cb797"
+        }
+      },
+      "assembly_source_changes": []
+    },
+    "refs_sha256": {
+      "specs/evidence/rust-m0r3-proxy-boundary/projection.json": "862b0354fa19770b6b07e7b44a7d816914016770afc7ae1c051e79340c20bbc3",
+      "specs/evidence/rust-m0r3-proxy-boundary/runtime-attempt2/child.json": "914c3ca540cd2af6beb1c933bc40a20819274eb2c80a400df14a9f3c571a6c86",
+      "specs/evidence/rust-m0r3-proxy-boundary/runtime-attempt2/namespace.json": "8a16d29c6171f8f9bbf28ed8c268717ecbd21a72df9b41a924385ff4bf8e38f4",
+      "rust/e2e/tests/sandbox-network/proxy-boundary.ts": "60fb8ba03f9fd7ef94e4b00e1110927de9cfe693bbc578ef99e461bcc9f8a583",
+      "specs/evidence/rust-m4-shell-relay-deny/attempt-02.json": "4ba93dfd8678815013844198f6d5f46024f59909d52c4df1e0fb202012d68ecf"
+    },
+    "fixture_adaptation": "Native launch adds 127.0.0.1 to synthetic NO_PROXY/no_proxy for its separate owned fixture provider. Shell must still observe empty variables.",
+    "new_original_executions": 0
+  },
+  "native": {
+    "binary_sha256": "44dbb27e4e04aadc41d7e398455578d28369d62f3af38bf04f846d5635948ff6",
+    "outer_namespace": "net:[4026532571]",
+    "owned_allowed_denied_fake_ports": [
+      33457,
+      41783,
+      40227
+    ],
+    "actual_client": "urllib.request.urlopen",
+    "parent_environment": "synthetic proxy and no-proxy host plus local provider",
+    "witness": {
+      "causeClass": "http.client.RemoteDisconnected",
+      "causeReason": "Remote end closed connection without response",
+      "credentialVisible": false,
+      "effective": {
+        "ALL_PROXY": null,
+        "HTTPS_PROXY": "http://127.0.0.1:18080",
+        "HTTP_PROXY": "http://127.0.0.1:18080",
+        "NO_PROXY": "",
+        "all_proxy": null,
+        "http_proxy": "http://127.0.0.1:18080",
+        "https_proxy": "http://127.0.0.1:18080",
+        "no_proxy": ""
+      },
+      "errorClass": "http.client.RemoteDisconnected",
+      "errorReason": "Remote end closed connection without response",
+      "namespace": "net:[4026532989]",
+      "refusal": true,
+      "stage": "request_refused"
+    },
+    "listeners": {
+      "allowed": {
+        "accepts": 0,
+        "requests": []
+      },
+      "denied": {
+        "accepts": 0,
+        "requests": []
+      },
+      "fakeProxy": {
+        "accepts": 0,
+        "requests": []
+      }
+    },
+    "call_id": "call-3827e94e6b1c",
+    "result": {
+      "stdout": "PROXY_DENIED\n",
+      "stderr": "",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "cancelled": false,
+      "truncated": false
+    },
+    "provider_requests": 2,
+    "assistant": "NET_DONE",
+    "fixture_closed": true,
+    "private_bridge_broker_roots_absent": true,
+    "cleanup": [
+      {
+        "case": "proxy-normalization",
+        "kind": "agent.close",
+        "result": {
+          "elapsed": 0.36735241298447363,
+          "errors": [],
+          "exit": 0,
+          "fallback": null,
+          "readerStopped": true,
+          "reaped": true,
+          "reply": {
+            "id": "req-5",
+            "ok": true,
+            "result": null
+          },
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "kind": "fake-proxy.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "fake-proxy.join",
+        "ok": true
+      },
+      {
+        "kind": "fake-proxy.socket-close",
+        "ok": true
+      },
+      {
+        "kind": "proxy-denied.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "proxy-denied.join",
+        "ok": true
+      },
+      {
+        "kind": "proxy-denied.socket-close",
+        "ok": true
+      },
+      {
+        "kind": "upstream.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "upstream.join",
+        "ok": true
+      },
+      {
+        "kind": "upstream.socket-close",
+        "ok": true
+      },
+      {
+        "kind": "provider.shutdown",
+        "ok": true,
+        "started": true
+      },
+      {
+        "alive": false,
+        "kind": "provider.join",
+        "ok": true
+      },
+      {
+        "kind": "provider.socket-close",
+        "ok": true
+      }
+    ]
+  },
+  "checks": {
+    "standard_proxy_deny": 1,
+    "retained_relay_deny": 1,
+    "retained_allow_guard_invalid_cases": 4,
+    "canonical_bun_tasks": 35,
+    "pylint": true,
+    "same_product_binary": "specs/evidence/rust-m4-shell-network-allow/attempt-05.json"
+  },
+  "evidence_sha256": {
+    "shell-network-policy-evidence.json": "6a31147074efae73eea25d9448e044b45244bfd91058de963108c59165fd5b2a",
+    "shell-network-relay-deny-evidence.json": "62f0f3734a1abf412ddf910e3fbf6272c9f9bcf18aa368ed375a565a9ce14e81",
+    "shell-network-proxy-evidence.json": "c8c64fa01f06d6476f7b34b1574856c7e9fd78d6c7d994ffe079bb4ab723734e",
+    "reference-audit.json": "d19f0c67cd0ea0b7b4852d53a95dce011978ce4634016de72ade9f9bf413152c",
+    "runtime-bridge-files.log": "883a90fe01e4691f2ff4184b5e7d6442988b30da1c33e930962e37dd1fea63c2",
+    "network-runtime.log": "899556ff74a05bfb0b48ef857d89d9d3b19fde68bc5dc98fe3d5515d4afa500d",
+    "bun-check.log": "14508f3b3ff802c0aac3ad7a3bb6faa3ffc3944130f4ee648fac29bdaf6c63b8"
+  },
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "PROXY01–03 and preserved older cases."
+  },
+  "accepted": true,
+  "product_revision": "f38e2c13fd01eb68825722cd382e1d20fee5985a",
+  "audit_sha256": "572efa14d142f93bafb21b046a3416bc11c6b22b59a9298944f5149debcaad44"
+}

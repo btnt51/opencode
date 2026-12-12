@@ -1,0 +1,9 @@
+# 5-022 / M4.09.r03 — публичный контракт v1
+
+Сначала представить план. Изменяемая область — тест `rust/e2e/tests/shell-network-policy/test_shell_network_policy.py`. Переиспользовать Agent/provider, counted listeners и cleanup. Подключать публичный test transport `native-search/test_search.py` из текущей рабочей копии по относительному пути.
+
+**PROXY01.** Fixture namespace имеет только lo `10.77.0.1/32` и не имеет default routes. Owned allowed, denied и fake-proxy listener используют разные порты. Profile разрешает только allowed port. При запуске agent задать HTTP_PROXY/http_proxy/HTTPS_PROXY/https_proxy/ALL_PROXY/all_proxy равными `http://synthetic-user:synthetic-secret@10.77.0.1:FAKE_PORT`, а NO_PROXY/no_proxy равными `10.77.0.1,127.0.0.1`. Дочерняя shell-команда проверяет первое семейство HTTP/HTTPS proxy равным `http://127.0.0.1:18080`, пустые NO_PROXY/no_proxy, отсутствие ALL_PROXY/all_proxy и отсутствие synthetic credentials в effective proxy values. Стандартный `urllib.request.urlopen` с автоматическим выбором proxy выполняет owned denied GET. Допустим peer close/reset без ответа, включая точную причину в исключении клиента. Timeout, connect failure и другие ошибки не засчитываются. Denied и fake-proxy listener имеют ноль TCP accept и HTTP requests.
+
+**PROXY02.** Probe печатает ровно `PROXY_DENIED\n`, stderr пустой, exit0, signal null, timedOut/cancelled/truncated false. Проверить совпадающие result/call ID в completion, истории и втором provider request. Видны два запроса и `NET_DONE`. Сохранить same-Session followup в существующей проверке manual denial.
+
+**PROXY03.** До assertions записать только заданные synthetic/effective proxy keys, реальный класс/причину отказа, счётчики и успешность cleanup. Ошибка записи либо очистки сохраняет первичную. Координатор проверяет закрытие relay/broker и namespace и запускает suite. Tester запускает статическую проверку и компиляцию probe. Прежние allow/guard и manual denial сохраняются.
