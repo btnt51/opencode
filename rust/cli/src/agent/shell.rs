@@ -2,7 +2,7 @@ use super::{emit, Result};
 use opencode_rust::session_execution::CancelSignal;
 use serde_json::{json, Value};
 use std::io::Read;
-use std::os::fd::AsRawFd;
+use std::os::fd::{AsRawFd, FromRawFd};
 use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -303,9 +303,14 @@ pub(super) struct Registry {
 }
 struct OwnedProcess {
     id: String,
-    info: std::sync::Arc<std::sync::Mutex<Result<Value>>>,
+    record: std::sync::Arc<std::sync::Mutex<ProcessRecord>>,
     stop: std::sync::mpsc::Sender<()>,
     worker: Option<std::thread::JoinHandle<()>>,
+}
+struct ProcessRecord {
+    info: Result<Value>,
+    bytes: Vec<u8>,
+    truncated: bool,
 }
 // Ownership begins immediately after spawn, including failures while preparing pipes
 // or transferring the child to its worker.
@@ -395,25 +400,39 @@ impl Registry {
             .duration_since(std::time::UNIX_EPOCH)
             .map_err(|_| "TOOL_FAILED")?
             .as_millis();
+        let mut pipes = [-1; 2];
+        if unsafe { libc::pipe2(pipes.as_mut_ptr(), libc::O_CLOEXEC) } == -1 {
+            return Err("TOOL_FAILED");
+        }
+        // Immediately own both descriptors before any fallible setup.
+        let reader = unsafe { std::fs::File::from_raw_fd(pipes[0]) };
+        let writer = unsafe { std::os::fd::OwnedFd::from_raw_fd(pipes[1]) };
+        let error_writer = writer.try_clone().map_err(|_| "TOOL_FAILED")?;
+        let mut process = Command::new("/bin/bash");
+        process
+            .args(["--noprofile", "--norc", "-c", command])
+            .current_dir(cwd)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::from(writer))
+            .stderr(Stdio::from(error_writer))
+            .process_group(0);
         let mut child = ChildOwner {
-            child: Command::new("/bin/bash")
-                .args(["--noprofile", "--norc", "-c", command])
-                .current_dir(cwd)
-                .stdin(Stdio::piped())
-                .stdout(Stdio::piped())
-                .stderr(Stdio::piped())
-                .process_group(0)
-                .spawn()
-                .map_err(|_| "TOOL_FAILED")?,
+            child: process.spawn().map_err(|_| "TOOL_FAILED")?,
             owned: true,
         };
+        // Command retains configured Stdio handles after spawn. Close both
+        // parent writer copies so the capture reader can observe child EOF.
+        drop(process);
         drop(child.child.stdin.take());
-        let mut stdout = Pipe::new(child.child.stdout.take().ok_or("TOOL_FAILED")?)?;
-        let mut stderr = Pipe::new(child.child.stderr.take().ok_or("TOOL_FAILED")?)?;
+        let mut output = Pipe::new(reader)?;
         self.sequence += 1;
         let id = format!("sh_{}", self.sequence);
         let info = json!({"id":id,"command":command,"cwd":cwd,"metadata":{},"time":{"started":started},"pid":child.child.id(),"status":"running"});
-        let record = std::sync::Arc::new(std::sync::Mutex::new(Ok(info.clone())));
+        let record = std::sync::Arc::new(std::sync::Mutex::new(ProcessRecord {
+            info: Ok(info.clone()),
+            bytes: Vec::new(),
+            truncated: false,
+        }));
         let published = record.clone();
         let mut terminal = info.clone();
         let (stop, receive) = std::sync::mpsc::channel();
@@ -424,8 +443,13 @@ impl Registry {
                 let mut termination = None;
                 let mut exited = false;
                 loop {
-                    stdout.drain("stdout", None);
-                    stderr.drain("stderr", None);
+                    output.drain("combined", None);
+                    {
+                        let mut record = published.lock().unwrap();
+                        let offset = record.bytes.len();
+                        record.bytes.extend_from_slice(&output.bytes[offset..]);
+                        record.truncated = output.truncated;
+                    }
                     let closing = match receive.recv_timeout(Duration::from_millis(10)) {
                         Ok(()) | Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => true,
                         Err(std::sync::mpsc::RecvTimeoutError::Timeout) => false,
@@ -456,7 +480,7 @@ impl Registry {
                         at.elapsed() >= Duration::from_millis(200)
                     }) {
                         child.signal(libc::SIGKILL);
-                        if exited && stdout.closed && stderr.closed {
+                        if exited && output.closed {
                             break;
                         }
                     }
@@ -468,8 +492,14 @@ impl Registry {
                 }
                 let outcome = child.finish();
                 drop(child);
-                drop(stdout);
-                drop(stderr);
+                output.drain("combined", None);
+                let Pipe {
+                    reader,
+                    bytes,
+                    truncated,
+                    ..
+                } = output;
+                drop(reader);
                 let result = outcome.map_err(|_| "TOOL_FAILED").and_then(|outcome| {
                     let completed = std::time::SystemTime::now()
                         .duration_since(std::time::UNIX_EPOCH)
@@ -488,12 +518,15 @@ impl Registry {
                 });
                 // Publish one complete outcome only after final group cleanup,
                 // leader reap and pipe closure. Ownership failure remains an error.
-                *published.lock().unwrap() = result;
+                let mut record = published.lock().unwrap();
+                record.bytes = bytes;
+                record.truncated = truncated;
+                record.info = result;
             })
             .map_err(|_| "TOOL_FAILED")?;
         self.entries.push(OwnedProcess {
             id,
-            info: record,
+            record,
             stop,
             worker: Some(worker),
         });
@@ -515,11 +548,66 @@ impl Registry {
             .iter()
             .find(|entry| entry.id == id)
             .ok_or("NOT_FOUND")?
-            .info
+            .record
             .lock()
             .map_err(|_| "TOOL_FAILED")?
+            .info
             .clone()
     }
+    pub(super) fn output(&self, request: &Value) -> Result<Value> {
+        if request.as_object().is_none_or(|object| {
+            object
+                .keys()
+                .any(|key| !["id", "op", "shellID", "cursor", "limit"].contains(&key.as_str()))
+        }) {
+            return Err("INVALID_REQUEST");
+        }
+        let id = request["shellID"]
+            .as_str()
+            .filter(|id| !id.is_empty())
+            .ok_or("INVALID_REQUEST")?;
+        let cursor = request
+            .get("cursor")
+            .map_or(Ok(0), |value| value.as_u64().ok_or("INVALID_REQUEST"))?;
+        let limit = request
+            .get("limit")
+            .map_or(Ok(65536), |value| value.as_u64().ok_or("INVALID_REQUEST"))?;
+        let record = self
+            .entries
+            .iter()
+            .find(|entry| entry.id == id)
+            .ok_or("NOT_FOUND")?
+            .record
+            .lock()
+            .map_err(|_| "TOOL_FAILED")?;
+        let size = record.bytes.len();
+        let cursor = cursor.min(size as u64) as usize;
+        if limit == 0 || cursor == size {
+            return Ok(
+                json!({"output":"","cursor":cursor,"size":size,"truncated":record.truncated}),
+            );
+        }
+        let running = record
+            .info
+            .as_ref()
+            .is_ok_and(|info| info["status"] == "running");
+        let to = cursor
+            .saturating_add(limit.min(size as u64) as usize)
+            .min(size);
+        let first = split_character(&record.bytes, cursor, running)
+            .and_then(|(_, end)| end)
+            .unwrap_or(cursor);
+        let end = match split_character(&record.bytes, to, running) {
+            Some((start, Some(end))) if start == first => end,
+            Some((start, _)) => start,
+            None => to,
+        }
+        .max(first);
+        Ok(
+            json!({"output":String::from_utf8_lossy(&record.bytes[first..end]),"cursor":end,"size":size,"truncated":record.truncated}),
+        )
+    }
+
     pub(super) fn close(&mut self) {
         for entry in &self.entries {
             let _ = entry.stop.send(());
@@ -535,6 +623,42 @@ impl Drop for Registry {
     fn drop(&mut self) {
         self.close();
     }
+}
+
+// Only valid crossing characters change a window. An incomplete valid prefix
+// at live EOF keeps the cursor before it until the rest of the bytes arrive.
+fn split_character(bytes: &[u8], cut: usize, running: bool) -> Option<(usize, Option<usize>)> {
+    for start in (cut.saturating_sub(3)..cut).rev() {
+        let lead = bytes[start];
+        if lead & 0xc0 == 0x80 {
+            continue;
+        }
+        if !(0xc2..=0xf4).contains(&lead) {
+            return None;
+        }
+        let end = start
+            + match lead {
+                0xc2..=0xdf => 2,
+                0xe0..=0xef => 3,
+                _ => 4,
+            };
+        if end <= cut {
+            return None;
+        }
+        if end <= bytes.len() {
+            return std::str::from_utf8(&bytes[start..end])
+                .ok()
+                .map(|_| (start, Some(end)));
+        }
+        if running
+            && std::str::from_utf8(&bytes[start..])
+                .is_err_and(|error| error.valid_up_to() == 0 && error.error_len().is_none())
+        {
+            return Some((start, None));
+        }
+        return None;
+    }
+    None
 }
 
 fn signal_name(signal: i32) -> Option<&'static str> {

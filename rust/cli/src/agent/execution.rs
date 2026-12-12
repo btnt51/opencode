@@ -1077,6 +1077,12 @@ impl Engine {
             }
             return self.shells.create(r, &profile.directory).map(Some);
         }
+        if op == "shell.output" {
+            if adapter {
+                return Err("INVALID_REQUEST");
+            }
+            return self.shells.output(r).map(Some);
+        }
         if op == "shell.get" {
             if adapter {
                 return Err("INVALID_REQUEST");
