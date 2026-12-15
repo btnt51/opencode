@@ -1,0 +1,241 @@
+{
+  "native_sha256": "3bf86dc7bd0cc117b4a352af74345668061d6499758f39552940388334b81d97",
+  "cli_tree": "3b2ac5d6b829d0ff9d3fe9e2260c058a131949a2",
+  "bridge_tree": "9cd15869cae28373fa94d8d035aa1b8f2e954a4a",
+  "bridge_manifest_sha256": "766a9f93e0038d71fdfe21b79b41ea693a2e7d204b4625d545fc3dc247bd6e05",
+  "profile": "Linux ARM64, release, locked, offline",
+  "canonical": {
+    "command": "bun run check",
+    "exit": 0,
+    "typecheck_passed": 35,
+    "cached": 35
+  },
+  "rust": {
+    "fmt": true,
+    "check_all_targets": true,
+    "clippy_all_targets_deny_warnings": true,
+    "workspace_release": {
+      "passed": 57,
+      "failed": 0,
+      "ignored_fixture_drivers": 10
+    }
+  },
+  "bridge_typecheck": true,
+  "logs": {
+    "cargo-check.log": "a8dd5b4f852b782842253d071162bc7c3c44c3a9a07131cd1159e45bbb802a10",
+    "cargo-tests.log": "531af643fc5a2042c6920faaccff5585c4f3e8f4d17af603a8b6bc4f077d51ca",
+    "clippy.log": "32ca1650a7f9a887e3881efceb061c74c6a8e993cca73c33c726b1feaefc8e57",
+    "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bun-check.log": "9203f80370ce3f11d164301ad3050fe639c43515507c810d86b4156e5749d10f",
+    "bridge-typecheck.log": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87"
+  },
+  "suites": [
+    {
+      "suite": "coding",
+      "passed": 13,
+      "log_sha256": "8ae091e58f145fec04898bff6302255a5d4f012ff715a85b222c5da7f789f300",
+      "tests": [
+        "test_rust",
+        "test_rust_coding_rejects_tui_compat",
+        "test_rust_compaction_preserves_coding",
+        "test_rust_policy_guards",
+        "test_original_shell_archive",
+        "test_coding_global_shell_deny",
+        "test_coding_write_creates_file",
+        "test_write_denied_creation",
+        "test_write_denied_overwrite",
+        "test_original",
+        "test_rust",
+        "test_invalid_policy_diagnostic",
+        "test_shell_owned_credential"
+      ],
+      "after": {
+        "returncode": 0,
+        "remaining": [],
+        "adopted": []
+      }
+    },
+    {
+      "suite": "relay",
+      "passed": 1,
+      "log_sha256": "0df578412357cdf417c64ed3ac2453f2c87547d95ce97af05d9d88c036dfa5a7",
+      "tests": [
+        "test_relay_interrupt_cleanup"
+      ],
+      "after": {
+        "returncode": 0,
+        "remaining": [],
+        "adopted": [
+          {
+            "pid": 35,
+            "start": "43880303",
+            "status": 9
+          }
+        ]
+      }
+    },
+    {
+      "suite": "network",
+      "passed": 6,
+      "log_sha256": "5a0adfb3e8d0a2fe5ff43196553892bdb439d3bd7ae650eeb217a65cb436c6dc",
+      "tests": [
+        "test_agent_lang_is_process_scoped_and_fixture_unchanged",
+        "test_agent_omits_controller_secret_and_fixture_unchanged",
+        "test_allowed_private_destination_and_capability_guard",
+        "test_proxy_denied_destination_and_same_session_recovery",
+        "test_proxy_environment_normalization_and_denied_probe",
+        "test_redirect_to_denied_destination_is_followed_and_blocked"
+      ],
+      "after": {
+        "returncode": 0,
+        "remaining": [],
+        "adopted": [
+          {
+            "pid": 35,
+            "start": "43802521",
+            "status": 0
+          },
+          {
+            "pid": 61,
+            "start": "43803388",
+            "status": 0
+          },
+          {
+            "pid": 88,
+            "start": "43804485",
+            "status": 0
+          },
+          {
+            "pid": 142,
+            "start": "43807828",
+            "status": 0
+          },
+          {
+            "pid": 170,
+            "start": "43808993",
+            "status": 0
+          },
+          {
+            "pid": 197,
+            "start": "43810310",
+            "status": 0
+          }
+        ]
+      }
+    },
+    {
+      "suite": "read",
+      "passed": 1,
+      "log_sha256": "70ed2c244b2dede87ea9eb4d73b28f3858ed574715b5d744c4bd452b5b35b434",
+      "tests": [
+        "test_public_cases"
+      ],
+      "after": {
+        "returncode": 0,
+        "remaining": [],
+        "adopted": []
+      }
+    },
+    {
+      "suite": "write",
+      "passed": 2,
+      "log_sha256": "1da305cb6736122e512f9e995c95a4a9c95d7d69900d8b2f4907770e7e1fc86e",
+      "tests": [
+        "test_corpus",
+        "test_none_guards"
+      ],
+      "after": {
+        "returncode": 0,
+        "remaining": []
+      }
+    },
+    {
+      "suite": "shell",
+      "passed": 1,
+      "log_sha256": "7cfd194f38c9f1201463bce6c9235f0a272128e545a1c0d919424eda1522f36a",
+      "tests": [
+        "test_native_shell_public_scenarios"
+      ],
+      "after": {
+        "returncode": 0,
+        "remaining": [],
+        "adopted": [
+          [
+            38,
+            -15
+          ],
+          [
+            42,
+            -15
+          ],
+          [
+            41,
+            -15
+          ]
+        ]
+      }
+    },
+    {
+      "suite": "permissions",
+      "passed": 4,
+      "log_sha256": "88a94ade55e7232f5e90340cbe306e7bdf92f451b429b84fe9c532a2429324e6",
+      "tests": [
+        "test_perm02_agent_allow_then_session_deny",
+        "test_perm03_session_allow_overrides_configured_deny",
+        "test_perm08_saved_grant_cannot_override_configured_deny",
+        "test_perm17_edit_no_match_still_asks_before_mutation"
+      ],
+      "after": {
+        "returncode": 0,
+        "remaining": [],
+        "adopted": []
+      }
+    },
+    {
+      "suite": "unchanged_client",
+      "passed": 5,
+      "log_sha256": "fc67d3e92eb66da62a443cedb16190c1bd4ffc888e5a9bc27b002b7b03bfb4ce",
+      "tests": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "after": {
+        "removed": true,
+        "owned_fixture": "opencode-epic5-native-revert-regression.client.uIHfT28N"
+      }
+    },
+    {
+      "suite": "unchanged_plugin",
+      "passed": 2,
+      "log_sha256": "7aa18a60ad23a4e29771ea06de9d8cbf8988b2bff0a8dd0201e3a90c51d70612",
+      "tests": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "after": {
+        "removed": true,
+        "owned_fixture": "opencode-epic5-native-revert-regression.plugin.cAVTYgcY"
+      }
+    }
+  ],
+  "total_unittests": 35,
+  "read_cases": 22,
+  "write_cases": 20,
+  "method": "Один результат каждого набора на том же исполняемом файле. Из 13 проверок основного набора две используют архив Original. В число 35 не входят повторные прогоны или исторические квалификации. В списке adopted только завершившиеся потомки, которых собрал PID 1.",
+  "coding_artifacts_sha256": {
+    "e5-026-diagnostic.json": "3b1c5832468ad0b0b1b962d638574700f6e1034c97dea97aa2b72829e922ba87",
+    "e5-026-shell.json": "c4254eaae037adf3ffe1678fd485a6da01f18af2bc8640b904050c536450ff1f",
+    "e5-047-compaction.json": "e717f695ef37951a7bfbc416c11a79023f14534567a9b6e31c30099b5f5ca880",
+    "e5-047-policy-guards.json": "6847fd74349753b524bc762eec9bb88de6d7b5f53eb82f501355e42faee0df1c",
+    "e5-047-rust.json": "ec86d033574a44c1b9d92cce3bf923d489b03971737721935359b8ecd334ecb4",
+    "e5-047-tui-compat.json": "5db7ca9c2283b0a798fddf843bfcfe45602b5359fa26921d8646c8af1c2c8cf0",
+    "e5-049-rust.json": "ecf2b01d85e1fccf38fe7309ae8967840a0b8ed847cf0ff4513d00cd329c0c4b",
+    "e5-052-coding-write.json": "f2b8737101252b1946f9c262119856cb8e4d31cb80a785163c75ab59b710f7be",
+    "e5-052-shell-denied.json": "dbf299c8baf4f0ee4aa5bad529f7e7e8c00b66f22694fe4580c5a423553b116e",
+    "e5-052-write-denied-create.json": "24152e31829c9f1d699e6c8d5bb457d354fc5197552ed6eb0cba63594aada97c",
+    "e5-052-write-denied-overwrite.json": "6335185504336f4188032b352436da9d68d18c42115dc03e87b96025d1627eab"
+  }
+}

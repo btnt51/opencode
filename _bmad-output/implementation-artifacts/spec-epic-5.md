@@ -2,11 +2,11 @@
 title: 'Инструменты проекта и восстановление после сбоев команд'
 type: feature
 created: '2026-12-12'
-status: in-progress
+status: done
 baseline_revision: '2bed08a9f40a241fc4d8b7898780c11914f9eeb0'
-product_revision: 'afa992bc86c4c3b6359b70a1a3e059e0c5dfaa0d'
+product_revision: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
-followup_review_recommended: false
+followup_review_recommended: true
 context:
   - _bmad-output/implementation-artifacts/epic-5-context.md
   - specs/rust-original-evidence-policy.md
@@ -116,4 +116,4 @@ deferred: []
 
 ## Auto Run Result
 
-Принято 46 из 52 историй. [Продолжение эпика](spec-epic-5-closeout.md) охватывает общий сценарий работы над проектом и итоговую приёмку.
+Приняты все 52 истории эпика 5 для Linux ARM64. [Реестр](epic-5-execution.json) связывает истории с актами и использованными попытками. Для 5-047–052 действуют [результаты проверок и ревью](spec-epic-5-closeout.md#auto-run-result) и [итоговый акт M4](../../specs/evidence/rust-m4-final/closure-act.json). Профиль coding включается явно. Отдельная проверка рекомендована для дополнительных инструментов и смены прав при активной сессии.

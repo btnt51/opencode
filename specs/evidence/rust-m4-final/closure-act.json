@@ -1,0 +1,70 @@
+{
+  "story": "5-052",
+  "legacy": "M4.16.r02",
+  "attempt": 3,
+  "accepted": true,
+  "status": "accepted",
+  "platform": "Linux ARM64",
+  "product_commit": "9e65a70decbc05dd9490365f04526d3514bffe30",
+  "product_branch": "epic-five",
+  "native_sha256": "3bf86dc7bd0cc117b4a352af74345668061d6499758f39552940388334b81d97",
+  "original": {
+    "release": "2.3.2",
+    "source": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "scope": "Для ранее принятых квалификаций сохраняются исходные версии и входы. Изменение проекта и отказ проверены на сборке 2.3.2."
+  },
+  "dependencies": {
+    "path": "specs/evidence/rust-m4-final/dependencies.json",
+    "sha256": "f74fdc4e63f9ba0bde6d1cd3c8a90e5d7aae028ec527f9959070e4309b0eef6a"
+  },
+  "coverage": {
+    "path": "specs/evidence/rust-m4-final/coverage.json",
+    "sha256": "7fd6c458a14344259a0cd2442d1b17ee832e5191fc870a80b1a971972262d440"
+  },
+  "verification": {
+    "path": "specs/evidence/rust-m4-final/verification.json",
+    "sha256": "cbd6e606d453e467aa83731092652a957f46263f30ea32ce496faa7e6f6850e6"
+  },
+  "required_followup": {
+    "id": "M0.58.r04",
+    "owner": "M4.09",
+    "result": "passed",
+    "receipt": {
+      "path": "specs/evidence/rust-m4-final/relay-cancel.json",
+      "sha256": "6fb0d29afc2103f41357e9043774fffda60d04c196f8ed6cee28e9bb6644fa6f"
+    }
+  },
+  "prior_stories": 51,
+  "gate": {
+    "edit": "5-047",
+    "check": "5-048",
+    "denial": "5-049",
+    "cleanup": "5-050",
+    "reconciliation": "5-051"
+  },
+  "scope": [
+    "Проверен конечный набор из 52 историй эпика 5 и унаследованных актов M4.02–04. Дополнительные варианты за пределами выбранного инвентаря не считаются пройденными.",
+    "Профиль --tool-policy coding включается явно при --step-accounting logical. Он объединяет read, write, edit и shell в доверенной среде. Не включается по умолчанию. Сочетания с --filesystem-policy, --shell-network-policy, --formatter-config и --tui-compat on отклоняются.",
+    "Файловая изоляция доказана для выбранных операций записи. Чтение в доверенном профиле не даёт гарантии изоляции. Для M4.07.c3 проверен один отказ внешнего glob. Другие операции за пределами этого случая остаются вне акта.",
+    "Проверены ограниченная сеть отдельного shell и отдельные правила провайдера и MCP. Произвольный JavaScript, API плагинов, PTY, LSP и форматтер не получают автоматической изоляции shell.",
+    "Очистка охватывает принадлежащие агенту процессы и соединения в описанных сценариях. Она не доказывает управление сторонними процессами, всеми отделившимися потомками или восстановление после любого сбоя хоста.",
+    "Явно напечатанные данные команды остаются в выводе, истории, событиях и данных модели по решению пользователя. Проверена конкретная служебная диагностика. Универсальное удаление секретов не гарантируется.",
+    "Для усечения подтверждён признак и ограниченный вывод. Rust хранит префикс, Original возвращает хвост и сохраняет полный файл. Лимит процессов 5-041 задавался через RLIMIT_NPROC команды.",
+    "Квалификации /goal и Telegram описывают Original. Реализация относится к M5.21 и M6.20 соответственно."
+  ],
+  "stories_accepted": 52,
+  "independent_review": "CLEAR",
+  "review": {
+    "findings": 15,
+    "addressed": 11,
+    "rejected": 4,
+    "deferred": 0,
+    "patch_groups": {
+      "medium": 3,
+      "low": 5
+    },
+    "followup_review_recommended": true,
+    "scope": "Повторное ревью проверило дополнения к тестам. Отдельно стоит проверить изменение разрешений во время активной сессии и дополнительные инструменты плагинов и MCP в coding."
+  }
+}

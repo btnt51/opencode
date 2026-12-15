@@ -1,5 +1,7 @@
 # Rust migration: исполняемый план M0–M8
 
+**Итог M4 для Linux ARM64.** Приняты 52 из 52 историй эпика 5. [Итоговый акт](evidence/rust-m4-final/closure-act.json) фиксирует профиль, ограничения и отличия от Original. В [реестре историй](../_bmad-output/implementation-artifacts/epic-5-execution.json) приведены отдельные акты и бюджеты.
+
 **Итог M2 для Linux ARM64.** Приняты все истории эпика 3 (41 из 41), включая сквозную проверку после перезапуска и четыре живых запроса OpenRouter. [Итоговый акт M2](rust-m2-closure.md)
 
 **Итог M0 для Linux ARM64.** Приняты все 174 истории эпика 1. Сборка OpenCode 2.3.2 и границы приёмки приведены в [итоговом акте](rust-m0-linux-arm64-closure.md). Промежуточные отметки ниже отражают состояние на момент их записи.
@@ -502,27 +504,29 @@ declaration foundation M0. Нижеследующее разбиение отр�
 
 ## M4 — инструменты и security
 
-Вход: M3 и готовые reference-контракты M0-R6. Policy-задачи M4.08–12
+Входные условия — M3 и готовые контракты M0-R6. Действует [порядок проверки Rust](rust-original-evidence-policy.md#rust-parity). Policy-задачи M4.08–12
 обязательны до выполнения tools/MCP с побочными эффектами вне изолированных тестов.
+
+Границы приёмки заданы [историями 5-001–052](rust-atomic-plan-m0-m4.md) и [картой зависимостей](evidence/rust-m4-final/dependencies.json). Более широкие дочерние задачи ниже сохраняют собственный статус. В частности, истории 5-001–004 проверяют каталог, ошибку пути, UTF-8 и страницы. Профиль `--step-accounting logical --tool-policy coding` включается явно в доверенной среде и несовместим с `--filesystem-policy`, `--shell-network-policy`, `--formatter-config` и `--tui-compat on`. Проверки файловой изоляции охватывают запись в отдельном профиле.
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M4.01 | Частично | File read/list | Пути, кодировки, отсутствующие файлы и ограничения вывода совпадают с baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.01 | Принято в объёме эпика 5 | File read/list | Проверены порядок списка каталога, ошибка отсутствующего файла, один случай UTF-8 и ограничения чтения. |
 | M4.02 | Принято | Search | [Native glob/grep](rust-native-search-status.md):19 случаев,17 registered-original comparisons, порядок/exclusions/truncation, checks и SEARCH01–06 review CLEAR |
 | M4.03 | Принято | Edit/write | [M4.03.a](rust-native-write-status.md):20 Native/18 Original; [M4.03.b](rust-native-formatter-status.md):10 Native/10 Original с реальным formatter, checks/review CLEAR |
 | M4.04 | Принято | Apply patch | [Native patch](rust-native-patch-status.md):21 Native/20 Original, multi-file/move/context/BOM/format, preparation-atomic и application/post-read partial effects, checks/review CLEAR |
-| M4.05 | Частично | Shell execution | Cwd/env/stdin/stdout/stderr/exit, timeout/cancel и streaming проверены Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.06 | Открыто | Background process tools | Spawn/status/read/stop и cleanup descendants соблюдают документированную границу владения Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.07 | Частично | Permission decisions/forms | [M4.07.a](rust-native-permission-status.md) принят: file-tool decisions, saved/pending API,17 paired flows; [M4.07.b](rust-native-form-status.md) принят: question/Form,18 Native tests/14 paired groups; остальные tool gates остаются c Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.08 | Открыто | Filesystem sandbox | Allowed roots, traversal/symlink и deny cases проверены реальными файловыми операциями Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.09 | Открыто | Restricted networking/relay | Разрешённые endpoints доступны, запрещённые недоступны; proxy и relay не обходят policy Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.10 | Открыто | Provider/MCP network policy | Оба транспорта применяют baseline policy; отказы и отмена не оставляют соединения Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.11 | Открыто | Environment/credential boundary | Дочерняя команда получает только разрешённые переменные. Служебная диагностика скрывает ключи. Для данных, явно напечатанных командой, сохраняется [поведение Original 2.3.2 по решению пользователя](../_bmad-output/implementation-artifacts/spec-epic-5.md#spec-change-log), включая историю, события и запрос модели. [Порядок проверки Rust](rust-original-evidence-policy.md#rust-parity). |
-| M4.12 | Открыто | Resource/output limits | Process/time/output limits и truncation/cancel воспроизводят baseline без зависаний Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.13 | Открыто | Snapshot | Снимок рабочего состояния пригоден для baseline diff/revert и не захватывает лишние данные Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.14 | Открыто | Revert | Подтверждённый revert восстанавливает files/session state и Instructions согласно M3 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.15 | Открыто | Реальная задача изменения проекта | Rust-агент читает, меняет и проверяет тестовый проект; отдельно проходит denial и cleanup Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
-| M4.16 | Открыто | Принять M4 | Положительные/отрицательные M0-R6 cases и M4.15 проходят; ограничения arbitrary JS и owned processes явно сохранены Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.05 | Принято в объёме эпика 5 | Shell execution | Проверены рабочий каталог, окружение, ввод и оба потока вывода, код завершения, сигнал, таймаут, отмена и передача вывода при работающей команде. |
+| M4.06 | Принято в объёме эпика 5 | Background process tools | Проверены запуск, состояние, чтение вывода и остановка фоновой команды в пределах группы принадлежащих ей процессов. |
+| M4.07 | Частично, объём эпика 5 принят | Permission decisions/forms | Приняты [решения по файлам](rust-native-permission-status.md) и [формы](rust-native-form-status.md). Границы остальных инструментов указаны в M4.07.c. |
+| M4.08 | Принято в объёме эпика 5 | Filesystem sandbox | Подтверждены запись внутри разрешённого корня и отказ при выходе через `..` или символическую ссылку. |
+| M4.09 | Принято в объёме эпика 5 | Restricted networking/relay | Проверены разрешённые и запрещённые адреса, прокси, перенаправление и [отмена открытого туннеля](evidence/rust-m4-final/relay-cancel.json). |
+| M4.10 | Принято в объёме эпика 5 | Provider/MCP network policy | Проверены разрешение и отказ для провайдера и MCP, закрытие активных соединений при отмене. |
+| M4.11 | Принято в объёме эпика 5 | Environment/credential boundary | Дочерняя команда получает только разрешённые переменные. Служебная диагностика скрывает ключи. Для данных, явно напечатанных командой, сохраняется [поведение Original 2.3.2 по решению пользователя](../_bmad-output/implementation-artifacts/spec-epic-5.md#spec-change-log), включая историю, события и запрос модели. [Порядок проверки Rust](rust-original-evidence-policy.md#rust-parity). |
+| M4.12 | Принято в объёме эпика 5 | Resource/output limits | Проверены таймаут, отмена, лимит Linux для команды и признак усечения. Rust сохраняет префикс, Original возвращает хвост. |
+| M4.13 | Принято в объёме эпика 5 | Snapshot | Проверены отслеживаемые изменения, исключение закрытых данных из снимка и разница после одной правки. |
+| M4.14 | Принято в объёме эпика 5 | Revert | Откат восстанавливает файлы, историю и инструкции. Проверен отказ при активном запросе. |
+| M4.15 | Принято | Реальная задача изменения проекта | Rust-агент читает, меняет и проверяет проект. При отказе файл сохраняется. В обоих случаях принадлежащие агенту процессы завершаются. |
+| M4.16 | Принято | Принять M4 | [Сверка M0-R6](evidence/rust-m4-final/coverage.json), M4.15 и прерывание открытого соединения прошли. Границы для JavaScript и процессов указаны в [акте](evidence/rust-m4-final/closure-act.json). |
 
 ### Разрешения и формы — дочерние задачи M4.07
 
@@ -530,15 +534,15 @@ declaration foundation M0. Нижеследующее разбиение отр�
 | --- | --- | --- | --- |
 | M4.07.a | Принято | Permission decisions для read/write/edit/patch и публичный pending/saved API | [Результат](rust-native-permission-status.md):17 Native/17 Original flow IDs, restart/cancel/close, canonical model content, HTTP/SSE, checks и review CLEAR |
 | M4.07.b | Принято | Question/Form API | [Результат](rust-native-form-status.md):18 Native tests/14 paired groups, ответы/отмена/history/restart, HTTP/SSE и реальная retention, permission16/TUI10, checks/review CLEAR |
-| M4.07.c | Частично | Permission-границы остальных tools | Parsed shell resources, search и внешние пути проверены на Rust и оригинале; неподдерживаемые операции явно запрещены |
+| M4.07.c | Частично | Permission-границы остальных tools | Проверены shell, поиск и отдельный отказ для внешнего каталога. Остальные внешние пути не квалифицированы этим актом. |
 
 Последовательные атомарные поставки внутри M4.07.c (не новые родительские задачи):
 
 | ID | Статус | Результат |
 | --- | --- | --- |
 | M4.07.c1 | Принято | [Результат](rust-native-search-permission-status.md):14 Native tests/25 calls,23 Original internal calls, HTTP/SSE, lifecycle, checks и review CLEAR; external guard cases Native-only |
-| M4.07.c2 | Открыто | Parsed shell permissions до subprocess; pipe/process group isolation сохраняется; paired Original |
-| M4.07.c3 | Открыто | external_directory/внешние пути native tools; порядок разрешений и эффекты совпадают с Original |
+| M4.07.c2 | Принято | [5-012](evidence/rust-m4-shell-permission/attempt-12.json) подтверждает проверку разрешения shell до запуска команды и передачу отказа. |
+| M4.07.c3 | Частично | [5-013](evidence/rust-m4-external-glob-deny/attempt-02.json) подтверждает отказ `external_directory` для `glob` по абсолютному внешнему пути. Другие операции требуют отдельной проверки. |
 
 
 Принятие каждой дочерней задачи требует полного цикла из

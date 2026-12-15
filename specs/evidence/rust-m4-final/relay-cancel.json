@@ -1,0 +1,172 @@
+{
+  "id": "E5-052-RELAY",
+  "owner": "M4.09",
+  "reference": {
+    "path": "specs/evidence/rust-m0r4-relay-cancel/projection.json",
+    "sha256": "91c2458f805e48ef3bc61efe30aceb8421e1fa91f9a0946dd7f90124a3ed0324"
+  },
+  "denied_destination": {
+    "path": "specs/evidence/rust-m4-shell-relay-deny/attempt-02.json",
+    "sha256": "4ba93dfd8678815013844198f6d5f46024f59909d52c4df1e0fb202012d68ecf"
+  },
+  "native_sha256": "3bf86dc7bd0cc117b4a352af74345668061d6499758f39552940388334b81d97",
+  "bridge_manifest_sha256": "766a9f93e0038d71fdfe21b79b41ea693a2e7d204b4625d545fc3dc247bd6e05",
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "observations": {
+    "profile": {
+      "allow": [
+        {
+          "host": "10.77.0.1",
+          "ports": [
+            44287
+          ],
+          "private": true
+        }
+      ]
+    },
+    "readyOutput": {
+      "sessionID": "relay-close-2bf63134",
+      "itemID": "relay-start",
+      "step": 1,
+      "callID": "relay-call-6d95d285",
+      "name": "shell",
+      "event": "tool.output",
+      "stream": "stdout",
+      "text": "RELAY_READY\n"
+    },
+    "started": [
+      {
+        "sessionID": "relay-close-2bf63134",
+        "itemID": "relay-start",
+        "step": 1,
+        "callID": "relay-call-6d95d285",
+        "name": "shell",
+        "event": "tool.started",
+        "pid": 34
+      }
+    ],
+    "processesBefore": [
+      {
+        "pid": 34,
+        "starttime": 43880303,
+        "state": "S",
+        "processGroup": 34
+      },
+      {
+        "pid": 35,
+        "starttime": 43880303,
+        "state": "S",
+        "processGroup": 35
+      },
+      {
+        "pid": 36,
+        "starttime": 43880304,
+        "state": "S",
+        "processGroup": 35
+      },
+      {
+        "pid": 37,
+        "starttime": 43880325,
+        "state": "S",
+        "processGroup": 35
+      },
+      {
+        "pid": 38,
+        "starttime": 43880325,
+        "state": "S",
+        "processGroup": 35
+      }
+    ],
+    "brokerSocketsBefore": [
+      "/tmp/epic5-closeout-o6vd_9kt/tmpdir/relay-close-a1at_eu6/tmp/opencode-network-vycfk1/broker.sock"
+    ],
+    "upstreamBeforeCancel": {
+      "acceptCount": 1,
+      "acceptedAt": 438803.357915218,
+      "received": "RELAY_PING\n",
+      "pongAt": 438803.360128565
+    },
+    "cancelAt": 438803.404920551,
+    "interrupt": {
+      "id": "req-3",
+      "ok": true,
+      "result": {
+        "interrupted": true
+      }
+    },
+    "interruptAt": 438803.629163279,
+    "releasedAt": 438803.629683307,
+    "processesAfter": [],
+    "brokerDirectoriesAfter": [],
+    "upstreamAfterCancel": {
+      "acceptCount": 1,
+      "acceptedAt": 438803.357915218,
+      "received": "RELAY_PING\n",
+      "pongAt": 438803.360128565,
+      "endAt": 438803.420532696,
+      "end": "eof"
+    },
+    "cancelledTool": {
+      "event": "tool.completed",
+      "sessionID": "relay-close-2bf63134",
+      "itemID": "relay-start",
+      "step": 1,
+      "callID": "relay-call-6d95d285",
+      "name": "shell",
+      "content": "{\"stdout\":\"RELAY_READY\\n\",\"stderr\":\"\",\"exit\":null,\"signal\":15,\"timedOut\":false,\"cancelled\":true,\"truncated\":false}",
+      "periodID": "14-1"
+    },
+    "interruptedEvent": {
+      "event": "execution.interrupted",
+      "sessionID": "relay-close-2bf63134",
+      "itemID": "relay-start",
+      "reason": "user",
+      "physicalAttempts": 1,
+      "periodID": "14-1"
+    },
+    "listenerStopAt": 438804.007362608,
+    "serversStopped": true,
+    "cleanup": {
+      "reply": {
+        "id": "req-8",
+        "ok": true,
+        "result": null
+      },
+      "exit": 0,
+      "elapsed": 0.3653373190318234,
+      "fallback": null,
+      "errors": [],
+      "reaped": true,
+      "readerStopped": true,
+      "stdinClosed": true,
+      "stdoutClosed": true
+    }
+  },
+  "after": {
+    "returncode": 0,
+    "remaining": [],
+    "adopted": [
+      {
+        "pid": 35,
+        "start": "43880303",
+        "status": 9
+      }
+    ]
+  },
+  "continued": "NEXT_DONE",
+  "scope": "Соединение CONNECT с собственным слушателем. Команда и сервер обменялись маркерами. Публичная отмена предшествует EOF. В изолированном пространстве PID процесс 1 собрал уже завершившегося потомка без отправки сигналов. Сравнение по эффекту, число процессов в двух реализациях различно.",
+  "artifacts": {
+    "relay-close-ab332403-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "interfaces.json": "a87212ccbf6bd1c2c86f5161c284db1b15c125272396475eeb361c479d8acca7",
+    "binary.sha256": "6fb603f68ad2948afc4cc2090094919abe8bb3ff0282ebb71d677f9723a869de",
+    "bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee",
+    "relay-close-ab332403-stdout.jsonl": "22735260517fe815bfc35f90dd2a025e655401778ee7fc2b993110ba7720b31a",
+    "after.json": "e1539bc4e74d2fa182e450d7a131f27df5ae51a5936883780881cc88b6b373be",
+    "unittest.log": "0df578412357cdf417c64ed3ac2453f2c87547d95ce97af05d9d88c036dfa5a7",
+    "shell-network-relay-close-evidence.json": "a4d70fdd9be1e633098d21ccd7e543415e112588bd6c80093c63263324d153b8",
+    "default-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}

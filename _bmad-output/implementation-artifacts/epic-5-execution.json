@@ -1,0 +1,532 @@
+{
+  "epic": 5,
+  "platform": "linux-arm64",
+  "status": "accepted",
+  "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
+  "accepted": 52,
+  "total": 52,
+  "candidate": "9e65a70decbc05dd9490365f04526d3514bffe30",
+  "qualification": "specs/evidence/rust-m4-final/closure-act.json",
+  "stories": [
+    {
+      "id": "5-001",
+      "legacy_task_id": "M4.01.r01",
+      "title": "List директории: элементы и порядок совпали",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.01.r01",
+      "attempts_used": 8,
+      "qualification": "specs/evidence/rust-m4-directory-list/attempt-08.json"
+    },
+    {
+      "id": "5-002",
+      "legacy_task_id": "M4.01.r02",
+      "title": "Чтение отсутствующего файла: та же ошибка без записи",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.01.r02",
+      "attempts_used": 8,
+      "qualification": "specs/evidence/rust-m4-missing-read/attempt-08.json"
+    },
+    {
+      "id": "5-003",
+      "legacy_task_id": "M4.01.r03",
+      "title": "Один encoding/MIME case из inventory: те же bytes/text",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.01.r03",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m4-invalid-utf8/attempt-05.json"
+    },
+    {
+      "id": "5-004",
+      "legacy_task_id": "M4.01.r04",
+      "title": "Большой файл: точные границы чтения/вывода",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.01.r04",
+      "attempts_used": 6,
+      "qualification": "specs/evidence/rust-m4-read-bounds/attempt-06.json"
+    },
+    {
+      "id": "5-005",
+      "legacy_task_id": "M4.05.r01",
+      "title": "cwd команды совпадает с заданным каталогом",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.05.r01",
+      "attempts_used": 8,
+      "qualification": "specs/evidence/rust-m4-shell-cwd/attempt-08.json"
+    },
+    {
+      "id": "5-006",
+      "legacy_task_id": "M4.05.r02",
+      "title": "env override и unset наблюдаются в дочернем процессе",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.05.r02",
+      "attempts_used": 7,
+      "qualification": "specs/evidence/rust-m4-shell-env/attempt-07.json"
+    },
+    {
+      "id": "5-007",
+      "legacy_task_id": "M4.05.r03",
+      "title": "stdin EOF и ввод данных дают ожидаемый выход",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.05.r03",
+      "attempts_used": 7,
+      "qualification": "specs/evidence/rust-m4-shell-stdin/attempt-07.json"
+    },
+    {
+      "id": "5-008",
+      "legacy_task_id": "M4.05.r04",
+      "title": "Раздельные stdout/stderr pipes сохраняют потоки",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.05.r04",
+      "attempts_used": 6,
+      "qualification": "specs/evidence/rust-m4-shell-streams/attempt-06.json"
+    },
+    {
+      "id": "5-009",
+      "legacy_task_id": "M4.05.r05",
+      "title": "Exit/signal дочерней команды, следующий запрос к агенту успешен",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.05.r05",
+      "attempts_used": 8,
+      "qualification": "specs/evidence/rust-m4-shell-outcome/attempt-08.json"
+    },
+    {
+      "id": "5-010",
+      "legacy_task_id": "M4.05.r06",
+      "title": "Вызов bash из реального агента/TUI и потоковый вывод",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.05.r06",
+      "attempts_used": 8,
+      "qualification": "specs/evidence/rust-m4-shell-streaming/attempt-08.json"
+    },
+    {
+      "id": "5-011",
+      "legacy_task_id": "M4.05.r07",
+      "title": "Timeout/cancel: переиспользовать принятые a/b, проверить только ещё открытые границы",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.05.r07",
+      "attempts_used": 7,
+      "qualification": "specs/evidence/rust-m4-shell-cancel/attempt-07.json"
+    },
+    {
+      "id": "5-012",
+      "legacy_task_id": "M4.07.r01",
+      "title": "Завершить сохранённый M4.07.c2: shell allow/deny и побочный эффект",
+      "dependencies": "M0.41, M0.57",
+      "status": "accepted",
+      "budget_id": "M4.07.c2",
+      "attempts_used": 12,
+      "qualification": "specs/evidence/rust-m4-shell-permission/attempt-12.json"
+    },
+    {
+      "id": "5-013",
+      "legacy_task_id": "M4.07.r02",
+      "title": "Оставшиеся c3 gates: один tool/decision case по inventory",
+      "dependencies": "M0.41, M0.57",
+      "status": "accepted",
+      "budget_id": "M4.07.r02.search-permission.12-glob-deny",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-external-glob-deny/attempt-02.json"
+    },
+    {
+      "id": "5-014",
+      "legacy_task_id": "M4.07.r03",
+      "title": "Сохранённое разрешение применяется в нужной области",
+      "dependencies": "M0.41, M0.57",
+      "status": "accepted",
+      "budget_id": "M4.07.r03",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-saved-permission/attempt-02.json"
+    },
+    {
+      "id": "5-015",
+      "legacy_task_id": "M4.07.r04",
+      "title": "Отмена pending запроса предотвращает запуск инструмента",
+      "dependencies": "M0.41, M0.57",
+      "status": "accepted",
+      "budget_id": "M4.07.r04",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-pending-cancel/attempt-02.json"
+    },
+    {
+      "id": "5-016",
+      "legacy_task_id": "M4.08.r01",
+      "title": "Запись в разрешённый root проходит",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.08.r01",
+      "attempts_used": 4,
+      "qualification": "specs/evidence/rust-m4-workspace-write/attempt-04.json"
+    },
+    {
+      "id": "5-017",
+      "legacy_task_id": "M4.08.r02",
+      "title": "Traversal за root отклонён без эффекта",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.08.r02",
+      "attempts_used": 3,
+      "qualification": "specs/evidence/rust-m4-workspace-traversal/attempt-03.json"
+    },
+    {
+      "id": "5-018",
+      "legacy_task_id": "M4.08.r03",
+      "title": "Symlink за root отклонён без эффекта",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.08.r03",
+      "attempts_used": 3,
+      "qualification": "specs/evidence/rust-m4-workspace-symlink/attempt-03.json"
+    },
+    {
+      "id": "5-019",
+      "legacy_task_id": "M4.08.r04",
+      "title": "Один baseline boundary case вложенного пути воспроизведён",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.08.r04",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-workspace-nested/attempt-01.json"
+    },
+    {
+      "id": "5-020",
+      "legacy_task_id": "M4.09.r01",
+      "title": "Доступ к разрешённому loopback endpoint",
+      "dependencies": "M0.58",
+      "status": "accepted",
+      "budget_id": "M4.09.r01",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m4-shell-network-allow/attempt-05.json"
+    },
+    {
+      "id": "5-021",
+      "legacy_task_id": "M4.09.r02",
+      "title": "Запрещённый endpoint недоступен через relay",
+      "dependencies": "M0.58",
+      "status": "accepted",
+      "budget_id": "M4.09.r02",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-shell-relay-deny/attempt-02.json"
+    },
+    {
+      "id": "5-022",
+      "legacy_task_id": "M4.09.r03",
+      "title": "Proxy применяет тот же запрет",
+      "dependencies": "M0.58",
+      "status": "accepted",
+      "budget_id": "M4.09.r03",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-shell-proxy-deny/attempt-01.json"
+    },
+    {
+      "id": "5-023",
+      "legacy_task_id": "M4.09.r04",
+      "title": "Redirect не обходит заданную policy",
+      "dependencies": "M0.58",
+      "status": "accepted",
+      "budget_id": "M4.09.r04",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-shell-redirect/attempt-02.json"
+    },
+    {
+      "id": "5-024",
+      "legacy_task_id": "M4.11.r01",
+      "title": "Разрешённый env передан только нужному subprocess",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.11.r01",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-shell-environment-allow/attempt-01.json"
+    },
+    {
+      "id": "5-025",
+      "legacy_task_id": "M4.11.r02",
+      "title": "Запрещённый credential/env не передан",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.11.r02",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-shell-environment-omit/attempt-01.json"
+    },
+    {
+      "id": "5-026",
+      "legacy_task_id": "M4.11.r03",
+      "title": "Явный вывод команды сохраняется, служебная диагностика скрывает ключ",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.11.r03",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m4-shell-environment-redaction/attempt-05.json"
+    },
+    {
+      "id": "5-027",
+      "legacy_task_id": "M4.13.r01",
+      "title": "Snapshot фиксирует отслеживаемое рабочее состояние",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.13.r01",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-worktree-snapshot/attempt-02.json"
+    },
+    {
+      "id": "5-028",
+      "legacy_task_id": "M4.13.r02",
+      "title": "Исключённые файлы/секреты не попадают в snapshot",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.13.r02",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-worktree-snapshot-exclusion/attempt-01.json"
+    },
+    {
+      "id": "5-029",
+      "legacy_task_id": "M4.13.r03",
+      "title": "Diff после одной правки соответствует baseline",
+      "dependencies": "M0.57",
+      "status": "accepted",
+      "budget_id": "M4.13.r03",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-worktree-snapshot-diff/attempt-01.json"
+    },
+    {
+      "id": "5-030",
+      "legacy_task_id": "M4.06.r01",
+      "title": "Spawn возвращает стабильный ID процесса",
+      "dependencies": "M4.05",
+      "status": "accepted",
+      "budget_id": "M4.06.r01",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-owned-process-spawn/attempt-02.json"
+    },
+    {
+      "id": "5-031",
+      "legacy_task_id": "M4.06.r02",
+      "title": "Status отражает running и terminal состояние",
+      "dependencies": "M4.05",
+      "status": "accepted",
+      "budget_id": "M4.06.r02",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-owned-process-status/attempt-02.json"
+    },
+    {
+      "id": "5-032",
+      "legacy_task_id": "M4.06.r03",
+      "title": "Read возвращает нужный участок вывода",
+      "dependencies": "M4.05",
+      "status": "accepted",
+      "budget_id": "M4.06.r03",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-owned-process-output/attempt-01.json"
+    },
+    {
+      "id": "5-033",
+      "legacy_task_id": "M4.06.r04",
+      "title": "Stop завершает принадлежащих потомков",
+      "dependencies": "M4.05",
+      "status": "accepted",
+      "budget_id": "M4.06.r04",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-owned-process-stop/attempt-01.json"
+    },
+    {
+      "id": "5-034",
+      "legacy_task_id": "M4.06.r05",
+      "title": "Повторный stop и неизвестный ID дают baseline исход",
+      "dependencies": "M4.05",
+      "status": "accepted",
+      "budget_id": "M4.06.r05",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-owned-process-stop-repeat/attempt-01.json"
+    },
+    {
+      "id": "5-035",
+      "legacy_task_id": "M4.10.r01",
+      "title": "Provider allow/deny на controlled endpoint",
+      "dependencies": "M4.09",
+      "status": "accepted",
+      "budget_id": "M4.10.r01",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-provider-policy/attempt-02.json"
+    },
+    {
+      "id": "5-036",
+      "legacy_task_id": "M4.10.r02",
+      "title": "MCP allow/deny на controlled endpoint",
+      "dependencies": "M4.09",
+      "status": "accepted",
+      "budget_id": "M4.10.r02",
+      "attempts_used": 6,
+      "qualification": "specs/evidence/rust-m4-mcp-policy/attempt-06.json"
+    },
+    {
+      "id": "5-037",
+      "legacy_task_id": "M4.10.r03",
+      "title": "Отмена provider закрывает соединение",
+      "dependencies": "M4.09",
+      "status": "accepted",
+      "budget_id": "M4.10.r03",
+      "attempts_used": 3,
+      "qualification": "specs/evidence/rust-m4-provider-cancel/attempt-03.json"
+    },
+    {
+      "id": "5-038",
+      "legacy_task_id": "M4.10.r04",
+      "title": "Отмена MCP закрывает соединение",
+      "dependencies": "M4.09",
+      "status": "accepted",
+      "budget_id": "M4.10.r04",
+      "attempts_used": 3,
+      "qualification": "specs/evidence/rust-m4-mcp-cancel/attempt-03.json"
+    },
+    {
+      "id": "5-039",
+      "legacy_task_id": "M4.12.r01",
+      "title": "Time limit завершает процесс, агент отвечает дальше",
+      "dependencies": "M4.05",
+      "status": "accepted",
+      "budget_id": "M4.12.r01",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-shell-deadline/attempt-01.json"
+    },
+    {
+      "id": "5-040",
+      "legacy_task_id": "M4.12.r02",
+      "title": "Output limit сохраняет объявленный truncation marker",
+      "dependencies": "M4.05",
+      "status": "accepted",
+      "budget_id": "M4.12.r02",
+      "attempts_used": 2,
+      "qualification": "specs/evidence/rust-m4-shell-output-limit/attempt-02.json"
+    },
+    {
+      "id": "5-041",
+      "legacy_task_id": "M4.12.r03",
+      "title": "Process limit отклоняет превышение без orphan",
+      "dependencies": "M4.05",
+      "status": "accepted",
+      "budget_id": "M4.12.r03",
+      "attempts_used": 3,
+      "qualification": "specs/evidence/rust-m4-shell-process-limit/attempt-03.json"
+    },
+    {
+      "id": "5-042",
+      "legacy_task_id": "M4.12.r04",
+      "title": "Отмена при заполненном pipe завершается без зависания",
+      "dependencies": "M4.05",
+      "status": "accepted",
+      "budget_id": "M4.12.r04",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-shell-full-pipe-cancel/attempt-01.json"
+    },
+    {
+      "id": "5-043",
+      "legacy_task_id": "M4.14.r01",
+      "title": "Revert восстанавливает изменённый файл",
+      "dependencies": "M4.13, M3.14",
+      "status": "accepted",
+      "budget_id": "M4.14.r01",
+      "attempts_used": 5,
+      "qualification": "specs/evidence/rust-m4-worktree-revert-file/attempt-05.json"
+    },
+    {
+      "id": "5-044",
+      "legacy_task_id": "M4.14.r02",
+      "title": "Revert восстанавливает добавление/удаление",
+      "dependencies": "M4.13, M3.14",
+      "status": "accepted",
+      "budget_id": "M4.14.r02",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-worktree-revert-add-delete/attempt-01.json"
+    },
+    {
+      "id": "5-045",
+      "legacy_task_id": "M4.14.r03",
+      "title": "Session revert и Instructions epoch согласованы",
+      "dependencies": "M4.13, M3.14",
+      "status": "accepted",
+      "budget_id": "M4.14.r03",
+      "attempts_used": 6,
+      "qualification": "specs/evidence/rust-m4-worktree-revert-instruction-epoch/attempt-06.json"
+    },
+    {
+      "id": "5-046",
+      "legacy_task_id": "M4.14.r04",
+      "title": "Отказ/отмена revert не выдаёт ложный success",
+      "dependencies": "M4.13, M3.14",
+      "status": "accepted",
+      "budget_id": "M4.14.r04",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-worktree-revert-guard/attempt-01.json"
+    },
+    {
+      "id": "5-047",
+      "legacy_task_id": "M4.15.r01",
+      "title": "Агент читает и меняет один тестовый проект",
+      "dependencies": "M4.01–14",
+      "status": "accepted",
+      "budget_id": "M4.15.r01",
+      "attempts_used": 8,
+      "qualification": "specs/evidence/rust-m4-final/5-047/attempt-08.json"
+    },
+    {
+      "id": "5-048",
+      "legacy_task_id": "M4.15.r02",
+      "title": "Агент запускает проверку внесённой правки",
+      "dependencies": "M4.01–14",
+      "status": "accepted",
+      "budget_id": "M4.15.r02",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-final/5-048/attempt-01.json"
+    },
+    {
+      "id": "5-049",
+      "legacy_task_id": "M4.15.r03",
+      "title": "Denial запрещённого изменения сохраняет файлы",
+      "dependencies": "M4.01–14",
+      "status": "accepted",
+      "budget_id": "M4.15.r03",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-final/5-049/attempt-01.json"
+    },
+    {
+      "id": "5-050",
+      "legacy_task_id": "M4.15.r04",
+      "title": "Завершение задачи не оставляет принадлежащих процессов",
+      "dependencies": "M4.01–14",
+      "status": "accepted",
+      "budget_id": "M4.15.r04",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-final/5-050/attempt-01.json"
+    },
+    {
+      "id": "5-051",
+      "legacy_task_id": "M4.16.r01",
+      "title": "Сверить все обязательные positive/negative IDs M0-R6 с принятыми результатами",
+      "dependencies": "M4.01–15",
+      "status": "accepted",
+      "budget_id": "M4.16.r01",
+      "attempts_used": 1,
+      "qualification": "specs/evidence/rust-m4-final/5-051/attempt-01.json"
+    },
+    {
+      "id": "5-052",
+      "legacy_task_id": "M4.16.r02",
+      "title": "Выполнить общий exit gate и записать акт с границами arbitrary JS/owned processes",
+      "dependencies": "M4.01–15",
+      "status": "accepted",
+      "budget_id": "M4.16.r02",
+      "attempts_used": 3,
+      "qualification": "specs/evidence/rust-m4-final/closure-act.json"
+    }
+  ]
+}
