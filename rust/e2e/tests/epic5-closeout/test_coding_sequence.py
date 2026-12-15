@@ -334,8 +334,21 @@ class CodingSequenceTests(unittest.TestCase):
         network.write_text(json.dumps({"allow": [
             {"host": "10.77.0.1", "ports": [self.server.server_port], "private": True}
         ]}))
+        formatter_log = self.root / "formatter.log"
+        formatter_script = self.root / "formatter.py"
+        formatter_script.write_text(
+            "import os, sys\nfrom pathlib import Path\n"
+            "Path(os.environ['FMT_LOG']).write_text('invoked\\n')\n"
+            "path = Path(sys.argv[2])\npath.write_bytes(path.read_bytes().upper())\n"
+        )
+        formatter = self.root / "formatter.json"
+        formatter.write_text(json.dumps({"formatter": {".fmt": {
+            "command": ["/usr/bin/python3", str(formatter_script), "upper", "$FILE"],
+            "extensions": [".fmt"], "environment": {"FMT_LOG": str(formatter_log)}, "disabled": False,
+        }}}))
         try:
-            for flag, policy in (("--filesystem-policy", filesystem), ("--shell-network-policy", network)):
+            for flag, policy in (("--filesystem-policy", filesystem), ("--shell-network-policy", network),
+                                 ("--formatter-config", formatter)):
                 completed = subprocess.run(
                     [*self.rust_argv(), flag, str(policy)], cwd=self.project,
                     env=self.rust_env(), capture_output=True, text=True, timeout=30,
@@ -344,6 +357,8 @@ class CodingSequenceTests(unittest.TestCase):
                     "flag": flag, "exit": completed.returncode, "stdout": completed.stdout,
                     "stderr": completed.stderr, "fileHex": self.fixture.read_bytes().hex(),
                     "providerRequests": len(self.server.requests),
+                    "formatterInvoked": formatter_log.exists(),
+                    "projectFiles": sorted(path.name for path in self.project.iterdir()),
                 })
         finally:
             self.save("policy-guards")
@@ -352,6 +367,8 @@ class CodingSequenceTests(unittest.TestCase):
             self.assertIn("INVALID_ARGUMENTS", result["stdout"] + result["stderr"])
             self.assertNotIn('"event":"ready"', result["stdout"].replace(" ", ""))
             self.assertEqual(result["providerRequests"], 0)
+            self.assertFalse(result["formatterInvoked"])
+            self.assertEqual(result["projectFiles"], ["value.txt"])
             self.assertEqual(result["fileHex"], b"old\n".hex())
         self.assertEqual(sorted(path.name for path in self.project.iterdir()), ["value.txt"])
 
@@ -460,14 +477,21 @@ class CodingSequenceTests(unittest.TestCase):
                 self.report["serviceExit"] = process.poll()
                 self.save("compaction")
         self.assertFalse(self.report.get("forcedCleanup", False))
+        self.assertTrue(self.report["closeReply"]["ok"])
+        self.assertEqual(self.report["serviceExit"], 0)
         starts = [event for event in self.report["log"] if event.get("type") == "session.compaction.started"
-                  and event.get("data", {}).get("inputID") == "compact-047"
                   and event.get("data", {}).get("sessionID") == session]
         ends = [event for event in self.report["log"] if event.get("type") == "session.compaction.ended"
-                and event.get("data", {}).get("sessionID") == session
-                and event.get("data", {}).get("reason") == "manual"]
+                and event.get("data", {}).get("sessionID") == session]
+        failures = [event for event in self.report["log"] if event.get("type") == "session.compaction.failed"
+                    and event.get("data", {}).get("sessionID") == session]
         self.assertEqual(len(starts), 1)
         self.assertEqual(len(ends), 1)
+        self.assertEqual(failures, [])
+        self.assertEqual(starts[0]["data"]["inputID"], "compact-047")
+        self.assertEqual(ends[0]["data"]["reason"], "manual")
+        self.assertGreater(ends[0]["durable"]["seq"], starts[0]["durable"]["seq"])
+        self.assertLess(self.report["log"].index(starts[0]), self.report["log"].index(ends[0]))
         self.assertGreater(self.report["summaryCount"], 1)
         self.assertGreater(len(self.server.requests), self.report["summaryCount"])
         self.assertTrue(any(
@@ -604,11 +628,9 @@ class CodingSequenceTests(unittest.TestCase):
                         name + " continuation differs")
 
     def check_coding_tools(self, body):
-        names = {tool.get("name") or tool.get("function", {}).get("name")
-                 for tool in body.get("tools", [])}
-        self.assertTrue({"read", "write", "edit", "shell"}.issubset(names),
-                        "coding tools missing from model request")
-        self.assertNotIn("echo", names)
+        names = [tool.get("name") or tool.get("function", {}).get("name")
+                 for tool in body.get("tools", [])]
+        self.assertEqual(names, ["read", "write", "edit", "shell"])
 
     def check_effects(self):
         self.assertGreaterEqual(len(self.server.requests), 3)

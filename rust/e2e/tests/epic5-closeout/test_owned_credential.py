@@ -182,11 +182,18 @@ class OwnedCredentialTests(unittest.TestCase):
         self.assertEqual(agent.close_outcome["exit_code"], 0)
 
     def test_invalid_policy_diagnostic(self):
+        before = {path.name: (path.read_bytes(), stat.S_IMODE(path.stat().st_mode))
+                  for path in self.project.iterdir()}
         result = subprocess.run(self.argv("invalid"), input="", capture_output=True,
                                 text=True, env=self.env, timeout=30)
-        self.observed = {"exit": result.returncode, "stdout": result.stdout, "stderr": result.stderr}
+        after = {path.name: (path.read_bytes(), stat.S_IMODE(path.stat().st_mode))
+                 for path in self.project.iterdir()}
+        self.observed = {"exit": result.returncode, "stdout": result.stdout, "stderr": result.stderr,
+                         "fixtureUnchanged": before == after, "providerRequests": len(self.server.requests)}
         self.save("e5-026-diagnostic.json")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("error: INVALID_ARGUMENTS", result.stderr)
         self.assertTrue(KEY not in result.stderr, "credential in diagnostic stderr")
         self.assertTrue(KEY not in result.stdout, "credential in diagnostic stdout")
+        self.assertTrue(self.observed["fixtureUnchanged"])
+        self.assertEqual(self.observed["providerRequests"], 0)

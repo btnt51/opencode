@@ -19,7 +19,7 @@ def process_identity(pid):
     try:
         fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
         return {"pid": pid, "starttime": int(fields[19]), "state": fields[0], "processGroup": int(fields[2])}
-    except FileNotFoundError:
+    except (FileNotFoundError, ProcessLookupError):
         return None
 
 
@@ -38,7 +38,7 @@ def descendants(pid):
         result.append(identity)
         try:
             children = Path(f"/proc/{current}/task/{current}/children").read_text().split()
-        except FileNotFoundError:
+        except (FileNotFoundError, ProcessLookupError):
             children = []
         pending.extend(int(child) for child in children)
     return result
