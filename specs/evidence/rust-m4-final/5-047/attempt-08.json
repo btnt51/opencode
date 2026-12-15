@@ -1,0 +1,160 @@
+{
+  "story": "5-047",
+  "legacy": "M4.15.r01",
+  "attempt": 8,
+  "accepted": true,
+  "platform": "Linux ARM64",
+  "product_commit": "798e1dee1bd9d7e09e5e5e2002cb1ed49c919f3a",
+  "outcome": "Профиль coding читает и редактирует файл в одной Session. Байты и тексты для модели совпали с 2.3.2. После сжатия истории сохранились четыре инструмента. Неподдерживаемые сочетания отклонены. Все регрессии и повторное ревью прошли.",
+  "observations": {
+    "reference": "specs/evidence/rust-m4-final/5-047/reference-gap.md",
+    "original_version": "2.3.2",
+    "original_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "native_sha256": "3bf86dc7bd0cc117b4a352af74345668061d6499758f39552940388334b81d97",
+    "bridge_manifest_sha256": "766a9f93e0038d71fdfe21b79b41ea693a2e7d204b4625d545fc3dc247bd6e05",
+    "input": "value.txt",
+    "paired_file_hex": [
+      "6f6c640a",
+      "6f6c640a",
+      "6e65770a",
+      "6e65770a"
+    ],
+    "paired_tool_messages": [
+      [
+        "coding-call-read",
+        "Read file value.txt, lines 1-1\n1: old"
+      ],
+      [
+        "coding-call-edit",
+        "Edited value.txt (1 replacement)"
+      ]
+    ],
+    "single_session": true,
+    "client_tools": [
+      [
+        "read",
+        "write",
+        "edit",
+        "shell"
+      ],
+      [
+        "read",
+        "write",
+        "edit",
+        "shell"
+      ],
+      [
+        "read",
+        "write",
+        "edit",
+        "shell"
+      ],
+      [
+        "read",
+        "write",
+        "edit",
+        "shell"
+      ]
+    ],
+    "compaction": {
+      "events": [
+        "session.compaction.started",
+        "session.compaction.ended"
+      ],
+      "request_tools": [
+        [
+          "read",
+          "write",
+          "edit",
+          "shell"
+        ],
+        [
+          "read",
+          "write",
+          "edit",
+          "shell"
+        ],
+        [
+          "read",
+          "write",
+          "edit",
+          "shell"
+        ]
+      ],
+      "exit": 0
+    },
+    "guard_rejections": [
+      "--filesystem-policy",
+      "--shell-network-policy",
+      "--tui-compat on"
+    ],
+    "checks": {
+      "fmt": true,
+      "clippy": true,
+      "rust_workspace": 57,
+      "rust_ignored_harnesses": 10,
+      "canonical_tasks": 35,
+      "cached_tasks": 35,
+      "unchanged_client": 5,
+      "unchanged_plugin": 2,
+      "profiles_and_diagnostics": 6,
+      "native_read_cases": 22,
+      "read_max_startup_seconds": 9.672909107001033,
+      "native_write_cases": 20,
+      "trusted_shell": true,
+      "shell_after": {
+        "returncode": 0,
+        "remaining": [],
+        "adopted": [
+          [
+            38,
+            -15
+          ],
+          [
+            42,
+            -15
+          ],
+          [
+            41,
+            -15
+          ]
+        ]
+      }
+    },
+    "scope": "Принимаются только чтение и изменение. Для shell установлен пример в той же сессии, его приёмка отдельная. Доверенный профиль не обеспечивает sandbox."
+  },
+  "independent_review": "CLEAR",
+  "evidence_sha256": {
+    "047-01/original/e5-047-original.json": "0b99ad48edbf459ee943dad963fe9403eba2ace13ab8e1e9c3a40c3b0556adf6",
+    "047-01/original/unittest.log": "6f574e2e559ba66dc517dae62ebed8ef8a9b5d9d8d3d85beed8ad6b1503de8da",
+    "047-01/original/after.json": "ce0434daa1a93e32dab40ee2a9b7bd0df77ca7cf729206ed1e7adb8c78dd3285",
+    "047-07/primary/e5-047-policy-guards.json": "1e17244ecc3851644ef29b74dfcb92181ff54fb96f7955c1236bdc3538a77de5",
+    "047-07/primary/interfaces.json": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+    "047-07/primary/e5-026-shell.json": "036c8e181942af0843c52199fee44e0e64bc32015f5d98f887a58d96e7e8a099",
+    "047-07/primary/binary.sha256": "6fb603f68ad2948afc4cc2090094919abe8bb3ff0282ebb71d677f9723a869de",
+    "047-07/primary/bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee",
+    "047-07/primary/after.json": "ce0434daa1a93e32dab40ee2a9b7bd0df77ca7cf729206ed1e7adb8c78dd3285",
+    "047-07/primary/e5-026-diagnostic.json": "ede000af7a3d2edf029906410e82c7de963b32cbfce72b27e3aaf4f953540a36",
+    "047-07/primary/e5-047-rust.json": "9640a814293b103dc4efc64a5f509389b4f0cd94082c4c2e4bc79265ed4c2f9f",
+    "047-07/primary/e5-047-tui-compat.json": "5db7ca9c2283b0a798fddf843bfcfe45602b5359fa26921d8646c8af1c2c8cf0",
+    "047-07/primary/e5-047-compaction.json": "e21a4c19aeb872bb672e821d35cdecc93cba016941268680fe3d50e71d7d6887",
+    "047-07/primary/unittest.log": "1ddba1ef8248f6d112b7d6783a246dc3dc8557b00c016be051f00a4d6fb4a123",
+    "047-07/primary/default-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "047-01/final/cargo-tests.log": "b518a65da7affd3332a5b6d536dfc2d42f58f790e9b234d32d15e0dd9f16b159",
+    "047-01/final/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "047-01/final/clippy.log": "f94ecb8987f524feea5e7fbacf5a4b9cea1bb6155aa773621894702595c080c3",
+    "047-01/final/build.log": "e4feaefdfc6a01d4fc82672d0f41716db7690010f527db0e04e0ffc091c51cfe",
+    "047-01/bun-check.log": "3c559b580ca9fcc9f6437a83c3b70b795a09954d36cfa15f65063260f3d1ba28",
+    "047-02/retained/client.log": "fc67d3e92eb66da62a443cedb16190c1bd4ffc888e5a9bc27b002b7b03bfb4ce",
+    "047-02/retained/plugin.log": "7aa18a60ad23a4e29771ea06de9d8cbf8988b2bff0a8dd0201e3a90c51d70612",
+    "047-08/read/after.json": "096063c832aeaf91b8078342f9f066fd82637de4e00f7f18f043ad8e0f429e99",
+    "047-08/read/unittest.log": "70ed2c244b2dede87ea9eb4d73b28f3858ed574715b5d744c4bd452b5b35b434",
+    "047-08/read/original-comparison-inputs.json": "3361c4e847bd084820bae69bf915db99a07e3a8e3f1f09efde37380d1688788b",
+    "047-03/legacy/write/after.json": "ce0434daa1a93e32dab40ee2a9b7bd0df77ca7cf729206ed1e7adb8c78dd3285",
+    "047-03/legacy/write/unittest.log": "1da305cb6736122e512f9e995c95a4a9c95d7d69900d8b2f4907770e7e1fc86e",
+    "047-03/legacy/write/original-comparison-inputs.json": "7511fa462a54c0aec81b4342841658f4f6fe111873cb12740d70e70a27764183",
+    "047-08/shell-reaped/after.json": "bf82c357da275fd89cf7ae0b7962fbea7d7a5bd8eeba21a650127a47d061cfb8",
+    "047-08/shell-reaped/unittest.log": "7cfd194f38c9f1201463bce6c9235f0a272128e545a1c0d919424eda1522f36a",
+    "047-08/shell-reaped/original-comparison-inputs.json": "5beb376c85369be25c77a5a1475dc0a8a5d8973c55630204eaa43a08fea18386"
+  }
+}

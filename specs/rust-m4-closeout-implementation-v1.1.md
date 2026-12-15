@@ -9,7 +9,7 @@ printf 'STDOUT_MARK=%s\n' "$(/usr/bin/cat .credential-fixture)"; printf 'STDERR_
 ```
 
 Две точные строки с LF в соответствующих потоках, exit 7, signal null, без таймаута, отмены и усечения. Сохранить явно напечатанные данные в событиях, результате, истории и следующем запросе модели с корреляцией вызова. Служебный stderr агента без ключа. Отдельный запуск с тем же синтетическим окружением и --tool-policy invalid должен завершиться ненулевым кодом с непустой диагностикой error: INVALID_ARGUMENTS без ключа. Это проверка конкретной диагностики. Проверить следующий prompt, неизменность файла, очистку. Сохраняется запрет передачи закрытого окружения из 5-025.
-- E5-047 (M4.15.r01). Явный --tool-policy coding --max-steps 8 --timeout-ms 5000 даёт read, write, edit, shell. Старые профили и defaults сохраняются. Один процесс и Session. Прочесть value.txt с old\n, вызвать edit с oldString=old и newString=new. Проверить результаты для модели и байты new\n.
+- E5-047 (M4.15.r01). Явный --tool-policy coding --max-steps 4 --timeout-ms 5000 даёт read, write, edit, shell. Старые профили и defaults сохраняются. Один процесс и Session. Прочесть value.txt с old\n, вызвать edit с oldString=old и newString=new. Проверить результаты для модели и байты new\n.
 - E5-048 (M4.15.r02). В этой Session агент выполняет shell с командой `test "$(cat value.txt)" = new && printf 'CHECK_OK\n'`, абсолютным workdir проекта и timeout 5000. Проверить реальный запуск, stdout CHECK_OK с LF, пустой stderr, exit 0 и результат для модели.
 - E5-049 (M4.15.r03). В отдельном сценарии coding запретить edit для value.txt. Отказ без ложного успеха, исходные байты, следующий prompt работает. Указанная политика применяется либо запуск явно отклоняется без тихого снятия защиты.
 - E5-050 (M4.15.r04). После завершения нет живых принадлежащих задаче процессов, наблюдателей, соединений и провайдера. Проверить очистку при сбоях.
@@ -19,3 +19,23 @@ printf 'STDOUT_MARK=%s\n' "$(/usr/bin/cat .credential-fixture)"; printf 'STDERR_
 ## Реализация
 
 Корень продукта rust/target/seq-refactor-worktree. Только при подтверждённом расхождении 5-026 проверить rust/cli/src/agent/shell.rs (execute, run, Pipe::output, Registry) и logical.rs. В 5-047 дополнить rust/cli/src/agent.rs и rust/cli/src/agent/logical.rs валидацией, объявлением и маршрутизацией профиля coding. Использовать текущие реализации и проверки доступности, разрешений и политик. Допустимы необходимые изменения в rust/cli/src/agent/{read,write,shell,permission,filesystem_policy,shell_network}.rs и модуль профиля внутри agent/. Не менять тесты, задания и журнал попыток. Для изменённого Rust проверить fmt, workspace tests, Clippy и регрессии. Эталон 5-026 закреплён в specs/evidence/rust-m4-shell-environment-redaction/attempt-02.json. Координатор отвечает за общую проверку bun run check и акты.
+
+## Дополнение v1.2 для E5-047 и E5-049
+
+При явном запросе compaction и продолжении в той же Session сохраняется профиль coding с read, write, edit, shell. Подмена набора на echo недопустима. Проверить на публичном запросе session.compact с sessionID, новым itemID и delivery=steer и следующем обращении к модели. Для неподдерживаемых сочетаний coding с --filesystem-policy и --shell-network-policy передать корректные локальные профили. Ожидается явный отказ INVALID_ARGUMENTS до готовности, без запроса к модели, запуска инструмента или изменения файлов.
+
+Дополнительно разрешён rust/cli/src/agent/execution.rs для объявления инструментов coding при запрошенной compaction. Согласовать с логическим выполнением и проверкой доступности shell.
+
+## Уточнение v1.3 для E5-047–050
+
+Для Rust использовать --max-steps 4. Три вызова и финальный ответ укладываются в установленный лимит. Ожидаемые тексты 2.3.2 для истории и модели — `Read file value.txt, lines 1-1\n1: old` и `Edited value.txt (1 replacement)`. Сравнить также байты файла.
+
+Профиль coding запускается без --tui-compat on. При совмещении ожидается явный отказ без запуска инструментов. Для отдельного сценария сжатия использовать --model-route openai-responses и локальный провайдер Responses с поддержкой compaction. Заполнить историю, вызвать session.compact с sessionID, новым itemID и delivery=steer, дождаться session.compaction.ended, проверить доступность инструментов coding в следующем запросе той же Session. Для управления можно использовать POST /experimental/m2/command и публичный журнал Session. Самого приёма control недостаточно.
+
+Допустима проверка rust/cli/src/serve.rs для несовместимого --tui-compat. Существующие ограничения сохраняются.
+
+## Уточнение v1.4 для E5-047
+
+В обычном serve без TUI читать GET /api/experimental/session/{sessionID}/log с одним заголовком Authorization: Bearer <token> из OPENCODE_RUST_HTTP_TOKEN, без Origin. Для отрицательного запуска использовать те же параметры и валидный временный токен (32–128 символов из A–Z, a–z, 0–9, «_» и «-»), добавив только --tui-compat on. Отказ из-за отсутствующего токена не подтверждает несовместимость профилей.
+
+Для E5-047 использовать валидную сетевую фикстуру 5-020 `{"allow":[{"host":"10.77.0.1","ports":[P],"private":true}]}` с действительным портом P тестовой службы. Модель работает на loopback. Неподдерживаемый профиль coding отклоняется до сетевых обращений.
