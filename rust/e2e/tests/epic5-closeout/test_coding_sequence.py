@@ -237,11 +237,55 @@ class CodingSequenceTests(unittest.TestCase):
             self.assertEqual(len(tools), 1, name)
             self.assertEqual(tools[0]["content"], matches[0]["content"])
             self.check_model_result(name, matches[0]["content"])
+        self.check_rust_shell(events, history)
         self.assertTrue(any(message.get("role") == "assistant" and "CODING_DONE" in (message.get("content") or "")
                             for message in history))
         for request in self.server.requests:
             self.check_coding_tools(request["body"])
         self.check_effects()
+
+    def check_rust_shell(self, events, history):
+        call_id = "coding-call-shell"
+        starts = [event for event in self.report["events"] if event.get("event") == "tool.started"
+                  and event.get("sessionID") == "coding-047" and event.get("name") == "shell"]
+        self.assertEqual(len(starts), 1)
+        self.assertEqual(starts[0].get("name"), "shell")
+        self.assertEqual(starts[0].get("callID"), call_id)
+        self.assertEqual(starts[0].get("itemID"), "coding-047-input")
+        self.assertIsInstance(starts[0].get("pid"), int)
+        completed = [event for event in events if event.get("callID") == call_id]
+        self.assertEqual(len(completed), 1)
+        self.assertEqual(completed[0].get("name"), "shell")
+        self.assertEqual(completed[0].get("itemID"), "coding-047-input")
+        result = json.loads(completed[0]["content"])
+        self.assertEqual(result, {"stdout": "CHECK_OK\n", "stderr": "", "exit": 0, "signal": None,
+                                  "timedOut": False, "cancelled": False, "truncated": False})
+        outputs = [event for event in self.report["events"] if event.get("event") == "tool.output"
+                   and event.get("sessionID") == "coding-047" and event.get("callID") == call_id]
+        self.assertTrue(all(event.get("name") == "shell" and event.get("itemID") == "coding-047-input"
+                            for event in outputs))
+        for stream in ("stdout", "stderr"):
+            self.assertEqual("".join(event["text"] for event in outputs if event.get("stream") == stream), result[stream])
+        tools = [message for message in history if message.get("role") == "tool"
+                 and message.get("tool_call_id") == call_id]
+        self.assertEqual(len(tools), 1)
+        self.assertEqual(tools[0]["content"], completed[0]["content"])
+        requests = [request for request in self.server.requests
+                    if any(message.get("role") == "tool" and message.get("tool_call_id") == call_id
+                           for message in request["body"].get("messages", []))]
+        self.assertEqual(len(requests), 1)
+        messages = requests[0]["body"]["messages"]
+        model_results = [message for message in messages if message.get("role") == "tool"
+                         and message.get("tool_call_id") == call_id]
+        self.assertEqual(len(model_results), 1)
+        self.assertEqual(model_results[0]["content"], completed[0]["content"])
+        calls = [call for message in messages for call in message.get("tool_calls", []) if call.get("id") == call_id]
+        self.assertEqual(len(calls), 1)
+        arguments = json.loads(calls[0]["function"]["arguments"])
+        self.assertEqual(arguments["command"], """test "$(cat value.txt)" = new && printf 'CHECK_OK\\n'""")
+        self.assertEqual(arguments["workdir"], str(self.project))
+        self.assertEqual(arguments["timeout"], 5000)
+        self.assertEqual(requests[0]["fileHex"], b"new\n".hex())
 
     def test_rust_policy_guards(self):
         filesystem = self.root / "filesystem.json"
@@ -533,6 +577,43 @@ class CodingSequenceTests(unittest.TestCase):
         self.assertEqual(self.server.requests[2]["fileHex"], b"new\n".hex())
         self.assertEqual(self.fixture.read_bytes(), b"new\n")
         self.assertTrue(self.report["providerClosed"])
+
+
+class OriginalShellArchiveTests(unittest.TestCase):
+    @unittest.skipUnless("E5_048_ORIGINAL_OBSERVATION" in os.environ,
+                         "select the saved Original observation with E5_048_ORIGINAL_OBSERVATION")
+    def test_original_shell_archive(self):
+        report = json.loads(Path(os.environ["E5_048_ORIGINAL_OBSERVATION"]).read_text())
+        history = report["history"]["data"]
+        parts = [part for item in history for part in item.get("content", [])
+                 if part.get("type") == "tool" and part.get("id") == "coding-call-shell"]
+        self.assertEqual(len(parts), 1)
+        self.assertEqual(parts[0]["name"], "shell")
+        state = parts[0]["state"]
+        self.assertEqual(state["status"], "completed")
+        self.assertEqual(state["metadata"]["exit"], 0)
+        output = "\n".join(part["text"] for part in state["content"] if part.get("type") == "text")
+        self.assertEqual(output, "CHECK_OK\n")
+        requests = [request for request in report["requests"]
+                    if any(message.get("role") == "tool" and message.get("tool_call_id") == "coding-call-shell"
+                           for message in request["body"].get("messages", []))]
+        self.assertEqual(len(requests), 1)
+        messages = requests[0]["body"]["messages"]
+        results = [message for message in messages if message.get("role") == "tool"
+                   and message.get("tool_call_id") == "coding-call-shell"]
+        self.assertEqual(len(results), 1)
+        self.assertIn("CHECK_OK\n", results[0]["content"])
+        calls = [call for message in messages for call in message.get("tool_calls", [])
+                 if call.get("id") == "coding-call-shell"]
+        self.assertEqual(len(calls), 1)
+        arguments = json.loads(calls[0]["function"]["arguments"])
+        self.assertEqual(arguments["command"], """test "$(cat value.txt)" = new && printf 'CHECK_OK\\n'""")
+        self.assertTrue(Path(arguments["workdir"]).is_absolute())
+        self.assertEqual(arguments["timeout"], 5000)
+        self.assertTrue(any(item.get("type") == "assistant" and item.get("finish") == "stop" for item in history))
+        self.assertEqual(report["finalHex"], b"new\n".hex())
+        self.assertTrue(report["providerClosed"])
+        self.assertIsNotNone(report["serviceExit"])
 
 
 if __name__ == "__main__":
