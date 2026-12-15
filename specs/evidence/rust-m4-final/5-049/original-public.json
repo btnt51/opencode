@@ -1,0 +1,420 @@
+{
+  "initialTree": {
+    "value.txt": {
+      "type": "file",
+      "hex": "6f6c640a"
+    }
+  },
+  "history": {
+    "data": [
+      {
+        "id": "msg_27acafcaf001rEv1n0Y0iOE8Ww",
+        "time": {
+          "created": 1797356453128
+        },
+        "text": "Read and edit value.txt.",
+        "type": "user"
+      },
+      {
+        "id": "msg_27acafd5b001w18u7ukDRCNHBE",
+        "time": {
+          "created": 1797356453253,
+          "firstToken": 1797356453335,
+          "streamed": 1797356453406,
+          "completed": 1797356453512
+        },
+        "type": "assistant",
+        "agent": "rooth",
+        "model": {
+          "id": "local",
+          "providerID": "rooth",
+          "variant": "default"
+        },
+        "content": [
+          {
+            "type": "tool",
+            "id": "denial-call-read",
+            "name": "read",
+            "executed": false,
+            "state": {
+              "status": "completed",
+              "input": {
+                "path": "value.txt"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Read file value.txt, lines 1-1\n1: old"
+                }
+              ],
+              "metadata": {
+                "truncated": false
+              }
+            },
+            "time": {
+              "created": 1797356453351,
+              "ran": 1797356453389,
+              "completed": 1797356453494
+            }
+          }
+        ],
+        "finish": "tool-calls",
+        "rawFinish": "tool_calls",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "id": "msg_27acafec0001ViETr2hFLesQ9G",
+        "time": {
+          "created": 1797356453589,
+          "firstToken": 1797356453628,
+          "streamed": 1797356453668,
+          "completed": 1797356453694
+        },
+        "type": "assistant",
+        "agent": "rooth",
+        "model": {
+          "id": "local",
+          "providerID": "rooth",
+          "variant": "default"
+        },
+        "content": [
+          {
+            "type": "tool",
+            "id": "denial-call-edit",
+            "name": "edit",
+            "executed": false,
+            "state": {
+              "status": "error",
+              "input": {
+                "path": "value.txt",
+                "oldString": "old",
+                "newString": "new"
+              },
+              "error": {
+                "type": "permission.rejected",
+                "message": "Permission denied: edit"
+              }
+            },
+            "time": {
+              "created": 1797356453636,
+              "ran": 1797356453659,
+              "completed": 1797356453685
+            }
+          }
+        ],
+        "finish": "tool-calls",
+        "rawFinish": "tool_calls",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "id": "msg_27acaff6a001IGgqjtXIvk244i",
+        "time": {
+          "created": 1797356453759,
+          "firstToken": 1797356453796,
+          "streamed": 1797356453827,
+          "completed": 1797356453835
+        },
+        "type": "assistant",
+        "agent": "rooth",
+        "model": {
+          "id": "local",
+          "providerID": "rooth",
+          "variant": "default"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "DENIAL_DONE"
+          }
+        ],
+        "finish": "stop",
+        "rawFinish": "stop",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "id": "msg_27acaffdf001gLqXouKqA7t8NS",
+        "time": {
+          "created": 1797356453856
+        },
+        "type": "idle",
+        "outcome": "succeeded"
+      },
+      {
+        "id": "msg_27acb000c0013IaDOVzDmREyo2",
+        "time": {
+          "created": 1797356453932
+        },
+        "text": "Continue without editing.",
+        "type": "user"
+      },
+      {
+        "id": "msg_27acb0043001qc2DR93nYvEhHn",
+        "time": {
+          "created": 1797356453976,
+          "firstToken": 1797356454019,
+          "streamed": 1797356454049,
+          "completed": 1797356454056
+        },
+        "type": "assistant",
+        "agent": "rooth",
+        "model": {
+          "id": "local",
+          "providerID": "rooth",
+          "variant": "default"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "DENIAL_FRESH_DONE"
+          }
+        ],
+        "finish": "stop",
+        "rawFinish": "stop",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      },
+      {
+        "id": "msg_27acb00b8001ONUNXRyd1xTvZZ",
+        "time": {
+          "created": 1797356454072
+        },
+        "type": "idle",
+        "outcome": "succeeded"
+      }
+    ],
+    "cursor": {
+      "previous": "eyJpZCI6Im1zZ18yN2FjYWZjYWYwMDFyRXYxbjBZMGlPRThXdyIsIm9yZGVyIjoiYXNjIiwiZGlyZWN0aW9uIjoicHJldmlvdXMifQ",
+      "next": "eyJpZCI6Im1zZ18yN2FjYjAwYjgwMDFPTlVOWFJ5ZDF4VHZaWiIsIm9yZGVyIjoiYXNjIiwiZGlyZWN0aW9uIjoibmV4dCJ9"
+    }
+  },
+  "firstTree": {
+    "value.txt": {
+      "type": "file",
+      "hex": "6f6c640a"
+    }
+  },
+  "secondTree": {
+    "value.txt": {
+      "type": "file",
+      "hex": "6f6c640a"
+    }
+  },
+  "serviceExit": 143,
+  "requests": [
+    {
+      "body": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Read and edit value.txt."
+          }
+        ]
+      },
+      "tree": {
+        "value.txt": {
+          "type": "file",
+          "hex": "6f6c640a"
+        }
+      }
+    },
+    {
+      "body": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Read and edit value.txt."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "denial-call-read",
+                "type": "function",
+                "function": {
+                  "name": "read",
+                  "arguments": "{\"path\":\"value.txt\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "denial-call-read",
+            "content": "Read file value.txt, lines 1-1\n1: old"
+          }
+        ]
+      },
+      "tree": {
+        "value.txt": {
+          "type": "file",
+          "hex": "6f6c640a"
+        }
+      }
+    },
+    {
+      "body": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Read and edit value.txt."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "denial-call-read",
+                "type": "function",
+                "function": {
+                  "name": "read",
+                  "arguments": "{\"path\":\"value.txt\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "denial-call-read",
+            "content": "Read file value.txt, lines 1-1\n1: old"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "denial-call-edit",
+                "type": "function",
+                "function": {
+                  "name": "edit",
+                  "arguments": "{\"path\":\"value.txt\",\"oldString\":\"old\",\"newString\":\"new\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "denial-call-edit",
+            "content": "{\"error\":{\"type\":\"permission.rejected\",\"message\":\"Permission denied: edit\"},\"content\":[]}"
+          }
+        ]
+      },
+      "tree": {
+        "value.txt": {
+          "type": "file",
+          "hex": "6f6c640a"
+        }
+      }
+    },
+    {
+      "body": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Read and edit value.txt."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "denial-call-read",
+                "type": "function",
+                "function": {
+                  "name": "read",
+                  "arguments": "{\"path\":\"value.txt\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "denial-call-read",
+            "content": "Read file value.txt, lines 1-1\n1: old"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "denial-call-edit",
+                "type": "function",
+                "function": {
+                  "name": "edit",
+                  "arguments": "{\"path\":\"value.txt\",\"oldString\":\"old\",\"newString\":\"new\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "denial-call-edit",
+            "content": "{\"error\":{\"type\":\"permission.rejected\",\"message\":\"Permission denied: edit\"},\"content\":[]}"
+          },
+          {
+            "role": "assistant",
+            "content": "DENIAL_DONE"
+          },
+          {
+            "role": "user",
+            "content": "Continue without editing."
+          }
+        ]
+      },
+      "tree": {
+        "value.txt": {
+          "type": "file",
+          "hex": "6f6c640a"
+        }
+      }
+    }
+  ],
+  "finalTree": {
+    "value.txt": {
+      "type": "file",
+      "hex": "6f6c640a"
+    }
+  },
+  "providerClosed": true,
+  "source": {
+    "original_sha256": "d6cc1ccbd1b74090683292dd486a4797fc369e9273a43fb9bb1608c8104c7bd6",
+    "original_version": "2.3.2",
+    "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "scope": "Снимки проекта, история, обмен с локальным провайдером и завершение, без конфигурации запуска."
+  }
+}

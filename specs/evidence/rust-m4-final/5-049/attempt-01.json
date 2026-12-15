@@ -1,0 +1,68 @@
+{
+  "story": "5-049",
+  "legacy": "M4.15.r03",
+  "attempt": 1,
+  "accepted": true,
+  "platform": "Linux ARM64",
+  "product_commit": "585cfd18659852b0844e2dff2154be9a832240b1",
+  "outcome": "Оба агента прочли value.txt и вернули точный отказ permission.rejected. Исходные байты сохранились при всех четырёх обращениях к модели и после нового запроса. Пройдены четыре регрессии permissions и ревью.",
+  "observations": {
+    "reference": "original-public.json",
+    "rule": {
+      "action": "edit",
+      "resource": "value.txt",
+      "effect": "deny"
+    },
+    "tree": {
+      "value.txt": {
+        "type": "file",
+        "hex": "6f6c640a"
+      }
+    },
+    "event": {
+      "event": "tool.completed",
+      "sessionID": "denied-049",
+      "itemID": "denied-049-input",
+      "step": 2,
+      "callID": "denial-call-edit",
+      "name": "edit",
+      "content": "{\"error\":{\"type\":\"permission.rejected\",\"message\":\"Permission denied: edit\"},\"content\":[]}",
+      "output": {
+        "type": "error",
+        "code": "PERMISSION_DENIED",
+        "message": "Unable to edit value.txt"
+      },
+      "isError": true,
+      "periodID": "13-1"
+    },
+    "next": "DENIAL_FRESH_DONE",
+    "checks": {
+      "paired": 2,
+      "exact": 2,
+      "permission": [
+        "PERM02",
+        "PERM03",
+        "PERM08",
+        "PERM17"
+      ]
+    },
+    "native_sha256": "3bf86dc7bd0cc117b4a352af74345668061d6499758f39552940388334b81d97",
+    "after": {
+      "returncode": 0,
+      "remaining": [],
+      "adopted": []
+    }
+  },
+  "independent_review": "CLEAR",
+  "evidence_sha256": {
+    "049-01/exact/e5-049-rust.json": "c7c8b22e6efea54b5cce1d166bc77119cb16643daaabc435c790bda794e9f127",
+    "049-01/exact/after.json": "096063c832aeaf91b8078342f9f066fd82637de4e00f7f18f043ad8e0f429e99",
+    "049-01/exact/unittest.log": "7aaf37e75b310d26a520ff27175cc1dccaaf0f1e18c99dddb679adcabd1de6cb",
+    "049-01/paired/e5-049-rust.json": "4616e7122b8f6f0069508f1a8205b41dc919da73054adf4d9bd3a9fa63b57634",
+    "049-01/paired/after.json": "096063c832aeaf91b8078342f9f066fd82637de4e00f7f18f043ad8e0f429e99",
+    "049-01/paired/unittest.log": "a2ec8bb7cd15e62b700b97cdc5e2340332c68120ccf1740c1d3fffaf4b4d9f81",
+    "049-01/paired/e5-049-original.json": "d6cc1ccbd1b74090683292dd486a4797fc369e9273a43fb9bb1608c8104c7bd6",
+    "049-01/permission/after.json": "096063c832aeaf91b8078342f9f066fd82637de4e00f7f18f043ad8e0f429e99",
+    "049-01/permission/unittest.log": "88a94ade55e7232f5e90340cbe306e7bdf92f451b429b84fe9c532a2429324e6"
+  }
+}
