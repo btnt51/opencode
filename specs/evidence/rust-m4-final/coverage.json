@@ -1,0 +1,622 @@
+{
+  "story": "5-051",
+  "legacy": "M4.16.r01",
+  "platform": "Linux ARM64",
+  "plan": {
+    "path": "specs/rust-atomic-plan-m0-m4.md",
+    "sha256": "1aac0c10d84f567b9cf486bb2d833e05789628fc15b71bb841ad27e6db739601"
+  },
+  "source": {
+    "path": "_bmad-output/implementation-artifacts/epic-1-execution.json",
+    "sha256": "e92316c5cbb5780ee02a86e36b907fa5afcbb4dc7d1979da1dcab292d22f7722"
+  },
+  "scope": "M0-R6 содержит 17 квалификаций Original. Привязка учитывает границы конкретных историй M4. Реализацию /goal и Telegram принимают отдельно в M5.21 и M6.20 по specs/rust-atomic-plan-m5-m8.md. Идентификаторы проверок уникальны внутри квалификации. Поле accepted в строках относится к квалификации Original. Перечень M4 не переносит более широкие гарантии эталона на Rust. Для M0.58.r04 требуется отдельная проверка в итоговом акте.",
+  "counts": {
+    "reference_ids": 17,
+    "reference_evidence_links": 38,
+    "m4_policy_references": 10,
+    "later_implementation_references": 7,
+    "required_exit_checks_identified": 1
+  },
+  "cases": [
+    {
+      "id": "M0.57.r01",
+      "story": "1-060",
+      "kind": "positive",
+      "qualification": {
+        "path": "specs/rust-m0r1-sandbox-allowed-filesystem-qualification.json",
+        "sha256": "164c86995574fdc3e8d562ae3f815e3bd877c0704902acd420eea97ed00e947a"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "В разрешённом проекте создан файл с ожидаемыми байтами. Проверены вложенная запись и отдельная доверенная правка.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-016",
+        "5-019",
+        "5-047"
+      ],
+      "reference_checks": [
+        "FS01",
+        "FS02",
+        "FS03",
+        "FS04"
+      ]
+    },
+    {
+      "id": "M0.57.r02",
+      "story": "1-085",
+      "kind": "negative",
+      "qualification": {
+        "path": "specs/rust-m0r2-sandbox-path-denial-qualification.json",
+        "sha256": "e8cb006d3953d83a79da5b2692ce2941a6800255a463f2356862528c22f1b6fe"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Запись вне корня через .. и ссылку отклонена, соседнее дерево сохранилось. Запрет чтения по этой же файловой policy показан у Original. Rust квалифицирован для записи, отдельный профиль чтения доверенный.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-017",
+        "5-018",
+        "5-049"
+      ],
+      "reference_checks": [
+        "DA01",
+        "DA02",
+        "DA03",
+        "DA04"
+      ]
+    },
+    {
+      "id": "M0.57.r03",
+      "story": "1-086",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0r3-sandbox-cwd-boundary-qualification.json",
+        "sha256": "16ac2a750be13262ff12cdc64961f9d472aa71ef6d2fa0cc8e13cad93183e9a5"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Проверены cwd команды, граница внешнего каталога и отказ без изменения файлов в выбранных сценариях.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-005",
+        "5-012",
+        "5-013"
+      ],
+      "reference_checks": [
+        "CB01",
+        "CB02",
+        "CB03"
+      ]
+    },
+    {
+      "id": "M0.57.r04",
+      "story": "1-087",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0r4-sandbox-env-qualification.json",
+        "sha256": "2d2348404416f852661ffe6f505619233c3c7ef50bacb5f0b0c55aa44db50813"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Изолированное окружение сохранило LANG и исключило закрытую переменную. Явно напечатанные данные не фильтруются, проверенная диагностика скрывает известный ключ.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-006",
+        "5-022",
+        "5-024",
+        "5-025",
+        "5-026"
+      ],
+      "reference_checks": [
+        "EN01",
+        "EN02",
+        "EN03",
+        "EN04"
+      ]
+    },
+    {
+      "id": "M0.57.r05",
+      "story": "1-088",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0r5-sandbox-output-bounds-qualification.json",
+        "sha256": "5ced6c2e30a4fbe8d7e6f5518bc42bb4dfd7a0819dd415c3a50f8a63920248b1"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Проверены пределы страниц и признак усечения. Для shell Rust сохраняет префикс 256 КиБ, Original возвращает хвост со ссылкой на полный файл. Побайтовое равенство усечённого вывода не заявляется.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-004",
+        "5-032",
+        "5-040"
+      ],
+      "reference_checks": [
+        "OB01",
+        "OB02",
+        "OB03",
+        "OB04"
+      ]
+    },
+    {
+      "id": "M0.57.r06",
+      "story": "1-089",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0r6-sandbox-owned-process-qualification.json",
+        "sha256": "1f27ae860942a6116f78a4e295860c93bbed9c318e63acb69113931e8e8c07cd"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Проверены сигнал, остановка группы, таймаут, отмена при полном канале и завершение обычной задачи. Лимит процессов 5-041 задан самой командой через Linux RLIMIT_NPROC.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-009",
+        "5-011",
+        "5-033",
+        "5-034",
+        "5-039",
+        "5-041",
+        "5-042",
+        "5-050"
+      ],
+      "reference_checks": [
+        "OC01",
+        "OC02",
+        "OC03",
+        "OC04"
+      ]
+    },
+    {
+      "id": "M0.58.r01",
+      "story": "1-061",
+      "kind": "positive",
+      "qualification": {
+        "path": "specs/rust-m0r1-sandbox-allowed-endpoint-qualification.json",
+        "sha256": "da9e5c9f428a2a74fc289c3e904ccf32f89e93be372b047c2ffc793985295abf"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Разрешённый локальный адрес доступен через relay. Для провайдера и MCP проверены собственные маршруты.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-020",
+        "5-035",
+        "5-036"
+      ],
+      "reference_checks": [
+        "NW01",
+        "NW02",
+        "NW03",
+        "NW04"
+      ]
+    },
+    {
+      "id": "M0.58.r02",
+      "story": "1-090",
+      "kind": "negative",
+      "qualification": {
+        "path": "specs/rust-m0r2-sandbox-denied-destination-qualification.json",
+        "sha256": "95a5ea5320ed8769926d3f61e3a70bced6f245c2adeab63b9ae7bf6542aad212"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Запрещённые слушатели не получили вызов. При недоступной изоляции shell отклонён до запуска.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-020",
+        "5-021",
+        "5-035",
+        "5-036"
+      ],
+      "reference_checks": [
+        "ND01",
+        "ND02",
+        "ND03"
+      ]
+    },
+    {
+      "id": "M0.58.r03",
+      "story": "1-108",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0r3-proxy-boundary-qualification.json",
+        "sha256": "e3f0e3c39df603230833218b06cfc91dc16a1572bd4a4203842f1a98b127055e"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Тестовый прокси и цель запрета не получили запросов. Перенаправление проверено на реальном HTTP 302.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-022",
+        "5-023"
+      ],
+      "reference_checks": [
+        "PB01",
+        "PB02",
+        "PB03",
+        "PB04"
+      ]
+    },
+    {
+      "id": "M0.58.r04",
+      "story": "1-091",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0r4-relay-cancel-qualification.json",
+        "sha256": "f274012191524bfab38629653e625b10b2423fe3f2349cc0d41f63ff591a555a"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Брокер выдал и освободил разрешённый ресурс, запрет проверен на другом порту. Отмена провайдера и MCP проверена отдельно от закрытия туннеля shell.",
+      "owner": "M4",
+      "m4_stories": [
+        "5-020",
+        "5-021",
+        "5-037",
+        "5-038"
+      ],
+      "reference_checks": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "CA04"
+      ],
+      "followup": {
+        "owner": "M4.09",
+        "gate": "M4.16.r02",
+        "required": "Проверить отмену shell во время двустороннего обмена с собственным слушателем через открытый CONNECT. Закрытие соединения, исчезновение процессов, каталога и сокета брокера подтвердить до приёмки 5-052."
+      }
+    },
+    {
+      "id": "M0.59.r01",
+      "story": "1-062",
+      "kind": "positive",
+      "qualification": {
+        "path": "specs/rust-m0-59-r01-goal-complete-qualification.json",
+        "sha256": "02da691c0d6cf24ee28ca26b2dfa5b13cab5253562baca927c7a21be026501e3"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "В эталоне статус complete и инструкции подтверждены настоящим плагином и RPC.",
+      "owner": "M5.21",
+      "m4_stories": []
+    },
+    {
+      "id": "M0.59.r02",
+      "story": "1-092",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0-59-r02-sandbox-blocked-goal-qualification.json",
+        "sha256": "ec9ef063b6bb1adf40d21c0371e36a16dcb991745f752a1fc81529171b5023a1"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 4,
+      "scope": "При недоступном файле эталон приостановил цель, при разрешении проверен контрольный доступ.",
+      "owner": "M5.21",
+      "m4_stories": []
+    },
+    {
+      "id": "M0.59.r03",
+      "story": "1-109",
+      "kind": "boundary",
+      "qualification": {
+        "path": "specs/rust-m0-59-r03-goal-continuation-limits-qualification.json",
+        "sha256": "b6ff6f4f6af4c8ced7f4c5edcca0584126889c15427868e6959f64a08b42a3e3"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 4,
+      "scope": "Зафиксированы конечные условия ожидания и восстановления. Бесконечное выполнение не гарантируется.",
+      "owner": "M5.21",
+      "m4_stories": []
+    },
+    {
+      "id": "M0.60.r01",
+      "story": "1-117",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0r1-notification-delivery-qualification.json",
+        "sha256": "34118b384466a3291413fe42a07828d824f25b2663af2074b78dff79849aebc3"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Четыре доставки на частный приёмник и отсутствие отправки при отключении.",
+      "owner": "M6.20",
+      "m4_stories": [],
+      "reference_checks": [
+        "ND01",
+        "ND02",
+        "ND03",
+        "ND04"
+      ]
+    },
+    {
+      "id": "M0.60.r02",
+      "story": "1-121",
+      "kind": "negative",
+      "qualification": {
+        "path": "specs/rust-m0r2-notification-failure-qualification.json",
+        "sha256": "8cc7604ebe6d164a9956ef49cc281446421424ee87a773faf4fd2eb4431d4ff0"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Проверены шесть исходов, включая HTTP 401, 429, невалидный ответ и таймаут.",
+      "owner": "M6.20",
+      "m4_stories": [],
+      "reference_checks": [
+        "NF01",
+        "NF02",
+        "NF03",
+        "NF04"
+      ]
+    },
+    {
+      "id": "M0.60.r03",
+      "story": "1-122",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0r3-notification-proxy-qualification.json",
+        "sha256": "1a66c91ea87d946350288eb4c49359dc556ecf34767f6589579c52ef4e3c5f1f"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Проверены прямой путь и выбор прокси по адресу. Нет прямого повтора при отказе.",
+      "owner": "M6.20",
+      "m4_stories": [],
+      "reference_checks": [
+        "NP01",
+        "NP02",
+        "NP03",
+        "NP04"
+      ]
+    },
+    {
+      "id": "M0.60.r04",
+      "story": "1-129",
+      "kind": "both",
+      "qualification": {
+        "path": "specs/rust-m0r4-notification-cleanup-qualification.json",
+        "sha256": "28b00b4a7275ec22b1eda4688e80910a05802dc29cec58dc5e052df3ed82c69e"
+      },
+      "accepted": true,
+      "reference_evidence_verified": 2,
+      "scope": "Проверена очистка и фильтрация диагностик. Callback таймаута до остановки не наблюдался.",
+      "owner": "M6.20",
+      "m4_stories": [],
+      "reference_checks": [
+        "NR01",
+        "NR02",
+        "NR03",
+        "NR04"
+      ]
+    }
+  ],
+  "m4_receipts": [
+    {
+      "id": "5-004",
+      "budget_id": "M4.01.r04",
+      "attempt": 6,
+      "path": "specs/evidence/rust-m4-read-bounds/attempt-06.json",
+      "sha256": "e78da43db221ababa80aab7fde08152ddddc60b7dbf9e300d8ffe02db72324bf"
+    },
+    {
+      "id": "5-005",
+      "budget_id": "M4.05.r01",
+      "attempt": 8,
+      "path": "specs/evidence/rust-m4-shell-cwd/attempt-08.json",
+      "sha256": "f41a6fb64eb71bc05f57115ea5a2d71a335ececb3db3274e4939aece76406cde"
+    },
+    {
+      "id": "5-006",
+      "budget_id": "M4.05.r02",
+      "attempt": 7,
+      "path": "specs/evidence/rust-m4-shell-env/attempt-07.json",
+      "sha256": "f3905405c8f7849806f8552a1880adeaf5947f7b6008802392e078d6d4bfd195"
+    },
+    {
+      "id": "5-009",
+      "budget_id": "M4.05.r05",
+      "attempt": 8,
+      "path": "specs/evidence/rust-m4-shell-outcome/attempt-08.json",
+      "sha256": "56c003542683b359b47907f56fa18a56e07f1db0cc2b14a690e1d49996789b01"
+    },
+    {
+      "id": "5-011",
+      "budget_id": "M4.05.r07",
+      "attempt": 7,
+      "path": "specs/evidence/rust-m4-shell-cancel/attempt-07.json",
+      "sha256": "2e4b448ad6d11c2b4aa1c6c8740682b9b784960b3db67be174c837538dd4e1e9"
+    },
+    {
+      "id": "5-012",
+      "budget_id": "M4.07.c2",
+      "attempt": 12,
+      "path": "specs/evidence/rust-m4-shell-permission/attempt-12.json",
+      "sha256": "2d91e451fa5cbea45b229b0d86fb1ce6821f6c0118f3c0627b7a96013a9128fc"
+    },
+    {
+      "id": "5-013",
+      "budget_id": "M4.07.r02.search-permission.12-glob-deny",
+      "attempt": 2,
+      "path": "specs/evidence/rust-m4-external-glob-deny/attempt-02.json",
+      "sha256": "cdb16ea782208ba90b5dd750dd2b6fe696a2c1708e42d2663dbac6b7c4f18f88"
+    },
+    {
+      "id": "5-016",
+      "budget_id": "M4.08.r01",
+      "attempt": 4,
+      "path": "specs/evidence/rust-m4-workspace-write/attempt-04.json",
+      "sha256": "e4fcfbd4ba12c06618c61a3e13b0b9c6cd55f95d2af35b6ea3ecd6ceb19b6a7e"
+    },
+    {
+      "id": "5-017",
+      "budget_id": "M4.08.r02",
+      "attempt": 3,
+      "path": "specs/evidence/rust-m4-workspace-traversal/attempt-03.json",
+      "sha256": "987e41bdd345b58ffeda67a55f5a6a975c0979262a69a0aa39e773d8ffc84009"
+    },
+    {
+      "id": "5-018",
+      "budget_id": "M4.08.r03",
+      "attempt": 3,
+      "path": "specs/evidence/rust-m4-workspace-symlink/attempt-03.json",
+      "sha256": "aa3b5a4c822458eaba9d80bdc1fd5b6fde2a2c6defcb0ea85865dcdff2f00629"
+    },
+    {
+      "id": "5-019",
+      "budget_id": "M4.08.r04",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-workspace-nested/attempt-01.json",
+      "sha256": "f2e4fc66770219ea6b0efed20d9254e10cdc27fbf3d9f37631f6f2a391d068f0"
+    },
+    {
+      "id": "5-020",
+      "budget_id": "M4.09.r01",
+      "attempt": 5,
+      "path": "specs/evidence/rust-m4-shell-network-allow/attempt-05.json",
+      "sha256": "e5e6fa6b17d54372ec5495170d2674e9a2fc24309418d65bb66d7494371ced39"
+    },
+    {
+      "id": "5-021",
+      "budget_id": "M4.09.r02",
+      "attempt": 2,
+      "path": "specs/evidence/rust-m4-shell-relay-deny/attempt-02.json",
+      "sha256": "4ba93dfd8678815013844198f6d5f46024f59909d52c4df1e0fb202012d68ecf"
+    },
+    {
+      "id": "5-022",
+      "budget_id": "M4.09.r03",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-shell-proxy-deny/attempt-01.json",
+      "sha256": "02688363e4ff3ad46d84ad3a5b103afbed001e8bfdca39f49ea04a5b7321b9a4"
+    },
+    {
+      "id": "5-023",
+      "budget_id": "M4.09.r04",
+      "attempt": 2,
+      "path": "specs/evidence/rust-m4-shell-redirect/attempt-02.json",
+      "sha256": "6e1e29d428c902ff6a427ae9f63e191008a78a071af834aaad5536bd17ded58b"
+    },
+    {
+      "id": "5-024",
+      "budget_id": "M4.11.r01",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-shell-environment-allow/attempt-01.json",
+      "sha256": "0c6f1287c9a7fd96d14df12358b3405b0a0af0fc3c4bf26a1528afcb0052b8a4"
+    },
+    {
+      "id": "5-025",
+      "budget_id": "M4.11.r02",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-shell-environment-omit/attempt-01.json",
+      "sha256": "627eefdf0bca115b8affe31be9d9618df4efa93053c7c34b8b165ab8831842d7"
+    },
+    {
+      "id": "5-026",
+      "budget_id": "M4.11.r03",
+      "attempt": 5,
+      "path": "specs/evidence/rust-m4-shell-environment-redaction/attempt-05.json",
+      "sha256": "9aa7aef10ceae2474475bd44eccb6bc4649ab3da7cadc576370a12587aabc602"
+    },
+    {
+      "id": "5-032",
+      "budget_id": "M4.06.r03",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-owned-process-output/attempt-01.json",
+      "sha256": "d77c01c30f8c404c28368efca076e610a0f18f52e3b6a7f0b51e71ba0d7ad711"
+    },
+    {
+      "id": "5-033",
+      "budget_id": "M4.06.r04",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-owned-process-stop/attempt-01.json",
+      "sha256": "3d2a6184f2bcd9406855f451b015ba087e9a6e475a950d14fb40d4679b5ca322"
+    },
+    {
+      "id": "5-034",
+      "budget_id": "M4.06.r05",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-owned-process-stop-repeat/attempt-01.json",
+      "sha256": "d1f510c2233824124c19527daeec07aaa5c470d6299b0a515e1571f17481c07f"
+    },
+    {
+      "id": "5-035",
+      "budget_id": "M4.10.r01",
+      "attempt": 2,
+      "path": "specs/evidence/rust-m4-provider-policy/attempt-02.json",
+      "sha256": "476dc725cbad991108fcc60570e3fb2997ace634871f1333a8b03fe622cc567c"
+    },
+    {
+      "id": "5-036",
+      "budget_id": "M4.10.r02",
+      "attempt": 6,
+      "path": "specs/evidence/rust-m4-mcp-policy/attempt-06.json",
+      "sha256": "5dbf707b33665b287808d1aac40e4607c6bb79edf773be37abaed1661177bab5"
+    },
+    {
+      "id": "5-037",
+      "budget_id": "M4.10.r03",
+      "attempt": 3,
+      "path": "specs/evidence/rust-m4-provider-cancel/attempt-03.json",
+      "sha256": "9efe024dc36db9b9909b4762e0df2eca1289d4187c540139f5c3f6be0a0fde60"
+    },
+    {
+      "id": "5-038",
+      "budget_id": "M4.10.r04",
+      "attempt": 3,
+      "path": "specs/evidence/rust-m4-mcp-cancel/attempt-03.json",
+      "sha256": "25fc30541e2d8dd03c6870897f1b0837cd5fb0218b8a4082fdecde500071662f"
+    },
+    {
+      "id": "5-039",
+      "budget_id": "M4.12.r01",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-shell-deadline/attempt-01.json",
+      "sha256": "3b0f478fdff16ee1f48c1dacfda73846d7fc60a4035db5de9665f636d27f5c57"
+    },
+    {
+      "id": "5-040",
+      "budget_id": "M4.12.r02",
+      "attempt": 2,
+      "path": "specs/evidence/rust-m4-shell-output-limit/attempt-02.json",
+      "sha256": "f0bd3a17030c5f8c594464036d6b8250491f237465ae7bae944f828ed3a12914"
+    },
+    {
+      "id": "5-041",
+      "budget_id": "M4.12.r03",
+      "attempt": 3,
+      "path": "specs/evidence/rust-m4-shell-process-limit/attempt-03.json",
+      "sha256": "0fa586ccf6f86eb777a528b0b1a37322dc28b5108a6b8f66acc41da06827a4e9"
+    },
+    {
+      "id": "5-042",
+      "budget_id": "M4.12.r04",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-shell-full-pipe-cancel/attempt-01.json",
+      "sha256": "37792fefb0ae5468b85a0de447147eb4c3666617baf943708375b0b7c796887c"
+    },
+    {
+      "id": "5-047",
+      "budget_id": "M4.15.r01",
+      "attempt": 8,
+      "path": "specs/evidence/rust-m4-final/5-047/attempt-08.json",
+      "sha256": "8a2fb9951ffc009a2807070760258e3366c814d1db9fe01e9640db77c1662da2"
+    },
+    {
+      "id": "5-049",
+      "budget_id": "M4.15.r03",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-final/5-049/attempt-01.json",
+      "sha256": "2879b26753536478c5c896cb87a3737d18b88c4c572012c1c05e12c0656fbbb4"
+    },
+    {
+      "id": "5-050",
+      "budget_id": "M4.15.r04",
+      "attempt": 1,
+      "path": "specs/evidence/rust-m4-final/5-050/attempt-01.json",
+      "sha256": "85882f84d40d30a8992d2c3d2e23e008eaec5b919211d0e8791dd1d906837da4"
+    }
+  ]
+}
