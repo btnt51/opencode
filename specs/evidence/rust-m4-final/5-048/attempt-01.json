@@ -1,0 +1,74 @@
+{
+  "story": "5-048",
+  "legacy": "M4.15.r02",
+  "attempt": 1,
+  "accepted": true,
+  "platform": "Linux ARM64",
+  "product_commit": "1775ef1c3611c075a69fc40c6cee0253962d7029",
+  "outcome": "В одной Session после редактирования агент запустил проверку value.txt. Оба продукта вернули CHECK_OK с LF и код 0. Пройдены проверка Rust, сверка сохранённого Original и ревью.",
+  "observations": {
+    "command": "test \"$(cat value.txt)\" = new && printf 'CHECK_OK\\n'",
+    "timeout": 5000,
+    "workdir": "Корень соответствующей временной фикстуры",
+    "shell_events": [
+      {
+        "sessionID": "coding-047",
+        "itemID": "coding-047-input",
+        "step": 3,
+        "callID": "coding-call-shell",
+        "name": "shell",
+        "event": "tool.started",
+        "pid": 35
+      },
+      {
+        "sessionID": "coding-047",
+        "itemID": "coding-047-input",
+        "step": 3,
+        "callID": "coding-call-shell",
+        "name": "shell",
+        "event": "tool.output",
+        "stream": "stdout",
+        "text": "CHECK_OK\n"
+      },
+      {
+        "event": "tool.completed",
+        "sessionID": "coding-047",
+        "itemID": "coding-047-input",
+        "step": 3,
+        "callID": "coding-call-shell",
+        "name": "shell",
+        "content": "{\"stdout\":\"CHECK_OK\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}",
+        "periodID": "12-1"
+      }
+    ],
+    "final_file_hex": "6e65770a",
+    "model_result": {
+      "stdout": "CHECK_OK\n",
+      "stderr": "",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "cancelled": false,
+      "truncated": false
+    },
+    "reference": "original-public.json",
+    "scope": "В Original текст передаётся модели напрямую, код выхода хранится в metadata. В Rust модель получает объект JSON с раздельными потоками и кодом. Четвёртый шаг Rust завершает лимит в 4 шага и содержит дополнительное системное напоминание. Сравнение относится к вызову, результату и эффектам.",
+    "checks": 2,
+    "after": {
+      "returncode": 0,
+      "remaining": [],
+      "adopted": []
+    }
+  },
+  "independent_review": "CLEAR",
+  "evidence_sha256": {
+    "048-01/review.patch": "058a05302849f47d7b185d21b50db537e90a1a79ad6de77a7a48bb17d2bdea26",
+    "048-01/interfaces.json": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+    "048-01/binary.sha256": "6fb603f68ad2948afc4cc2090094919abe8bb3ff0282ebb71d677f9723a869de",
+    "048-01/bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee",
+    "048-01/after.json": "096063c832aeaf91b8078342f9f066fd82637de4e00f7f18f043ad8e0f429e99",
+    "048-01/e5-047-rust.json": "083eff0628396557da8c88b63c93458d6a21d157a98190dc7a8c38b082632ff7",
+    "048-01/unittest.log": "59f37ac81ed691feb046f617d7fe231b247e5018c754f99c7a8477e311fb2862",
+    "048-01/default-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}
