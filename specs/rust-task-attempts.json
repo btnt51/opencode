@@ -24480,7 +24480,7 @@
         "5-026"
       ],
       "limit": 14,
-      "attempts_used": 2,
+      "attempts_used": 3,
       "active_attempt": null,
       "state": "open",
       "accepted": false,
@@ -24519,6 +24519,20 @@
             }
           ],
           "reason": "The observed Original behavior exposes the configured fake key in shell output, history, provider result and SSE. Matching these bytes and masking the key are incompatible acceptance outcomes. Preserve evidence pending user direction."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-15T11:12:55.932061+00:00",
+          "scope": "5-026. Проверить выбранный пользователем паритет с 2.3.2 для явно напечатанного синтетического ключа, изоляцию служебной диагностики, продолжение сессии и очистку.",
+          "ended_at": "2026-12-15T11:14:06.117308+00:00",
+          "reason": "Автоматическая проверка отклонила запуск обязательного аналитика. Часть параметров вызова была скрыта от проверки, поэтому она не смогла подтвердить область работы и возможные побочные эффекты. Код и тесты не изменены, процессы продукта не запускались.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-environment-redaction/attempt-03.json",
+              "sha256": "870f33710a2b531bb8e457d6fad2ca532ac70f814c5239b515af09209c523c17"
+            }
+          ]
         }
       ]
     },
@@ -25542,5 +25556,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-12T22:42:00.577398+00:00"
+  "updated_at": "2026-12-15T11:14:06.117308+00:00"
 }
