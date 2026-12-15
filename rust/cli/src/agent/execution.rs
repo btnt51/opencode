@@ -378,6 +378,9 @@ impl Adapter {
                             }
                         }
                         let tools = match c.tool_policy.as_str() {
+                            "coding" => super::coding_tools(super::permission::available(
+                                &c, &db, s, "shell",
+                            )?),
                             "read" => vec![super::read::tool()],
                             "write" => super::write::tools(),
                             "patch" => vec![super::patch::tool()],

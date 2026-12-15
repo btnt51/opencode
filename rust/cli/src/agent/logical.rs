@@ -633,6 +633,10 @@ impl Native<'_> {
             let name = match self.c.tool_policy.as_str() {
                 _ if self.mcp.is_some() && call["function"]["name"] == "execute" => "execute",
                 _ if self.mcp.is_some() && call["function"]["name"] == "echo_echo" => "echo_echo",
+                "coding" => call["function"]["name"]
+                    .as_str()
+                    .filter(|name| ["read", "write", "edit", "shell"].contains(name))
+                    .ok_or("PROVIDER_PROTOCOL")?,
                 "write" => call["function"]["name"]
                     .as_str()
                     .filter(|name| ["write", "edit"].contains(name))
@@ -779,7 +783,7 @@ impl Native<'_> {
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
             }
-            if self.c.tool_policy == "write" {
+            if ["write", "edit"].contains(&name) {
                 let args = call["function"]["arguments"]
                     .as_str()
                     .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
@@ -1069,7 +1073,7 @@ impl Driver for Native<'_> {
                 self.grep_available =
                     super::permission::available(&self.c, &db, &self.session, "grep")?;
             }
-            if self.c.tool_policy == "shell" {
+            if ["shell", "coding"].contains(&self.c.tool_policy.as_str()) {
                 self.shell_available = super::permission::available(
                     &self.c,
                     &self.db.lock().unwrap(),
@@ -1139,7 +1143,28 @@ impl Driver for Native<'_> {
                 "none" | "echo-once" => json!("none"),
                 _ => json!("auto"),
             };
-            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools().into_iter().filter(|tool| if tool["function"]["name"] == "glob" { self.glob_available } else { self.grep_available }).collect::<Vec<_>>(), "write" => super::write::tools(), "patch" => vec![super::patch::tool()], "question" if self.question_available => vec![super::form::tool()], "question" => Vec::new(), "shell" if self.shell_available => vec![super::shell::tool()], "shell" => Vec::new(), "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
+            let tools = match self.c.tool_policy.as_str() {
+                "search" => super::search::tools()
+                    .into_iter()
+                    .filter(|tool| {
+                        if tool["function"]["name"] == "glob" {
+                            self.glob_available
+                        } else {
+                            self.grep_available
+                        }
+                    })
+                    .collect::<Vec<_>>(),
+                "coding" => super::coding_tools(self.shell_available),
+                "write" => super::write::tools(),
+                "patch" => vec![super::patch::tool()],
+                "question" if self.question_available => vec![super::form::tool()],
+                "question" => Vec::new(),
+                "shell" if self.shell_available => vec![super::shell::tool()],
+                "shell" => Vec::new(),
+                "read" => vec![super::read::tool()],
+                _ => vec![tool()],
+            };
+            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":tools,"tool_choice":choice});
             if self.mcp_available && !final_allowance && self.c.tool_policy != "none" {
                 body["tools"].as_array_mut().ok_or("MCP_PROTOCOL")?.push(
                     if self.execute_available {

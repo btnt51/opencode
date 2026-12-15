@@ -250,6 +250,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         "write",
         "patch",
         "question",
+        "coding",
     ]
     .contains(&tool_policy)
     {
@@ -310,7 +311,11 @@ fn config(args: &[OsString]) -> Result<Config> {
     if model_route.is_some() && (!logical || model_transport_ws) {
         return Err("INVALID_ARGUMENTS");
     }
-    if ["shell", "read", "search", "write", "patch", "question"].contains(&tool_policy) && !logical
+    if [
+        "shell", "read", "search", "write", "patch", "question", "coding",
+    ]
+    .contains(&tool_policy)
+        && !logical
     {
         return Err("INVALID_ARGUMENTS");
     }
@@ -325,6 +330,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             if !logical
                 || ![
                     "read", "write", "patch", "none", "question", "search", "shell", "auto",
+                    "coding",
                 ]
                 .contains(&tool_policy)
             {
@@ -536,6 +542,15 @@ pub(super) fn validate_tui(args: &[OsString]) -> bool {
         && config.locations.values().all(|profile| supported(profile))
 }
 tokio::task_local! { static PERIOD_ID: String; }
+fn coding_tools(shell_available: bool) -> Vec<Value> {
+    let mut tools = vec![read::tool()];
+    tools.extend(write::tools());
+    if shell_available {
+        tools.push(shell::tool());
+    }
+    tools
+}
+
 fn emit(mut value: Value) {
     if matches!(
         value["event"].as_str(),
