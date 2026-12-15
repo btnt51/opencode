@@ -153,9 +153,11 @@ class DeniedEditTests(unittest.TestCase):
             ]:
                 self.report["operations"].append({"op": op, "reply": agent.send(op, timeout=30, **fields)})
             self.report["secondTree"] = tree(self.project)
+            self.report["shellPidsBeforeClose"] = test_coding_sequence.observe_shell_pids(agent.events, "denied-049")
         finally:
             agent.close()
-            self.report.update({"events": agent.events, "stderr": "".join(agent.stderr), "close": agent.close_outcome})
+            self.report.update({"events": agent.events, "stderr": "".join(agent.stderr), "close": agent.close_outcome,
+                                "cleanup": test_coding_sequence.observe_agent_cleanup(agent)})
 
     def test_rust(self):
         if "E5_049_RUST_OBSERVATION" in os.environ:
@@ -173,6 +175,8 @@ class DeniedEditTests(unittest.TestCase):
         self.assertEqual(self.report["close"]["method"], "public-close")
         self.assertEqual(self.report["close"]["exit_code"], 0)
         self.assertTrue(self.report["close"]["reply"].get("ok"))
+        test_coding_sequence.check_agent_cleanup(self, self.report["cleanup"])
+        self.assertEqual(self.report["shellPidsBeforeClose"], [])
         first = self.report["operations"][3]["reply"]["result"]["messages"]
         final = self.report["operations"][-1]["reply"]["result"]["messages"]
         self.assertIn("PERMISSION_DENIED", json.dumps(first))

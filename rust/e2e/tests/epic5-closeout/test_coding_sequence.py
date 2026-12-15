@@ -25,6 +25,41 @@ from test_shell import Agent
 from observe_original import BINARY, BINARY_SHA256, managed, public_api
 
 
+def observe_shell_pids(events, session):
+    observations = []
+    for event in events:
+        if event.get("event") != "tool.started" or event.get("sessionID") != session or event.get("name") != "shell":
+            continue
+        pid = event.get("pid")
+        if not isinstance(pid, int) or pid <= 0:
+            raise AssertionError("shell start did not publish a valid PID")
+        try:
+            os.kill(pid, 0)
+            exists = True
+        except ProcessLookupError:
+            exists = False
+        except PermissionError:
+            exists = True
+        observations.append({"pid": pid, "exists": exists})
+    return observations
+
+
+def observe_agent_cleanup(agent):
+    return {
+        "exit": agent.process.poll(),
+        "stdoutReaderStopped": not agent.reader_thread.is_alive(),
+        "stderrReaderStopped": not agent.stderr_thread.is_alive(),
+        "handlesClosed": {name: getattr(agent.process, name).closed for name in ("stdin", "stdout", "stderr")},
+    }
+
+
+def check_agent_cleanup(test, observation):
+    test.assertEqual(observation["exit"], 0)
+    test.assertTrue(observation["stdoutReaderStopped"])
+    test.assertTrue(observation["stderrReaderStopped"])
+    test.assertEqual(observation["handlesClosed"], {"stdin": True, "stdout": True, "stderr": True})
+
+
 class SequenceHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *_args):
         pass
@@ -211,10 +246,11 @@ class CodingSequenceTests(unittest.TestCase):
                 ("session.history", {"sessionID": "coding-047"}),
             ]:
                 self.report["operations"].append({"op": op, "reply": agent.send(op, timeout=30, **fields)})
+            self.report["shellPidsBeforeClose"] = observe_shell_pids(agent.events, "coding-047")
         finally:
             agent.close()
             self.report.update({"events": agent.events, "stderr": "".join(agent.stderr),
-                                "close": agent.close_outcome})
+                                "close": agent.close_outcome, "cleanup": observe_agent_cleanup(agent)})
 
     def test_rust(self):
         try:
@@ -224,6 +260,10 @@ class CodingSequenceTests(unittest.TestCase):
         self.assertTrue(all(op["reply"].get("ok") for op in self.report["operations"]))
         self.assertEqual(self.report["close"]["method"], "public-close")
         self.assertEqual(self.report["close"]["exit_code"], 0)
+        self.assertTrue(self.report["close"]["reply"].get("ok"))
+        check_agent_cleanup(self, self.report["cleanup"])
+        self.assertEqual(len(self.report["shellPidsBeforeClose"]), 1)
+        self.assertFalse(self.report["shellPidsBeforeClose"][0]["exists"])
         events = [event for event in self.report["events"] if event.get("sessionID") == "coding-047"
                   and event.get("event") == "tool.completed"]
         for name in ("read", "edit"):
