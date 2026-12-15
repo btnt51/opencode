@@ -1,0 +1,144 @@
+{
+  "story": "5-050",
+  "legacy": "M4.15.r04",
+  "attempt": 1,
+  "accepted": true,
+  "platform": "Linux ARM64",
+  "product_commit": "7f3ec8e53828e289ac1abd54753965c1e09e1f06",
+  "outcome": "Команда завершилась до закрытия агента. После правки и отказа оба агента закрыли каналы и вернули exit 0. В отдельном PID-пространстве оставшихся процессов нет. Девять тестов и ревью прошли.",
+  "observations": {
+    "positive": {
+      "shellPidsBeforeClose": [
+        {
+          "pid": 35,
+          "exists": false
+        }
+      ],
+      "providerClosed": true,
+      "cleanup": {
+        "exit": 0,
+        "stdoutReaderStopped": true,
+        "stderrReaderStopped": true,
+        "handlesClosed": {
+          "stdin": true,
+          "stdout": true,
+          "stderr": true
+        }
+      },
+      "close": {
+        "attempted": true,
+        "request_sent": true,
+        "reply": {
+          "id": 5,
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "method": "public-close",
+        "reader_threads": {
+          "stdout_dispatcher": {
+            "alive_after_initial_join": false
+          },
+          "stderr_reader": {
+            "alive_after_initial_join": false
+          }
+        },
+        "handles": {
+          "stdin": {
+            "closed": true
+          },
+          "stdout": {
+            "closed": true
+          },
+          "stderr": {
+            "closed": true
+          }
+        },
+        "elapsed_seconds": 0.31977514998288825
+      }
+    },
+    "denied": {
+      "shellPidsBeforeClose": [],
+      "providerClosed": true,
+      "cleanup": {
+        "exit": 0,
+        "stdoutReaderStopped": true,
+        "stderrReaderStopped": true,
+        "handlesClosed": {
+          "stdin": true,
+          "stdout": true,
+          "stderr": true
+        }
+      },
+      "close": {
+        "attempted": true,
+        "request_sent": true,
+        "reply": {
+          "id": 8,
+          "ok": true,
+          "result": null
+        },
+        "exit_code": 0,
+        "method": "public-close",
+        "reader_threads": {
+          "stdout_dispatcher": {
+            "alive_after_initial_join": false
+          },
+          "stderr_reader": {
+            "alive_after_initial_join": false
+          }
+        },
+        "handles": {
+          "stdin": {
+            "closed": true
+          },
+          "stdout": {
+            "closed": true
+          },
+          "stderr": {
+            "closed": true
+          }
+        },
+        "elapsed_seconds": 0.5796955160330981
+      }
+    },
+    "after": {
+      "returncode": 0,
+      "remaining": [],
+      "adopted": []
+    },
+    "original_after": [
+      {
+        "returncode": 0,
+        "remaining": []
+      },
+      {
+        "returncode": 0,
+        "remaining": [],
+        "adopted": []
+      }
+    ],
+    "native_sha256": "3bf86dc7bd0cc117b4a352af74345668061d6499758f39552940388334b81d97",
+    "scope": "Проверены принадлежащие процессам ресурсы в сценариях правки и отказа на Linux ARM64, без утверждений о произвольных потомках или аварийном завершении хоста.",
+    "checks": 9
+  },
+  "independent_review": "CLEAR",
+  "evidence_sha256": {
+    "050-01/review.patch": "5e3e8e852e34cf1f8f5fa7198e5388470974982206e43b1ea2c98e89baef5792",
+    "050-01/e5-047-policy-guards.json": "1e17244ecc3851644ef29b74dfcb92181ff54fb96f7955c1236bdc3538a77de5",
+    "050-01/interfaces.json": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+    "050-01/e5-026-shell.json": "b0334e2df4440fae924d8b581906f865265c5c5faef8357801114cbbcdd1ab2c",
+    "050-01/binary.sha256": "6fb603f68ad2948afc4cc2090094919abe8bb3ff0282ebb71d677f9723a869de",
+    "050-01/bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee",
+    "050-01/e5-049-rust.json": "9a302fc403ecb83a9c81a9e3659986a9e6877a58bae06139e6e0f592e1151c7f",
+    "050-01/after.json": "096063c832aeaf91b8078342f9f066fd82637de4e00f7f18f043ad8e0f429e99",
+    "050-01/e5-026-diagnostic.json": "ede000af7a3d2edf029906410e82c7de963b32cbfce72b27e3aaf4f953540a36",
+    "050-01/e5-047-rust.json": "57629798726d22af9962d03735fa2d56d6e313ffd16017fd58e71c9d22544fdc",
+    "050-01/e5-047-tui-compat.json": "5db7ca9c2283b0a798fddf843bfcfe45602b5359fa26921d8646c8af1c2c8cf0",
+    "050-01/e5-047-compaction.json": "a8770301de9c84b08721287baf3f81b05c4e25fcb92e73a6d55cf3ba941cc6c5",
+    "050-01/unittest.log": "ca48e0e64eed2a4eed97a538e18dcc4cfd8cf6025eee4c729c643d491c8df54e",
+    "050-01/default-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "047-01/original/after.json": "ce0434daa1a93e32dab40ee2a9b7bd0df77ca7cf729206ed1e7adb8c78dd3285",
+    "049-01/paired/after.json": "096063c832aeaf91b8078342f9f066fd82637de4e00f7f18f043ad8e0f429e99"
+  }
+}
