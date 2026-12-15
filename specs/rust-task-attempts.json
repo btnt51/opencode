@@ -24480,10 +24480,10 @@
         "5-026"
       ],
       "limit": 14,
-      "attempts_used": 3,
+      "attempts_used": 5,
       "active_attempt": null,
-      "state": "open",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_reconciliation": {
         "searched": "Canonical attempt ledger and implementation-artifact Git history for M4.11.r03 / 5-026. M0.57.04 and Native 5-024–025 are separate observed environment propagation results.",
         "prior_records": [
@@ -24531,6 +24531,35 @@
             {
               "path": "specs/evidence/rust-m4-shell-environment-redaction/attempt-03.json",
               "sha256": "870f33710a2b531bb8e457d6fad2ca532ac70f814c5239b515af09209c523c17"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-15T16:55:02.412413+00:00",
+          "scope": "5-026. После подтверждения запуска субагентов проверить явно напечатанный синтетический ключ и отсутствие значения в служебной диагностике. Эталон 2.3.2 сохранён в попытке 2, контракт согласован с пользователем.",
+          "ended_at": "2026-12-15T17:03:49.622436+00:00",
+          "reason": "В регрессии изолированного shell агент завершился до ready с BRIDGE_FAILED. Внешний профиль запущен без HOME/XDG и с LANG=C.UTF-8 вместо C. Прогон остановлен, временная фикстура удалена. Основной сценарий ещё не запускался.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-environment-redaction/attempt-04.json",
+              "sha256": "13752cddf5542c39df1d5bb38635806be0e74866cfcd7ff802f6c041dd4c38ef"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-15T17:03:49.827194+00:00",
+          "scope": "Запустить с выделенными HOME/XDG и LANG=C для регрессии. Проверить непустую диагностику и точные данные shell на синтетической фикстуре. Использовать прошедший bun run check.",
+          "ended_at": "2026-12-15T17:06:18.859306+00:00",
+          "product_revision": "aefcbf242fdbac3dfb3c94b3d8e081be82527ed5",
+          "outcome": "В Rust и Original явный вывод синтетического ключа сохранился в потоках команды, событиях, истории и запросе модели. Служебный stderr и отдельная ошибка INVALID_ARGUMENTS ключ не содержали. Пройдены 2 публичных теста, 6 регрессий, 35 задач bun run check и ревью.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m4-shell-environment-redaction/attempt-05.json",
+              "sha256": "9aa7aef10ceae2474475bd44eccb6bc4649ab3da7cadc576370a12587aabc602"
             }
           ]
         }
@@ -25556,5 +25585,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-15T11:14:06.117308+00:00"
+  "updated_at": "2026-12-15T17:06:18.859306+00:00"
 }

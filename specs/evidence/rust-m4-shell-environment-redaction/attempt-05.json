@@ -1,0 +1,80 @@
+{
+  "story": "5-026",
+  "legacy": "M4.11.r03",
+  "attempt": 5,
+  "accepted": true,
+  "platform": "Linux ARM64",
+  "product_commit": "aefcbf242fdbac3dfb3c94b3d8e081be82527ed5",
+  "outcome": "В Rust и Original явный вывод синтетического ключа сохранился в потоках команды, событиях, истории и запросе модели. Служебный stderr и отдельная ошибка INVALID_ARGUMENTS ключ не содержали. Пройдены 2 публичных теста, 6 регрессий, 35 задач bun run check и ревью.",
+  "observations": {
+    "reference": "specs/evidence/rust-m4-shell-environment-redaction/attempt-02.json",
+    "runtime_sha256": "826706f21ceacf5952ecf11b8ac6aa3cb7a200b6553f3b4a866a1dde8827e3d7",
+    "command_exit": 7,
+    "exact_streams_verified_before_artifact_redaction": true,
+    "fixture_mode": "0o600",
+    "fixture_unchanged": true,
+    "bearer_matches": [
+      true,
+      true,
+      true
+    ],
+    "next_prompt": "NEXT_DONE",
+    "diagnostic": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: INVALID_ARGUMENTS\n"
+    },
+    "service_stderr": "",
+    "provider_stopped": true,
+    "close": {
+      "attempted": true,
+      "request_sent": true,
+      "reply": {
+        "id": 8,
+        "ok": true,
+        "result": null
+      },
+      "exit_code": 0,
+      "method": "public-close",
+      "reader_threads": {
+        "stdout_dispatcher": {
+          "alive_after_initial_join": false
+        },
+        "stderr_reader": {
+          "alive_after_initial_join": false
+        }
+      },
+      "handles": {
+        "stdin": {
+          "closed": true
+        },
+        "stdout": {
+          "closed": true
+        },
+        "stderr": {
+          "closed": true
+        }
+      },
+      "elapsed_seconds": 0.31543797900667414
+    },
+    "after": {
+      "returncode": 0,
+      "remaining": []
+    },
+    "diagnostic_scope": "Только stdout/stderr агента в проверенных запусках. Универсальное маскирование не заявляется."
+  },
+  "independent_review": "CLEAR",
+  "evidence_sha256": {
+    "026-05/primary/interfaces.json": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+    "026-05/primary/e5-026-shell.json": "5b94337d19e42613ebc393349a9f7b9ea6b5bcf37e47929640061d981027037e",
+    "026-05/primary/binary.sha256": "8a471747aaa1e506060b1beb35b05a12001cc7d233571c5d32037df9470192b6",
+    "026-05/primary/bridge-files.log": "fc439fb4ecd547c63cde2ebaa34ddc737a1e1d4e1aa305274921dde9564e11ee",
+    "026-05/primary/after.json": "ce0434daa1a93e32dab40ee2a9b7bd0df77ca7cf729206ed1e7adb8c78dd3285",
+    "026-05/primary/e5-026-diagnostic.json": "ede000af7a3d2edf029906410e82c7de963b32cbfce72b27e3aaf4f953540a36",
+    "026-05/primary/unittest.log": "366a5e58f03d9efc0a620b395b955cdd3767586663bcfbbb71f9b3e8851b2150",
+    "026-05/primary/default-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "026-05/regression/network-runtime.log": "343cb910b71c2d6c41cb08ae636c4082f92228a82098b8e7fb1e84f3037faec2",
+    "026-05/regression/fixture-cleanup.json": "19f77703a25d97734f5505f57346eb03f6c0e366ac7a87ba60ed0cb5a792b88f",
+    "026-04/bun-check.log": "f521c7fafe31baef290d69766302a7a8fcfdb184bf8f0d67b0ea4ad445470aaa"
+  }
+}
