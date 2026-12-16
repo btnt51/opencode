@@ -1,0 +1,109 @@
+{
+  "story": "6-011",
+  "task": "M5.09.r000",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Исправить ID доменов и задач, разделить ссылки на общие записи и их вложенные подтверждения, сверять привязки r05 и фактические количества. В тестах различать локальную уникальность, общие записи и пустые массивы свидетельств согласно P01–P05.",
+  "result": "Перечень Promise включает 104 метода контекста и 60 редакторов, отдельную вспомогательную функцию, 886 привязок к методам и 36 общих случаев. Сверены 13 входов и 1340 адресов. Два теста прошли, семь искажений отклонены, генерация воспроизводится побайтно. Ревью P01–P05 без замечаний. 328 задач исполнения остаются открытыми.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-011/manifest.json.gz",
+    "sha256": "9d53b304a137d1384a0369b3585655b5c052c6714320d84e37ccaa7d8cefc2fb",
+    "bytes": 58959
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-011/reference.json",
+    "sha256": "8ffadaefcca1fc5818d1a1242ef3c768d00778a462ad2d9200e1cd81f88f6c79",
+    "bytes": 196386
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-011/generate.py",
+    "sha256": "e277fdb8145f800665146e608c18f19c808489111d897b9882721cc069cc561f",
+    "bytes": 15984
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-promise-implementation-v1.1.md",
+      "sha256": "93dc8c438c9098435d5ab55ccae0e3827972802c171a36cd3c30c5233a3bd1ea",
+      "bytes": 6170
+    },
+    {
+      "path": "specs/rust-m5-promise-tester-v1.1.md",
+      "sha256": "ee2e5a51ca364c85b979e5bbebdc229e0a03605dd32957cefa00aa73be772fb1",
+      "bytes": 5228
+    }
+  ],
+  "inventory": {
+    "callable_cases": 886,
+    "callables": 164,
+    "context": 104,
+    "controls": 3,
+    "editor": 60,
+    "helpers": 1,
+    "mechanisms": 5,
+    "scenarios": 1,
+    "shared_cases": 36,
+    "tasks": 328
+  },
+  "baseline": "2ea11a1e455c12495db76d33aac8da7c5f61b6a7",
+  "platform": "linux-arm64",
+  "revisions": {
+    "verified_release": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "observed": {
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "version": "2.3.2"
+    },
+    "historical": {
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "version": "2.0.16"
+    }
+  },
+  "matching_source_trees": {
+    "packages/plugin/src/promise": "daadb370b290d8dc42e780dc76ed42085bb37972",
+    "packages/client/src/promise": "ed0b95685817c200e3fab0ad89b36307a675a457"
+  },
+  "original_runs": 0,
+  "runtime_executed": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "8126c221a1cf8e0349bccebcc3fa395eef84565c04dfc69403b0a38fa5a10a20",
+  "review": "CLEAR",
+  "checks": {
+    "inputs_verified": 13,
+    "canonical_rows_verified": 502,
+    "source_fields_verified": 1340,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_contract_validator_rejects_public_mutations",
+      "test_generator_matches_published_manifest_twice"
+    ],
+    "tests_log_sha256": "a7bfc294e37813b641079177753b57289f89cb7202c39b94e3ddf64cceb50022",
+    "working_directory": "specs/evidence/rust-m5/6-011",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "cd9e829d61d2391bd1088cb407bcfa62ba5a8fcbe5a320c7110baa367c6126bf"
+    }
+  },
+  "assignment": "По 2 задачи на каждый метод. Все контексты и редакторы сопоставлены по M0.53.r05. Повторяющиеся имена сохраняют разные объекты вызова. Вспомогательная функция учтена отдельно.",
+  "boundary": "К. Привязка контракта к исходным записям. Н. Положительные и отрицательные исходы, побочные эффекты и ограничения исходных актов не расширяются. При отсутствии собственного канала ошибки проверять только применимую границу. Индекс не удостоверяет выполнение в Rust.",
+  "same_paths_in_different_receivers": [
+    "promise.agent.get",
+    "promise.agent.list",
+    "promise.integration.get",
+    "promise.integration.list",
+    "promise.mcp.list",
+    "promise.model.list",
+    "promise.provider.get",
+    "promise.provider.list",
+    "promise.reference.list",
+    "promise.skill.list",
+    "promise.tool.list"
+  ],
+  "case_counts": {
+    "control": 94,
+    "effect": 215,
+    "mechanism": 257,
+    "normal": 315,
+    "scenario": 5
+  }
+}
