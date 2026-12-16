@@ -3,7 +3,7 @@
   "platform": "linux-arm64",
   "status": "in-progress",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
-  "accepted": 3,
+  "accepted": 4,
   "total": 63,
   "product_baseline": "9e65a70decbc05dd9490365f04526d3514bffe30",
   "product_branch": "epic-six",
@@ -84,7 +84,25 @@
       "title": "Manifest JS AI SDK provider IDs × model/stream/abort/resource/errors",
       "dependencies": "M0.33",
       "acceptance": "Источники — M0.33 и реально поддерживаемые SDK; versions pinned",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M5.04.r000",
+      "attempts_used": 5,
+      "last_evidence": "specs/evidence/rust-m5/6-004/attempt-05.json",
+      "qualification": "specs/evidence/rust-m5/6-004/attempt-05.json",
+      "manifest": {
+        "path": "specs/evidence/rust-m5/6-004/manifest.json.gz",
+        "sha256": "31d9fc61634614efdda23e21aeebacda6128343ee65271db38c628a096b67845",
+        "bytes": 8011
+      },
+      "inventory": {
+        "boundaries": 1,
+        "cases": 86,
+        "exclusions": 24,
+        "fixture_pins": 6,
+        "handoff_cells": 11,
+        "operations": 40,
+        "providers": 8
+      }
     },
     {
       "id": "6-005",
@@ -723,7 +741,7 @@
   ],
   "current_story": null,
   "current_attempt": null,
-  "next_story": "6-004",
+  "next_story": "6-005",
   "expanded_families": [
     {
       "story": "6-003",
@@ -1319,6 +1337,254 @@
           ],
           "owner": "M5.04",
           "protocol_id": "protocol:ai-sdk"
+        }
+      ]
+    },
+    {
+      "story": "6-004",
+      "manifest": "specs/evidence/rust-m5/6-004/manifest.json.gz",
+      "accepted": 0,
+      "total": 40,
+      "tasks": [
+        {
+          "id": "M5.04.r.aihubmix.abort",
+          "template": "M5.04.r.<sdk-id>.abort",
+          "source_operation": "/operations/0",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.aihubmix.errors",
+          "template": "M5.04.r.<sdk-id>.errors",
+          "source_operation": "/operations/1",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.aihubmix.models",
+          "template": "M5.04.r.<sdk-id>.models",
+          "source_operation": "/operations/2",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.aihubmix.resources",
+          "template": "M5.04.r.<sdk-id>.resources",
+          "source_operation": "/operations/3",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.aihubmix.stream",
+          "template": "M5.04.r.<sdk-id>.stream",
+          "source_operation": "/operations/4",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.claude-agent.abort",
+          "template": "M5.04.r.<sdk-id>.abort",
+          "source_operation": "/operations/5",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.claude-agent.errors",
+          "template": "M5.04.r.<sdk-id>.errors",
+          "source_operation": "/operations/6",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.claude-agent.models",
+          "template": "M5.04.r.<sdk-id>.models",
+          "source_operation": "/operations/7",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.claude-agent.resources",
+          "template": "M5.04.r.<sdk-id>.resources",
+          "source_operation": "/operations/8",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.claude-agent.stream",
+          "template": "M5.04.r.<sdk-id>.stream",
+          "source_operation": "/operations/9",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.gitlab.abort",
+          "template": "M5.04.r.<sdk-id>.abort",
+          "source_operation": "/operations/10",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.gitlab.errors",
+          "template": "M5.04.r.<sdk-id>.errors",
+          "source_operation": "/operations/11",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.gitlab.models",
+          "template": "M5.04.r.<sdk-id>.models",
+          "source_operation": "/operations/12",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.gitlab.resources",
+          "template": "M5.04.r.<sdk-id>.resources",
+          "source_operation": "/operations/13",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.gitlab.stream",
+          "template": "M5.04.r.<sdk-id>.stream",
+          "source_operation": "/operations/14",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.merge-gateway.abort",
+          "template": "M5.04.r.<sdk-id>.abort",
+          "source_operation": "/operations/15",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.merge-gateway.errors",
+          "template": "M5.04.r.<sdk-id>.errors",
+          "source_operation": "/operations/16",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.merge-gateway.models",
+          "template": "M5.04.r.<sdk-id>.models",
+          "source_operation": "/operations/17",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.merge-gateway.resources",
+          "template": "M5.04.r.<sdk-id>.resources",
+          "source_operation": "/operations/18",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.merge-gateway.stream",
+          "template": "M5.04.r.<sdk-id>.stream",
+          "source_operation": "/operations/19",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.qvac.abort",
+          "template": "M5.04.r.<sdk-id>.abort",
+          "source_operation": "/operations/20",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.qvac.errors",
+          "template": "M5.04.r.<sdk-id>.errors",
+          "source_operation": "/operations/21",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.qvac.models",
+          "template": "M5.04.r.<sdk-id>.models",
+          "source_operation": "/operations/22",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.qvac.resources",
+          "template": "M5.04.r.<sdk-id>.resources",
+          "source_operation": "/operations/23",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.qvac.stream",
+          "template": "M5.04.r.<sdk-id>.stream",
+          "source_operation": "/operations/24",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.salad-cloud.abort",
+          "template": "M5.04.r.<sdk-id>.abort",
+          "source_operation": "/operations/25",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.salad-cloud.errors",
+          "template": "M5.04.r.<sdk-id>.errors",
+          "source_operation": "/operations/26",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.salad-cloud.models",
+          "template": "M5.04.r.<sdk-id>.models",
+          "source_operation": "/operations/27",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.salad-cloud.resources",
+          "template": "M5.04.r.<sdk-id>.resources",
+          "source_operation": "/operations/28",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.salad-cloud.stream",
+          "template": "M5.04.r.<sdk-id>.stream",
+          "source_operation": "/operations/29",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.sap-ai-core.abort",
+          "template": "M5.04.r.<sdk-id>.abort",
+          "source_operation": "/operations/30",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.sap-ai-core.errors",
+          "template": "M5.04.r.<sdk-id>.errors",
+          "source_operation": "/operations/31",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.sap-ai-core.models",
+          "template": "M5.04.r.<sdk-id>.models",
+          "source_operation": "/operations/32",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.sap-ai-core.resources",
+          "template": "M5.04.r.<sdk-id>.resources",
+          "source_operation": "/operations/33",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.sap-ai-core.stream",
+          "template": "M5.04.r.<sdk-id>.stream",
+          "source_operation": "/operations/34",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.watsonx.abort",
+          "template": "M5.04.r.<sdk-id>.abort",
+          "source_operation": "/operations/35",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.watsonx.errors",
+          "template": "M5.04.r.<sdk-id>.errors",
+          "source_operation": "/operations/36",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.watsonx.models",
+          "template": "M5.04.r.<sdk-id>.models",
+          "source_operation": "/operations/37",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.watsonx.resources",
+          "template": "M5.04.r.<sdk-id>.resources",
+          "source_operation": "/operations/38",
+          "status": "planned"
+        },
+        {
+          "id": "M5.04.r.watsonx.stream",
+          "template": "M5.04.r.<sdk-id>.stream",
+          "source_operation": "/operations/39",
+          "status": "planned"
         }
       ]
     }

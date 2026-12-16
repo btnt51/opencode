@@ -1,0 +1,84 @@
+{
+  "story": "6-004",
+  "task": "M5.04.r000",
+  "attempt": 5,
+  "status": "accepted",
+  "scope": "Исправить вызов unique_records в публичном тесте. Сохранить ожидаемые ID и хеши, повторно проверить четыре теста, воспроизводимость архивов и ревью.",
+  "result": "Принят перечень из восьми SDK, включая 442 назначенные модели каталога и один внутренний адаптер, 40 будущих операций и 86 ссылочных случаев. Шесть тестовых версий закреплены отдельно от исходного динамического разрешения. Подтверждены 24 входа и 183 ссылки. Четыре теста и побайтная сверка прошли. Ревью CLEAR. Приёмки выполнения адаптеров нет.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-004/manifest.json.gz",
+    "sha256": "31d9fc61634614efdda23e21aeebacda6128343ee65271db38c628a096b67845",
+    "bytes": 8011
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-004/reference.json",
+    "sha256": "64b9e248df81ae217cbd5b82973630e009bff55f3578a42715e9f5277280d0fd",
+    "bytes": 23302
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-004/generate.py",
+    "sha256": "0b8fad6976721fd626ab651ffbc0ff550be55fa1f1a461b65bc967df69d20865",
+    "bytes": 13581
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-sdk-implementation-v1.1.md",
+      "sha256": "d5da1d34bfcc0f1dcdc6e598b1582f0bebc1bb3dec0aa7bb9e7ba56db98c8c0f",
+      "bytes": 7848
+    },
+    {
+      "path": "specs/rust-m5-sdk-tester-v1.1.md",
+      "sha256": "d7047b5d7adfc33e26959cf4f1f328c47a80a75b709a96a251bc7df68c333847",
+      "bytes": 6643
+    }
+  ],
+  "inventory": {
+    "boundaries": 1,
+    "cases": 86,
+    "exclusions": 24,
+    "fixture_pins": 6,
+    "handoff_cells": 11,
+    "operations": 40,
+    "providers": 8
+  },
+  "baseline": "8bba9c1ef49585fec781055f4f1da22f510ebcb0",
+  "platform": "linux-arm64",
+  "revisions": {
+    "current_characterization": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "historical": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "verified_release": "0cb1d0f04eade50562487292f53f5146cb07734d"
+  },
+  "original_runs": 0,
+  "protocol_execution": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "562bd70f0c52e9f3d06d6ffad98bf587fd6d83d17186813bc52fe3215388272f",
+  "review": "CLEAR",
+  "checks": {
+    "inputs_verified": 24,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_cases_exclusions_boundaries_and_hashes",
+      "test_document_packaging_counts_and_inputs",
+      "test_operations_and_handoff_assignments",
+      "test_providers_and_fixture_pins"
+    ],
+    "tests_log_sha256": "6ef34b8bd468fccea8ac47f9c5d559d23ec53129648a9a0397cc8af807a6a711",
+    "working_directory": "specs/evidence/rust-m5/6-004",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "f0345bc52ab7790528392307f363a7b5f4a9904b294687c02777e38211f18dfb",
+      "scope": "Проверка репозитория в попытке 2. Приложение не изменено."
+    },
+    "registry_records_verified": 6
+  },
+  "assignment": "По пять задач для каждого из восьми SDK ID в /operations. Для моделей обязательны зависимости M5.01 и M5.04.r000. В список не включены заменённые native маршруты и произвольная открытая конфигурация.",
+  "boundary": "К. Проверенный релиз и M0.33 определяют границы адаптера. Условные маршруты каталога не являются доказанной совместимостью. Н. Новый Original для перечисления и выбора фиксированных будущих входов не требуется. Номера из реестра npm не относятся к прошлому запуску Original.",
+  "registry_capture": "Публичные метаданные от 2026-12-16. В проекциях registry/<id>.json сохранены SHA-256 исходных документов, URL, dist-tags.latest, дата публикации, зависимость и dist.integrity. Исходные ответы без изменений сохранены локально в rust/target/epic-6-evidence/6-004/registry/<payload_sha256>.json.gz. Генератор не требует их присутствия или сетевого доступа.",
+  "metadata_conflicts": [
+    "qvac",
+    "salad-cloud",
+    "sap-ai-core"
+  ]
+}
