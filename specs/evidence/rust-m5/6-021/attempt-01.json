@@ -1,0 +1,179 @@
+{
+  "story": "6-021",
+  "task": "M5.19.r03",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "M5.19.r03. Успешный перенос сессии в уже разрешённый каталог, сохранность состояния, завершение move и последующее использование ресурсов по эталону M3. Проверка актуальной сборки и границ уборки.",
+  "result": "Три неизменённых проверки переноса M3 прошли. Сохранены история и журнал, применены права и модель назначения. Удерживаемый запрос завершён до возврата в A. Итоговое ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "94d8a1bfb3ecc045e396552be3eb6192c5b9d918",
+  "product_branch": "epic-six",
+  "binary_sha256": "efbe93ee5d0f288dda6ceceec22943f0cbed3c2a64c0cb78c58d0d0a64266184",
+  "cli_tree": "e61a2c30e00e6532eb4cfbb9943b81e90801b51a",
+  "bridge_tree": "6018b259991a50502c93ff1fa0a53a253b91158e",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "a16685927daa0790a2b357e2b56df170e7bad259186d3c802d6d441422dfd0cf",
+      "clippy": "5198d55901c5c79cd16518e3498e8bb7053e7d1c93ea5bd5c746cbd572e44892",
+      "build": "a022942a00a1cc174b85b7113c1f5cf63e83a80a85ca819a832318837597ce3e",
+      "cargo-tests": "a08a4ed34260a6a25074e77bbc017fbf2c0c50f01b9e7b36bcfbf25c991ec03d"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "8849271a44b1e0f97618cc69058e36456844c163bd25b0a3180c75dde2ac35c1"
+  },
+  "public": [
+    {
+      "suite": "move",
+      "passed": [
+        "test_move_log_records_and_location_survive_reopen",
+        "test_location_scoped_model_tools_permissions_survive_reopen_and_return",
+        "test_move_after_held_tool_span_routes_same_root_continuation_to_destination"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2cf9d0a18e767f0fafc76df83bc98fb3adefbc6c4ae85f9ed2636d2ab8d040c3"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Для чтения используется локальный провайдер и отдельные тестовые каталоги.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "source_sha256": {
+      "packages/core/src/session/move.ts": "a22d41bcd49d4dbd3c7325c95b1b183dd255f6ace11157743ef3ddfbb19abbcf",
+      "packages/core/src/session/inbox.ts": "98adf0f19cb049450b2ce6af15cee0f3e13b268d379a77a0431addbe0d30e98e",
+      "packages/core/src/session/run-coordinator.ts": "27c5bc687b216fe6e8591ed152abf700a67b294ede82c3703c067972794a31d9",
+      "packages/core/test/session-move.test.ts": "210b24c133f917f6e4f44aea995f36be9cea88300686c0e3444c1074f445bd65",
+      "packages/core/src/instance.ts": "7ca9ae0f16e892741af975fa99dc1073439009a301eba2431d544c84efa33758",
+      "packages/schema/src/location.ts": "cc899b5b9430c1edf62f353c8f49611a382511a544c09889e2da24f9ab2ddec4",
+      "packages/core/src/location.ts": "7457b5b8422d4d5fd6b74601a6ac2f1e5f738a1b85ed4ed1c0ab47e46ba9c02e",
+      "packages/core/src/session/execution.ts": "bf6f26852912a45139d293f33972945028479b7a5299036a4a340b89556c5698",
+      "packages/core/src/session/store.ts": "caf9f3933f2ee2f0e01ed9d3a641995f737e7eef717460dccbcdc5cea93b5a5f"
+    },
+    "accepted_m3": [
+      {
+        "task": "M3.17.r01",
+        "path": "specs/evidence/rust-m3-session-move/act.json",
+        "sha256": "1510e928d62e2073f73991e3c49b0ffc0829837d1d6398abab5e3d414412537f",
+        "reference": {
+          "path": "specs/evidence/rust-m3-session-move/reference.json",
+          "sha256": "82892fb5e3e61d0c6e9fe60881a1fce06bf624586760b16c9ab734c24d777634"
+        }
+      },
+      {
+        "task": "M3.04.control-admission",
+        "path": "specs/evidence/rust-m3-control-admission/act.json",
+        "sha256": "5b63d004f727f55cf489f8cc5004f20b6094e2df0ee8856c908b8f5033fcbdfa",
+        "reference": {
+          "path": "specs/evidence/rust-m3-control-admission/reference.json",
+          "sha256": "dc1e025c1f76b12e6e689b7636686a22dff6b69e8f46e98a511a8add6e8e26a2"
+        }
+      },
+      {
+        "task": "M3.05.r04",
+        "path": "specs/evidence/rust-m3-session-location/act.json",
+        "sha256": "ae02fcbc3e6f417bf0b205635f958365bc66523a4db63b3bdc31ff656ff7d851",
+        "reference": {
+          "path": "specs/evidence/rust-m3-session-location/reference.json",
+          "sha256": "f583345716467c9ac6456447237b176ef04797f5a7925320d36f20e2f4dae2c0"
+        }
+      },
+      {
+        "task": "M3.11.location-host",
+        "path": "specs/evidence/rust-m3-location-host/act.json",
+        "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a",
+        "reference": {
+          "path": "specs/evidence/rust-m3-location-host/reference.json",
+          "sha256": "d14febffe4d77b0b0a4ab49b66e8b86f67f8fea9485295622c1548f23f7d427c"
+        }
+      },
+      {
+        "task": "M3.11.r01",
+        "path": "specs/evidence/rust-m3-location-scoped-runner/act.json",
+        "sha256": "89aa85d8bff872b475af472d110a08c004826eabe47baebea4ed67c559b61fd5",
+        "reference": {
+          "path": "specs/evidence/rust-m3-location-host/act.json",
+          "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a"
+        }
+      }
+    ],
+    "execution_sha256_matches_m3": true,
+    "new_original_runs": 0,
+    "location_host_sources_match_m3": true,
+    "move_sources_match_m3": true,
+    "historical_original": [
+      {
+        "path": "specs/rust-m0r1-move-control-qualification.json",
+        "sha256": "cfc7a11fe0dc2f85de67b5cc685b383ff4555c043198efa5d33d23d703d79129",
+        "task": "M0.48.r01"
+      },
+      {
+        "path": "specs/rust-m0r3-control-order-cancel-qualification.json",
+        "sha256": "0e72396fa6d89933daff711d924147cf1b758af197a34947302b9f54c3cbf179",
+        "task": "M0.48.r03"
+      },
+      {
+        "path": "specs/rust-m0r7-boundary-order-qualification.json",
+        "sha256": "90672c993b859b660091ee994547b9c6f352556c847990c96fa47a9d7efb2f7c",
+        "task": "M0.44.r07"
+      }
+    ],
+    "historical_baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "accepted_pin": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "f20fca0c8ef5ae338906aca2a55463dfa504dc36e100992c9f04da5e8a36c7c7"
+  },
+  "reviewed_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "briefs": {
+    "rust-m5-move-tester-v1.0.md": "ea202e3309364e6940d11a1d76921b3864bd0ac26db7421f54938bca6d4786b3",
+    "rust-m5-move-implementation-v1.0.md": "521daa95ef73c0b47ed094c758a2380bf3d13ccd87d2f6b7e27edd5258d05ae9"
+  },
+  "observed": {
+    "M01": "На одном бинарнике Linux ARM64 выполнены три выбранных проверки MoveControl. Основной и вспомогательный тестовый файлы совпадают с принятым кандидатом M3.",
+    "M02_log": "session.inbox.delivered с ID принятой операции предшествует session.moved для той же сессии. Источник события A, целевой каталог B. projectID и subpath согласованы с историей. Обе записи найдены после повторного открытия, перенос не дублирован, продолжение использует fixture-B.",
+    "M02_routing": "При переходах A, B и после открытия обратно в A сессия использует свои модели и правила read. В A отказ PERMISSION_DENIED, в B результат содержит ONLY_B. После возврата результат B остался в истории. Проверены три разных ID вызовов и шесть запросов к провайдеру.",
+    "M02_held": "Вызов инструмента в A сохранил результат отказа, продолжение того же ввода направлено в B. До его освобождения обратный перенос остался в очереди. После освобождения вызов завершился, один пользовательский ввод, очередь пуста, размещение снова A. Подтверждён порядок событий и следующий запрос к модели A.",
+    "M03": "Три именованных теста прошли. После тестовой программы процессов в её пространстве PID не осталось, тестовый профиль удалён.",
+    "M04": "Прежний драйвер допускает принудительное завершение сервера. Не установлены отдельный естественный выход каждого сервера или побайтная неизменность всех файлов."
+  },
+  "unchanged_code": {
+    "from_revision": "3f73d5df695f46a314284599201518fcbde478d5",
+    "previous_evidence": "specs/evidence/rust-m5/6-018/attempt-05.json",
+    "matching_inputs": [
+      "cli_tree",
+      "bridge_tree",
+      "binary_sha256"
+    ],
+    "unchanged_client_passed": 5,
+    "unchanged_plugin_passed": 2
+  },
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/m3-move-control/test_move_control.py",
+      "m3_revision": "d81549ade7f437523de3d473c87eb4bf242ffcca",
+      "git_blob": "dd4032777a062053c88cf72e23e4c0349b8bc4b6",
+      "sha256": "c81008e9ba1ddda949d41975a7d4dcbe48e0603130aa051387eaef09b4c2b46d"
+    },
+    {
+      "path": "rust/e2e/tests/m3-location-host/test_location_host.py",
+      "m3_revision": "d81549ade7f437523de3d473c87eb4bf242ffcca",
+      "git_blob": "ac98fb27766a4f023b0bbe624d4a478c095cba81",
+      "sha256": "a20140ff91f2da0fc5cbce11932a4b4051513d9f4d95713897bdb465eaed683b"
+    }
+  ],
+  "boundary": "Проверено завершение успешного move, освобождение ожидающего вызова, опустошение inbox и использование ресурсов назначения. Точный момент сбоя между записью результата инструмента и переносом не воспроизводился. Отказ move, потеря источника, восстановление после аварии, отмена и кластеризация в этот акт не входят.",
+  "review": "CLEAR",
+  "review_scope": "Независимая проверка M01–M04 подтвердила соответствие трёх испытаний профилю успешного переноса. Тестовые файлы совпали с M3. Отдельная проверка штатного выхода каждого сервера, аварии в момент переключения и обработка ошибки переноса в этот результат не входят.",
+  "brief_diff_sha256": "ad2215f7e5dce18f29b28f686255a273439496b0aefbb857022a040942551544"
+}
