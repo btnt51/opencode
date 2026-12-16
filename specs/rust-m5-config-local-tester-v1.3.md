@@ -15,7 +15,7 @@
 
 Для @ai-sdk/openai-compatible остальные замены по ID внутри N(x) следующие. baseten → baseten, cohere → cohere/chat, cloudflare-workers-ai → cloudflare-workers-ai, deepseek → deepseek, digitalocean → digitalocean, fireworks-ai → fireworks, google-vertex → google-vertex/chat, zai и zhipuai → zai/chat. У google-vertex для @ai-sdk/mistral использовать google-vertex/mistral. У cloudflare-ai-gateway все три входа и ai-gateway-provider дают cloudflare-ai-gateway.
 
-Для Azure SDK, N(azure) и N(azure/responses) при settings.useCompletionUrls=true выбрать N(azure/chat). Для @ai-sdk/amazon-bedrock/mantle, N(amazon-bedrock/mantle) и N(amazon-bedrock-mantle) провайдер получает N(amazon-bedrock/mantle). У модели добавить /messages для modelID с anthropic., иначе /chat при gpt-oss, иначе /responses. Прежние имена N(google-vertex-S) заменяются на N(google-vertex/S) для chat, responses, interactions, mistral. Сохранять текущие встроенные пути с учётом специальных правил. Предыдущий npm scope @opencode-ai/ai/ переводить для распознанных путей.
+Для Azure SDK, N(azure) и N(azure/responses) при settings.useCompletionUrls=true выбрать N(azure/chat). Для aisdk:@ai-sdk/amazon-bedrock/mantle, N(amazon-bedrock/mantle) и N(amazon-bedrock-mantle) провайдер получает N(amazon-bedrock/mantle). У модели добавить /messages для modelID с anthropic., иначе /chat при gpt-oss, иначе /responses. Прежние имена N(google-vertex-S) заменяются на N(google-vertex/S) для chat, responses, interactions, mistral. Сохранять текущие встроенные пути с учётом специальных правил. Предыдущий npm scope @opencode-ai/ai/ переводить для распознанных путей.
 
 **C12.** При отсутствии отображения сохранять исходную строку и опции. Проверить @fixture/unknown, aisdk:@fixture/unknown, N(not-a-builtin), @opencode-ai/ai/providers/not-a-builtin, aisdk:@opencode/ai/providers/openai/chat. Поля headers и extraBody остаются внутри settings.
 
@@ -34,6 +34,12 @@
 - other-reasoning с modelID=fixture.other, type=enabled, budgetTokens=256 получает {"reasoningConfig":{"type":"enabled","budgetTokens":256,"maxReasoningEffort":"high"}}.
 
 Разрешено объединять независимые ID и модели в одном запуске. Разделять конфликтующие значения одного ID. Искать записи по паре providerID и id, проверять собственные значения документов и неизменность файлов. Для synthetic apiKey, api_keys и credentials использовать только указанные тестовые значения в отдельном профиле.
+## Уточнение v1.3.1
+
+C11. Запись @ai-sdk/amazon-bedrock/mantle без префикса aisdk: в providers.fixture сохраняет исходную строку в провайдере и модели. При settings={"bearerToken":"synthetic","region":"us-east-1"} она сохраняет оба поля. Вариант aisdk:@ai-sdk/amazon-bedrock/mantle и две указанные выше native-формы дают корневой пакет Mantle у провайдера и суффикс по modelID у модели. У них bearerToken переносится в apiKey. В собственном документе значения неизменны.
+
+C14. Для Converse, modelID=anthropic.claude-fixture и settings={"additionalModelRequestFields":{"keep":1,"output_config":"invalid"},"reasoningConfig":{"maxReasoningEffort":"high"}} результат body={"additionalModelRequestFields":{"keep":1,"output_config":{"effort":"high"}}}. Недопустимый output_config (строка, null, число, логическое значение, массив) удаляется до преобразования. Без effort такой ключ отсутствует, keep сохраняется. Объект {"format":"text"} сохраняет format и получает effort. Похожие ограничения на неверные поля не должны приводить к срыву запуска.
+
 ## Публичный контракт v1.2 для 6-001, M5.01.r01
 
 Сохранить C01–C05 и примеры v1.0. Для GET /api/* при serve --tui-compat on используется Authorization: Basic BASE64, где BASE64 кодирует UTF-8 строку opencode:TOKEN, TOKEN берётся из OPENCODE_RUST_HTTP_TOKEN. Не использовать Bearer на этих маршрутах. Разрешены дополнительные записи каталога. Сопоставлять по идентификаторам, включая providerID для модели. Не обращаться к моделям или внешним сервисам.
@@ -96,3 +102,5 @@
 {"providers":{"fixture":{"package":"@opencode/ai/providers/openai/chat","headers":{"X-Shared":"provider","X-Provider":"yes"},"body":{"nested":{"provider":1,"shared":"provider"}},"models":{"alias":{"settings":{"headers":{"X-Shared":"mapped","X-Mapped":"yes"},"extraBody":{"nested":{"mapped":1,"shared":"mapped"}}},"headers":{"x-shared":"explicit"},"body":{"nested":{"explicit":1,"shared":"explicit"}}}}}}}
 ```
 Модель получает headers={"X-Provider":"yes","X-Mapped":"yes","x-shared":"explicit"} и body={"nested":{"provider":1,"mapped":1,"explicit":1,"shared":"explicit"}}. Без собственных model.headers/body получаются X-Shared="mapped" и nested.shared="mapped" с сохранением полей провайдера. В модели нет settings.headers и settings.extraBody. Провайдер сохраняет исходные значения. В /api/config видны собственные поля документа.
+
+Уточнение C10/C11. Префикс aisdk: применим ко всем 20 входам C10. Если модель задаёт собственный Azure package, для выбора /chat по этому параметру необходимо собственное model.settings.useCompletionUrls=true. Настройка одного провайдера не изменяет явно указанный пакет модели.

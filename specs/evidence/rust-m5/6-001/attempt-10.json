@@ -1,0 +1,133 @@
+{
+  "story": "6-001",
+  "task": "M5.01.r01",
+  "attempt": 10,
+  "status": "accepted",
+  "scope": "По перепроверке аналитиком и ревью исправить пересечение C08/C11. Сохранить результат преобразования пакета источника в момент определения canonical. Подтвердить C01–C17 на одной сборке, включая каталог, регрессии, Cargo, bun run check и повторное ревью.",
+  "result": "Принят согласованный результат C01–C17. Проверены порядок локальных документов, итоговые настройки, преобразование пакетов и опций, наследование от встроенной модели и явные адреса. Повторное ревью CLEAR. 14 тестов конфигурации, 5 неизменённого клиента, 2 плагина и 4 TUI на одном бинарнике без оставшихся процессов. Пройдено 57 Rust-тестов, 10 служебных сценариев ignored, fmt, check, Clippy, release build и 35 задач bun run check.",
+  "platform": "linux-arm64",
+  "product_revision": "57af3f12aba8ad8d044fd7664068e7fcce8753e8",
+  "product_branch": "epic-six",
+  "binary_sha256": "999f7bb4f004ab3ed91edfbe3e27ad26e828bb4f121be51230206c2c0ed11c7d",
+  "cli_tree": "4e89de9eeb86d466fe6c6c2af8ef6a5e95dcf3ac",
+  "bridge_tree": "9cd15869cae28373fa94d8d035aa1b8f2e954a4a",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "c7f1d5ffb3a53d481b94d73c5051df31f96c2460ff59bf8b7f3f8349304f29e1",
+      "clippy": "d26ecd9fb6a4763f492e79adbce5ec5fb2606f9454611b2977ebdb52f8d4e293",
+      "build": "65addc02fc318c486e0bc5cc5d55225ab1c9e155adc806db6c8aa4cc6bff698d",
+      "cargo-tests": "e01ab68c791a4a4fc0110828f3fdc5601ceaa539f61e554ac10b9204adc1970a"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "867b1d8b408ad648371da55f70a0228680297447aca15694781d0caf21810aec"
+  },
+  "public": [
+    {
+      "suite": "config",
+      "passed": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "70393a7a8176f4f6b9fa730f12c3dcaa92582039b738532b07257adcf8ac80c6"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4ee3405449ed5a6164aa6dee88aca56f6b9ed29ccd0483a5419cab04cf91f0c6"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8d2a5a5a13b803591cb136f899de74eda7c0b6a6553264d9a2841a6c0738cbbe"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5f02586bc30afe42e401340d4722f9fcd9773287b944046de9255121fdab9934"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Оригинальные клиент и плагин использованы в собственных регрессионных сценариях.",
+  "reference": "specs/evidence/rust-m5/6-001/provider-paths.json",
+  "review": "CLEAR",
+  "requirements": "C01–C17",
+  "proofs": [
+    {
+      "path": "specs/rust-m5-config-local-implementation-v1.4.md",
+      "sha256": "0c5ad5ec13466131893c07da7c8b8712edda0620ac91e2535f9b2711025c525b"
+    },
+    {
+      "path": "specs/rust-m5-config-local-tester-v1.4.md",
+      "sha256": "c258c148d2dcbec2e795f52043b3ce05d1c58b6972b74194306aa6bbc02c3e02"
+    },
+    {
+      "path": "specs/evidence/rust-m5/6-001/provider-paths.json",
+      "sha256": "d1a27bdbf3339b8b36e954d5ce3c7af036e48b213920d63d6c2e61f8989c4a4b"
+    },
+    {
+      "path": "specs/evidence/rust-m5/6-001/catalog-applicability.json",
+      "sha256": "7e857b08460f030ce7ca838fe12f6b844cf50991fd31dfffa63d7730504cae57"
+    }
+  ],
+  "reference_version": "2.3.2",
+  "snapshot_blob": "a3f790d8a5ab25e8af831afba69940c2f98ed602",
+  "snapshot_sha256": "5d5740c70071aa628d1efe317f6885faf1f20b32a9fcb502553f57cce15cf9f1",
+  "limits": [
+    "Проверены документированные локальные источники JSON/JSONC и согласованные конфигурации SDK через публичные HTTP GET на Linux ARM64.",
+    "Формирование каталога из всех записей и полный набор полей, реальная авторизация и исполнение моделей детально проверяются отдельно.",
+    "Конфигурация на старте сервера по умолчанию. Другие Location, динамическое обновление и внешние источники этим актом не квалифицированы."
+  ],
+  "reviewed_diff_sha256": "5b39aa0e3734b50bacb45981d67bae68f2ad5707ef5e2d172434e245db5176f4"
+}
