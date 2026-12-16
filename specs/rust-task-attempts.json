@@ -26566,7 +26566,42 @@
           "product_revision": "f014d1f80b610b633b05b0f69878e49bdf10c43f"
         }
       ]
+    },
+    "M5.08.r03": {
+      "budget_id": "M5.08.r03",
+      "aliases": [
+        "6-010"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-010 не найдено."
+        ],
+        "result": "Прежних циклов M5.08.r03 не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-16T14:49:34.798893+00:00",
+          "scope": "Закреплённая ревизия Git загружает ожидаемый неизменённый плагин в контролируемой локальной сети. Сверить путь, содержимое и активацию по эталону. Сохранить загрузку локальных файлов, каталогов и npm.",
+          "ended_at": "2026-12-16T15:06:10.330721+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-010/attempt-01.json",
+              "sha256": "5f9b44ab67006d147a774b2d5c43c118d367c937f9a7ad8b0e237b7ba02d30fd"
+            }
+          ],
+          "outcome": "В изолированной сети получен по HTTP и загружен Git-плагин с полным SHA A при moving на B. Файлы и метка совпали с A. Оба входа отклонили четыре недопустимых варианта. Прошли 45 проверок публичных интерфейсов, 57 тестов Rust при 10 ignored, форматирование, check, Clippy, release build, typecheck bridge и 35 задач bun run check. Ревью G01–G05 без замечаний.",
+          "product_revision": "8fc728dc15d49dbfbcc5017157fe096d499f26d1"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-16T14:48:58.933030+00:00"
+  "updated_at": "2026-12-16T15:06:10.330721+00:00"
 }

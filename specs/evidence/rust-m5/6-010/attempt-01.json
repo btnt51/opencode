@@ -1,0 +1,248 @@
+{
+  "story": "6-010",
+  "task": "M5.08.r03",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Закреплённая ревизия Git загружает ожидаемый неизменённый плагин в контролируемой локальной сети. Сверить путь, содержимое и активацию по эталону. Сохранить загрузку локальных файлов, каталогов и npm.",
+  "result": "В изолированной сети получен по HTTP и загружен Git-плагин с полным SHA A при moving на B. Файлы и метка совпали с A. Оба входа отклонили четыре недопустимых варианта. Прошли 45 проверок публичных интерфейсов, 57 тестов Rust при 10 ignored, форматирование, check, Clippy, release build, typecheck bridge и 35 задач bun run check. Ревью G01–G05 без замечаний.",
+  "platform": "linux-arm64",
+  "product_revision": "8fc728dc15d49dbfbcc5017157fe096d499f26d1",
+  "product_branch": "epic-six",
+  "binary_sha256": "d78f0e7a1c0012852b9b238f9e4fea2d8752420b11975c3e0bed4552a920f829",
+  "cli_tree": "1d3b4d9f2ffbbc044b5749b5b7e0cca63953dd67",
+  "bridge_tree": "9333ee645e4c7e1028136d6be3b455521c815d09",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "98269db625b61c52cbf499fef1983126547b9da6155dded62b25bc4c3a5de825",
+      "clippy": "5bf34c2d8817a408bbf6790f80a10916539af5412e65044ce8230aecd99e2a64",
+      "build": "03b731ab6757041d5d7655974d785c983a3c403498bf8cff022ecfcd64338dac",
+      "cargo-tests": "6108ab4514d48f5a3d92947e4da6107820abe53a39ad25d3e1c74047e6d520e3"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "058adde6350fdf6ecf6d258c04b4414fcaaf2f6f19edf36212660ea44dfa727a"
+  },
+  "public": [
+    {
+      "suite": "git",
+      "passed": [
+        "test_agent_accepts_full_commit_target_without_installing",
+        "test_agent_rejects_branch_target",
+        "test_agent_rejects_credentials_target",
+        "test_agent_rejects_query_target",
+        "test_agent_rejects_short_target",
+        "test_bridge_installs_full_commit_from_local_http_repository",
+        "test_bridge_rejects_all_invalid_targets"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0533f14a5f3e106b8f9987cd0030796e76f877ce6cb074111ee45976a751d330"
+    },
+    {
+      "suite": "local",
+      "passed": [
+        "test_agent_exports_directory",
+        "test_agent_fallback_directory",
+        "test_agent_j_direct_file",
+        "test_agent_j_directory",
+        "test_bridge_exports_directory",
+        "test_bridge_fallback_directory",
+        "test_bridge_j_direct_file",
+        "test_bridge_j_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "735025c9f2fed7d9d95395ea969176d442bc18d656d6da3cc82c5372dc996588"
+    },
+    {
+      "suite": "package",
+      "passed": [
+        "test_agent_accepts_exact_plugin_target_and_closes",
+        "test_bridge_installs_and_activates_exact_registry_package"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "27c42b9c106b03b5cdd26741aaeda12efc5926b40e1cbc134fc199b6af5cf344"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a52295affa266f915f5a93a898b7852c993a991c50509126409d0328a2bc084b"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "862a5855a776f792cfabaaefe3652904c1e7c47da4d792a3c1d2da974c91bad7"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "26e42f4e938fffe2ccbbe45473c0a3cdcb987ae4517b8bcf31294e9bf57ed0df"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ab79c5072ef46a6f2791e12aeda63d26a10ea5e92776979070aeb3b02eef7cb9"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d597240c6340ebe270f761453e03cd63c22d3d5391b642ec12e79d815915ea2b"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Оригинальные клиент и плагин использованы в собственных регрессионных сценариях.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "contracts": [
+      "packages/core/src/plugin/module.ts",
+      "packages/plugin/src/host.ts",
+      "packages/plugin/test/host.test.ts",
+      "packages/util/src/npm.ts"
+    ],
+    "historical_revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "evidence": {
+      "rust-m0r1-plugin-remote-qualification.json": "b2fe26aa7df54f4f63dae61f740bc9afd8361ed21f013724963e8d6e80bbda2f",
+      "rust-m0r2-plugin-success-qualification.json": "68dbb3fe80cea5e3d6fecf9c4c0436492759ebad3cf979ea8d30b0003fc35507",
+      "rust-m0r4-plugin-effects-qualification.json": "03007a4e03d19610f567f5d2d9ac406d96f8bc3735dbe627dd2fdb40a6203051",
+      "rust-m0-55-r01-instance-selection-qualification.json": "4e44fe23a867c80a1c9333428082d9e1090b092e0b0135800be5947a430ac14e",
+      "rust-m0r1-plugin-cold-qualification.json": "467a429467a72ee5cf80c3567f46b1a90729d4e4048316979d8cfbdcbb73f789"
+    },
+    "scope": "К. В OpenCode 2.3.2 npm различает изменяемую ссылку и полный идентификатор коммита, а Host разрешает экспорт сервера. Н. M0.25 использует закреплённый Git ref. M0.26 G01 и G07 зафиксировали разные байты и метки двух состояний HTTP-репозитория. Сочетание старого SHA и обновлённой ветки проверено непосредственно в Rust. Новый Original не запускали."
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "e28067950240a529fed541a45175e71af1f4148e51313003f2034ca7acb157d0"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "55963a228f91b771556f4cc668704e713cdd517b7cfebe800713fd2501ed4cfc",
+  "briefs": {
+    "rust-m5-git-tester-v1.1.md": "0612f446188ff692c2f107ca5a4652423000f0f4504e7d7a6ada43323eb5b7e2",
+    "rust-m5-git-implementation-v1.1.md": "068e7bf81b21d067400696d106bff8315604bc2354c7b5dbe8ee00fe51c1a223"
+  },
+  "fixture": {
+    "files": {
+      "manifest.json": "81db49c30d89a7e0ffd539651943de5296be0b61ee15867e7f5bb77b480354b9",
+      "opaque-inputs.tar": "e79ff14a079391146b5e2725876238edb872f2b9867353d468d0d41bd7dfa503"
+    },
+    "target": "git+http://127.0.0.1:49377/plugin.git#842e59aa907f9f3df28562388e1c80b351d598c9",
+    "ref": "refs/heads/moving",
+    "published": "3419ffc7c33fe2872e355c08082ca3eb7dc46f35",
+    "commits": {
+      "A": {
+        "revision": "842e59aa907f9f3df28562388e1c80b351d598c9",
+        "files": {
+          "package.json": "be12c002e4b4c63c6848a3bf0d8fded43a52f55efbc592164debf8de27bcd4f5",
+          "server.js": "7c358d9f569ca2bbd04705190afb51bde096cdcadb4f7718dcd6051d513d7ea5"
+        },
+        "version": "1.0.0",
+        "historical_capture": "G01",
+        "marker_sha256": "7c5dbe8d909bb1c904e724eb78e36928b7df94de318e2fa580ac521a6a7668b4"
+      },
+      "B": {
+        "revision": "3419ffc7c33fe2872e355c08082ca3eb7dc46f35",
+        "files": {
+          "package.json": "be12c002e4b4c63c6848a3bf0d8fded43a52f55efbc592164debf8de27bcd4f5",
+          "server.js": "9be837870c79237911a16c38737932dc0bfcca7e219c345f75c86fd9ffe104ba"
+        },
+        "version": "1.0.0",
+        "historical_capture": "G07",
+        "marker_sha256": "cdf825336aab0badd6d7ff24a1ffcf641c8b42e888bba357968981c3a91adf25"
+      }
+    },
+    "server_info_sha256": "3633160e99401c7720bd067bdda86413571a544e96265bc5a802eb54cde30758"
+  },
+  "bridge_regression": {
+    "source": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "base": "f014d1f80b610b633b05b0f69878e49bdf10c43f",
+    "scope": "M1a полностью. Два сценария M1b передачи переменных и три M1c для выбора, повторного входа, завершения и очистки. Исходные файлы проверок одинаковы в двух рабочих деревьях."
+  },
+  "requirements": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05"
+  ],
+  "limits": "Исполнена фикстура Promise без зависимостей через HTTP на loopback. Установку проверяли в bridge. CLI без prompt проверяет приём аргумента и штатное закрытие. Доступ к внешним хостам, TLS, приватная аутентификация, обновление и наблюдение за Git не проверялись.",
+  "observed": {
+    "G01": "В обоих входах принята ссылка с полным SHA. Отклонены имя ветки, неполный SHA, query и синтетические credentials.",
+    "G02": "При опубликованной moving на B приложение получило материалы репозитория по HTTP. Установка в чистом профиле.",
+    "G03": "Оба обычных установленных файла совпали с A. Плагин оставил метку fixture.remote.git, revision a и пустые options.",
+    "G04": "Успешные close и exit 0. Приватный профиль удалён, дочерних процессов не осталось.",
+    "G05": "Для agent получены ready и успешное закрытие без сессии. Повторены проверки npm и локальных входов."
+  }
+}
