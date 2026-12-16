@@ -1,4 +1,7 @@
 use super::*;
+
+#[path = "tui_integration.rs"]
+mod integration;
 use base64::{engine::general_purpose::STANDARD, Engine};
 use rusqlite::{params, Connection, OptionalExtension};
 use std::collections::BTreeMap;
@@ -1088,6 +1091,9 @@ async fn route_api(
     query: &str,
     body: Value,
 ) -> Response<Body> {
+    if let Some(response) = integration::route(state, api, method, path, &body).await {
+        return response;
+    }
     let location = api.location();
     if method == "GET" {
         let value = match path {
@@ -1123,7 +1129,6 @@ async fn route_api(
             "/api/fs/list"
             | "/api/plugin"
             | "/api/command"
-            | "/api/integration"
             | "/api/mcp"
             | "/api/skill"
             | "/api/shell"

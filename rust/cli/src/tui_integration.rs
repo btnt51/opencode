@@ -1,0 +1,126 @@
+use super::*;
+
+pub(super) async fn route(
+    state: &Arc<State>,
+    api: &Api,
+    method: &str,
+    path: &str,
+    body: &Value,
+) -> Option<Response<Body>> {
+    let suffix = path.strip_prefix("/api/integration")?;
+    if !suffix.is_empty() && !suffix.starts_with('/') {
+        return None;
+    }
+    let parts: Vec<_> = suffix
+        .trim_start_matches('/')
+        .split('/')
+        .filter(|part| !part.is_empty())
+        .collect();
+    let mut input = match (method, parts.as_slice()) {
+        ("GET", []) => json!({"operation":"list"}),
+        ("GET", [id]) => json!({"operation":"get","integrationID":id}),
+        ("POST", [id, "connect", "oauth"]) => {
+            let Some(method_id) = body["methodID"].as_str().filter(|id| !id.is_empty()) else {
+                return Some(failure(400, "Invalid OAuth method"));
+            };
+            if body.get("label").is_some_and(|label| !label.is_string()) {
+                return Some(failure(400, "Invalid account label"));
+            }
+            json!({"operation":"connect","integrationID":id,"methodID":method_id})
+        }
+        ("GET", [id, "connect", "oauth", attempt]) => {
+            json!({"operation":"status","integrationID":id,"attemptID":attempt})
+        }
+        ("POST", [id, "connect", "oauth", attempt, "complete"]) => {
+            let Some(code) = body["code"].as_str() else {
+                return Some(failure(400, "OAuth code required"));
+            };
+            json!({"operation":"complete","integrationID":id,"attemptID":attempt,"code":code})
+        }
+        _ => return Some(failure(404, "Integration route not found")),
+    };
+    let operation = input["operation"].as_str().unwrap().to_owned();
+    if operation == "connect" {
+        let id = input["integrationID"].as_str().unwrap();
+        if !connectable(api, id) {
+            return Some(reply(
+                400,
+                json!({"kind":"integration_policy","message":format!("Blocked by configuration policy: connecting {id} is not allowed")}),
+            ));
+        }
+        if let Some(label) = body.get("label") {
+            input["label"] = label.clone();
+        }
+    }
+    let integration_id = input["integrationID"].as_str().unwrap_or("").to_owned();
+    let value = match rpc(state, json!({"op":"integration.call","input":input})).await {
+        Ok(value) => value,
+        Err(404) if operation == "get" => {
+            return Some(reply(
+                404,
+                json!({"_tag":"IntegrationNotFoundError","integrationID":integration_id,"message":format!("Integration not found: {integration_id}")}),
+            ))
+        }
+        Err(status) => return Some(failure(status, "Integration operation unavailable")),
+    };
+    if operation == "get" && value["_tag"] == "IntegrationNotFoundError" {
+        return Some(reply(404, value));
+    }
+    if operation == "complete" {
+        return Some(
+            Response::builder()
+                .status(204)
+                .body(Full::new(Bytes::new()).boxed_unsync())
+                .unwrap(),
+        );
+    }
+    let value = if operation == "list" {
+        json!(value
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|integration| {
+                integration["metadata"]["source"] == "mcp"
+                    || integration["id"]
+                        .as_str()
+                        .is_some_and(|id| connectable(api, id))
+            })
+            .cloned()
+            .collect::<Vec<_>>())
+    } else {
+        value
+    };
+    Some(reply(200, json!({"location":api.location(),"data":value})))
+}
+
+fn connectable(api: &Api, id: &str) -> bool {
+    // ManagedPolicy.statements reverses documents, then match selects the last
+    // rule: earlier documents win, and later rules within that document win.
+    let effect = api.config.entries.iter().find_map(|entry| {
+        entry["info"]["policies"].as_array().and_then(|policies| {
+            policies
+                .iter()
+                .rev()
+                .find(|policy| {
+                    if policy["action"] != "integration.connect" {
+                        return false;
+                    }
+                    let Some(pattern) = policy["resource"].as_str() else {
+                        return false;
+                    };
+                    let pattern: String = pattern
+                        .chars()
+                        .map(|character| match character {
+                            '*' => ".*".to_owned(),
+                            '?' => ".".to_owned(),
+                            _ => regex::escape(&character.to_string()),
+                        })
+                        .collect();
+                    regex::Regex::new(&format!("(?s)^{pattern}$"))
+                        .is_ok_and(|pattern| pattern.is_match(id))
+                })
+                .and_then(|policy| policy["effect"].as_str())
+        })
+    });
+    effect != Some("deny")
+}

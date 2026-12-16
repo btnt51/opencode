@@ -1,5 +1,6 @@
 import type { PreparedHttpInput, PreparedModelInput } from "../../packages/sdk/src/internal/host"
 import { retryResult } from "./retry"
+import type { Integration } from "@opencode/schema/integration"
 import type { Location } from "@opencode/schema/location"
 import type { Session } from "@opencode/schema/session"
 import type { SessionMessage } from "@opencode/schema/session-message"
@@ -16,7 +17,15 @@ type EffectPlugin = {
   readonly effect: (context: Context) => Effect.Effect<void, never, Scope.Scope>
 }
 
+export type IntegrationInput =
+  | { operation: "list" }
+  | { operation: "get"; integrationID: string }
+  | { operation: "connect"; integrationID: string; methodID: string; label?: string }
+  | { operation: "status"; integrationID: string; attemptID: string }
+  | { operation: "complete"; integrationID: string; attemptID: string; code: string }
+
 export type Active = {
+  integration?: (input: IntegrationInput, signal: AbortSignal) => Promise<unknown>
   close: () => Promise<void>
   list: () => Promise<unknown>
   skills?: (signal: AbortSignal) => Promise<unknown>
@@ -345,6 +354,52 @@ export async function createSDK(
     return {
       close,
       list: () => Effect.runPromise(sdk.agent.list({ location })),
+      integration: (input, signal) =>
+        track(
+          (async () => {
+            if (input.operation === "list")
+              return (await Effect.runPromise(sdk.integration.list({ location }), { signal })).data
+            const integrationID = input.integrationID as Integration.ID
+            if (input.operation === "get")
+              return await Effect.runPromise(
+                sdk.integration.get({ location, integrationID }).pipe(
+                  Effect.map((result) => result.data),
+                  Effect.catchTag("IntegrationNotFoundError", (error) =>
+                    Effect.succeed({
+                      _tag: error._tag,
+                      integrationID: error.integrationID,
+                      message: error.message,
+                    }),
+                  ),
+                ),
+                { signal },
+              )
+            if (input.operation === "connect")
+              return (
+                await Effect.runPromise(
+                  sdk.integration.oauth.connect({
+                    location,
+                    integrationID,
+                    methodID: input.methodID as Integration.MethodID,
+                    label: input.label,
+                  }),
+                  { signal },
+                )
+              ).data
+            const attemptID = input.attemptID as Integration.AttemptID
+            if (input.operation === "status")
+              return (
+                await Effect.runPromise(sdk.integration.oauth.status({ location, integrationID, attemptID }), {
+                  signal,
+                })
+              ).data
+            await Effect.runPromise(
+              sdk.integration.oauth.complete({ location, integrationID, attemptID, code: input.code }),
+              { signal },
+            )
+            return null
+          })(),
+        ),
       skills: async (signal) => {
         await ready(
           async () => ({

@@ -41,6 +41,7 @@ struct Adapter {
     placement: Mutex<Placement>,
     coordinator: OnceLock<Weak<Coordinator<&'static str>>>,
     failed: std::sync::atomic::AtomicBool,
+    integration_state: AtomicU64,
 }
 struct Wait {
     id: Value,
@@ -918,6 +919,7 @@ impl Engine {
             }),
             coordinator: OnceLock::new(),
             failed: std::sync::atomic::AtomicBool::new(false),
+            integration_state: AtomicU64::new(0),
         });
         let started = adapter.clone();
         let drain = adapter.clone();
@@ -1158,6 +1160,46 @@ impl Engine {
         } else {
             c
         };
+        if op == "integration.call" {
+            if !adapter || !c.tui_compat || !r["input"].is_object() {
+                return Err("INVALID_REQUEST");
+            }
+            let operation = r["input"]["operation"].as_str().ok_or("INVALID_REQUEST")?;
+            if c.plugins["mode"] != "effect" {
+                return if operation == "list" {
+                    Ok(Some(json!([])))
+                } else {
+                    Err("NOT_FOUND")
+                };
+            }
+            if !["list", "get", "connect", "status", "complete"].contains(&operation) {
+                return Err("INVALID_REQUEST");
+            }
+            let state = self.adapter.integration_state.load(Ordering::SeqCst);
+            if state == 2 {
+                return Err("BRIDGE_FAILED");
+            }
+            if state == 0 {
+                return if operation == "list" {
+                    Ok(Some(json!([])))
+                } else {
+                    Err("NOT_FOUND")
+                };
+            }
+            // Initialization runs independently. Reads never wait for plugin
+            // activation or create an SDK instance from an HTTP handler.
+            let mut bridge = self.adapter.bridge.try_lock().map_err(|_| "BUSY")?;
+            let instance = bridge
+                .instances
+                .iter()
+                .find(|(saved, _)| *saved == json!({"directory":c.directory,"plugins":c.plugins}))
+                .map(|(_, handle)| handle.clone());
+            let instance = instance.ok_or("BRIDGE_FAILED")?;
+            return bridge
+                .call(json!({"op":"integration.call","instance":instance,"input":r["input"]}))
+                .await
+                .map(Some);
+        }
         if op == "reference.list" {
             return c.references.clone().map(Some);
         }
@@ -2169,6 +2211,22 @@ pub(super) async fn run_ready(
         }
     }
     let mut engine = Engine::new(c, db, bridge, client);
+    if engine.adapter.c.tui_compat && engine.adapter.c.plugins["mode"] == "effect" {
+        let adapter = engine.adapter.clone();
+        tokio::spawn(async move {
+            let profile = &adapter.c;
+            let opened = adapter
+                .bridge
+                .lock()
+                .await
+                .instance(profile, &profile.plugins)
+                .await;
+            adapter
+                .integration_state
+                .store(if opened.is_ok() { 1 } else { 2 }, Ordering::SeqCst);
+        });
+    }
+
     let saved = match claims(&engine.adapter.db.lock().unwrap()) {
         Ok(v) => v,
         Err(_) => return ExitCode::FAILURE,

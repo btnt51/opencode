@@ -38,7 +38,7 @@ process.env.XDG_DATA_HOME = join(temporary, "data")
 process.env.XDG_CACHE_HOME = join(temporary, "cache")
 process.env.XDG_STATE_HOME = join(temporary, "state")
 
-import { createSDK, type Active } from "./sdk"
+import { createSDK, type Active, type IntegrationInput } from "./sdk"
 let networks: ShellNetwork | undefined
 let active: Active | undefined
 const instances = new Map<
@@ -205,6 +205,26 @@ function validOpen(request: Envelope) {
     return false
   }
 }
+function integrationInput(value: unknown): IntegrationInput | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return
+  const input = value as Record<string, unknown>
+  if (input.operation === "list" && Object.keys(input).length === 1) return { operation: "list" }
+  if (typeof input.integrationID !== "string" || !input.integrationID.length) return
+  if (input.operation === "get") return { operation: "get", integrationID: input.integrationID }
+  if (
+    input.operation === "connect" &&
+    typeof input.methodID === "string" &&
+    input.methodID.length &&
+    (input.label === undefined || typeof input.label === "string")
+  )
+    return { operation: "connect", integrationID: input.integrationID, methodID: input.methodID, label: input.label }
+  if (typeof input.attemptID !== "string" || !input.attemptID.length) return
+  if (input.operation === "status")
+    return { operation: "status", integrationID: input.integrationID, attemptID: input.attemptID }
+  if (input.operation === "complete" && typeof input.code === "string")
+    return { operation: "complete", integrationID: input.integrationID, attemptID: input.attemptID, code: input.code }
+}
+
 async function dispatch(request: Envelope, job: Job) {
   const reply = (result: unknown) => {
     if (job.cancelled || job.responded) return Promise.resolve()
@@ -291,6 +311,12 @@ async function dispatch(request: Envelope, job: Job) {
         }
         throw error
       }
+    }
+    if (request.op === "integration.call") {
+      const input = integrationInput(request.input)
+      if (!input || !selected.integration) throw new BridgeError("INVALID_REQUEST")
+      await reply(await invoke(selected.integration(input, job.abort.signal)))
+      return
     }
     const result =
       request.op === "agents.list"
@@ -465,7 +491,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
+    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
       request.op,
     ) &&
     !model
@@ -531,7 +557,7 @@ async function execute(request: Envelope, explicit: boolean) {
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }
-  if ((["agents.list", "skills.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
+  if ((["agents.list", "skills.list", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
     await failure(request.id, "INVALID_STATE", "SDK is not open")
     return
   }
@@ -628,7 +654,7 @@ async function receive(line: string) {
   const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
   const explicit =
     request.op === "instance.open" || request.op === "session.retry" || request.op === "model.request" || request.op === "model.execute" || request.op === "model.prepare" || request.op === "model.http" ||
-    (["rpc.call", "agents.list", "skills.list"].includes(request.op) && Object.hasOwn(request, "instance"))
+    (["rpc.call", "agents.list", "skills.list", "integration.call"].includes(request.op) && Object.hasOwn(request, "instance"))
   if (controlOp) {
     const work = execute(request, false)
     controls.add(work)
