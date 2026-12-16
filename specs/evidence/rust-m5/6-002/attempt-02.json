@@ -1,0 +1,156 @@
+{
+  "story": "6-002",
+  "task": "M5.02.r01",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "По уточнению v1.1 сохранить асинхронный запуск, выдать и проверить временный типизированный 404. Запустить L01–L05 и регрессии.",
+  "result": "Принят вход по коду через Effect-плагин. L01–L05 пройдены, запрет проверен до authorize. На одной сборке прошли 2 проверки OAuth, 14 настроек, 5 клиента, 2 плагина и 4 TUI. Прошли 57 тестов Rust, 10 служебных сценариев ignored. Пройдены fmt, check, Clippy, release build, typecheck bridge, 35 задач bun run check и независимое ревью.",
+  "platform": "linux-arm64",
+  "product_revision": "9f109a71750104f857857d7d2674ae4ac4ba14a6",
+  "product_branch": "epic-six",
+  "binary_sha256": "4839989ff11a83a7bd2f1482cab52bb85c40a85895af1c7a577afb621949c5a7",
+  "cli_tree": "39bab5360157f18b706fadb2911dd5adb24eec90",
+  "bridge_tree": "46f7651156a5f73df08ae76ce56efccfb84cc27b",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "9ad9c92f36a53b1082317cbf2cb9f81d80e0b7791cf08219a72db0f44a50dcb3",
+      "clippy": "47ad86c941662077f448cc8c501089e21e405ed341a429e3ee489ac2936f36ba",
+      "build": "3a6178d0f89552c4d55050ca6a888bc73942b24663200433483c85b64b452541",
+      "cargo-tests": "0985dd92768c89076dc361cbbbcaa366b380c58e0f762354615f255b025a16a7"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "dfa9c4ada450100e3ce0bb5196716326aba4c1bdcd5d58be1cd5722fc80e33d6"
+  },
+  "public": [
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "17b6987fed4854b002bb0b43e9c8f47a51d22481e94b3e096deae813aeede324"
+    },
+    {
+      "suite": "config",
+      "passed": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8a412471786bdfd139492423931bc6372c33a370521adc0cdbe16a0b8bfccb26"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "30975776d426a05048e179d9c6f164612bfea5b70d76c1a426d4a8987eeb502c"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "07fa8f03b9ffeded5c74a18979bbca6be73069356148a8dc45231fbde9ef576d"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fb02d4626a6a3bceb898d201c4ae46a1092b807bca3b690f5e1e3f256b85d986"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Оригинальные клиент и плагин использованы в собственных регрессионных сценариях.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "contracts": [
+      "packages/protocol/src/groups/integration.ts",
+      "packages/protocol/src/errors.ts",
+      "packages/server/src/handlers/integration.ts",
+      "packages/core/src/integration.ts",
+      "packages/core/test/integration.test.ts"
+    ],
+    "observations": "specs/rust-m0r1-auth-v15-qualification.json",
+    "scope": "Auth-v1.5 O01/O05. Успешный синтетический исход и публичная граница. Типизированные ошибки и срок в 600000 мс взяты из контракта версии 2.3.2. Новый запуск Original не проводился.",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "evidence_sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+    "boundary": "К. connect, complete и settle задают последовательность и завершение области OAuth. Н. Auth-v1.5 O05 подтверждает ввод кода и появление учётной записи, O01 — общий успешный результат. Вызов финализатора наблюдался в составе кандидата Rust с сохранённой реализацией Effect. Это не отдельный замер Original 2.3.2."
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "c74e5ef850e661bdd66cf555b53eec1cb98f1154ca08f791cdc4a2586087e8c7"
+  },
+  "requirements": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05"
+  ],
+  "limits": "Один процесс, версия Effect SDK из существующего рабочего дерева. Перезапуск, вывод токена в запрос модели, refresh, logout и MCP в этот результат не входят.",
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "36d0a538928fbe4a9be242d393235a8182b433d55693eaa9cee838b80db87f2b",
+  "briefs": {
+    "rust-m5-login-implementation-v1.1.md": "d03c42ffa208161b4095df7c1360203e4a1d3986aa176406025e777eef6117c8",
+    "rust-m5-login-tester-v1.1.md": "f0d7b2297f802e4ae04a4e529930a12c08184d7a7dd7dcb9bccc4154d858462e"
+  },
+  "observed": {
+    "L01": "Появление метода при опросе по ID и в разрешённом списке. До авторизации подключений нет.",
+    "L02": "Вызван authorize. mode=code, срок 600000 мс, статус pending.",
+    "L03": "После callback ответ 204 без тела, статус complete, одно подключение credential. В ответах и выводе процесса нет тестовых значений access и refresh.",
+    "L04": "В журнале authorize, callback и attempt.closed по порядку. Конфигурация и плагин сохранены.",
+    "L05": "При deny список скрывает метод, прямое чтение доступно. На подключение получена ожидаемая ошибка integration_policy с HTTP 400. Вызовов плагина и подключений нет."
+  }
+}

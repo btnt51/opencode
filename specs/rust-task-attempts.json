@@ -26095,7 +26095,56 @@
           "product_revision": "57af3f12aba8ad8d044fd7664068e7fcce8753e8"
         }
       ]
+    },
+    "M5.02.r01": {
+      "budget_id": "M5.02.r01",
+      "aliases": [
+        "6-002"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Сверены ветки rust-foundation, epic-six и rust-continuation, их счётчики и акты. Ранее были квалифицированы M0.32.r03, Auth-v1.5 и M1, отдельных запусков 6-002 нет."
+        ],
+        "result": "Прежних циклов M5.02.r01 не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-16T12:13:57.544804+00:00",
+          "scope": "Проверить синтетический code-mode OAuth login через Effect plugin и integration.connect policy. L01–L05. Rust serve --tui-compat on, rust/cli/src и rust/bridge-host. unittest discover -s e2e/tests/login-hook. Проверки неизменённых потребителей, Cargo offline, типы bridge, bun run check и ревью.",
+          "ended_at": "2026-12-16T12:26:57.036589+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-002/attempt-01.json",
+              "sha256": "c7bd0ba008005906571964c7835c42511be1e97ee9430beb64660e589ce3ccd2"
+            }
+          ],
+          "reason": "Проверка L01 при холодном старте выявила несовпадение с IntegrationNotFoundError в Protocol 2.3.2. Ответ 404 был общим, тест допускал только немедленную регистрацию. Сверено до запуска HTTP-набора. fmt, check и Clippy прошли."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-16T12:26:57.783861+00:00",
+          "scope": "По уточнению v1.1 сохранить асинхронный запуск, выдать и проверить временный типизированный 404. Запустить L01–L05 и регрессии.",
+          "ended_at": "2026-12-16T12:44:04.687602+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-002/attempt-02.json",
+              "sha256": "4ad20e7a3b86217fa1bc969e4ccb8ffd8769a6deaab482c0dbc96e6634eb6777"
+            }
+          ],
+          "outcome": "Принят вход по коду через Effect-плагин. L01–L05 пройдены, запрет проверен до authorize. На одной сборке прошли 2 проверки OAuth, 14 настроек, 5 клиента, 2 плагина и 4 TUI. Прошли 57 тестов Rust, 10 служебных сценариев ignored. Пройдены fmt, check, Clippy, release build, typecheck bridge, 35 задач bun run check и независимое ревью.",
+          "product_revision": "9f109a71750104f857857d7d2674ae4ac4ba14a6"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-15T18:17:26.395311+00:00"
+  "updated_at": "2026-12-16T12:44:28.269522+00:00"
 }
