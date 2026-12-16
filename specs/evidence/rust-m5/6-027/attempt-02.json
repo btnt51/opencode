@@ -1,0 +1,330 @@
+{
+  "story": "6-027",
+  "task": "M5.08.r05",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Восемь профилей и два контроля для серверного Promise-плагина. Явный локальный источник и файл OPENCODE_CONFIG. Встроенный каталог в целом, GUI/TUI, приоритет нескольких одинаковых записей, перезагрузка, ошибки импорта и схемы самих расширений этим результатом не проверяются.",
+  "result": "O01–O05. Подтверждены восемь профилей 2.3.2 и два контроля выбора. Прошли 64 публичные проверки, 57 Rust, проверка типов bridge и 35 корневых задач. Итоговое ревью без замечаний.",
+  "platform": "linux-arm64",
+  "product_revision": "c6e0ac485ba16071d8b80c55ed96e57e796e1e7f",
+  "product_branch": "epic-six",
+  "binary_sha256": "9ebe85c864476f572f9fcc9a9af5de6d0dad724592eb2cfeac7e429b0c46a4c7",
+  "cli_tree": "94b813349c993fb09d631f05e11ba5f72236121e",
+  "bridge_tree": "8437768e83cf0698cfe1f77b25a461d383036b89",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "d0b42d9e455aacbd452bd71e58da06f4a131eead51115ed3de64c6aecdcce338",
+      "clippy": "3a5f5f2ac01e43352cd5e32b25ecefc7d30f3bb75d1a93405e97ccc24837cd2f",
+      "build": "b473ea79d995dde0372eb0e2138b38af4132d223965cb6a17412e557364d568d",
+      "cargo-tests": "d4d1fd62b3f2d38949d065aa55b547634c46f8c9225b7d937a298c9da91bf7f4"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "fb7949cd48c17b23c77bf912ee92926d9ffe01477553a7e2e71a40b3b1468173"
+  },
+  "public": [
+    {
+      "suite": "options",
+      "passed": [
+        "test_explicit_config_plugin_options_are_typed_and_scoped"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "058582a4978f0f189db80c1726cc36861ebb8da8bf095b4e3b3dfb7e83bb097c"
+    },
+    {
+      "suite": "package",
+      "passed": [
+        "test_agent_accepts_exact_plugin_target_and_closes",
+        "test_bridge_installs_and_activates_exact_registry_package"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f50f9434ba4f14e4e45265d0c573687c8f47950054d497d666bdd03adb7ef3de"
+    },
+    {
+      "suite": "local",
+      "passed": [
+        "test_agent_exports_directory",
+        "test_agent_fallback_directory",
+        "test_agent_j_direct_file",
+        "test_agent_j_directory",
+        "test_bridge_exports_directory",
+        "test_bridge_fallback_directory",
+        "test_bridge_j_direct_file",
+        "test_bridge_j_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a37e6bd3cbb06cd8d6b17d49ee45c8bf7b3370a7255d89f2967d702a371975c9"
+    },
+    {
+      "suite": "git",
+      "passed": [
+        "test_agent_accepts_full_commit_target_without_installing",
+        "test_agent_rejects_branch_target",
+        "test_agent_rejects_credentials_target",
+        "test_agent_rejects_query_target",
+        "test_agent_rejects_short_target",
+        "test_bridge_installs_full_commit_from_local_http_repository",
+        "test_bridge_rejects_all_invalid_targets"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d573c34ade2975542c7a29856cfa1fa471fb36b06adf4975eaaf1b8572d5c7f0"
+    },
+    {
+      "suite": "dependency",
+      "passed": [
+        "test_cold_bridge_installs_pinned_dependency_graph"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cb210810ecf92ecbbf47a7ee9bbfa301914485d60e6e6fe39d46662098eb2cba"
+    },
+    {
+      "suite": "config",
+      "passed": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f271506448fd17058c04a0e9203f167e5269980c5186b16299abf3ceabbf282d"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "53766af760cb8721751c40965e0622c7b4aa68fa360297a3c79596005f14342d"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "67046c1d0da63125145c52f0d835b8379146cef0c7949551b1e04171e3359830"
+    },
+    {
+      "suite": "token",
+      "passed": [
+        "test_oauth_credential_is_applied_only_to_matching_model_requests"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "27648bc536cc5ce6a932c84843c081194ce931f15aca3877de5af69bcb222268"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c77f7edd8e9288e01cda4ef0189e1533e329270131ff00a3cea759e92cecee32"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "15e120ff8d9cb4ded666d040e858e1fe0737dd1bb414de65c1e50079a611b18b"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fe9627ddcdcbb7bf0913c373f82d0f760873125ebd62f544ade66b91e48a38b8"
+    },
+    {
+      "suite": "goal",
+      "passed": [
+        "test_goal_command_and_rpc_follow_plugin_configuration"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9b56a537ac6a05c34d23f3cbdb0a4d35ffc1ba2194b8e80051c7312ba3271d16"
+    },
+    {
+      "suite": "storage",
+      "passed": [
+        "test_promise_and_effect_storage_share_by_plugin_id_only"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "90fb3815ded8bcb4d7e0eb3b6381df88ac53385f2e5cdac6b192f5e84f9a1f7b"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Для проверки параметров плагина отдельный контейнер с пустым временным каталогом /etc/opencode и продуктом на чтение. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "version": "2.3.2",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "new_original_runs": 8,
+    "source_sha256": {
+      "packages/schema/src/config/plugin.ts": "5f90fda6befd07d950ca87e658297aba485d07b263494d8275c034437db21bf3",
+      "packages/schema/src/config.ts": "0fbac2be970f5449eb01b3005ff921c5349b2137620bbb092cb77826e48f1c43",
+      "packages/core/src/config/normalize.ts": "1b21358ed6a2acd78ea672d8db8a0ceba65d9bc21942311a8dcc677010927a32",
+      "packages/core/src/config/plugin/source.ts": "d0babd1da99593f83d121f91efc8e177641e72ca154ab5eab0e8ef0c3c85059f",
+      "packages/core/src/plugin/module.ts": "b86b6f84b06ba89796618ee36db1bcb7364200107fa80e0f31296645804a1bb2",
+      "packages/core/src/config.ts": "617d0012b6a8defc71c29805c53f8b92354100fa6cf83eb26003f1b08bccc70d",
+      "packages/core/test/plugin.test.ts": "2379b3e68557ec1e45372d9aa24e8a208f2d74f0e21cca81dcf463cef2b211d7",
+      "packages/plugin/src/promise/plugin.ts": "18a324ac834489256535d5175ed22be9e059b386be0708c6070e02fa9db461ec",
+      "packages/plugin/src/options.ts": "b1cc8a8cc3099250724fde7c650d9c5612399faaf61cf41de17ab6a274680692",
+      "packages/schema/src/plugin.ts": "b453a0749f0213f141c29500e4033e2a0008e72d758ac97711310f053fd23d6a",
+      "packages/server/src/handlers/plugin.ts": "4fb773235862811b95f8329b96703861c6018635caa507767ca063c2ed5eb7ea",
+      "packages/server/src/handlers/config.ts": "618b441f7faaf35533f7634e999e5469eead2c65c9e70cc5fa38d888a9f67eaa"
+    },
+    "evidence_sha256": {
+      "reference.json.gz": "36f1059216661108238e92f6fcdab89beefd20029b373d49f71609366927dfd6",
+      "reference-scope.md": "35dc0a71bd48f4654bc16d9318d7dcfe9b6bfd10513146aa48e5fe3953af7459",
+      "inputs.json": "9e8236d38f2738b60ce3d287caec5bf6eab49ae08344fc4685bf70c54a785ede",
+      "public.json": "f3e974577d998a8cdafec75c68905b47c96558add43f39940aa61717a0b35e2a"
+    },
+    "fixture": {
+      "package.json": "7174768a48e264f36b4843ebf4821d69394b5ca3fe3fe2438d1d3ebaa762425f",
+      "server.js": "67d5956a2bcf29a081e2f75e1c9f4565f71db33f93396d5d885ad3607b03f18e"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "cb12e689d0aa2cf0e87beaa26f55abece68160a288a0deb9a0726e883ae2c306"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "1c9ca4be6ee9eba7b49a4a8a1d0fc83cabe3d25ccd1e9f9774fa1c5b0d829598",
+  "briefs": {
+    "rust-m5-plugin-options-implementation-v1.0.md": "c196245d82fff211e940ae1a3bd73ee1104e1b762d48855928647c07271f2f0b",
+    "rust-m5-plugin-options-tester-v1.0.md": "8ea335973b6b98aff8cecde2f1eb5a440cac10fe8fa7b706f8a223e878cf25f7"
+  },
+  "observed": {
+    "profiles": 10,
+    "public_cases": [
+      "omitted",
+      "empty",
+      "valid",
+      "null",
+      "array",
+      "boolean",
+      "number",
+      "string"
+    ],
+    "controls": [
+      "valid-no-cli-options",
+      "commands-only-default-options"
+    ],
+    "O01": "Отдельные профили serve и явные файлы OPENCODE_CONFIG. Готовность и чтение по HTTP уложились в установленные сроки. Сессии и запросы к моделям не создавались.",
+    "O02": "По пути явного файла получен ровно один документ. Содержимое совпало с эталоном во всех восьми случаях. Пропущенное поле отличается от пустого объекта. При ошибках сохранена команда preserved с шаблоном KEEP.",
+    "O03": "Для omitted и empty плагин J записал пустой объект. Для valid метка совпала со всем вложенным объектом, включая false, 0, null и массив. Совпали ID, признаки, состояние и путь активной регистрации. При пяти ошибках метки и регистрации не обнаружено.",
+    "O04": "В каждом из пяти случаев с ошибкой получены WARN, $.plugins.0, invalid и skipped malformed recognized value. Без разрешения CLI корректный документ не привёл к активации. Явный CLI и документ только с командой сохранили активацию с пустыми параметрами.",
+    "O05": "Файлы плагина и конфигурации не изменены. Получены ответы close и выход 0 в каждом профиле. У активных плагинов проверено удаление ранее обнаруженных каталогов bridge. После завершения всего теста процессов в изолированном окружении не осталось."
+  },
+  "requirements": "O01–O05",
+  "changes": [
+    "rust/bridge-host/main.ts",
+    "rust/bridge-host/sdk.ts",
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/main.rs",
+    "rust/cli/src/plugin_config.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_config.rs",
+    "rust/e2e/tests/plugin-options/test_plugin_options.py"
+  ],
+  "review_triage": [
+    "Независимое ревью O01–O05 по обоим заданиям и полному diff. Проверены ограничения CLI, передача параметров, фактическое состояние SDK, асинхронная регистрация, отсутствие доступа теста к реализации. Замечаний нет."
+  ]
+}
