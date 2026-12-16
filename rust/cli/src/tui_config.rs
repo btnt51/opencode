@@ -3,6 +3,8 @@ use std::path::{Path, PathBuf};
 
 #[path = "tui_config_catalog.rs"]
 mod catalog;
+#[path = "tui_variants.rs"]
+mod variants;
 
 pub(super) struct Config {
     pub(super) entries: Vec<Value>,
@@ -104,6 +106,14 @@ impl Config {
             return;
         }
         let (mut providers, mut bases) = catalog::load(&ids);
+        let catalog_packages: Map<String, Value> = providers
+            .iter()
+            .filter_map(|(id, provider)| {
+                provider
+                    .get("package")
+                    .map(|package| (id.clone(), package.clone()))
+            })
+            .collect();
         let mut definitions: Map<String, Value> = bases
             .iter()
             .map(|(id, models)| {
@@ -140,6 +150,14 @@ impl Config {
                             .get(canonical)
                             .cloned()
                             .unwrap_or_else(|| json!({"name":id}));
+                        if let Some(integration) = providers
+                            .get(id)
+                            .and_then(|provider| provider.get("integrationID"))
+                        {
+                            provider["integrationID"] = integration.clone();
+                        } else {
+                            provider.as_object_mut().unwrap().remove("integrationID");
+                        }
                         provider["id"] = json!(id);
                         provider["canonical"] = json!(canonical);
                         provider["activation"] = json!("enabled");
@@ -191,9 +209,9 @@ impl Config {
                         }
                     }
                 }
-                let provider = providers
-                    .entry(id.clone())
-                    .or_insert_with(|| json!({"id":id,"name":id,"activation":"enabled"}));
+                let provider = providers.entry(id.clone()).or_insert_with(
+                    || json!({"id":id,"name":id,"activation":"enabled","package":""}),
+                );
                 overlay(provider, item);
                 provider["activation"] = json!("enabled");
                 // Canonical aliases copy the normalized state at this point
@@ -212,6 +230,38 @@ impl Config {
                             .entry(id.clone())
                             .or_insert_with(|| json!({}));
                         overlay(model, item);
+                        for key in [
+                            "type",
+                            "family",
+                            "releaseDate",
+                            "capabilities",
+                            "variants",
+                            "cost",
+                            "disabled",
+                        ] {
+                            if let Some(value) = item.get(key) {
+                                if key == "capabilities" {
+                                    merge(&mut model[key], value);
+                                } else if key == "variants" {
+                                    if !model[key].is_array() {
+                                        model[key] = json!([]);
+                                    }
+                                    for variant in value.as_array().into_iter().flatten() {
+                                        let items = model[key].as_array_mut().unwrap();
+                                        let index = items
+                                            .iter()
+                                            .position(|item| item["id"] == variant["id"])
+                                            .unwrap_or_else(|| {
+                                                items.push(json!({"id":variant["id"]}));
+                                                items.len() - 1
+                                            });
+                                        overlay(&mut items[index], variant);
+                                    }
+                                } else {
+                                    model[key] = value.clone();
+                                }
+                            }
+                        }
                         if let Some(limit) = item.get("limit") {
                             merge(&mut model["limit"], limit);
                         }
@@ -260,6 +310,21 @@ impl Config {
                 if let Some(limit) = definition.get("limit") {
                     merge(&mut model["limit"], limit);
                 }
+                let base_package = base.and_then(|base| base.get("package")).or_else(|| {
+                    catalog_packages.get(provider["canonical"].as_str().unwrap_or(&provider_id))
+                });
+                model_metadata(&mut model, &definition, base, base_package);
+                if provider_id == "opencode"
+                    && provider["settings"]["apiKey"] == "public"
+                    && model["cost"].as_array().is_some_and(|costs| {
+                        costs
+                            .iter()
+                            .any(|cost| cost["input"].as_f64().unwrap_or(0.0) > 0.0)
+                    })
+                    && definition.get("disabled").is_none()
+                {
+                    model["enabled"] = json!(false);
+                }
                 if let Some(settings) = model.get_mut("settings").and_then(Value::as_object_mut) {
                     for key in [
                         "timeout",
@@ -271,13 +336,60 @@ impl Config {
                         settings.remove(key);
                     }
                 }
-                self.models.push(model);
+                if provider["activation"] == "enabled"
+                    && model["enabled"] == true
+                    && !(enabled("OPENCODE_DISABLE_FREE_MODELS")
+                        && matches!(provider_id.as_str(), "opencode" | "opencode-go")
+                        && !model["cost"].as_array().is_some_and(|costs| {
+                            costs
+                                .iter()
+                                .any(|cost| cost["input"].as_f64().unwrap_or(0.0) > 0.0)
+                        }))
+                {
+                    self.models.push(model);
+                }
             }
         }
         self.providers = providers
             .into_iter()
             .map(|(_, provider)| provider)
+            .filter(|provider| provider["activation"] == "enabled")
             .collect();
+        self.models.sort_by(|left, right| {
+            right["time"]["released"]
+                .as_i64()
+                .unwrap_or(0)
+                .cmp(&left["time"]["released"].as_i64().unwrap_or(0))
+        });
+        if self
+            .models
+            .iter()
+            .filter(|model| model["type"].as_str().unwrap_or("chat") == "chat")
+            .all(|model| {
+                model["providerID"] == "opencode"
+                    && !model["cost"].as_array().is_some_and(|costs| {
+                        costs
+                            .iter()
+                            .any(|cost| cost["input"].as_f64().unwrap_or(0.0) > 0.0)
+                    })
+            })
+        {
+            let mut preferred = Vec::new();
+            for id in [
+                "big-pickle",
+                "deepseek-v4.1-flash-free",
+                "glm-5.3-flash-free",
+                "muse-spark-1.3-contributor-free",
+            ] {
+                if let Some(index) = self.models.iter().position(|model| {
+                    model["id"] == id && model["type"].as_str().unwrap_or("chat") == "chat"
+                }) {
+                    preferred.push(self.models.remove(index));
+                }
+            }
+            preferred.append(&mut self.models);
+            self.models = preferred;
+        }
     }
 }
 
@@ -292,12 +404,12 @@ fn overlay(target: &mut Value, source: &Value) {
     {
         target["name"] = name.clone();
     }
-    for key in ["package", "modelID"] {
+    for key in ["package", "modelID", "canonical"] {
         if let Some(value) = source.get(key) {
             target[key] = value.clone();
         }
     }
-    for key in ["settings", "body"] {
+    for key in ["settings", "body", "compatibility"] {
         if let Some(value) = source.get(key) {
             merge(&mut target[key], value);
         }
@@ -316,6 +428,65 @@ fn overlay(target: &mut Value, source: &Value) {
                 result.remove(&previous);
             }
             result.insert(key.clone(), value.clone());
+        }
+    }
+}
+
+fn model_metadata(
+    model: &mut Value,
+    definition: &Value,
+    base: Option<&Value>,
+    base_package: Option<&Value>,
+) {
+    for key in ["type", "family"] {
+        if let Some(value) = definition.get(key) {
+            model[key] = value.clone();
+        }
+    }
+    if let Some(date) = definition["releaseDate"].as_str() {
+        model["time"] = json!({"released":catalog::released(date)});
+    }
+    if let Some(capabilities) = definition["capabilities"].as_object() {
+        for key in ["tools", "input", "output", "freeform", "temperature"] {
+            if let Some(value) = capabilities.get(key) {
+                model["capabilities"][key] = value.clone();
+            }
+        }
+    }
+    if let Some(disabled) = definition["disabled"].as_bool() {
+        model["enabled"] = json!(!disabled);
+    }
+    if let Some(costs) = definition.get("cost") {
+        let costs = costs
+            .as_array()
+            .cloned()
+            .unwrap_or_else(|| vec![costs.clone()]);
+        model["cost"] = json!(costs.iter().map(|cost| {
+            let mut item = json!({"input":cost["input"],"output":cost["output"],"cache":{"read":cost["cache"].get("read").cloned().unwrap_or(json!(0)),"write":cost["cache"].get("write").cloned().unwrap_or(json!(0))}});
+            if let Some(tier) = cost.get("tier") { item["tier"] = tier.clone(); }
+            item
+        }).collect::<Vec<_>>());
+    }
+    let reasoning = definition["capabilities"].get("reasoning");
+    let repackaged = base.is_some_and(|base| {
+        base_package.is_some_and(|package| Some(package) != model.get("package"))
+            && base["variants"]
+                .as_array()
+                .is_some_and(|variants| !variants.is_empty())
+    });
+    if reasoning.is_some() || definition.get("variants").is_none() && (base.is_none() || repackaged)
+    {
+        model["variants"] = json!(variants::resolve(model, reasoning));
+    }
+    if let Some(configured) = definition["variants"].as_array() {
+        for variant in configured {
+            let items = model["variants"].as_array_mut().unwrap();
+            let position = items.iter().position(|item| item["id"] == variant["id"]);
+            let index = position.unwrap_or_else(|| {
+                items.push(json!({"id":variant["id"]}));
+                items.len() - 1
+            });
+            overlay(&mut items[index], variant);
         }
     }
 }

@@ -291,7 +291,15 @@ class LocalOverlayTests(unittest.TestCase):
         self.assertEqual(alias["package"], expected_package)
         self.assertEqual(alias["enabled"], True)
         self.assertEqual(alias["status"], "active")
-        self.assertEqual(alias["variants"], [])
+        if expected_package == "@opencode/ai/providers/openai/responses":
+            expected_variants = [{"id": effort, "settings": {
+                "reasoningEffort": effort, "reasoningSummary": "auto",
+                "include": ["reasoning.encrypted_content"],
+            }} for effort in ("none", "minimal", "low", "medium", "high", "xhigh")]
+        else:
+            expected_variants = [{"id": effort, "settings": {"reasoningEffort": effort}}
+                                 for effort in ("low", "medium", "high")]
+        self.assertEqual(alias["variants"], expected_variants)
         self.assertEqual(alias["time"], {"released": 0})
         self.assertEqual(alias["cost"], [])
         self.assertEqual(alias["limit"], {"context": 4096, "output": 32000})

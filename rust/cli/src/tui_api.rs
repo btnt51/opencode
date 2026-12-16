@@ -1161,7 +1161,11 @@ async fn route_api(
             };
         }
     }
-    let location = api.location();
+    let location = if matches!(path, "/api/provider" | "/api/model") {
+        json!({"directory":api.directory})
+    } else {
+        api.location()
+    };
     if method == "GET" {
         let value = match path {
             "/api/info" => Some(
@@ -1195,9 +1199,32 @@ async fn route_api(
                 };
                 Some(json!({"location":location,"data":data}))
             }
-            "/api/model" => Some(
-                json!({"location":location,"data":if api.config.providers.is_empty() { vec![api.model_info()] } else { api.config.models.clone() }}),
-            ),
+            "/api/model" => {
+                let requested = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();
+                let mut types = Vec::new();
+                for (_, kind) in requested.query_pairs().filter(|(key, _)| key == "types") {
+                    if !types.contains(&kind.to_string()) {
+                        types.push(kind.into_owned());
+                    }
+                }
+                if types.is_empty() {
+                    types.push("chat".into());
+                }
+                let data = if api.config.providers.is_empty() {
+                    vec![api.model_info()]
+                } else {
+                    types
+                        .iter()
+                        .flat_map(|kind| {
+                            api.config.models.iter().filter(move |model| {
+                                model["type"].as_str().unwrap_or("chat") == kind
+                            })
+                        })
+                        .cloned()
+                        .collect()
+                };
+                Some(json!({"location":location,"data":data}))
+            }
             "/api/model/default" => Some(json!({"location":location,"data":api.model_info()})),
             "/api/agent" => Some(
                 json!({"location":location,"data":[{"id":"rust","name":"rust","description":"Experimental native text-only backend","mode":"primary","hidden":false,"model":api.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}]}),
