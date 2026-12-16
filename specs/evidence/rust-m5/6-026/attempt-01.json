@@ -1,0 +1,309 @@
+{
+  "story": "6-026",
+  "task": "M5.08.r04",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Холодная установка из контролируемого реестра на Linux ARM64. Состав и версии пакетов, физические файлы и статические импорты проверены через публичный bridge. Содержимое дополнительного индекса node_modules/.package-lock.json не сравнивается. Обновление, ошибки установки, необязательные, peer и нативные зависимости, рабочие области и прочие платформы не проверены.",
+  "result": "D01–D05 приняты. В чистом профиле совпали полный lock за исключением динамического /name, восемь файлов и их пути, две версии листовой зависимости, семь GET и результат импорта 47. Сохранены неизменные входы и удалён профиль. Пройдены 46 публичных проверок, Rust и проверки типов. Ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "bb7e5c76f0e8cae0219af713835191a3b4dca5d4",
+  "product_branch": "epic-six",
+  "binary_sha256": "4a8f237b13263378d11176178b1e309dd5555df2211acb52ed68f8d1010b6fe3",
+  "cli_tree": "042119edbc36a6067cc84934e448c04a71163a31",
+  "bridge_tree": "6018b259991a50502c93ff1fa0a53a253b91158e",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "471193a99e0bd4cfa68e8b3ea3be881860869f6c383ac7cf28ab54637ee58549",
+      "clippy": "358434368432a659e6ef83039260ed98d88fb244724920ecb3c8d56d7d54a318",
+      "build": "90cd17589695a9408e03339923d9c1a773abb66817ada44612b284f0c374fc90",
+      "cargo-tests": "6295c680ac3a7976b460203a44f26f512c2aec5e76a233f4c17dcdc1628de1bc"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "2fdae165e600137f11db4234de4551f49c826bff833ab6711830ab476d3129d4"
+  },
+  "public": [
+    {
+      "suite": "dependency",
+      "passed": [
+        "test_cold_bridge_installs_pinned_dependency_graph"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3b91e4dc42413c7e630cb62abadb595d2f723fe753b1d1c6080050be5ac139c6"
+    },
+    {
+      "suite": "package",
+      "passed": [
+        "test_agent_accepts_exact_plugin_target_and_closes",
+        "test_bridge_installs_and_activates_exact_registry_package"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c971243ed6a12acf66476bbf74bc63babf40db6a61914049d6220b4d2e7faea5"
+    },
+    {
+      "suite": "local",
+      "passed": [
+        "test_agent_exports_directory",
+        "test_agent_fallback_directory",
+        "test_agent_j_direct_file",
+        "test_agent_j_directory",
+        "test_bridge_exports_directory",
+        "test_bridge_fallback_directory",
+        "test_bridge_j_direct_file",
+        "test_bridge_j_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "28c723b1d7fafef08121f6ea5490b0952bb41d219e53c4cffbee5a6b89b85f1f"
+    },
+    {
+      "suite": "git",
+      "passed": [
+        "test_agent_accepts_full_commit_target_without_installing",
+        "test_agent_rejects_branch_target",
+        "test_agent_rejects_credentials_target",
+        "test_agent_rejects_query_target",
+        "test_agent_rejects_short_target",
+        "test_bridge_installs_full_commit_from_local_http_repository",
+        "test_bridge_rejects_all_invalid_targets"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0f565c314d729c0e308a1c1356de505ca6bb3e3a3b815b6108b2089aae8c13ec"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "74e5deba27af553dae38985a940bc65a5781a139a87815d8d3e58604fc736f1a"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4dd9ed76c27fe6986c60ab190fcc3fd9fcf19f503651db3625b5b93a5d6609c6"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "776026874040c501cf85b7b2eb1dd5c6a0cef23ba798450fa56bc19cdf32ea40"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3382f9c2db01d5071cc8ef1b4e61e53e498808db2ff9a88165c609f0404ffce0"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ebbd20c8a3fdd9fa3cd683eeae606749dc7c519cc81a41164186b5434e10d27e"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Для проверки зависимостей отдельный контейнер с пустым временным каталогом /etc/opencode и продуктом на чтение. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "version": "2.3.2",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "new_original_runs": 1,
+    "pinned_source": {
+      "packages/util/src/npm.ts": "85d304a7a58d05ab3505d78bae590452fbb4ae697390cd6e5cfe72bdffc0ba34",
+      "packages/util/src/npm-config.ts": "259a153d5bf3b0451894a027663bf75bab66259205f5fb2346a69059200d3ba4",
+      "packages/core/src/plugin/module.ts": "b86b6f84b06ba89796618ee36db1bcb7364200107fa80e0f31296645804a1bb2",
+      "packages/core/src/plugin/supervisor.ts": "160341c6f193e6fb0d1b709200485fab6a6b30fe4f1eae6037d21acc732b4745",
+      "packages/core/src/config/plugin/source.ts": "d0babd1da99593f83d121f91efc8e177641e72ca154ab5eab0e8ef0c3c85059f",
+      "packages/core/test/npm.test.ts": "6c2a6197be97120c373ccf235b18c0d8d7d45bb6e9f201348289dadabd8e23b8",
+      "packages/protocol/src/groups/plugin.ts": "8e810c744292ac8b1e62ce59578aca50e8add89afd73f623178c2c733ea18a43",
+      "packages/server/src/handlers/plugin.ts": "4fb773235862811b95f8329b96703861c6018635caa507767ca063c2ed5eb7ea"
+    },
+    "evidence_sha256": {
+      "prepare.py": "e4fb66fcf46fc741943a5a1e735924449d1f07f0c7964e293ed752a4c00ef02b",
+      "reference-scope.md": "078118984d509b562458b8e297d6ee4061e635569fbb6e5be9408ce9afbda0f1",
+      "installed-package.json": "631e730db519e930992b88a2811b892550f30d73a416102aa7bd3ed14ad3e425",
+      "lock-v3.json": "5677ee27154e2b72a7a36ef71762bb54572c3f7b77ba11da52a77a251cf69f83",
+      "public.json": "7b7d16f0f193bfe4fec9f65229d8da3c0f5174776a127ae60995dcf56382ae26",
+      "reference.json": "9e851277a81daf671f3cca6dbad61210009275563a30c27e8e78dd2f16c7de3a"
+    },
+    "registry_manifest_sha256": "3c04ed851333be269ff2e6fb3743fcfe0df81f2e38304a197eeb1731245a33bf",
+    "independent_rebuild": true,
+    "registry_inputs": 8,
+    "archives": 5,
+    "installed_files": 8,
+    "lock_entries": 5,
+    "expected_result": {
+      "id": "fixture.dependencies",
+      "helper": "1.1.0",
+      "direct": "1.0.0",
+      "nested": "2.0.0",
+      "result": 47
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "f20fca0c8ef5ae338906aca2a55463dfa504dc36e100992c9f04da5e8a36c7c7"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "a7630649de00b6cdcbfb7d5a6d1af879433a1d85dca03482b64dff90d115cded",
+  "briefs": {
+    "rust-m5-plugin-dependencies-implementation-v1.0.md": "872018209fe129fb25535c7a124b58a2fce8ec0ffd112b722dfb3b36ef2f7565",
+    "rust-m5-plugin-dependencies-tester-v1.0.md": "0f51dc8a633e093a069c56fadc4324c4582796dc0ccbf67e915ea483d2768374"
+  },
+  "observed": {
+    "mode": "promise",
+    "target": "fixture-dependency-plugin@1.0.0",
+    "cold": true,
+    "marker": {
+      "id": "fixture.dependencies",
+      "helper": "1.1.0",
+      "direct": "1.0.0",
+      "nested": "2.0.0",
+      "result": 47
+    },
+    "registry_get": [
+      "/fixture-dependency-helper",
+      "/fixture-dependency-helper/-/fixture-dependency-helper-1.1.0.tgz",
+      "/fixture-dependency-leaf",
+      "/fixture-dependency-leaf/-/fixture-dependency-leaf-1.0.0.tgz",
+      "/fixture-dependency-leaf/-/fixture-dependency-leaf-2.0.0.tgz",
+      "/fixture-dependency-plugin",
+      "/fixture-dependency-plugin/-/fixture-dependency-plugin-1.0.0.tgz"
+    ],
+    "auth_sent": false,
+    "root_package_equal": true,
+    "complete_lock_equal": true,
+    "lockfile_version": 3,
+    "normalized_only": [
+      "/name"
+    ],
+    "installed": {
+      "node_modules/fixture-dependency-helper/index.js": {
+        "sha256": "dd9494e630a20edbfbf49a12f9252313ff604e33ec09d3f7659c59577ce9be61",
+        "bytes": 156,
+        "symlink": false
+      },
+      "node_modules/fixture-dependency-helper/node_modules/fixture-dependency-leaf/index.js": {
+        "sha256": "fbcc24183f5c85306a735fa9a957df88e7533dcf67b826d7d92899da1d1ef4d6",
+        "bytes": 55,
+        "symlink": false
+      },
+      "node_modules/fixture-dependency-helper/node_modules/fixture-dependency-leaf/package.json": {
+        "sha256": "38d3278fa993278fcc4790567868f4dd66469dc847384989d1d90820321aa30c",
+        "bytes": 109,
+        "symlink": false
+      },
+      "node_modules/fixture-dependency-helper/package.json": {
+        "sha256": "cc1802b5210af319e96dad1d1f398f217055eff68568229401b6db5612e0741c",
+        "bytes": 175,
+        "symlink": false
+      },
+      "node_modules/fixture-dependency-leaf/index.js": {
+        "sha256": "471e3c3650db53fa4390b13792ad3bffefc7b5d092dafc00cc3c5ddd76d273b8",
+        "bytes": 54,
+        "symlink": false
+      },
+      "node_modules/fixture-dependency-leaf/package.json": {
+        "sha256": "2616c3d67eac050699f05a7dd1f1514ceca920efb8082853bb76a36c42389add",
+        "bytes": 109,
+        "symlink": false
+      },
+      "node_modules/fixture-dependency-plugin/package.json": {
+        "sha256": "79f0a2feb9fd7b4b64e477d48d0bd8b86ec3116d95f412a369d4868003daf0a2",
+        "bytes": 241,
+        "symlink": false
+      },
+      "node_modules/fixture-dependency-plugin/server.js": {
+        "sha256": "567e85785726c8bad3391e30c7a0e0d86526aa1767e5ab76af898b5d49c3f18d",
+        "bytes": 419,
+        "symlink": false
+      }
+    },
+    "symlinks": false,
+    "immutable_inputs": true,
+    "registry_get_unchanged_after_close": true,
+    "timeout_close_s": 5,
+    "profile_removed": true,
+    "child_processes_remaining": 0
+  },
+  "requirements": "D01–D05",
+  "changes": [
+    "rust/e2e/tests/plugin-dependencies/test_plugin_dependencies.py"
+  ],
+  "product_unchanged": true,
+  "review_triage": "Ревью подтвердило сравнение полного основного lock, восьми файлов модулей, активного импорта, семи GET без авторизации и очистки профилей до удаления временного каталога. Существенных замечаний нет."
+}
