@@ -1,6 +1,9 @@
 use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
 
+#[path = "tui_config_catalog.rs"]
+mod catalog;
+
 pub(super) struct Config {
     pub(super) entries: Vec<Value>,
     pub(super) providers: Vec<Value>,
@@ -73,8 +76,36 @@ impl Config {
     }
 
     fn fold(&mut self) {
-        let mut providers = Map::new();
-        let mut definitions = Map::new();
+        let ids: Vec<_> = self
+            .entries
+            .iter()
+            .filter_map(|entry| entry["info"]["providers"].as_object())
+            .flat_map(|providers| {
+                providers.iter().flat_map(|(id, item)| {
+                    std::iter::once(id.clone()).chain(item["canonical"].as_str().map(str::to_owned))
+                })
+            })
+            .collect();
+        if ids.is_empty() {
+            return;
+        }
+        let (mut providers, mut bases) = catalog::load(&ids);
+        let mut definitions: Map<String, Value> = bases
+            .iter()
+            .map(|(id, models)| {
+                (
+                    id.clone(),
+                    Value::Object(
+                        models
+                            .as_object()
+                            .unwrap()
+                            .keys()
+                            .map(|id| (id.clone(), json!({})))
+                            .collect(),
+                    ),
+                )
+            })
+            .collect();
         for entry in &self.entries {
             let Some(items) = entry["info"]["providers"].as_object() else {
                 continue;
@@ -101,10 +132,60 @@ impl Config {
                         providers.insert(id.clone(), provider);
                     }
                 }
+                let source_id = item["canonical"]
+                    .as_str()
+                    .or_else(|| {
+                        providers
+                            .get(id)
+                            .and_then(|provider| provider["canonical"].as_str())
+                    })
+                    .unwrap_or(id)
+                    .to_owned();
+                if let Some(models) = item["models"].as_object() {
+                    for (model_id, definition) in models {
+                        if bases
+                            .get(id)
+                            .and_then(|models| models.get(model_id))
+                            .is_some()
+                        {
+                            continue;
+                        }
+                        let base = bases
+                            .get(&source_id)
+                            .and_then(|models| {
+                                models
+                                    .get(definition["modelID"].as_str().unwrap_or(model_id))
+                                    .or_else(|| models.get(model_id))
+                            })
+                            .cloned();
+                        if let Some(mut base) = base {
+                            if item.get("package").is_some() {
+                                base.as_object_mut().unwrap().remove("package");
+                            }
+                            bases.entry(id.clone()).or_insert_with(|| json!({}))[model_id] = base;
+                        }
+                    }
+                }
+                if item["settings"].get("baseURL").is_some() {
+                    if let Some(models) = bases.get_mut(id).and_then(Value::as_object_mut) {
+                        for model in models.values_mut() {
+                            if let Some(settings) =
+                                model.get_mut("settings").and_then(Value::as_object_mut)
+                            {
+                                settings.remove("baseURL");
+                            }
+                        }
+                    }
+                }
                 let provider = providers
                     .entry(id.clone())
                     .or_insert_with(|| json!({"id":id,"name":id,"activation":"enabled"}));
                 overlay(provider, item);
+                provider["activation"] = json!("enabled");
+                // Canonical aliases copy the normalized state at this point
+                // in the document fold, including provider-specific routing.
+                let canonical = provider["canonical"].as_str().map(str::to_owned);
+                normalize(provider, id, canonical.as_deref(), None);
                 if let Some(models) = item["models"].as_object() {
                     let defined = definitions.entry(id.clone()).or_insert_with(|| json!({}));
                     for (id, item) in models {
@@ -124,25 +205,43 @@ impl Config {
                 }
             }
         }
-        for provider in providers.values_mut() {
-            normalize(provider);
-        }
         for (provider_id, models) in definitions {
             let provider = &providers[&provider_id];
             for (id, definition) in models.as_object().unwrap() {
+                let base = bases.get(&provider_id).and_then(|models| models.get(id));
                 let mut definition = definition.clone();
                 if definition.get("package").is_none() {
-                    if let Some(package) = provider.get("package") {
+                    if let Some(package) = base
+                        .and_then(|base| base.get("package"))
+                        .or_else(|| provider.get("package"))
+                    {
                         definition["package"] = package.clone();
                     }
                 }
                 // Translate the model's own legacy request before it overlays
                 // provider defaults, preserving model-level precedence.
-                normalize(&mut definition);
+                let model_id = definition["modelID"].as_str().unwrap_or(id).to_owned();
+                normalize(
+                    &mut definition,
+                    &provider_id,
+                    provider["canonical"].as_str(),
+                    Some(&model_id),
+                );
                 let mut model = json!({"id":id,"modelID":id,"providerID":provider_id,"name":id,"enabled":true,"status":"active","variants":[],"time":{"released":0},"cost":[],"limit":{"context":200000,"output":32000},"capabilities":{"tools":true,"input":["text","image"],"output":["text"]}});
+                if let Some(base) = base {
+                    merge(&mut model, base);
+                }
                 overlay(&mut model, provider);
                 // Provider display names describe the provider, not its models.
-                model["name"] = json!(id);
+                model["name"] = base
+                    .and_then(|base| base.get("name"))
+                    .cloned()
+                    .unwrap_or_else(|| json!(id));
+                if let Some(base) = base {
+                    overlay(&mut model, base);
+                }
+                model["id"] = json!(id);
+                model["providerID"] = json!(provider_id);
                 overlay(&mut model, &definition);
                 if let Some(limit) = definition.get("limit") {
                     merge(&mut model["limit"], limit);
@@ -209,37 +308,345 @@ fn overlay(target: &mut Value, source: &Value) {
 
 // Normalize only the effective catalog; document entries retain their original
 // package spelling and legacy request options for /api/config.
-fn normalize(target: &mut Value) {
-    let Some(package) = target["package"].as_str() else {
+fn normalize(
+    target: &mut Value,
+    provider_id: &str,
+    canonical: Option<&str>,
+    model_id: Option<&str>,
+) {
+    let Some(specifier) = target["package"].as_str() else {
         return;
     };
-    let package = package.strip_prefix("aisdk:").unwrap_or(package);
-    let package = package.replacen("@opencode-ai/ai/", "@opencode/ai/", 1);
-    let package = match package.as_str() {
-        "@ai-sdk/openai" => "@opencode/ai/providers/openai".to_owned(),
-        _ => package,
+    let Some(package) = resolve_package(specifier, provider_id, &target["settings"], model_id)
+    else {
+        return;
     };
+    let identity = package == "@opencode/ai/providers/openai-compatible"
+        && !BUILTIN_PACKAGES.contains(&specifier);
     target["package"] = json!(package);
-    if !package.starts_with("@opencode/ai/providers/") {
-        return;
-    }
-    let Some(settings) = target.get_mut("settings").and_then(Value::as_object_mut) else {
+    let Some(settings) = target.get("settings").and_then(Value::as_object).cloned() else {
         return;
     };
-    let headers = settings.remove("headers");
-    let body = settings.remove("extraBody");
-    let mut request = json!({});
-    if let Some(headers) = headers {
-        request["headers"] = headers;
+    let settings = Value::Object(settings);
+    let mut kept = settings.clone();
+    for key in [
+        "headers",
+        "extraBody",
+        "useCompletionUrls",
+        "appName",
+        "appUrl",
+        "api_keys",
+        "compatibility",
+    ] {
+        kept.as_object_mut().unwrap().remove(key);
     }
-    if let Some(body) = body {
-        request["body"] = body;
+    if identity {
+        kept["provider"] = json!(canonical.unwrap_or(provider_id));
+    }
+    let mut request = json!({});
+    if package == "@opencode/ai/providers/openrouter" {
+        for (setting, header) in [
+            ("appName", "X-OpenRouter-Title"),
+            ("appUrl", "HTTP-Referer"),
+        ] {
+            if let Some(value) = settings.get(setting).and_then(Value::as_str) {
+                request["headers"][header] = json!(value);
+            }
+        }
+        if let Some(keys) = settings["api_keys"]
+            .as_object()
+            .filter(|keys| !keys.is_empty())
+        {
+            request["headers"]["X-Provider-API-Keys"] = json!(serde_json::to_string(keys).unwrap());
+        }
+    }
+    // Settings headers override computed OpenRouter headers. Explicit request
+    // fields are overlaid last, after any Bedrock conversion.
+    let mut legacy = json!({});
+    if let Some(headers) = settings.get("headers") {
+        legacy["headers"] = headers.clone();
+    }
+    if let Some(body) = settings.get("extraBody") {
+        legacy["body"] = body.clone();
+    }
+    overlay(&mut request, &legacy);
+    if package.starts_with("@opencode/ai/providers/amazon-bedrock") {
+        bedrock_settings(&mut kept, &settings);
+        if package == "@opencode/ai/providers/amazon-bedrock" {
+            if let Some(model_id) = model_id {
+                bedrock_request(&mut request, &mut kept, &settings, model_id);
+            }
+        }
     }
     overlay(&mut request, target);
+    target["settings"] = kept;
     for key in ["headers", "body"] {
         if let Some(value) = request.get(key) {
             target[key] = value.clone();
         }
+    }
+}
+
+fn resolve_package(
+    specifier: &str,
+    provider_id: &str,
+    settings: &Value,
+    model_id: Option<&str>,
+) -> Option<String> {
+    let npm = specifier.strip_prefix("aisdk:").unwrap_or(specifier);
+    let npm = npm
+        .strip_prefix("@opencode-ai/ai/")
+        .map(|suffix| format!("@opencode/ai/{suffix}"))
+        .unwrap_or_else(|| npm.to_owned());
+    if specifier.starts_with("aisdk:") && npm.starts_with("@opencode/ai/") {
+        return None;
+    }
+    let protocol = match npm.as_str() {
+        "@ai-sdk/openai-compatible" => Some("chat"),
+        "@ai-sdk/anthropic" => Some("messages"),
+        "@ai-sdk/openai" => Some("responses"),
+        _ => None,
+    };
+    let host = match provider_id {
+        "alibaba"
+        | "alibaba-cn"
+        | "alibaba-coding-plan"
+        | "alibaba-coding-plan-cn"
+        | "alibaba-token-plan"
+        | "alibaba-token-plan-cn" => Some("alibaba"),
+        "kimi-for-coding" | "moonshotai" | "moonshotai-cn" => Some("moonshot"),
+        "meta" => Some("meta"),
+        "minimax" | "minimax-cn" | "minimax-coding-plan" | "minimax-cn-coding-plan" => {
+            Some("minimax")
+        }
+        "zai-coding-plan" | "zhipuai-coding-plan" => Some("zai-coding-plan"),
+        _ => None,
+    };
+    if let (Some(host), Some(protocol)) = (host, protocol) {
+        return Some(format!("@opencode/ai/providers/{host}/{protocol}"));
+    }
+    if provider_id == "cloudflare-ai-gateway"
+        && (protocol.is_some() || npm == "ai-gateway-provider")
+    {
+        return Some("@opencode/ai/providers/cloudflare-ai-gateway".into());
+    }
+    if npm == "@ai-sdk/openai-compatible" {
+        let host = match provider_id {
+            "baseten" => Some("baseten"),
+            "cohere" => Some("cohere/chat"),
+            "cloudflare-workers-ai" => Some("cloudflare-workers-ai"),
+            "deepseek" => Some("deepseek"),
+            "digitalocean" => Some("digitalocean"),
+            "fireworks-ai" => Some("fireworks"),
+            "google-vertex" => Some("google-vertex/chat"),
+            "zai" | "zhipuai" => Some("zai/chat"),
+            _ => None,
+        };
+        if let Some(host) = host {
+            return Some(format!("@opencode/ai/providers/{host}"));
+        }
+    }
+    if provider_id == "google-vertex" && npm == "@ai-sdk/mistral" {
+        return Some("@opencode/ai/providers/google-vertex/mistral".into());
+    }
+    if npm == "@ai-sdk/amazon-bedrock/mantle" && !specifier.starts_with("aisdk:") {
+        return None;
+    }
+    if matches!(
+        npm.as_str(),
+        "@ai-sdk/amazon-bedrock/mantle"
+            | "@opencode/ai/providers/amazon-bedrock/mantle"
+            | "@opencode/ai/providers/amazon-bedrock-mantle"
+    ) {
+        let suffix = model_id
+            .map(|id| {
+                if id.contains("anthropic.") {
+                    return "/messages";
+                }
+                if id.contains("gpt-oss") {
+                    return "/chat";
+                }
+                "/responses"
+            })
+            .unwrap_or("");
+        return Some(format!(
+            "@opencode/ai/providers/amazon-bedrock/mantle{suffix}"
+        ));
+    }
+    if matches!(
+        npm.as_str(),
+        "@ai-sdk/azure" | "@opencode/ai/providers/azure" | "@opencode/ai/providers/azure/responses"
+    ) && settings["useCompletionUrls"] == true
+    {
+        return Some("@opencode/ai/providers/azure/chat".into());
+    }
+    let mapped = match npm.as_str() {
+        "@ai-sdk/amazon-bedrock" => Some("amazon-bedrock"),
+        "@ai-sdk/alibaba" => Some("alibaba/chat"),
+        "@ai-sdk/anthropic" => Some("anthropic"),
+        "@ai-sdk/azure" => Some("azure/responses"),
+        "@ai-sdk/cerebras" => Some("cerebras"),
+        "@ai-sdk/cohere" => Some("cohere"),
+        "@ai-sdk/deepinfra" => Some("deepinfra"),
+        "@ai-sdk/google" => Some("google"),
+        "@ai-sdk/google-vertex" => Some("google-vertex"),
+        "@ai-sdk/google-vertex/anthropic" => Some("google-vertex/messages"),
+        "@ai-sdk/groq" => Some("groq"),
+        "@ai-sdk/mistral" => Some("mistral"),
+        "@ai-sdk/openai" => Some("openai"),
+        "@ai-sdk/openai-compatible" => Some("openai-compatible"),
+        "@ai-sdk/togetherai" => Some("togetherai"),
+        "@ai-sdk/xai" => Some("xai"),
+        "@ai-sdk/gateway" => Some("vercel-ai-gateway"),
+        "@openrouter/ai-sdk-provider" => Some("openrouter"),
+        "ai-gateway-provider" => Some("cloudflare-ai-gateway"),
+        "venice-ai-sdk-provider" => Some("venice"),
+        _ => None,
+    };
+    if let Some(mapped) = mapped {
+        return Some(format!("@opencode/ai/providers/{mapped}"));
+    }
+    // aisdk: explicitly requests SDK translation; native names behind it have
+    // no SDK mapping and must retain their original spelling and options.
+    if specifier.starts_with("aisdk:") {
+        return None;
+    }
+    if let Some(suffix) = npm.strip_prefix("@opencode/ai/providers/google-vertex-") {
+        if matches!(suffix, "chat" | "responses" | "interactions" | "mistral") {
+            return Some(format!("@opencode/ai/providers/google-vertex/{suffix}"));
+        }
+    }
+    BUILTIN_PACKAGES.contains(&npm.as_str()).then_some(npm)
+}
+
+fn bedrock_settings(kept: &mut Value, settings: &Value) {
+    let region = settings
+        .get("region")
+        .and_then(Value::as_str)
+        .or_else(|| settings["credentials"]["region"].as_str());
+    for key in [
+        "bearerToken",
+        "endpoint",
+        "credentials",
+        "credentialProvider",
+        "accessKeyId",
+        "secretAccessKey",
+        "sessionToken",
+    ] {
+        kept.as_object_mut().unwrap().remove(key);
+    }
+    if let Some(url) = settings
+        .get("baseURL")
+        .or_else(|| settings.get("endpoint"))
+        .and_then(Value::as_str)
+    {
+        kept["baseURL"] = json!(region
+            .map(|region| url.replace("${AWS_REGION}", region))
+            .unwrap_or_else(|| url.to_owned()));
+    }
+    if settings.get("apiKey").is_none() {
+        if let Some(token) = settings.get("bearerToken").and_then(Value::as_str) {
+            kept["apiKey"] = json!(token);
+        }
+    }
+    let credentials = settings
+        .get("credentials")
+        .filter(|credentials| {
+            credentials["accessKeyId"].is_string() && credentials["secretAccessKey"].is_string()
+        })
+        .unwrap_or(settings);
+    if credentials["accessKeyId"].is_string() && credentials["secretAccessKey"].is_string() {
+        let mut result = json!({"accessKeyId":credentials["accessKeyId"],"secretAccessKey":credentials["secretAccessKey"]});
+        if let Some(region) = region {
+            result["region"] = json!(region);
+        }
+        if let Some(token) = credentials.get("sessionToken").and_then(Value::as_str) {
+            result["sessionToken"] = json!(token);
+        }
+        kept["credentials"] = result;
+    }
+}
+
+fn bedrock_request(request: &mut Value, kept: &mut Value, settings: &Value, model_id: &str) {
+    for key in [
+        "additionalModelRequestFields",
+        "reasoningConfig",
+        "anthropicBeta",
+        "serviceTier",
+    ] {
+        kept.as_object_mut().unwrap().remove(key);
+    }
+    let mut fields = settings
+        .get("additionalModelRequestFields")
+        .filter(|fields| fields.is_object())
+        .cloned()
+        .unwrap_or_else(|| json!({}));
+    // The reference decodes these optional legacy fields leniently: an
+    // invalid field disappears without discarding the other additional fields.
+    for key in ["output_config", "reasoning"] {
+        if fields.get(key).is_some_and(|value| !value.is_object()) {
+            fields.as_object_mut().unwrap().remove(key);
+        }
+    }
+    if fields.get("anthropic_beta").is_some_and(|value| {
+        !value
+            .as_array()
+            .is_some_and(|items| items.iter().all(Value::is_string))
+    }) {
+        fields.as_object_mut().unwrap().remove("anthropic_beta");
+    }
+    if let Some(betas) = settings["anthropicBeta"]
+        .as_array()
+        .filter(|betas| !betas.is_empty())
+    {
+        let mut combined = fields["anthropic_beta"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+        combined.extend(betas.iter().cloned());
+        fields["anthropic_beta"] = json!(combined);
+    }
+    let reasoning = &settings["reasoningConfig"];
+    let anthropic = model_id.contains("anthropic");
+    let openai = model_id.contains("openai.");
+    if anthropic {
+        if reasoning["type"] == "enabled" && reasoning.get("budgetTokens").is_some() {
+            kept["thinking"] = json!({"type":"enabled","budgetTokens":reasoning["budgetTokens"]});
+        }
+        if reasoning["type"] == "adaptive" {
+            fields["thinking"] = json!({"type":"adaptive"});
+            if let Some(display) = reasoning.get("display") {
+                fields["thinking"]["display"] = display.clone();
+            }
+        }
+    }
+    if let Some(effort) = reasoning.get("maxReasoningEffort") {
+        if anthropic {
+            fields["output_config"]["effort"] = effort.clone();
+        } else if openai && model_id.contains("openai.gpt-oss") {
+            fields["reasoning_effort"] = effort.clone();
+        } else if openai {
+            fields["reasoning"]["effort"] = effort.clone();
+        } else {
+            let mut config = json!({"maxReasoningEffort":effort});
+            if let Some(kind) = reasoning.get("type").filter(|kind| *kind != "adaptive") {
+                config["type"] = kind.clone();
+            }
+            if let Some(budget) = reasoning.get("budgetTokens") {
+                config["budgetTokens"] = budget.clone();
+            }
+            fields["reasoningConfig"] = config;
+        }
+    }
+    let mut body = json!({});
+    if !fields.as_object().unwrap().is_empty() {
+        body["additionalModelRequestFields"] = fields;
+    }
+    if let Some(tier) = settings.get("serviceTier").and_then(Value::as_str) {
+        body["serviceTier"] = json!({"type":tier});
+    }
+    if !body.as_object().unwrap().is_empty() {
+        request["body"] = body;
     }
 }
 
@@ -319,3 +726,121 @@ fn parse_jsonc(content: &str) -> Option<Value> {
     }
     serde_json::from_slice(&bytes).ok()
 }
+
+// Native provider entrypoints shipped by the 2.3.2 reference.
+const BUILTIN_PACKAGES: &[&str] = &[
+    "@opencode/ai/providers/alibaba",
+    "@opencode/ai/providers/alibaba/chat",
+    "@opencode/ai/providers/alibaba/messages",
+    "@opencode/ai/providers/alibaba/responses",
+    "@opencode/ai/providers/alibaba/images",
+    "@opencode/ai/providers/alibaba/embeddings",
+    "@opencode/ai/providers/amazon-bedrock",
+    "@opencode/ai/providers/amazon-bedrock/mantle",
+    "@opencode/ai/providers/amazon-bedrock/mantle/chat",
+    "@opencode/ai/providers/amazon-bedrock/mantle/messages",
+    "@opencode/ai/providers/amazon-bedrock/mantle/responses",
+    "@opencode/ai/providers/anthropic",
+    "@opencode/ai/providers/anthropic-compatible",
+    "@opencode/ai/providers/azure",
+    "@opencode/ai/providers/azure/chat",
+    "@opencode/ai/providers/azure/responses",
+    "@opencode/ai/providers/azure/images",
+    "@opencode/ai/providers/azure/embeddings",
+    "@opencode/ai/providers/azure/messages",
+    "@opencode/ai/providers/baseten",
+    "@opencode/ai/providers/baseten/decisions",
+    "@opencode/ai/providers/byteplus/videos",
+    "@opencode/ai/providers/cerebras",
+    "@opencode/ai/providers/cloudflare-ai-gateway",
+    "@opencode/ai/providers/cloudflare-ai-gateway/decisions",
+    "@opencode/ai/providers/cloudflare-workers-ai",
+    "@opencode/ai/providers/cloudflare-workers-ai/decisions",
+    "@opencode/ai/providers/cloudflare-workers-ai/images",
+    "@opencode/ai/providers/cohere",
+    "@opencode/ai/providers/cohere/chat",
+    "@opencode/ai/providers/cohere/embeddings",
+    "@opencode/ai/providers/deepinfra",
+    "@opencode/ai/providers/deepinfra/embeddings",
+    "@opencode/ai/providers/deepseek",
+    "@opencode/ai/providers/digitalocean",
+    "@opencode/ai/providers/digitalocean/decisions",
+    "@opencode/ai/providers/digitalocean/embeddings",
+    "@opencode/ai/providers/digitalocean/images",
+    "@opencode/ai/providers/digitalocean/responses",
+    "@opencode/ai/providers/fireworks",
+    "@opencode/ai/providers/fireworks/embeddings",
+    "@opencode/ai/providers/google",
+    "@opencode/ai/providers/google/decisions",
+    "@opencode/ai/providers/google/interactions",
+    "@opencode/ai/providers/google/embeddings",
+    "@opencode/ai/providers/google/images",
+    "@opencode/ai/providers/google/videos",
+    "@opencode/ai/providers/google-vertex",
+    "@opencode/ai/providers/google-vertex/chat",
+    "@opencode/ai/providers/google-vertex/gemini",
+    "@opencode/ai/providers/google-vertex/interactions",
+    "@opencode/ai/providers/google-vertex/messages",
+    "@opencode/ai/providers/google-vertex/mistral",
+    "@opencode/ai/providers/google-vertex/responses",
+    "@opencode/ai/providers/google-vertex/embeddings",
+    "@opencode/ai/providers/google-vertex/images",
+    "@opencode/ai/providers/google-vertex-messages",
+    "@opencode/ai/providers/groq",
+    "@opencode/ai/providers/meta",
+    "@opencode/ai/providers/meta/chat",
+    "@opencode/ai/providers/meta/images",
+    "@opencode/ai/providers/meta/messages",
+    "@opencode/ai/providers/meta/responses",
+    "@opencode/ai/providers/minimax",
+    "@opencode/ai/providers/minimax/chat",
+    "@opencode/ai/providers/minimax/images",
+    "@opencode/ai/providers/minimax/messages",
+    "@opencode/ai/providers/minimax/responses",
+    "@opencode/ai/providers/minimax/videos",
+    "@opencode/ai/providers/mistral",
+    "@opencode/ai/providers/moonshot",
+    "@opencode/ai/providers/moonshot/chat",
+    "@opencode/ai/providers/moonshot/messages",
+    "@opencode/ai/providers/moonshot/responses",
+    "@opencode/ai/providers/openai",
+    "@opencode/ai/providers/openai/chat",
+    "@opencode/ai/providers/openai/responses",
+    "@opencode/ai/providers/openai/images",
+    "@opencode/ai/providers/openai/embeddings",
+    "@opencode/ai/providers/openai-compatible",
+    "@opencode/ai/providers/openai-compatible/responses",
+    "@opencode/ai/providers/openai-compatible/images",
+    "@opencode/ai/providers/openai-compatible/decisions",
+    "@opencode/ai/providers/openai-compatible/embeddings",
+    "@opencode/ai/providers/openai-compatible-responses",
+    "@opencode/ai/providers/opencode/decisions",
+    "@opencode/ai/providers/openrouter",
+    "@opencode/ai/providers/openrouter/decisions",
+    "@opencode/ai/providers/openrouter/embeddings",
+    "@opencode/ai/providers/openrouter/images",
+    "@opencode/ai/providers/openrouter/videos",
+    "@opencode/ai/providers/openrouter/responses",
+    "@opencode/ai/providers/togetherai",
+    "@opencode/ai/providers/typesafe-ai/decisions",
+    "@opencode/ai/providers/venice",
+    "@opencode/ai/providers/venice/responses",
+    "@opencode/ai/providers/volcengine/videos",
+    "@opencode/ai/providers/vercel-ai-gateway",
+    "@opencode/ai/providers/vercel-ai-gateway/chat",
+    "@opencode/ai/providers/vercel-ai-gateway/messages",
+    "@opencode/ai/providers/vercel-ai-gateway/responses",
+    "@opencode/ai/providers/vercel-ai-gateway/decisions",
+    "@opencode/ai/providers/vercel-ai-gateway/images",
+    "@opencode/ai/providers/vercel-ai-gateway/embeddings",
+    "@opencode/ai/providers/xai",
+    "@opencode/ai/providers/xai/images",
+    "@opencode/ai/providers/xai/videos",
+    "@opencode/ai/providers/zai",
+    "@opencode/ai/providers/zai/chat",
+    "@opencode/ai/providers/zai/images",
+    "@opencode/ai/providers/zai-coding-plan",
+    "@opencode/ai/providers/zai-coding-plan/chat",
+    "@opencode/ai/providers/zai-coding-plan/messages",
+    "@opencode/ai/providers/zai-coding-plan/responses",
+];
