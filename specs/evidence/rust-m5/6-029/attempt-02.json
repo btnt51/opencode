@@ -1,0 +1,1447 @@
+{
+  "story": "6-029",
+  "task": "M5.12.r03",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "R02/R05. Вынести загружаемые копии и ссылки на зависимости из временного окружения каждой фазы. До C сохранить исходные пути и после C повторно сверить все копии. Оба цикла выполнить заново и повторить аудит с неизменными сроками и источниками.",
+  "result": "R01–R05. Отдельные циклы Promise и Effect на одной БД каждый. После завершения процессов подтверждены чтение и устойчивость удаления. Оба цикла повторены под внешним аудитом. 14 публичных проверок и один повтор с аудитом, 57 Rust и 35 корневых задач прошли. Замечание R02/R05 исправлено.",
+  "platform": "linux-arm64",
+  "product_revision": "d881eb03f0656ede0dffd185aa2666caa00e7c52",
+  "product_branch": "epic-six",
+  "binary_sha256": "1ccf970f654304d1fa68837cad19e9e84567bebfbee97ce6b798170257ff06e8",
+  "cli_tree": "53b5bdef0d7734a20a5fcc1408fdf18a47f75101",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "a16685927daa0790a2b357e2b56df170e7bad259186d3c802d6d441422dfd0cf",
+      "clippy": "c233b69c85159f775af8791a1449ae968c0b20b465c62c47eeb99697f8b92e65",
+      "build": "11099aee1948932e788bb9966db8c84957e86de962100950405dd19b163f0ffe",
+      "cargo-tests": "1853602d9b576c2f03683bb75dd0b903cb910fce0e8893b09d3db6acb2c69c73"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "25607133e7538a4b8fdde79a1ac64172d80dde79d267477475771d8a9405b588"
+  },
+  "public": [
+    {
+      "suite": "restart",
+      "passed": [
+        "test_promise_then_effect_storage_survives_full_agent_restarts"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "39738b76f78780d56610816c82bd0a2fd69bec32d099c9163cc82b5fc4056000"
+    },
+    {
+      "suite": "restart-trace",
+      "passed": [
+        "test_promise_then_effect_storage_survives_full_agent_restarts"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f71bd0d10842ea6b3596dbbbcd58cf58b61e01c8ba3aaa9af18b685d7c8b59ec"
+    },
+    {
+      "suite": "storage",
+      "passed": [
+        "test_promise_and_effect_storage_share_by_plugin_id_only"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6e96b34af12251d756db2d2d7f95679709af5ed71f82668327d213a8d3194390"
+    },
+    {
+      "suite": "scan",
+      "passed": [
+        "test_agent_storage_scan_pagination_across_promise_and_effect"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1b9f18fa32f9022067b0f4f69e4d25c90b303dd48765ea0cbc641a0e99497b46"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "03080587e2c1ebb927b53f99e03721b37d4b8569eda48e46624e58e6158d7eb8"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4d4057b5b7f2eee7ee94e48216ec47fba061eb9b6026154f3fb8fb8e2f2ba585"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "bd8ac4ca12b57e210578742d1bb6a31fa44c6e4e4e5acad1bf1f09a0b4afce3d"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Для перезапуска отдельный контейнер с продуктом и зависимостями на чтение и каталогами испытаний на запись. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "matching_sources": {
+      "packages/plugin/src/storage.ts": "0987123d9f7e3aad363503223b6ef140db0a5a58b8fdd180d69c482917828495",
+      "packages/plugin/src/promise/storage.ts": "80e481c4a02400c66b74043db14b2d2e6970d1d87975391f9f1e3337dc8413cc",
+      "packages/plugin/src/effect/storage.ts": "83bc82af4ded3dff653489a6fa0e6bc83414fd5f9dd61b2cbc2d7c7eb6faafde",
+      "packages/plugin/src/promise/adapter.ts": "8f438ec2658da3ab5c9ea295ba2dd318c72909778c8615dd64b893bea4031ee9",
+      "packages/core/src/kv.ts": "40f41ca6c6d77cf42b64c1ec1e535a306b8355740f62a7b59d762068ad153e36",
+      "packages/core/src/kv/sql.ts": "c2f86325662f1070fb31e0c7b6058a8fc678978d806c86b1ef973befaba41627",
+      "packages/core/src/plugin/host.ts": "09e1543a66456b64d48f3be06f7860abc174c9931968fd1830c9750532458705",
+      "packages/core/test/kv.test.ts": "d9d0259f58f9fd9a991374230ce874ce285568eb79c51f3f04b0562a6502e6e4"
+    },
+    "reference_inputs": {
+      "specs/rust-m0-55-r05-instance-storage-qualification.json": "d74aee319da390c066c3296019dec8c599dc83ad0eb4b5318899f56e949c4470",
+      "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2.json": "2e752a09985ec46725400af71d0808f604fe4bb5a08da0e03071751a7ab356c9",
+      "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2-A.log.gz": "bd01a88cf5fdd3b988f5d8b86ad2c0138baef63c538706fbc0a675969eaa30bc",
+      "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2-B.log.gz": "09cae51ef49e7f203a3125539f27567086b1637078625c22377ba91587285a70",
+      "specs/evidence/rust-epic1-v232-reference/embedded-sdk/instance-storage-final2-C.log.gz": "41dd5feb46332d60063b0367a025d1633b35103eedcd68af1f043540800aa978",
+      "rust/e2e/tests/embedded-instance-v232/storage-restart.test.ts": "f453bf039fa4580342c329a63e645f1d9e8acf9447b59ad3cfec2fad713a0bc5",
+      "specs/evidence/rust-epic1-v232-reference/embedded-sdk/storage-rpc1.json": "905847bf65bb12300642ba8cfd437e387469077890e58421ce7aa99718b2806f",
+      "specs/evidence/rust-epic1-v232-reference/embedded-sdk/replay-storage.py": "9aaa008c1ab789ef6f6f3ed10d865ba71b001dd9a608ce9b157e80d9b662028e",
+      "specs/evidence/rust-m5/6-013/attempt-03.json": "ba7a401abda0d97fe6cc38b2923b3ca179c5d3623b0730ea39189f4a2a72eb93",
+      "specs/evidence/rust-m5/6-028/attempt-03.json": "a75b85aaa4dadaa95587febb16fa86ce607f82a863d26ea3491c75bbf5b5add8",
+      "specs/rust-m2a-public-contract.md": "68d1ab770784a4bb1951b1d62a27c081fd961977d13bd8a371784ff842f63fc0"
+    },
+    "observed": {
+      "profile": "One plugin ID and SQLite database across three sequential, independently reaped Bun processes and separate SDK hosts.",
+      "A": {
+        "initial": "missing",
+        "written": {
+          "value": "saved"
+        }
+      },
+      "B": {
+        "initial": {
+          "value": "saved"
+        },
+        "afterRemove": "missing"
+      },
+      "C": {
+        "initial": "missing"
+      },
+      "rootRemoved": true,
+      "sameDatabasePath": "/tmp/oc-instance-restart-kopf_2x3/persisted/database.sqlite",
+      "processes": [
+        822195,
+        822290,
+        822408
+      ]
+    },
+    "new_original_runs": 0,
+    "scope": "Н. M0.55.r05 на трёх новых процессах со встроенным SDK и одним ID и файлом SQLite показывает запись saved, чтение и удаление, затем отсутствие ключа. Только Promise. На Rust аналогичный сценарий проверен также через Effect по общему К. Исходная проверка не содержит наблюдения работы Effect после перезапуска."
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "59592653ec31cf35d078cb807f0a3ac82fd561f77c2eb17424264eb9e74759da",
+  "briefs": {
+    "rust-m5-storage-restart-implementation-v1.0.md": "c0bc14ff4e95d761c0d9f0fc0c56c62410e7681252ea57416cd3c99fb2216fc0",
+    "rust-m5-storage-restart-tester-v1.0.md": "e5557d6d7c1254aa286b7d3efb2e05954adad3a56d4402b2ed1033dac4bc1c7b"
+  },
+  "requirements": "R01–R05",
+  "changes": [
+    "rust/e2e/tests/plugin-storage-restart/effect_a.ts",
+    "rust/e2e/tests/plugin-storage-restart/effect_b.ts",
+    "rust/e2e/tests/plugin-storage-restart/effect_c.ts",
+    "rust/e2e/tests/plugin-storage-restart/promise_a.ts",
+    "rust/e2e/tests/plugin-storage-restart/promise_b.ts",
+    "rust/e2e/tests/plugin-storage-restart/promise_c.ts",
+    "rust/e2e/tests/plugin-storage-restart/test_plugin_storage_restart.py"
+  ],
+  "limits": "Штатные остановки Agent и Bun между запусками, новый профиль, один workspace и БД в каждом цикле. Аварийное восстановление и активный запрет доступа к БД этим сценарием не проверены.",
+  "observed": {
+    "R01": "Две независимые БД. Последовательность A → B → C отдельно для Promise и Effect. В каждом цикле один путь БД и workspace, для каждой фазы чистые HOME/XDG/TMPDIR.",
+    "R02": "Шесть закреплённых плагинов. У общего ID каждого цикла на A первоначально нет ключа fixture, после set прочитан объект {value: saved}. На B сразу прочитан тот же объект, после remove он отсутствует. На C отсутствует с первого чтения. Проверены оба void.",
+    "R03": "Шесть запросов к loopback /chat/completions, отдельные sessionID и itemID. В каждой фазе получены события готовности, ответы на создание, подачу и закрытие, execution.completed с одним шагом и одна полная строка отчёта.",
+    "R04": "Аудит внешних процессов показал шесть отдельных запусков каждой программы. Процессы Agent и Bun завершались до следующего запуска. Во всех трёх фазах одного цикла путь БД совпадал. Все чтения значений выполняли плагины через ctx.storage.",
+    "R05": "После закрытия проверены выход 0, завершение дочерних процессов и удаление каталогов bridge. Между фазами убраны только HOME, XDG и TMPDIR. Все три фактически загруженные копии плагинов и ссылки зависимостей доступны до конца соответствующего цикла, байты сверены повторно после C. В трассировке из 116 процессов и потоков продуктовую БД открывал только Rust."
+  },
+  "audit": {
+    "tool": "strace --seccomp-bpf -ff -ttt -q -yy -s 4096 -e trace=open,openat,openat2,creat,execve,execveat,clone,clone3,fork,vfork",
+    "identity": "Успешные exec, привязка детей и потоков к каждому Agent и Bun по дереву системных вызовов. Время в секундах Unix. Сопоставлены имена БД и журналов SQLite, одинаковые абсолютные пути в каждом цикле, отдельные пути разных циклов и три последовательных старта с раздельным выходом.",
+    "binary_sha256": "1ccf970f654304d1fa68837cad19e9e84567bebfbee97ce6b798170257ff06e8",
+    "host_attempts": 0,
+    "boots": [
+      {
+        "cycle": 1,
+        "phase": "A",
+        "agent": 21,
+        "bun": 23,
+        "db": "m5-storage-restart-promise-eff936094950479bb310d38b7ee06d3c.sqlite",
+        "started": 1797461411.681413,
+        "host_started": 1797461411.691671,
+        "host_end": 1797461421.360519,
+        "end": 1797461421.36842,
+        "agent_exit": 0,
+        "host_exit": 0,
+        "opens": [
+          {
+            "pid": 21,
+            "target": "db",
+            "success": true,
+            "call": "openat"
+          },
+          {
+            "pid": 21,
+            "target": "-journal",
+            "success": true,
+            "call": "openat"
+          }
+        ]
+      },
+      {
+        "cycle": 1,
+        "phase": "B",
+        "agent": 40,
+        "bun": 42,
+        "db": "m5-storage-restart-promise-eff936094950479bb310d38b7ee06d3c.sqlite",
+        "started": 1797461421.394356,
+        "host_started": 1797461421.405321,
+        "host_end": 1797461431.007817,
+        "end": 1797461431.019738,
+        "agent_exit": 0,
+        "host_exit": 0,
+        "opens": [
+          {
+            "pid": 40,
+            "target": "db",
+            "success": true,
+            "call": "openat"
+          },
+          {
+            "pid": 40,
+            "target": "-journal",
+            "success": true,
+            "call": "openat"
+          }
+        ]
+      },
+      {
+        "cycle": 1,
+        "phase": "C",
+        "agent": 59,
+        "bun": 61,
+        "db": "m5-storage-restart-promise-eff936094950479bb310d38b7ee06d3c.sqlite",
+        "started": 1797461431.04404,
+        "host_started": 1797461431.053155,
+        "host_end": 1797461441.033229,
+        "end": 1797461441.040653,
+        "agent_exit": 0,
+        "host_exit": 0,
+        "opens": [
+          {
+            "pid": 59,
+            "target": "db",
+            "success": true,
+            "call": "openat"
+          },
+          {
+            "pid": 59,
+            "target": "-journal",
+            "success": true,
+            "call": "openat"
+          }
+        ]
+      },
+      {
+        "cycle": 2,
+        "phase": "A",
+        "agent": 78,
+        "bun": 80,
+        "db": "m5-storage-restart-effect-5ee9bbee24f849468abe3097c5025e73.sqlite",
+        "started": 1797461441.079736,
+        "host_started": 1797461441.09483,
+        "host_end": 1797461453.188266,
+        "end": 1797461453.199307,
+        "agent_exit": 0,
+        "host_exit": 0,
+        "opens": [
+          {
+            "pid": 78,
+            "target": "db",
+            "success": true,
+            "call": "openat"
+          },
+          {
+            "pid": 78,
+            "target": "-journal",
+            "success": true,
+            "call": "openat"
+          }
+        ]
+      },
+      {
+        "cycle": 2,
+        "phase": "B",
+        "agent": 97,
+        "bun": 99,
+        "db": "m5-storage-restart-effect-5ee9bbee24f849468abe3097c5025e73.sqlite",
+        "started": 1797461453.231899,
+        "host_started": 1797461453.244942,
+        "host_end": 1797461465.462088,
+        "end": 1797461465.468048,
+        "agent_exit": 0,
+        "host_exit": 0,
+        "opens": [
+          {
+            "pid": 97,
+            "target": "db",
+            "success": true,
+            "call": "openat"
+          },
+          {
+            "pid": 97,
+            "target": "-journal",
+            "success": true,
+            "call": "openat"
+          }
+        ]
+      },
+      {
+        "cycle": 2,
+        "phase": "C",
+        "agent": 116,
+        "bun": 118,
+        "db": "m5-storage-restart-effect-5ee9bbee24f849468abe3097c5025e73.sqlite",
+        "started": 1797461465.517823,
+        "host_started": 1797461465.531605,
+        "host_end": 1797461477.662533,
+        "end": 1797461477.67274,
+        "agent_exit": 0,
+        "host_exit": 0,
+        "opens": [
+          {
+            "pid": 116,
+            "target": "db",
+            "success": true,
+            "call": "openat"
+          },
+          {
+            "pid": 116,
+            "target": "-journal",
+            "success": true,
+            "call": "openat"
+          }
+        ]
+      }
+    ],
+    "tasks_by_owner": {
+      "harness": 14,
+      "host": 84,
+      "rust": 18
+    },
+    "file_open_calls_by_owner": {
+      "host": 34028,
+      "rust": 66,
+      "harness": 410
+    },
+    "traces": [
+      {
+        "pid": 19,
+        "parent": null,
+        "owner": "harness",
+        "exec": "python3",
+        "end": "exited with 0",
+        "rows": 431,
+        "sha256": "a81d73e2de26a0a44021fe7730772af25046a0245b0c835fb14f758ae237a09f"
+      },
+      {
+        "pid": 20,
+        "parent": 19,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 7,
+        "sha256": "cfe440c99ed1ffa7711ed95bf519b2c7a75b547c1a8b52ad4379c4c313c0fff1"
+      },
+      {
+        "pid": 21,
+        "parent": 19,
+        "owner": "rust",
+        "exec": "opencode-rust",
+        "end": "exited with 0",
+        "rows": 17,
+        "sha256": "4c756c1b9ca5fdcbc4e0c9e031896110a04ed63d8d472c65fa5781e833541961"
+      },
+      {
+        "pid": 22,
+        "parent": 19,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "6f37aa57d6ff3fc9cb3a7571f09ca33c8fa4946c9d94d5328ad279ff1896e2b6"
+      },
+      {
+        "pid": 23,
+        "parent": 21,
+        "owner": "host",
+        "exec": "bun",
+        "end": "exited with 0",
+        "rows": 2450,
+        "sha256": "0cb858a614d4b621113cf7f942a038c9f136e41c60c52d9328b39ac620deac06"
+      },
+      {
+        "pid": 24,
+        "parent": 21,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "f40bd2f566e6bf2d8bdf5559c95b48640033c4be6605acbcd2cd0a03ea2e8d16"
+      },
+      {
+        "pid": 25,
+        "parent": 21,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "4832cc9c79cd0c0fcbde5c660a801e9d28e2669a20d04214158f5bc155f540de"
+      },
+      {
+        "pid": 26,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 769,
+        "sha256": "0380368b7f3e6bf934bd5f470221f510ecf68496b77c2707425ed3f1b381aeba"
+      },
+      {
+        "pid": 27,
+        "parent": 26,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "f6f2d7038ad20178e4e71c60d0f0d9bff122beca1c49d22ec675e38e41beaed8"
+      },
+      {
+        "pid": 28,
+        "parent": 26,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 816,
+        "sha256": "45d5ec2016c1939da338ef4b46ef55a086e7d09ef1457d952ce3a190971e0321"
+      },
+      {
+        "pid": 29,
+        "parent": 28,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 803,
+        "sha256": "2c606f55a23191330c3db490738d25b57c9b77a9d00924c5463371a67dfee45d"
+      },
+      {
+        "pid": 30,
+        "parent": 29,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 822,
+        "sha256": "275a0acbcf3ac3f5e8e20b93dfe2914f92b69a461d5d483da2cd6f6779bc2b47"
+      },
+      {
+        "pid": 31,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "611c90d54d8a56daa93c723b363e2e4cc111cc754bff5a06fea3d2eca7e176da"
+      },
+      {
+        "pid": 32,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "ccb1086d35765f237a310fcb65811f29560c5fc14a01252087a96a5c661756f4"
+      },
+      {
+        "pid": 33,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "c7ecee38c9f3b2ba39b2031ab3aeb50704cebc44247ddb0f3fa19665b44dec27"
+      },
+      {
+        "pid": 34,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "f84e6db805d1f0f001ae0cbaa0cb6fac2745b3bd0bbff45fcc60f30d93526571"
+      },
+      {
+        "pid": 35,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "0dcdd8a379395a5818a81703afe77b1e0b5ba9172857c7e8e8aeaf99cf3bd427"
+      },
+      {
+        "pid": 36,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "0e32a4765dfaef6615328dab7fa6edcb0b6c699c28888321c4635ed920563dea"
+      },
+      {
+        "pid": 37,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "bf328c4b215f0edf5f889bc9b02027e8a57307951c2a9f3115883ef7e959e4c0"
+      },
+      {
+        "pid": 38,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "3b4024c05ea19530ac863d54dcc6dcac7774889beebbae0c7b6d393cf774bfb2"
+      },
+      {
+        "pid": 39,
+        "parent": 20,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "7ea5a5e5bc5a184e996859f2e0c82e5c7e5da7c4ce394afbdec72d9f03587b40"
+      },
+      {
+        "pid": 40,
+        "parent": 19,
+        "owner": "rust",
+        "exec": "opencode-rust",
+        "end": "exited with 0",
+        "rows": 17,
+        "sha256": "694db935aea7222eaaa18dfd78daa5d2f2da08b8c44a06bfbf21a30b42fd9ac9"
+      },
+      {
+        "pid": 41,
+        "parent": 19,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "ee33573cbb4ebdd8c26afe0257899e701e121f4a5a4ee7f32fd4dd133459e8e0"
+      },
+      {
+        "pid": 42,
+        "parent": 40,
+        "owner": "host",
+        "exec": "bun",
+        "end": "exited with 0",
+        "rows": 2449,
+        "sha256": "2ccd3e721da8c7a8a14a0cee9caf548e88b03bbd47c1654d8379ae97c3993cf2"
+      },
+      {
+        "pid": 43,
+        "parent": 40,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "8d7dbc0caac9b55f62c1d4b863cd4630785707b9bb16801d59d0c475251e99c7"
+      },
+      {
+        "pid": 44,
+        "parent": 40,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "dee419e8dfa2a7b2d13f7df199ba69f521c80ba70f7231bfa9b7d616b9214184"
+      },
+      {
+        "pid": 45,
+        "parent": 42,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 805,
+        "sha256": "26528feae2dd91f726a7fdc2545856dd4060100987eba9faca7af3457aad8f9c"
+      },
+      {
+        "pid": 46,
+        "parent": 45,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "c1911ac1cb514cd098720e68c93471805e8e129dd7203f3d6f84f26a1acb07e3"
+      },
+      {
+        "pid": 47,
+        "parent": 45,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 807,
+        "sha256": "ce537140330b311ca640f236f65954dcfbea040486f349a74b68e71e150b5cfc"
+      },
+      {
+        "pid": 48,
+        "parent": 47,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 742,
+        "sha256": "6f7b799ace8f11dfd4f05200bca89c9c40e23af4eedad5334c40d9a6cc9a1752"
+      },
+      {
+        "pid": 49,
+        "parent": 42,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "d76fc1d02d73e263896cd3ceb8780c363966dc216276849f3bbfec3f72ac8a8d"
+      },
+      {
+        "pid": 50,
+        "parent": 47,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 856,
+        "sha256": "4cf31d4931419fa673985eeb5a2bf9e6aebb3b81990eeabacaca535f606312cd"
+      },
+      {
+        "pid": 51,
+        "parent": 42,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "c6208f36a9507f5a5bee10aaaaa9f667e603d8c29c65f8ac0368dd7cf64092cb"
+      },
+      {
+        "pid": 52,
+        "parent": 42,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29ccaa49d6fd4f40480798f8ca1298935a46fc86812e49c5b447fa1fcd279d14"
+      },
+      {
+        "pid": 53,
+        "parent": 42,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "505a5ffbba649b9dd7a0c809f1782940f9a1c89b15a13b8165c871c71d3a81ac"
+      },
+      {
+        "pid": 54,
+        "parent": 42,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "1e55adfe782d3373a1d4201929a868032afd5313fc916eda2ea83078233d7fb8"
+      },
+      {
+        "pid": 55,
+        "parent": 42,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "63e61253fcd970ba4be02c36f163d4e15c3e7d76c48d53bee96869136efefa9d"
+      },
+      {
+        "pid": 56,
+        "parent": 42,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "b85f73566d0649fef9783c4533571595290ba240b12281cae2a8c2b1898e5f89"
+      },
+      {
+        "pid": 57,
+        "parent": 42,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "5f38e33a4c52d19df5c1ef911155c0f042bf450d3258623874d8d333a9874888"
+      },
+      {
+        "pid": 58,
+        "parent": 20,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "944b93e97844b741d8a769a42e5396baefeee15e70fdaa9d491cd70d23fadb02"
+      },
+      {
+        "pid": 59,
+        "parent": 19,
+        "owner": "rust",
+        "exec": "opencode-rust",
+        "end": "exited with 0",
+        "rows": 16,
+        "sha256": "3c3c01a9a44a92e2a60428b72133eb0e87d89d6ebe7a33cda32487f617e9a54c"
+      },
+      {
+        "pid": 60,
+        "parent": 19,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "755b6b312e28d36138cce274a1c5c177dc6ea4ca763db82989edb20caedc103a"
+      },
+      {
+        "pid": 61,
+        "parent": 59,
+        "owner": "host",
+        "exec": "bun",
+        "end": "exited with 0",
+        "rows": 2449,
+        "sha256": "30719c07af60e2a9679962d5952ed819a3de41c992aed1791a74aa17082af964"
+      },
+      {
+        "pid": 62,
+        "parent": 59,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 2,
+        "sha256": "07dd54858e318e8e8a2749981cb7da7f3c1f126f16a85572f50525a500bf8a5a"
+      },
+      {
+        "pid": 63,
+        "parent": 59,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "8c0a189cf385c1d2c18fbc278a1dd526bb8bde4b411da695b34008ce11490bc4"
+      },
+      {
+        "pid": 64,
+        "parent": 61,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 720,
+        "sha256": "ab6a514080db92282cec31ad672bd8997a5f13c0c503954f969783e429cce226"
+      },
+      {
+        "pid": 65,
+        "parent": 64,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "daec321e5e5b99fd1e82f2edd5de37517b758c28ab9e54a5d658cc8de2d35710"
+      },
+      {
+        "pid": 66,
+        "parent": 64,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 827,
+        "sha256": "7a5eb2290863f70d57cebe54fbcf01476238d07b6c1658a0e40971e854dc0e91"
+      },
+      {
+        "pid": 67,
+        "parent": 66,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 764,
+        "sha256": "5c6fb888a0dea017984086a462b3bedb6dae54f4131759fc3319929a154ecc82"
+      },
+      {
+        "pid": 68,
+        "parent": 61,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "eb44dcae8497eee85f3ab8189f2cee6d3521a7eb8b74378cad14ba3f27f515c5"
+      },
+      {
+        "pid": 69,
+        "parent": 66,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 899,
+        "sha256": "d6f4ed1282a954a9c9e086888a38dd2f18078b5f07a9d9a6633c898429636658"
+      },
+      {
+        "pid": 70,
+        "parent": 61,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "59cb9f6d2e6104db3c109cc973646378baea114c17b86e845f43fb22b0fda887"
+      },
+      {
+        "pid": 71,
+        "parent": 61,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "65e07fd70871ff8d7719826d60c348aad362d7f49f51d82f67a04981f11e1122"
+      },
+      {
+        "pid": 72,
+        "parent": 61,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "7eb88f08eabdf8427d8632bd6676ad1c24a6eac79ac0da29dcbad924eb7946ea"
+      },
+      {
+        "pid": 73,
+        "parent": 61,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "beafcdfa4fbb713659eb45146113d350fecb3356169cf2f46a723c2ac344af3f"
+      },
+      {
+        "pid": 74,
+        "parent": 61,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "68dcd3bf258f3ccccb1ce7a59eda7a46111cd1a347dd430e92cfb3d8b9ae4c61"
+      },
+      {
+        "pid": 75,
+        "parent": 61,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "64819fe1929acd485e7ec6145e070a9207c8c6b39bf553933eed61b803d0bd7e"
+      },
+      {
+        "pid": 76,
+        "parent": 61,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "a36c5e71f6e8fa2eb06fee4a0877e3c393720f38cf25aed76db3ed9999fad0b6"
+      },
+      {
+        "pid": 77,
+        "parent": 20,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "3edd1c647194682fe6bde185e5104c4486d678673964dc8733407abae126f0e9"
+      },
+      {
+        "pid": 78,
+        "parent": 19,
+        "owner": "rust",
+        "exec": "opencode-rust",
+        "end": "exited with 0",
+        "rows": 17,
+        "sha256": "66de2add50dbed77cef6d5ca9d517546b9c1dc884770197a45a447a5b9715982"
+      },
+      {
+        "pid": 79,
+        "parent": 19,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "ee11a868c9554d8a4cd99f40d3dc2fc8bd1daf16253819d163f555cb6d82118d"
+      },
+      {
+        "pid": 80,
+        "parent": 78,
+        "owner": "host",
+        "exec": "bun",
+        "end": "exited with 0",
+        "rows": 2478,
+        "sha256": "ead236899eef7842fbfbcf1e3a5877df9ec218f3b173bfdbc0d9b741921a1dfc"
+      },
+      {
+        "pid": 81,
+        "parent": 78,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "8141e297baeed77e4e656e024593f16a243eb9b63bbd3c6236bbc0bb6fd694e9"
+      },
+      {
+        "pid": 82,
+        "parent": 78,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "c8e0d55aef756190c41cd87042e17923dcd01418f06cf1b906bfb0e2a6ec5624"
+      },
+      {
+        "pid": 83,
+        "parent": 80,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 786,
+        "sha256": "6b6149b9e451c2ffa2109806fbe2e2f757c6bd645de6a5470108b56afe62eb2d"
+      },
+      {
+        "pid": 84,
+        "parent": 83,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "54487026452ace03fe77c6f34e12f5294ddd2d4e81da2a82b8574e0db169e71e"
+      },
+      {
+        "pid": 85,
+        "parent": 83,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 766,
+        "sha256": "94647f2e0a1b57ef420ea8e70e48cc3a53d0b51f68816deb0c534142f1ceab85"
+      },
+      {
+        "pid": 86,
+        "parent": 85,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 848,
+        "sha256": "e0cde258b9a465ca00e073fa509c63c3d2db7108beee3a978e7ef7be5971c5d0"
+      },
+      {
+        "pid": 87,
+        "parent": 80,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "236a4349c4f7731cd91aa971649ab4100e846b27de4f166113adbb497ca2bf2b"
+      },
+      {
+        "pid": 88,
+        "parent": 86,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 843,
+        "sha256": "8396dd2ca0d3cee406fb3c92f45c4b41354c32e52122526f74e419027d1a962f"
+      },
+      {
+        "pid": 89,
+        "parent": 80,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "5b7190882035efc11be05e0c480da3cd610aa5963bd62c4bc46fba02083e83e0"
+      },
+      {
+        "pid": 90,
+        "parent": 80,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "8bba4e5a581fa0584d115904d16f4bdb55907f27a51dc0135b67e80892eca81c"
+      },
+      {
+        "pid": 91,
+        "parent": 80,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "f71a1c45723cd6e78efdda2a0bcda7621b6fc9af0b07352d3a47d68a5487cfd9"
+      },
+      {
+        "pid": 92,
+        "parent": 80,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "da7e09ec5b1d74092b8b60b8a13f725aa9948aaaa7384e00ac27b77eb15482d3"
+      },
+      {
+        "pid": 93,
+        "parent": 80,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "96ead809492238235a5baf1173b2f516f57b86088663b7a16d3d1288569f414c"
+      },
+      {
+        "pid": 94,
+        "parent": 80,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "1adb2bed45f55902654153a4d1302a23954f41eb18c7af530f6c97e7d5afef21"
+      },
+      {
+        "pid": 95,
+        "parent": 80,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "dcf7df8f6c21dd726863fe4bd7a636052d4765b72c6e2757b70daa9d7254033b"
+      },
+      {
+        "pid": 96,
+        "parent": 20,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "ddacede2143ebb884e52c0eefca38e944d989e46cecc6ed1e0530e336b7b0ec8"
+      },
+      {
+        "pid": 97,
+        "parent": 19,
+        "owner": "rust",
+        "exec": "opencode-rust",
+        "end": "exited with 0",
+        "rows": 17,
+        "sha256": "9609ef50fba538a1eb8083e4bf91df480e20cfb9fb00ea3bc4765ecfa81d1aeb"
+      },
+      {
+        "pid": 98,
+        "parent": 19,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "b311e62645a80cfaf0b6a45948855edf51092ab83d25106710461b4e25f13b69"
+      },
+      {
+        "pid": 99,
+        "parent": 97,
+        "owner": "host",
+        "exec": "bun",
+        "end": "exited with 0",
+        "rows": 2479,
+        "sha256": "f1e9f05a94e46ff834618b8c22460898d4582d537b178e039213a10545d86eae"
+      },
+      {
+        "pid": 100,
+        "parent": 97,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "a58145b240faf73aebeb1dc3d7b0e91cb63abe00f86836a0fe21f0ef3842e7e1"
+      },
+      {
+        "pid": 101,
+        "parent": 97,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "4700e69963c087ed72f8783a826abc616e4edbc11bd1930a8a8f2f54ab79437b"
+      },
+      {
+        "pid": 102,
+        "parent": 99,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 735,
+        "sha256": "5958871962a7dc055e4213e370e0309f37d74a3a59d9e06b733c21c0b3610370"
+      },
+      {
+        "pid": 103,
+        "parent": 102,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "7a71ec3be9d39d4680be8c492e2672d9ab50051e6c6b99fdfaf151c2b3ac5754"
+      },
+      {
+        "pid": 104,
+        "parent": 102,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 773,
+        "sha256": "2c5edca7e671785f2bde3ac82cfaf7c23d6116d7b37114bbdb22eff8aa5d4f69"
+      },
+      {
+        "pid": 105,
+        "parent": 104,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 830,
+        "sha256": "693152f736dc7133b811fefe0ad4f3caf146e5e5b3b478945b9090d26b686b1b"
+      },
+      {
+        "pid": 106,
+        "parent": 105,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 905,
+        "sha256": "284f4eb781a6c32ede42d7ef5be9fc60398fd529a0dd1a632c7cbedbf2228216"
+      },
+      {
+        "pid": 107,
+        "parent": 99,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "91c2aa5fa7456b7a1d872b906b38293edc74821c46b5a16e9bc2283758103321"
+      },
+      {
+        "pid": 108,
+        "parent": 99,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "b8545756d54c661ebde92c36a5ec5cf4cb1c21eb7c5a6c7895df30cfc495207b"
+      },
+      {
+        "pid": 109,
+        "parent": 99,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "66c6d676ca6e70b2bda6df00b9dbe5690ef680c9f47bf76a96ecd2c4ae41d4bb"
+      },
+      {
+        "pid": 110,
+        "parent": 99,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "a7a25a10e174a7e9c059c540f7f0f19f385b8c3d9af7382cb6f735827c07d093"
+      },
+      {
+        "pid": 111,
+        "parent": 99,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "bc849a8ee1fe91f573a5f3f319dea3201409d772a5f4c81ed693c060cb643a58"
+      },
+      {
+        "pid": 112,
+        "parent": 99,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "f74fc240e2c821f47cb6a16525d4b86a0355be7fc5f05cdfb7737e80e4e289e5"
+      },
+      {
+        "pid": 113,
+        "parent": 99,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "02eb8ef38eb189f843f08f8caedb468641e5c26b0fbb0b0cb9da88fce720f126"
+      },
+      {
+        "pid": 114,
+        "parent": 99,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "72ade01ad7d4230ea90e3a3c47df2b7acb0f587cee885ce084d8ea3c2984d7fa"
+      },
+      {
+        "pid": 115,
+        "parent": 20,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "48a727bb8d9fe7e5afdd36e4c155b59679c7863293e080f76307f771deb5ea22"
+      },
+      {
+        "pid": 116,
+        "parent": 19,
+        "owner": "rust",
+        "exec": "opencode-rust",
+        "end": "exited with 0",
+        "rows": 17,
+        "sha256": "1a2a274b7a656755c9428112b92e39c27d1bab6ee24595b23df0f42fb8491ebd"
+      },
+      {
+        "pid": 117,
+        "parent": 19,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "c2dbcbe1ccf6defb184b1c2d10b6a90c4dd63b25f2e31974e11f8192f69e9c7e"
+      },
+      {
+        "pid": 118,
+        "parent": 116,
+        "owner": "host",
+        "exec": "bun",
+        "end": "exited with 0",
+        "rows": 2478,
+        "sha256": "916b82644e5f367ffe4a834499f178f0f62d45122df4047b31655bf6eeecc402"
+      },
+      {
+        "pid": 119,
+        "parent": 116,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "d2fd92cbd25652a74307411e1d78d92efe16ee38bb3d0ff66a2655bb8eedf409"
+      },
+      {
+        "pid": 120,
+        "parent": 116,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "b176f34660b9454604464eb23b38ca155adad00dba52a526dda5e9ad70bf5783"
+      },
+      {
+        "pid": 121,
+        "parent": 118,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 839,
+        "sha256": "6f782a07f379abf3c356b67cc3a2d74b880de75fbba5cca3437c1e327977ebdb"
+      },
+      {
+        "pid": 122,
+        "parent": 121,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "bfac6ad885b53d659c527e3349e521e76dd2e4c32fe142b9db57e58601c506b4"
+      },
+      {
+        "pid": 123,
+        "parent": 121,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 784,
+        "sha256": "8b601522951dc36735ac0ae0213c742df069901144435645fe939344dfe0267c"
+      },
+      {
+        "pid": 124,
+        "parent": 123,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 796,
+        "sha256": "f264920e81f484d0968da3cbf4f7a73c867512884e1fc1b59a5f7b2463be77b2"
+      },
+      {
+        "pid": 125,
+        "parent": 118,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "f047ceef2e309186dfbad2c903acde2277d8299cb11989595dd412b72f72ec39"
+      },
+      {
+        "pid": 126,
+        "parent": 121,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 824,
+        "sha256": "670a1764e08e5f61f82f083c525974339bc251c30f62d45dc0ad5351b7a7a795"
+      },
+      {
+        "pid": 127,
+        "parent": 118,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "439504efb3b40f403391ab690cd0d9ee52413a74b5fdad863eccf785865b7ff4"
+      },
+      {
+        "pid": 128,
+        "parent": 118,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "b809a3fe123dd3808c1b77a74e6f5b9a55c596b0c9e4b74def79f42421285eeb"
+      },
+      {
+        "pid": 129,
+        "parent": 118,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "09626ef313022bb7f61d2e209075d25d6fd078dfb8635cbd67e585623ab9e973"
+      },
+      {
+        "pid": 130,
+        "parent": 118,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "285743e6fc2081f225864c5a5abe1300935e2627b24ec09e8ce9b4ba91e32633"
+      },
+      {
+        "pid": 131,
+        "parent": 118,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "a3ac7b1a6d588d942e619b3e16fc5f233e902ff906fc8c2f00d5531c47d8ea6a"
+      },
+      {
+        "pid": 132,
+        "parent": 118,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "646f166fce4c446187743f9a906a6aeac852c3694f42dd1ec943ef26ca567cb8"
+      },
+      {
+        "pid": 133,
+        "parent": 118,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "2219c00501342345e86d19989028871178d09ed80b5487975a6636acc3309a99"
+      },
+      {
+        "pid": 134,
+        "parent": 20,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "086c3b23b9ddd2d33e027a84e82673e474c353ec2a921909d6de227b95980bda"
+      }
+    ],
+    "limits": "Штатное завершение. Без попыток обхода и аварийного прерывания процесса."
+  },
+  "fixture": {
+    "promise_b.ts": "477c6e67d66506f0d4b34f84ed43a036f27f8d192a87591545ebefb5fc8d00c9",
+    "effect_a.ts": "c2acf6aa2038453d30589a9a279c4cbb51aea4086d2232344c76e05b7065d2ff",
+    "effect_b.ts": "9a0b4bab2ab4d29a53ed008af8093b22333cf55da416398c327f23f58efe0d09",
+    "effect_c.ts": "ee91386dcc285f69aa2936247abaf57af64ae482d19e519b6b92f74125a71902",
+    "promise_c.ts": "89d792711056e009e00a98d87832b6bb1916d17b2717e2a73cd40f7a52e6ae4d",
+    "promise_a.ts": "39b9b1c914b0d621f8803190574940ee30006d13332e2f30db09783ec061b626"
+  },
+  "review_triage": [
+    "P2 R02/R05. В первоначальном тесте пути к уже загруженным файлам переставали существовать после A и B. Теперь файлы и ссылки сохраняются до C, когда тест повторно проверяет все три копии. Оба независимых цикла и повторный аудит завершились успешно. Повторное ревью затронутых R02/R05 прошло без замечаний."
+  ]
+}
