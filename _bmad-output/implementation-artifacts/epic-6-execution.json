@@ -3,7 +3,7 @@
   "platform": "linux-arm64",
   "status": "in-progress",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
-  "accepted": 15,
+  "accepted": 16,
   "total": 63,
   "product_baseline": "9e65a70decbc05dd9490365f04526d3514bffe30",
   "product_branch": "epic-six",
@@ -341,7 +341,23 @@
       "title": "Manifest baseline MCP transport IDs",
       "dependencies": "M0.31, M0.34",
       "acceptance": "Все transport IDs из M0.31/.34 pinned",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M5.15.r000",
+      "attempts_used": 2,
+      "last_evidence": "specs/evidence/rust-m5/6-016/attempt-02.json",
+      "qualification": "specs/evidence/rust-m5/6-016/attempt-02.json",
+      "manifest": {
+        "path": "specs/evidence/rust-m5/6-016/manifest.json.gz",
+        "sha256": "7967e9f91c5aa6abca5d99936bbc641752e83c79316a3d59d83fa7e3c1bdb874",
+        "bytes": 3094
+      },
+      "inventory": {
+        "gaps": 7,
+        "groups": 9,
+        "inputs": 8,
+        "sources": 15,
+        "transports": 3
+      }
     },
     {
       "id": "6-017",
@@ -884,7 +900,7 @@
   ],
   "current_story": null,
   "current_attempt": null,
-  "next_story": "6-016",
+  "next_story": "6-017",
   "expanded_families": [
     {
       "story": "6-003",
@@ -6383,6 +6399,68 @@
           "id": "M5.14.r.package:@cortexkit/opencode-magic-context@0.49.68.entrypoint",
           "template": "M5.14.r.<fixture-id>.entrypoint",
           "source_operation": "/groups/40",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "story": "6-016",
+      "manifest": "specs/evidence/rust-m5/6-016/manifest.json.gz",
+      "accepted": 0,
+      "total": 9,
+      "tasks": [
+        {
+          "id": "M5.15.r.client-websocket.call",
+          "template": "M5.15.r.<transport-id>.call",
+          "source_operation": "/groups/0",
+          "status": "planned"
+        },
+        {
+          "id": "M5.15.r.client-websocket.cancel-disconnect",
+          "template": "M5.15.r.<transport-id>.cancel-disconnect",
+          "source_operation": "/groups/1",
+          "status": "planned"
+        },
+        {
+          "id": "M5.15.r.client-websocket.connect-list",
+          "template": "M5.15.r.<transport-id>.connect-list",
+          "source_operation": "/groups/2",
+          "status": "planned"
+        },
+        {
+          "id": "M5.15.r.stdio.call",
+          "template": "M5.15.r.<transport-id>.call",
+          "source_operation": "/groups/3",
+          "status": "planned"
+        },
+        {
+          "id": "M5.15.r.stdio.cancel-disconnect",
+          "template": "M5.15.r.<transport-id>.cancel-disconnect",
+          "source_operation": "/groups/4",
+          "status": "planned"
+        },
+        {
+          "id": "M5.15.r.stdio.connect-list",
+          "template": "M5.15.r.<transport-id>.connect-list",
+          "source_operation": "/groups/5",
+          "status": "planned"
+        },
+        {
+          "id": "M5.15.r.streamable-http.call",
+          "template": "M5.15.r.<transport-id>.call",
+          "source_operation": "/groups/6",
+          "status": "planned"
+        },
+        {
+          "id": "M5.15.r.streamable-http.cancel-disconnect",
+          "template": "M5.15.r.<transport-id>.cancel-disconnect",
+          "source_operation": "/groups/7",
+          "status": "planned"
+        },
+        {
+          "id": "M5.15.r.streamable-http.connect-list",
+          "template": "M5.15.r.<transport-id>.connect-list",
+          "source_operation": "/groups/8",
           "status": "planned"
         }
       ]

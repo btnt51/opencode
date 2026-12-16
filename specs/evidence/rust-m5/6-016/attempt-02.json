@@ -1,0 +1,90 @@
+{
+  "story": "6-016",
+  "task": "M5.15.r000",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Уточнить публичное описание provenance, исправить проверки исторических ссылок, повторить T01–T05 и ревью.",
+  "result": "Перечень MCP по правилу источников для пробела в M0.31 и M0.34. Подтверждены три транспорта, девять групп и семь открытых вопросов для проверки исполнения.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-016/manifest.json.gz",
+    "sha256": "7967e9f91c5aa6abca5d99936bbc641752e83c79316a3d59d83fa7e3c1bdb874",
+    "bytes": 3094
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-016/reference.json",
+    "sha256": "983b7ddc5ed30a76394b7486926279c8ef25038378865035732231eba918de86",
+    "bytes": 11435
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-016/generate.py",
+    "sha256": "1d3f8ce8a589f8d560ec45c14639e9e3fbfa8148d27d7db3bf9430549a15c957",
+    "bytes": 11102
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-mcp-transports-implementation-v1.1.md",
+      "sha256": "7c7b57d84bfeaede215c5aba09397c4f6a781aeb8027fd84bf6da9c362a8f656",
+      "bytes": 7792
+    },
+    {
+      "path": "specs/rust-m5-mcp-transports-tester-v1.1.md",
+      "sha256": "3c759255920bf5ee6cab5a375abd935cae9f6a7cf9e65213a00a4b08e3609586",
+      "bytes": 6428
+    }
+  ],
+  "inventory": {
+    "gaps": 7,
+    "groups": 9,
+    "inputs": 8,
+    "sources": 15,
+    "transports": 3
+  },
+  "baseline": "6e6236032125a2a9ecf987842f9c3c529e8add7b",
+  "platform": "linux-arm64",
+  "source_baseline": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "version": "2.3.2"
+  },
+  "resolution": {
+    "declared_dependencies": [
+      "M0.31",
+      "M0.34"
+    ],
+    "route": "documented-mcp-fallback"
+  },
+  "original_runs": 0,
+  "runtime_executed": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "1141964c22ae49d4ca40ef00dedfdd430db684b894ee0539452fc0314e7d4e6d",
+  "review": "CLEAR. T01–T05. Сверены входы и ссылки, границы прежних версий и пределы отмены. Все семь пробелов сохранены. Утечек реализации нет.",
+  "checks": {
+    "inputs_verified": 8,
+    "canonical_rows_verified": 34,
+    "source_fields_verified": 11,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_public_mutations_are_rejected",
+      "test_published_manifest_and_two_cli_generations"
+    ],
+    "tests_log_sha256": "cc518562c081311855f76e4ff77bed36ec49cf478804ca9de3b9c1bcf86e7544",
+    "working_directory": "specs/evidence/rust-m5/6-016",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "def048b8214255b185813dde2aba2490b7f01e78238d90c7692d43aaf67b8a76"
+    },
+    "git_sources_verified": 14,
+    "saved_profile_verified": 1,
+    "missing_current_runtime_witness": 6,
+    "missing_whole_operation_deadline": 1
+  },
+  "assignment": "По три задачи на stdio, Streamable HTTP и входящий WebSocket клиента. Каталожные ID M5 определены по проверенной версии 2.3.2.",
+  "boundary": "M0.31 и M0.34 описывают провайдеров и медиа. Для пробела применено предусмотренное M5.15.r000 правило источников MCP. Наблюдения M0.06 исторические. 4-013 подключался через HTTP, отдельная утилита stdio не удостоверяет работу OpenCode. M4 подтверждает отмену при содействии сервера. Получение DELETE не устанавливает срок закрытия всего соединения.",
+  "runtime_status": {
+    "source-only": 6,
+    "scoped-observation": 2,
+    "partial-observation": 1
+  },
+  "negative_mutations": 10
+}
