@@ -17,16 +17,27 @@ impl Config {
             providers: Vec::new(),
             models: Vec::new(),
         };
-        let global = std::env::var_os("OPENCODE_CONFIG_DIR").map(absolute);
+        let global = std::env::var_os("OPENCODE_CONFIG_DIR")
+            .map(absolute)
+            .or_else(|| {
+                std::env::var_os("XDG_CONFIG_HOME")
+                    .map(|path| absolute(path).join("opencode"))
+                    .or_else(|| {
+                        std::env::var_os("HOME").map(|path| absolute(path).join(".config/opencode"))
+                    })
+            });
         if let Some(path) = &global {
-            config.load_directory(path);
+            if path.is_dir() || std::env::var_os("OPENCODE_CONFIG_DIR").is_some() {
+                config.load_directory(path);
+            }
         }
         if let Some(path) = std::env::var_os("OPENCODE_CONFIG") {
             config.load_file(&absolute(path));
         }
         let directory = absolute(directory);
         let ancestors: Vec<_> = directory.ancestors().collect();
-        for path in ancestors.iter().rev() {
+        let project = project_enabled();
+        for path in ancestors.iter().rev().filter(|_| project) {
             for name in ["opencode.json", "opencode.jsonc"] {
                 let file = path.join(name);
                 if global
@@ -38,7 +49,7 @@ impl Config {
                 config.load_file(&file);
             }
         }
-        for path in ancestors.iter().rev() {
+        for path in ancestors.iter().rev().filter(|_| project) {
             let path = path.join(".opencode");
             if path.is_dir() && global.as_ref() != Some(&path) {
                 config.load_directory(&path);
@@ -46,6 +57,9 @@ impl Config {
         }
         if let Ok(content) = std::env::var("OPENCODE_CONFIG_CONTENT") {
             config.load_document(&content, None);
+        }
+        if Path::new("/etc/opencode").is_dir() {
+            config.load_directory(Path::new("/etc/opencode"));
         }
         config.fold();
         config
@@ -844,3 +858,14 @@ const BUILTIN_PACKAGES: &[&str] = &[
     "@opencode/ai/providers/zai-coding-plan/messages",
     "@opencode/ai/providers/zai-coding-plan/responses",
 ];
+
+pub(super) fn project_enabled() -> bool {
+    !std::env::var("OPENCODE_CONFIG_PROJECT_DISABLE")
+        .ok()
+        .or_else(|| std::env::var("OPENCODE_DISABLE_PROJECT_CONFIG").ok())
+        .is_some_and(|value| value == "1" || value.eq_ignore_ascii_case("true"))
+}
+
+pub(super) fn enabled(key: &str) -> bool {
+    std::env::var(key).is_ok_and(|value| value == "1" || value.eq_ignore_ascii_case("true"))
+}

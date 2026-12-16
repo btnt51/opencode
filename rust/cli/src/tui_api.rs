@@ -12,6 +12,7 @@ pub(super) struct Api {
     directory: String,
     model: String,
     config: tui_config::Config,
+    discovery: tui_discovery::Catalog,
     pub(super) url: Mutex<String>,
     events: tokio::sync::broadcast::Sender<String>,
     active: Mutex<HashMap<String, Value>>,
@@ -59,11 +60,16 @@ impl Api {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
             .as_micros() as u64;
+        let config = tui_config::Config::load(get("--directory")?);
+        let access =
+            super::super::agent::discovery_access(args, get("--directory")?).map_err(|_| ())?;
+        let discovery = tui_discovery::Catalog::load(&config.entries, get("--directory")?, access);
         Ok(Self {
             db: Mutex::new(db),
             directory: get("--directory")?.into(),
             model: get("--model")?.into(),
-            config: tui_config::Config::load(get("--directory")?),
+            config,
+            discovery,
             url: Mutex::new(String::new()),
             events: tokio::sync::broadcast::channel(256).0,
             active: Mutex::new(HashMap::new()),
@@ -1113,6 +1119,21 @@ async fn route_api(
                 };
                 Some(json!({"location":location,"data":data}))
             }
+            "/api/skill" | "/api/command" => {
+                let requested = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();
+                if requested
+                    .query_pairs()
+                    .any(|(key, value)| key == "location[directory]" && value != api.directory)
+                {
+                    return failure(400, "Unsupported location");
+                }
+                let data = if path == "/api/skill" {
+                    api.discovery.skills.lock().unwrap().clone()
+                } else {
+                    api.discovery.commands.clone()
+                };
+                Some(json!({"location":location,"data":data}))
+            }
             "/api/model" => Some(
                 json!({"location":location,"data":if api.config.providers.is_empty() { vec![api.model_info()] } else { api.config.models.clone() }}),
             ),
@@ -1128,9 +1149,7 @@ async fn route_api(
             }
             "/api/fs/list"
             | "/api/plugin"
-            | "/api/command"
             | "/api/mcp"
-            | "/api/skill"
             | "/api/shell"
             | "/api/websearch/provider" => Some(json!({"location":location,"data":[]})),
             _ => None,

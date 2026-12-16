@@ -25,6 +25,24 @@ use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
 
 pub(super) type Result<T> = std::result::Result<T, &'static str>;
+
+pub(super) fn discovery_access(
+    args: &[OsString],
+    directory: &str,
+) -> Result<impl Fn(&Path) -> bool + Send + Sync + 'static> {
+    let profile = args
+        .chunks_exact(2)
+        .find(|pair| pair[0] == "--filesystem-policy")
+        .map(|pair| {
+            filesystem_policy::Profile::load(
+                pair[1].to_str().ok_or("INVALID_ARGUMENTS")?,
+                directory,
+            )
+        })
+        .transpose()?;
+    Ok(move |path: &Path| profile.as_ref().is_none_or(|profile| profile.permits(path)))
+}
+
 struct Config {
     provider_disabled: bool,
     mcp_policy: Option<mcp::Policy>,
