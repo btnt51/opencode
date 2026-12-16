@@ -1,0 +1,202 @@
+{
+  "story": "6-031",
+  "task": "M5.13.r02",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "M5.13.r02. Отменить ожидающий публичный RPC при работе реального плагина, проверить наблюдаемость с обеих сторон, завершение ожидания и отсутствие позднего ответа. Основание M5.13.r01 и принятый M1c.",
+  "result": "RC01–RC05. Отмена через instance.dispose подтверждена обоими обработчиками. CALL_CANCELLED предшествует подтверждению dispose. Следующий вызов успешно завершился на контрольном экземпляре, дублей до EOF нет. 28 публичных проверок, 57 Rust, 35 задач и ревью прошли.",
+  "platform": "linux-arm64",
+  "product_revision": "c397f6f4b15e607417e5e4121725a6ebbe6958a5",
+  "product_branch": "epic-six",
+  "binary_sha256": "e8cf4a5d62f92a48dc4bf19e82b3be052d37ff3c3e2d8909e34976ebde51a69c",
+  "cli_tree": "d74292052913d17e3960cd22f7ded9be3f1ae60e",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "ec3275bd7cdb61fe7edc4fadcb9a7a8d1c03aef38d75c8a6d05652c57a1d448e",
+      "clippy": "29b5eb7e6828fd2e1c45fec9c88ddf581e48fee458005e18d12a35400858745b",
+      "build": "ecbae6273b10970baf582ab846f37bec341e4fb5b577a88163f05f3d1bc3b923",
+      "cargo-tests": "d04a73b6c0d1047541e4261d22cfce5390501e916223e5149f06419b29cf0599"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "ac00a32e46a1717da6fbf4832338bd39953068fb061da1a285b81e7d855f7ec7"
+  },
+  "public": [
+    {
+      "suite": "cancel",
+      "passed": [
+        "test_dispose_cancels_pending_rpc_without_breaking_control_instance"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "77cc573be7f49dc75f8b4c2d759a3739ec2cea759ef59ef3b0afcd2cc36006e3"
+    },
+    {
+      "suite": "correlation",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a009bfa2981b3efaaaef1370f75663dd26e228241063c1bbbe284d01fc4075ce"
+    },
+    {
+      "suite": "m1cancel",
+      "passed": [
+        "test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+        "test_rpc_deadline_returns_timeout_without_late_reply",
+        "test_uncooperative_rpc_is_cancelled_and_host_exits_within_cleanup_deadline",
+        "test_uncooperative_cleanup_is_bounded_after_rpc_cancellation",
+        "test_busy_handle_validation_precedence",
+        "test_dispose_and_reload_cleanup_finish_before_close",
+        "test_reload_cleanup_finishes_before_eof_exit"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "bacbfaca8df9ea3013354bf0c7060d4c5dd2096ae352f9c7786eec499d2dbe3d"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7c11efdc20464c399f434edac322420f51ec10fbc5a5552fe83de04b3641c271"
+    },
+    {
+      "suite": "m1storage",
+      "passed": [
+        "test_state_revisions_values_and_capacity_limits",
+        "test_state_key_capacity_and_utf8_key_boundary",
+        "test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_declared_builtin_method_errors_are_catchable_by_public_type"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "945029ee2d2b1eb14aea067b542bbf73aca0ea1e439fd346fbcc2ec2ad39fb3b"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, файлы плагинов, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Контракт JSONL по M1c, реальный плагин M0.40.r04. Наблюдавшийся ранее исторический HTTP disconnect подтверждает свойства синтетического плагина Promise в том профиле. Доставка отмены в новый JSONL подтверждена отдельно на Rust.",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/rust-m1c-public-contract.md": "355844f8d49fb9b0a3dfcfa0ac27936b25167e0622b69ddb1115f00442c2489e",
+      "specs/rust-m1c-admission.md": "caf4652378693d274957d4bde1f7a21d45a28e5a1821e4ef5af9fbcb2b3b57ad",
+      "specs/evidence/rust-m5/6-014/attempt-01.json": "7d6134d4266a6568d6b88d927105a61fdbaab8355f6d28a96cdd92b7cd826dcd",
+      "specs/rust-m0r4-rpc-disconnect-qualification.json": "a62e27ff7ce831472e6852d26bdd57d949150df6cd6ecdb65e063fc7cee1ff06",
+      "specs/evidence/rust-m0r4-rpc-disconnect/synthetic-disconnect.ts": "9df4f49ecc4c2faebebb2f68c956cc7b9d16abc1769deeed1db821bdfa85b46e",
+      "rust/e2e/fixtures/m1c/promise.ts": "fd63e70801a1f4577cc87c14a2e74182d44e21488d9a27db080a4a3ded3b41ea",
+      "rust/e2e/fixtures/m1c/effect.ts": "a32ebc8bda25a72763191c4e4a777a7ac34a753d76cf3a1d58d6b914c3583110",
+      "packages/plugin/src/promise/rpc.ts": "595a6f10aed304f0474efd62062e34f081f685d5b56ec8dba7266cfd062bfb85",
+      "packages/plugin/src/effect/rpc.ts": "b17e0131fe9aa62c72ee95e6b9ee89860fe624848c1af49e2ced02b89325544b",
+      "packages/plugin/src/promise/adapter.ts": "8f438ec2658da3ab5c9ea295ba2dd318c72909778c8615dd64b893bea4031ee9"
+    },
+    "historical_http": {
+      "task": "M0.40.r04",
+      "story": "1-100",
+      "status": "accepted",
+      "accepted_attempt": 2,
+      "accepted_at": "2026-11-19T13:14:39.241358+00:00",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "dependencies": [
+        "M0.40.r02"
+      ],
+      "candidate": {
+        "path": "specs/evidence/rust-m0r4-rpc-disconnect/candidate.json",
+        "sha256": "645d01999d772bf47806d9245dc2cfb1db8897641fc69e648d029c24e133aeca",
+        "bytes": 6579
+      },
+      "verification": {
+        "path": "specs/evidence/rust-m0r4-rpc-disconnect/runtime-attempt2/result.json",
+        "sha256": "c41d4908214d1ce789ea450f862afd657e7a1e599adc7b0ac9b67ac98146f44e",
+        "bytes": 3090
+      },
+      "canonical": {
+        "path": "specs/evidence/rust-m0r4-rpc-disconnect/canonical-check-attempt2.json",
+        "sha256": "36d430b8b897ccc112ab8401bccf8842b6135d142cf67f645ebcbbb780fd5ace",
+        "bytes": 222
+      },
+      "observations": {
+        "responseBytesBeforeDisconnect": 0,
+        "handlerSignalAborted": true,
+        "abortSeconds": 0.020555,
+        "healthyHTTPStatus": 200,
+        "terminalReceiptUnchanged": true
+      },
+      "review": "CLEAR RD01–RD06; independently verified 30 candidate and 19 runtime references.",
+      "scope": "One authenticated public HTTP RPC pending case with synthetic signal-aware Promise fixture, unchanged legacy echo and real stop. Fixture without an abort listener and WS remain outside scope.",
+      "parent_accepted": false,
+      "epic_complete": false
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "b5d3227fb8f613681adc6c6f96562497ef08e95eaad7a3bf5b92236f5be2c3dc",
+  "briefs": {
+    "rust-m5-rpc-cancellation-implementation-v1.0.md": "b23070ee8a92284bf66598e838106dd351bce395d0e5ec0a57d643393705ea4e",
+    "rust-m5-rpc-cancellation-tester-v1.0.md": "e4bfa1eb4412592600a57645644e3340bfe2e541621adc8d774e6398adc89b87"
+  },
+  "requirements": "RC01–RC05",
+  "changes": [
+    "rust/e2e/tests/rpc-cancellation/effect_cancel.ts",
+    "rust/e2e/tests/rpc-cancellation/test_rpc_cancellation.py"
+  ],
+  "limits": "M1c JSONL и отмена при instance.dispose. Системы HTTP и WebSocket в этот результат не входят. Существующие проверки reload и TIMEOUT выполнялись отдельно.",
+  "observed": {
+    "RC01": "Два отдельных процесса bridge. Открыты целевой и контрольный экземпляры соответствующего режима. Файлы Promise и оба контрольных плагина совпали с ранее закреплёнными хешами. До отмены контрольный roundtrip вернул revision 1.",
+    "RC02": "У обоих обработчиков зарегистрирован вход {case: cancel, value: 23} до dispose. У Promise signalAborted равен false. У Effect вход записан внутри обработчика, затем обработчик ожидает через Effect.never. Перед отправкой dispose проверено отсутствие результата вызова и итоговой метки.",
+    "RC03": "За пять секунд оба процесса выдали сначала ошибку CALL_CANCELLED с id held, затем успешный null с id dispose. В тот же срок Promise записал aborted с signalAborted=true и уборку done, Effect записал interrupted через Effect.onInterrupt внутри самого hold.",
+    "RC04": "Следующий контрольный roundtrip вернул revision 2 и значение {phase: after}. Для held ровно один ответ. Проверены отсутствие поздних ответов в течение 0,7 с и дальнейший поток вплоть до EOF. Байты меток сохранены.",
+    "RC05": "В каждом процессе close вернул null, exit 0. Проверены завершение потомков, исчезновение профилей bridge и сохранность исходных файлов и загруженных копий."
+  },
+  "fixture": {
+    "effect_cancel.ts": "202e1ed17e4aea579008a4f3580ae897a9659aba1edc0648bf9fa1d9e611c3a4"
+  },
+  "unchanged_code": true,
+  "review_triage": [
+    "RC01–RC05. Независимое ревью по двум заданиям и полному diff. Подтверждены отдельные наблюдения caller и handler, независимость второго экземпляра, отсутствие повторных ответов и утечек реализации. Замечаний нет."
+  ]
+}
