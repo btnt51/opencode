@@ -1,0 +1,18 @@
+{
+  "story": "6-017",
+  "task": "M5.17.r01",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "scope": "Исправить подготовку изолированного /etc/opencode. Продолжить D01–D06 по тем же брифам, выполнить все проверки и независимое ревью.",
+  "result": "Clippy отклонил промежуточные форматированные строки при получении хеша кеша навыков. Форматирование, cargo check, монтирование и typecheck bridge прошли.",
+  "passed": [
+    "cargo fmt --all -- --check",
+    "cargo check --locked --offline --all-targets",
+    "bridge typecheck",
+    "temporary /etc/opencode mount identity"
+  ],
+  "failed": "cargo clippy --locked --offline --all-targets -- -D warnings",
+  "diagnostic": "clippy::format_collect, cli/src/tui_discovery.rs:409",
+  "clippy_log_sha256": "5f345c83ec563a18b958ae61995cd0f629202d88720956b307ca29399c306aac",
+  "production_patch_sha256": "69a40fde9b37ded68d542951f328fb460f80ee52493d63fb25fd26f7598f6566"
+}

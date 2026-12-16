@@ -1,0 +1,16 @@
+{
+  "story": "6-017",
+  "task": "M5.17.r01",
+  "attempt": 3,
+  "status": "unsuccessful",
+  "scope": "Исправить форматирование хеша и проверить соответствие 2.3.2 по путям кеша, порядку, настройкам профиля и составу источников. Выполнить D01–D06 и регрессии.",
+  "result": "Clippy отклонил создание регулярного выражения внутри цикла разбора YAML. Прежняя ошибка format_collect устранена. Форматирование и cargo check прошли.",
+  "passed": [
+    "cargo fmt --all -- --check",
+    "cargo check --locked --offline --all-targets"
+  ],
+  "failed": "cargo clippy --locked --offline --all-targets -- -D warnings",
+  "diagnostic": "clippy::regex_creation_in_loops, cli/src/tui_discovery.rs:382",
+  "clippy_log_sha256": "645d178533c01a1af9489c5395a904dc5881a0aa60a610fe9d6b4f0ef2820841",
+  "production_patch_sha256": "47d3a36bd30eb18510d7650a87f300479e8a17f5bfaf67ae99fd2a1e652287a5"
+}

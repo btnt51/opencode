@@ -1,0 +1,187 @@
+{
+  "story": "6-017",
+  "task": "M5.17.r01",
+  "attempt": 7,
+  "status": "accepted",
+  "scope": "Сохранить прежние одиночные установки флагов в 1 вместе с уточнениями v1.1. Повторить все профили discovery и затронутое ревью.",
+  "result": "На Linux ARM64 через HTTP проверены поиск, порядок и замены навыков и команд из конфигурации, файлов и URL. 8 тестов каталога, 27 регрессионных, 57 Rust при 10 ignored, fmt, check, Clippy, release build, типы bridge и 35 задач корня прошли. Итоговое ревью без замечаний.",
+  "platform": "linux-arm64",
+  "product_revision": "22b47e49680c639b160d23e75e93f144a43cb09e",
+  "product_branch": "epic-six",
+  "binary_sha256": "f79efbc287728a0eb675b82983dca5a9c8b2effd72b7d775c3ac000e25241e60",
+  "cli_tree": "46c1e165665ffd9e5aa863fccde5b5f680e60aa0",
+  "bridge_tree": "6018b259991a50502c93ff1fa0a53a253b91158e",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "8b1fd2394f7b6f177ede882431154a419bd9f404f00add314c912e91a7fc0ec0",
+      "clippy": "a16685927daa0790a2b357e2b56df170e7bad259186d3c802d6d441422dfd0cf",
+      "build": "06cce7c9562f940ba22ad519500e8b51c5ac32322f9cff1254eefe7de641f38c",
+      "cargo-tests": "8797ae55478584951b6fda63e4b3647b5e84e09bbd39dfeb37dab65fada0b119"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "465eab4980e2309796bcdfb7f34cab1c02b41e9be0ea076dbf9618ecce1a9d94"
+  },
+  "public": [
+    {
+      "suite": "discovery",
+      "passed": [
+        "test_config_directory_fallbacks",
+        "test_disable_options_keep_other_source_classes",
+        "test_document_skill_order_replacement_and_command_key_order",
+        "test_document_skill_paths_remote_cache_and_repeat_source",
+        "test_markdown_commands_and_yaml_descriptions",
+        "test_native_json_commands_are_replaced_without_moving_ids",
+        "test_skill_file_metadata_depth_and_exclusions",
+        "test_skill_source_order_and_duplicate_id_precedence"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "63f84389bc918fdd5f860fb3dff5b47228679020647e1d7328a40bff6537cf11"
+    },
+    {
+      "suite": "config",
+      "passed": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ae80657e9999ae6e3594daebff3ad7c3c07412d9ff2185d9bd9de260e7e48a5f"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9bb4a92ba0bba8e7acac53a2722a16b2a60265478255731ddc51a7e1775587e7"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9f3ef4ab521d05b5ec5eb77c4d4a31b5901ae1bc82e28323845387f68afe3ec9"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "db30db2c3fda0f36db83c97ba2ce4b519cda201cdfadab08c058be9ffb5bc0ba"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Для discovery отдельное временное монтирование /etc/opencode. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "source_sha256": {
+      "services/site/src/docs/content/skills.mdx": "9f63f6e8f19906dffd77ee338d45531767a42a6c64a538bd2898b48047622878",
+      "services/site/src/docs/content/commands.mdx": "f735138d43ef0365be0bc9a405d332af00c0546ecd1af405509356da5fa63e97",
+      "packages/cli/src/server-process.ts": "9b27eea0927a1a0015bd3634d659518602205f6ebe543b476419a0e1b84a298d",
+      "packages/schema/src/skill.ts": "da003f8a6fd607569adb11e789c08eede92b044faa87648c422e69b47e281b4c",
+      "packages/schema/src/config/command.ts": "2ce02c91db9b73166962f3432d17a0b8f988668ebefc3b5c080e98b21464cca1",
+      "packages/core/src/config.ts": "617d0012b6a8defc71c29805c53f8b92354100fa6cf83eb26003f1b08bccc70d",
+      "packages/core/src/config/discovery.ts": "19c392bfe3ef7e15301071cc5210ee849aabf7bd2cdda29d14e27b7e6bad297b",
+      "packages/core/src/config/markdown.ts": "31290d5be1e80c41d2d5c3518387d455cae30c49b566e75bd4eb3684e125e0b2",
+      "packages/core/src/config/plugin/command.ts": "733fe531af844e9c5e2072b85f08d4cf762dd8e160e04a7866d16b449407eeee",
+      "packages/core/src/config/plugin/skill.ts": "114c3ac6be02289b6736159a5e80a9bb3abff39eca763b3f47106bb651c27023",
+      "packages/core/src/config/plugin/compatibility.ts": "3b060fdfbc2064d5b98c658aaf67017ad2a8047276fb7428b32f8ec7545823ee",
+      "packages/core/src/config/plugin/skill-file.ts": "21046ab5318eab36f9c35dbe56fa4391db78cd6c385d25d424cc0411d168a0e1",
+      "packages/core/src/config/plugin/skill-scan.ts": "5b995867c4082c55f0319623273ff1ec9d4b30cdd48872ff3288e280ea9b4aae",
+      "packages/core/src/command.ts": "2bcc84fb0d28480e9023223a67b3c197fc2abd2ef4acd63f410c0bd278c770fe",
+      "packages/core/src/skill.ts": "5c39b93c2d92a5cff0c58062c01c3a6406b9337084d500c6bb76e27a8b621bfc",
+      "packages/core/src/skill/discovery.ts": "af2ab2812dcefa131d3d6986d17a3e302892792d1d9a979578eaf72f31e1d115",
+      "packages/core/src/plugin/internal.ts": "a5ce234d1e41d4ee4971b8e5701778312b9043a5914cb0ed1a245e614ce5dc28",
+      "packages/core/src/plugin/command.ts": "a8efe5fb2fd28ec14d3286ed72beda982adad8ca76dddf26278475abf5ad3aa2",
+      "packages/core/src/plugin/goal.ts": "dbe72ffbaa0bdcc1548ea1858312a44cfebdf4a083f90598555dfea5756d98ef",
+      "packages/core/src/plugin/skill.ts": "99341d2effb1142e6997c4101574b8a27fb519606359c5d2a1c56f05fd0e1af7",
+      "packages/core/test/config/command.test.ts": "951ee6e4d977a78d2686da9971dc6a54fc399cb67d3ce1eecb4347ee42d87df5",
+      "packages/core/test/config/skill.test.ts": "2d87ba316a421e9f9437c743db3631e7def9070822be25c32dbe283626e60a73",
+      "packages/core/test/skill-discovery.test.ts": "0b02363f897dbae7ed923ea1d20aaaef9821c74c60c74543a5879948daefdfbe",
+      "packages/core/test/skill.test.ts": "b3ec74dcc98437ac91e7034d2c274d36408c4495ba408acf98f7b0af4371f4f6",
+      "packages/core/test/command.test.ts": "85f1737249fe37d3308319c005fcbaf5da96f45cb0ff9e1f62625984fa6ef790",
+      "packages/core/src/plugin/skill/opencode.md": "ca2c89a97edfcb8af59e9c682113ece34e818a6f8778f8ddfc84868fae7be483",
+      "packages/core/src/plugin/skill/report.md": "f22b91f708620888226d2029d7575dea4ca7cb7e547613c55ecffde998fab3de"
+    },
+    "basis": "К. M0.56 описывает встраивание и Workerd. Для начального состава и приоритета конфигурации применено правило источников M5.17.r01. Порядок задаётся регистрациями плагинов, последовательностью записей Config и заменой значений в Map с сохранением первого места. Тексты тестов источника не выданы за наблюдение.",
+    "new_original_runs": 0
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "f20fca0c8ef5ae338906aca2a55463dfa504dc36e100992c9f04da5e8a36c7c7"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "fe72cbfa84e1c88969bcc280725d940628b8f6af2a4d893bbaff29733ff24b8d",
+  "briefs": {
+    "rust-m5-discovery-implementation-v1.1.md": "697b0f3e504ba198d65f4db1657ad3ebf9fb34b61e1c7b0c9e687a6e28fb9807",
+    "rust-m5-discovery-tester-v1.1.md": "359a029d0a8bb8c6e2404408fa8f2f785e4945316da87472441cb73a8086674d"
+  },
+  "check_mount": {
+    "returncode": 0,
+    "remaining": [],
+    "removed": true
+  },
+  "boundary": "Профиль без живых вкладов из пользовательских плагинов и MCP. Динамические регистрации проверять в M5.09–11 и M5.15. Параметры, подстановка, исполнение, ошибки и наблюдение за изменениями остаются за пределами приёмки начального каталога.",
+  "observed": {
+    "D01": "Через HTTP клиента в профилях с временными домашним и системным каталогами проверены списки /api/skill и /api/command. Вызовов модели нет.",
+    "D02": "Проверены OPENCODE_CONFIG_DIR, XDG и HOME, OPENCODE_CONFIG, прямые настройки предков и проекта, скрытые каталоги .opencode, OPENCODE_CONFIG_CONTENT и /etc/opencode. У файлов и явных JSON/JSONC-документов проверены порядок и приоритет.",
+    "D03": "Встроенные opencode и report, затем .claude и .agents, затем skill/skills и явные источники. Подтверждены пути, имя и описание, содержимое, autoinvoke=false, глубина 6, исключения и остановка на SKILL.md. Локальный индекс /catalog/index.json вернул навык по /catalog/url-one/SKILL.md. Повторный путь не сдвинул приоритет. Проверен итоговый каталог после асинхронного получения.",
+    "D04": "init, review, goal имеют исходные описания. Проверены вложенные имена из файлов и порядок ключей документа. Обновления из явного файла и из .opencode/commands заменили описание без изменения места collision перед after. Пять профилей отключения источников сохранили требуемые глобальные навыки.",
+    "D05": "Ожидаемый ответ close, exit 0 в установленный срок, удаление временного профиля и отсутствие дочерних процессов проверены.",
+    "D06": "Динамические регистрации и исполнение не заявлены. Без обращений к внешней сети. URL проверен по HTTP на loopback, без проверки TLS.",
+    "v1.1": "Разные ветки глубиной 6 и 7 и отдельная остановка на SKILL.md. При одновременной установке обеих переменных выключения проекта приоритет у основной."
+  },
+  "review_triage": [
+    "D04. Переход на логическое ИЛИ отклонён по packages/cli/src/server-process.ts:125,229–231. Главная переменная имеет приоритет. Проверено обоими смешанными профилями.",
+    "D03. Устранена зависимость проверки седьмого уровня от остановки на файле шестого уровня."
+  ],
+  "reused_verification": "На попытках 6 и 7 изменены только тесты. Полный каталог проверен повторно. Для проверок Rust и регрессий использована та же сборка на тех же исходниках из попытки 5."
+}
