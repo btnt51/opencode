@@ -1,0 +1,305 @@
+{
+  "story": "6-033",
+  "task": "M5.13.r04",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "M5.13.r04. Установить и проверить завершение вложенного вызова SDK, пока плагин обрабатывает запрос, на принятых поверхностях M1c, 6-014 и M3. Доказать соблюдение срока, соответствие ID и отсутствие взаимной блокировки.",
+  "result": "RR01–RR04. Внутренние agent.list и state.put/get обоих фасадов завершились при ожидающем RPC. В отдельном прогоне интервалы 163,429, 37,527 и 25,383 мс. Пройдены 30 публичных проверок и повтор с замером, 57 Rust, 35 задач и ревью. Все четыре результата M5.13 проверены на одной сборке.",
+  "platform": "linux-arm64",
+  "product_revision": "b96715f7e9f760921d05cf4f4da97482a3b92df9",
+  "product_branch": "epic-six",
+  "binary_sha256": "e8cf4a5d62f92a48dc4bf19e82b3be052d37ff3c3e2d8909e34976ebde51a69c",
+  "cli_tree": "d74292052913d17e3960cd22f7ded9be3f1ae60e",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "4669034ffb6abb64daef1878ede60114ce22841c87446f8f7df7d94d36105253",
+      "clippy": "fc0411be475ee341bfbbb97c7314a7daf4639b05d34e43a9ff0fc0cec10ecada",
+      "build": "06cce7c9562f940ba22ad519500e8b51c5ac32322f9cff1254eefe7de641f38c",
+      "cargo-tests": "1e0ceb0c09c44b8ee84fa0216b613597c8636bd061ecfd8d45e2b4de05d90885"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "25a0eea2f966ccc94754db4fe60f63ebe35e097fc00cf2f9e20bb5408a7faa27"
+  },
+  "public": [
+    {
+      "suite": "correlation",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "324fcbbcce47516211222e2be6fa627791584bed4582284096537ce1b462c486"
+    },
+    {
+      "suite": "correlation-time",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "47074f56f1224612a8380712127be02da1e25fc94effc0c2a80163532b595eb4"
+    },
+    {
+      "suite": "session-get",
+      "passed": [
+        "test_cp_r05_session_get_exposes_stable_public_accounting_snapshots"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "dbe18450c6731cf0f9260a7330220a2583578ed015f7afc148378ddd38712f9a"
+    },
+    {
+      "suite": "cancel",
+      "passed": [
+        "test_dispose_cancels_pending_rpc_without_breaking_control_instance"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "35e7fcdd4970ae0e68cefdf8c6300308ba289f03360297c6c0a9be0f92acb786"
+    },
+    {
+      "suite": "errors",
+      "passed": [
+        "test_declared_effect_rpc_error_is_catchable_and_reentry_preserves_revision"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d607a3dd96bd2b7b37a7b18d3b689e5b32e1f7b43dcaec4aadf9adc4155ccc78"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "de1b673614ff276ff8e33ddc455e9b49343a75ee7723776ee8302eda9cc34958"
+    },
+    {
+      "suite": "m1storage",
+      "passed": [
+        "test_state_revisions_values_and_capacity_limits",
+        "test_state_key_capacity_and_utf8_key_boundary",
+        "test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_declared_builtin_method_errors_are_catchable_by_public_type"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4b897a4f4888bf7092620a712af0cbf2c0708ce6ef11f093f710d0d82cc407b2"
+    },
+    {
+      "suite": "m1cancel",
+      "passed": [
+        "test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+        "test_rpc_deadline_returns_timeout_without_late_reply",
+        "test_uncooperative_rpc_is_cancelled_and_host_exits_within_cleanup_deadline",
+        "test_uncooperative_cleanup_is_bounded_after_rpc_cancellation",
+        "test_busy_handle_validation_precedence",
+        "test_dispose_and_reload_cleanup_finish_before_close",
+        "test_reload_cleanup_finishes_before_eof_exit"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "52e372b8312d877e818fe0ecab761608d2e9e366d8574c72c6cb0797c47b64f0"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, файлы плагинов, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Спецификация M1c и неизменённые плагины 6-014 задают последовательность вложенных вызовов. Прежние результаты обновлены прямым прогоном на текущем кандидате. Наблюдение с учётом времени выполнено отдельно. Дополнительный Original не требуется.",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/rust-m1c-public-contract.md": "355844f8d49fb9b0a3dfcfa0ac27936b25167e0622b69ddb1115f00442c2489e",
+      "specs/rust-m1c-public-fixtures.md": "4d7bac18149e52bfd20693c17e1b331fc849914a0bbaa11f2a686d6e1a292ce7",
+      "specs/rust-m1c-admission.md": "caf4652378693d274957d4bde1f7a21d45a28e5a1821e4ef5af9fbcb2b3b57ad",
+      "specs/evidence/rust-m5/6-014/attempt-01.json": "7d6134d4266a6568d6b88d927105a61fdbaab8355f6d28a96cdd92b7cd826dcd",
+      "specs/evidence/rust-m5/6-031/attempt-01.json": "5d33816f28df8f424d5bcd6aed24cfc47789088e94e4be994d8388d523bb9627",
+      "specs/evidence/rust-m5/6-032/attempt-01.json": "1d16f61f688cc1af980c3c2e471fef20a6f05364155117d3da3ea9438fd78fcc",
+      "_bmad-output/implementation-artifacts/epic-4-execution.json": "cbb717b1e03e3a9a9a7850c5dfa3d980d8f5f513c8e54c05ec976690c6dd433b",
+      "rust/e2e/fixtures/m1c/promise.ts": "fd63e70801a1f4577cc87c14a2e74182d44e21488d9a27db080a4a3ded3b41ea",
+      "rust/e2e/fixtures/m1c/effect.ts": "a32ebc8bda25a72763191c4e4a777a7ac34a753d76cf3a1d58d6b914c3583110"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "briefs": {
+    "rust-m5-rpc-reentry-implementation-v1.0.md": "b5bed84608c5a46afbbc550a10ccfc0d9415a85a42ccd764b4f5690892a6874e",
+    "rust-m5-rpc-reentry-tester-v1.0.md": "e58f2147869df65199cdd631fbab653826ebd09d55bb4b2ba797c5856bab33f2"
+  },
+  "requirements": "RR01–RR04",
+  "limits": "M1c JSONL и вызов sdk agent.list, put, get в рамках ожидающего внешнего RPC. Состояние M1c временное. Отдельная проверка M3 вызывает Session.get из хука SDK. Квалификация не распространяется на все сценарии блокировок и нагрузку.",
+  "observed": {
+    "RR01": "Кандидат и оба неизменённых плагина сверены по хешам. По публичным примерам они выполняют agent.list, put и get внутри roundtrip до возврата значения.",
+    "RR02": "В одном процессе получены три точных ответа. promise-1 с P1 и revision 1, 101 с E1 и revision 1, promise-2 с P2 и revision 2. Нет TIMEOUT, CALL_FAILED, незавершённых запросов или дублей до EOF.",
+    "RR03": "Лимит исполнения каждого RPC 5000 мс, внешний предел ожидания 10 с. Во втором прогоне измерено время на публичной границе JSONL. Результаты представлены отдельно от договорного лимита исполнения. Закрытие подтвердило exit 0, завершение потомков и удаление профилей.",
+    "RR04": "Отдельно M1c проверяет успешный повторный вход для двух SDK и то же состояние после reload Promise. В тесте M3 обработчик context дважды читает одну сессию. Подтверждены одинаковые значения токенов и стоимости при повторном обращении и после открытия сохранённой сессии. Это отдельное испытание хука Session, не замена проверки незавершённого RPC."
+  },
+  "timing": {
+    "procedure": "strace -ttt -T -s 512 -e trace=read,write на процессе публичного теста 6-014 без следования за дочерними процессами. Наблюдаемый интервал от начала записи полного запроса JSONL до завершения чтения полного ответа с тем же id. Системное время с длительностью чтения. Значения одного прогона включают транспорт и издержки наблюдения.",
+    "stdout_ids": [
+      "open-p",
+      "open-e",
+      "promise-1",
+      101,
+      "promise-2",
+      "close"
+    ],
+    "trace_sha256": "1ae92add4b99b66ad5a001200e392d90ffafab27c70a3607c0aee28acf788d62",
+    "measurements": [
+      {
+        "id": "promise-1",
+        "rpcID": "fixture.m1c",
+        "public_input": {
+          "key": "a",
+          "value": {
+            "correlation": "P1"
+          }
+        },
+        "timeoutMs": 5000,
+        "response": {
+          "id": "promise-1",
+          "ok": true,
+          "result": {
+            "revision": 1,
+            "value": {
+              "correlation": "P1"
+            }
+          }
+        },
+        "write_start_epoch": "1797464630.591384",
+        "read_end_epoch": "1797464630.754813",
+        "elapsed_ms": 163.429
+      },
+      {
+        "id": 101,
+        "rpcID": "fixture.m1c.effect",
+        "public_input": {
+          "key": "a",
+          "value": {
+            "correlation": "E1"
+          }
+        },
+        "timeoutMs": 5000,
+        "response": {
+          "id": 101,
+          "ok": true,
+          "result": {
+            "revision": 1,
+            "value": {
+              "correlation": "E1"
+            }
+          }
+        },
+        "write_start_epoch": "1797464630.755539",
+        "read_end_epoch": "1797464630.793066",
+        "elapsed_ms": 37.527
+      },
+      {
+        "id": "promise-2",
+        "rpcID": "fixture.m1c",
+        "public_input": {
+          "key": "a",
+          "value": {
+            "correlation": "P2"
+          }
+        },
+        "timeoutMs": 5000,
+        "response": {
+          "id": "promise-2",
+          "ok": true,
+          "result": {
+            "revision": 2,
+            "value": {
+              "correlation": "P2"
+            }
+          }
+        },
+        "write_start_epoch": "1797464630.794426",
+        "read_end_epoch": "1797464630.819809",
+        "elapsed_ms": 25.383
+      }
+    ],
+    "scope": "Внешний предел ожидания теста 10 с. Для исполнения RPC установлен timeoutMs 5000. Отдельное наблюдение фактического времени, без обещания производительности для других нагрузок."
+  },
+  "changes": [],
+  "unchanged_code": true,
+  "test_inputs": {
+    "rust/e2e/test_m1c_bridge.py": "ec6cb4ce7e1098a977957f4383b137c65f73aba8322e9f7dfe6dd0e374a61ad1",
+    "rust/e2e/tests/rpc-correlation/test_rpc_correlation.py": "eb277afc6766461aa7898ac4d74cfadd8bc6aaa391480f05700a5c36a3372c79",
+    "rust/e2e/tests/m3-compaction-accounting/test_accounting.py": "b132c5ace1d56334ceb6fb0d889b798fc79a61f0e53fcc89c3d732f332de15da",
+    "rust/e2e/tests/m3-compaction-accounting/accounting-effect.ts": "ceaa1d506623b4faca5575294d706643205bb0d7353506987b03987509b5ad33",
+    "rust/e2e/tests/rpc-cancellation/test_rpc_cancellation.py": "bda84a557d34df6121ed01da41ccdc6ee38603c36d14bc02d6478793eab69de5",
+    "rust/e2e/tests/rpc-error-propagation/test_rpc_error_propagation.py": "a723914d08526b9bbe9e7bd3c1d46459465a26cc7ad5bbb5a060bba7eb3447d6"
+  },
+  "group_checks": {
+    "M5.13.r01": "correlation",
+    "M5.13.r02": [
+      "cancel",
+      "m1cancel"
+    ],
+    "M5.13.r03": [
+      "errors",
+      "m1storage"
+    ],
+    "M5.13.r04": [
+      "correlation",
+      "correlation-time",
+      "bridge",
+      "session-get"
+    ]
+  },
+  "review_triage": [
+    "RR01–RR04. Независимое ревью обоих заданий и повторного использования 6-014 и M1c. Хеши плагинов совпадают, измерение времени и отдельное наблюдение M3 различены. Существенных пробелов нет."
+  ]
+}
