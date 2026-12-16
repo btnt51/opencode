@@ -1,0 +1,18 @@
+{
+  "story": "6-028",
+  "task": "M5.12.r02",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "scope": "M5.12.r02. Установить контракт scan/revision по принятому M5.12.r01 и связанным M3/M1, затем проверить порядок и ревизии для хранилища плагинов. Не расширять публичный SDK без эталона.",
+  "result": "Пограничная проверка SS04 в отдельной SQLite в памяти выявила, что сравнение substr для пустого ключа и пустого префикса даёт SQL NULL. Публичный PluginStorage допускает пустой ключ, а scan по всем ключам должен включать его. Наблюдение относится к SQL, полный Agent ещё не запускался.",
+  "phase": "review of scan prefix predicate",
+  "observed": {
+    "emptyKeyAndPrefix": null,
+    "nonemptyKeyAndEmptyPrefix": 1
+  },
+  "fmt": true,
+  "check": true,
+  "clippy": true,
+  "agent_run": false,
+  "observation_scope": "Самостоятельная проверка оператора SQLite на двух строках. Выполнявшиеся сборка и проверка типов не засчитываются как приёмка."
+}
