@@ -1,0 +1,1311 @@
+{
+  "contracts": {
+    "callback.effect": [
+      "wa wq",
+      "registration",
+      "s",
+      "host weffect",
+      "execute(input): Effect",
+      null
+    ],
+    "callback.promise": [
+      "wa wq",
+      "registration",
+      "s",
+      "host adapter wpromise",
+      "execute(input, {signal})",
+      null
+    ],
+    "codemode.call.errors": [
+      "ct",
+      "error",
+      "f",
+      "ct runtime tool-error",
+      "unknown tool, invalid input, nested permission rejection, interruption",
+      null
+    ],
+    "codemode.calls": [
+      "ct",
+      "normal",
+      "s",
+      "ct runtime",
+      "exact catalog paths, callable namespaces, nested IDs, scoped progress",
+      null
+    ],
+    "codemode.execute": [
+      "ce",
+      "normal",
+      "s",
+      "ct tool code",
+      "freeform, files, warnings, logs, formatted errors",
+      null
+    ],
+    "codemode.fetch": [
+      "cf",
+      "policy",
+      "b",
+      "cf ce",
+      "HTTP(S), sandbox, webfetch, redirect checks, body ownership, combined abort and 30s timeout",
+      null
+    ],
+    "codemode.fetch.redirects": [
+      "cf",
+      "policy",
+      "f",
+      "cf",
+      "20 redirects, protocol and credential rejection, cross-origin header removal",
+      null
+    ],
+    "codemode.interrupt": [
+      "ce ct",
+      "scope",
+      "f",
+      "ct code runtime",
+      "interrupt pending calls, preserve latest progress",
+      null
+    ],
+    "codemode.job": [
+      "ce",
+      "scope",
+      "b",
+      "cj flag",
+      "full_codemode receipt after 10s, result notice, cancellation, restart",
+      null
+    ],
+    "codemode.observed": [
+      "ce ct",
+      "normal",
+      "s",
+      "ct ci",
+      "two sequential echo calls only",
+      [
+        "codemode",
+        "wire_tools",
+        "execute_schema",
+        "code",
+        "results",
+        "catalog",
+        "scenario"
+      ]
+    ],
+    "codemode.path": [
+      "cp",
+      "policy",
+      "b",
+      "ct cp flag",
+      "full_codemode only, host/posix/win32, path and node:path",
+      null
+    ],
+    "codemode.search": [
+      "cs",
+      "normal",
+      "s",
+      "runtime ci cc",
+      "query string or schema, exact paths, pagination, tools.search fallback",
+      null
+    ],
+    "codemode.search.invalid": [
+      "cs",
+      "error",
+      "f",
+      "runtime",
+      "InvalidToolInput",
+      null
+    ],
+    "diagnostic.ExecutionFailure": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "ExecutionFailure",
+      null
+    ],
+    "diagnostic.InvalidDataValue": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "InvalidDataValue",
+      null
+    ],
+    "diagnostic.InvalidToolInput": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "InvalidToolInput",
+      null
+    ],
+    "diagnostic.InvalidToolOutput": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "InvalidToolOutput",
+      null
+    ],
+    "diagnostic.ParseError": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "ParseError",
+      null
+    ],
+    "diagnostic.TimeoutExceeded": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "TimeoutExceeded",
+      null
+    ],
+    "diagnostic.ToolCallLimitExceeded": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "ToolCallLimitExceeded",
+      null
+    ],
+    "diagnostic.ToolFailure": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "ToolFailure",
+      null
+    ],
+    "diagnostic.Truncated": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "Truncated",
+      null
+    ],
+    "diagnostic.UnknownTool": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "UnknownTool",
+      null
+    ],
+    "diagnostic.UnsupportedSyntax": [
+      "ce",
+      "declaration",
+      "f",
+      "code ct",
+      "UnsupportedSyntax",
+      null
+    ],
+    "guidance.observed": [
+      "hl",
+      "instructions",
+      "s",
+      "ri",
+      "local guidance only",
+      [
+        "reference",
+        "template",
+        "description",
+        "reference_offset",
+        "discovery_offset"
+      ]
+    ],
+    "http.providers": [
+      "hp",
+      "normal",
+      "s",
+      "wprotocol whttp ws wschema promise effect",
+      "GET provider[]",
+      null
+    ],
+    "http.providers.unavailable": [
+      "hp",
+      "declaration",
+      "f",
+      "wprotocol err",
+      "ServiceUnavailableError",
+      null
+    ],
+    "http.query": [
+      "hq",
+      "normal",
+      "s",
+      "wprotocol whttp ws wschema promise effect",
+      "query, providerID? -> providerID, results",
+      null
+    ],
+    "http.query.disabled": [
+      "hq",
+      "error",
+      "f",
+      "wprotocol whttp err",
+      {
+        "error": "InvalidRequestError",
+        "kind": "websearch_disabled",
+        "message": "Web search is disabled",
+        "status": 400
+      },
+      null
+    ],
+    "http.query.missing": [
+      "hq",
+      "error",
+      "f",
+      "wprotocol whttp err",
+      {
+        "error": "InvalidRequestError",
+        "field": "providerID",
+        "kind": "websearch_provider_not_found",
+        "message": "Web search provider not found: ${error.providerID}",
+        "status": 400
+      },
+      null
+    ],
+    "http.query.request": [
+      "hq",
+      "error",
+      "f",
+      "wprotocol whttp err",
+      {
+        "error": "ServiceUnavailableError",
+        "message": "Web search request failed: ${error.providerID}",
+        "service": "${error.providerID}",
+        "status": 503
+      },
+      null
+    ],
+    "http.query.required": [
+      "hq",
+      "error",
+      "f",
+      "wprotocol whttp err",
+      {
+        "error": "InvalidRequestError",
+        "field": "providerID",
+        "kind": "websearch_provider_required",
+        "message": "Web search provider is required",
+        "status": 400
+      },
+      null
+    ],
+    "plugin.query.errors": [
+      "wq",
+      "error",
+      "f",
+      "ws host adapter wpromise weffect",
+      "ProviderRequired, ProviderNotFound, Disabled, Request",
+      null
+    ],
+    "plugin.query.invalid-result": [
+      "wq hq",
+      "error",
+      "f",
+      "ws wschema",
+      "decodeResults -> Request",
+      null
+    ],
+    "plugin.reference.updated": [
+      "rt rr ra rd rl",
+      "event",
+      "s",
+      "rf rschema state",
+      "reference.updated",
+      null
+    ],
+    "plugin.websearch.updated": [
+      "wt wr wa wp",
+      "event",
+      "s",
+      "ws wschema wc state",
+      "websearch.updated",
+      null
+    ],
+    "provider.catalog": [
+      "wp hp",
+      "normal",
+      "s",
+      "ws wschema wprotocol",
+      "provider id and name sorted by name",
+      null
+    ],
+    "reference.alias": [
+      "rl hl rt",
+      "policy",
+      "f",
+      "rc rconfig rdocs",
+      "invalid alias skipped",
+      null
+    ],
+    "reference.editor": [
+      "ra rd rls rg",
+      "registration",
+      "s",
+      "host adapter rf rpromise reffect rschema",
+      "keyed set/delete/list/get",
+      null
+    ],
+    "reference.git": [
+      "rl hl",
+      "normal",
+      "s",
+      "rf rc rdocs",
+      "remote, branch, cache path",
+      null
+    ],
+    "reference.guidance": [
+      "rl hl",
+      "instructions",
+      "s",
+      "ri",
+      "only described references, sorted by name, deltas and removal",
+      null
+    ],
+    "reference.invalid": [
+      "rl hl",
+      "error",
+      "f",
+      "rf",
+      "invalid repository or branch skipped",
+      null
+    ],
+    "reference.local": [
+      "rl hl",
+      "normal",
+      "s",
+      "rc rf rdocs",
+      "relative, absolute, ~/",
+      null
+    ],
+    "reference.observed": [
+      "hl",
+      "normal",
+      "s",
+      "rprotocol rhttp",
+      "local list only",
+      [
+        "reference",
+        "list_result",
+        "relative_path"
+      ]
+    ],
+    "reference.public": [
+      "hl",
+      "normal",
+      "s",
+      "rprotocol rhttp rschema promise effect",
+      "source excludes description and hidden",
+      null
+    ],
+    "reference.refresh": [
+      "rl rr",
+      "error",
+      "f",
+      "rf",
+      "materialization failure logs warning",
+      null
+    ],
+    "stock.exa": [
+      "wp wa wq",
+      "registration",
+      "b",
+      "wp exa wdocs",
+      "exa",
+      null
+    ],
+    "stock.firecrawl": [
+      "wp wa wq",
+      "registration",
+      "b",
+      "wp firecrawl wdocs",
+      "firecrawl",
+      null
+    ],
+    "stock.parallel": [
+      "wp wa wq",
+      "registration",
+      "b",
+      "wp parallel wdocs",
+      "parallel",
+      null
+    ],
+    "stock.tavily": [
+      "wp wa wq",
+      "registration",
+      "b",
+      "wp tavily wdocs",
+      "tavily",
+      null
+    ],
+    "stock.tinyfish": [
+      "wp wa wq",
+      "registration",
+      "b",
+      "wp tinyfish wdocs",
+      "tinyfish",
+      null
+    ],
+    "websearch.default": [
+      "wg ws wr",
+      "normal",
+      "s",
+      "wc ws wconfig host adapter",
+      "undefined, false, random, provider ID",
+      null
+    ],
+    "websearch.mcp-limits": [
+      "wq",
+      "error",
+      "f",
+      "wm exa tinyfish",
+      "256 KiB, 25 s, JSON/SSE",
+      null
+    ],
+    "websearch.tool.cancel": [
+      "mw",
+      "policy",
+      "f",
+      "wt",
+      "Web search cancelled",
+      null
+    ],
+    "websearch.tool.http": [
+      "mw",
+      "error",
+      "f",
+      "wt",
+      [
+        "401",
+        "429",
+        "other-http",
+        "fallback"
+      ],
+      null
+    ],
+    "websearch.tool.network": [
+      "mw",
+      "policy",
+      "f",
+      "wt wdocs",
+      "sandbox.network, permission.assert before delegation",
+      null
+    ]
+  },
+  "exclusions": {
+    "codemode-library-api": [
+      "standalone-library-outside-extension-surface",
+      "code"
+    ],
+    "core-check": [
+      "internal-check",
+      "ct tool"
+    ]
+  },
+  "http": {
+    "hl": [
+      "GET",
+      "/api/reference"
+    ],
+    "hp": [
+      "GET",
+      "/api/websearch/provider"
+    ],
+    "hq": [
+      "POST",
+      "/api/websearch"
+    ]
+  },
+  "inputs": {
+    "specs/evidence/rust-m0r2-plugin-success/current-public-v232/success-map.json.gz": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/evidence/rust-m0r2-plugin-success/editor-public-v232/map.json.gz": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/map.json.gz": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/projection.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/projection.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/evidence/rust-m0r4-plugin-effects/current-public-v232/map.json.gz": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/projection.json": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "specs/evidence/rust-m3-codemode/act.json": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "specs/evidence/rust-m3-codemode/reference.json": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "specs/evidence/rust-m3-reference-guidance/act.json": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "specs/evidence/rust-m3-reference-guidance/reference.json": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "specs/evidence/rust-m4-final/closure-act.json": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "specs/evidence/rust-m5/6-011/manifest.json.gz": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/evidence/rust-m5/6-012/manifest.json.gz": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0-55-r01-instance-selection-qualification.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0-55-r02-instance-cache-qualification.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0-55-r03-instance-finalizers-qualification.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0-55-r04-reentrant-sdk-qualification.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0-55-r05-instance-storage-qualification.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0-55-r06-instance-rpc-cleanup-qualification.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0-56-r01-promise-embed-qualification.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0-56-r02-effect-embed-qualification.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0-56-r04-embedding-runtime-limits-qualification.json": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "specs/rust-m0r1-workerd-runtime-qualification.json": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+  },
+  "operations": {
+    "ce": "codemode.execute",
+    "cf": "codemode.fetch",
+    "cp": "codemode.path",
+    "cs": "codemode.search",
+    "ct": "codemode.tools-call",
+    "hl": "http.reference.list",
+    "hp": "http.websearch.providers",
+    "hq": "http.websearch.query",
+    "mw": "model.websearch",
+    "ra": "editor.reference.add",
+    "rd": "editor.reference.remove",
+    "rg": "editor.reference.get",
+    "rl": "plugin.reference.list",
+    "rls": "editor.reference.list",
+    "rr": "plugin.reference.reload",
+    "rt": "plugin.reference.transform",
+    "wa": "editor.websearch.add",
+    "wg": "editor.websearch.default.get",
+    "wp": "plugin.websearch.providers",
+    "wq": "plugin.websearch.query",
+    "wr": "plugin.websearch.reload",
+    "ws": "editor.websearch.default.set",
+    "wt": "plugin.websearch.transform"
+  },
+  "prior": {
+    "editors": "specs/evidence/rust-m0r2-plugin-success/editor-public-v232/map.json.gz",
+    "effects": "specs/evidence/rust-m0r4-plugin-effects/current-public-v232/map.json.gz",
+    "errors": "specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/map.json.gz",
+    "failure-cleanup": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/projection.json",
+    "persistence": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/projection.json",
+    "replacement": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/projection.json",
+    "success": "specs/evidence/rust-m0r2-plugin-success/current-public-v232/success-map.json.gz"
+  },
+  "sources": {
+    "adapter": "packages/plugin/src/promise/adapter.ts",
+    "cc": "packages/core/src/codemode/catalog.ts",
+    "ce": "packages/core/src/codemode/execution.ts",
+    "cf": "packages/core/src/codemode/fetch.ts",
+    "ci": "packages/core/src/codemode/instructions.ts",
+    "cj": "packages/core/src/codemode/job.ts",
+    "code": "packages/codemode/src/codemode/codemode.ts",
+    "cp": "packages/core/src/codemode/path.ts",
+    "ct": "packages/core/src/codemode/tool.ts",
+    "effect": "packages/client/src/effect/api.ts",
+    "err": "packages/protocol/src/errors.ts",
+    "exa": "packages/core/src/plugin/websearch/exa.ts",
+    "firecrawl": "packages/core/src/plugin/websearch/firecrawl.ts",
+    "flag": "packages/schema/src/config/flag.ts",
+    "host": "packages/core/src/plugin/host.ts",
+    "mcp": "packages/core/src/plugin/mcp-codemode-defaults.ts",
+    "parallel": "packages/core/src/plugin/websearch/parallel.ts",
+    "promise": "packages/client/src/promise/api.ts",
+    "rc": "packages/core/src/config/plugin/reference.ts",
+    "rconfig": "packages/schema/src/config/reference.ts",
+    "rdocs": "services/site/src/docs/content/references.mdx",
+    "reffect": "packages/plugin/src/effect/reference.ts",
+    "rf": "packages/core/src/reference.ts",
+    "rhttp": "packages/server/src/handlers/reference.ts",
+    "ri": "packages/core/src/reference/instructions.ts",
+    "rpromise": "packages/plugin/src/promise/reference.ts",
+    "rprotocol": "packages/protocol/src/groups/reference.ts",
+    "rschema": "packages/schema/src/reference.ts",
+    "runtime": "packages/codemode/src/codemode/tool-runtime.ts",
+    "state": "packages/core/src/state.ts",
+    "tavily": "packages/core/src/plugin/websearch/tavily.ts",
+    "test-catalog": "packages/core/test/codemode/catalog.test.ts",
+    "test-codemode": "packages/core/test/codemode.test.ts",
+    "test-defaults": "packages/core/test/plugin/mcp-codemode-defaults.test.ts",
+    "test-execute": "packages/core/test/tool-execute.test.ts",
+    "test-guidance": "packages/core/test/reference-instructions.test.ts",
+    "test-instructions": "packages/core/test/codemode/instructions.test.ts",
+    "test-jobs": "packages/core/test/subagent-idle-e2e.test.ts",
+    "test-reference": "packages/core/test/reference.test.ts",
+    "test-registry": "packages/core/test/tool-registry.test.ts",
+    "test-searchtool": "packages/core/test/tool-websearch.test.ts",
+    "test-selection": "packages/core/test/config/websearch.test.ts",
+    "test-stock": "packages/core/test/plugin/websearch.test.ts",
+    "test-web": "packages/core/test/websearch.test.ts",
+    "tinyfish": "packages/core/src/plugin/websearch/tinyfish.ts",
+    "tool": "packages/core/src/tool.ts",
+    "tool-error": "packages/codemode/src/codemode/tool-error.ts",
+    "wc": "packages/core/src/config/plugin/websearch.ts",
+    "wconfig": "packages/schema/src/config/websearch.ts",
+    "wdocs": "services/site/src/docs/content/websearch.mdx",
+    "weffect": "packages/plugin/src/effect/websearch.ts",
+    "whttp": "packages/server/src/handlers/websearch.ts",
+    "wm": "packages/core/src/plugin/websearch/mcp.ts",
+    "wp": "packages/core/src/plugin/websearch/index.ts",
+    "wpromise": "packages/plugin/src/promise/websearch.ts",
+    "wprotocol": "packages/protocol/src/groups/websearch.ts",
+    "ws": "packages/core/src/websearch.ts",
+    "wschema": "packages/schema/src/websearch.ts",
+    "wt": "packages/core/src/tool/plugin/websearch.ts"
+  },
+  "test_map": {
+    "catalog:103": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:110": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:126": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:132": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:152": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:164": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:180": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:203": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:214": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:224": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:239": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:247": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:256": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:264": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:271": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:276": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:290": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:302": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:312": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:37": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:48": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:57": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:71": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "catalog:96": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "codemode:18": [
+      "ce cs ct",
+      "registration",
+      "s"
+    ],
+    "codemode:55": [
+      "ce ct",
+      "error",
+      "f"
+    ],
+    "codemode:89": [
+      "ce cs ct",
+      "registration",
+      "s"
+    ],
+    "defaults:8": [
+      "ce ct",
+      "registration",
+      "s"
+    ],
+    "execute:109": [
+      "ce ct",
+      "error",
+      "f"
+    ],
+    "execute:133": [
+      "ce ct",
+      "error",
+      "f"
+    ],
+    "execute:149": [
+      "cf",
+      "policy",
+      "f"
+    ],
+    "execute:170": [
+      "cp",
+      "policy",
+      "f"
+    ],
+    "execute:174": [
+      "cp",
+      "normal",
+      "s"
+    ],
+    "execute:182": [
+      "cp",
+      "normal",
+      "s"
+    ],
+    "execute:189": [
+      "cp",
+      "normal",
+      "s"
+    ],
+    "execute:202": [
+      "ce",
+      "normal",
+      "s"
+    ],
+    "execute:206": [
+      "ce",
+      "normal",
+      "s"
+    ],
+    "execute:212": [
+      "ce",
+      "normal",
+      "s"
+    ],
+    "execute:216": [
+      "ce",
+      "normal",
+      "s"
+    ],
+    "execute:247": [
+      "cf",
+      "normal",
+      "s"
+    ],
+    "execute:258": [
+      "cf",
+      "policy",
+      "f"
+    ],
+    "execute:276": [
+      "cf",
+      "normal",
+      "s"
+    ],
+    "execute:307": [
+      "cf",
+      "normal",
+      "s"
+    ],
+    "execute:31": [
+      "ce ct",
+      "normal",
+      "s"
+    ],
+    "execute:351": [
+      "cf",
+      "policy",
+      "s"
+    ],
+    "execute:377": [
+      "cf",
+      "policy",
+      "f"
+    ],
+    "execute:395": [
+      "cf",
+      "policy",
+      "f"
+    ],
+    "execute:415": [
+      "cf",
+      "policy",
+      "f"
+    ],
+    "execute:432": [
+      "cf",
+      "policy",
+      "f"
+    ],
+    "execute:451": [
+      "ce ct",
+      "normal",
+      "s"
+    ],
+    "execute:487": [
+      "ce ct",
+      "normal",
+      "s"
+    ],
+    "execute:510": [
+      "ce ct",
+      "normal",
+      "s"
+    ],
+    "execute:57": [
+      "ce",
+      "normal",
+      "s"
+    ],
+    "execute:593": [
+      "ce",
+      "normal",
+      "s"
+    ],
+    "execute:622": [
+      "ce ct",
+      "error",
+      "f"
+    ],
+    "execute:71": [
+      "ce ct",
+      "normal",
+      "s"
+    ],
+    "guidance:112": [
+      "rl hl",
+      "instructions",
+      "s"
+    ],
+    "guidance:14": [
+      "rl hl",
+      "instructions",
+      "s"
+    ],
+    "guidance:46": [
+      "rl hl",
+      "instructions",
+      "s"
+    ],
+    "guidance:54": [
+      "rl hl",
+      "instructions",
+      "s"
+    ],
+    "guidance:77": [
+      "rl hl",
+      "instructions",
+      "s"
+    ],
+    "instructions:27": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "instructions:47": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "instructions:74": [
+      "ce cs",
+      "instructions",
+      "s"
+    ],
+    "jobs:354": [
+      "ce",
+      "scope",
+      "s"
+    ],
+    "jobs:371": [
+      "ce",
+      "scope",
+      "s"
+    ],
+    "reference:133": [
+      "rt rl ra rls rg rd",
+      "event",
+      "s"
+    ],
+    "reference:171": [
+      "rl hl rt ra",
+      "registration",
+      "s"
+    ],
+    "reference:193": [
+      "rl hl rt ra",
+      "registration",
+      "s"
+    ],
+    "reference:210": [
+      "rl hl rt ra",
+      "registration",
+      "s"
+    ],
+    "reference:22": [
+      "rg rls ra rt",
+      "registration",
+      "s"
+    ],
+    "reference:42": [
+      "rt rl ra rls rg rd",
+      "event",
+      "s"
+    ],
+    "registry:93": [
+      "cp",
+      "policy",
+      "f"
+    ],
+    "registry:99": [
+      "cp",
+      "policy",
+      "s"
+    ],
+    "searchtool:115": [
+      "mw",
+      "policy",
+      "f"
+    ],
+    "searchtool:158": [
+      "mw",
+      "normal",
+      "s"
+    ],
+    "searchtool:199": [
+      "mw",
+      "normal",
+      "s"
+    ],
+    "searchtool:220": [
+      "mw",
+      "policy",
+      "b"
+    ],
+    "searchtool:277": [
+      "mw",
+      "policy",
+      "b"
+    ],
+    "searchtool:296": [
+      "mw",
+      "policy",
+      "b"
+    ],
+    "searchtool:336": [
+      "mw",
+      "policy",
+      "b"
+    ],
+    "searchtool:365": [
+      "mw",
+      "policy",
+      "b"
+    ],
+    "searchtool:382": [
+      "mw",
+      "policy",
+      "f"
+    ],
+    "searchtool:401": [
+      "mw",
+      "policy",
+      "b"
+    ],
+    "searchtool:435": [
+      "mw",
+      "policy",
+      "f"
+    ],
+    "searchtool:462": [
+      "mw",
+      "policy",
+      "f"
+    ],
+    "selection:18": [
+      "wr wg ws",
+      "registration",
+      "s"
+    ],
+    "stock:102": [
+      "wa wt wp wq",
+      "registration",
+      "s"
+    ],
+    "stock:148": [
+      "wa wt wp wq",
+      "registration",
+      "s"
+    ],
+    "stock:223": [
+      "wa wt wp wq",
+      "registration",
+      "s"
+    ],
+    "stock:290": [
+      "wa wt wp wq",
+      "registration",
+      "s"
+    ],
+    "stock:47": [
+      "wa wq",
+      "error",
+      "f"
+    ],
+    "stock:61": [
+      "wa wt wp wq",
+      "registration",
+      "s"
+    ],
+    "stock:86": [
+      "wa wt wp wq",
+      "registration",
+      "s"
+    ],
+    "web:110": [
+      "wt wr wg ws wq",
+      "registration",
+      "s"
+    ],
+    "web:125": [
+      "wt wr wg ws wq",
+      "registration",
+      "s"
+    ],
+    "web:138": [
+      "wt wr wg ws wq",
+      "registration",
+      "s"
+    ],
+    "web:150": [
+      "wq",
+      "normal",
+      "s"
+    ],
+    "web:169": [
+      "wt wr wg ws wq",
+      "registration",
+      "s"
+    ],
+    "web:183": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:220": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:259": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:277": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:297": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:315": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:341": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:360": [
+      "wt wr wg ws wq",
+      "registration",
+      "s"
+    ],
+    "web:373": [
+      "wt wr wg ws wq",
+      "registration",
+      "s"
+    ],
+    "web:394": [
+      "wq mw",
+      "scope",
+      "s"
+    ],
+    "web:422": [
+      "wq mw",
+      "scope",
+      "s"
+    ],
+    "web:447": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:469": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:47": [
+      "wp wt wa",
+      "registration",
+      "s"
+    ],
+    "web:521": [
+      "wq hq mw",
+      "policy",
+      "b"
+    ],
+    "web:541": [
+      "wq mw",
+      "scope",
+      "s"
+    ],
+    "web:589": [
+      "wq hq",
+      "error",
+      "f"
+    ],
+    "web:599": [
+      "wq hq",
+      "error",
+      "f"
+    ],
+    "web:609": [
+      "wp wt wa",
+      "registration",
+      "s"
+    ],
+    "web:63": [
+      "wq",
+      "normal",
+      "s"
+    ],
+    "web:89": [
+      "wq hq",
+      "error",
+      "f"
+    ],
+    "web:99": [
+      "wt wr wg ws wq",
+      "registration",
+      "s"
+    ]
+  },
+  "test_sources": {
+    "catalog": "cc ci",
+    "codemode": "ct tool",
+    "defaults": "mcp",
+    "execute": "ct runtime",
+    "guidance": "ri",
+    "instructions": "ci cc",
+    "jobs": "cj flag",
+    "reference": "rf rc",
+    "registry": "tool cp flag",
+    "searchtool": "wt ws",
+    "selection": "wc wconfig",
+    "stock": "wp wm exa parallel firecrawl tavily tinyfish",
+    "web": "ws wdocs"
+  },
+  "variants": {
+    "defaults:8": [
+      "executor remote",
+      "executor local",
+      "cloudflare code mode",
+      "cloudflare raw tools",
+      "cloudflare docs",
+      "explicit true",
+      "explicit false",
+      "exa",
+      "unrelated",
+      "posthog",
+      "posthog eu with auth",
+      "posthog explicit code mode",
+      "posthog mode in url",
+      "posthog mode header",
+      "posthog without code mode"
+    ],
+    "execute:247": [
+      "return with a live reader",
+      "reader cancellation",
+      "break from async iteration"
+    ],
+    "jobs:354": [
+      "a fast script returns normally",
+      "a slow script stays in the foreground with the flag off"
+    ],
+    "stock:47": [
+      "opencode.websearch.exa",
+      "opencode.websearch.parallel",
+      "opencode.websearch.firecrawl",
+      "opencode.websearch.tavily",
+      "opencode.websearch.tinyfish"
+    ],
+    "web:297": [
+      "120",
+      "Thu, 01 Jan 1970 00:02:00 GMT",
+      null,
+      "invalid",
+      "",
+      "-1"
+    ],
+    "web:541": [
+      "delete",
+      "move"
+    ]
+  }
+}
