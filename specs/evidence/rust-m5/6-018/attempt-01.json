@@ -1,0 +1,18 @@
+{
+  "story": "6-018",
+  "task": "M5.18.r01",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "scope": "Установить эталон создания и выбора Git worktree по M0 и закреплённой версии 2.3.2. Реализовать и проверить публичное поведение Rust на отдельном временном Git-репозитории без изменений пользовательских данных.",
+  "result": "Cargo check остановлен. У закреплённого Tokio не включён модуль process, необходимый для асинхронного управления Git. Единственное запланированное наблюдение Original успешно, повтор не нужен.",
+  "passed": [
+    "fmt",
+    "bridge typecheck",
+    "bun run check 35/35"
+  ],
+  "failed": "cargo check --locked --offline --all-targets",
+  "diagnostic": "E0433 cli/src/tui_worktree.rs:142 tokio process feature disabled",
+  "log_sha256": "da04a441ec3ef7c335aad7524fd8dc122e4ef1f065e961bdd0be6277b1a38faf",
+  "production_patch_sha256": "b8ff3f466604c0f363e9ad8df2c200861446f74e9006f3d99b73fd374fdd8df0",
+  "original_reference": "specs/evidence/rust-m5/6-018/reference.json"
+}

@@ -1,0 +1,27 @@
+{
+  "story": "6-018",
+  "task": "M5.18.r01",
+  "attempt": 4,
+  "status": "unsuccessful",
+  "scope": "W02. Сопоставить отдельные корни и ID, наблюдать фактический JSON события session.created. Сверить заголовок и закрытие обеих версий. Полностью проверить публичные исходы, регрессии и затронутое ревью.",
+  "result": "Создание worktree, событие session.created и фильтры прошли. Прогон прежнего профиля не дошёл до запуска сервера. Оба временных репозитория созданы в одну секунду с идентичными корневыми коммитами и получили один SHA.",
+  "passed": [
+    "fmt",
+    "cargo check",
+    "clippy -D warnings",
+    "release build",
+    "W01–05 selected-a/default-head and SSE",
+    "placement 2",
+    "TUI 4"
+  ],
+  "public_checks": 2,
+  "public_failed": 1,
+  "log_sha256": "86df4b7717d583348d645bced0f2ef439a2ba79b6a1e02541627fb317cd75ce7",
+  "cleanup": {
+    "returncode": 1,
+    "remaining": [],
+    "removed": true
+  },
+  "diff_sha256": "cc617b06aee75443ed8140407a6f64ce74feb48921862bc23637d37f745263ce",
+  "fixture_head": "2f0a25c41e8565d6a1664edf8065217e2b85d80c"
+}
