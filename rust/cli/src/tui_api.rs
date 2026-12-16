@@ -8,6 +8,7 @@ pub(super) struct Api {
     db: Mutex<Connection>,
     directory: String,
     model: String,
+    config: tui_config::Config,
     pub(super) url: Mutex<String>,
     events: tokio::sync::broadcast::Sender<String>,
     active: Mutex<HashMap<String, Value>>,
@@ -59,6 +60,7 @@ impl Api {
             db: Mutex::new(db),
             directory: get("--directory")?.into(),
             model: get("--model")?.into(),
+            config: tui_config::Config::load(get("--directory")?),
             url: Mutex::new(String::new()),
             events: tokio::sync::broadcast::channel(256).0,
             active: Mutex::new(HashMap::new()),
@@ -1095,7 +1097,8 @@ async fn route_api(
             "/api/location" => Some(location.clone()),
             // Legacy V1 import is not required in the validated native storage domain.
             "/api/experimental/migration/v1" => Some(json!({"status":"completed"})),
-            "/api/project" | "/api/config" => Some(json!([])),
+            "/api/project" => Some(json!([])),
+            "/api/config" => Some(json!(api.config.entries)),
             "/api/vcs" => Some(json!({"location":location,"data":{"branch":{}}})),
             "/api/reference" => {
                 let data = match rpc(state, json!({"op":"reference.list"})).await {
@@ -1104,13 +1107,15 @@ async fn route_api(
                 };
                 Some(json!({"location":location,"data":data}))
             }
-            "/api/model" => Some(json!({"location":location,"data":[api.model_info()]})),
+            "/api/model" => Some(
+                json!({"location":location,"data":if api.config.providers.is_empty() { vec![api.model_info()] } else { api.config.models.clone() }}),
+            ),
             "/api/model/default" => Some(json!({"location":location,"data":api.model_info()})),
             "/api/agent" => Some(
                 json!({"location":location,"data":[{"id":"rust","name":"rust","description":"Experimental native text-only backend","mode":"primary","hidden":false,"model":api.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}]}),
             ),
             "/api/provider" => Some(
-                json!({"location":location,"data":[{"id":"rust","name":"Experimental native text-only","activation":"enabled","package":"rust"}]}),
+                json!({"location":location,"data":if api.config.providers.is_empty() { vec![json!({"id":"rust","name":"Experimental native text-only","activation":"enabled","package":"rust"})] } else { api.config.providers.clone() }}),
             ),
             "/api/mcp/resource" => {
                 Some(json!({"location":location,"data":{"resources":[],"templates":[]}}))
@@ -1127,6 +1132,15 @@ async fn route_api(
         };
         if let Some(value) = value {
             return reply(200, value);
+        }
+        if let Some(id) = path.strip_prefix("/api/provider/") {
+            let provider = api.config.providers.iter().find(|provider| provider["id"] == id).cloned().or_else(|| {
+                (api.config.providers.is_empty() && id == "rust").then(|| json!({"id":"rust","name":"Experimental native text-only","activation":"enabled","package":"rust"}))
+            });
+            return match provider {
+                Some(provider) => reply(200, json!({"location":location,"data":provider})),
+                None => failure(404, "Provider not found"),
+            };
         }
     }
     session_route(state, api, method, path, query, body).await

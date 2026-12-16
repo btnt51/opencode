@@ -21,6 +21,8 @@ use tokio::sync::{mpsc, oneshot, Semaphore};
 
 #[path = "tui_api.rs"]
 mod tui_api;
+#[path = "tui_config.rs"]
+mod tui_config;
 
 type Body = http_body_util::combinators::UnsyncBoxBody<Bytes, Infallible>;
 struct Pending {
