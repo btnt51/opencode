@@ -21,8 +21,33 @@ export async function loadPlugin(
   signal.throwIfAborted()
   if (!validPluginTarget(target)) throw new Error("Invalid plugin target")
   if (isAbsolute(target)) {
-    const { pathToFileURL } = await import("node:url")
-    return (await import(pathToFileURL(target).href)).default
+    const { stat } = await import("node:fs/promises")
+    if ((await stat(target)).isFile()) {
+      const { pathToFileURL } = await import("node:url")
+      return (await import(pathToFileURL(target).href)).default
+    }
+    const { Host } = await import("@opencode/plugin/host")
+    const manifest: unknown = await Bun.file(join(target, "package.json"))
+      .json()
+      .catch(() => undefined)
+    // Host.resolve in the retained runtime predates named local packages.
+    // Match 2.3.2: exports use the package's own name; otherwise resolve the
+    // conventional server file before the root entrypoint.
+    const name =
+      manifest &&
+      typeof manifest === "object" &&
+      !Array.isArray(manifest) &&
+      "exports" in manifest &&
+      "name" in manifest &&
+      typeof manifest.name === "string"
+        ? manifest.name
+        : undefined
+    const entrypoint = Host.resolve({ directory: target, ...(name === undefined ? {} : { name }) }).server
+    if (!entrypoint) throw new Error("Plugin server entrypoint not found")
+    const loaded = await Host.load(entrypoint)
+    if (!loaded || typeof loaded !== "object" || !("default" in loaded))
+      throw new Error("Plugin default export not found")
+    return loaded.default
   }
   if (registry !== undefined) {
     const url = new URL(registry)

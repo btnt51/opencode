@@ -92,7 +92,7 @@ fn validate_selection(value: &Value) -> Result<Value> {
                 .as_str()
                 .is_none_or(|target| {
                     if Path::new(target).is_absolute() {
-                        return !Path::new(target).is_file();
+                        return !Path::new(target).is_file() && !Path::new(target).is_dir();
                     }
                     !regex::Regex::new(r"^(?:@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*@(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$")
                         .is_ok_and(|pattern| pattern.is_match(target))
