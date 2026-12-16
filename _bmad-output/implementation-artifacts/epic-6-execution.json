@@ -1,0 +1,696 @@
+{
+  "epic": 6,
+  "platform": "linux-arm64",
+  "status": "in-progress",
+  "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
+  "accepted": 0,
+  "total": 63,
+  "product_baseline": "9e65a70decbc05dd9490365f04526d3514bffe30",
+  "product_branch": "epic-six",
+  "reference": "specs/rust-m0-65-r04-epic-closure-qualification.json",
+  "dependencies": [
+    "epic-4-execution.json",
+    "epic-5-execution.json"
+  ],
+  "stories": [
+    {
+      "id": "6-001",
+      "legacy_task_id": "M5.01.r01",
+      "title": "Merge provider config/defaults",
+      "dependencies": "M0.32",
+      "acceptance": "Значения и приоритет источников равны M0.32 reference",
+      "status": "in-progress",
+      "budget_id": "M5.01.r01",
+      "attempts_used": 7,
+      "last_evidence": "specs/evidence/rust-m5/6-001/attempt-06.json",
+      "checkpoints": [
+        {
+          "requirements": "C01–C09",
+          "candidate": "5b8aff050217e92a280af8cd163ea3b7e85203dc",
+          "evidence": "specs/evidence/rust-m5/6-001/attempt-06.json",
+          "scope": "Проверены локальные конфигурации и преобразования OpenAI. Приёмка всей истории остаётся открытой."
+        }
+      ]
+    },
+    {
+      "id": "6-002",
+      "legacy_task_id": "M5.02.r01",
+      "title": "Login hook success",
+      "dependencies": "M0.32, M4 policy",
+      "acceptance": "Контрактный login завершает тот же переход состояния",
+      "status": "planned"
+    },
+    {
+      "id": "6-003",
+      "legacy_task_id": "M5.03.r000",
+      "title": "Manifest native protocol IDs и требуемых capabilities",
+      "dependencies": "M0.33",
+      "acceptance": "Зафиксирован полный M0.33 перечень protocol ID × text/tools/usage/cache/reasoning/continuation/errors; каждый атом снабжён source case ID",
+      "status": "planned"
+    },
+    {
+      "id": "6-004",
+      "legacy_task_id": "M5.04.r000",
+      "title": "Manifest JS AI SDK provider IDs × model/stream/abort/resource/errors",
+      "dependencies": "M0.33",
+      "acceptance": "Источники — M0.33 и реально поддерживаемые SDK; versions pinned",
+      "status": "planned"
+    },
+    {
+      "id": "6-005",
+      "legacy_task_id": "M5.05.r000",
+      "title": "Manifest каждого inline media route из M0.34",
+      "dependencies": "M0.34",
+      "acceptance": "Заморожены route/model/body/result/error case IDs",
+      "status": "planned"
+    },
+    {
+      "id": "6-006",
+      "legacy_task_id": "M5.06.r000",
+      "title": "Manifest streaming media routes",
+      "dependencies": "M0.34",
+      "acceptance": "Есть конечные cases framing/decoder/end/cancel/error",
+      "status": "planned"
+    },
+    {
+      "id": "6-007",
+      "legacy_task_id": "M5.07.r000",
+      "title": "Manifest queued media routes и состояния",
+      "dependencies": "M0.34",
+      "acceptance": "M0.34 submit/poll/resume/cancel/terminal error cases перечислены",
+      "status": "planned"
+    },
+    {
+      "id": "6-008",
+      "legacy_task_id": "M5.08.r01",
+      "title": "Package plugin source",
+      "dependencies": "M0.53–56",
+      "acceptance": "Установка/загрузка по pinned package fixture успешна",
+      "status": "planned"
+    },
+    {
+      "id": "6-009",
+      "legacy_task_id": "M5.08.r02",
+      "title": "Local plugin source",
+      "dependencies": "M0.53–56",
+      "acceptance": "Локальный plugin загружается из того же пути/версии",
+      "status": "planned"
+    },
+    {
+      "id": "6-010",
+      "legacy_task_id": "M5.08.r03",
+      "title": "Git source/ref",
+      "dependencies": "M0.53–56",
+      "acceptance": "Зафиксированный ref разрешается в тот же plugin",
+      "status": "planned"
+    },
+    {
+      "id": "6-011",
+      "legacy_task_id": "M5.09.r000",
+      "title": "Manifest Promise domain/method IDs из M0.53",
+      "dependencies": "M0.53",
+      "acceptance": "Каждая пара domain/method и transform/hook/error cases имеет stable ID",
+      "status": "planned"
+    },
+    {
+      "id": "6-012",
+      "legacy_task_id": "M5.10.r000",
+      "title": "Manifest Effect domain/method/scope IDs",
+      "dependencies": "M0.53",
+      "acceptance": "Все M0.53 cases и finalizer expectations записаны",
+      "status": "planned"
+    },
+    {
+      "id": "6-013",
+      "legacy_task_id": "M5.12.r01",
+      "title": "Storage read/write через RPC",
+      "dependencies": "M3 durable state, M1 bridge",
+      "acceptance": "Значения видны plugin, host не открывает product DB",
+      "status": "planned"
+    },
+    {
+      "id": "6-014",
+      "legacy_task_id": "M5.13.r01",
+      "title": "RPC callback correlation",
+      "dependencies": "M1 bridge",
+      "acceptance": "Один callback получает свой correlation/result",
+      "status": "planned"
+    },
+    {
+      "id": "6-015",
+      "legacy_task_id": "M5.14.r000",
+      "title": "Manifest M0.54 unchanged legacy plugin fixtures × legacy entrypoint",
+      "dependencies": "M0.54",
+      "acceptance": "Все entrypoint IDs и fixture hashes закреплены",
+      "status": "planned"
+    },
+    {
+      "id": "6-016",
+      "legacy_task_id": "M5.15.r000",
+      "title": "Manifest baseline MCP transport IDs",
+      "dependencies": "M0.31, M0.34",
+      "acceptance": "Все transport IDs из M0.31/.34 pinned",
+      "status": "planned"
+    },
+    {
+      "id": "6-017",
+      "legacy_task_id": "M5.17.r01",
+      "title": "Skills/commands discovery/precedence",
+      "dependencies": "M0.56",
+      "acceptance": "Найден тот же набор и порядок источников",
+      "status": "planned"
+    },
+    {
+      "id": "6-018",
+      "legacy_task_id": "M5.18.r01",
+      "title": "Git worktree create/select",
+      "dependencies": "M0.55, M4",
+      "acceptance": "Создана ожидаемая ветка/worktree на отдельном fixture",
+      "status": "planned"
+    },
+    {
+      "id": "6-019",
+      "legacy_task_id": "M5.19.r01",
+      "title": "Omitted workspaceID",
+      "dependencies": "M3 placement",
+      "acceptance": "Сессия остаётся implicit-local",
+      "status": "planned"
+    },
+    {
+      "id": "6-020",
+      "legacy_task_id": "M5.19.r02",
+      "title": "Explicit existing placement",
+      "dependencies": "M3 placement",
+      "acceptance": "Разрешённая Location используется",
+      "status": "planned"
+    },
+    {
+      "id": "6-021",
+      "legacy_task_id": "M5.19.r03",
+      "title": "Move",
+      "dependencies": "M3 placement",
+      "acceptance": "Move переносит state/cleanup как reference",
+      "status": "planned"
+    },
+    {
+      "id": "6-022",
+      "legacy_task_id": "M5.20.r000",
+      "title": "Manifest websearch/codemode/reference operation IDs из M0.55–56",
+      "dependencies": "M0.55–56",
+      "acceptance": "Каждый public operation/error case закреплён",
+      "status": "planned"
+    },
+    {
+      "id": "6-023",
+      "legacy_task_id": "M5.21.r01",
+      "title": "`/goal` registration/discovery",
+      "dependencies": "M0.59, M3",
+      "acceptance": "Tool/command видно в тех же условиях",
+      "status": "planned"
+    },
+    {
+      "id": "6-024",
+      "legacy_task_id": "M5.01.r02",
+      "title": "Каталог provider/model metadata",
+      "dependencies": "M5.01.r01, M0.32",
+      "acceptance": "Один запрос каталога возвращает те же записи/поля",
+      "status": "planned"
+    },
+    {
+      "id": "6-025",
+      "legacy_task_id": "M5.02.r02",
+      "title": "Token read/write",
+      "dependencies": "M5.02.r01",
+      "acceptance": "Значение доступно нужному запросу; секрет не попадает в public output",
+      "status": "planned"
+    },
+    {
+      "id": "6-026",
+      "legacy_task_id": "M5.08.r04",
+      "title": "Dependency resolution",
+      "dependencies": "M5.08.r01–03",
+      "acceptance": "Lock/dependency graph и import результат совпали",
+      "status": "planned"
+    },
+    {
+      "id": "6-027",
+      "legacy_task_id": "M5.08.r05",
+      "title": "Options defaults/validation",
+      "dependencies": "M5.08.r01–03",
+      "acceptance": "Один valid и каждый declared invalid option дают ожидаемый результат",
+      "status": "planned"
+    },
+    {
+      "id": "6-028",
+      "legacy_task_id": "M5.12.r02",
+      "title": "Storage scan/revision",
+      "dependencies": "M5.12.r01",
+      "acceptance": "Порядок/ревизии совпали",
+      "status": "planned"
+    },
+    {
+      "id": "6-029",
+      "legacy_task_id": "M5.12.r03",
+      "title": "Storage restart readback",
+      "dependencies": "M5.12.r01",
+      "acceptance": "Записанное переживает restart",
+      "status": "planned"
+    },
+    {
+      "id": "6-030",
+      "legacy_task_id": "M5.12.r04",
+      "title": "Unauthorized/direct DB access",
+      "dependencies": "M5.12.r01, M4",
+      "acceptance": "Запрещённый доступ отклонён и не меняет state",
+      "status": "planned"
+    },
+    {
+      "id": "6-031",
+      "legacy_task_id": "M5.13.r02",
+      "title": "Callback cancellation",
+      "dependencies": "M5.13.r01",
+      "acceptance": "Отмена видна обоим концам и освобождает ожидание",
+      "status": "planned"
+    },
+    {
+      "id": "6-032",
+      "legacy_task_id": "M5.13.r03",
+      "title": "RPC error propagation",
+      "dependencies": "M5.13.r01",
+      "acceptance": "Типизированная ошибка проходит round trip",
+      "status": "planned"
+    },
+    {
+      "id": "6-033",
+      "legacy_task_id": "M5.13.r04",
+      "title": "Reentrant SDK callback",
+      "dependencies": "M5.13.r01, M3",
+      "acceptance": "Обратный вызов при pending RPC завершается в deadline без deadlock",
+      "status": "planned"
+    },
+    {
+      "id": "6-034",
+      "legacy_task_id": "M5.16.r01",
+      "title": "MCP auth success",
+      "dependencies": "M5.15, M4",
+      "acceptance": "Controlled provider выдаёт то же credential state",
+      "status": "planned"
+    },
+    {
+      "id": "6-035",
+      "legacy_task_id": "M5.17.r02",
+      "title": "Parameters",
+      "dependencies": "M5.17.r01",
+      "acceptance": "Valid/invalid invocation даёт те же validation outcomes",
+      "status": "planned"
+    },
+    {
+      "id": "6-036",
+      "legacy_task_id": "M5.17.r03",
+      "title": "Rendering",
+      "dependencies": "M5.17.r01",
+      "acceptance": "Rendered instruction/command text совпадает",
+      "status": "planned"
+    },
+    {
+      "id": "6-037",
+      "legacy_task_id": "M5.17.r05",
+      "title": "Errors/priority",
+      "dependencies": "M5.17.r01",
+      "acceptance": "Conflict и failure дают ожидаемые выбор/ошибку",
+      "status": "planned"
+    },
+    {
+      "id": "6-038",
+      "legacy_task_id": "M5.18.r02",
+      "title": "Git diff",
+      "dependencies": "M5.18.r01",
+      "acceptance": "Diff совпадает с внесёнными изменениями",
+      "status": "planned"
+    },
+    {
+      "id": "6-039",
+      "legacy_task_id": "M5.18.r04",
+      "title": "Cleanup",
+      "dependencies": "M5.18.r01, M4",
+      "acceptance": "Только принадлежащие задаче процессы/ресурсы закрыты",
+      "status": "planned"
+    },
+    {
+      "id": "6-040",
+      "legacy_task_id": "M5.18.r05",
+      "title": "Conflict/failure",
+      "dependencies": "M5.18.r01",
+      "acceptance": "Занятая ветка не перезаписывается, исходник сохранён",
+      "status": "planned"
+    },
+    {
+      "id": "6-041",
+      "legacy_task_id": "M5.19.r04",
+      "title": "Cleanup/failure",
+      "dependencies": "M5.19.r03, M4",
+      "acceptance": "Ошибка move не теряет session и удаляет только owned state",
+      "status": "planned"
+    },
+    {
+      "id": "6-042",
+      "legacy_task_id": "M5.21.r02",
+      "title": "Goal instructions",
+      "dependencies": "M5.21.r01",
+      "acceptance": "Состав/порядок инструкции совпадает",
+      "status": "planned"
+    },
+    {
+      "id": "6-043",
+      "legacy_task_id": "M5.01.r03",
+      "title": "Выбор настроенной модели",
+      "dependencies": "M5.01.r01–02",
+      "acceptance": "Та же модель/provider разрешены и выбраны",
+      "status": "planned"
+    },
+    {
+      "id": "6-044",
+      "legacy_task_id": "M5.02.r03",
+      "title": "Refresh success",
+      "dependencies": "M5.02.r02",
+      "acceptance": "Истёкший token обновляется как reference",
+      "status": "planned"
+    },
+    {
+      "id": "6-045",
+      "legacy_task_id": "M5.02.r04",
+      "title": "Refresh refusal/expiry",
+      "dependencies": "M5.02.r02",
+      "acceptance": "Ошибка и состояние совпадают; secret redacted",
+      "status": "planned"
+    },
+    {
+      "id": "6-046",
+      "legacy_task_id": "M5.02.r05",
+      "title": "Logout/revocation",
+      "dependencies": "M5.02.r02",
+      "acceptance": "Повторный read подтверждает удаление/отзыв",
+      "status": "planned"
+    },
+    {
+      "id": "6-047",
+      "legacy_task_id": "M5.08.r06",
+      "title": "Source/dependency failures",
+      "dependencies": "M5.08.r01–05",
+      "acceptance": "Отказ одного источника не оставляет частично зарегистрированный plugin",
+      "status": "planned"
+    },
+    {
+      "id": "6-048",
+      "legacy_task_id": "M5.16.r02",
+      "title": "MCP refresh success/failure",
+      "dependencies": "M5.16.r01",
+      "acceptance": "Обе ветки имеют reference outcome",
+      "status": "planned"
+    },
+    {
+      "id": "6-049",
+      "legacy_task_id": "M5.16.r03",
+      "title": "MCP logout/persistence",
+      "dependencies": "M5.16.r01",
+      "acceptance": "Logout удаляет credential после restart",
+      "status": "planned"
+    },
+    {
+      "id": "6-050",
+      "legacy_task_id": "M5.16.r04",
+      "title": "MCP reconnect",
+      "dependencies": "M5.15, M5.16.r01",
+      "acceptance": "Reconnect после потери соединения без дублированной регистрации",
+      "status": "planned"
+    },
+    {
+      "id": "6-051",
+      "legacy_task_id": "M5.16.r05",
+      "title": "MCP refused auth",
+      "dependencies": "M5.16.r01, M4",
+      "acceptance": "Controlled refusal redacted, state preserved",
+      "status": "planned"
+    },
+    {
+      "id": "6-052",
+      "legacy_task_id": "M5.17.r04",
+      "title": "Invocation",
+      "dependencies": "M5.17.r02–03, M4",
+      "acceptance": "Один command вызывает ожидаемый operation/result",
+      "status": "planned"
+    },
+    {
+      "id": "6-053",
+      "legacy_task_id": "M5.18.r03",
+      "title": "VCS plugin callback",
+      "dependencies": "M5.18.r01–02",
+      "acceptance": "Callback получает правильный repo/ref/diff",
+      "status": "planned"
+    },
+    {
+      "id": "6-054",
+      "legacy_task_id": "M5.21.r03",
+      "title": "Goal complete",
+      "dependencies": "M5.21.r01–02",
+      "acceptance": "Complete state/output совпадают",
+      "status": "planned"
+    },
+    {
+      "id": "6-055",
+      "legacy_task_id": "M5.21.r04",
+      "title": "Goal blocked/error",
+      "dependencies": "M5.21.r01–02",
+      "acceptance": "Blocked/error состояние фиксируется корректно",
+      "status": "planned"
+    },
+    {
+      "id": "6-056",
+      "legacy_task_id": "M5.01.r04",
+      "title": "Ошибка неизвестной модели/provider",
+      "dependencies": "M5.01.r01–03",
+      "acceptance": "Тот же public error/status, побочные изменения отсутствуют",
+      "status": "planned"
+    },
+    {
+      "id": "6-057",
+      "legacy_task_id": "M5.11.r01",
+      "title": "Plugin source/open",
+      "dependencies": "M5.08",
+      "acceptance": "Открытие публикует те же регистрации",
+      "status": "planned"
+    },
+    {
+      "id": "6-058",
+      "legacy_task_id": "M5.11.r02",
+      "title": "Reload/replacement",
+      "dependencies": "M5.11.r01",
+      "acceptance": "Новая версия активна, прежняя registration закрыта",
+      "status": "planned"
+    },
+    {
+      "id": "6-059",
+      "legacy_task_id": "M5.11.r03",
+      "title": "Dispose",
+      "dependencies": "M5.11.r01",
+      "acceptance": "Registrations/process/resources освобождены",
+      "status": "planned"
+    },
+    {
+      "id": "6-060",
+      "legacy_task_id": "M5.11.r04",
+      "title": "Failed registration rollback",
+      "dependencies": "M5.11.r01",
+      "acceptance": "Частичная регистрация отсутствует после отказа",
+      "status": "planned"
+    },
+    {
+      "id": "6-061",
+      "legacy_task_id": "M5.22.r01",
+      "title": "Сверка всех V2 M5 IDs",
+      "dependencies": "M5.01–21",
+      "acceptance": "Manifest не содержит незакрытых обязательных V2 cases",
+      "status": "planned"
+    },
+    {
+      "id": "6-062",
+      "legacy_task_id": "M5.22.r02",
+      "title": "Сверка legacy IDs и реально доступных plugins",
+      "dependencies": "M5.22.r01",
+      "acceptance": "Каждый unchanged fixture принят; отсутствующее обязательное evidence явно открыто",
+      "status": "planned"
+    },
+    {
+      "id": "6-063",
+      "legacy_task_id": "M5.22.r03",
+      "title": "Итоговый M5 candidate review",
+      "dependencies": "M5.22.r01–02",
+      "acceptance": "Один candidate проходит все обязательные domain cases",
+      "status": "planned"
+    }
+  ],
+  "family_templates": [
+    {
+      "template": "M5.03.r.<protocol-id>.text",
+      "dependencies": "M5.03.r000, M2 adapter (если тот же protocol)",
+      "acceptance": "Все назначенные text cases совпали с reference"
+    },
+    {
+      "template": "M5.03.r.<protocol-id>.tools",
+      "dependencies": "M5.03.r000",
+      "acceptance": "Аргументы, вызов и ответ совпали"
+    },
+    {
+      "template": "M5.03.r.<protocol-id>.usage-cache",
+      "dependencies": "M5.03.r000",
+      "acceptance": "Поля, единицы и пропуски совпали"
+    },
+    {
+      "template": "M5.03.r.<protocol-id>.reasoning-continuation",
+      "dependencies": "M5.03.r000",
+      "acceptance": "Границы/порядок продолжения совпали"
+    },
+    {
+      "template": "M5.03.r.<protocol-id>.errors",
+      "dependencies": "M5.03.r000",
+      "acceptance": "Каждый объявленный case даёт ожидаемую ошибку без зависшего stream"
+    },
+    {
+      "template": "M5.04.r.<sdk-id>.models",
+      "dependencies": "M5.04.r000, M5.01",
+      "acceptance": "Совместимые данные и errors"
+    },
+    {
+      "template": "M5.04.r.<sdk-id>.stream",
+      "dependencies": "M5.04.r000",
+      "acceptance": "Порядок, content и terminal frame совпадают"
+    },
+    {
+      "template": "M5.04.r.<sdk-id>.abort",
+      "dependencies": "M5.04.r000",
+      "acceptance": "Cancel завершает stream/ресурсы с ожидаемым исходом"
+    },
+    {
+      "template": "M5.04.r.<sdk-id>.resources",
+      "dependencies": "M5.04.r000",
+      "acceptance": "Ресурсы создаются/освобождаются как reference"
+    },
+    {
+      "template": "M5.04.r.<sdk-id>.errors",
+      "dependencies": "M5.04.r000",
+      "acceptance": "Provider error переводится в совместимую явную ошибку"
+    },
+    {
+      "template": "M5.05.r.<route-id>.body-result",
+      "dependencies": "M5.05.r000",
+      "acceptance": "Body/result точны для каждого закреплённого model case"
+    },
+    {
+      "template": "M5.05.r.<route-id>.errors",
+      "dependencies": "M5.05.r000",
+      "acceptance": "Model-specific и transport failures совпали"
+    },
+    {
+      "template": "M5.06.r.<route-id>.frames",
+      "dependencies": "M5.06.r000",
+      "acceptance": "Каждый frame декодируется в ожидаемый порядок/значение"
+    },
+    {
+      "template": "M5.06.r.<route-id>.termination",
+      "dependencies": "M5.06.r000",
+      "acceptance": "Завершение/неполный поток различаются как reference"
+    },
+    {
+      "template": "M5.06.r.<route-id>.cancel",
+      "dependencies": "M5.06.r000, M4",
+      "acceptance": "Cancel останавливает источник и освобождает ресурсы"
+    },
+    {
+      "template": "M5.06.r.<route-id>.errors",
+      "dependencies": "M5.06.r000",
+      "acceptance": "Ошибка видна потребителю, stream закрыт"
+    },
+    {
+      "template": "M5.07.r.<route-id>.submit",
+      "dependencies": "M5.07.r000",
+      "acceptance": "Request и возвращённый job ID/state совпали"
+    },
+    {
+      "template": "M5.07.r.<route-id>.poll-resume",
+      "dependencies": "M5.07.r000",
+      "acceptance": "Промежуточные и terminal states совпали"
+    },
+    {
+      "template": "M5.07.r.<route-id>.cancel-error",
+      "dependencies": "M5.07.r000, M4",
+      "acceptance": "Cancel/final error останавливают дальнейшую работу"
+    },
+    {
+      "template": "M5.09.r.<domain>.<method>.transform-order",
+      "dependencies": "M5.09.r000",
+      "acceptance": "Значение и порядок совпали с unchanged plugin"
+    },
+    {
+      "template": "M5.09.r.<domain>.<method>.error",
+      "dependencies": "M5.09.r000",
+      "acceptance": "Та же ошибка/cleanup на fixture"
+    },
+    {
+      "template": "M5.10.r.<domain>.<method>.scope",
+      "dependencies": "M5.10.r000",
+      "acceptance": "Результат и закрытие scope совпали"
+    },
+    {
+      "template": "M5.10.r.<domain>.<method>.finalizer",
+      "dependencies": "M5.10.r000",
+      "acceptance": "Finalizer вызван ровно согласно baseline"
+    },
+    {
+      "template": "M5.14.r.<fixture-id>.entrypoint",
+      "dependencies": "M5.14.r000",
+      "acceptance": "Plugin загружается без изменения его файлов"
+    },
+    {
+      "template": "M5.14.r.<fixture-id>.hooks-options",
+      "dependencies": "M5.14.r000",
+      "acceptance": "Результат и hook order совпали"
+    },
+    {
+      "template": "M5.14.r.<fixture-id>.tools-bunshell",
+      "dependencies": "M5.14.r000, M4",
+      "acceptance": "Tool calls и process output совпали, cleanup подтверждён"
+    },
+    {
+      "template": "M5.14.r.<fixture-id>.auth-sdk",
+      "dependencies": "M5.14.r000",
+      "acceptance": "Callback/result/error совместимы"
+    },
+    {
+      "template": "M5.15.r.<transport-id>.connect-list",
+      "dependencies": "M5.15.r000, M4",
+      "acceptance": "Список и lifecycle совпали"
+    },
+    {
+      "template": "M5.15.r.<transport-id>.call",
+      "dependencies": "M5.15.r000, M4",
+      "acceptance": "Args/result/error совпали"
+    },
+    {
+      "template": "M5.15.r.<transport-id>.cancel-disconnect",
+      "dependencies": "M5.15.r000, M4",
+      "acceptance": "Process/socket закрыт в deadline"
+    },
+    {
+      "template": "M5.20.r.<operation-id>.success",
+      "dependencies": "M5.20.r000, M4",
+      "acceptance": "Public result совпал"
+    },
+    {
+      "template": "M5.20.r.<operation-id>.failure-policy",
+      "dependencies": "M5.20.r000, M4",
+      "acceptance": "Ошибка и deny behavior совпали"
+    }
+  ],
+  "current_story": "6-001",
+  "current_attempt": 7
+}

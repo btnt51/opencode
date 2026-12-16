@@ -1,0 +1,98 @@
+# Публичное приложение v1.3 к 6-001, M5.01.r01
+
+Сохранить C01–C09 v1.2 и все примеры. Использовать прежние GET с Basic, без выполнения моделей, сети за пределами loopback и установки пакетов. Проверять отдельно собственные документы /api/config и итоговые package, settings, headers и body провайдера и модели. Указывать явные модели. Наличие записи в этом списке не доказывает фактическую загрузку.
+
+В этом приложении N(x) означает @opencode/ai/providers/x. Имена встроенных пакетов перечислены в specs/rust-m5-config-public-packages-v1.3.json.
+
+**C10.** Для собственного провайдера с обычным ID обе формы SDK-имени, с префиксом aisdk: и без, отображаются в N(x). У @ai-sdk/amazon-bedrock, anthropic, cerebras, cohere, deepinfra, google, google-vertex, groq, mistral, openai, openai-compatible, togetherai, xai значение x совпадает с именем после @ai-sdk/. Для @ai-sdk/alibaba, @ai-sdk/azure, @ai-sdk/google-vertex/anthropic и @ai-sdk/gateway использовать alibaba/chat, azure/responses, google-vertex/messages и vercel-ai-gateway. Для @openrouter/ai-sdk-provider, ai-gateway-provider и venice-ai-sdk-provider использовать openrouter, cloudflare-ai-gateway и venice.
+
+**C11.** Сначала учитывать точный provider ID. Для входов @ai-sdk/openai-compatible, @ai-sdk/anthropic и @ai-sdk/openai тройки результатов равны N(T/chat), N(T/messages) и N(T/responses).
+
+- T=alibaba для alibaba, alibaba-cn, alibaba-coding-plan, alibaba-coding-plan-cn, alibaba-token-plan, alibaba-token-plan-cn.
+- T=moonshot для kimi-for-coding, moonshotai, moonshotai-cn.
+- T=meta для meta. T=minimax для minimax, minimax-cn, minimax-coding-plan, minimax-cn-coding-plan.
+- T=zai-coding-plan для zai-coding-plan, zhipuai-coding-plan.
+
+Для @ai-sdk/openai-compatible остальные замены по ID внутри N(x) следующие. baseten → baseten, cohere → cohere/chat, cloudflare-workers-ai → cloudflare-workers-ai, deepseek → deepseek, digitalocean → digitalocean, fireworks-ai → fireworks, google-vertex → google-vertex/chat, zai и zhipuai → zai/chat. У google-vertex для @ai-sdk/mistral использовать google-vertex/mistral. У cloudflare-ai-gateway все три входа и ai-gateway-provider дают cloudflare-ai-gateway.
+
+Для Azure SDK, N(azure) и N(azure/responses) при settings.useCompletionUrls=true выбрать N(azure/chat). Для @ai-sdk/amazon-bedrock/mantle, N(amazon-bedrock/mantle) и N(amazon-bedrock-mantle) провайдер получает N(amazon-bedrock/mantle). У модели добавить /messages для modelID с anthropic., иначе /chat при gpt-oss, иначе /responses. Прежние имена N(google-vertex-S) заменяются на N(google-vertex/S) для chat, responses, interactions, mistral. Сохранять текущие встроенные пути с учётом специальных правил. Предыдущий npm scope @opencode-ai/ai/ переводить для распознанных путей.
+
+**C12.** При отсутствии отображения сохранять исходную строку и опции. Проверить @fixture/unknown, aisdk:@fixture/unknown, N(not-a-builtin), @opencode-ai/ai/providers/not-a-builtin, aisdk:@opencode/ai/providers/openai/chat. Поля headers и extraBody остаются внутри settings.
+
+**C13.** На распознанных пакетах применять C09, снимать из settings useCompletionUrls, appName, appUrl, api_keys, compatibility. У OpenRouter appName даёт X-OpenRouter-Title, appUrl даёт HTTP-Referer, непустой api_keys даёт JSON-строку X-Provider-API-Keys. Заголовки из settings и затем явные перекрывают эти значения. При переводе в N(openai-compatible) с невстроенного имени и заданных settings добавить settings.provider с canonical либо ID. Отсутствие settings не превращать в null или объект.
+
+У fixture-openrouter с package=@openrouter/ai-sdk-provider задать appName=Provider и appUrl=https://provider.fixture.invalid. Модель mapped задаёт appName=Model, appUrl=https://model.fixture.invalid, api_keys={"fixture":"synthetic"}. Результат — title Model, referer модели и X-Provider-API-Keys со строкой {"fixture":"synthetic"}. У модели explicit задать appName=Model, settings.headers.X-OpenRouter-Title=Settings, headers.x-openrouter-title=Explicit. Сохраняется только явное написание с Explicit и referer провайдера. Провайдер сохраняет Provider.
+
+**C14.** У распознанных Bedrock package сохранить выбранный region, преобразовать endpoint в baseURL, подставить ${AWS_REGION}. Приоритет baseURL над endpoint, region над credentials.region, apiKey над bearerToken. Из settings убрать bearerToken, endpoint, credentials, credentialProvider, accessKeyId, secretAccessKey, sessionToken. При наличии пары accessKeyId и secretAccessKey во вложенных credentials либо непосредственно в settings собрать credentials с выбранным region и доступным sessionToken. Не переносить неполную пару. Только для модели N(amazon-bedrock), исключая Mantle, убрать из settings additionalModelRequestFields, reasoningConfig, anthropicBeta, serviceTier. Сохранить соответствующие значения в запросе согласно примерам. В body сначала применяются extraBody, затем вычисленные поля Bedrock, затем собственный body. Параметры модели обрабатываются до наследования. Явный package модели приоритетнее package провайдера.
+
+Провайдер fixture-bedrock имеет package=@ai-sdk/amazon-bedrock, settings={"region":"eu-west-1","endpoint":"https://provider.${AWS_REGION}.fixture.invalid"}. Итоговый package для него и моделей N(amazon-bedrock). Адрес https://provider.eu-west-1.fixture.invalid наследуется, даже если у модели только region=us-east-1. Модель own-endpoint с region=us-east-1 и endpoint=https://model.${AWS_REGION}.fixture.invalid получает https://model.us-east-1.fixture.invalid. Модель credentials задаёт region=ap-south-1, credentials={"accessKeyId":"fixture-access","secretAccessKey":"fixture-secret","sessionToken":"fixture-session","region":"us-west-2"} и bearerToken=fixture-bearer. Ожидаются credentials с region=ap-south-1, теми же тремя синтетическими полями и apiKey=fixture-bearer в settings.
+
+Примеры моделей. В каждой reasoningConfig.maxReasoningEffort=high. Результаты ниже относятся к body.additionalModelRequestFields, если не указано другое.
+- anthropic-enabled, modelID=anthropic.claude-fixture. В reasoningConfig type=enabled и budgetTokens=128. Задать additionalModelRequestFields={"keep":1,"anthropic_beta":["base"],"output_config":{"keep":1}}, anthropicBeta=["extra"] и serviceTier=priority. Получить {"keep":1,"anthropic_beta":["base","extra"],"output_config":{"keep":1,"effort":"high"}}, settings.thinking={"type":"enabled","budgetTokens":128} и body.serviceTier={"type":"priority"}.
+- anthropic-adaptive с тем же modelID и reasoningConfig.type=adaptive, display=summarized получает {"thinking":{"type":"adaptive","display":"summarized"},"output_config":{"effort":"high"}}.
+- openai-harmony с modelID=openai.gpt-oss-fixture получает {"reasoning_effort":"high"}. openai-responses с modelID=openai.gpt-5.6-fixture получает {"reasoning":{"effort":"high"}}.
+- other-reasoning с modelID=fixture.other, type=enabled, budgetTokens=256 получает {"reasoningConfig":{"type":"enabled","budgetTokens":256,"maxReasoningEffort":"high"}}.
+
+Разрешено объединять независимые ID и модели в одном запуске. Разделять конфликтующие значения одного ID. Искать записи по паре providerID и id, проверять собственные значения документов и неизменность файлов. Для synthetic apiKey, api_keys и credentials использовать только указанные тестовые значения в отдельном профиле.
+## Публичный контракт v1.2 для 6-001, M5.01.r01
+
+Сохранить C01–C05 и примеры v1.0. Для GET /api/* при serve --tui-compat on используется Authorization: Basic BASE64, где BASE64 кодирует UTF-8 строку opencode:TOKEN, TOKEN берётся из OPENCODE_RUST_HTTP_TOKEN. Не использовать Bearer на этих маршрутах. Разрешены дополнительные записи каталога. Сопоставлять по идентификаторам, включая providerID для модели. Не обращаться к моделям или внешним сервисам.
+
+- **C06.** В provider settings задать {"timeout":100,"headerTimeout":false,"chunkTimeout":200,"transport":"http","tls":{"cert":"fixture-cert","key":"fixture-key","passphrase":"fixture-pass"},"compaction":{"type":"summary"},"cache":{"ttl":"5m"},"encoding":"gzip","custom":{"a":1}}. В model settings задать {"timeout":200,"headerTimeout":100,"chunkTimeout":false,"transport":"websocket","tls":{"cert":"model-cert","key":"model-key"},"encoding":"none","custom":{"b":2}}. Провайдер сохраняет свои значения. В модели нет timeout, headerTimeout, chunkTimeout, transport и tls. Результат {"compaction":{"type":"summary"},"cache":{"ttl":"5m"},"encoding":"none","custom":{"a":1,"b":2}}. Использовать только вымышленные значения TLS.
+- **C07.** У провайдера settings.baseURL="http://127.0.0.1:19001/v1", модели inherited={} и explicit с собственным settings.baseURL="http://127.0.0.1:19002/v1". У первой модели и провайдера адрес 19001, у второй 19002.
+- **C08.** Ранний документ содержит провайдера source с package="@opencode/ai/providers/openai/chat", settings.custom="early", models.base={}. Далее alias с canonical="source", name="Alias". Затем у source меняется custom на "late". Alias сохраняет canonical, имя, раннее значение и унаследованный package. Без models у alias нет моделей в каталоге. В отдельном запуске задать alias.models.base={}. Тогда у alias появляется модель base с providerID="alias" и custom="early".
+- **C09.** Для собственного провайдера fixture проверить четыре варианта package. @opencode/ai/providers/openai/chat сохраняется. @opencode-ai/ai/providers/openai/chat становится @opencode/ai/providers/openai/chat. @ai-sdk/openai и aisdk:@ai-sdk/openai становятся @opencode/ai/providers/openai. В каждом случае задать {"settings":{"custom":7,"headers":{"X-Legacy":"yes","X-Shared":"legacy"},"extraBody":{"nested":{"a":1,"b":1}}},"headers":{"x-shared":"explicit"},"body":{"nested":{"b":2}}}. Провайдер и модель содержат settings.custom=7, поля settings.headers и settings.extraBody отсутствуют. Итоговые headers={"X-Legacy":"yes","x-shared":"explicit"}, body={"nested":{"a":1,"b":2}}. Сравнить ответы с исходными документами. Повторные запросы стабильны, файлы не меняются.
+
+Указывать ровно один заголовок Authorization, опускать Origin и location query. В /api/config нормализованные документы для согласованных входов providers.fixture сохраняют исходные package, settings.headers и settings.extraBody. Побайтовое сравнение относится к файлам на диске.
+
+## Сохранённая область v1.0
+
+# Публичное задание v1.0, 6-001 / M5.01.r01.local-overlays
+
+Сначала вернуть план проверок и дождаться сигнала. Затем писать собственные тесты только в rust/target/seq-refactor-worktree/rust/e2e/tests/provider-config/. Python stdlib HTTP, subprocess, unittest. Не читать и не искать исходники продукта, не исследовать внутреннее устройство. Синтетические данные и временные рабочие каталоги, без реальных секретов, внешней сети и вызовов модели. Результат частичный для 6-001.
+
+Запускать OPENCODE_RUST_BIN с аргументами `serve --db ABS --directory ABS --base-url LOOPBACK_URL --model fixture --bun ABS --host ABS --port 0 --tool-policy none --timeout-ms 15000 --max-steps 1 --tui-compat on`. Bun и host из OPENCODE_BUN, OPENCODE_BRIDGE_HOST. Передать OPENCODE_RUST_HTTP_TOKEN (синтетический ASCII-токен 32–128 букв/цифр). Дождаться строки JSON с event=ready и url. GET с Authorization: Basic BASE64("opencode:" + TOKEN). Ограничить ожидания, завершить процесс и убрать временные файлы.
+
+- **C01.** Приоритет по возрастанию от OPENCODE_CONFIG_DIR через явный файл OPENCODE_CONFIG, прямые файлы предков и проекта, каталоги .opencode предков и проекта до OPENCODE_CONFIG_CONTENT. Предок раньше потомка, opencode.json раньше opencode.jsonc. Допустимы комментарии и завершающие запятые JSONC. Документ с синтаксической ошибкой пропускается.
+- **C02.** GET /api/config возвращает 200 и массив отдельных документов type=document с info и абсолютным path в порядке приоритета. У inline path отсутствует. Запись type=directory с абсолютным path следует за документами глобального и каждого существующего .opencode.
+- **C03.** GET /api/provider и /api/provider/fixture возвращают 200, {location:OBJECT,data:ARRAY} и {location:OBJECT,data:OBJECT}. Для providers.fixture поздние значения определяют непустое name и package, settings и body рекурсивно объединяют объекты, массивы, скаляры и null заменяются. Заголовки сравниваются без учёта регистра. Поздний слой определяет написание и значение. activation=enabled.
+- **C04.** GET /api/model возвращает 200, {location:OBJECT,data:ARRAY}. Модель наследует settings, body, headers провайдера до собственных переопределений. Использовать свободные ключи settings. Для новой модели id=modelID, providerID=fixture, name=id, enabled=true, status=active, variants=[], time={released:0}, cost=[], limit={context:200000,output:32000}, capabilities={tools:true,input:["text","image"],output:["text"]}. Явные name, modelID, limit переопределяют defaults.
+- **C05.** Без location в запросе используется --directory. Проверить неизменность файлов.
+
+Пример. Ранний settings={nested:{a:1,b:1},items:[1]}, headers={"X-Mode":"early"}, затем settings={nested:{b:2},items:[2]}, headers={"x-mode":"late"}. Результат {nested:{a:1,b:2},items:[2]} и только x-mode:late. Модель с nested.b=3 получает {nested:{a:1,b:3},items:[2]}. Включить {}, false, 0, null и два провайдера.
+
+Из продуктового rust/ координатор запускает `python3 -m unittest discover -s e2e/tests/provider-config -v`. Отчёт только о публичных результатах.
+
+## Уточнение v1.0 к C01–C05
+
+Аргумент --db задаёт абсолютный путь к файлу SQLite в существующем временном каталоге. В профиле serve указывать --tool-policy none --timeout-ms 15000 --max-steps 1.
+
+Ранний документ
+```json
+{"providers":{"fixture":{"name":"Fixture","package":"@opencode/ai/providers/openai/responses","settings":{"nested":{"a":1,"b":1},"items":[1]},"headers":{"X-Mode":"early"},"body":{"nested":{"a":1,"b":1}},"models":{"alias":{"modelID":"wire-model","limit":{"context":4096}}}}}}
+```
+
+Поздний документ
+```json
+{"providers":{"fixture":{"settings":{"nested":{"b":2},"items":[2]},"headers":{"x-mode":"late"},"body":{"nested":{"b":2}},"models":{"alias":{"settings":{"nested":{"b":3}},"body":{"nested":{"b":3}}}}}}}
+```
+
+Пример порядка при одном документе каждого источника. Глобальный document → глобальный directory → explicit document → прямые документы предка и проекта → document предка в .opencode → его directory → document проекта в .opencode → его directory → inline document без path. Для каждого файла проверить собственные path и info. Неверный документ должен иметь обнаруживаемое имя, например opencode.jsonc.
+
+В ответах поля package, settings, body, headers лежат непосредственно на провайдере и модели. У fixture в settings и body nested={a:1,b:2}, у модели nested={a:1,b:3}. Оба наследуют items=[2], headers={"x-mode":"late"} и package. В модели id="alias", modelID="wire-model", name="alias", limit={context:4096,output:32000} без input. Переопределения модели не меняют провайдера. Дополнительные записи каталога разрешены. Повторные GET стабильны. Сохранить байты всех файлов конфигурации до запуска и сравнить после запросов и завершения. Временная база может измениться.
+
+## Пример приоритета C01–C05
+
+При рекурсивном объединении {"old":true} и {} остаётся {"old":true}. Поздний пустой массив полностью заменяет ранний массив.
+
+Вместо произвольного ключа marker у каждого документа использовать валидные providers.fixture.name="Source-N", package и models.alias.headers={"X-Source":"N","X-Only-N":"N"}. Чередовать package @opencode/ai/providers/openai/chat и @opencode/ai/providers/openai/responses. Остальные поля исходного примера сохраняются. У каждого документа свои name, package и headers. В итоговом провайдере и модели побеждает последний применимый источник, все независимые X-Only-N сохраняются. Проверить порядок по префиксам цепочки от глобального до inline, задавая документы до запуска. В ответах provider и model location.directory совпадает с абсолютным --directory.
+
+## Дополнительные примеры C01, C04 и C09
+
+В providers.fixture.settings.custom допустимы [1,] и {"key":1,}, результаты [1] и {"key":1}. Са́ми по себе пустые позиции [,] и {,} недопустимы. Весь неверный документ пропускается, в /api/config его нет, поля из него не влияют на провайдера.
+
+Для @opencode/ai/providers/openai/chat проверить приоритет provider.headers/body → model.settings.headers/extraBody → собственные model.headers/body на примере
+```json
+{"providers":{"fixture":{"package":"@opencode/ai/providers/openai/chat","headers":{"X-Shared":"provider","X-Provider":"yes"},"body":{"nested":{"provider":1,"shared":"provider"}},"models":{"alias":{"settings":{"headers":{"X-Shared":"mapped","X-Mapped":"yes"},"extraBody":{"nested":{"mapped":1,"shared":"mapped"}}},"headers":{"x-shared":"explicit"},"body":{"nested":{"explicit":1,"shared":"explicit"}}}}}}}
+```
+Модель получает headers={"X-Provider":"yes","X-Mapped":"yes","x-shared":"explicit"} и body={"nested":{"provider":1,"mapped":1,"explicit":1,"shared":"explicit"}}. Без собственных model.headers/body получаются X-Shared="mapped" и nested.shared="mapped" с сохранением полей провайдера. В модели нет settings.headers и settings.extraBody. Провайдер сохраняет исходные значения. В /api/config видны собственные поля документа.

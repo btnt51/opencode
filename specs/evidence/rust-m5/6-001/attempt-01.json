@@ -1,0 +1,8 @@
+{
+  "story": "6-001",
+  "task": "M5.01.r01",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "scope": "C01–C05. Проверить локальный порядок источников, JSONC, поля провайдера и модели через GET /api/config, /api/provider, /api/provider/fixture и /api/model. Задания v1.0, rust/cli/src и rust/e2e/tests/provider-config. Сборка Cargo offline, unittest discover, регрессии, bun run check и ревью.",
+  "result": "При сверке задания с тестом до HTTP-прогона найдены несовпадения. Ожидалась очистка вложенного объекта пустым объектом, хотя при рекурсивном объединении сохраняются старые поля. Не проверены собственные значения документов и location.directory, использован посторонний ключ marker. Аналитик подтвердил исходный контракт. fmt, cargo check, release Clippy и bun run check прошли. Тест ещё не запускался, приёмки нет."
+}

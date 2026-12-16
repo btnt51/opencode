@@ -1,0 +1,894 @@
+{
+  "task": "M5.01.r01",
+  "story": "6-001",
+  "scope": "Применимость при выборе встроенного пакета из конфигурации 2.3.2. К — карта встроенных имён. Н — импорт на эталоне M0. Наличие экспорта не доказывает создание модели, отправку запроса или поведение Rust.",
+  "reference": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "observed_reference": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "original_inputs": [
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/providers.json.gz",
+      "sha256": "a5dff04ec34e3338e1cea98248e3caedf52f405a6d5a641d17e072561d3ca2d3"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/provider-probe3.json.gz",
+      "sha256": "127fa6e4bf7e0255ba9521df483c7c8501e15911912866775fd9ed031731a043"
+    }
+  ],
+  "source_paths": [
+    "packages/ai/package.json",
+    "packages/ai/src/providers",
+    "packages/core/src/provider.ts",
+    "packages/core/src/aisdk-native.ts",
+    "packages/core/src/config/plugin/provider.ts"
+  ],
+  "public_paths": 122,
+  "builtin_packages": 114,
+  "outside_builtin": [
+    "@opencode/ai/providers/assemblyai",
+    "@opencode/ai/providers/byteplus",
+    "@opencode/ai/providers/cartesia",
+    "@opencode/ai/providers/deepgram",
+    "@opencode/ai/providers/elevenlabs",
+    "@opencode/ai/providers/opencode",
+    "@opencode/ai/providers/typesafe-ai",
+    "@opencode/ai/providers/volcengine"
+  ],
+  "package_names_without_public_import": [],
+  "rows": [
+    {
+      "package": "@opencode/ai/providers/alibaba",
+      "import_pointer": "/imports/27",
+      "source": "packages/ai/src/providers/alibaba.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/alibaba/chat",
+      "import_pointer": "/imports/28",
+      "source": "packages/ai/src/providers/alibaba/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/alibaba/embeddings",
+      "import_pointer": "/imports/29",
+      "source": "packages/ai/src/providers/alibaba/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/alibaba/images",
+      "import_pointer": "/imports/30",
+      "source": "packages/ai/src/providers/alibaba/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/alibaba/messages",
+      "import_pointer": "/imports/31",
+      "source": "packages/ai/src/providers/alibaba/messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/alibaba/responses",
+      "import_pointer": "/imports/32",
+      "source": "packages/ai/src/providers/alibaba/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/amazon-bedrock",
+      "import_pointer": "/imports/33",
+      "source": "packages/ai/src/providers/amazon-bedrock.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/amazon-bedrock/mantle",
+      "import_pointer": "/imports/34",
+      "source": "packages/ai/src/providers/amazon-bedrock/mantle.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/amazon-bedrock/mantle/chat",
+      "import_pointer": "/imports/35",
+      "source": "packages/ai/src/providers/amazon-bedrock/mantle/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/amazon-bedrock/mantle/messages",
+      "import_pointer": "/imports/36",
+      "source": "packages/ai/src/providers/amazon-bedrock/mantle/messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/amazon-bedrock/mantle/responses",
+      "import_pointer": "/imports/37",
+      "source": "packages/ai/src/providers/amazon-bedrock/mantle/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/anthropic",
+      "import_pointer": "/imports/38",
+      "source": "packages/ai/src/providers/anthropic.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/anthropic-compatible",
+      "import_pointer": "/imports/39",
+      "source": "packages/ai/src/providers/anthropic-compatible.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/assemblyai",
+      "import_pointer": "/imports/40",
+      "source": "packages/ai/src/providers/assemblyai.ts",
+      "builtin": false,
+      "exports_model": false
+    },
+    {
+      "package": "@opencode/ai/providers/azure",
+      "import_pointer": "/imports/41",
+      "source": "packages/ai/src/providers/azure.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/azure/chat",
+      "import_pointer": "/imports/42",
+      "source": "packages/ai/src/providers/azure/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/azure/embeddings",
+      "import_pointer": "/imports/43",
+      "source": "packages/ai/src/providers/azure/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/azure/images",
+      "import_pointer": "/imports/44",
+      "source": "packages/ai/src/providers/azure/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/azure/messages",
+      "import_pointer": "/imports/45",
+      "source": "packages/ai/src/providers/azure/messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/azure/responses",
+      "import_pointer": "/imports/46",
+      "source": "packages/ai/src/providers/azure/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/baseten",
+      "import_pointer": "/imports/47",
+      "source": "packages/ai/src/providers/baseten.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/baseten/decisions",
+      "import_pointer": "/imports/48",
+      "source": "packages/ai/src/providers/baseten/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/byteplus",
+      "import_pointer": "/imports/49",
+      "source": "packages/ai/src/providers/byteplus.ts",
+      "builtin": false,
+      "exports_model": false
+    },
+    {
+      "package": "@opencode/ai/providers/byteplus/videos",
+      "import_pointer": "/imports/50",
+      "source": "packages/ai/src/providers/byteplus/videos.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/cartesia",
+      "import_pointer": "/imports/51",
+      "source": "packages/ai/src/providers/cartesia.ts",
+      "builtin": false,
+      "exports_model": false
+    },
+    {
+      "package": "@opencode/ai/providers/cerebras",
+      "import_pointer": "/imports/52",
+      "source": "packages/ai/src/providers/cerebras.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/cloudflare-ai-gateway",
+      "import_pointer": "/imports/53",
+      "source": "packages/ai/src/providers/cloudflare-ai-gateway.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/cloudflare-ai-gateway/decisions",
+      "import_pointer": "/imports/54",
+      "source": "packages/ai/src/providers/cloudflare-ai-gateway/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/cloudflare-workers-ai",
+      "import_pointer": "/imports/55",
+      "source": "packages/ai/src/providers/cloudflare-workers-ai.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/cloudflare-workers-ai/decisions",
+      "import_pointer": "/imports/56",
+      "source": "packages/ai/src/providers/cloudflare-workers-ai/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/cloudflare-workers-ai/images",
+      "import_pointer": "/imports/57",
+      "source": "packages/ai/src/providers/cloudflare-workers-ai/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/cohere",
+      "import_pointer": "/imports/58",
+      "source": "packages/ai/src/providers/cohere.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/cohere/chat",
+      "import_pointer": "/imports/59",
+      "source": "packages/ai/src/providers/cohere/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/cohere/embeddings",
+      "import_pointer": "/imports/60",
+      "source": "packages/ai/src/providers/cohere/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/deepgram",
+      "import_pointer": "/imports/61",
+      "source": "packages/ai/src/providers/deepgram.ts",
+      "builtin": false,
+      "exports_model": false
+    },
+    {
+      "package": "@opencode/ai/providers/deepinfra",
+      "import_pointer": "/imports/62",
+      "source": "packages/ai/src/providers/deepinfra.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/deepinfra/embeddings",
+      "import_pointer": "/imports/63",
+      "source": "packages/ai/src/providers/deepinfra/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/deepseek",
+      "import_pointer": "/imports/64",
+      "source": "packages/ai/src/providers/deepseek.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/digitalocean",
+      "import_pointer": "/imports/65",
+      "source": "packages/ai/src/providers/digitalocean.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/digitalocean/decisions",
+      "import_pointer": "/imports/66",
+      "source": "packages/ai/src/providers/digitalocean/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/digitalocean/embeddings",
+      "import_pointer": "/imports/67",
+      "source": "packages/ai/src/providers/digitalocean/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/digitalocean/images",
+      "import_pointer": "/imports/68",
+      "source": "packages/ai/src/providers/digitalocean/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/digitalocean/responses",
+      "import_pointer": "/imports/69",
+      "source": "packages/ai/src/providers/digitalocean/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/elevenlabs",
+      "import_pointer": "/imports/70",
+      "source": "packages/ai/src/providers/elevenlabs.ts",
+      "builtin": false,
+      "exports_model": false
+    },
+    {
+      "package": "@opencode/ai/providers/fireworks",
+      "import_pointer": "/imports/71",
+      "source": "packages/ai/src/providers/fireworks.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/fireworks/embeddings",
+      "import_pointer": "/imports/72",
+      "source": "packages/ai/src/providers/fireworks/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google",
+      "import_pointer": "/imports/73",
+      "source": "packages/ai/src/providers/google.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex",
+      "import_pointer": "/imports/74",
+      "source": "packages/ai/src/providers/google-vertex.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex-messages",
+      "import_pointer": "/imports/75",
+      "source": "packages/ai/src/providers/google-vertex-messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex/chat",
+      "import_pointer": "/imports/76",
+      "source": "packages/ai/src/providers/google-vertex/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex/embeddings",
+      "import_pointer": "/imports/77",
+      "source": "packages/ai/src/providers/google-vertex/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex/gemini",
+      "import_pointer": "/imports/78",
+      "source": "packages/ai/src/providers/google-vertex/gemini.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex/images",
+      "import_pointer": "/imports/79",
+      "source": "packages/ai/src/providers/google-vertex/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex/interactions",
+      "import_pointer": "/imports/80",
+      "source": "packages/ai/src/providers/google-vertex/interactions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex/messages",
+      "import_pointer": "/imports/81",
+      "source": "packages/ai/src/providers/google-vertex/messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex/mistral",
+      "import_pointer": "/imports/82",
+      "source": "packages/ai/src/providers/google-vertex/mistral.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google-vertex/responses",
+      "import_pointer": "/imports/83",
+      "source": "packages/ai/src/providers/google-vertex/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google/decisions",
+      "import_pointer": "/imports/84",
+      "source": "packages/ai/src/providers/google/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google/embeddings",
+      "import_pointer": "/imports/85",
+      "source": "packages/ai/src/providers/google/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google/images",
+      "import_pointer": "/imports/86",
+      "source": "packages/ai/src/providers/google/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google/interactions",
+      "import_pointer": "/imports/87",
+      "source": "packages/ai/src/providers/google/interactions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/google/videos",
+      "import_pointer": "/imports/88",
+      "source": "packages/ai/src/providers/google/videos.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/groq",
+      "import_pointer": "/imports/89",
+      "source": "packages/ai/src/providers/groq.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/meta",
+      "import_pointer": "/imports/90",
+      "source": "packages/ai/src/providers/meta.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/meta/chat",
+      "import_pointer": "/imports/91",
+      "source": "packages/ai/src/providers/meta/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/meta/images",
+      "import_pointer": "/imports/92",
+      "source": "packages/ai/src/providers/meta/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/meta/messages",
+      "import_pointer": "/imports/93",
+      "source": "packages/ai/src/providers/meta/messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/meta/responses",
+      "import_pointer": "/imports/94",
+      "source": "packages/ai/src/providers/meta/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/minimax",
+      "import_pointer": "/imports/95",
+      "source": "packages/ai/src/providers/minimax.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/minimax/chat",
+      "import_pointer": "/imports/96",
+      "source": "packages/ai/src/providers/minimax/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/minimax/images",
+      "import_pointer": "/imports/97",
+      "source": "packages/ai/src/providers/minimax/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/minimax/messages",
+      "import_pointer": "/imports/98",
+      "source": "packages/ai/src/providers/minimax/messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/minimax/responses",
+      "import_pointer": "/imports/99",
+      "source": "packages/ai/src/providers/minimax/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/minimax/videos",
+      "import_pointer": "/imports/100",
+      "source": "packages/ai/src/providers/minimax/videos.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/mistral",
+      "import_pointer": "/imports/101",
+      "source": "packages/ai/src/providers/mistral.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/moonshot",
+      "import_pointer": "/imports/102",
+      "source": "packages/ai/src/providers/moonshot.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/moonshot/chat",
+      "import_pointer": "/imports/103",
+      "source": "packages/ai/src/providers/moonshot/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/moonshot/messages",
+      "import_pointer": "/imports/104",
+      "source": "packages/ai/src/providers/moonshot/messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/moonshot/responses",
+      "import_pointer": "/imports/105",
+      "source": "packages/ai/src/providers/moonshot/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai",
+      "import_pointer": "/imports/106",
+      "source": "packages/ai/src/providers/openai.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "import_pointer": "/imports/107",
+      "source": "packages/ai/src/providers/openai-compatible.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai-compatible-responses",
+      "import_pointer": "/imports/108",
+      "source": "packages/ai/src/providers/openai-compatible-responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai-compatible/decisions",
+      "import_pointer": "/imports/109",
+      "source": "packages/ai/src/providers/openai-compatible/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai-compatible/embeddings",
+      "import_pointer": "/imports/110",
+      "source": "packages/ai/src/providers/openai-compatible/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai-compatible/images",
+      "import_pointer": "/imports/111",
+      "source": "packages/ai/src/providers/openai-compatible/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai-compatible/responses",
+      "import_pointer": "/imports/112",
+      "source": "packages/ai/src/providers/openai-compatible/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai/chat",
+      "import_pointer": "/imports/113",
+      "source": "packages/ai/src/providers/openai/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai/embeddings",
+      "import_pointer": "/imports/114",
+      "source": "packages/ai/src/providers/openai/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai/images",
+      "import_pointer": "/imports/115",
+      "source": "packages/ai/src/providers/openai/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openai/responses",
+      "import_pointer": "/imports/116",
+      "source": "packages/ai/src/providers/openai/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/opencode",
+      "import_pointer": "/imports/117",
+      "source": "packages/ai/src/providers/opencode.ts",
+      "builtin": false,
+      "exports_model": false
+    },
+    {
+      "package": "@opencode/ai/providers/opencode/decisions",
+      "import_pointer": "/imports/118",
+      "source": "packages/ai/src/providers/opencode/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openrouter",
+      "import_pointer": "/imports/119",
+      "source": "packages/ai/src/providers/openrouter.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openrouter/decisions",
+      "import_pointer": "/imports/120",
+      "source": "packages/ai/src/providers/openrouter/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openrouter/embeddings",
+      "import_pointer": "/imports/121",
+      "source": "packages/ai/src/providers/openrouter/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openrouter/images",
+      "import_pointer": "/imports/122",
+      "source": "packages/ai/src/providers/openrouter/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openrouter/responses",
+      "import_pointer": "/imports/123",
+      "source": "packages/ai/src/providers/openrouter/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/openrouter/videos",
+      "import_pointer": "/imports/124",
+      "source": "packages/ai/src/providers/openrouter/videos.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/togetherai",
+      "import_pointer": "/imports/125",
+      "source": "packages/ai/src/providers/togetherai.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/typesafe-ai",
+      "import_pointer": "/imports/126",
+      "source": "packages/ai/src/providers/typesafe-ai.ts",
+      "builtin": false,
+      "exports_model": false
+    },
+    {
+      "package": "@opencode/ai/providers/typesafe-ai/decisions",
+      "import_pointer": "/imports/127",
+      "source": "packages/ai/src/providers/typesafe-ai/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/venice",
+      "import_pointer": "/imports/128",
+      "source": "packages/ai/src/providers/venice.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/venice/responses",
+      "import_pointer": "/imports/129",
+      "source": "packages/ai/src/providers/venice/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/vercel-ai-gateway",
+      "import_pointer": "/imports/130",
+      "source": "packages/ai/src/providers/vercel-ai-gateway.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/vercel-ai-gateway/chat",
+      "import_pointer": "/imports/131",
+      "source": "packages/ai/src/providers/vercel-ai-gateway/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/vercel-ai-gateway/decisions",
+      "import_pointer": "/imports/132",
+      "source": "packages/ai/src/providers/vercel-ai-gateway/decisions.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/vercel-ai-gateway/embeddings",
+      "import_pointer": "/imports/133",
+      "source": "packages/ai/src/providers/vercel-ai-gateway/embeddings.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/vercel-ai-gateway/images",
+      "import_pointer": "/imports/134",
+      "source": "packages/ai/src/providers/vercel-ai-gateway/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/vercel-ai-gateway/messages",
+      "import_pointer": "/imports/135",
+      "source": "packages/ai/src/providers/vercel-ai-gateway/messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/vercel-ai-gateway/responses",
+      "import_pointer": "/imports/136",
+      "source": "packages/ai/src/providers/vercel-ai-gateway/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/volcengine",
+      "import_pointer": "/imports/137",
+      "source": "packages/ai/src/providers/volcengine.ts",
+      "builtin": false,
+      "exports_model": false
+    },
+    {
+      "package": "@opencode/ai/providers/volcengine/videos",
+      "import_pointer": "/imports/138",
+      "source": "packages/ai/src/providers/volcengine/videos.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/xai",
+      "import_pointer": "/imports/139",
+      "source": "packages/ai/src/providers/xai.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/xai/images",
+      "import_pointer": "/imports/140",
+      "source": "packages/ai/src/providers/xai/images.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/xai/videos",
+      "import_pointer": "/imports/141",
+      "source": "packages/ai/src/providers/xai/videos.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/zai",
+      "import_pointer": "/imports/142",
+      "source": "packages/ai/src/providers/zai.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/zai-coding-plan",
+      "import_pointer": "/imports/143",
+      "source": "packages/ai/src/providers/zai-coding-plan.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/zai-coding-plan/chat",
+      "import_pointer": "/imports/144",
+      "source": "packages/ai/src/providers/zai-coding-plan/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/zai-coding-plan/messages",
+      "import_pointer": "/imports/145",
+      "source": "packages/ai/src/providers/zai-coding-plan/messages.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/zai-coding-plan/responses",
+      "import_pointer": "/imports/146",
+      "source": "packages/ai/src/providers/zai-coding-plan/responses.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/zai/chat",
+      "import_pointer": "/imports/147",
+      "source": "packages/ai/src/providers/zai/chat.ts",
+      "builtin": true,
+      "exports_model": true
+    },
+    {
+      "package": "@opencode/ai/providers/zai/images",
+      "import_pointer": "/imports/148",
+      "source": "packages/ai/src/providers/zai/images.ts",
+      "builtin": true,
+      "exports_model": true
+    }
+  ],
+  "source_changes_between_references": []
+}
