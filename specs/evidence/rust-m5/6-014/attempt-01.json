@@ -1,0 +1,165 @@
+{
+  "story": "6-014",
+  "task": "M5.13.r01",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Проверить соответствие одного обратного вызова RPC его идентификатору и результату на настоящем неизменённом плагине через публичный M1 bridge. Определить покрытие существующим кодом и недостающие доказательства. Отмена, типизированная ошибка и обратный SDK-вызов отдельно.",
+  "result": "Три последовательных RPC вернули тот же id и свой результат для двух неизменённых плагинов M1c. Ревизии 1,1,2. Нет дубликатов до EOF. Проверены очистка и 19 дополнительных сценариев M1. Прошли 57 тестов Rust при 10 ignored, форматирование, check, Clippy, release build, 35 задач bun run check. Ревью C01–C04 без замечаний.",
+  "platform": "linux-arm64",
+  "product_revision": "827f183b09ae910ce618a1ab1c074b4fe3fa0ae9",
+  "product_branch": "epic-six",
+  "binary_sha256": "3d592c3127cd9b0ebfdc4e1bd7f9ab7cbe7434a201c8a8f28f56ca04396caea8",
+  "cli_tree": "7fb001c2c900e1c69fd9f3df2187bc40312cbf35",
+  "bridge_tree": "6018b259991a50502c93ff1fa0a53a253b91158e",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "8950be1e8f4499f41b8e38ef15f09a0e2671be53a43aa5dec4d794320908881d",
+      "clippy": "1aa6bef404dd8ffaa73d761d688d7a65439e3e099d3856b19d60cc894141c32c",
+      "build": "0f602ff623d113332d3df57a5792733a446a225610d025c53ec51f689b6aa8b5",
+      "cargo-tests": "f4bf36945b968d10af2c97ce96027f6a04b1b473ea003f25f9e5ab8712bc8ef0"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "7d8c428407e1f831a1973a97609adda958e9a3ebd3e43289109102eb240c5050"
+  },
+  "public": [
+    {
+      "suite": "correlation",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ec5815c1f41c2c49b4082ecda1ea5449957d7cbf09c821bafcb3e7eefac3349e"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "04ed4923165c78f36810e596d1fea1467b4ffd87f3ebaa4252c2d462895c9e87"
+    },
+    {
+      "suite": "m1storage",
+      "passed": [
+        "test_state_revisions_values_and_capacity_limits",
+        "test_state_key_capacity_and_utf8_key_boundary",
+        "test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_declared_builtin_method_errors_are_catchable_by_public_type"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7fa099f6d0b21b1cbd518b0336d118165601c2e7774304629e9592c117f1759a"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Неизменённые плагины M1c загружены из рабочего дерева с установленными зависимостями.",
+  "reference": {
+    "contracts": {
+      "rust-m1c-public-contract.md": "355844f8d49fb9b0a3dfcfa0ac27936b25167e0622b69ddb1115f00442c2489e",
+      "rust-m1c-public-fixtures.md": "4d7bac18149e52bfd20693c17e1b331fc849914a0bbaa11f2a686d6e1a292ce7",
+      "rust-m1c-admission.md": "caf4652378693d274957d4bde1f7a21d45a28e5a1821e4ef5af9fbcb2b3b57ad"
+    },
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "К. Публичный JSONL-протокол M1c и его неизменённые плагины. Н. Положительные вызовы ранее наблюдались в M1c с перезагрузкой. Сопоставление трёх новых запросов и результатов проверено на текущем кандидате. Новый Original не нужен."
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "f20fca0c8ef5ae338906aca2a55463dfa504dc36e100992c9f04da5e8a36c7c7"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "989c00ee98b716be419fd0fd2dbc94aeb72e9be4bfe4bcd3d25c82cb45772220",
+  "briefs": {
+    "rust-m5-correlation-tester-v1.0.md": "559877b1717d1fdbe86d92ca706c26dc839f32241a3106e413704f56e0581f35",
+    "rust-m5-correlation-implementation-v1.0.md": "bdd5886e0bf0c71122cc9dc9227b3beb4ac318416ffffcef4df11e87c2f26144"
+  },
+  "requirements": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+  ],
+  "limits": "Один процесс с двумя экземплярами, три успешных последовательных вызова. Внутренние идентификаторы не наблюдались. Отмена, типизированные ошибки, разрыв соединения, отдельная проверка повторного входа SDK и сохранность после перезапуска не заявлены.",
+  "observed": {
+    "C01": "Два разных дескриптора экземпляров Promise и Effect. SHA-256 входов проверены до и после.",
+    "C02": [
+      {
+        "id": "promise-1",
+        "rpcID": "fixture.m1c",
+        "result": {
+          "revision": 1,
+          "value": {
+            "correlation": "P1"
+          }
+        }
+      },
+      {
+        "id": 101,
+        "rpcID": "fixture.m1c.effect",
+        "result": {
+          "revision": 1,
+          "value": {
+            "correlation": "E1"
+          }
+        }
+      },
+      {
+        "id": "promise-2",
+        "rpcID": "fixture.m1c",
+        "result": {
+          "revision": 2,
+          "value": {
+            "correlation": "P2"
+          }
+        }
+      }
+    ],
+    "C03": "После close получен один успешный ответ с null и exit 0. Повторных ответов нет. Дочерние процессы завершились, профиль удалён в пределах пяти секунд.",
+    "C04": "Изменения только в публичной проверке."
+  },
+  "fixtures": {
+    "rust/e2e/fixtures/m1c/promise.ts": "fd63e70801a1f4577cc87c14a2e74182d44e21488d9a27db080a4a3ded3b41ea",
+    "rust/e2e/fixtures/m1c/effect.ts": "a32ebc8bda25a72763191c4e4a777a7ac34a753d76cf3a1d58d6b914c3583110"
+  },
+  "unchanged_code": {
+    "from_revision": "a3980bbbb19bc1279e1bb4106efb89c30a5f9ec1",
+    "previous_evidence": "specs/evidence/rust-m5/6-013/attempt-03.json",
+    "matching_inputs": [
+      "cli_tree",
+      "bridge_tree",
+      "binary_sha256"
+    ],
+    "unchanged_client_passed": 5,
+    "unchanged_plugin_passed": 2
+  }
+}
