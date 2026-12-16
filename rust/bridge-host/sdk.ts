@@ -11,7 +11,7 @@ import { legacy } from "./legacy"
 import type { SessionModelRequest, SessionRetry } from "@opencode/plugin/effect/session"
 import type { Plugin } from "@opencode/plugin/promise/plugin"
 import type { Context } from "@opencode/plugin/effect/plugin"
-import type { Effect, Scope } from "effect"
+import type { Effect, Scope, Schema } from "effect"
 type EffectPlugin = {
   readonly id: string
   readonly effect: (context: Context) => Effect.Effect<void, never, Scope.Scope>
@@ -37,6 +37,24 @@ export type Active = {
   call: (rpcID: string, method: string, input: unknown, signal: AbortSignal) => Promise<unknown>
 }
 type Reverse = (method: string, instance?: string, input?: unknown) => Promise<unknown>
+function storageCalls(pluginID: string, instance: string | undefined, reverse: Reverse) {
+  return {
+    async get(key: string) {
+      const result = (await reverse("storage.get", instance, { pluginID, key })) as {
+        present: boolean
+        value?: Schema.Json
+      }
+      return result.present ? result.value : undefined
+    },
+    async set(key: string, value: Schema.Json) {
+      await reverse("storage.set", instance, { pluginID, key, value })
+    },
+    async remove(key: string) {
+      await reverse("storage.remove", instance, { pluginID, key })
+    },
+  }
+}
+
 const reserved = "opencode.bridge.state"
 const names = ["INVALID_REQUEST", "LIMIT_EXCEEDED", "INVALID_HANDLE", "TIMEOUT"] as const
 async function ready(
@@ -63,6 +81,7 @@ export async function createSDK(
   own: (close: () => Promise<void>) => void,
   formatter?: { config: unknown; environment: Record<string, string> },
   packageRegistry?: string,
+  nativeStorage = false,
 ): Promise<Active> {
   if (formatter) {
     const { createFormatter } = await import("./formatter")
@@ -195,7 +214,10 @@ export async function createSDK(
                       }
                     }, options)) as typeof ctx.session.hook,
                   }
-                  const setup = Promise.resolve(plugin.setup({ ...ctx, rpc, session }))
+                  const storage = nativeStorage
+                    ? { ...ctx.storage, ...storageCalls(plugin.id, instance, reverse) }
+                    : ctx.storage
+                  const setup = Promise.resolve(plugin.setup({ ...ctx, rpc, session, storage }))
                   setups.add(setup)
                   const cleanup = await setup
                   setups.delete(setup)
@@ -341,7 +363,16 @@ export async function createSDK(
                         }) as typeof ctx.rpc.register,
                       },
                     )
-                    return yield* plugin.effect({ ...ctx, rpc }).pipe(Scope.provide(pluginScope))
+                    const remote = nativeStorage ? storageCalls(plugin.id, instance, reverse) : undefined
+                    const storage: typeof ctx.storage = remote
+                      ? {
+                          ...ctx.storage,
+                          get: (key) => Effect.promise(() => remote.get(key)),
+                          set: (key, value) => Effect.promise(() => remote.set(key, value)),
+                          remove: (key) => Effect.promise(() => remote.remove(key)),
+                        }
+                      : ctx.storage
+                    return yield* plugin.effect({ ...ctx, rpc, storage }).pipe(Scope.provide(pluginScope))
                   }),
               },
         ),

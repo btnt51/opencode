@@ -45,7 +45,14 @@ let networks: ShellNetwork | undefined
 let active: Active | undefined
 const instances = new Map<
   string,
-  { active: Active; mode: "promise" | "effect" | "legacy"; directory: string; plugins: string[]; formatter?: unknown }
+  {
+    active: Active
+    mode: "promise" | "effect" | "legacy"
+    directory: string
+    plugins: string[]
+    formatter?: unknown
+    storage?: boolean
+  }
 >()
 let sequence = 0
 const pending = new Map<
@@ -117,6 +124,7 @@ async function construct(
   plugins: string[],
   instance?: string,
   formatter?: unknown,
+  storage = false,
 ) {
   const abort = new AbortController()
   constructions.add(abort)
@@ -134,6 +142,7 @@ async function construct(
     },
     formatter === undefined ? undefined : { config: formatter, environment: formatterEnvironment },
     packageRegistry,
+    storage,
   )
   try {
     return await bounded(work, 60000)
@@ -209,6 +218,7 @@ function validOpen(request: Envelope) {
     !isAbsolute(request.directory) ||
     !Array.isArray(request.plugins) ||
     !request.plugins.every(validPluginTarget) ||
+    (request.storage !== undefined && (request.op !== "instance.open" || typeof request.storage !== "boolean")) ||
     (request.formatter !== undefined && (request.op !== "instance.open" || request.mode !== "effect" || request.plugins.length !== 0))
   )
     return false
@@ -256,8 +266,8 @@ async function dispatch(request: Envelope, job: Job) {
       const plugins = request.plugins as string[]
       const instance = request.op === "instance.open" ? request.formatter === undefined ? await handle("instance.create") : `formatter-${++sequence}` : undefined
       try {
-        const sdk = await construct(mode, directory, plugins, instance, request.formatter)
-        if (instance) instances.set(instance, { active: sdk, mode, directory, plugins, formatter: request.formatter })
+        const sdk = await construct(mode, directory, plugins, instance, request.formatter, request.storage === true)
+        if (instance) instances.set(instance, { active: sdk, mode, directory, plugins, formatter: request.formatter, storage: request.storage === true })
         else active = sdk
         await reply(instance ? { instance } : { mode })
       } catch {
@@ -444,7 +454,7 @@ async function control(request: Envelope, eof = false) {
       }
       const replacement = entry.formatter === undefined ? await handle("instance.replace", instance) : `formatter-${++sequence}`
       try {
-        const sdk = await construct(entry.mode, entry.directory, entry.plugins, replacement, entry.formatter)
+        const sdk = await construct(entry.mode, entry.directory, entry.plugins, replacement, entry.formatter, entry.storage)
         instances.set(replacement, { ...entry, active: sdk })
         await success(request.id, { instance: replacement })
       } catch {

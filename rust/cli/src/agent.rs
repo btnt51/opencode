@@ -647,6 +647,7 @@ fn database(c: &Config) -> Result<Connection> {
     db.execute_batch("CREATE TABLE IF NOT EXISTS plugin_selections(session TEXT PRIMARY KEY, selection TEXT NOT NULL); CREATE TABLE IF NOT EXISTS claims(session TEXT PRIMARY KEY, state TEXT NOT NULL); CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS admission_events(item TEXT PRIMARY KEY, session TEXT NOT NULL, seq INTEGER NOT NULL, event TEXT NOT NULL, UNIQUE(session,seq)); CREATE TABLE IF NOT EXISTS legacy_admissions(item TEXT PRIMARY KEY, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS inbox_events(item TEXT NOT NULL, session TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL, event TEXT NOT NULL, PRIMARY KEY(session,seq)); CREATE INDEX IF NOT EXISTS inbox_events_item ON inbox_events(item,seq); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
     db.execute_batch("CREATE TABLE IF NOT EXISTS session_locations(session TEXT PRIMARY KEY, directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS session_runtime_locations(session TEXT PRIMARY KEY,directory TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")?;
     projection::initialize(&db)?;
+    plugin_storage::initialize(&db)?;
     if c.permission.is_some()
         || c.locations
             .values()
@@ -1221,12 +1222,14 @@ struct Bridge {
     input: std::process::ChildStdin,
     receive: mpsc::UnboundedReceiver<Value>,
     state: super::State,
+    storage: Arc<Mutex<Connection>>,
+    close_started: bool,
     seq: u64,
     instances: Vec<(Value, String)>,
     formatter_instances: std::collections::HashMap<String, String>,
 }
 impl Bridge {
-    fn spawn(c: &Config) -> Result<Self> {
+    fn spawn(c: &Config, storage: Arc<Mutex<Connection>>) -> Result<Self> {
         let mut command = Command::new(&c.bun);
         command
             .arg(&c.host)
@@ -1249,6 +1252,8 @@ impl Bridge {
             input,
             receive,
             state: super::State::default(),
+            storage,
+            close_started: false,
             seq: 0,
             instances: Vec::new(),
             formatter_instances: std::collections::HashMap::new(),
@@ -1268,7 +1273,7 @@ impl Bridge {
         if self.instances.len() >= 4 {
             return Err("LIMIT_EXCEEDED");
         }
-        let result = self.call(json!({"op":"instance.open","mode":selection["mode"],"directory":c.directory,"plugins":selection["paths"]})).await.map_err(|_| "BRIDGE_FAILED")?;
+        let result = self.call(json!({"op":"instance.open","mode":selection["mode"],"directory":c.directory,"plugins":selection["paths"],"storage":true})).await.map_err(|_| "BRIDGE_FAILED")?;
         let handle = result["instance"]
             .as_str()
             .ok_or("BRIDGE_FAILED")?
@@ -1336,7 +1341,7 @@ impl Bridge {
                 }
             };
             if frame["bridge"] == "m1c" && frame["kind"] == "call" {
-                let reply = self.state.call(&frame);
+                let reply = self.reverse(&frame);
                 self.send(&reply)?;
                 continue;
             }
@@ -1367,6 +1372,49 @@ impl Bridge {
             }
         }
     }
+    async fn shutdown(&mut self) -> Result<()> {
+        if self.close_started {
+            return self
+                .child
+                .try_wait()
+                .map_err(|_| "BRIDGE_FAILED")?
+                .filter(|status| status.success())
+                .map(|_| ())
+                .ok_or("BRIDGE_FAILED");
+        }
+        self.close_started = true;
+        let result = tokio::time::timeout(Duration::from_secs(5), async {
+            if !self.call(json!({"op":"close"})).await?.is_null() {
+                return Err("BRIDGE_FAILED");
+            }
+            loop {
+                if let Some(status) = self.child.try_wait().map_err(|_| "BRIDGE_FAILED")? {
+                    return if status.success() {
+                        Ok(())
+                    } else {
+                        Err("BRIDGE_FAILED")
+                    };
+                }
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        })
+        .await
+        .unwrap_or(Err("BRIDGE_FAILED"));
+        if result.is_err() {
+            let _ = self.child.kill();
+            let _ = self.child.wait();
+        }
+        result.map_err(|_| "BRIDGE_FAILED")
+    }
+    fn reverse(&mut self, frame: &Value) -> Value {
+        if matches!(
+            frame["method"].as_str(),
+            Some("storage.get" | "storage.set" | "storage.remove")
+        ) {
+            return plugin_storage::call(&self.storage.lock().unwrap(), frame);
+        }
+        self.state.call(frame)
+    }
     async fn call(&mut self, mut v: Value) -> Result<Value> {
         self.seq += 1;
         let id = format!("agent-{}", self.seq);
@@ -1375,7 +1423,7 @@ impl Bridge {
         loop {
             let frame = self.receive.recv().await.ok_or("TOOL_FAILED")?;
             if frame["bridge"] == "m1c" && frame["kind"] == "call" {
-                let reply = self.state.call(&frame);
+                let reply = self.reverse(&frame);
                 self.send(&reply)?;
                 continue;
             }
@@ -1391,6 +1439,13 @@ impl Bridge {
 }
 impl Drop for Bridge {
     fn drop(&mut self) {
+        if self.close_started {
+            if !self.child.try_wait().is_ok_and(|status| status.is_some()) {
+                let _ = self.child.kill();
+                let _ = self.child.wait();
+            }
+            return;
+        }
         let _ = self.send(&json!({"id":"agent-close","op":"close"}));
         let deadline = Instant::now() + Duration::from_secs(5);
         while Instant::now() < deadline {
@@ -1440,7 +1495,7 @@ fn start(args: &[OsString], transport: bool, tui_compat: bool) -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    let bridge = match Bridge::spawn(&c) {
+    let bridge = match Bridge::spawn(&c, db.clone()) {
         Ok(b) => b,
         Err(code) => {
             eprintln!("error: {code}");
@@ -1567,6 +1622,8 @@ mod formatter;
 mod logical;
 mod patch;
 mod permission;
+#[path = "agent/plugin_storage.rs"]
+mod plugin_storage;
 mod prepared_compaction;
 mod read;
 mod search;

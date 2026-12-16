@@ -2179,6 +2179,12 @@ impl Engine {
         for (_, wait) in std::mem::take(&mut self.waits) {
             wait.task.await.map_err(|_| "STORAGE_FAILED")?;
         }
+        // A graceful host close can issue reverse calls while releasing plugin
+        // instances. Service those calls before acknowledging agent shutdown.
+        let mut bridge = tokio::time::timeout(Duration::from_secs(4), self.adapter.bridge.lock())
+            .await
+            .map_err(|_| "BRIDGE_FAILED")?;
+        bridge.shutdown().await?;
         Ok(())
     }
 }
