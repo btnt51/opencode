@@ -1,0 +1,131 @@
+{
+  "story": "6-019",
+  "task": "M5.19.r01",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "L01–L04. Усилить утверждения для итогового ответа и штатного закрытия. Развести cwd и --directory. Повторить HTTP и ревью затронутых пунктов.",
+  "result": "Запуск вне ROOT, чтение реального файла из implicit-local, ответ модели и история без workspaceID. Повторено открытие M3, оба теста прошли. Исправлены два замечания к L03–L04, итоговое ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "94d8a1bfb3ecc045e396552be3eb6192c5b9d918",
+  "product_branch": "epic-six",
+  "binary_sha256": "efbe93ee5d0f288dda6ceceec22943f0cbed3c2a64c0cb78c58d0d0a64266184",
+  "cli_tree": "e61a2c30e00e6532eb4cfbb9943b81e90801b51a",
+  "bridge_tree": "6018b259991a50502c93ff1fa0a53a253b91158e",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "32d47f791eadf1ea833d9f8c84fbfea5cab1f438e113e93be05bd5b908e1c2ac",
+      "clippy": "3e43b255d4b20a7b309afeb5012d5088aa471e53c75606d9df8a98bab335f40e",
+      "build": "47af090283e9cdd7a72a3cae20b0380262f91f336d1f5ccfc781e950f1b1e52c",
+      "cargo-tests": "e91cfcb63c6a5ba4ae15480dcae40aa2d0800035f8c639f26c5240af2b2ec9bc"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "55f5c8273f74b72956f583d28293c2de2fa02a2b517a5560022cc84db7daeacf"
+  },
+  "public": [
+    {
+      "suite": "implicit",
+      "attempt": 2,
+      "passed": [
+        "test_workspace_omitted_uses_implicit_local_location"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b7ad30b28af07165fcd12373b69de4412f216413cc1c139e7e9c5d0c5dde9baa"
+    },
+    {
+      "suite": "legacy-location",
+      "attempt": 1,
+      "passed": [
+        "test_admit_only_rejects_changed_directory_then_resumes_at_original_location"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e1110e5b7cc42a3498d99e7af2b070147a8fac386b7dc0e8f89e911b32fd2146"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Для чтения используется локальный провайдер и отдельные тестовые каталоги.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "source_sha256": {
+      "packages/schema/src/location.ts": "cc899b5b9430c1edf62f353c8f49611a382511a544c09889e2da24f9ab2ddec4",
+      "packages/core/src/location.ts": "7457b5b8422d4d5fd6b74601a6ac2f1e5f738a1b85ed4ed1c0ab47e46ba9c02e",
+      "packages/core/src/session/execution.ts": "bf6f26852912a45139d293f33972945028479b7a5299036a4a340b89556c5698",
+      "packages/core/src/session/store.ts": "caf9f3933f2ee2f0e01ed9d3a641995f737e7eef717460dccbcdc5cea93b5a5f"
+    },
+    "accepted_m3": [
+      {
+        "task": "M3.05.r04",
+        "path": "specs/evidence/rust-m3-session-location/act.json",
+        "sha256": "ae02fcbc3e6f417bf0b205635f958365bc66523a4db63b3bdc31ff656ff7d851",
+        "reference": {
+          "path": "specs/evidence/rust-m3-session-location/reference.json",
+          "sha256": "f583345716467c9ac6456447237b176ef04797f5a7925320d36f20e2f4dae2c0"
+        }
+      },
+      {
+        "task": "M3.11.location-host",
+        "path": "specs/evidence/rust-m3-location-host/act.json",
+        "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a",
+        "reference": {
+          "path": "specs/evidence/rust-m3-location-host/reference.json",
+          "sha256": "d14febffe4d77b0b0a4ab49b66e8b86f67f8fea9485295622c1548f23f7d427c"
+        }
+      },
+      {
+        "task": "M3.11.r01",
+        "path": "specs/evidence/rust-m3-location-scoped-runner/act.json",
+        "sha256": "89aa85d8bff872b475af472d110a08c004826eabe47baebea4ed67c559b61fd5",
+        "reference": {
+          "path": "specs/evidence/rust-m3-location-host/act.json",
+          "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a"
+        }
+      }
+    ],
+    "execution_sha256_matches_m3": true,
+    "new_original_runs": 0
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "f20fca0c8ef5ae338906aca2a55463dfa504dc36e100992c9f04da5e8a36c7c7"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "385e41e6f6aa6dcc2475aa9611eb085f0af2190744ab1aa44b247add69abebaa",
+  "briefs": {
+    "rust-m5-implicit-tester-v1.0.md": "cbfa518654d161561bf41d969291511012e509b8ef0b495b9f9c7c66b2521588",
+    "rust-m5-implicit-implementation-v1.0.md": "52d17d1222bb9e9da0f358edbbd4a99895df22c6cb21ea01320b0990d9f95ab8"
+  },
+  "observed": {
+    "L01": "Сервер запущен с --directory ROOT из другого пустого каталога, без манифеста размещений. Для marker.txt действует отдельное правило read.",
+    "L02": "Создана s_local, принят i_local без location и workspaceID. Ровно два запроса к локальному поставщику. Во втором запросе одно сообщение tool с read-local-1 и форматированным содержимым marker.txt.",
+    "L03": "После awaitIdle в истории ROOT без workspaceID и без ожидающего ввода. Один успешный read, совпадают file URI, имя, тип, кодировка и исходная строка с завершающим LF. Файл неизменён. Последнее сообщение assistant равно LOCAL_OK. Выполнение i_local завершено за два шага без ошибки.",
+    "L04": "Обязательная команда close вернула null. Сервер завершился с кодом 0 за отведённые 10 секунд, процессы отсутствуют, временный профиль удалён.",
+    "retained": "В прежнем испытании M3 смена каталога после повторного открытия отклонена, запрос продолжен в исходном каталоге. Бинарник общий для обеих попыток и принятой 6-018.",
+    "review_corrections": "Вторая попытка усилила проверку последнего сообщения, единственного read, обязательного завершения и отделила cwd от ROOT. Изменённый HTTP-сценарий запущен повторно."
+  },
+  "unchanged_code": {
+    "from_revision": "3f73d5df695f46a314284599201518fcbde478d5",
+    "previous_evidence": "specs/evidence/rust-m5/6-018/attempt-05.json",
+    "matching_inputs": [
+      "cli_tree",
+      "bridge_tree",
+      "binary_sha256"
+    ],
+    "unchanged_client_passed": 5,
+    "unchanged_plugin_passed": 2
+  },
+  "boundary": "Профиль без workspaceID. Явное размещение, перемещение и очистка после ошибок относятся к другим задачам. Кластеризация не добавлялась."
+}
