@@ -1129,6 +1129,38 @@ async fn route_api(
     if path == "/api/worktree" {
         return worktree::route(api, method, query, &body).await;
     }
+    if method == "POST" {
+        if let Some(method) = path.strip_prefix("/api/rpc/opencode.goal/") {
+            let error = |kind: &str, message: String| {
+                reply(
+                    400,
+                    json!({"_tag":"RpcError","type":kind,"message":message}),
+                )
+            };
+            if !tui_config::plugin_enabled(&api.config.entries, "opencode.goal") {
+                return error(
+                    "rpc.unavailable",
+                    "RPC is unavailable: opencode.goal".into(),
+                );
+            }
+            if method != "get" {
+                return error(
+                    "rpc.method_not_found",
+                    format!("Unknown RPC method: opencode.goal.{method}"),
+                );
+            }
+            let Some(session) = body["input"]["sessionID"].as_str() else {
+                return error(
+                    "rpc.invalid_input",
+                    "Invalid input: sessionID must be a string".into(),
+                );
+            };
+            return match rpc(state, json!({"op":"goal.get","sessionID":session})).await {
+                Ok(output) => reply(200, json!({"output":output})),
+                Err(status) => failure(status, "Goal storage unavailable"),
+            };
+        }
+    }
     let location = api.location();
     if method == "GET" {
         let value = match path {

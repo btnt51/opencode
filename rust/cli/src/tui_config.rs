@@ -869,3 +869,33 @@ pub(super) fn project_enabled() -> bool {
 pub(super) fn enabled(key: &str) -> bool {
     std::env::var(key).is_ok_and(|value| value == "1" || value.eq_ignore_ascii_case("true"))
 }
+
+// Native plugin selections follow document and operation order, like supervisor.
+pub(super) fn plugin_enabled(entries: &[Value], id: &str) -> bool {
+    let mut enabled = true;
+    for selection in entries
+        .iter()
+        .filter_map(|entry| entry["info"]["plugins"].as_array())
+        .flatten()
+    {
+        let (selector, add) = match selection {
+            Value::String(value) => value
+                .strip_prefix('-')
+                .map_or((value.as_str(), true), |value| (value, false)),
+            Value::Object(value) => match value.get("package").and_then(Value::as_str) {
+                Some(value) => (value, true),
+                None => continue,
+            },
+            _ => continue,
+        };
+        if selector == "*"
+            || selector == id
+            || selector
+                .strip_suffix(".*")
+                .is_some_and(|prefix| id.starts_with(&format!("{prefix}.")))
+        {
+            enabled = add;
+        }
+    }
+    enabled
+}

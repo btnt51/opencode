@@ -29,14 +29,7 @@ fn dispatch(db: &Connection, frame: &Value) -> Result<Value> {
         .ok_or("INVALID_REQUEST")?;
     match frame["method"].as_str() {
         Some("storage.get") => {
-            let value: Option<String> = db
-                .query_row(
-                    "SELECT value FROM plugin_storage WHERE plugin_id=? AND key=?",
-                    params![plugin, key],
-                    |row| row.get(0),
-                )
-                .optional()
-                .map_err(|_| "STORAGE_FAILED")?;
+            let value = get(db, plugin, key)?;
             match value {
                 Some(value) => Ok(
                     json!({"present":true,"value":serde_json::from_str::<Value>(&value).map_err(|_| "STORAGE_FAILED")?}),
@@ -60,4 +53,55 @@ fn dispatch(db: &Connection, frame: &Value) -> Result<Value> {
         }
         _ => Err("INVALID_REQUEST"),
     }
+}
+
+fn get(db: &Connection, plugin: &str, key: &str) -> Result<Option<String>> {
+    let value: Option<String> = db
+        .query_row(
+            "SELECT value FROM plugin_storage WHERE plugin_id=? AND key=?",
+            params![plugin, key],
+            |row| row.get(0),
+        )
+        .optional()
+        .map_err(|_| "STORAGE_FAILED")?;
+    Ok(value)
+}
+
+pub(super) fn goal(db: &Connection, session: &str) -> Result<Value> {
+    let Some(value) = get(db, "opencode.goal", &format!("session:{session}"))? else {
+        return Ok(Value::Null);
+    };
+    let value: Value = serde_json::from_str(&value).map_err(|_| "STORAGE_FAILED")?;
+    let valid = ["id", "objective", "boot"]
+        .iter()
+        .all(|key| value[*key].is_string())
+        && matches!(
+            value["status"].as_str(),
+            Some("active" | "paused" | "complete")
+        )
+        && ["rounds", "maxRounds", "updatedAt"]
+            .iter()
+            .all(|key| value[*key].is_number())
+        && value.get("reason").is_none_or(Value::is_string)
+        && value.get("stalls").is_none_or(Value::is_number);
+    if !valid {
+        return Ok(Value::Null);
+    }
+    let mut state = serde_json::Map::new();
+    for key in [
+        "id",
+        "objective",
+        "status",
+        "reason",
+        "rounds",
+        "maxRounds",
+        "stalls",
+        "boot",
+        "updatedAt",
+    ] {
+        if let Some(value) = value.get(key) {
+            state.insert(key.into(), value.clone());
+        }
+    }
+    Ok(Value::Object(state))
 }

@@ -1200,6 +1200,13 @@ impl Engine {
                 .await
                 .map(Some);
         }
+        if op == "goal.get" {
+            if !adapter || !c.tui_compat {
+                return Err("INVALID_REQUEST");
+            }
+            let session = r["sessionID"].as_str().ok_or("INVALID_REQUEST")?;
+            return plugin_storage::goal(&self.adapter.db.lock().unwrap(), session).map(Some);
+        }
         if op == "reference.list" {
             return c.references.clone().map(Some);
         }

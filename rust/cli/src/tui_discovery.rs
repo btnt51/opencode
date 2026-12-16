@@ -35,7 +35,14 @@ impl Catalog {
                 "keep working until an objective is met [pause|resume|clear]",
             ),
         ] {
-            commands.insert(name.into(), json!({"name":name,"description":description}));
+            let plugin = if name == "goal" {
+                "opencode.goal"
+            } else {
+                "opencode.command"
+            };
+            if tui_config::plugin_enabled(entries, plugin) {
+                commands.insert(name.into(), json!({"name":name,"description":description}));
+            }
         }
         let mut compatibility = Vec::new();
         let project_enabled = tui_config::project_enabled();
@@ -116,7 +123,8 @@ impl Catalog {
                 layers.push(skills);
             }
         }
-        for entry in entries {
+        let config_commands = tui_config::plugin_enabled(entries, "opencode.config.command");
+        for entry in entries.iter().filter(|_| config_commands) {
             if let Some(items) = entry["info"]["commands"].as_object() {
                 for (name, item) in items {
                     if !item["template"].is_string() {
