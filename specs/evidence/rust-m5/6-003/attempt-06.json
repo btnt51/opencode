@@ -1,0 +1,84 @@
+{
+  "story": "6-003",
+  "task": "M5.03.r000",
+  "attempt": 6,
+  "status": "accepted",
+  "scope": "По повторной проверке аналитиком исправить запуск и разрешение ссылок в проверках P01–P05. Хеши, точные множества ID и контроль назначения сохраняются. Повторно проверить генерацию и тесты, передать на независимое ревью.",
+  "result": "Зафиксированы 20 протоколов × 11 возможностей, 95 задач для 19 собственных протоколов и передача 11 ячеек AI SDK. Проверены 13 источников, 5 тестов прошли, архив воспроизведён побайтно. Ревью CLEAR, подтверждены 429 уникальных ссылок. Исполнение адаптеров не принято.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-003/manifest.json.gz",
+    "sha256": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+    "bytes": 31219
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-003/reference.json",
+    "sha256": "7ff179b2d3900899dc94cd4a48dcdee45d3c6e320e5aba872daa7cd69b03e87b",
+    "bytes": 68883
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-003/generate.py",
+    "sha256": "409bdb0c78d0484c97df8c8b6d898a2b86719a40068691e10c4e278582d05805",
+    "bytes": 8241
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-protocols-implementation-v1.1.md",
+      "sha256": "aeb38bc9e537d15bc0b9c10229164a7ca4066c15f57dfb9fb0e82a1663b82e5a",
+      "bytes": 7424
+    },
+    {
+      "path": "specs/rust-m5-protocols-tester-v1.1.md",
+      "sha256": "d3e59c6d73df2c832c77ebf5588ac03382627b83505f04b3ed0f6bf9953ce769",
+      "bytes": 6740
+    }
+  ],
+  "inventory": {
+    "cells": 220,
+    "current_dispositions": 209,
+    "delegated_cells": 11,
+    "delegated_protocols": 1,
+    "facets": 11,
+    "groups": 95,
+    "handoffs": 1,
+    "historical_residual": 209,
+    "historical_selected": 11,
+    "native_cells": 209,
+    "native_protocols": 19,
+    "protocols": 20
+  },
+  "baseline": "8d32929e178595c463aca81d9283de3a451175f7",
+  "platform": "linux-arm64",
+  "revisions": {
+    "current_characterization": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "historical": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "verified_release": "0cb1d0f04eade50562487292f53f5146cb07734d"
+  },
+  "original_runs": 0,
+  "protocol_execution": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "a94065a5ff6a95ddff176c301c440f41a3efebd825a440713a416b2c38d54a24",
+  "review": "CLEAR",
+  "checks": {
+    "inputs_verified": 13,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_document_metadata_and_counts",
+      "test_literal_cases_and_historical_current_boundaries",
+      "test_named_cases_scope_refs_and_record_hashes",
+      "test_native_groups_and_delegated_handoff",
+      "test_protocol_and_cell_cartesian_product"
+    ],
+    "tests_log_sha256": "bf7895bf6f8ce9d43914ef17f2b3e6570d17fb33ab94151b7d78dab37a570363",
+    "working_directory": "specs/evidence/rust-m5/6-003",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "027805f19020a0e239678f344472a003c6cd02a3e8f98f5df9775227b72da258",
+      "scope": "Проверка репозитория в попытке 4. После этого менялись только документальные акты Python и их тесты."
+    }
+  },
+  "assignment": "По пять групп для каждого из 19 собственных протоколов. Полные 95 ID и ссылки на ячейки закреплены в /groups. Для шаблонов применяются зависимости из реестра. Одиннадцать ячеек AI SDK переданы в M5.04 через /handoffs.",
+  "boundary": "К. Каталог M0.33.r07 и уточнение AU03-PM-v1.0 задают состав. Из 220 ячеек 11 имеют буквальный сценарий и 209 — последующую характеристику. Применимость условий к релизу 2.3.2 проверяется при исполнении каждого ID. Н. Новый Original не нужен для сверки состава. Прежние наблюдения не переносятся на остальные ячейки.",
+  "named_case_count": 191
+}
