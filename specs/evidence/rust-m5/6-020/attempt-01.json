@@ -1,0 +1,126 @@
+{
+  "story": "6-020",
+  "task": "M5.19.r02",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "M5.19.r02. Явный выбор разрешённой существующей Location и исполнение через её ресурсы. Сверить принятый M3 с текущим кандидатом, проверить фактическое размещение и отсутствие обращения к соседнему каталогу и провайдеру.",
+  "result": "Оба неизменённых теста M3 прошли на текущем кандидате. Выбор B, модель, инструменты, права, сохранение выбора, доступ к соответствующему файлу. Итоговое ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "94d8a1bfb3ecc045e396552be3eb6192c5b9d918",
+  "product_branch": "epic-six",
+  "binary_sha256": "efbe93ee5d0f288dda6ceceec22943f0cbed3c2a64c0cb78c58d0d0a64266184",
+  "cli_tree": "e61a2c30e00e6532eb4cfbb9943b81e90801b51a",
+  "bridge_tree": "6018b259991a50502c93ff1fa0a53a253b91158e",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "a8dd5b4f852b782842253d071162bc7c3c44c3a9a07131cd1159e45bbb802a10",
+      "clippy": "93a9750a90ebd973ec3f714d39e412b44eb5ed423aade70d185ebcb11081f183",
+      "build": "036be65c8285356d85c5688d34b8458cbdcfe827caf6f84237c734c5258d87a1",
+      "cargo-tests": "815eba4d677b14d70fe0ee354febeef54b659599a051f0f513672caeb6c098b3"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "8191aa43f52278305194e7bd31162b339dc68d0d38ca06ca56e7380c679ca8e2"
+  },
+  "public": [
+    {
+      "suite": "selected-location",
+      "passed": [
+        "test_configured_locations_route_model_and_survive_reopen",
+        "test_location_permissions_are_applied_to_their_own_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c270f85461d9d5863675e8fc601ddcafe6ffd76db419b7672a0724d4c82e68b4"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Для чтения используется локальный провайдер и отдельные тестовые каталоги.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "source_sha256": {
+      "packages/core/src/instance.ts": "7ca9ae0f16e892741af975fa99dc1073439009a301eba2431d544c84efa33758",
+      "packages/schema/src/location.ts": "cc899b5b9430c1edf62f353c8f49611a382511a544c09889e2da24f9ab2ddec4",
+      "packages/core/src/location.ts": "7457b5b8422d4d5fd6b74601a6ac2f1e5f738a1b85ed4ed1c0ab47e46ba9c02e",
+      "packages/core/src/session/execution.ts": "bf6f26852912a45139d293f33972945028479b7a5299036a4a340b89556c5698",
+      "packages/core/src/session/store.ts": "caf9f3933f2ee2f0e01ed9d3a641995f737e7eef717460dccbcdc5cea93b5a5f"
+    },
+    "accepted_m3": [
+      {
+        "task": "M3.05.r04",
+        "path": "specs/evidence/rust-m3-session-location/act.json",
+        "sha256": "ae02fcbc3e6f417bf0b205635f958365bc66523a4db63b3bdc31ff656ff7d851",
+        "reference": {
+          "path": "specs/evidence/rust-m3-session-location/reference.json",
+          "sha256": "f583345716467c9ac6456447237b176ef04797f5a7925320d36f20e2f4dae2c0"
+        }
+      },
+      {
+        "task": "M3.11.location-host",
+        "path": "specs/evidence/rust-m3-location-host/act.json",
+        "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a",
+        "reference": {
+          "path": "specs/evidence/rust-m3-location-host/reference.json",
+          "sha256": "d14febffe4d77b0b0a4ab49b66e8b86f67f8fea9485295622c1548f23f7d427c"
+        }
+      },
+      {
+        "task": "M3.11.r01",
+        "path": "specs/evidence/rust-m3-location-scoped-runner/act.json",
+        "sha256": "89aa85d8bff872b475af472d110a08c004826eabe47baebea4ed67c559b61fd5",
+        "reference": {
+          "path": "specs/evidence/rust-m3-location-host/act.json",
+          "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a"
+        }
+      }
+    ],
+    "execution_sha256_matches_m3": true,
+    "new_original_runs": 0,
+    "location_host_sources_match_m3": true
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "f20fca0c8ef5ae338906aca2a55463dfa504dc36e100992c9f04da5e8a36c7c7"
+  },
+  "reviewed_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "briefs": {
+    "rust-m5-explicit-tester-v1.0.md": "025a95022954b09969a824cb0df0574757bb61f2d4238d2e7984049af104c29c",
+    "rust-m5-explicit-implementation-v1.0.md": "717c93e973a36fc1bf03a8002e16bfc04e2899d1d737295441b375f889dc89e5"
+  },
+  "observed": {
+    "P01": "При последовательности A, B, A к одному локальному провайдеру ушли модели fixture-A, fixture-B, fixture-A. В A доступен read, в B — question. Повторный create с тем же ID и A сохранил B. После удаления ссылки на B и повторного запуска с физическим путём по-прежнему выбраны fixture-B и question.",
+    "P02": "Явная Location выбрана по location.directory из манифеста без workspaceID. В профиле прав для A, B, A получены два разных отказа PERMISSION_DENIED в A и успешный read в B. ONLY_B отражён в сообщении инструмента и следующем запросе провайдера. ONLY_A в запросах нет. Содержимое обоих файлов осталось прежним.",
+    "P03": "Два именованных публичных теста M3 запущены без изменений на текущей сборке. Оба прошли. После завершения тестовой программы в её пространстве PID процессов не осталось, тестовый профиль удалён.",
+    "P04": "Приёмка для выбора разрешённой существующей Location. Проверка не утверждает самостоятельный штатный выход каждого сервера, так как прежний тестовый драйвер допускает принудительную уборку."
+  },
+  "unchanged_code": {
+    "from_revision": "3f73d5df695f46a314284599201518fcbde478d5",
+    "previous_evidence": "specs/evidence/rust-m5/6-018/attempt-05.json",
+    "matching_inputs": [
+      "cli_tree",
+      "bridge_tree",
+      "binary_sha256"
+    ],
+    "unchanged_client_passed": 5,
+    "unchanged_plugin_passed": 2
+  },
+  "unchanged_test": {
+    "path": "rust/e2e/tests/m3-location-host/test_location_host.py",
+    "m3_revision": "0546c6127476809bf1734dd8dae9cf76c7828845",
+    "git_blob": "ac98fb27766a4f023b0bbe624d4a478c095cba81",
+    "sha256": "a20140ff91f2da0fc5cbce11932a4b4051513d9f4d95713897bdb465eaed683b"
+  },
+  "boundary": "Отдельно настроенная ранее разрешённая Location выбрана по каталогу. Локальный провайдер общий, со своими моделями и инструментами для каждой Location. Выбор разных URL, явный workspaceID, перенос, очистка при ошибке и кластеризация не проверялись.",
+  "review": "CLEAR",
+  "review_scope": "Независимая проверка P01–P04 подтвердила соответствие двух испытаний M3 текущему критерию. Код теста сохранён побайтно. Провайдер общий, разные URL не проверялись. Прежний драйвер допускает принудительную уборку, поэтому отдельный штатный выход каждого сервера не заявлен.",
+  "brief_diff_sha256": "81f3c512d0fcef42956531d1deaca3347904443259b9a1b5cccb2a5c83cabc2c"
+}
