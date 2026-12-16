@@ -1,0 +1,105 @@
+{
+  "story": "6-022",
+  "task": "M5.20.r000",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Исправить преобразование ключей таблицы HTTP и проверить все маппинги до генерации. Получить публикацию G01–G05, проверить хеши, воспроизводимость и полноту.",
+  "result": "Принят перечень из 23 операций, 37 привязок и 316 случаев. Проверены 24 входа, 59 закреплённых файлов, 171 адрес поля. Генерация воспроизводится. Два теста прошли, 20 искажений отклонены, ревью G01–05 CLEAR. 46 задач остаются запланированы.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-022/manifest.json.gz",
+    "sha256": "d30c233c11156847b7931a583d947634cde0a724be77d37dc896afe1fc4f0340",
+    "bytes": 29658
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-022/reference.json",
+    "sha256": "d5d45641c34a8fcff428c71b162385749fde88d0e316e893455f6027fa8f88d3",
+    "bytes": 179197
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-022/generate.py",
+    "sha256": "f3352c7f2538e58e77524fd1f4bbdd1e1aeda067643b435e0a8b37f161ee3d6d",
+    "bytes": 21146
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-extensions-implementation-v1.1.md",
+      "sha256": "8d9951897d49a454102bf32f21a8938d7a7ae38a3c1c0f5e6d28d0b76564da07",
+      "bytes": 10492
+    },
+    {
+      "path": "specs/rust-m5-extensions-tester-v1.1.md",
+      "sha256": "e34a13feed91aaa95607e463eda5a120f777aa7e43c04aa2b0edf018d459e278",
+      "bytes": 6675
+    }
+  ],
+  "inventory": {
+    "bindings": 37,
+    "cases": 316,
+    "exclusions": 2,
+    "gaps": 208,
+    "groups": 46,
+    "inputs": 24,
+    "operations": 23,
+    "sources": 59
+  },
+  "baseline": "f8c54c1e1b2eee52121623d0ab4a51fa94aa0b95",
+  "platform": "linux-arm64",
+  "source_baseline": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "version": "2.3.2"
+  },
+  "original_runs": 0,
+  "runtime_executed": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "79563c505460335b139a37c06ef6eeb7366f35ccd9365b465ac792a42bfbf272",
+  "review": "CLEAR",
+  "checks": {
+    "inputs_verified": 24,
+    "canonical_rows_verified": 691,
+    "source_fields_verified": 171,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_public_contract_rejects_mutated_copies",
+      "test_published_manifest_and_two_cli_outputs_are_identical"
+    ],
+    "tests_log_sha256": "5ab7d03484b5df8e0e116f9640a051684031675bd28601ab730ea60aa3f1e814",
+    "working_directory": "specs/evidence/rust-m5/6-022",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "d8c7033e7b1a7c8fc73a3fb0bd8217cf43da13a8e592647bfd0eba94cdb57c70"
+    },
+    "git_sources_verified": 59,
+    "dependency_acts": 10,
+    "literal_tests": 121,
+    "test_variants": 148,
+    "plugin_bindings": 28,
+    "historical_scope_refs": 4,
+    "mutated_copies_rejected": 20
+  },
+  "assignment": "По две задачи на каждую из 23 операций. Для 14 операций плагинов и редакторов отдельно сохранены Promise и Effect. Также включены три HTTP-входа, один инструмент веб-поиска и пять операций CodeMode.",
+  "boundary": "M0.55 и M0.56 относятся к жизненному циклу плагинов и встраиванию. Состав уточнён по закреплённым исходникам, тестам и наблюдениям. Привязки M0.53 относятся к их входам и версиям. Отдельно учтены локальная справка и два вызова echo из M3. Декларации DiagnosticKind, испытания в исходниках и общие механизмы отказа не засчитаны за фактическое исполнение каждого варианта в Rust.",
+  "gap_reasons": {
+    "scope-incompatible": 18,
+    "missing-current-runtime": 190
+  },
+  "case_rules": {
+    "path": "specs/rust-m5-extensions-cases-v1.0.json",
+    "sha256": "ba063c43280cf8f743f5d39195b981622a8aba631dca07a58ef806889c5534e3",
+    "bytes": 27839
+  },
+  "original_archives": [
+    {
+      "path": "specs/evidence/rust-m3-codemode/original-primary.json.gz",
+      "sha256": "0a9f32e71e28145db80ca3d6485c80ed5a1b74d070a0fe46864aa1f45b5ae73d",
+      "bytes": 3469
+    },
+    {
+      "path": "specs/evidence/rust-m3-reference-guidance/original-primary.json.gz",
+      "sha256": "4b29ad565a1b39070495ab3db1a700a6243d8783d49478bc22e7657138a57c6d",
+      "bytes": 7842
+    }
+  ],
+  "review_scope": "G01–G05. Подтверждены состав, источники, версии, независимость испытаний и разделение общей области наблюдений и исполнения операций расширений в Rust."
+}

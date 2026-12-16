@@ -3,7 +3,7 @@
   "platform": "linux-arm64",
   "status": "in-progress",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
-  "accepted": 21,
+  "accepted": 22,
   "total": 63,
   "product_baseline": "9e65a70decbc05dd9490365f04526d3514bffe30",
   "product_branch": "epic-six",
@@ -431,10 +431,26 @@
       "title": "Manifest websearch/codemode/reference operation IDs из M0.55–56",
       "dependencies": "M0.55–56",
       "acceptance": "Каждый public operation/error case закреплён",
-      "status": "in-progress",
+      "status": "accepted",
       "budget_id": "M5.20.r000",
-      "attempts_used": 1,
-      "last_evidence": "specs/evidence/rust-m5/6-022/attempt-01.json"
+      "attempts_used": 3,
+      "last_evidence": "specs/evidence/rust-m5/6-022/attempt-03.json",
+      "qualification": "specs/evidence/rust-m5/6-022/attempt-03.json",
+      "manifest": {
+        "path": "specs/evidence/rust-m5/6-022/manifest.json.gz",
+        "sha256": "d30c233c11156847b7931a583d947634cde0a724be77d37dc896afe1fc4f0340",
+        "bytes": 29658
+      },
+      "inventory": {
+        "bindings": 37,
+        "cases": 316,
+        "exclusions": 2,
+        "gaps": 208,
+        "groups": 46,
+        "inputs": 24,
+        "operations": 23,
+        "sources": 59
+      }
     },
     {
       "id": "6-023",
@@ -929,7 +945,7 @@
   ],
   "current_story": null,
   "current_attempt": null,
-  "next_story": "6-022",
+  "next_story": "6-023",
   "expanded_families": [
     {
       "story": "6-003",
@@ -6490,6 +6506,290 @@
           "id": "M5.15.r.streamable-http.connect-list",
           "template": "M5.15.r.<transport-id>.connect-list",
           "source_operation": "/groups/8",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "story": "6-022",
+      "manifest": "specs/evidence/rust-m5/6-022/manifest.json.gz",
+      "accepted": 0,
+      "total": 46,
+      "tasks": [
+        {
+          "id": "M5.20.r.codemode.execute.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/0",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.codemode.execute.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/1",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.codemode.fetch.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/2",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.codemode.fetch.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/3",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.codemode.path.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/4",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.codemode.path.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/5",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.codemode.search.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/6",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.codemode.search.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/7",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.codemode.tools-call.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/8",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.codemode.tools-call.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/9",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.reference.add.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/10",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.reference.add.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/11",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.reference.get.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/12",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.reference.get.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/13",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.reference.list.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/14",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.reference.list.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/15",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.reference.remove.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/16",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.reference.remove.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/17",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.websearch.add.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/18",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.websearch.add.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/19",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.websearch.default.get.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/20",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.websearch.default.get.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/21",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.websearch.default.set.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/22",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.editor.websearch.default.set.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/23",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.http.reference.list.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/24",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.http.reference.list.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/25",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.http.websearch.providers.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/26",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.http.websearch.providers.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/27",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.http.websearch.query.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/28",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.http.websearch.query.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/29",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.model.websearch.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/30",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.model.websearch.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/31",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.reference.list.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/32",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.reference.list.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/33",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.reference.reload.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/34",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.reference.reload.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/35",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.reference.transform.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/36",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.reference.transform.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/37",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.websearch.providers.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/38",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.websearch.providers.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/39",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.websearch.query.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/40",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.websearch.query.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/41",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.websearch.reload.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/42",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.websearch.reload.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/43",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.websearch.transform.failure-policy",
+          "template": "M5.20.r.<operation-id>.failure-policy",
+          "source_operation": "/groups/44",
+          "status": "planned"
+        },
+        {
+          "id": "M5.20.r.plugin.websearch.transform.success",
+          "template": "M5.20.r.<operation-id>.success",
+          "source_operation": "/groups/45",
           "status": "planned"
         }
       ]
