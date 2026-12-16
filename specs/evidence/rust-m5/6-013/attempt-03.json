@@ -1,0 +1,537 @@
+{
+  "story": "6-013",
+  "task": "M5.12.r01",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Исправить обслуживание обратных вызовов при закрытии агента, проверить нормальный выход JS host и исчезновение его профиля до уборки тестом, сохранить предел завершения и байты плагинов. Повторить открытый сценарий, аудит файлов и затронутые регрессии.",
+  "result": "В четырёх сессиях Promise и Effect читают и записывают глобальные данные по ID плагина через Rust RPC. Удаление и null различаются. В трассе только Rust открывал БД и журнал. После исправления закрытия агент и Bun вышли с кодом 0 и профиль удалён до тестовой уборки. 56 разных публичных проверок и один повтор с аудитом, 57 тестов Rust и 10 ignored, fmt, check, Clippy, release build, typecheck bridge и 35 задач bun run check прошли. Замечания ревью устранены.",
+  "platform": "linux-arm64",
+  "product_revision": "a3980bbbb19bc1279e1bb4106efb89c30a5f9ec1",
+  "product_branch": "epic-six",
+  "binary_sha256": "3d592c3127cd9b0ebfdc4e1bd7f9ab7cbe7434a201c8a8f28f56ca04396caea8",
+  "cli_tree": "7fb001c2c900e1c69fd9f3df2187bc40312cbf35",
+  "bridge_tree": "6018b259991a50502c93ff1fa0a53a253b91158e",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "11bc1c210715f62e26acf9b0a8ea898be8d7b4a0659ff5b233557986f7ee3124",
+      "clippy": "ad98ea3cab819438d8f8446545a143d92bff180be3783e519733bfe3ed33d9fd",
+      "build": "17e14b9ef66f60b3aa0d975296c906c2e34943ea90a7fca3fad798375508a25b",
+      "cargo-tests": "6ba22e64ea3eed38a1b6c47fe759a59031c432e5d1d5bc91110dd1955b4e714b"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "b64e25c20fba4d260ffb60dfc5cf45147cc0cd5cfc4513e178faf99bd66d294c"
+  },
+  "public": [
+    {
+      "suite": "storage",
+      "passed": [
+        "test_promise_and_effect_storage_share_by_plugin_id_only"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "681f564693f424e045e4238736277d6de4756142f023a61a49ae932f2fa935da"
+    },
+    {
+      "suite": "storage-trace",
+      "passed": [
+        "test_promise_and_effect_storage_share_by_plugin_id_only"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "44c3efac47f055791410170079b8599fedf6a9e8899cca148f1d9044bc300ae2"
+    },
+    {
+      "suite": "m2close",
+      "passed": [
+        "test_pre_ready_eof_cleans_up_within_ten_seconds",
+        "test_pre_ready_close_replies_without_ready_and_exits_within_ten_seconds",
+        "test_pre_ready_sigterm_exits_nonzero_within_ten_seconds",
+        "test_sigint_after_ready_exits_nonzero_within_ten_seconds",
+        "test_owned_children_are_gone_after_close",
+        "test_active_close_and_eof_shutdown_within_ten_seconds"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "77625ccaf636ec19980f7d37bbd2f7453cb1656da24e521245e026c8fde62ba3"
+    },
+    {
+      "suite": "m1storage",
+      "passed": [
+        "test_state_revisions_values_and_capacity_limits",
+        "test_state_key_capacity_and_utf8_key_boundary",
+        "test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_declared_builtin_method_errors_are_catchable_by_public_type"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0c363df338caaf712c0dc0b900d713224e94b6f020cb97d09413c5da2455da53"
+    },
+    {
+      "suite": "git",
+      "passed": [
+        "test_agent_accepts_full_commit_target_without_installing",
+        "test_agent_rejects_branch_target",
+        "test_agent_rejects_credentials_target",
+        "test_agent_rejects_query_target",
+        "test_agent_rejects_short_target",
+        "test_bridge_installs_full_commit_from_local_http_repository",
+        "test_bridge_rejects_all_invalid_targets"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "db7a4130affbb83dfb89adf8d843814730d2b7061c31d4dae8ba33b44f3ace63"
+    },
+    {
+      "suite": "local",
+      "passed": [
+        "test_agent_exports_directory",
+        "test_agent_fallback_directory",
+        "test_agent_j_direct_file",
+        "test_agent_j_directory",
+        "test_bridge_exports_directory",
+        "test_bridge_fallback_directory",
+        "test_bridge_j_direct_file",
+        "test_bridge_j_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "daec4deebe73712489378c6752c8e71707a20e19c9dc10ab0484d146d1b032b1"
+    },
+    {
+      "suite": "package",
+      "passed": [
+        "test_agent_accepts_exact_plugin_target_and_closes",
+        "test_bridge_installs_and_activates_exact_registry_package"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4cec825659416974bc2d237b2a9a826f3171cb041f31f3e111ea302555da6e0d"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "bcecae3a2385598710f79d277bb1d9112197a374f25c749303a13d818b5195d6"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ea8eec2fcffeb7ca834987f3f23e851b9568e752c7b7a72a8d9ba8cd4a5d4bed"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "98f934e77d522ffd1df263d04b67b00fbe4e83a168788b50a5eaf3a5d1d9ed00"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fda35552c392d05b51421a940969202c12d8c0e731a56bf1d16ecab3c298825c"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9b54b4a9471fb0f8097b6ed85f61f7365b02f697f9dca6a995e3018b9d252bf4"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Оригинальные клиент и плагин использованы в собственных регрессионных сценариях.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "contracts": [
+      "packages/plugin/src/promise/storage.ts",
+      "packages/plugin/src/effect/storage.ts",
+      "packages/core/src/plugin/host.ts",
+      "packages/core/src/kv.ts"
+    ],
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "evidence": {
+      "rust-m0r2-plugin-success-qualification.json": "68dbb3fe80cea5e3d6fecf9c4c0436492759ebad3cf979ea8d30b0003fc35507",
+      "rust-m0r4-plugin-effects-qualification.json": "03007a4e03d19610f567f5d2d9ac406d96f8bc3735dbe627dd2fdb40a6203051",
+      "rust-m0-55-r01-instance-selection-qualification.json": "4e44fe23a867c80a1c9333428082d9e1090b092e0b0135800be5947a430ac14e",
+      "rust-m2a-public-contract.md": "68d1ab770784a4bb1951b1d62a27c081fd961977d13bd8a371784ff842f63fc0"
+    },
+    "scope": "К. Контракт 2.3.2 задаёт глобальное хранилище по ID плагина и ключу. Н. M0.53 runtime26 проверяет операции на созданных контекстах. Загрузка плагинов в агенте и обращения процессов к БД проверены отдельно на Rust. Новый Original не запускали.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7"
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "f20fca0c8ef5ae338906aca2a55463dfa504dc36e100992c9f04da5e8a36c7c7"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "8f8c81263dfec7189af01afc91476450cf3d6b96d3efb2fa856ce7df3c1c1292",
+  "briefs": {
+    "rust-m5-storage-tester-v1.2.md": "97b9de4f14ff7e50bb7fc8a3385117f8a5c7a10b90ed289ccbef9760f2654298",
+    "rust-m5-storage-implementation-v1.2.md": "1507652697080199dd54d92ea7e95222ceb81171d45f9075dbf23503b5581951"
+  },
+  "requirements": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+  ],
+  "limits": "Один агент и четыре выбора плагина. Наблюдения открытия файлов при штатной работе не подтверждают отказ при намеренной попытке прямого доступа. Без проверки scan, ревизий, сохранности при перезапуске или вызовов из финализаторов.",
+  "observed": {
+    "S01": "Один агент через JSONL. Для четырёх сессий приняты create и prompt, получены соответствующие execution.completed от локального SSE-провайдера.",
+    "S02": "Реальные методы Promise и Effect вернули объект, сохранённый null и undefined после удаления. Возвращаемое значение set/remove во всех случаях undefined.",
+    "S03": "Два раздельных пути к одному Promise-плагину и Effect с тем же ID разделяют данные. Для другого ID ключ изначально отсутствовал.",
+    "S04": "Отдельный прогон с наблюдением всего дерева процессов и сопоставлением имён исполняемых файлов. Открытия продуктовой БД со стороны Rust зафиксированы, у хоста Bun не найдено ни одной попытки.",
+    "S05": "Проверены штатный выход, очистка изолированных каталогов и отсутствие оставшихся процессов."
+  },
+  "shutdown_regression": "M2A. До и после готовности, закрытие активного запуска и EOF, сигнал завершения, освобождение дочерних процессов.",
+  "warnings": [
+    {
+      "suite": "m2close",
+      "warning": "ResourceWarning в уже существующей проверке M2A до готовности процесса. Тест сообщил о незакрытом файловом объекте Python."
+    }
+  ],
+  "audit": {
+    "tool": "strace -ff -q -yy -s 4096 -e trace=open,openat,openat2,creat,execve,execveat,clone,clone3,fork,vfork",
+    "identity": "Изолированное пространство PID. От корневого процесса теста прослежены успешные создания процессов и потоков и их завершение. Отдельно определены exec Rust agent и Bun с точкой входа bridge. Для поиска относительных и абсолютных обращений сопоставлялось уникальное имя из --db и его SQLite-файлы.",
+    "binary_sha256": "3d592c3127cd9b0ebfdc4e1bd7f9ab7cbe7434a201c8a8f28f56ca04396caea8",
+    "basename": "m5-storage-e9f70fd9080b491c826695de914d88fe.sqlite",
+    "host_attempts": 0,
+    "targets": [
+      "db",
+      "-wal",
+      "-shm",
+      "-journal"
+    ],
+    "rust_pid": 19,
+    "bridge_pid": 20,
+    "open_events": [
+      {
+        "pid": 19,
+        "owner": "rust",
+        "target": "db",
+        "success": true,
+        "syscall": "openat"
+      },
+      {
+        "pid": 19,
+        "owner": "rust",
+        "target": "-journal",
+        "success": true,
+        "syscall": "openat"
+      }
+    ],
+    "tasks_by_owner": {
+      "harness": 6,
+      "host": 14,
+      "rust": 3
+    },
+    "file_open_calls_by_owner": {
+      "host": 5851,
+      "rust": 11,
+      "harness": 341
+    },
+    "traces": [
+      {
+        "pid": 17,
+        "parent": null,
+        "owner": "harness",
+        "exec": "python3",
+        "end": "exited with 0",
+        "rows": 346,
+        "sha256": "143cad7710158fae87de86d6cfd3ea49353085653fdd9d910d84e10589555b2e"
+      },
+      {
+        "pid": 18,
+        "parent": 17,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 5,
+        "sha256": "f4ab195eb06f1ce01c738332c4e6eb6959dc7bbfc3079def102344481ee1b497"
+      },
+      {
+        "pid": 19,
+        "parent": 17,
+        "owner": "rust",
+        "exec": "opencode-rust",
+        "end": "exited with 0",
+        "rows": 16,
+        "sha256": "1d69e479b045afd684971024cba3c8c8d849532e773613fd42cf8c8277138668"
+      },
+      {
+        "pid": 20,
+        "parent": 19,
+        "owner": "host",
+        "exec": "bun",
+        "end": "exited with 0",
+        "rows": 2519,
+        "sha256": "ebd58250d7a7ced5c4b17545b1ec2bb33b2b5c6081260b6663c5d40b35704177"
+      },
+      {
+        "pid": 21,
+        "parent": 19,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 2,
+        "sha256": "c5bad42527cdbb24a2d1b31fb4cd1070b1b27d050b8da973fd3cc799eed68612"
+      },
+      {
+        "pid": 22,
+        "parent": 19,
+        "owner": "rust",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 23,
+        "parent": 20,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 773,
+        "sha256": "fd957a6180317e26c2ce1e57d2e630fbf232a2bd9a1d5e4f9f14a769bae5a0b0"
+      },
+      {
+        "pid": 24,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 25,
+        "parent": 23,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 797,
+        "sha256": "4e9cc543d55123d9fd0b41c751b24d4bb2d564faa8befd9ae6dde3d25b3018f5"
+      },
+      {
+        "pid": 26,
+        "parent": 25,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 874,
+        "sha256": "0b4503f4c02be174b6a9bef741d14ea58f5e544cfb5bf12ab3e11bc48ddec1fc"
+      },
+      {
+        "pid": 27,
+        "parent": 26,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 907,
+        "sha256": "4d4a558f44d16eeecf244da0eb8e9862a99fc2df14e0188b64cfc2be8a6699d3"
+      },
+      {
+        "pid": 28,
+        "parent": 20,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 29,
+        "parent": 20,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 30,
+        "parent": 20,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 31,
+        "parent": 20,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 32,
+        "parent": 20,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 33,
+        "parent": 20,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 34,
+        "parent": 20,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 35,
+        "parent": 20,
+        "owner": "host",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 36,
+        "parent": 18,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 37,
+        "parent": 18,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 38,
+        "parent": 18,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      },
+      {
+        "pid": 39,
+        "parent": 18,
+        "owner": "harness",
+        "exec": null,
+        "end": "exited with 0",
+        "rows": 1,
+        "sha256": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+      }
+    ],
+    "limits": "Наблюдение за штатным запуском только на Linux ARM64. Запрет попыток прямого доступа проверяется отдельно."
+  },
+  "fixture": {
+    "effect/package.json": "053bd1f0f67ca2870e7bf4ccf2265e6bb586f9e9d5e2c7c5a4b910fb72aaf55e",
+    "effect/server.js": "d36741dc2c0e2ed7b935f9465289d1ebb04ef4406ff09198876b48cfac205935",
+    "effect-other/package.json": "7b063c8d0fbeded78bbafb148ed2a4f3ecd13a1d4c71db7f3a33a1878c7c7c8b",
+    "effect-other/server.js": "31b422f0a50beaa2d5aa29f6bff68e52288b2055cfc23c000d2ae47192b3b413",
+    "promise/package.json": "8ee038884762e4c649de2bbe2571dddc86b2a2d9e95cd4be339a4ec65667aa07",
+    "promise/server.js": "0e9f166ba68a0ddc46d9f2e5fc24551db94158c8ad3cf47aa3bb192d063825e8"
+  },
+  "bridge_regression": {
+    "source": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "base": "8fc728dc15d49dbfbcc5017157fe096d499f26d1",
+    "scope": "M1a полностью. Два сценария M1b передачи переменных и семь M1c для выбора, повторного входа, завершения, очистки, ревизий, лимитов, коллизий и типизации ошибок. Исходные файлы проверок одинаковы в двух рабочих деревьях."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "story": "6-013",
+  "task": "M5.12.r01",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "scope": "Исправить четыре активации и запись меток по S01–S05 v1.1, закрепить исходные байты, выполнить проверки и отдельную трассировку всех обращений к БД. Сверить регрессии на том же кандидате.",
+  "result": "Публичный сценарий с четырьмя сессиями прошёл дважды, первоначальные замечания тестов исправлены. В полном внешнем аудите Rust завершился с кодом 0, Bun bridge с кодом 1. После close каталог bridge остался до уборки оболочкой. Обратные вызовы освобождения экземпляров при завершении требуют обслуживания.",
+  "candidate_diff_sha256": "ad36e9c6072d7c2fa5684f66a3a4d52740196347f451d3fff0b193a0ca51808c",
+  "observations": {
+    "public_runs_passed": 2,
+    "rust_exit": 0,
+    "bridge_host_exit": 1,
+    "observed_tasks": 23,
+    "cleanup": "После выхода агента тестовая оболочка удаляла оставшееся непустое дерево opencode-rust-bridge-* в своём TMPDIR.",
+    "trace_sha256": {
+      "open.17": "f5b00ddb516eb34a7ce909d70c0a77473107e0460a936c715ae9830d49505782",
+      "open.18": "ee5ea01ce498d226486c103c077f3524d04aa48d420c0b8ea6ff57d8529d6a04",
+      "open.19": "365690470caaa8531a67b0b586a1edefe7b6f03e41db9643c7fa9ec6f9e0ff3e",
+      "open.20": "2d1b6c5b7d1f86ff0f6d678b68531ab1efe46ca49df449c124a00c7f494ccebf",
+      "open.21": "a871839b98ad9831feb77299745aa0de11efd9f922eea625a37e51eb3ca1ff4b",
+      "open.22": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31",
+      "open.23": "359d478890f00efcc29c0b065a71cb7ccaf7298a0179d022fe98c120831b4abf",
+      "open.24": "60a6949a3c7223cbc875dd8496c4baa8a9a61a7bbeccf01425fcc4e70d2e8ace",
+      "open.25": "5ece93cc4819a574b89ce38a7402bcaccd37123b65f228c19fd94a1d62d7a5db",
+      "open.26": "b2f50a32e302f43da97d03313ff28ec6fe4c26232be0b29424e09d74a04d2cbe",
+      "open.27": "95be9d823a425e5e68b6015886103c82ad8558de66e4519af0951749be98fb0b",
+      "open.28": "60a6949a3c7223cbc875dd8496c4baa8a9a61a7bbeccf01425fcc4e70d2e8ace",
+      "open.29": "60a6949a3c7223cbc875dd8496c4baa8a9a61a7bbeccf01425fcc4e70d2e8ace",
+      "open.30": "60a6949a3c7223cbc875dd8496c4baa8a9a61a7bbeccf01425fcc4e70d2e8ace",
+      "open.31": "60a6949a3c7223cbc875dd8496c4baa8a9a61a7bbeccf01425fcc4e70d2e8ace",
+      "open.32": "60a6949a3c7223cbc875dd8496c4baa8a9a61a7bbeccf01425fcc4e70d2e8ace",
+      "open.33": "60a6949a3c7223cbc875dd8496c4baa8a9a61a7bbeccf01425fcc4e70d2e8ace",
+      "open.34": "60a6949a3c7223cbc875dd8496c4baa8a9a61a7bbeccf01425fcc4e70d2e8ace",
+      "open.35": "60a6949a3c7223cbc875dd8496c4baa8a9a61a7bbeccf01425fcc4e70d2e8ace",
+      "open.36": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31",
+      "open.37": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31",
+      "open.38": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31",
+      "open.39": "29d50c6fb633dc49972d8ca854afcecf7e4bb5f479cb870f89ccdf6ff854bf31"
+    }
+  },
+  "fixtures": {
+    "effect/package.json": "053bd1f0f67ca2870e7bf4ccf2265e6bb586f9e9d5e2c7c5a4b910fb72aaf55e",
+    "effect/server.js": "d36741dc2c0e2ed7b935f9465289d1ebb04ef4406ff09198876b48cfac205935",
+    "effect-other/package.json": "7b063c8d0fbeded78bbafb148ed2a4f3ecd13a1d4c71db7f3a33a1878c7c7c8b",
+    "effect-other/server.js": "31b422f0a50beaa2d5aa29f6bff68e52288b2055cfc23c000d2ae47192b3b413",
+    "promise/package.json": "8ee038884762e4c649de2bbe2571dddc86b2a2d9e95cd4be339a4ec65667aa07",
+    "promise/server.js": "0e9f166ba68a0ddc46d9f2e5fc24551db94158c8ad3cf47aa3bb192d063825e8"
+  }
+}
