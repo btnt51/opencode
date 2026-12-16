@@ -1468,7 +1468,7 @@ impl Bridge {
     fn reverse(&mut self, frame: &Value) -> Value {
         if matches!(
             frame["method"].as_str(),
-            Some("storage.get" | "storage.set" | "storage.remove")
+            Some("storage.get" | "storage.set" | "storage.remove" | "storage.scan")
         ) {
             return plugin_storage::call(&self.storage.lock().unwrap(), frame);
         }

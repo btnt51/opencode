@@ -23,6 +23,9 @@ fn dispatch(db: &Connection, frame: &Value) -> Result<Value> {
         .and_then(Value::as_str)
         .filter(|id| !id.is_empty())
         .ok_or("INVALID_REQUEST")?;
+    if frame["method"] == "storage.scan" {
+        return scan(db, plugin, input);
+    }
     let key = input
         .get("key")
         .and_then(Value::as_str)
@@ -53,6 +56,55 @@ fn dispatch(db: &Connection, frame: &Value) -> Result<Value> {
         }
         _ => Err("INVALID_REQUEST"),
     }
+}
+
+fn scan(db: &Connection, plugin: &str, input: &serde_json::Map<String, Value>) -> Result<Value> {
+    let prefix = input
+        .get("prefix")
+        .and_then(Value::as_str)
+        .ok_or("INVALID_REQUEST")?;
+    let after = input
+        .get("after")
+        .map(|value| value.as_str().ok_or("INVALID_REQUEST"))
+        .transpose()?;
+    // The SDK normalizes JavaScript's NaN/infinities before JSON transport.
+    let limit = input
+        .get("limit")
+        .and_then(Value::as_u64)
+        .filter(|limit| (1..=1000).contains(limit))
+        .ok_or("INVALID_REQUEST")?;
+    let mut statement = db
+        .prepare(
+            "SELECT key,value FROM plugin_storage WHERE plugin_id=?1
+         AND (?2 = '' OR substr(CAST(key AS BLOB),1,length(CAST(?2 AS BLOB)))=CAST(?2 AS BLOB))
+         AND (?3 IS NULL OR key > ?3 COLLATE BINARY)
+         ORDER BY key COLLATE BINARY LIMIT ?4",
+        )
+        .map_err(|_| "STORAGE_FAILED")?;
+    let rows = statement
+        .query_map(params![plugin, prefix, after, limit + 1], |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+        })
+        .map_err(|_| "STORAGE_FAILED")?;
+    let mut entries = rows
+        .map(|row| {
+            let (key, value) = row.map_err(|_| "STORAGE_FAILED")?;
+            let value: Value = serde_json::from_str(&value).map_err(|_| "STORAGE_FAILED")?;
+            Ok(json!({"key":key,"value":value}))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let more = entries.len() > limit as usize;
+    entries.truncate(limit as usize);
+    let mut result = json!({"entries":entries});
+    if more {
+        result["next"] = result["entries"]
+            .as_array()
+            .and_then(|entries| entries.last())
+            .and_then(|entry| entry.get("key"))
+            .cloned()
+            .ok_or("STORAGE_FAILED")?;
+    }
+    Ok(result)
 }
 
 fn get(db: &Connection, plugin: &str, key: &str) -> Result<Option<String>> {

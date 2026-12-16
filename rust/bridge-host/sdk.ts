@@ -1,3 +1,4 @@
+import type { StorageScanOptions, StorageScanResult } from "@opencode/plugin/storage"
 import { isAbsolute } from "node:path"
 import type { PreparedHttpInput, PreparedModelInput } from "../../packages/sdk/src/internal/host"
 import { retryResult } from "./retry"
@@ -53,6 +54,15 @@ function storageCalls(pluginID: string, instance: string | undefined, reverse: R
     },
     async remove(key: string) {
       await reverse("storage.remove", instance, { pluginID, key })
+    },
+    async scan(options: StorageScanOptions): Promise<StorageScanResult> {
+      const limit = Number.isNaN(options.limit) ? 100 : Math.min(Math.max(Math.floor(options.limit ?? 100), 1), 1000)
+      return (await reverse("storage.scan", instance, {
+        pluginID,
+        prefix: options.prefix,
+        after: options.after,
+        limit,
+      })) as StorageScanResult
     },
   }
 }
@@ -385,6 +395,7 @@ export async function createSDK(
                           get: (key) => Effect.promise(() => remote.get(key)),
                           set: (key, value) => Effect.promise(() => remote.set(key, value)),
                           remove: (key) => Effect.promise(() => remote.remove(key)),
+                          scan: (options) => Effect.promise(() => remote.scan(options)),
                         }
                       : ctx.storage
                     return yield* plugin
