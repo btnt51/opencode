@@ -1,0 +1,207 @@
+{
+  "story": "6-023",
+  "task": "M5.21.r01",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Q05. Применить остаток общего срока 10 с к запросам каталога и RPC. Не принимать результат из-за пределов окна. Повторить все десять профилей и затронутое ревью на той же сборке.",
+  "result": "Принята регистрация команды и чтение пустой цели через RPC. Прошли десять профилей и регрессии, общий срок исправлен в тесте. Кандидат f77728872db964eb3a8547eac776b28a331870a1. Итоговое ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "f77728872db964eb3a8547eac776b28a331870a1",
+  "product_branch": "epic-six",
+  "binary_sha256": "0eb9ee094ee51e497a93b2af838d77ba436df917a22d4ca7d42df39c978beb45",
+  "cli_tree": "f78743e1a42db1fceda4b726c8c5cb34fd10f94b",
+  "bridge_tree": "6018b259991a50502c93ff1fa0a53a253b91158e",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "83e4c6ff43a9308f4c2e85cc8a5cfe09bff4b820568a24bebc104d8805b5dd74",
+      "clippy": "eafca8e6cff7006b56021881de71370fccf57e11c90d96f4e2cb7ec015070a1e",
+      "build": "d9ec81526bbee6c139fe6e134932e7bdd46983f5cc8ba1da32b5e21e4ed84690",
+      "cargo-tests": "a8140072af4ffb87d1920e3ded21a0770971bf186e2d0ccadad576709ca0a2ae"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "1651bb9ab87e4d6970b687e282225c239e1e3811d6804e581984f319a728d35f"
+  },
+  "public": [
+    {
+      "suite": "goal",
+      "passed": [
+        "test_goal_command_and_rpc_follow_plugin_configuration"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3806852adf04f5dc3bb8dc1e27685fde1bd0c821d1e4aae2147ccff0bd51cb8a"
+    },
+    {
+      "suite": "discovery",
+      "passed": [
+        "test_config_directory_fallbacks",
+        "test_disable_options_keep_other_source_classes",
+        "test_document_skill_order_replacement_and_command_key_order",
+        "test_document_skill_paths_remote_cache_and_repeat_source",
+        "test_markdown_commands_and_yaml_descriptions",
+        "test_native_json_commands_are_replaced_without_moving_ids",
+        "test_skill_file_metadata_depth_and_exclusions",
+        "test_skill_source_order_and_duplicate_id_precedence"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7cc8376ee10d8b38a150c0fe2ba91fccfe8da176ab12317f1a8f8063989e70f3"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a126f374a4249185384fc762b5820ff4cb02c83d1c8c3213223e8d96d16f3502"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ad60d087b179215dcda7f815852fd00bb2622c70c10cc22b9921fdefe3dccdff"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a9a8c8d400a7c1ed970de77c6b3e14bd58b26046eee8d5f85e73e647d8af1f67"
+    },
+    {
+      "suite": "storage",
+      "passed": [
+        "test_promise_and_effect_storage_share_by_plugin_id_only"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1bb65adab036a614dfcb54481c23fa73ab39bd6f2108cb30e4ac5fa2ca2b6437"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Для проверок команд отдельный контейнер с пустым временным каталогом /etc/opencode и продуктом на чтение. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "source_sha256": {
+      "packages/schema/src/goal.ts": "b2887dc1169f1f16b7b883d9e2a12513c493ae6830dd21ca3aa229c6c0453d37",
+      "packages/schema/src/config/plugin.ts": "5f90fda6befd07d950ca87e658297aba485d07b263494d8275c034437db21bf3",
+      "packages/protocol/src/groups/rpc.ts": "8ea7f4503444a9564d3eefb7d4907d1840d0bb58f15a67c187c12f6fe84689a2",
+      "packages/protocol/src/groups/command.ts": "f7dc659fca84d5491055be1045446ecde81a8182a24a3149ce01379a5718dfec",
+      "packages/protocol/src/errors.ts": "31f1049504d6983e342c4260d3ab5c8b9f9dd5b1bb5b00e08ce62bb2feba19ad",
+      "packages/server/src/handlers/rpc.ts": "d812442f494b689b219ceafff2ac4bc7d881d1da3e3dc8da1fcf5fe2147c7219",
+      "packages/server/src/handlers/command.ts": "929cc7a2d368465fae5276e46f138e40d100dc19a02df9bda1ea27f7ef95674d",
+      "packages/core/src/rpc.ts": "bccdda8febbbf254519bc3480c08eb8b5712e60159e595b4ceea5b321f7ac5fc",
+      "packages/core/src/plugin/goal.ts": "dbe72ffbaa0bdcc1548ea1858312a44cfebdf4a083f90598555dfea5756d98ef",
+      "packages/core/src/plugin/internal.ts": "a5ce234d1e41d4ee4971b8e5701778312b9043a5914cb0ed1a245e614ce5dc28",
+      "packages/core/src/plugin/supervisor.ts": "160341c6f193e6fb0d1b709200485fab6a6b30fe4f1eae6037d21acc732b4745",
+      "packages/core/src/plugin/command.ts": "a8efe5fb2fd28ec14d3286ed72beda982adad8ca76dddf26278475abf5ad3aa2",
+      "packages/core/src/config/plugin/source.ts": "d0babd1da99593f83d121f91efc8e177641e72ca154ab5eab0e8ef0c3c85059f",
+      "packages/core/src/config/plugin/command.ts": "733fe531af844e9c5e2072b85f08d4cf762dd8e160e04a7866d16b449407eeee",
+      "packages/core/test/plugin/goal-watchdog.test.ts": "aedf742fa7e2370e1ad3fcda221b76828d5fea57c72204e1c8291d2a838b7cc5",
+      "packages/core/test/plugin/goal.test.ts": "bad179fbf890c61330f95fd5ded45d573bc660b5229ee9f52334b489afd28418",
+      "packages/tui/src/feature-plugins/prompt/goal.tsx": "b3767d410bc175d05c9ccc4d4bd7a01c8cb845e76bb780049c99005de3e7a17a"
+    },
+    "goal_plugin": {
+      "source_receipt": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/current-stock-v232/core-run.json",
+        "bytes": 76147,
+        "sha256": "6c97ae6d564daf2e20bcc383cf840607bae12e5e3b16185667495ddedacb9731"
+      },
+      "rpc": [
+        "pass",
+        "goal plugin waiting > serves the goal over RPC and publishes every change"
+      ],
+      "integrated": [
+        "pass",
+        "goal plugin > keeps working in one execution until the reviewer finds the goal met"
+      ]
+    },
+    "accepted_m0": [
+      {
+        "task": "M0.59.r01",
+        "path": "specs/rust-m0-59-r01-goal-complete-qualification.json",
+        "sha256": "02da691c0d6cf24ee28ca26b2dfa5b13cab5253562baca927c7a21be026501e3",
+        "source_hashes_match": 4
+      },
+      {
+        "task": "M0.59.r02",
+        "path": "specs/rust-m0-59-r02-sandbox-blocked-goal-qualification.json",
+        "sha256": "ec9ef063b6bb1adf40d21c0371e36a16dcb991745f752a1fc81529171b5023a1",
+        "source_hashes_match": 4
+      },
+      {
+        "task": "M0.59.r03",
+        "path": "specs/rust-m0-59-r03-goal-continuation-limits-qualification.json",
+        "sha256": "b6ff6f4f6af4c8ced7f4c5edcca0584126889c15427868e6959f64a08b42a3e3",
+        "source_hashes_match": 3
+      }
+    ],
+    "rpc_mapping": {
+      "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+      "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "applies_to": "Форма исторических ошибок RPC. Код 2.3.2 проверен отдельно, точная строка динамической ошибки схемы не переносится."
+    },
+    "new_original_runs": 0
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "f20fca0c8ef5ae338906aca2a55463dfa504dc36e100992c9f04da5e8a36c7c7"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "c0fa924effcbf26535fc4d6c876a4ff1fea389ace0d7b964f64d742b1df51d12",
+  "briefs": {
+    "rust-m5-goal-discovery-tester-v1.1.md": "9460675622d01f6dac2fdeecf94e399121f66cd7229507d961eb6d60d2552611",
+    "rust-m5-goal-discovery-implementation-v1.1.md": "d92c552e72eed6485ec2afb9fa867e718d7ebcf0477e41d198831581666e1c85"
+  },
+  "observed": {
+    "Q01": "В базовом профиле одна команда goal со штатным описанием. Во входе модели есть read и отсутствует goal.",
+    "Q02": "Десять свежих профилей с разными каталогами и БД. Проверены пустой конфиг, явный минус, два порядка добавления и удаления, глобальное отключение и повторное включение, отключение по префиксу с повторным включением, пользовательская команда при выключенных goal и command, при выключенном config.command и при штатном наборе.",
+    "Q03": "Во всех профилях сессия создана по публичному HTTP. При включённом RPC повторное чтение дало output=null. Оба запроса без sessionID отклонены как rpc.invalid_input, неизвестный метод — rpc.method_not_found. При выключенном плагине все формы дали rpc.unavailable с кодом 400, в том числе при наличии одноимённой пользовательской команды.",
+    "Q04": "Один запрос к провайдеру в десяти профилях. Он содержал инструмент read, инструмента goal не было. Локальный провайдер ответил GOAL_DISCOVERY_OK. Подтверждены приём запроса и успешный awaitIdle. Вывод модели в истории сессии отдельно не проверялся.",
+    "Q05": "Во всех профилях close с result=null, сервер вышел с кодом 0 за отведённые 10 секунд, временные профили удалены. Для каждого набора подтверждены отсутствие внешнего маршрута и пустой список оставшихся процессов. В повторном запуске все проверки регистрации прошли с общим окном 10 секунд после ready. Перед первым prompt не зарегистрировано запросов к модели."
+  },
+  "review_triage": "Первый вариант теста не ограничивал суммарное время опроса каталога и RPC. Во втором варианте оба запроса используют остаток общего срока и результат проверяется в пределах окна.",
+  "unchanged_production_after_review": true,
+  "boundary": "Видимость команды и доступность чтения RPC для новой сессии без цели. Отсутствие инструмента goal проверено с доступным read. Не квалифицированы исполнение команды, чтение ранее записанного непустого состояния, инструкции, переходы цели и обновления на работающем сервере.",
+  "review_scope": "В первом проходе подтверждены Q01–Q04 и чтение из базы агента. Повторный проход Q05 и счётчика перед prompt подтвердил общий срок, отсутствие вызова модели до prompt и неизменность продукта."
+}
