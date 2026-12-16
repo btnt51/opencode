@@ -43,6 +43,21 @@ pub(super) fn discovery_access(
     Ok(move |path: &Path| profile.as_ref().is_none_or(|profile| profile.permits(path)))
 }
 
+pub(super) fn worktree_project(directory: &str) -> Result<Value> {
+    let canonical = Path::new(directory)
+        .canonicalize()
+        .map_err(|_| "INVALID_REQUEST")?;
+    let Some(root) = canonical
+        .ancestors()
+        .find(|path| path.join(".git").exists())
+    else {
+        return Ok(json!({"id":"prj_rust","directory":directory,"canonical":directory}));
+    };
+    let root = root.to_str().ok_or("INVALID_REQUEST")?;
+    let placement = session_storage::control::destination(root, root, &[root.to_owned()])?;
+    Ok(json!({"id":placement["projectID"],"directory":root,"canonical":root}))
+}
+
 struct Config {
     provider_disabled: bool,
     mcp_policy: Option<mcp::Policy>,

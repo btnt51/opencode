@@ -2,6 +2,8 @@ use super::*;
 
 #[path = "tui_integration.rs"]
 mod integration;
+#[path = "tui_worktree.rs"]
+mod worktree;
 use base64::{engine::general_purpose::STANDARD, Engine};
 use rusqlite::{params, Connection, OptionalExtension};
 use std::collections::BTreeMap;
@@ -11,6 +13,8 @@ pub(super) struct Api {
     db: Mutex<Connection>,
     directory: String,
     model: String,
+    project: Value,
+    worktree_access: Box<dyn Fn(&std::path::Path) -> bool + Send + Sync>,
     config: tui_config::Config,
     discovery: tui_discovery::Catalog,
     pub(super) url: Mutex<String>,
@@ -64,10 +68,17 @@ impl Api {
         let access =
             super::super::agent::discovery_access(args, get("--directory")?).map_err(|_| ())?;
         let discovery = tui_discovery::Catalog::load(&config.entries, get("--directory")?, access);
+        db.execute_batch("CREATE TABLE IF NOT EXISTS tui_worktrees(project TEXT NOT NULL, directory TEXT NOT NULL, PRIMARY KEY(project,directory));").map_err(|_| ())?;
+        let project = super::super::agent::worktree_project(get("--directory")?).map_err(|_| ())?;
+        let worktree_access = Box::new(
+            super::super::agent::discovery_access(args, get("--directory")?).map_err(|_| ())?,
+        );
         Ok(Self {
             db: Mutex::new(db),
             directory: get("--directory")?.into(),
             model: get("--model")?.into(),
+            project,
+            worktree_access,
             config,
             discovery,
             url: Mutex::new(String::new()),
@@ -89,7 +100,7 @@ impl Api {
         json!({"id":self.model,"providerID":"rust"})
     }
     fn location(&self) -> Value {
-        json!({"directory":self.directory,"project":{"id":"prj_rust","directory":self.directory,"canonical":self.directory}})
+        json!({"directory":self.directory,"project":self.project})
     }
     fn model_info(&self) -> Value {
         json!({"id":self.model,"modelID":self.model,"providerID":"rust","name":format!("{} (experimental text-only)",self.model),"capabilities":{"tools":false,"input":["text"],"output":["text"]},"variants":[],"time":{"released":0},"cost":[],"status":"alpha","enabled":true,"limit":{"context":65536,"output":256}})
@@ -381,8 +392,23 @@ impl Api {
             .ok()
             .flatten()
             .and_then(|v| serde_json::from_str(&v).ok())
+            .map(effective_session)
     }
 }
+
+fn effective_session(mut session: Value) -> Value {
+    // Resolve only the old placeholder from this session's own location. Durable
+    // events retain their original facts, and unrelated projects keep their IDs.
+    if session["projectID"] == "prj_rust" {
+        if let Some(directory) = session["location"]["directory"].as_str() {
+            if let Ok(project) = super::super::agent::worktree_project(directory) {
+                session["projectID"] = project["id"].clone();
+            }
+        }
+    }
+    session
+}
+
 fn reply(status: u16, value: Value) -> Response<Body> {
     Response::builder()
         .status(status)
@@ -1100,6 +1126,9 @@ async fn route_api(
     if let Some(response) = integration::route(state, api, method, path, &body).await {
         return response;
     }
+    if path == "/api/worktree" {
+        return worktree::route(api, method, query, &body).await;
+    }
     let location = api.location();
     if method == "GET" {
         let value = match path {
@@ -1231,7 +1260,7 @@ async fn session_route(
         if let Some(session) = api.session(&sid) {
             return reply(200, json!({"data":session}));
         }
-        let mut session = json!({"id":sid,"projectID":"prj_rust","agent":"rust","model":api.model(),"cost":0,"tokens":tokens(),"time":{"created":now(),"updated":now()},"location":{"directory":api.directory},"title":body["title"]});
+        let mut session = json!({"id":sid,"projectID":api.project["id"],"agent":"rust","model":api.model(),"cost":0,"tokens":tokens(),"time":{"created":now(),"updated":now()},"location":{"directory":api.directory},"title":body["title"]});
         if body.get("title").is_none() {
             session.as_object_mut().unwrap().remove("title");
         }
@@ -1250,7 +1279,7 @@ async fn session_route(
         {
             return failure(503, "Storage unavailable");
         }
-        let mut created = json!({"sessionID":sid,"projectID":"prj_rust","location":{"directory":api.directory},"slug":sid,"title":body["title"],"agent":"rust","model":api.model(),"version":"2.0.16+rust-tui-mvp"});
+        let mut created = json!({"sessionID":sid,"projectID":api.project["id"],"location":{"directory":api.directory},"slug":sid,"title":body["title"],"agent":"rust","model":api.model(),"version":"2.0.16+rust-tui-mvp"});
         if body.get("title").is_none() {
             created.as_object_mut().unwrap().remove("title");
         }
@@ -1269,6 +1298,7 @@ async fn session_route(
         let mut data = rows
             .filter_map(Result::ok)
             .filter_map(|r| serde_json::from_str::<Value>(&r).ok())
+            .map(effective_session)
             .collect::<Vec<_>>();
         let params = reqwest::Url::parse(&format!("http://localhost/?{query}"))
             .unwrap()
@@ -1281,10 +1311,11 @@ async fn session_route(
         {
             data.clear();
         }
-        if params.get("directory").is_some_and(|v| v != &api.directory)
-            || params.get("project").is_some_and(|v| v != "prj_rust")
-        {
+        if params.get("directory").is_some_and(|v| v != &api.directory) {
             data.clear();
+        }
+        if let Some(project) = params.get("project") {
+            data.retain(|session| session["projectID"].as_str() == Some(project.as_str()));
         }
         if let Some(search) = params.get("search") {
             data.retain(|v| v["title"].as_str().unwrap_or("").contains(search));
@@ -1381,7 +1412,7 @@ async fn session_route(
                     session[key] = value.clone();
                 }
             }
-            reply(200, json!({"data":session}))
+            reply(200, json!({"data":effective_session(session)}))
         }
         ("POST", "agent") | ("POST", "model") => {
             if action == "agent" && body["agent"] != "rust"
