@@ -94,6 +94,21 @@ fn validate_selection(value: &Value) -> Result<Value> {
                     if Path::new(target).is_absolute() {
                         return !Path::new(target).is_file() && !Path::new(target).is_dir();
                     }
+                    if let Some(address) = target.strip_prefix("git+") {
+                        if !address.starts_with("http://") && !address.starts_with("https://") {
+                            return true;
+                        }
+                        let Ok(url) = Url::parse(address) else {
+                            return true;
+                        };
+                        return !["http", "https"].contains(&url.scheme())
+                            || !url.username().is_empty()
+                            || url.password().is_some()
+                            || url.query().is_some()
+                            || url.fragment().is_none_or(|revision| {
+                                revision.len() != 40 || !revision.bytes().all(|byte| byte.is_ascii_hexdigit())
+                            });
+                    }
                     !regex::Regex::new(r"^(?:@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*@(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$")
                         .is_ok_and(|pattern| pattern.is_match(target))
                 })
