@@ -1,0 +1,139 @@
+{
+  "story": "6-012",
+  "task": "M5.10.r000",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Отсортировать alias_refs Effect Plugin.define по паре input_id,pointer. Повторить генерацию, все проверки E01–E05, независимую сверку и ревью.",
+  "result": "Принята карта 164 методов Effect и шести видов завершения. Сверены 16 входов, 1357 адресов и 11 диапазонов шести исходных файлов. Явная регистрация у 19 методов, один поток и 60 редакторов с владельцами. Два теста прошли, искажения отклонены, генерация воспроизводится побайтно. Ревью E01–E05 без замечаний. 328 задач исполнения остаются открытыми.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-012/manifest.json.gz",
+    "sha256": "4e87456df0ff37540bf1f04f0e8816fc08d57a6ca70bcd36da2be5b9bd7ba74a",
+    "bytes": 61210
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-012/reference.json",
+    "sha256": "2b59c99948413c0468bf03a97c67bde1541699f69d978e81160a5145cd3c0b9b",
+    "bytes": 197813
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-012/generate.py",
+    "sha256": "176386d68aaa8fcf43cecfb6df3fea5502c77ab8fc44237a22c3a5ec501ae096",
+    "bytes": 21649
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-effect-implementation-v1.1.md",
+      "sha256": "4c123f276c6f7aa8a4e7569a33d938ebc4f71a62ca6971ff8436fbf3592fdd76",
+      "bytes": 5846
+    },
+    {
+      "path": "specs/rust-m5-effect-tester-v1.1.md",
+      "sha256": "815eb491eb8c85d992d6879965007c602154939869a94e6b359361fb39a49e30",
+      "bytes": 5222
+    }
+  ],
+  "inventory": {
+    "callable_cases": 890,
+    "callables": 164,
+    "context": 104,
+    "controls": 3,
+    "editor": 60,
+    "helpers": 1,
+    "mechanisms": 5,
+    "scenarios": 1,
+    "scope_cases": 6,
+    "shared_cases": 36,
+    "tasks": 328
+  },
+  "baseline": "7b4c8284781212240e5673f834a9397b71ac0a92",
+  "platform": "linux-arm64",
+  "revisions": {
+    "verified_release": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "observed": {
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "version": "2.3.2"
+    },
+    "historical": {
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "scope_cases": [
+        {
+          "facade": "promise",
+          "id": "SC.WORKTREE",
+          "refs": [
+            {
+              "input_id": "failure-cleanup",
+              "pointer": "/boundObservations/4",
+              "sha256": "f498ad930b200f43283d352b1bc3b13e12618b03d27b4614b797d65654a015c5"
+            }
+          ],
+          "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        }
+      ],
+      "version": "2.0.16"
+    }
+  },
+  "matching_source_trees": {
+    "packages/plugin/src/effect": "b48cdf3fcab40b4ef2ef0815b727ff3b7f8bee56",
+    "packages/client/src/effect": "53baac3105572b9b679ec2a55f79b994c2e9b7df"
+  },
+  "original_runs": 0,
+  "runtime_executed": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "e8996b2be2d89742d8d2ca4f7aec78c77ac905bc502cf68f486495f15ab564aa",
+  "review": "CLEAR",
+  "checks": {
+    "inputs_verified": 16,
+    "canonical_rows_verified": 508,
+    "source_fields_verified": 1357,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_contract_validator_rejects_public_mutations",
+      "test_generator_matches_published_manifest_twice"
+    ],
+    "tests_log_sha256": "24a8f0018606cee48a4f8a61392b6d8ef4205f4d6343f80643ed429069f29f73",
+    "working_directory": "specs/evidence/rust-m5/6-012",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "2f9db7c3377917d6f9ed7e5c7b743f23994129fe39acb3dac87b862ea552c554"
+    }
+  },
+  "assignment": "По 2 задачи на каждый метод. Все контексты и редакторы сопоставлены по M0.53.r05. Повторяющиеся имена сохраняют разные объекты вызова. Вспомогательная функция учтена отдельно.",
+  "boundary": "К. Привязка контракта к исходным записям. Н. Положительные и отрицательные исходы, побочные эффекты и ограничения исходных актов не расширяются. При отсутствии собственного канала ошибки проверять только применимую границу. Индекс не удостоверяет выполнение в Rust.",
+  "same_paths_in_different_receivers": [
+    "effect.agent.get",
+    "effect.agent.list",
+    "effect.integration.get",
+    "effect.integration.list",
+    "effect.mcp.list",
+    "effect.model.list",
+    "effect.provider.get",
+    "effect.provider.list",
+    "effect.reference.list",
+    "effect.skill.list",
+    "effect.tool.list"
+  ],
+  "case_counts": {
+    "control": 94,
+    "effect": 217,
+    "mechanism": 257,
+    "normal": 317,
+    "scenario": 5
+  },
+  "scope_owners": {
+    "enclosing-transform": 60,
+    "none": 84,
+    "registration": 19,
+    "stream": 1
+  },
+  "scope_checks": {
+    "current_cases": 6,
+    "source_ranges": 11,
+    "source_files": 6,
+    "current_observation_links": 10,
+    "historical_plugin_links": 4,
+    "historical_worktree": "Promise only"
+  },
+  "limits": "Хуки и RPC отказавшего плагина, отложенная очистка, отказ наблюдателя и порядок готовности при остановке наблюдались в старой версии. Для 2.3.2 приведены диапазоны исходников, отдельные наблюдения сбоя и замены, а также ручное освобождение регистраций. Общее наблюдение не переносится на каждый метод. Для Stream закрытие подписки следует из кода."
+}
