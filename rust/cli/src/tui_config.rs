@@ -1,3 +1,4 @@
+use crate::plugin_config::parse_jsonc;
 use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
 
@@ -81,9 +82,10 @@ impl Config {
     }
 
     fn load_document(&mut self, content: &str, path: Option<&Path>) {
-        let Some(info) = parse_jsonc(content).filter(Value::is_object) else {
+        let Some(mut info) = parse_jsonc(content).filter(Value::is_object) else {
             return;
         };
+        crate::plugin_config::normalize(&mut info, path);
         let mut entry = json!({"type":"document","info":info});
         if let Some(path) = path {
             entry["path"] = json!(path);
@@ -843,73 +845,6 @@ fn merge(target: &mut Value, source: &Value) {
         return;
     }
     *target = source.clone();
-}
-
-// Remove only JSONC trivia outside strings; serde_json retains ownership of JSON
-// validation, including malformed escapes, literals, and unterminated strings.
-fn parse_jsonc(content: &str) -> Option<Value> {
-    let mut bytes = content.as_bytes().to_vec();
-    let mut index = 0;
-    let mut string = false;
-    while index < bytes.len() {
-        match bytes[index] {
-            b'\\' if string => index += 2,
-            b'"' => {
-                string = !string;
-                index += 1;
-            }
-            b'/' if !string && bytes.get(index + 1) == Some(&b'/') => {
-                while index < bytes.len() && bytes[index] != b'\n' {
-                    bytes[index] = b' ';
-                    index += 1;
-                }
-            }
-            b'/' if !string && bytes.get(index + 1) == Some(&b'*') => {
-                bytes[index] = b' ';
-                bytes[index + 1] = b' ';
-                index += 2;
-                while index + 1 < bytes.len() && &bytes[index..index + 2] != b"*/" {
-                    bytes[index] = b' ';
-                    index += 1;
-                }
-                if index + 1 == bytes.len() || index == bytes.len() {
-                    return None;
-                }
-                bytes[index] = b' ';
-                bytes[index + 1] = b' ';
-                index += 2;
-            }
-            _ => index += 1,
-        }
-    }
-    index = 0;
-    string = false;
-    while index < bytes.len() {
-        match bytes[index] {
-            b'\\' if string => index += 2,
-            b'"' => {
-                string = !string;
-                index += 1;
-            }
-            b',' if !string => {
-                let next = bytes[index + 1..]
-                    .iter()
-                    .find(|byte| !byte.is_ascii_whitespace());
-                let previous = bytes[..index]
-                    .iter()
-                    .rev()
-                    .find(|byte| !byte.is_ascii_whitespace());
-                if matches!(next, Some(b'}' | b']'))
-                    && !matches!(previous, None | Some(b'[' | b'{' | b',' | b':'))
-                {
-                    bytes[index] = b' ';
-                }
-                index += 1;
-            }
-            _ => index += 1,
-        }
-    }
-    serde_json::from_slice(&bytes).ok()
 }
 
 // Native provider entrypoints shipped by the 2.3.2 reference.

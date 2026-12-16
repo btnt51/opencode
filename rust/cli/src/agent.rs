@@ -90,6 +90,7 @@ struct Config {
     logical: bool,
     snapshots: bool,
     plugins: Value,
+    plugin_options: serde_json::Map<String, Value>,
     instructions: Option<instructions::Profile>,
     references: Result<Value>,
 }
@@ -439,11 +440,24 @@ fn config(args: &[OsString]) -> Result<Config> {
         Some(&"OPENROUTER_API_KEY") => std::env::var("OPENROUTER_API_KEY").ok(),
         _ => return Err("INVALID_ARGUMENTS"),
     };
+    let (plugin_options, rejected_plugins) = super::plugin_config::selected(&plugins);
     let plugins = match values.get("--plugin-mode") {
         None if plugins.is_empty() => Value::Null,
         Some(mode) if ["promise", "effect"].contains(mode) && !plugins.is_empty() => {
-            validate_selection(&json!({"mode":mode,"paths":plugins}))
-                .map_err(|_| "INVALID_ARGUMENTS")?
+            let selected = validate_selection(&json!({"mode":mode,"paths":plugins}))
+                .map_err(|_| "INVALID_ARGUMENTS")?;
+            let paths: Vec<_> = selected["paths"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|path| !rejected_plugins.contains(path.as_str().unwrap()))
+                .cloned()
+                .collect();
+            if paths.is_empty() {
+                Value::Null
+            } else {
+                json!({"mode":mode,"paths":paths})
+            }
         }
         _ => return Err("INVALID_ARGUMENTS"),
     };
@@ -571,6 +585,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         logical,
         snapshots,
         plugins,
+        plugin_options,
         instructions,
         references,
     })
@@ -1306,7 +1321,18 @@ impl Bridge {
         if self.instances.len() >= 4 {
             return Err("LIMIT_EXCEEDED");
         }
-        let result = self.call(json!({"op":"instance.open","mode":selection["mode"],"directory":c.directory,"plugins":selection["paths"],"storage":true})).await.map_err(|_| "BRIDGE_FAILED")?;
+        let options: serde_json::Map<String, Value> = selection["paths"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|path| {
+                let target = path.as_str()?;
+                c.plugin_options
+                    .get(target)
+                    .map(|options| (target.to_owned(), options.clone()))
+            })
+            .collect();
+        let result = self.call(json!({"op":"instance.open","mode":selection["mode"],"directory":c.directory,"plugins":selection["paths"],"pluginOptions":options,"storage":true})).await.map_err(|_| "BRIDGE_FAILED")?;
         let handle = result["instance"]
             .as_str()
             .ok_or("BRIDGE_FAILED")?

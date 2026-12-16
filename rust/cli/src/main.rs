@@ -1,4 +1,5 @@
 mod agent;
+mod plugin_config;
 mod reference;
 mod retry;
 mod serve;

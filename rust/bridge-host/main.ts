@@ -52,6 +52,7 @@ const instances = new Map<
     plugins: string[]
     formatter?: unknown
     storage?: boolean
+    pluginOptions?: Record<string, Record<string, unknown>>
   }
 >()
 let sequence = 0
@@ -125,6 +126,7 @@ async function construct(
   instance?: string,
   formatter?: unknown,
   storage = false,
+  pluginOptions: Record<string, Record<string, unknown>> = {},
 ) {
   const abort = new AbortController()
   constructions.add(abort)
@@ -143,6 +145,7 @@ async function construct(
     formatter === undefined ? undefined : { config: formatter, environment: formatterEnvironment },
     packageRegistry,
     storage,
+    pluginOptions,
   )
   try {
     return await bounded(work, 60000)
@@ -212,14 +215,22 @@ type Job = {
 let ordinary: Job | undefined
 const success = (id: unknown, result: unknown) => respond({ id, ok: true, result })
 function validOpen(request: Envelope) {
+  const plugins = request.plugins
   if (
     !(request.mode === "promise" || request.mode === "effect" || request.mode === "legacy") ||
     typeof request.directory !== "string" ||
     !isAbsolute(request.directory) ||
-    !Array.isArray(request.plugins) ||
-    !request.plugins.every(validPluginTarget) ||
+    !Array.isArray(plugins) ||
+    !plugins.every(validPluginTarget) ||
+    (request.pluginOptions !== undefined &&
+      (!request.pluginOptions ||
+        typeof request.pluginOptions !== "object" ||
+        Array.isArray(request.pluginOptions) ||
+        Object.entries(request.pluginOptions).some(
+          ([target, options]) => !plugins.includes(target) || !options || typeof options !== "object" || Array.isArray(options),
+        ))) ||
     (request.storage !== undefined && (request.op !== "instance.open" || typeof request.storage !== "boolean")) ||
-    (request.formatter !== undefined && (request.op !== "instance.open" || request.mode !== "effect" || request.plugins.length !== 0))
+    (request.formatter !== undefined && (request.op !== "instance.open" || request.mode !== "effect" || plugins.length !== 0))
   )
     return false
   try {
@@ -266,8 +277,9 @@ async function dispatch(request: Envelope, job: Job) {
       const plugins = request.plugins as string[]
       const instance = request.op === "instance.open" ? request.formatter === undefined ? await handle("instance.create") : `formatter-${++sequence}` : undefined
       try {
-        const sdk = await construct(mode, directory, plugins, instance, request.formatter, request.storage === true)
-        if (instance) instances.set(instance, { active: sdk, mode, directory, plugins, formatter: request.formatter, storage: request.storage === true })
+        const pluginOptions = request.pluginOptions as Record<string, Record<string, unknown>> | undefined
+        const sdk = await construct(mode, directory, plugins, instance, request.formatter, request.storage === true, pluginOptions)
+        if (instance) instances.set(instance, { active: sdk, mode, directory, plugins, formatter: request.formatter, storage: request.storage === true, pluginOptions })
         else active = sdk
         await reply(instance ? { instance } : { mode })
       } catch {
@@ -334,6 +346,10 @@ async function dispatch(request: Envelope, job: Job) {
         }
         throw error
       }
+    }
+    if (request.op === "plugins.list") {
+      await reply(selected.pluginList ? await selected.pluginList() : [])
+      return
     }
     if (request.op === "integration.call") {
       const input = integrationInput(request.input)
@@ -422,7 +438,7 @@ async function control(request: Envelope, eof = false) {
   const deadline = setTimeout(() => process.exit(1), 4500)
   const cancelled =
     ordinary &&
-    ["rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) &&
+    ["plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) &&
     (typeof ordinary.request.instance === "string" || ordinary.request.op === "session.retry") &&
     (request.op === "close" || ordinary.request.instance === request.instance)
       ? ordinary
@@ -454,7 +470,7 @@ async function control(request: Envelope, eof = false) {
       }
       const replacement = entry.formatter === undefined ? await handle("instance.replace", instance) : `formatter-${++sequence}`
       try {
-        const sdk = await construct(entry.mode, entry.directory, entry.plugins, replacement, entry.formatter, entry.storage)
+        const sdk = await construct(entry.mode, entry.directory, entry.plugins, replacement, entry.formatter, entry.storage, entry.pluginOptions)
         instances.set(replacement, { ...entry, active: sdk })
         await success(request.id, { instance: replacement })
       } catch {
@@ -500,7 +516,7 @@ async function drain() {
   try {
     while (queue.length) {
       const entry = queue[0]
-      if (!entry.barrier || !ordinary || !["rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) ||
+      if (!entry.barrier || !ordinary || !["plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) ||
         (ordinary.request.instance === undefined && ordinary.request.op !== "session.retry"))
         await ordinary?.done
       queue.shift()
@@ -514,7 +530,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "skills.list", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
+    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "plugins.list", "agents.list", "skills.list", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
       request.op,
     ) &&
     !model
@@ -580,7 +596,7 @@ async function execute(request: Envelope, explicit: boolean) {
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }
-  if ((["agents.list", "skills.list", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
+  if ((["plugins.list", "agents.list", "skills.list", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
     await failure(request.id, "INVALID_STATE", "SDK is not open")
     return
   }
@@ -677,7 +693,7 @@ async function receive(line: string) {
   const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
   const explicit =
     request.op === "instance.open" || request.op === "session.retry" || request.op === "model.request" || request.op === "model.execute" || request.op === "model.prepare" || request.op === "model.http" ||
-    (["rpc.call", "agents.list", "skills.list", "integration.call"].includes(request.op) && Object.hasOwn(request, "instance"))
+    (["rpc.call", "plugins.list", "agents.list", "skills.list", "integration.call"].includes(request.op) && Object.hasOwn(request, "instance"))
   if (controlOp) {
     const work = execute(request, false)
     controls.add(work)

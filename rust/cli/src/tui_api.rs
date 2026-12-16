@@ -1235,11 +1235,16 @@ async fn route_api(
             "/api/mcp/resource" => {
                 Some(json!({"location":location,"data":{"resources":[],"templates":[]}}))
             }
-            "/api/fs/list"
-            | "/api/plugin"
-            | "/api/mcp"
-            | "/api/shell"
-            | "/api/websearch/provider" => Some(json!({"location":location,"data":[]})),
+            "/api/plugin" => {
+                let data = match rpc(state, json!({"op":"plugin.list"})).await {
+                    Ok(data) => data,
+                    Err(status) => return failure(status, "Plugin registry unavailable"),
+                };
+                Some(json!({"location":{"directory":api.directory},"data":data}))
+            }
+            "/api/fs/list" | "/api/mcp" | "/api/shell" | "/api/websearch/provider" => {
+                Some(json!({"location":location,"data":[]}))
+            }
             _ => None,
         };
         if let Some(value) = value {

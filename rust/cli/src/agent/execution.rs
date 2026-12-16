@@ -1160,6 +1160,29 @@ impl Engine {
         } else {
             c
         };
+        if op == "plugin.list" {
+            if !adapter || !c.tui_compat {
+                return Err("INVALID_REQUEST");
+            }
+            if c.plugins.is_null() || self.adapter.integration_state.load(Ordering::SeqCst) == 0 {
+                return Ok(Some(json!([])));
+            }
+            let Ok(mut bridge) = self.adapter.bridge.try_lock() else {
+                return Ok(Some(json!([])));
+            };
+            let instance = bridge
+                .instances
+                .iter()
+                .find(|(saved, _)| *saved == json!({"directory":c.directory,"plugins":c.plugins}))
+                .map(|(_, handle)| handle.clone());
+            let Some(instance) = instance else {
+                return Ok(Some(json!([])));
+            };
+            return bridge
+                .call(json!({"op":"plugins.list","instance":instance}))
+                .await
+                .map(Some);
+        }
         if op == "integration.call" {
             if !adapter || !c.tui_compat || !r["input"].is_object() {
                 return Err("INVALID_REQUEST");
@@ -2224,7 +2247,7 @@ pub(super) async fn run_ready(
         }
     }
     let mut engine = Engine::new(c, db, bridge, client);
-    if engine.adapter.c.tui_compat && engine.adapter.c.plugins["mode"] == "effect" {
+    if engine.adapter.c.tui_compat && !engine.adapter.c.plugins.is_null() {
         let adapter = engine.adapter.clone();
         tokio::spawn(async move {
             let profile = &adapter.c;

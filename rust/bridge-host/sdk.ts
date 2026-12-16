@@ -1,3 +1,4 @@
+import { isAbsolute } from "node:path"
 import type { PreparedHttpInput, PreparedModelInput } from "../../packages/sdk/src/internal/host"
 import { retryResult } from "./retry"
 import type { Integration } from "@opencode/schema/integration"
@@ -25,6 +26,7 @@ export type IntegrationInput =
   | { operation: "complete"; integrationID: string; attemptID: string; code: string }
 
 export type Active = {
+  pluginList?: () => Promise<unknown>
   integration?: (input: IntegrationInput, signal: AbortSignal) => Promise<unknown>
   close: () => Promise<void>
   list: () => Promise<unknown>
@@ -82,6 +84,7 @@ export async function createSDK(
   formatter?: { config: unknown; environment: Record<string, string> },
   packageRegistry?: string,
   nativeStorage = false,
+  pluginOptions: Record<string, Record<string, unknown>> = {},
 ): Promise<Active> {
   if (formatter) {
     const { createFormatter } = await import("./formatter")
@@ -107,9 +110,15 @@ export async function createSDK(
       operations.delete(work)
     }
   }
+  const sources = new Map<string, { type: "local"; path: string } | { type: "package"; target: string }>()
+  const configured = new Map<string, Record<string, unknown>>()
   for (const path of paths) {
     signal.throwIfAborted()
-    plugins.push(await loadPlugin(path, signal, temporary, packageRegistry))
+    const plugin = await loadPlugin(path, signal, temporary, packageRegistry)
+    plugins.push(plugin)
+    const id = (plugin as { id: string }).id
+    sources.set(id, isAbsolute(path) ? { type: "local", path } : { type: "package", target: path })
+    if (Object.hasOwn(pluginOptions, path)) configured.set(id, pluginOptions[path])
   }
   signal.throwIfAborted()
   if (instance && plugins.some((plugin, index) => (plugin as { id: string }).id === reserved ||
@@ -171,7 +180,7 @@ export async function createSDK(
       for (const value of plugins) {
         const plugin = value as Plugin
         await sdk.plugin(
-          !instance && mode !== "legacy"
+          !instance && mode !== "legacy" && !configured.has(plugin.id)
             ? plugin
             : {
                 ...plugin,
@@ -217,7 +226,9 @@ export async function createSDK(
                   const storage = nativeStorage
                     ? { ...ctx.storage, ...storageCalls(plugin.id, instance, reverse) }
                     : ctx.storage
-                  const setup = Promise.resolve(plugin.setup({ ...ctx, rpc, session, storage }))
+                  const setup = Promise.resolve(
+                    plugin.setup({ ...ctx, rpc, session, storage, options: configured.get(plugin.id) ?? ctx.options }),
+                  )
                   setups.add(setup)
                   const cleanup = await setup
                   setups.delete(setup)
@@ -241,6 +252,10 @@ export async function createSDK(
       return {
         close,
         list: () => sdk.agent.list({ location }),
+        pluginList: async () =>
+          (await sdk.plugin.list({ location })).data.map((plugin) =>
+            plugin.id !== undefined && sources.has(plugin.id) ? { ...plugin, source: sources.get(plugin.id) } : plugin,
+          ),
         skills: async (signal) => {
           await ready(
             async () => ({
@@ -372,7 +387,9 @@ export async function createSDK(
                           remove: (key) => Effect.promise(() => remote.remove(key)),
                         }
                       : ctx.storage
-                    return yield* plugin.effect({ ...ctx, rpc, storage }).pipe(Scope.provide(pluginScope))
+                    return yield* plugin
+                      .effect({ ...ctx, rpc, storage, options: configured.get(plugin.id) ?? ctx.options })
+                      .pipe(Scope.provide(pluginScope))
                   }),
               },
         ),
@@ -386,6 +403,10 @@ export async function createSDK(
     return {
       close,
       list: () => Effect.runPromise(sdk.agent.list({ location })),
+      pluginList: async () =>
+        (await Effect.runPromise(sdk.plugin.list({ location }))).data.map((plugin) =>
+          plugin.id !== undefined && sources.has(plugin.id) ? { ...plugin, source: sources.get(plugin.id) } : plugin,
+        ),
       integration: (input, signal) =>
         track(
           (async () => {
