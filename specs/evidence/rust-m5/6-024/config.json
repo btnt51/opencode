@@ -1,0 +1,55 @@
+{
+  "providers": {
+    "cohere": {},
+    "fixture-catalog": {
+      "canonical": "cohere",
+      "name": "Catalog Fixture",
+      "package": "@opencode/ai/providers/openai/chat",
+      "compatibility": {"reasoningField": "reasoning_content", "requireFinishReason": true, "maxTokensField": "max_tokens"},
+      "settings": {"baseURL": "http://127.0.0.1:19099/v1", "timeout": 750, "custom": "provider"},
+      "headers": {"X-Catalog": "provider"},
+      "body": {"catalog": {"provider": true}},
+      "models": {
+        "chat-old": {
+          "modelID": "wire-chat-old",
+          "type": "chat",
+          "family": "catalog-family",
+          "name": "Catalog Old",
+          "releaseDate": "2024-01-02",
+          "compatibility": {"requireFinishReason": false, "supportsEffortUpdates": true},
+          "settings": {"custom": "model", "cache": {"ttl": "5m"}},
+          "headers": {"X-Model": "old"},
+          "body": {"catalog": {"model": true}},
+          "capabilities": {"tools": false, "freeform": ["text", "regex"], "input": ["text", "image"], "output": ["text"], "temperature": false},
+          "variants": [{"id": "precise", "settings": {"temperature": 0.1}, "headers": {"X-Variant": "precise"}, "body": {"variant": "precise"}}],
+          "cost": [
+            {"input": 1.25, "output": 2.5, "cache": {"read": 0.125, "write": 0.25}},
+            {"tier": {"type": "context", "size": 32768}, "input": 2, "output": 4}
+          ],
+          "limit": {"context": 65536, "input": 60000, "output": 4096}
+        },
+        "chat-new": {
+          "type": "chat",
+          "name": "Catalog New",
+          "releaseDate": "2025-03-04",
+          "capabilities": {"tools": true, "input": ["text"], "output": ["text"]},
+          "limit": {"context": 8192, "output": 1024}
+        },
+        "chat-disabled": {"type": "chat", "name": "Catalog Disabled", "releaseDate": "2026-01-01", "disabled": true},
+        "image-one": {
+          "modelID": "wire-image",
+          "type": "image",
+          "name": "Catalog Image",
+          "releaseDate": "2025-05-06",
+          "capabilities": {"tools": false, "input": ["text"], "output": ["image"]}
+        },
+        "decision-one": {
+          "type": "decision",
+          "name": "Catalog Decision",
+          "releaseDate": "2025-07-08",
+          "capabilities": {"tools": false, "input": ["text", "image"], "output": ["text"]}
+        }
+      }
+    }
+  }
+}

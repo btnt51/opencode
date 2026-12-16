@@ -1,0 +1,383 @@
+{
+  "story": "6-024",
+  "task": "M5.01.r02",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Каталог на старте профиля без ключей с явно настроенными провайдерами и технический режим без providers на Linux ARM64. Только метаданные. Без входа в аккаунт, обновления каталога, выбора модели или исполнения маршрутов.",
+  "result": "MC01–MC05 приняты. Семь полных ответов каталога совпали, отдельный профиль со сменой ID, имени, цены и срока выпуска проверен. Технический режим сохранён. Все 30 публичных проверок прошли, включая предыдущую цепочку настроек C01–C17 с исправленным по эталону C04. Rust 57 прошли, 10 ignored. Проверки формата, сборок, Clippy, типов и 35 задач корня прошли. Ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "c6a40924e4bf652d7b7e81c9596fa524b67ec9c6",
+  "product_branch": "epic-six",
+  "binary_sha256": "4a8f237b13263378d11176178b1e309dd5555df2211acb52ed68f8d1010b6fe3",
+  "cli_tree": "042119edbc36a6067cc84934e448c04a71163a31",
+  "bridge_tree": "6018b259991a50502c93ff1fa0a53a253b91158e",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "5bf3ee3ca24aeb4989ee074e997efe656deb7ae2229f578d8e17397da3143591",
+      "clippy": "4ef6c28ae7394cc090642f1e3bfbc5cb4d190a8f00e8b39e250390c89ca0955c",
+      "build": "206fe78e1e9fdef4890a434d8d103ad72c4fb3817b0061d81176c0e7422ab629",
+      "cargo-tests": "fa4321cef2ece0eb124e9b2745041d5bb71ef54cae339885eb02b491ba378037"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "2eeb783828bbb1743a97a91e2d5c40f3af4a2f85c0d333ed78416e05b8dd0291"
+  },
+  "public": [
+    {
+      "suite": "catalog",
+      "passed": [
+        "test_builtin_catalog_matches_complete_public_fixture",
+        "test_explicit_technical_model_without_provider_config",
+        "test_renamed_configured_provider_model_keeps_catalog_metadata"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "80fcb39f95ae7f8ca4273822a349c4cb01387966674a82d03d3b64319a1be645"
+    },
+    {
+      "suite": "config",
+      "passed": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cec19d786bc18ba60eb1053ee740944197e46dc31f9d64d6cd582dc75da026f6"
+    },
+    {
+      "suite": "worktree",
+      "passed": [
+        "test_create_explicit_and_default_head_worktrees_over_http",
+        "test_session_created_by_previous_binary_survives_reopen"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "63813d09579ec1799217a92ffb56e0a52cfc9dd8c0e7365e722244b75d288127"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "98b61c7b845492d587c6023e92c90cc38a11af09ec4916a24f986e8c0ce30796"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0de80dcc55e33c00e2659f92b237f3e7250b9290575a6f3b6be1b6cd9b87ea66"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a0658127c0925f8a171590f57a5add7d3cdee40a1755e9ca133c8374a935d89e"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Для проверок каталога отдельный контейнер с пустым временным каталогом /etc/opencode и продуктом на чтение. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "source_sha256": {
+      "packages/schema/src/location.ts": "cc899b5b9430c1edf62f353c8f49611a382511a544c09889e2da24f9ab2ddec4",
+      "packages/server/src/location.ts": "1819a54459964f5ea719c2dec24bc43779a6e854be621cd2a43ed8796e7696ae",
+      "packages/core/src/models-dev.ts": "f3debccd16471205cb2b357eef5e1af4e53a3160c59c0adc23e8d1fd320480f1",
+      "packages/core/src/provider.ts": "39869059555020a934b55479da00ce86425089e5b22b33587e57946ac08ccffb",
+      "packages/core/src/model.ts": "1e10dc15c7ee932d37287dedc7af7e3b91caa00187c94c79c9f1f232753af72b",
+      "packages/core/src/variant.ts": "9bf0c552eecf8c63c99054180eaaae2e72b7e548003dfb8329134f44e67437a5",
+      "packages/core/src/config/plugin/provider.ts": "61f9ab3d689c792d4dbaaf42efe2c6c1c902b24da3a91c5745578ebcd93c77f0",
+      "packages/core/src/plugin/models-dev.ts": "5b456026359976407f2be11456d1974ee795ce3cc2a6ec41b0d0d0ac6a96ef74",
+      "packages/core/src/plugin/provider/opencode.ts": "f60e45918592eadfe3a85da547f704178782c67c291fb1f566d40b5a7cca27c5",
+      "packages/schema/src/model.ts": "b1879fe3a02f196d0e446db4b8c93b6d4ef39c387ccd6e1f9292030e10c132f5",
+      "packages/schema/src/provider.ts": "7b88bcb3a36f53d952078f5a531f5360ee30bccda00a9d9ed7da261fefcbfdc4",
+      "packages/schema/src/config/provider.ts": "6932a941a2c0bd1d404d96bc4e5568a47073b9546c10534189a52cd554fe3c44",
+      "packages/server/src/handlers/provider.ts": "df8356d9a1fe69e392a2a7f887fbc9c0e88b8adc53428d64528a6eb89c7f204d",
+      "packages/server/src/handlers/model.ts": "5eefbe521882d44a66f405c1418ca3a7329fc9620f5d8b5d80bafdb4fca6c400",
+      "packages/protocol/src/groups/provider.ts": "c3cd35c5b750f38ec44de24c325f9d657601a1894c4c96b923ff0bd061b599e7",
+      "packages/protocol/src/groups/model.ts": "5f308bfa3c7ec03b65610bba6cef865fc802bfc0b81c0d25261db2f738fc8a44",
+      "packages/core/test/config/provider.test.ts": "f120a1e63a89ecae4d51cb2654342aefc42bd9adc54dfa73e7db4c89eb507062"
+    },
+    "evidence_sha256": {
+      "variants.json.gz": "e350b63015932f41582d4bbde633a485bf04d816dbf9ae66bcda9d973c243036",
+      "public.json.gz": "78ccff673ecdcb2477e29a4afcfba7884f20a5e34afdc64de2c2deada55a1eca",
+      "early.json": "dc3c87e9208a66392a84ffb79fe381c487549a91cc1da7ee410752beab1e6646",
+      "reference.json.gz": "df65bc6a49011a1a7dbfc85e8f925c08e884f042c84c07cf523e6c7bab76d705",
+      "config.json": "0a5d6cbaf358f0dde7b4c1104ac9aa925dc2a822d317fbe74013ae2a9a9f85bf",
+      "late.json": "74375cdc960471df3451aaf1f5abfdabea8292917b9a6383cdf696f70ec183d1",
+      "compile-snapshot.ts": "3679abaa1973decbbe2f57ccc0824e7e49c96e68a47130c4c4b1d678b0cbe447",
+      "reference-scope.md": "44cbe2724e6c16e86206d2bfb984998faf81a1a22cc6aa8097433cf741d2bf34",
+      "asset.json": "d7304c288b6b88b9656a5fe2282ded70157f219c5372a62185e2e4ced4758865"
+    },
+    "new_original_runs": 2,
+    "version": "2.3.2",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "asset": {
+      "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+      "source_trees": {
+        "packages/core/src": "0c4bd153d39b4dc35056aba3b1e4a9227a662bcf",
+        "packages/ai/src": "374090102431b39ace240b8d1be555d698c3f4f6",
+        "packages/schema/src": "bd35ea8c44bf9d3834cd609514b11c09a1d9e089"
+      },
+      "snapshot": {
+        "path": "packages/core/src/models-dev/snapshot.txt",
+        "blob": "a3f790d8a5ab25e8af831afba69940c2f98ed602",
+        "sha256": "5d5740c70071aa628d1efe317f6885faf1f20b32a9fcb502553f57cce15cf9f1"
+      },
+      "compiler": {
+        "path": "specs/evidence/rust-m5/6-024/compile-snapshot.ts",
+        "sha256": "3679abaa1973decbbe2f57ccc0824e7e49c96e68a47130c4c4b1d678b0cbe447",
+        "bun": "1.4.2"
+      },
+      "result": {
+        "product_path": "rust/cli/src/models-dev-2.3.2.json",
+        "sha256": "a18d7332a70a618c9a43fb12000b8b2ca5c632afb63cb7e634c3310daac0578a",
+        "bytes": 5531296,
+        "providers": 230,
+        "models": 8803,
+        "second_build_byte_identical": true
+      },
+      "independent_baseline": {
+        "path": "specs/evidence/rust-m0r3-epic-mandatory/provider-probe3.json.gz",
+        "sha256": "127fa6e4bf7e0255ba9521df483c7c8501e15911912866775fd9ed031731a043",
+        "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+        "pointer": "/normalized",
+        "all_entries_identical": true
+      }
+    },
+    "profiles": [
+      {
+        "input": [
+          "config.json"
+        ],
+        "requests": [
+          {
+            "path": "/api/provider",
+            "status": 200,
+            "count": 3
+          },
+          {
+            "path": "/api/model",
+            "status": 200,
+            "count": 28
+          },
+          {
+            "path": "/api/model?types=chat",
+            "status": 200,
+            "count": 28
+          },
+          {
+            "path": "/api/model?types=image",
+            "status": 200,
+            "count": 1
+          },
+          {
+            "path": "/api/model?types=decision",
+            "status": 200,
+            "count": 2
+          },
+          {
+            "path": "/api/model?types=chat&types=image&types=decision",
+            "status": 200,
+            "count": 31
+          },
+          {
+            "path": "/api/model?types=chat&types=chat",
+            "status": 200,
+            "count": 28
+          }
+        ],
+        "termination": "SIGTERM",
+        "exit": 143,
+        "reaped": true,
+        "remaining": [],
+        "profile_removed": true
+      },
+      {
+        "input": [
+          "early.json",
+          "late.json"
+        ],
+        "requests": [
+          {
+            "path": "/api/model",
+            "status": 200,
+            "count": 11
+          }
+        ],
+        "termination": "SIGTERM",
+        "exit": 143,
+        "reaped": true,
+        "remaining": [],
+        "profile_removed": true
+      }
+    ]
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "f20fca0c8ef5ae338906aca2a55463dfa504dc36e100992c9f04da5e8a36c7c7"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "8363faa892ea2d670c99614aac9712aa55fdae42519ddd3ccb1f36be4878a47b",
+  "briefs": {
+    "rust-m5-model-catalog-implementation-v1.1.md": "42130d3faadc417c73640718b8477e53e5f51d95d03c93b222a0bd46c30940f4",
+    "rust-m5-model-catalog-tester-v1.1.md": "c32476eb2962d00d07dbe9fca454abe760d16fb85f53a58c0eb70121a7bf9228"
+  },
+  "observed": {
+    "requirements": [
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04",
+      "MC05"
+    ],
+    "method": "GET",
+    "reference_fixture_sha256": "78ccff673ecdcb2477e29a4afcfba7884f20a5e34afdc64de2c2deada55a1eca",
+    "credential_profile": "Без внешних ключей. Встроенный public сохранён как публичное значение в ответе.",
+    "reference_fields": "Сравнение полных тел и порядка. Заменён только указатель /location/directory.",
+    "cases": [
+      {
+        "path": "/api/provider",
+        "status": 200,
+        "count": 3,
+        "reference_sha256_masked_root": "0c02e26e4290389edb071c2aa7e0e4197186f657c0b6a1374108ebdda1ec6f8c"
+      },
+      {
+        "path": "/api/model",
+        "status": 200,
+        "count": 28,
+        "reference_sha256_masked_root": "44e84870728a4782a7c27dce0f71027784bae325c4d6ae9aa38b820c96dfe0f2"
+      },
+      {
+        "path": "/api/model?types=chat",
+        "status": 200,
+        "count": 28,
+        "reference_sha256_masked_root": "44e84870728a4782a7c27dce0f71027784bae325c4d6ae9aa38b820c96dfe0f2"
+      },
+      {
+        "path": "/api/model?types=image",
+        "status": 200,
+        "count": 1,
+        "reference_sha256_masked_root": "91fdbe82f783b3193d7fe94e1db1e18e43335c064366b27feb58339a55297971"
+      },
+      {
+        "path": "/api/model?types=decision",
+        "status": 200,
+        "count": 2,
+        "reference_sha256_masked_root": "d4bd01d09ea1f724debb5429b431db7121e178a5480d811c057fecd904bfc137"
+      },
+      {
+        "path": "/api/model?types=chat&types=image&types=decision",
+        "status": 200,
+        "count": 31,
+        "reference_sha256_masked_root": "f53b1648ba57100ec4cf0cd7c8262028e37785cb3a47f01dfffeddb10016c8ad"
+      },
+      {
+        "path": "/api/model?types=chat&types=chat",
+        "status": 200,
+        "count": 28,
+        "reference_sha256_masked_root": "44e84870728a4782a7c27dce0f71027784bae325c4d6ae9aa38b820c96dfe0f2"
+      }
+    ],
+    "technical": "Один провайдер rust и одна техническая модель fixture при пустом документе.",
+    "c04": "Эталонные варианты по package заданной модели alias. Два входа Original, применение по коду к остальным префиксам цепочки, полная проверка в Rust.",
+    "dynamic_profile": {
+      "seven_full_responses_verified": true,
+      "provider_id": "fixture-catalog-mc04",
+      "model_id": "chat-new-mc04",
+      "modelID": "wire-chat-new-mc04",
+      "name": "Catalog New Renamed",
+      "release_date": "2030-01-01",
+      "released_ms": 1893456000000,
+      "price": [
+        {
+          "input": 0.125,
+          "output": 0.375,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        }
+      ],
+      "first_in_chat": true
+    },
+    "reference_profile": {
+      "seven_full_responses_verified": true,
+      "provider_ids": [
+        "cohere",
+        "opencode",
+        "fixture-catalog"
+      ],
+      "chat": 28,
+      "image": 1,
+      "decision": 2,
+      "combined": 31,
+      "repeated_chat": 28
+    },
+    "three_profiles": {
+      "close_acknowledged": true,
+      "exit": 0,
+      "config_unchanged": true,
+      "loopback_model_posts": 0
+    },
+    "public_catalog_location": "Поле directory, полный проект остаётся на /api/location."
+  },
+  "prior_binary_sha256": "f79efbc287728a0eb675b82983dca5a9c8b2effd72b7d775c3ac000e25241e60",
+  "constraints": [
+    "Ключи и реальные запросы исключены. Исполнение пакетов модели не подтверждается выдачей записей.",
+    "Проверены все поля ответов опубликованного профиля и переименованного варианта. Не все комбинации параметров и семейств вариантов проверены онлайн.",
+    "У стороннего потребителя проверены прежние сценарии, запросов к реальным провайдерам не было."
+  ],
+  "review_triage": "Ревью MC01–MC05 подтвердило полный diff, происхождение таблицы, обе контрольные суммы и единственную поправку C04. Существенных дефектов и утечек реализации нет. Ревью статическое. Результаты всех запусков отдельно проверены координатором."
+}
