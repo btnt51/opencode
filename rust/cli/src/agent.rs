@@ -1278,7 +1278,7 @@ struct Bridge {
 }
 impl Bridge {
     fn spawn(c: &Config, storage: Arc<Mutex<Connection>>) -> Result<Self> {
-        let mut command = Command::new(&c.bun);
+        let (mut command, _masks) = storage_guard::command(c)?;
         command
             .arg(&c.host)
             .stdin(Stdio::piped())
@@ -1690,6 +1690,8 @@ mod shell;
 mod shell_network;
 mod shell_parse;
 mod snapshot;
+#[path = "agent/storage_guard.rs"]
+mod storage_guard;
 mod usage;
 mod write;
 use execution::run_ready;
