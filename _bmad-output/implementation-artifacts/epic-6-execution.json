@@ -3,7 +3,7 @@
   "platform": "linux-arm64",
   "status": "in-progress",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
-  "accepted": 14,
+  "accepted": 15,
   "total": 63,
   "product_baseline": "9e65a70decbc05dd9490365f04526d3514bffe30",
   "product_branch": "epic-six",
@@ -311,7 +311,29 @@
       "title": "Manifest M0.54 unchanged legacy plugin fixtures × legacy entrypoint",
       "dependencies": "M0.54",
       "acceptance": "Все entrypoint IDs и fixture hashes закреплены",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M5.14.r000",
+      "attempts_used": 2,
+      "last_evidence": "specs/evidence/rust-m5/6-015/attempt-02.json",
+      "qualification": "specs/evidence/rust-m5/6-015/attempt-02.json",
+      "manifest": {
+        "path": "specs/evidence/rust-m5/6-015/manifest.json.gz",
+        "sha256": "5b74985f7e65eb6b1a57625850dc89302aa0b3367076a03a6b027e46b20b709c",
+        "bytes": 76164
+      },
+      "inventory": {
+        "entrypoints": 7,
+        "exclusions": 1,
+        "exports": 7,
+        "groups": 41,
+        "inputs": 130,
+        "lanes": 4,
+        "operations": 146,
+        "packages": 2,
+        "pins": 543,
+        "scenarios": 35,
+        "witnesses": 20
+      }
     },
     {
       "id": "6-016",
@@ -862,7 +884,7 @@
   ],
   "current_story": null,
   "current_attempt": null,
-  "next_story": "6-015",
+  "next_story": "6-016",
   "expanded_families": [
     {
       "story": "6-003",
@@ -6107,6 +6129,260 @@
           "id": "M5.10.r.worktree.transform.scope",
           "template": "M5.10.r.<domain>.<method>.scope",
           "source_operation": "/tasks/327",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "story": "6-015",
+      "manifest": "specs/evidence/rust-m5/6-015/manifest.json.gz",
+      "accepted": 0,
+      "total": 41,
+      "tasks": [
+        {
+          "id": "M5.14.r.lane:SDK.auth-sdk",
+          "template": "M5.14.r.<fixture-id>.auth-sdk",
+          "source_operation": "/groups/0",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.lane:TUI.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/1",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.lane:auth.auth-sdk",
+          "template": "M5.14.r.<fixture-id>.auth-sdk",
+          "source_operation": "/groups/2",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.lane:shell.tools-bunshell",
+          "template": "M5.14.r.<fixture-id>.tools-bunshell",
+          "source_operation": "/groups/3",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:entry:Plugin.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/4",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:entry:PluginInput.experimental_workspace.register.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/5",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:entry:PluginModule.server.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/6",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:entry:WorkspaceAdapter.configure.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/7",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:entry:WorkspaceAdapter.create.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/8",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:entry:WorkspaceAdapter.remove.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/9",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:entry:WorkspaceAdapter.target.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/10",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:auth.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/11",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:chat.headers.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/12",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:chat.message.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/13",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:chat.params.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/14",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:command.execute.before.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/15",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:config.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/16",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:dispose.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/17",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:event.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/18",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:experimental.chat.messages.transform.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/19",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:experimental.chat.system.transform.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/20",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:experimental.compaction.autocontinue.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/21",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:experimental.provider.small_model.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/22",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:experimental.session.compacting.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/23",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:experimental.text.complete.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/24",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:permission.ask.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/25",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:provider.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/26",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:shell.env.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/27",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:tool.definition.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/28",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:tool.execute.after.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/29",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:tool.execute.before.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/30",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:hook:tool.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/31",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:option:Config.plugin.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/32",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:option:PluginOptions.hooks-options",
+          "template": "M5.14.r.<fixture-id>.hooks-options",
+          "source_operation": "/groups/33",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:tool:ToolContext.ask.tools-bunshell",
+          "template": "M5.14.r.<fixture-id>.tools-bunshell",
+          "source_operation": "/groups/34",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:tool:ToolContext.metadata.tools-bunshell",
+          "template": "M5.14.r.<fixture-id>.tools-bunshell",
+          "source_operation": "/groups/35",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:tool:ToolDefinition.execute.tools-bunshell",
+          "template": "M5.14.r.<fixture-id>.tools-bunshell",
+          "source_operation": "/groups/36",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:tool:tool.schema.tools-bunshell",
+          "template": "M5.14.r.<fixture-id>.tools-bunshell",
+          "source_operation": "/groups/37",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.legacy-plugin:tool:tool.tools-bunshell",
+          "template": "M5.14.r.<fixture-id>.tools-bunshell",
+          "source_operation": "/groups/38",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.package:@cortexkit/aft-opencode@0.66.0.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/39",
+          "status": "planned"
+        },
+        {
+          "id": "M5.14.r.package:@cortexkit/opencode-magic-context@0.49.68.entrypoint",
+          "template": "M5.14.r.<fixture-id>.entrypoint",
+          "source_operation": "/groups/40",
           "status": "planned"
         }
       ]

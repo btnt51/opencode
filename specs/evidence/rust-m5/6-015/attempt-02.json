@@ -1,0 +1,111 @@
+{
+  "story": "6-015",
+  "task": "M5.14.r000",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Исправить форму направлений, порядок ID и границы свидетельств normal, повторить L01–L05 и ревью.",
+  "result": "Перечень M0.54 принят. Из 146 операций 67 относятся к наблюдавшимся случаям, 77 имеют только контракт, две неприменимы. Зарезервировано 41 отдельное задание без утверждения о выполнении в Rust.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-015/manifest.json.gz",
+    "sha256": "5b74985f7e65eb6b1a57625850dc89302aa0b3367076a03a6b027e46b20b709c",
+    "bytes": 76164
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-015/reference.json",
+    "sha256": "3dbbedeefe0c21445b3d7fd7994cc6b37f1cc0fd0fb388218dadb6dd23ea84e2",
+    "bytes": 329071
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-015/generate.py",
+    "sha256": "12f07c8708dd416570aff2b22855508ce26259ca314ee752f9528f9ab14a7cc4",
+    "bytes": 14691
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-legacy-implementation-v1.0.md",
+      "sha256": "ed6f94ddaffee71f125ac64496d7015e7c9dc040b88251553f177bfa7fa30600",
+      "bytes": 6772
+    },
+    {
+      "path": "specs/rust-m5-legacy-tester-v1.0.md",
+      "sha256": "64bbea7715addccfced7d424b141d50b41ea76811b6cab168313579ef232c93c",
+      "bytes": 4895
+    }
+  ],
+  "inventory": {
+    "entrypoints": 7,
+    "exclusions": 1,
+    "exports": 7,
+    "groups": 41,
+    "inputs": 130,
+    "lanes": 4,
+    "operations": 146,
+    "packages": 2,
+    "pins": 543,
+    "scenarios": 35,
+    "witnesses": 20
+  },
+  "baseline": "648e8187a8e29b6053ba3205956461782a700ccb",
+  "platform": "linux-arm64",
+  "source_legacy": {
+    "package": "@opencode-ai/plugin",
+    "revision": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+    "version": "1.18.31"
+  },
+  "historical_profile": {
+    "bun": "1.3.14",
+    "ref": {
+      "input_id": "specs/evidence/rust-m0r2-legacy-plugin-behavior/historical-lock-authoritative-profile.json",
+      "pointer": "",
+      "sha256": "f5b59316b3437a1a837d809f27dc7a7ec151283b6474ac9de764b8eb77569dd9"
+    },
+    "scope": "historical-lock-only",
+    "undici": "7.26.0"
+  },
+  "original_runs": 0,
+  "runtime_executed": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "1b6eb05adf13f69042cedc665bee532203e418f14a0a259814a28cf1ecded28e",
+  "review": "CLEAR. L01–L05. Подтверждены 130 входов, 923 уникальные ссылки публикации и 10 наборов записей. Утечек реализации нет.",
+  "checks": {
+    "inputs_verified": 130,
+    "canonical_rows_verified": 806,
+    "source_fields_verified": 928,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_public_mutations_are_rejected",
+      "test_published_manifest_and_two_cli_generations"
+    ],
+    "tests_log_sha256": "33da202d2c46d2902fbf3dfa9bb062b152f63ad3a414fb7ebfc043dd130bb355",
+    "working_directory": "specs/evidence/rust-m5/6-015",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "8cf7b34d0b8d629d31a696427a27b93ea2c8b3915e33068a2d490fd47de28c8d"
+    },
+    "reference_links": 304,
+    "reference_files": 154,
+    "git_manifest_and_exports": 8,
+    "observations": 49
+  },
+  "assignment": "По одной группе на каждый сценарий, направление и реальный пакет M0.54. Контракт и наблюдения учитываются отдельно.",
+  "boundary": "Н. Наблюдения относятся к историческому профилю undici 7.26.0 и Bun 1.3.14. У AFT и Magic Context наблюдалась регистрация команд. Выполнение команд, работа V2 и современная сборка по этому перечню не квалифицированы. Хеши контейнеров не удостоверяют содержимое созданных в тесте файлов по отдельности.",
+  "dispositions": {
+    "execute": 67,
+    "contract-only": 77,
+    "excluded": 2
+  },
+  "group_counts": {
+    "auth-sdk": 2,
+    "entrypoint": 10,
+    "tools-bunshell": 6,
+    "hooks-options": 23
+  },
+  "pin_counts": {
+    "bound-file": 539,
+    "package-archive": 2,
+    "plugin-file": 2
+  },
+  "negative_mutations": 9
+}
