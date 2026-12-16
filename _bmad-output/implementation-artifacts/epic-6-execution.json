@@ -3,7 +3,7 @@
   "platform": "linux-arm64",
   "status": "in-progress",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
-  "accepted": 5,
+  "accepted": 6,
   "total": 63,
   "product_baseline": "9e65a70decbc05dd9490365f04526d3514bffe30",
   "product_branch": "epic-six",
@@ -135,7 +135,24 @@
       "title": "Manifest streaming media routes",
       "dependencies": "M0.34",
       "acceptance": "Есть конечные cases framing/decoder/end/cancel/error",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M5.06.r000",
+      "attempts_used": 2,
+      "last_evidence": "specs/evidence/rust-m5/6-006/attempt-02.json",
+      "qualification": "specs/evidence/rust-m5/6-006/attempt-02.json",
+      "manifest": {
+        "path": "specs/evidence/rust-m5/6-006/manifest.json.gz",
+        "sha256": "6557468aa431893d35ab22c7fdecce7b5eabb4104363761cd5ef07b1a41bcc15",
+        "bytes": 9132
+      },
+      "inventory": {
+        "applicability": 23,
+        "cases": 64,
+        "excluded": 15,
+        "included": 8,
+        "operations": 32,
+        "routes": 8
+      }
     },
     {
       "id": "6-007",
@@ -758,7 +775,7 @@
   ],
   "current_story": null,
   "current_attempt": null,
-  "next_story": "6-006",
+  "next_story": "6-007",
   "expanded_families": [
     {
       "story": "6-003",
@@ -1681,6 +1698,206 @@
           "id": "M5.05.r.zai-images.errors",
           "template": "M5.05.r.<route-id>.errors",
           "source_operation": "/operations/11",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "story": "6-006",
+      "manifest": "specs/evidence/rust-m5/6-006/manifest.json.gz",
+      "accepted": 0,
+      "total": 32,
+      "tasks": [
+        {
+          "id": "M5.06.r.cartesia-speech.cancel",
+          "template": "M5.06.r.<route-id>.cancel",
+          "source_operation": "/operations/0",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.cartesia-speech.errors",
+          "template": "M5.06.r.<route-id>.errors",
+          "source_operation": "/operations/1",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.cartesia-speech.frames",
+          "template": "M5.06.r.<route-id>.frames",
+          "source_operation": "/operations/2",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.cartesia-speech.termination",
+          "template": "M5.06.r.<route-id>.termination",
+          "source_operation": "/operations/3",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.deepgram-speech.cancel",
+          "template": "M5.06.r.<route-id>.cancel",
+          "source_operation": "/operations/4",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.deepgram-speech.errors",
+          "template": "M5.06.r.<route-id>.errors",
+          "source_operation": "/operations/5",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.deepgram-speech.frames",
+          "template": "M5.06.r.<route-id>.frames",
+          "source_operation": "/operations/6",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.deepgram-speech.termination",
+          "template": "M5.06.r.<route-id>.termination",
+          "source_operation": "/operations/7",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.elevenlabs-speech.cancel",
+          "template": "M5.06.r.<route-id>.cancel",
+          "source_operation": "/operations/8",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.elevenlabs-speech.errors",
+          "template": "M5.06.r.<route-id>.errors",
+          "source_operation": "/operations/9",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.elevenlabs-speech.frames",
+          "template": "M5.06.r.<route-id>.frames",
+          "source_operation": "/operations/10",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.elevenlabs-speech.termination",
+          "template": "M5.06.r.<route-id>.termination",
+          "source_operation": "/operations/11",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.google-speech.cancel",
+          "template": "M5.06.r.<route-id>.cancel",
+          "source_operation": "/operations/12",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.google-speech.errors",
+          "template": "M5.06.r.<route-id>.errors",
+          "source_operation": "/operations/13",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.google-speech.frames",
+          "template": "M5.06.r.<route-id>.frames",
+          "source_operation": "/operations/14",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.google-speech.termination",
+          "template": "M5.06.r.<route-id>.termination",
+          "source_operation": "/operations/15",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.google-transcription.cancel",
+          "template": "M5.06.r.<route-id>.cancel",
+          "source_operation": "/operations/16",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.google-transcription.errors",
+          "template": "M5.06.r.<route-id>.errors",
+          "source_operation": "/operations/17",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.google-transcription.frames",
+          "template": "M5.06.r.<route-id>.frames",
+          "source_operation": "/operations/18",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.google-transcription.termination",
+          "template": "M5.06.r.<route-id>.termination",
+          "source_operation": "/operations/19",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-images.cancel",
+          "template": "M5.06.r.<route-id>.cancel",
+          "source_operation": "/operations/20",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-images.errors",
+          "template": "M5.06.r.<route-id>.errors",
+          "source_operation": "/operations/21",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-images.frames",
+          "template": "M5.06.r.<route-id>.frames",
+          "source_operation": "/operations/22",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-images.termination",
+          "template": "M5.06.r.<route-id>.termination",
+          "source_operation": "/operations/23",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-speech.cancel",
+          "template": "M5.06.r.<route-id>.cancel",
+          "source_operation": "/operations/24",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-speech.errors",
+          "template": "M5.06.r.<route-id>.errors",
+          "source_operation": "/operations/25",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-speech.frames",
+          "template": "M5.06.r.<route-id>.frames",
+          "source_operation": "/operations/26",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-speech.termination",
+          "template": "M5.06.r.<route-id>.termination",
+          "source_operation": "/operations/27",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-transcription.cancel",
+          "template": "M5.06.r.<route-id>.cancel",
+          "source_operation": "/operations/28",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-transcription.errors",
+          "template": "M5.06.r.<route-id>.errors",
+          "source_operation": "/operations/29",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-transcription.frames",
+          "template": "M5.06.r.<route-id>.frames",
+          "source_operation": "/operations/30",
+          "status": "planned"
+        },
+        {
+          "id": "M5.06.r.openai-transcription.termination",
+          "template": "M5.06.r.<route-id>.termination",
+          "source_operation": "/operations/31",
           "status": "planned"
         }
       ]

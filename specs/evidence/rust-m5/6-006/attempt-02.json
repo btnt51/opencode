@@ -1,0 +1,158 @@
+{
+  "story": "6-006",
+  "task": "M5.06.r000",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Исправить проверку публичной сводки route_models. Сохранить строгую проверку всех трёх полей и точных хешей. Повторить публичный набор, генерацию и ревью.",
+  "result": "Зафиксированы 8 потоковых маршрутов, 64 адреса сценариев и 32 задачи. Проверены 318 полей и 16 ссылок на более поздние локальные наблюдения. MS07.CANCEL остаётся единственным буквальным наблюдением исходной отмены. Четыре публичных теста и воспроизведение прошли. Ревью CLEAR.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-006/manifest.json.gz",
+    "sha256": "6557468aa431893d35ab22c7fdecce7b5eabb4104363761cd5ef07b1a41bcc15",
+    "bytes": 9132
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-006/reference.json",
+    "sha256": "0c7a6473ea1d51502f979e47753a6e33f4f99f5ea52c10a4b02ef18e79034d05",
+    "bytes": 55216
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-006/generate.py",
+    "sha256": "522ef86f7473271a63702e1f45aa25194b9c21cdc4cbb43f9b1f7d20e1599b4e",
+    "bytes": 6896
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-stream-implementation-v1.0.md",
+      "sha256": "dec7706df503bea972dacb5fb30a35c913f6fc1608c17577529253017a9da403",
+      "bytes": 5671
+    },
+    {
+      "path": "specs/rust-m5-stream-tester-v1.0.md",
+      "sha256": "59eebc409ef63b56a9db4f5a1c91183ba9906968b95a822234918354f26910d0",
+      "bytes": 5490
+    }
+  ],
+  "inventory": {
+    "applicability": 23,
+    "cases": 64,
+    "excluded": 15,
+    "included": 8,
+    "operations": 32,
+    "routes": 8
+  },
+  "baseline": "a853147b78a33df650501589540ec7f8a87a55bf",
+  "platform": "linux-arm64",
+  "revisions": {
+    "current_characterization": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "historical": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+  },
+  "original_runs": 0,
+  "protocol_execution": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "7da9208ea30cadf4a45489d9e6cf1a63a360b14996b9b00303e1a67d321859d6",
+  "review": "CLEAR",
+  "checks": {
+    "inputs_verified": 3,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_applicability_and_field_reference_coverage",
+      "test_cases_operations_and_distribution",
+      "test_header_counts_and_routes",
+      "test_record_hashes"
+    ],
+    "tests_log_sha256": "d716598e16154b4e76294b586d5b0819b94bd764fe0df4e7b36737ffb03a5f53",
+    "working_directory": "specs/evidence/rust-m5/6-006",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "497b1b1685176b281b5e79815d33838439a8b2de447a0b4ee3e5da3fd665ce64",
+      "scope": "Проверка репозитория в попытке 1. Приложение не изменено."
+    }
+  },
+  "assignment": "По четыре операции frames, termination, cancel, errors для восьми маршрутов. Завершение и отрицательный случай связаны с разными полями.",
+  "boundary": "К. Каталог M0.34.r05 и контракт r03 фиксируют восемь маршрутов. Н. MS07.CANCEL относится только к OpenAI Speech. Характеристика AU03 сохраняет стоящие за ней наблюдения на закреплённой версии без переноса на исторический релиз. Повторный запуск Original для перечня не нужен. Исполнение Rust и проверка ресурсов остаются отдельными задачами.",
+  "field_count": 318,
+  "current_receipts": [
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/0"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/1"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/3"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/5"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/6"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/7"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/14"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/15"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/10"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/11"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/8"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/9"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/12"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-epic-mandatory/media-loopback5.json",
+      "sha256": "2d7141ed2ba19170ea84d25e6cedf39c1cb84bf9cd9730f65c8ab7eac0a14486",
+      "pointer": "/records/13"
+    }
+  ]
+}
