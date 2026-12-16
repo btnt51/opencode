@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 OUTPUT_DIR = Path(__file__).resolve().parent
-REFERENCE_SHA256 = "2b59c99948413c0468bf03a97c67bde1541699f69d978e81160a5145cd3c0b9b"
+REFERENCE_SHA256 = "5c1076d95fff76833cae5662b9075454b78bd700f5bd756ebf043869a5bdf89d"
 CONTROL_INDEXES = [0, 4, 5]
 SCOPE_CASE_SPECS = {
     "SC.TRANSFORM": {
@@ -90,6 +90,8 @@ def main():
     if hashlib.sha256(reference_bytes).hexdigest() != REFERENCE_SHA256:
         raise ValueError("reference hash mismatch")
     reference = json.loads(reference_bytes)
+    if reference["task"] != "M5.10.r000":
+        raise ValueError("reference task mismatch")
 
     inputs = {}
     input_metadata = []
@@ -510,7 +512,7 @@ def main():
     }
     document = {
         "schema_version": reference["schema_version"],
-        "task": reference["task"],
+        "task": "M5.10.r000",
         "baseline": reference["baseline"],
         "historical": reference["historical"],
         "inputs": sorted(input_metadata, key=lambda item: item["id"]),

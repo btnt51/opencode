@@ -1,0 +1,163 @@
+{
+  "story": "6-012",
+  "task": "M5.10.r000",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Корректировка после приёмки в исходном бюджете. По результату сверки 6-022 исправить верхнеуровневый идентификатор каталога и эталона Effect на M5.10.r000. Сохранить метаданные и историю попытки 2 на ревизии aeb35f904280ed60a80f358c909877f69e904a2d. Повторить E01–E05, проверить все прочие поля и целостность 328 ID без изменений.",
+  "result": "Заголовок Effect исправлен на M5.10.r000. Два теста прошли, согласованно неверная пара отклонена. Кроме task оба документа полностью совпадают с первой принятой версией. Прежние 328 дочерних задач сохранены без добавления и зачёта. Ревью E01/E05 CLEAR.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-012/manifest.json.gz",
+    "sha256": "00df33bef5d7b966dfb1bd17f8c0576aa92f8517f7ce2f9560da83b346c71248",
+    "bytes": 61207
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-012/reference.json",
+    "sha256": "5c1076d95fff76833cae5662b9075454b78bd700f5bd756ebf043869a5bdf89d",
+    "bytes": 197813
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-012/generate.py",
+    "sha256": "3f93b0874d0b17cfdfdeeb6fd7f35bab73a1d57cdb0f5082ec1f51c13b36f7fc",
+    "bytes": 21738
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-effect-implementation-v1.2.md",
+      "sha256": "de3b026a9cc9746a353d262f68f5b894d4713bd3e495b12e0042b7df9d8b5b32",
+      "bytes": 6751
+    },
+    {
+      "path": "specs/rust-m5-effect-tester-v1.2.md",
+      "sha256": "a07c4c7d20778e146a93e15c146182f99fe270687a1b2b714147b7f6fe4ad69d",
+      "bytes": 6069
+    }
+  ],
+  "inventory": {
+    "callable_cases": 890,
+    "callables": 164,
+    "context": 104,
+    "controls": 3,
+    "editor": 60,
+    "helpers": 1,
+    "mechanisms": 5,
+    "scenarios": 1,
+    "scope_cases": 6,
+    "shared_cases": 36,
+    "tasks": 328
+  },
+  "baseline": "35e7eb01004127bd287b14ebe30b8ab25096f715",
+  "platform": "linux-arm64",
+  "revisions": {
+    "verified_release": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "observed": {
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "version": "2.3.2"
+    },
+    "historical": {
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "scope_cases": [
+        {
+          "facade": "promise",
+          "id": "SC.WORKTREE",
+          "refs": [
+            {
+              "input_id": "failure-cleanup",
+              "pointer": "/boundObservations/4",
+              "sha256": "f498ad930b200f43283d352b1bc3b13e12618b03d27b4614b797d65654a015c5"
+            }
+          ],
+          "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+        }
+      ],
+      "version": "2.0.16"
+    }
+  },
+  "matching_source_trees": {
+    "packages/plugin/src/effect": "b48cdf3fcab40b4ef2ef0815b727ff3b7f8bee56",
+    "packages/client/src/effect": "53baac3105572b9b679ec2a55f79b994c2e9b7df"
+  },
+  "original_runs": 0,
+  "runtime_executed": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "382ec2fdbcc8219cbfd7a12f8cbb8b9073ca2fb224942df012bb0d6d5edb0b7e",
+  "review": "CLEAR",
+  "checks": {
+    "inputs_verified": 16,
+    "canonical_rows_verified": 508,
+    "source_fields_verified": 1357,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_contract_validator_rejects_public_mutations",
+      "test_generator_matches_published_manifest_twice"
+    ],
+    "tests_log_sha256": "785b2a295f2b6d2fbe241109daec89962f15818c78622ffa632e3def3d6507a4",
+    "working_directory": "specs/evidence/rust-m5/6-012",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "df2af47b8803cecb6bac11d37a707aaca2c28f28bd5ad8785a15ec7b0bccb87f"
+    }
+  },
+  "assignment": "По 2 задачи на каждый метод. Все контексты и редакторы сопоставлены по M0.53.r05. Повторяющиеся имена сохраняют разные объекты вызова. Вспомогательная функция учтена отдельно.",
+  "boundary": "К. Привязка контракта к исходным записям. Н. Положительные и отрицательные исходы, побочные эффекты и ограничения исходных актов не расширяются. При отсутствии собственного канала ошибки проверять только применимую границу. Индекс не удостоверяет выполнение в Rust.",
+  "same_paths_in_different_receivers": [
+    "effect.agent.get",
+    "effect.agent.list",
+    "effect.integration.get",
+    "effect.integration.list",
+    "effect.mcp.list",
+    "effect.model.list",
+    "effect.provider.get",
+    "effect.provider.list",
+    "effect.reference.list",
+    "effect.skill.list",
+    "effect.tool.list"
+  ],
+  "case_counts": {
+    "control": 94,
+    "effect": 217,
+    "mechanism": 257,
+    "normal": 317,
+    "scenario": 5
+  },
+  "scope_owners": {
+    "enclosing-transform": 60,
+    "none": 84,
+    "registration": 19,
+    "stream": 1
+  },
+  "scope_checks": {
+    "current_cases": 6,
+    "source_ranges": 11,
+    "source_files": 6,
+    "current_observation_links": 10,
+    "historical_plugin_links": 4,
+    "historical_worktree": "Promise only"
+  },
+  "limits": "Хуки и RPC отказавшего плагина, отложенная очистка, отказ наблюдателя и порядок готовности при остановке наблюдались в старой версии. Для 2.3.2 приведены диапазоны исходников, отдельные наблюдения сбоя и замены, а также ручное освобождение регистраций. Общее наблюдение не переносится на каждый метод. Для Stream закрытие подписки следует из кода.",
+  "correction": {
+    "historical_revision": "aeb35f904280ed60a80f358c909877f69e904a2d",
+    "supersedes": {
+      "path": "specs/evidence/rust-m5/6-012/attempt-02.json",
+      "sha256": "b7e1c8dac09352d17ae0d5ba256776fbe617268aed2e78f515f4e8b2cbacb653",
+      "bytes": 6243
+    },
+    "previous_manifest": {
+      "path": "specs/evidence/rust-m5/6-012/manifest.json.gz",
+      "sha256": "4e87456df0ff37540bf1f04f0e8816fc08d57a6ca70bcd36da2be5b9bd7ba74a",
+      "bytes": 61210
+    },
+    "previous_reference": {
+      "path": "specs/evidence/rust-m5/6-012/reference.json",
+      "sha256": "2b59c99948413c0468bf03a97c67bde1541699f69d978e81160a5145cd3c0b9b",
+      "bytes": 197813
+    },
+    "field": "task",
+    "before": "M5.09.r000",
+    "after": "M5.10.r000",
+    "other_fields_equal": true,
+    "task_ids_verified": 328
+  },
+  "review_scope": "Повторная сверка E01/E05. В обоих документах изменён только task. Все прежние проверки сохранены. Отрицательные случаи проверяют каждую подмену по отдельности и согласованно неверную пару."
+}

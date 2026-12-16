@@ -12,7 +12,8 @@ import zlib
 from pathlib import Path
 
 
-REFERENCE_SHA256 = "2b59c99948413c0468bf03a97c67bde1541699f69d978e81160a5145cd3c0b9b"
+REFERENCE_SHA256 = "5c1076d95fff76833cae5662b9075454b78bd700f5bd756ebf043869a5bdf89d"
+EXPECTED_TASK = "M5.10.r000"
 TOP_KEYS = {
     "schema_version", "task", "baseline", "historical", "inputs", "callables", "helpers",
     "mechanisms", "controls", "scenarios", "scope_cases", "tasks", "counts",
@@ -142,8 +143,13 @@ class EffectManifestTests(unittest.TestCase):
         for record in records:
             self.require(record_hash(record) == expected_hashes[record["id"]], name + " record hash mismatch")
 
+    def validate_task(self, manifest, reference):
+        self.require(manifest["task"] == EXPECTED_TASK, "manifest task differs from the public contract")
+        self.require(reference["task"] == EXPECTED_TASK, "reference task differs from the public contract")
+
     def validate_manifest(self, manifest):
         self.require(set(manifest) == TOP_KEYS, "top-level keys mismatch")
+        self.validate_task(manifest, self.reference)
         for key in ("schema_version", "task", "baseline", "historical", "inputs"):
             self.require(manifest[key] == self.reference[key], "header/input mismatch: " + key)
         self.require(manifest["counts"] == self.reference["expected_counts"], "counts mismatch")
@@ -398,10 +404,29 @@ class EffectManifestTests(unittest.TestCase):
         candidate["tasks"].sort(key=lambda item: item["id"])
         mutations.append(candidate)
 
-        for index, candidate in enumerate(mutations):
+        candidate = copy.deepcopy(self.published)
+        reference_copy = copy.deepcopy(self.reference)
+        candidate["task"] = "M5.09.r000"
+        mutations.append((candidate, copy.deepcopy(self.reference)))
+
+        candidate = copy.deepcopy(self.published)
+        reference_copy = copy.deepcopy(self.reference)
+        reference_copy["task"] = "M5.09.r000"
+        mutations.append((candidate, reference_copy))
+
+        candidate = copy.deepcopy(self.published)
+        reference_copy = copy.deepcopy(self.reference)
+        candidate["task"] = "M5.09.r000"
+        reference_copy["task"] = "M5.09.r000"
+        mutations.append((candidate, reference_copy))
+
+        for index, mutation in enumerate(mutations):
             with self.subTest(mutation=index):
                 with self.assertRaises((AssertionError, KeyError, TypeError, ValueError)):
-                    self.validate_manifest(candidate)
+                    if isinstance(mutation, tuple):
+                        self.validate_task(mutation[0], mutation[1])
+                    else:
+                        self.validate_manifest(mutation)
 
 
 if __name__ == "__main__":
