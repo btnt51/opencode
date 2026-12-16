@@ -3,7 +3,7 @@
   "platform": "linux-arm64",
   "status": "in-progress",
   "source": "_bmad-output/planning-artifacts/rust-migration/stories.json",
-  "accepted": 6,
+  "accepted": 7,
   "total": 63,
   "product_baseline": "9e65a70decbc05dd9490365f04526d3514bffe30",
   "product_branch": "epic-six",
@@ -160,7 +160,26 @@
       "title": "Manifest queued media routes и состояния",
       "dependencies": "M0.34",
       "acceptance": "M0.34 submit/poll/resume/cancel/terminal error cases перечислены",
-      "status": "planned"
+      "status": "accepted",
+      "budget_id": "M5.07.r000",
+      "attempts_used": 1,
+      "last_evidence": "specs/evidence/rust-m5/6-007/attempt-01.json",
+      "qualification": "specs/evidence/rust-m5/6-007/attempt-01.json",
+      "manifest": {
+        "path": "specs/evidence/rust-m5/6-007/manifest.json.gz",
+        "sha256": "180b75d0c83969ed7d40655bfde3e97be25f4947a1be123d64f68fd4133ef409",
+        "bytes": 9653
+      },
+      "inventory": {
+        "applicability": 23,
+        "cases": 67,
+        "excluded": 14,
+        "included": 9,
+        "operations": 27,
+        "route_cases": 63,
+        "routes": 9,
+        "shared_cases": 4
+      }
     },
     {
       "id": "6-008",
@@ -775,7 +794,7 @@
   ],
   "current_story": null,
   "current_attempt": null,
-  "next_story": "6-007",
+  "next_story": "6-008",
   "expanded_families": [
     {
       "story": "6-003",
@@ -1898,6 +1917,176 @@
           "id": "M5.06.r.openai-transcription.termination",
           "template": "M5.06.r.<route-id>.termination",
           "source_operation": "/operations/31",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "story": "6-007",
+      "manifest": "specs/evidence/rust-m5/6-007/manifest.json.gz",
+      "accepted": 0,
+      "total": 27,
+      "tasks": [
+        {
+          "id": "M5.07.r.assemblyai-transcription.cancel-error",
+          "template": "M5.07.r.<route-id>.cancel-error",
+          "source_operation": "/operations/0",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.assemblyai-transcription.poll-resume",
+          "template": "M5.07.r.<route-id>.poll-resume",
+          "source_operation": "/operations/1",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.assemblyai-transcription.submit",
+          "template": "M5.07.r.<route-id>.submit",
+          "source_operation": "/operations/2",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.bfl-images.cancel-error",
+          "template": "M5.07.r.<route-id>.cancel-error",
+          "source_operation": "/operations/3",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.bfl-images.poll-resume",
+          "template": "M5.07.r.<route-id>.poll-resume",
+          "source_operation": "/operations/4",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.bfl-images.submit",
+          "template": "M5.07.r.<route-id>.submit",
+          "source_operation": "/operations/5",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.fal-images.cancel-error",
+          "template": "M5.07.r.<route-id>.cancel-error",
+          "source_operation": "/operations/6",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.fal-images.poll-resume",
+          "template": "M5.07.r.<route-id>.poll-resume",
+          "source_operation": "/operations/7",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.fal-images.submit",
+          "template": "M5.07.r.<route-id>.submit",
+          "source_operation": "/operations/8",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.fal-video.cancel-error",
+          "template": "M5.07.r.<route-id>.cancel-error",
+          "source_operation": "/operations/9",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.fal-video.poll-resume",
+          "template": "M5.07.r.<route-id>.poll-resume",
+          "source_operation": "/operations/10",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.fal-video.submit",
+          "template": "M5.07.r.<route-id>.submit",
+          "source_operation": "/operations/11",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.google-video.cancel-error",
+          "template": "M5.07.r.<route-id>.cancel-error",
+          "source_operation": "/operations/12",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.google-video.poll-resume",
+          "template": "M5.07.r.<route-id>.poll-resume",
+          "source_operation": "/operations/13",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.google-video.submit",
+          "template": "M5.07.r.<route-id>.submit",
+          "source_operation": "/operations/14",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.replicate-images.cancel-error",
+          "template": "M5.07.r.<route-id>.cancel-error",
+          "source_operation": "/operations/15",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.replicate-images.poll-resume",
+          "template": "M5.07.r.<route-id>.poll-resume",
+          "source_operation": "/operations/16",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.replicate-images.submit",
+          "template": "M5.07.r.<route-id>.submit",
+          "source_operation": "/operations/17",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.runway-video.cancel-error",
+          "template": "M5.07.r.<route-id>.cancel-error",
+          "source_operation": "/operations/18",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.runway-video.poll-resume",
+          "template": "M5.07.r.<route-id>.poll-resume",
+          "source_operation": "/operations/19",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.runway-video.submit",
+          "template": "M5.07.r.<route-id>.submit",
+          "source_operation": "/operations/20",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.stability-upscale.cancel-error",
+          "template": "M5.07.r.<route-id>.cancel-error",
+          "source_operation": "/operations/21",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.stability-upscale.poll-resume",
+          "template": "M5.07.r.<route-id>.poll-resume",
+          "source_operation": "/operations/22",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.stability-upscale.submit",
+          "template": "M5.07.r.<route-id>.submit",
+          "source_operation": "/operations/23",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.xai-video.cancel-error",
+          "template": "M5.07.r.<route-id>.cancel-error",
+          "source_operation": "/operations/24",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.xai-video.poll-resume",
+          "template": "M5.07.r.<route-id>.poll-resume",
+          "source_operation": "/operations/25",
+          "status": "planned"
+        },
+        {
+          "id": "M5.07.r.xai-video.submit",
+          "template": "M5.07.r.<route-id>.submit",
+          "source_operation": "/operations/26",
           "status": "planned"
         }
       ]

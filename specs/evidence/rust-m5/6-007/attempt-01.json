@@ -1,0 +1,132 @@
+{
+  "story": "6-007",
+  "task": "M5.07.r000",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Зафиксировать M0.34 queued media routes, состояния и назначения submit, poll-resume, cancel-error. Проверить хеши, ограничения применимости и воспроизводимость. Только перечень с независимым ревью.",
+  "result": "Проверены девять исторических маршрутов с очередью, 63 адреса полей, четыре общих правила, 27 задач и 324 ссылки. Все четыре теста, повторная генерация и независимая сверка прошли. Ревью CLEAR. Вместе с 6-005 и 6-006 покрыты все 23 маршрута без пересечений. Приёмка поведения Rust остаётся открытой.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-007/manifest.json.gz",
+    "sha256": "180b75d0c83969ed7d40655bfde3e97be25f4947a1be123d64f68fd4133ef409",
+    "bytes": 9653
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-007/reference.json",
+    "sha256": "769312ccdd973bc73e442dfabfe0ef6de90f52dbb56bc074382890fbbd0d1470",
+    "bytes": 57851
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-007/generate.py",
+    "sha256": "98674f7820d1e177ba43f4c7d94d7e87b9d0f7101dbad7c2439851f8aa77e438",
+    "bytes": 7331
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-queued-implementation-v1.0.md",
+      "sha256": "eed2fbd7c166cbe569197da0e5e734fbeeb02c6b38d4a05c676d2908625ac4fc",
+      "bytes": 6059
+    },
+    {
+      "path": "specs/rust-m5-queued-tester-v1.0.md",
+      "sha256": "c44c1829b6770489cbb08c34486ae289b224de9b62b580490d54a010c030f74e",
+      "bytes": 6028
+    }
+  ],
+  "inventory": {
+    "applicability": 23,
+    "cases": 67,
+    "excluded": 14,
+    "included": 9,
+    "operations": 27,
+    "route_cases": 63,
+    "routes": 9,
+    "shared_cases": 4
+  },
+  "baseline": "031d1ec1abdbdee7574e5c169bf5219b4ad95122",
+  "platform": "linux-arm64",
+  "revisions": {
+    "current_characterization": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "historical": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+  },
+  "original_runs": 0,
+  "protocol_execution": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "42075b3e4c8f9c528e53928df8ec3525d25a5827363cc74ce39a8b1bbe91b729",
+  "review": "CLEAR",
+  "checks": {
+    "inputs_verified": 3,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_applicability_and_field_reference_coverage",
+      "test_cases_operations_and_distribution",
+      "test_header_counts_and_routes",
+      "test_record_hashes"
+    ],
+    "tests_log_sha256": "c408b4d371e1f30eec233417b9ab608c4413b83219ed416034fd0984c73ef000",
+    "working_directory": "specs/evidence/rust-m5/6-007",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "5c7f2aa2ae8ab9e4d46191e822b57e52455801a3330db13534499bae0ada4e37",
+      "scope": "Проверка репозитория в попытке 1. Приложение не изменено."
+    }
+  },
+  "assignment": "По три операции submit, poll-resume, cancel-error для девяти маршрутов с очередью. Выделены четыре общих поля и 63 поля маршрутов.",
+  "boundary": "К. Каталог M0.34.r05 и контракт r04 фиксируют девять маршрутов. Н. MQ-FAL-RESUME-1 относится только к Fal Images. Для шести исторических маршрутов исходный адаптер больше не поставляется. У Google Video иной протокол. Для перечня повторный запуск Original не нужен. Результат отмены на стороне провайдера не установлен.",
+  "field_count": 324,
+  "current_receipts": [
+    {
+      "historical": "media:assemblyai-transcription",
+      "current": "assemblyai-transcription",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-epic-mandatory/queue-loopback8.json",
+        "sha256": "c2c1a6b212f80d54f32306d7a581724305c9b73ff413970ec8b05c0822ea53fc",
+        "pointer": "/results/0"
+      }
+    },
+    {
+      "historical": "media:google-video",
+      "current": "google-interactions-video",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-epic-mandatory/queue-loopback8.json",
+        "sha256": "c2c1a6b212f80d54f32306d7a581724305c9b73ff413970ec8b05c0822ea53fc",
+        "pointer": "/results/2"
+      }
+    },
+    {
+      "historical": "media:xai-video",
+      "current": "xai-video",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-epic-mandatory/queue-loopback8.json",
+        "sha256": "c2c1a6b212f80d54f32306d7a581724305c9b73ff413970ec8b05c0822ea53fc",
+        "pointer": "/results/1"
+      }
+    }
+  ],
+  "media_partition": {
+    "manifests": [
+      {
+        "path": "specs/evidence/rust-m5/6-005/manifest.json.gz",
+        "sha256": "b989c0175c8b69d0d50fc9a973cd86ef24b926ad20c65605954c8cb7fb1aeea1"
+      },
+      {
+        "path": "specs/evidence/rust-m5/6-006/manifest.json.gz",
+        "sha256": "6557468aa431893d35ab22c7fdecce7b5eabb4104363761cd5ef07b1a41bcc15"
+      },
+      {
+        "path": "specs/evidence/rust-m5/6-007/manifest.json.gz",
+        "sha256": "180b75d0c83969ed7d40655bfde3e97be25f4947a1be123d64f68fd4133ef409"
+      }
+    ],
+    "route_count": 23,
+    "kinds": {
+      "inline": 6,
+      "stream": 8,
+      "queued": 9
+    },
+    "unique_operations": 71,
+    "unique_contract_fields": 161,
+    "runtime_qualified": false
+  }
+}
