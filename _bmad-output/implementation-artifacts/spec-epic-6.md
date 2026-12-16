@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-rpc-cancellation-implementation-v1.0.md]
+context: [specs/rust-m5-rpc-errors-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -219,6 +219,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 В [задании исполнителю](../../specs/rust-m5-rpc-cancellation-implementation-v1.0.md) и [публичной проверке](../../specs/rust-m5-rpc-cancellation-tester-v1.0.md) для RC01–RC05 используется отмена через instance.dispose на явном экземпляре [M1c](../../specs/rust-m1c-public-contract.md). Проверить отдельные признаки отмены у вызывающего и самого обработчика, а также следующий успешный вызов. Для Promise взять неизменённый модуль из [M0.40.r04](../../specs/rust-m0r4-rpc-disconnect-qualification.json). Прежнее наблюдение HTTP не подтверждает результат JSONL.
 
+### 6-032. Типизированные ошибки RPC
+
+В [задании исполнителю](../../specs/rust-m5-rpc-errors-implementation-v1.0.md) и [публичной проверке](../../specs/rust-m5-rpc-errors-tester-v1.0.md) закреплены ER01–ER05. Переиспользовать существующую проверку Promise и дополнить её наблюдением типа ошибки внутри Effect. Проверить сохранность состояния успешным запросом с тем же дескриптором.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -366,6 +370,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 Ревью RC01–RC05 подтвердило, что проверяются как ответ вызывающему, так и AbortSignal обработчика Promise и прерывание самого обработчика Effect. Учитывается порядок сообщений и отсутствие дублей до EOF. Контрольный экземпляр сохраняет состояние. Замечаний нет.
 
+### 6-032. Тип ошибки и ревизия
+
+Ревью ER01–ER05 подтвердило различение объявленной ошибки метода и результата внешнего вызова. Плагин Effect получает тип ошибки, затем записывает значение с первой ревизией. Плагин Promise проверен прежним тестом M1c. Замечаний нет.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -432,6 +440,8 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 Для 6-030 из продуктового rust/e2e выполнить `PYTHONPATH=tests/plugin-storage-scan python3 -m unittest discover -s tests/plugin-storage-denial -p 'test_*.py' -v`. Внешним аудитом сверить реальные отказы при открытии БД и доступность того же пути вне защиты продукта. Повторить сценарии M2 завершения процесса, 6-013, 6-028, 6-029, неизменённых клиента, плагина и TUI, загрузки плагинов и работы bridge.
 
 Для 6-031 в продуктовом rust/e2e выполнить `python3 -m unittest discover -s tests/rpc-cancellation -p 'test_*.py' -v`. Повторить 6-014 и проверки M1c, включая отмену при reload, таймаут, обработку занятости, закрытие и очистку.
+
+Для 6-032 из продуктового rust/e2e выполнить `PYTHONPATH=tests/rpc-cancellation python3 -m unittest discover -s tests/rpc-error-propagation -p 'test_*.py' -v`. Повторить публичные проверки Promise и контрольные вызовы M1c на неизменённых файлах, 6-014 и 6-031.
 
 ## Контрольные точки
 
@@ -583,3 +593,7 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 ### 6-031. Отмена через instance.dispose RC01–RC05
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-031/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `c397f6f4b15e607417e5e4121725a6ebbe6958a5`. Два отдельных запуска Promise и Effect. Отмена наблюдалась у вызывающей стороны и в обоих обработчиках до истечения пяти секунд. У контрольного экземпляра ревизии до и после равны 1 и 2. Проверены отсутствие дублей до EOF, завершение процессов и удаление профилей. Изменены только проверки. Прошли 28 публичных проверок, 57 тестов Rust, 35 задач bun run check и проверка типов bridge. Десять вспомогательных сценариев помечены ignored. Ревью без замечаний.
+
+### 6-032. Типизированные ошибки RPC ER01–ER05
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-032/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `b96715f7e9f760921d05cf4f4da97482a3b92df9`. Оба фасада получили INVALID_REQUEST от встроенного put. После отклонения пустого ключа успешная запись Effect в том же экземпляре вернула revision 1. Изменены только проверки. Прошли 22 публичные проверки, 57 тестов Rust, 35 задач bun run check и проверка типов bridge. Десять вспомогательных сценариев помечены ignored. Ревью без замечаний.

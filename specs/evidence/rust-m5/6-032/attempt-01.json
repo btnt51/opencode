@@ -1,0 +1,220 @@
+{
+  "story": "6-032",
+  "task": "M5.13.r03",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "M5.13.r03. Проверить round trip типизированной ошибки на принятой границе M1c, её различимость в плагине, публичную очистку ошибок и пригодность экземпляра после отказа.",
+  "result": "ER01–ER05. Promise и Effect поймали INVALID_REQUEST внутри плагина. Следующая корректная запись Effect вернула revision 1. Прошли 22 публичные проверки, 57 Rust, 35 задач и ревью.",
+  "platform": "linux-arm64",
+  "product_revision": "b96715f7e9f760921d05cf4f4da97482a3b92df9",
+  "product_branch": "epic-six",
+  "binary_sha256": "e8cf4a5d62f92a48dc4bf19e82b3be052d37ff3c3e2d8909e34976ebde51a69c",
+  "cli_tree": "d74292052913d17e3960cd22f7ded9be3f1ae60e",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "719bc8df2708d36360dbc0d223e1ebab3a39705f37e39733d15469c7d00c617f",
+      "clippy": "b295cfeaaf8e1f948fdce11e8289d785a1983d9f746c60c322cdc557e46121d1",
+      "build": "058601355273cf5b5e04dac59bf04dc3b51f11799bc251a1c98373d587220dc6",
+      "cargo-tests": "8daf72c14a6f9f2e09cb0e384b3401e57bf4e5c0755a4d1ee3ba63716971bf51"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "8c4627ad3bf7203550cfd17f88b8ce3963284bc7c1ad2f285ab611b9aec4858a"
+  },
+  "public": [
+    {
+      "suite": "errors",
+      "passed": [
+        "test_declared_effect_rpc_error_is_catchable_and_reentry_preserves_revision"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "497a19baecd4704f43d71734542499275f352a3e317e98acf013e0cd6d9fad31"
+    },
+    {
+      "suite": "m1storage",
+      "passed": [
+        "test_state_revisions_values_and_capacity_limits",
+        "test_state_key_capacity_and_utf8_key_boundary",
+        "test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_declared_builtin_method_errors_are_catchable_by_public_type"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "43fd654c458f7aa128009fa525ba2329b79952134b9d6e6296a1a2ada737a784"
+    },
+    {
+      "suite": "correlation",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "240441c3e9daf4a8f25bcffa19c868583831ac68c1867657382ba98743eec809"
+    },
+    {
+      "suite": "cancel",
+      "passed": [
+        "test_dispose_cancels_pending_rpc_without_breaking_control_instance"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "05e5e2696c99dceb1684a97f9de145b8378a86fe50f508b0e07811854c3b72ab"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1ca642225f5a355e7674e669192bcfb8fd70eda720bd2c14420db150d76fb2b7"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, файлы плагинов, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Контракт M1c, текущие открытые типы SDK и Effect. Наблюдавшиеся ранее HTTP-ошибки в M0.40.r03 ограничены собственной версией. Передача ошибки JSONL проверена непосредственно обоими фасадами SDK.",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/rust-m1c-public-contract.md": "355844f8d49fb9b0a3dfcfa0ac27936b25167e0622b69ddb1115f00442c2489e",
+      "specs/rust-m1c-admission.md": "caf4652378693d274957d4bde1f7a21d45a28e5a1821e4ef5af9fbcb2b3b57ad",
+      "specs/evidence/rust-m5/6-014/attempt-01.json": "7d6134d4266a6568d6b88d927105a61fdbaab8355f6d28a96cdd92b7cd826dcd",
+      "specs/rust-m0r3-rpc-errors-qualification.json": "93ebfdf05bb644f71721cff4483bbf55276419a7b7ddda04f7c33130c96148a4",
+      "rust/e2e/fixtures/m1c/errors.ts": "093f30a43d641234b0666d053160d27be9708b0e4b69d4d3cec0de990f1e6268",
+      "rust/e2e/fixtures/m1c/promise.ts": "fd63e70801a1f4577cc87c14a2e74182d44e21488d9a27db080a4a3ded3b41ea",
+      "rust/e2e/fixtures/m1c/effect.ts": "a32ebc8bda25a72763191c4e4a777a7ac34a753d76cf3a1d58d6b914c3583110",
+      "packages/plugin/src/promise/rpc.ts": "595a6f10aed304f0474efd62062e34f081f685d5b56ec8dba7266cfd062bfb85",
+      "packages/plugin/src/effect/rpc.ts": "b17e0131fe9aa62c72ee95e6b9ee89860fe624848c1af49e2ced02b89325544b",
+      "packages/plugin/src/promise/adapter.ts": "8f438ec2658da3ab5c9ea295ba2dd318c72909778c8615dd64b893bea4031ee9",
+      "packages/schema/src/rpc.ts": "fffadf4392a8c9076e2422d4215904068b075390dd5f56372ed70dc0e0abb387"
+    },
+    "historical_http": {
+      "task": "M0.40.r03",
+      "story": "1-099",
+      "status": "accepted",
+      "accepted_attempt": 3,
+      "accepted_at": "2026-11-19T12:58:10.240455+00:00",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "dependency": "M0.40.r02",
+      "candidate": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/candidate.json",
+        "sha256": "732046aba509f68fef1c34312b51bb866df42ffb1fe308bc1e3a9a78a20c017d",
+        "bytes": 10186
+      },
+      "verification": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+        "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+        "bytes": 4951
+      },
+      "canonical": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/canonical-check-attempt3.json",
+        "sha256": "442ef6834eacb18dcff79159e18a1cf5859f6fc936f5a8ee43e30b1f7562030a",
+        "bytes": 222
+      },
+      "counts": {
+        "exact_semantic_errors": 6,
+        "schema_payload_errors": 1,
+        "successful_calls_after_errors": 1,
+        "immutable_fixture_pairs": 2
+      },
+      "review": "CLEAR RE01–RE06; all 46 candidate bindings verified. Native process and scope disposal verified.",
+      "parent_accepted": false,
+      "epic_complete": false
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "217e765a525d44844c93149c009583e73a3c6376f68b6f1b80ed8b8b1b1d4f20",
+  "briefs": {
+    "rust-m5-rpc-errors-tester-v1.0.md": "e28a0f353a527397defeb8761fd83c28384e4314b6c2aede021a10582751e419",
+    "rust-m5-rpc-errors-implementation-v1.0.md": "49bdd38c255ebc1b1ec41905b810cd30eeffc9a5a373d43179a290d773796e47"
+  },
+  "requirements": "ER01–ER05",
+  "changes": [
+    "rust/e2e/tests/rpc-error-propagation/effect_error.ts",
+    "rust/e2e/tests/rpc-error-propagation/test_rpc_error_propagation.py"
+  ],
+  "limits": "Тип объявленной ошибки INVALID_REQUEST у обоих видов плагинов, чистый результат последующего вызова. Внешний CALL_FAILED проверяется действующими проверками M1c отдельно. Исторический HTTP и все варианты ошибок не входят в результат.",
+  "observed": {
+    "ER01": "Публичный вызов probe обращается к методу put opencode.bridge.state. Пустой ключ даёт объявленную ошибку, пойманную внутри плагина.",
+    "ER02": {
+      "facade": "promise",
+      "fixture": "rust/e2e/fixtures/m1c/errors.ts",
+      "result": {
+        "errorType": "INVALID_REQUEST"
+      }
+    },
+    "ER03": {
+      "facade": "effect",
+      "responses": [
+        {
+          "id": "bad",
+          "ok": true,
+          "result": {
+            "errorType": "INVALID_REQUEST"
+          }
+        },
+        {
+          "id": "after",
+          "ok": true,
+          "result": {
+            "revision": 1,
+            "value": {
+              "ok": true
+            }
+          }
+        }
+      ]
+    },
+    "ER04": "У обоих фасадов ошибка метода ловится обработчиком и возвращается как успешный результат внешнего вызова. Непойманный CALL_FAILED не принят за подтверждение типа.",
+    "ER05": "Получен ответ на close с null, exit 0. Повторных ответов до EOF нет. Дочерние процессы завершились, профили удалены в пределах 5 с, байты плагина не изменились."
+  },
+  "fixture": {
+    "effect_error.ts": "a4d8ec9d473cc7466ec8b8097aa677d6b81ec9947b10137d6752001c035fc6e1"
+  },
+  "unchanged_code": true,
+  "review_triage": [
+    "ER01–ER05. Независимое ревью обоих заданий и полного diff. Проверяется объявленная ошибка внутри плагина и последующая успешная запись с revision 1. Покрытие Promise сохранено. Замечаний и утечек реализации нет."
+  ]
+}

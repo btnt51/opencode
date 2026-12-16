@@ -27723,7 +27723,42 @@
           "product_revision": "c397f6f4b15e607417e5e4121725a6ebbe6958a5"
         }
       ]
+    },
+    "M5.13.r03": {
+      "budget_id": "M5.13.r03",
+      "aliases": [
+        "6-032"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-032 не найдено."
+        ],
+        "result": "Прежних циклов M5.13.r03 не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-16T23:31:40.183948+00:00",
+          "scope": "M5.13.r03. Проверить round trip типизированной ошибки на принятой границе M1c, её различимость в плагине, публичную очистку ошибок и пригодность экземпляра после отказа.",
+          "ended_at": "2026-12-16T23:39:54.263279+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-032/attempt-01.json",
+              "sha256": "1d16f61f688cc1af980c3c2e471fef20a6f05364155117d3da3ea9438fd78fcc"
+            }
+          ],
+          "outcome": "ER01–ER05. Promise и Effect поймали INVALID_REQUEST внутри плагина. Следующая корректная запись Effect вернула revision 1. Прошли 22 публичные проверки, 57 Rust, 35 задач и ревью.",
+          "product_revision": "b96715f7e9f760921d05cf4f4da97482a3b92df9"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-16T23:31:11.255815+00:00"
+  "updated_at": "2026-12-16T23:39:54.263279+00:00"
 }
