@@ -1,0 +1,76 @@
+{
+  "story": "6-005",
+  "task": "M5.05.r000",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Обеспечить повторяемую генерацию из актуального текста, определить индексы, model_id и применимость из актов, затем проверить весь результат I01–I05 и ревью.",
+  "result": "Закреплены 6 исторических inline-маршрутов, 30 полей сценариев и 12 задач. Применимость установлена для 23 записей. Сверены 278 адресов и хешей, включая значения null. Четыре публичных теста и побайтное воспроизведение прошли. Ревью CLEAR. Исполнение адаптеров не принято.",
+  "manifest": {
+    "path": "specs/evidence/rust-m5/6-005/manifest.json.gz",
+    "sha256": "b989c0175c8b69d0d50fc9a973cd86ef24b926ad20c65605954c8cb7fb1aeea1",
+    "bytes": 6819
+  },
+  "reference": {
+    "path": "specs/evidence/rust-m5/6-005/reference.json",
+    "sha256": "7aeb2b527754f440258d0047c370c5324b870c8886dcb06d810d284c77cf9275",
+    "bytes": 44324
+  },
+  "generator": {
+    "path": "specs/evidence/rust-m5/6-005/generate.py",
+    "sha256": "6dc79cdd9c4d31d8b7cb19c797741b7368a9e5f9be2bfb874e8eaea55dfbd2c7",
+    "bytes": 7102
+  },
+  "briefs": [
+    {
+      "path": "specs/rust-m5-inline-implementation-v1.0.md",
+      "sha256": "db5c66d0f764d4952693424e32c5e2e03624c4098d55dcf0e15985d3d544b008",
+      "bytes": 5358
+    },
+    {
+      "path": "specs/rust-m5-inline-tester-v1.0.md",
+      "sha256": "2b0a903ef834025d8e1d7a0b22be14deb11972fdcfe81ac8a615e1bc8d6f3baa",
+      "bytes": 5174
+    }
+  ],
+  "inventory": {
+    "applicability": 23,
+    "cases": 30,
+    "excluded": 17,
+    "included": 6,
+    "operations": 12,
+    "routes": 6
+  },
+  "baseline": "83815f1fffead1b6b769520007f0bf4cfb3b50c9",
+  "platform": "linux-arm64",
+  "revisions": {
+    "current_characterization": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "historical": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+  },
+  "original_runs": 0,
+  "protocol_execution": false,
+  "rust_qualified": false,
+  "reviewed_diff_sha256": "f6d10430ec6d8b595d5d5d509747863b3cc11bb0b892860a5dcb2672c990f609",
+  "review": "CLEAR",
+  "checks": {
+    "inputs_verified": 3,
+    "reproduced_byte_for_byte": true,
+    "tests": [
+      "test_applicability_and_field_reference_coverage",
+      "test_cases_operations_and_distribution",
+      "test_manifest_header_counts_and_routes",
+      "test_record_hashes"
+    ],
+    "tests_log_sha256": "d4b24493253d2a0eaf69444ff1b7b816c1c1b7c2563c297838758af76f083bf2",
+    "working_directory": "specs/evidence/rust-m5/6-005",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "bun_check": {
+      "successful": 35,
+      "cached": 35,
+      "log_sha256": "78d5b8e7e49e98f6ab275227959499a99ffb2404928adf5e1ac268949cc0dd46",
+      "scope": "Проверка репозитория в попытке 1. Приложение не изменено."
+    }
+  },
+  "assignment": "По две задачи body-result и errors на каждый из шести исторических маршрутов. Действия в /operations связаны с полным запросом и ответом, включая вариант ошибки.",
+  "boundary": "К. Каталог M0.34.r05 и контракт r02 фиксируют эталонные данные. Сведения о применимости приведены из AU03. Н. Пять маршрутов имеют отдельные локальные наблюдения в последующей версии. Исходный адаптер stability-images там не поставляется. Новое исполнение Original для перечисления не нужно. Каждый случай требует собственной проверки Rust.",
+  "field_count": 278
+}
