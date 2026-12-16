@@ -1,0 +1,248 @@
+{
+  "story": "6-008",
+  "task": "M5.08.r01",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Установить, какие записи временного профиля существовали до и после штатного close, фиксируя только безопасные названия внутри собственного TMPDIR. Подтвердить границу P04 без ослабления контроля установленного пакета и процессов.",
+  "result": "Проверены точная версия npm-плагина, ветка ./server установленного пакета, регистрация и очистка профиля. Успешны 44 открытые проверки, 57 тестов Rust при 10 ignored, fmt, check, Clippy, release build, typecheck bridge, 35 задач bun run check. Повторное ревью P01–P05 без замечаний.",
+  "platform": "linux-arm64",
+  "product_revision": "f876c357ec6700dc3dd23231fc68241ed37dbdd7",
+  "product_branch": "epic-six",
+  "binary_sha256": "30e9e2ff1737e51a7b6f91eb97f0121f23dbc3c18a9516f3d3bd2a6213559443",
+  "cli_tree": "6bfa761403cf896822259a5d211dc5adbed15892",
+  "bridge_tree": "d997d2223ee22fbe21f3caf55f24282ddbc8a925",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "b72370be6a423448fe4693e88696de86a459b0aa13f82e81efea0a37f3eebc6f",
+      "clippy": "a7642a0867425c6137f6fda230ee0c5445d5148745ccd7b4f5b0b4f2b4540d91",
+      "build": "06cce7c9562f940ba22ad519500e8b51c5ac32322f9cff1254eefe7de641f38c",
+      "cargo-tests": "7a66bdbfb65826b541212b701c44cda7277073256ff7e00f92fcae4571e67254"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "dc730a99f8a6a7a36df6f40b13f53febbab80e3e27322f7775ea51b13b1cb7f2"
+  },
+  "public": [
+    {
+      "suite": "package",
+      "passed": [
+        "test_agent_accepts_exact_plugin_target_and_closes",
+        "test_bridge_installs_and_activates_exact_registry_package"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "28ad803a70688be8595831b69b0130e515466bc574acd7ca94f19bf851b5c031"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a095172177ff496ab4fe249dd962a68c7504d85366b3a851a1b6ba8ffc9b519a"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e0c4816360d7b856ff76790a5054feba61df1260f0dc94be44406d8534e77c1b"
+    },
+    {
+      "suite": "config",
+      "passed": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "33f0e436a51bd9c568e176893f283d9a9e4e38af85f37c4f5555f52be016d430"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b2077c5364e52f23400606d5a667cf12ed2262fb4629e8628fc1691eef9dc572"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1c18ef7e8d664b9254b0f37522e0a047d6a6a2f9ec9fafc7d04a0144f54bce3f"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "dd0b65d888ec824edb9bde8316c2159645b87b2356189cbbb7ae41315ccb2582"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Оригинальные клиент и плагин использованы в собственных регрессионных сценариях.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "contracts": [
+      "packages/core/src/plugin/module.ts",
+      "packages/plugin/src/host.ts",
+      "packages/util/src/npm.ts",
+      "packages/util/src/npm-config.ts"
+    ],
+    "historical_revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "К. Выбор npm-пакета, установка и разрешение server export закреплены по исходному коду 2.3.2. Н. Переиспользован неизменённый пакет из принятого локального M0.26, наблюдения ранней версии относятся к реестру. Активация, закрытие и очистка проверены на кандидате Rust с сохранённой реализацией SDK. Новый запуск Original не проводился.",
+    "evidence": {
+      "rust-m0r1-plugin-remote-qualification.json": "b2fe26aa7df54f4f63dae61f740bc9afd8361ed21f013724963e8d6e80bbda2f",
+      "rust-m0r2-plugin-success-qualification.json": "68dbb3fe80cea5e3d6fecf9c4c0436492759ebad3cf979ea8d30b0003fc35507",
+      "rust-m0r4-plugin-effects-qualification.json": "03007a4e03d19610f567f5d2d9ac406d96f8bc3735dbe627dd2fdb40a6203051",
+      "rust-m0-55-r01-instance-selection-qualification.json": "4e44fe23a867c80a1c9333428082d9e1090b092e0b0135800be5947a430ac14e"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "c79119b0fd45aa9bf08e2ee432c8c3dc1e34f9c49e4a9946558f9f9fcddde612"
+  },
+  "requirements": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "limits": "Зафиксирована точная версия одного пакета Promise без зависимостей. Нет вывода о перезапуске, работе Git, ошибках установки, удалении и перезагрузке. Плагин не объявляет финализатор. В agent проверены разбор аргумента, готовность и штатное закрытие. Установка проверена через публичный Rust bridge.",
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "0d24e600e1cc0cda72854c2ff55a3e927685f6d2601609fbdbd7c0e03c3b88a9",
+  "briefs": {
+    "rust-m5-package-implementation-v1.1.md": "551838b493884f128b6eb57601e22a4fa8b8e7c2e2702aa8a0c7025c2198a108",
+    "rust-m5-package-tester-v1.1.md": "816172a09bb8d485661db1f09ab5c5f4f189856624266d95e2b3386c7699b87c"
+  },
+  "fixture": {
+    "files": {
+      "manifest.json": "81db49c30d89a7e0ffd539651943de5296be0b61ee15867e7f5bb77b480354b9",
+      "registry-B.json": "25594a685685eebacd3d6f53232c6bd2619c949cfc8d37bf58b0b1c949f34683",
+      "m0r1-remote-plugin-1.0.0.tgz": "a135335d46d50a7756a812fa4608e90df0db1d5e794aa382aab1760cfef8e1d4"
+    },
+    "installed_files": {
+      "package.json": "798be8b4b6623cb5e4542a86118846a164fdf06fa2f16ef5a68efdfd6df63f23",
+      "server.js": "867d75d38eb39fa870486cd45961193dbd652c1d55e9a32a16df10c2cf43fbd5"
+    },
+    "target": "m0r1-remote-plugin@1.0.0",
+    "latest": "1.1.0"
+  },
+  "observed": {
+    "P01": "open запустил Promise. CLI agent принял тот же target, ready и close без prompt.",
+    "P02": "Регистрационные метаданные и архив 1.0.0 были запрошены. Архив 1.1.0 не запрошен. Хеши двух установленных обычных файлов совпали.",
+    "P03": "Файл метки подтверждает fixture.remote.registry, revision 1.0.0 и пустой объект options.",
+    "P04": "Штатный ответ close, код 0 и удаление приватного профиля. Проверка оставшихся процессов после завершения.",
+    "P05": "Установка только с изолированного loopback в чистый временный профиль с отдельным каталогом метки и файлами эталона на чтение."
+  },
+  "profile_observation": {
+    "mode": "promise",
+    "plugins": [],
+    "before": [],
+    "open": [
+      {
+        "pattern": "opencode-rust-bridge-*",
+        "entries": [
+          "cache",
+          "data",
+          "state"
+        ]
+      },
+      {
+        "name": "opencode",
+        "entries": []
+      }
+    ],
+    "after_close": [
+      {
+        "name": "opencode",
+        "entries": []
+      }
+    ],
+    "exit_code": 0,
+    "after": {
+      "returncode": 0,
+      "remaining": [],
+      "removed": true
+    },
+    "log_sha256": "d48a857efce89fa4e4163f793e6cc16cf601cfc93477231be14578cce78b0cf8"
+  },
+  "bridge_regression": {
+    "source": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "base": "9f109a71750104f857857d7d2674ae4ac4ba14a6",
+    "scope": "M1a полностью. Два сценария M1b передачи переменных и три M1c для выбора, повторного входа, завершения и очистки. Исходные файлы проверок одинаковы в двух рабочих деревьях."
+  }
+}
