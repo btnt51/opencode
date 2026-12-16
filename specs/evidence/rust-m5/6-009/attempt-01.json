@@ -1,0 +1,216 @@
+{
+  "story": "6-009",
+  "task": "M5.08.r02",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Локальный источник плагина. Сверить путь, версию и загрузку на неизменённой фикстуре с принятым эталоном M0.53–56 и закреплёнными исходниками, сохранить работу npm и загрузки файла.",
+  "result": "Воспроизведены исходный локальный каталог M0.26 и прямой файл, отдельно проверен выбор экспорта и стандартного server.js по правилам 2.3.2. Прошли 38 проверок публичных интерфейсов, 57 тестов Rust при 10 ignored, форматирование, check, Clippy, release build, typecheck bridge и 35 задач bun run check. Ревью L01–L04 без замечаний.",
+  "platform": "linux-arm64",
+  "product_revision": "f014d1f80b610b633b05b0f69878e49bdf10c43f",
+  "product_branch": "epic-six",
+  "binary_sha256": "f2e0c378454ccc54be57ece985e6fd916e5de6cc241935f5d4388f0b8e238a45",
+  "cli_tree": "dd378fd8034b3fa05bd0b9bf18c2795c00a89393",
+  "bridge_tree": "c79b785a98b180b562fa8ea03dc75e402149630f",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "7099cbfeab6c0b9cb466ed333706b8a694bbe23721747b0d1039c53438271045",
+      "clippy": "743c38b13b40290a9470f6bb212370b8f052ca8c8f9f9197353815f16e2d6a9d",
+      "build": "b245df612cf1883a7c4eb5e75ba217cb15f62c831275f6dd8a7a3e712050de77",
+      "cargo-tests": "a518b0878c625e4ef25a230c6312d40dc2fd2c88ab3f605c6900a120264bb933"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "e9ea7843bb14685934f95860488627aba577e43a5efabd465693afefa26a64ff"
+  },
+  "public": [
+    {
+      "suite": "local",
+      "passed": [
+        "test_agent_exports_directory",
+        "test_agent_fallback_directory",
+        "test_agent_j_direct_file",
+        "test_agent_j_directory",
+        "test_bridge_exports_directory",
+        "test_bridge_fallback_directory",
+        "test_bridge_j_direct_file",
+        "test_bridge_j_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5d219393573789efcc59d27b2d39b298e41e336209de89031573b43d28568908"
+    },
+    {
+      "suite": "package",
+      "passed": [
+        "test_agent_accepts_exact_plugin_target_and_closes",
+        "test_bridge_installs_and_activates_exact_registry_package"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fd025f36dcebb84b8fd68bfca55d8d3ee41e62f0715735a5cb8463cf0b889e7e"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b7e7da33ed16efb246918a21bc860abf5916499690fafea1abe8522f04c076bb"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f6892a590ad5d9c4a0befae2216e3558b76375daf91c297e1680bf44858d5a0d"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "58f63301d70ff8502d6d8110bcac6591b64c47d8478478c9cb1e0f795ba87a1c"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9ef1ddb38f51a5258a7681adc7ec3e1604e84f122328aba66c11366b3f010c73"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4e406d9855c8123eb037a62bb5aa89e83b09f73ead08525fac7c058b4cf6d03b"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Оригинальные клиент и плагин использованы в собственных регрессионных сценариях.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "contracts": [
+      "packages/core/src/plugin/module.ts",
+      "packages/plugin/src/host.ts",
+      "packages/plugin/test/host.test.ts"
+    ],
+    "historical_revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "evidence": {
+      "rust-m0r1-plugin-remote-qualification.json": "b2fe26aa7df54f4f63dae61f740bc9afd8361ed21f013724963e8d6e80bbda2f",
+      "rust-m0r2-plugin-success-qualification.json": "68dbb3fe80cea5e3d6fecf9c4c0436492759ebad3cf979ea8d30b0003fc35507",
+      "rust-m0r4-plugin-effects-qualification.json": "03007a4e03d19610f567f5d2d9ac406d96f8bc3735dbe627dd2fdb40a6203051",
+      "rust-m0-55-r01-instance-selection-qualification.json": "4e44fe23a867c80a1c9333428082d9e1090b092e0b0135800be5947a430ac14e",
+      "evidence/rust-m0r2-plugin-success/host-resolve/candidate-attempt3.json": "9f76ed2f50c6bdfc0e54757b4c6d6164c00f47b9d262cc0e29003df4cc652af1"
+    },
+    "scope": "Н. В M0.26 R01 до запуска метка отсутствовала. После появления метка j.json соответствовала архиву. В M0.53 учтена проверка выбора точки входа без исполнения. К. Два дополнительных каталога проверяют приоритет точек входа из 2.3.2. Новый Original не запускали."
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "d16b5250d31a845e544e2ad2fc9f559632292f5bcbe5d2eeea16fea9f930e4a2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "6b3f2bc6681a2f9fa62bfe187b30e867dbe8eaf289b14e18732f24e2652c726a",
+  "briefs": {
+    "rust-m5-local-tester-v1.2.md": "75c59f01d8f56d478d155656af97b794a619a4a3eed3cb23914e2cbd01f64c15",
+    "rust-m5-local-implementation-v1.2.md": "4350a534a79d71f2eff2f1048d38ffbdc1e04732225c460e5bebae97142df717"
+  },
+  "fixture": {
+    "files": {
+      "manifest.json": "81db49c30d89a7e0ffd539651943de5296be0b61ee15867e7f5bb77b480354b9",
+      "opaque-inputs.tar": "e79ff14a079391146b5e2725876238edb872f2b9867353d468d0d41bd7dfa503"
+    },
+    "target": "/sandbox/fixtures/j",
+    "entries": {
+      "exports/index.js": "867d75d38eb39fa870486cd45961193dbd652c1d55e9a32a16df10c2cf43fbd5",
+      "exports/package.json": "e8855a9ab20db34f77fdbfe32c3d6f369da75085a8ca1127d65cca32f6bac43f",
+      "exports/selected.js": "67d5956a2bcf29a081e2f75e1c9f4565f71db33f93396d5d885ad3607b03f18e",
+      "exports/server.js": "867d75d38eb39fa870486cd45961193dbd652c1d55e9a32a16df10c2cf43fbd5",
+      "fallback/index.js": "867d75d38eb39fa870486cd45961193dbd652c1d55e9a32a16df10c2cf43fbd5",
+      "fallback/package.json": "19263151a9b457bbce789fe1d6234d1536ab7d44db13df72a44e0136b12bcb72",
+      "fallback/server.js": "67d5956a2bcf29a081e2f75e1c9f4565f71db33f93396d5d885ad3607b03f18e",
+      "j/package.json": "7174768a48e264f36b4843ebf4821d69394b5ca3fe3fe2438d1d3ebaa762425f",
+      "j/server.js": "67d5956a2bcf29a081e2f75e1c9f4565f71db33f93396d5d885ad3607b03f18e"
+    },
+    "version": "1.0.0",
+    "revision": "a",
+    "marker": "503bdf6c80d106228fed445b96ca5f996d2386628f0705d852781e02b2d3b24c"
+  },
+  "bridge_regression": {
+    "source": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "base": "f876c357ec6700dc3dd23231fc68241ed37dbdd7",
+    "scope": "M1a полностью. Два сценария M1b передачи переменных и три M1c для выбора, повторного входа, завершения и очистки. Исходные файлы проверок одинаковы в двух рабочих деревьях."
+  },
+  "requirements": [
+    "L01",
+    "L02",
+    "L03",
+    "L04"
+  ],
+  "limits": "Исполнен локальный Promise-плагин. Сохранены неизменённые JS-модули. Только j повторяет исходный пакет и путь. В дополнительных вариантах изменена структура каталогов и manifest для различения альтернатив. Отдельная CLI-проверка без сессии проверяет приём аргумента, готовность и штатный выход. Перезагрузка, зависимости, отказы и Git остаются отдельными задачами.",
+  "observed": {
+    "L01": "Абсолютный /sandbox/fixtures/j и его файлы совпали с контрольными суммами. Получена метка fixture.javascript с revision a и пустым options.",
+    "L02": "Каталог, прямой файл, экспорт ./server при конкурирующих модулях и server.js без exports дали одинаковую регистрацию. Метки конкурирующего плагина нет. Проверки npm повторены.",
+    "L03": "Открытие и закрытие bridge в отдельных процессах, успешные ответы и exit 0. Приватные профили удалены, дочерних процессов нет.",
+    "L04": "Во всех четырёх случаях agent принял вход, сообщил о готовности и закрылся."
+  }
+}
