@@ -9,11 +9,13 @@ import { generation } from "./generation"
 import { Console } from "node:console"
 import { isIPv4 } from "node:net"
 import type { ShellNetwork } from "./shell-network"
+import { validPluginTarget } from "./plugin-target"
 
 // Capture the protocol writer before routing plugin and application logging.
 const output = process.stdout.write.bind(process.stdout)
 Object.assign(console, new Console(process.stderr, process.stderr))
 const formatterEnvironment = Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
+const packageRegistry = process.env.npm_config_registry ?? process.env.NPM_CONFIG_REGISTRY
 const temporary = await mkdtemp(join(tmpdir(), "opencode-rust-bridge-"))
 // Configuration and credentials from the invoking shell are not bridge inputs.
 const inherited = new Set([
@@ -119,9 +121,20 @@ async function construct(
   const abort = new AbortController()
   constructions.add(abort)
   let dispose: (() => Promise<void>) | undefined
-  const work = createSDK(mode, directory, plugins, temporary, instance, reverse, abort.signal, (close) => {
-    dispose = close
-  }, formatter === undefined ? undefined : { config: formatter, environment: formatterEnvironment })
+  const work = createSDK(
+    mode,
+    directory,
+    plugins,
+    temporary,
+    instance,
+    reverse,
+    abort.signal,
+    (close) => {
+      dispose = close
+    },
+    formatter === undefined ? undefined : { config: formatter, environment: formatterEnvironment },
+    packageRegistry,
+  )
   try {
     return await bounded(work, 60000)
   } catch (error) {
@@ -195,7 +208,7 @@ function validOpen(request: Envelope) {
     typeof request.directory !== "string" ||
     !isAbsolute(request.directory) ||
     !Array.isArray(request.plugins) ||
-    !request.plugins.every((path) => typeof path === "string" && isAbsolute(path)) ||
+    !request.plugins.every(validPluginTarget) ||
     (request.formatter !== undefined && (request.op !== "instance.open" || request.mode !== "effect" || request.plugins.length !== 0))
   )
     return false

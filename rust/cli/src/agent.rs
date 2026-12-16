@@ -90,7 +90,13 @@ fn validate_selection(value: &Value) -> Result<Value> {
         || paths.iter().any(|value| {
             value
                 .as_str()
-                .is_none_or(|path| !Path::new(path).is_absolute() || !Path::new(path).is_file())
+                .is_none_or(|target| {
+                    if Path::new(target).is_absolute() {
+                        return !Path::new(target).is_file();
+                    }
+                    !regex::Regex::new(r"^(?:@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*@(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$")
+                        .is_ok_and(|pattern| pattern.is_match(target))
+                })
         })
     {
         return Err("INVALID_REQUEST");

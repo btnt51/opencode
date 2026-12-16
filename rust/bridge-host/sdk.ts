@@ -62,6 +62,7 @@ export async function createSDK(
   signal: AbortSignal,
   own: (close: () => Promise<void>) => void,
   formatter?: { config: unknown; environment: Record<string, string> },
+  packageRegistry?: string,
 ): Promise<Active> {
   if (formatter) {
     const { createFormatter } = await import("./formatter")
@@ -75,7 +76,7 @@ export async function createSDK(
   }
   const location = { directory } as Location.Ref
   const { effectEcho, promiseEcho } = await import("./echo")
-  const { pathToFileURL } = await import("node:url")
+  const { loadPlugin } = await import("./plugin-target")
   const plugins: unknown[] = mode === "legacy" ? [] : [mode === "promise" ? promiseEcho : effectEcho]
   const invocations = new Map<string, AbortSignal>()
   const operations = new Set<Promise<unknown>>()
@@ -89,7 +90,7 @@ export async function createSDK(
   }
   for (const path of paths) {
     signal.throwIfAborted()
-    plugins.push((await import(pathToFileURL(path).href)).default)
+    plugins.push(await loadPlugin(path, signal, temporary, packageRegistry))
   }
   signal.throwIfAborted()
   if (instance && plugins.some((plugin, index) => (plugin as { id: string }).id === reserved ||
