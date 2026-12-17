@@ -1,0 +1,382 @@
+{
+  "story": "6-039",
+  "task": "M5.18.r04",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Исправить импорт в модуле публичных тестов и выполнить W01–W05 по v1.1 без изменения исходных данных. Проверить процессы и Git, затем регрессии и ревью.",
+  "result": "W01–W05 M5.18.r04. Удалён только выбранный чистый checkout. Проверены три отказа без изменения каталога, контрольный процесс, профиль моста, регистрации Git и снимки данных. Стандартные проверки и ревью прошли.",
+  "platform": "linux-arm64",
+  "product_revision": "acdcac97bef484f42f7eb985308a7eef5364bdd9",
+  "product_branch": "epic-six",
+  "binary_sha256": "55938a10b7c915dbce13f2b41c879d137146f711e2d26c53233d3f9ab8fb6f0a",
+  "cli_tree": "9a439b3109ca322af2335bacffd4680be5d0094c",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "4d26a2558d0bcc3fa718b75096e1e915e8b4ad185abdba4ecb00e063054d9b76",
+      "clippy": "1863465183b0e0b049211402322ff7696c34664de5a2401b32b2df62fe740db2",
+      "build": "ba93629f98a4eb691c7c0d27565c3452a30f40dad907a72daf0d31398a039b5c",
+      "cargo-tests": "5d4ad6fdb3936dfe01006539903b28799513badcf3e23dfab90503238810bebf"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "3b325211f78f91f0b022b9130a3a060b3b5540dffd3999f9ff09561375ae0f9b"
+  },
+  "public": [
+    {
+      "suite": "git-cleanup",
+      "passed": [
+        "test_selected_worktree_can_be_deleted_without_touching_other_trees"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "dfc37aee1815338f57e59232a016b31df92cff25baeadb645f3a07afeda529e4"
+    },
+    {
+      "suite": "git-cleanup-trace",
+      "passed": [
+        "test_selected_worktree_can_be_deleted_without_touching_other_trees"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "142f4b8b281678affc7e71607728fb743b848576503a8393f11f1b2de9dc1c6f"
+    },
+    {
+      "suite": "worktree",
+      "passed": [
+        "test_create_explicit_and_default_head_worktrees_over_http",
+        "test_session_created_by_previous_binary_survives_reopen"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f67748867b8a354fc22d64ca2f3357baf997f47d3264c2bbcf4d6547d216df98"
+    },
+    {
+      "suite": "git-diff",
+      "passed": [
+        "test_public_git_diff_matrix_and_read_only_state"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "481b891c2173a5e17a7832d7fe6bed8f3985bdb1ee840bfb7824013871226ad4"
+    },
+    {
+      "suite": "placement",
+      "passed": [
+        "test_manifest_git_remote_worktree_subpath_and_nested_marker_identity",
+        "test_move_expands_home_and_resolves_relative_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8049bfb89c07a70d853bb52a708871f14bc0b1b844928a49217f8a47834d3605"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "365276dfbfbc7514cf933a0f5b82f1e25e60deec9ab298622b7ac26d9912ca9e"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4fb28a59922633a9feb0a7c4eeff60dffba29c1addd3553862fee187f2d5413d"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "78d205da77a7f29cbab8b5301e1161ec93655be34769d5ad6ed63ecb7030c5ae"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, WebSocket, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-039. В одном одноразовом проекте удалено только чистое дерево через DELETE force=false. Членство в списке Git и каталоге OpenCode различается. KEEP создан через локальный Git и не добавлен в инвентарь API. До внешней уборки после SIGINT у Original нет дочерних процессов, но в TMPDIR ещё есть файлы Bun и каталог opencode.",
+    "original_profiles": 1,
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "git": "git version 2.47.3",
+    "inputs": {
+      "specs/evidence/rust-m5/6-039/reference.json": "f7083fc3810bf52e9c6a720e709b786ada7732eddb373ada49ef50736307fe54",
+      "specs/evidence/rust-m5/6-039/observe-cleanup.py": "433bb6fa31d83b28869ccda81c9fae94576b9cd10fa5e9d23b4babb65804d1d9",
+      "specs/evidence/rust-m5/6-039/reference-scope.md": "7b4a25a195c608b6d895082f3349cbbea31b4f9e419c093f3e4e67fd48ae68e4",
+      "specs/evidence/rust-m5/6-018/attempt-05.json": "3f86cb269ffcdcfe63853b8eac04d9a36e442d346c25cda89210c1469f6a1f38",
+      "specs/evidence/rust-m5/6-038/attempt-03.json": "32964ac2ae8cc33d5528df349a1fa7b34f1ebbff921ca183d573302bd87ffee3",
+      "specs/evidence/rust-m5/6-035/public.json": "1de3a435bb05de28572dbb08badfa9b972e84e812ddac04c076f47277da2adfd"
+    },
+    "pinned_files": {
+      "packages/client/src/promise/generated/types.ts": "ae9d9947527fb39c1dc78b83201e70d28e1400f2eed76a98d3c309853786f0b9",
+      "packages/schema/src/worktree.ts": "43e30e5ec23b6749ef802ee7cb48c752b2bfd3e38b817e74b3962dad180bb323",
+      "packages/protocol/src/groups/worktree.ts": "2a7e51e7fcf2649b517c01171d46d068bdd930142298977b153836ea0394751b",
+      "packages/server/src/handlers/worktree.ts": "8ad35410623f4d79f18e72ef8abe97fba82fb05588c098d4734aad93bd127eec",
+      "packages/core/src/worktree.ts": "502a5ddb77ed6cbff4da98367a7cccd5a8705e47ae828dd6e070ced7ce77a255",
+      "packages/core/src/worktree/git.ts": "2637708270ed1ff589f254b0b76c0249f4216fb959fe593e3c663a0fe417d1b3",
+      "packages/core/src/git.ts": "cae4539d1ffe0ab56c612ab0658e0da15754c1fd489b4b7436e54f4f2074e4f2",
+      "packages/core/test/worktree.test.ts": "ea831bbf3324cf7e091dfde3fec506871d4fa7ca4ca97da8917f082da0bc6da6",
+      "packages/server/test/worktree.test.ts": "25535236f4ba2438d39fdbb61e913dba9070e93abf10f49cc527692da864cdf1"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "f10e49673e7c02286b86635718f0293c4bacb677ff00bf2340ff0231f4b1276a",
+  "briefs": {
+    "rust-m5-worktree-cleanup-implementation-v1.1.md": "28c728729af2a8e5f3e9b4f020b507f88cdd68a61b54cb656aea66213715f70f",
+    "rust-m5-worktree-cleanup-tester-v1.1.md": "5e4d987b7e08fede874016ddceb7e57cc78ab07e2ced6e078b07b0c039c328e9"
+  },
+  "changes": [
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_worktree.rs",
+    "rust/e2e/tests/worktree-cleanup/test_worktree_cleanup.py"
+  ],
+  "requirements": "W01–W05 M5.18.r04",
+  "public_passed": 17,
+  "public_repeated": 1,
+  "qualification": {
+    "input": "SOURCE и соседний KEEP под контролем теста, контрольный файл в родителе, сервер с одним собственным целевым деревом OWNED. Независимый процесс ожидания должен оставаться жив. В эталонном запуске sample.txt содержит tracked, в контрольном Rust — A. Владение не определяется содержимым файла.",
+    "positive": "Выбранный checkout удалён с force=false. 204 без тела, запись исчезла и из Git, и из списка API. SOURCE и KEEP сохранили свои HEAD, ссылки, индексы, статусы и содержимое. После удаления сервер ответил на GET.",
+    "controls": "Согласно закреплённому контракту проверены 400 для SOURCE и отсутствующего в каталоге API дерева KEEP и 400 без обязательного force у OWNED. Отказы не должны удалять дерево. В эталонном запуске выполнено только положительное удаление.",
+    "shutdown": "После ответа на close проверены выход 0 и исчезновение созданных профилей моста в общем сроке 10 с. После завершения тестов не осталось процессов в отдельных пространствах PID."
+  },
+  "limits": "Удаление проверено для одноразового чистого checkout встроенной стратегии Git. Принудительное удаление грязного дерева, пользовательские стратегии, коллизии создания и автоматическое удаление при завершении сервера не квалифицированы.",
+  "trace": {
+    "tasks": 150,
+    "sha256_by_pid": {
+      "process.100": "664a19d81d37b12dd098fbffe57cc82fdaddadf640770a426f9f4d4e28ceac7f",
+      "process.101": "ad1f178411f2d9dfb14182a95dcfd6ce2d33b726f8aa43c9cd9c96ec809cbf78",
+      "process.102": "cf5d712246c33a94507b5af69a6ee36fad6687b47d240784a01020ca1d1fb6b8",
+      "process.103": "7b2ff4c4b2f84b955f315a5848e76183f23b7a96ed79c2695cb42e6df1e1c7bd",
+      "process.104": "3986b3f03232c90c615a96f559ae441fed2fdf4fa7f39ee8aa3f2e22bda5d282",
+      "process.105": "bb160ebdff86ab93e937e986d1fb121ca1a5003a2a65b387a5a32283280c91e9",
+      "process.106": "13af1a7db69341aa37629cee91de2e26f7cb97a165e3b5a35745ef5594dc6c99",
+      "process.107": "1a13b643d31c6e3534aa477b6d6c8d45aa63b17d9996237eccb74458a8dcd015",
+      "process.108": "d455cb89b89c6af5d9fac6f48a7e07e5193427fefeb7fc2582560af32db98cfd",
+      "process.109": "f81b941d0e968ac3680088db46aec1c9e2d248b26978626c2dabd4242f71ec35",
+      "process.110": "6cdb363e93a58c260dda0f46ce009b658f4bdcbf5391d25f90f22ec1ea4ddc7c",
+      "process.111": "e186fc8453b2b042a73167efc0efce3a93fcfdc38263f886d2c399a2d84e1ce5",
+      "process.112": "e6417d58c0515345e9ce2310e4851b19a24210fa2cd1530f96e187c119d162fa",
+      "process.113": "f11cb6fd119ac22006d5bf4e2db6a04a3a2b13d08474fa1eb464f69407c9a894",
+      "process.114": "47dd8c911c99caedee34183157ebcc0ee99156310bd715c8c9a0bc6a3bfd2535",
+      "process.115": "9b7aa3daa9593c05bc015c21aebba4ca92f49247a966b498c8e1ba46754d2ce5",
+      "process.116": "83c17e12d7377c9fe29e10c3a8afc2f08e900020f8a5d276092604d6e948be4e",
+      "process.117": "8d3b6868124bf923ed393aa82124255c42fd3956c95cd24998cffc087727c513",
+      "process.118": "96ace0b55eda94bba786a0ea2c1a2fc25cc0912a4a9cfb62aa146c477b314c02",
+      "process.119": "01d5d4a973b04f464d94732cf7d9b3bf1c2fbad184e9afd05e6bf04b5a9e186b",
+      "process.120": "0bad64407f18f95eb6a01922b3a3d5fa177b801a43cc144cb62afb063e44076f",
+      "process.121": "102b8e5245fd8cb29d323a39f4ea7e8c5c11c3289c4c93432d97bb3095304599",
+      "process.122": "d348f5e91a3bb63c4f09e7cda97025ddecdd45cc4d0552cc32947c798a038262",
+      "process.123": "8a2f7d5130c4ddabbb1d86ca646ef420bc6edd7aab1732739602fec70e72d91e",
+      "process.124": "ca7072a4aaf085650c873ea0f3f879214c3a9a2d458d2de872a0e2830cec7bd8",
+      "process.125": "21b616147a670917cbe035f414c02b0d00a70c2167f049f9889a641cc8b5defa",
+      "process.126": "4c06bf0f054768c60bc2c3dc1e85b0e5836906e208c2365bb0e656e4c4f78244",
+      "process.127": "99e31b0a38eb09dd20146386609fa0f6a4bcb18693c1c93722d560a958880331",
+      "process.128": "eeddb6553ec3a0a9892140e8d9604f8cb67b276d6acf7cdfe7360c31c894b7bb",
+      "process.129": "72c46470fb1424c068ff9a11746caac07f8e6794dce37abc37f1a4c0f3b53049",
+      "process.130": "b5fd540cc4f2ad37c4ef860b6ea67cf284b66aa43f621cabbdab54afc5452035",
+      "process.131": "65a97ebfc88f5dc4af74b569b072718f5611f4e26f8aa3b98ddcc3b8c48970ca",
+      "process.132": "192079e79f2a1d18919cf82183f489ed739421aa5017bdb2d130a53e22f64a69",
+      "process.133": "ee50c534847a660fecc4d4bd3219f67fbba92fe36789588c3afe24b75c282502",
+      "process.134": "d44fffda074afe9315c5e85326addaff78c1433419f38078f97ae67dd5db4da2",
+      "process.135": "0c34c05d8e5fb41edbc09c0a46ad5e549e758fc2f968993130054ddb6989b1c2",
+      "process.136": "53fbb00cef6a89e62e5dde16d6600ea5a23f116d27e9a609d3fa5831d1f62c9b",
+      "process.137": "e056af2e3ba9a0798d9dc68d48a10b7d7ced7e1323dbba28c8f9ccafdd35db0b",
+      "process.138": "85e269abe69167c40b830c7c21bf62c781fc6d24e660714fc255f8bf5e284ad5",
+      "process.139": "f6b6191d1799db0fe61086387092c2755233db0098db1c2badae830d295adc7c",
+      "process.140": "7d1b02cfc774d72e0a2ccdd736e5a837f0b1891600442f9584fe79996d20349f",
+      "process.141": "26862a24296afc1763dcb3fd7e41276fdb4a7f3a5b9715427c4ae2df9e699ac9",
+      "process.142": "c8f80f090912cbbab947e2d5aea1f3a74384ee40208e63604a268c0e3e13089f",
+      "process.143": "c04cf960a06563a41e63e694a2426dbf7374777efa856218acfd5ce799e544ef",
+      "process.144": "03997ec2de66eaaf358341d9edb68cc142eede986cc1b4f666ab6188362b5eb3",
+      "process.145": "d7350b432487fbe1f7d7c940357d4cc0f87e4e1dab3e96708d33125ffaa84e97",
+      "process.146": "3076d8592a09310515bcf91556a60bc3e9d0a612390aecd903e0d939da93f680",
+      "process.147": "1ca97b4bef5addade92adb4a382dbedbe7ca849466773ce19dac8fd78c05eb7f",
+      "process.148": "013502663646dd15ca764c20f97861021dd9a55b7002702e830c48cbd58e2656",
+      "process.149": "d7660c92a075a0337772ac76f500b4b353d78da338c73e847fbe2c223cb4dec4",
+      "process.150": "1e3cf9917d8738167aef6dbee2dd701a805b9e1743a42bc89da1ea8efb0947f3",
+      "process.151": "48b9394ecfeb13f33dbf3ed6f9413d00ed27c9e3e355c4057ee0acb3bf504ef2",
+      "process.152": "3341248dcdf7ee7943644550b0aaf7068013d0ee4eca7ac803c98bfdd794ebe8",
+      "process.153": "e138b4f83fd920c0995eefa9f5c23d08a7f01590a91ed91a6a183280aefc5d55",
+      "process.154": "c1bc75c68c0dfe70e7ec4ec34b98294e7358ca07dd7676455c07579178c27258",
+      "process.155": "d45c7e381f24b7be16c7e82ba6f3037a5617839b1ee2c8780d3f48ea121985d2",
+      "process.156": "187ec162f5a439e0db8704e724fdab9b5e1fcb95564e22567412f09662332198",
+      "process.157": "a0e015cbc033ab79bdd0d07dad253ea38fead1a37261c894e83332ea118f8754",
+      "process.158": "dca2d55050550d52cc21f6ac1bdce375534390bb5832b78b4c6e681811277a04",
+      "process.159": "b040267f410c65518b35ae7ada57d8b221870b999e7c32e15a251a0a9f99da83",
+      "process.160": "18c5e0a02bd93e503717fe3e1c004eaed128a32d7aedf8d03d4d8c26008b8403",
+      "process.161": "6bc771fb0035a4ca9b5ce2bf5607c9a91765e72d6ca7417963bbdbbe3cc529c7",
+      "process.162": "26fb97f7f1fe9df85c424ea2c901a85aa2212c4a136ec4cb51f16263910264d1",
+      "process.163": "dae795e84132ccc6607a4779eb79cf17b8cc5deaf3415ad3aff5b76c6d712232",
+      "process.164": "76afc0fcd5179389fe3c6f69ee3a7f78e51e5b2f6c41559cdbe4decd3fd29357",
+      "process.165": "40f4f59ac959bbed2cac7214685cbf86aa8c1fe967a6b9432c50b538307b9035",
+      "process.166": "10e4a3c6ff5aa2a0b858c39ac13c98161bc98148784d847aaf26c6fd8e0347ac",
+      "process.167": "a96f8ceb8c4883679e79a5c89c2c43dc77e1a52bfde6fc74211b90b93c7cbeae",
+      "process.168": "836ddffd58ed4d304efd04b51dcb5c9c312cdf02c2ccf4490728c929c8cbac0e",
+      "process.19": "f5692457de919feda574ebf4c8f20a982c42e9409054cf9cdcfa4469d394988d",
+      "process.20": "fc94a31548cb456d416e879bfe9fe8ec054f56dc486a81395486c679b62ceb32",
+      "process.21": "5017242a206d5dfc77ebf2726ec7fe2150071744b6282a91ea11f55dc13894cd",
+      "process.22": "5cf5db810de38f6749aa01485ac31e3c028b66c08600bfbba7dabe25d8e479e7",
+      "process.23": "03c8001d6a1d62a3ab6a793bf0303e2d2673e40ab18332b4a47da33ccd7eb860",
+      "process.24": "4df5f825f3c8f1f9cade8ec855bb354333a3c00ce1727f9b863ba7d5f1f389a8",
+      "process.25": "36c18c32f6b5c7ecad9e9ea59df149fdae9c64cc63a66bfe59dd94a3e3a32802",
+      "process.26": "885fb973ae037fff70e15e4cc92caeae5919cde07160122bbd6e0b28b1989c82",
+      "process.27": "3c88596909cbf1c22c03f97fa0a244299ae3222da40110847d83477711b3c6b7",
+      "process.28": "05e011d0baa1061131b761d6e052a68abb7e3732bd223636e8564ed260c10296",
+      "process.29": "834eec331f6e42fcc1afb3069c87bc1705008ad6fefd823eee2cf555535d0bcf",
+      "process.30": "9a9c81f72eb6a411930cb037596e5031905afb22cca9c73f3b2c6506c43afcd5",
+      "process.31": "f95de0b5f04be11916fdf175113e039137cea20320311ec7ae6900c051e17bf8",
+      "process.32": "fa7168392685c166441ef61fb012ba3acac4bc48d5a577840b7a7ae54aae5a61",
+      "process.33": "b40365deb9b4d99d380dcb615b91d5cffacd1c7b9be62a75a3b5b46013e63916",
+      "process.34": "29eea0d42597f665bc3018b02b8b66a3735169ceefcf15129c34ccae6d8cdb7d",
+      "process.35": "f06ef77782739cfd0723239665b244e0c736cc9139e0941f81313dfb4ab4d8af",
+      "process.36": "6ffb363fdcdd50b83f04396a3d8a4c6e6e6f428532b3cc757054001a7a82a2cb",
+      "process.37": "4f27ecbbb0546a7051a4b48c0304d941c226ae8101517a5b8bda3ee28f7d2e21",
+      "process.38": "a98514e0e4eaf45818816a9f4257d9fc4f0cb681708e14546ea12d75f239491c",
+      "process.39": "29d1a80064b5350715c45f3259623eb3c433efb483a94a62b4438fa710d2db9b",
+      "process.40": "635f893fee663c3238eebe306991160bfea9d4348428672cbda3b822e7f82def",
+      "process.41": "1bc2be3492f743ce08e4daa867cf3783c2f57fd961c9fde2cc9d0307ef2a0d00",
+      "process.42": "344aa4e08b061ee70370246c570a1c4afaf874cf64abe51008ada7799a40b9b4",
+      "process.43": "337cdeea14cf3a446b0127c8b3ad413b122e6733ae82940a62e9607b6c8d5be6",
+      "process.44": "84ea2bc021e3f96e6bae95caff9a71aaca5b704f3db728911f75f79232a9b103",
+      "process.45": "612165117deeab36d9f46188eef7d1eaf875d901abb09511f9b9bf28c266adcf",
+      "process.46": "6f42052fd615e663bd479b6605799ee942792c4add04ea75dfe94f06a92b3e39",
+      "process.47": "8c6afe55325ed7c1a623d7d2494a28a279328313c7ce6c804f51860a25225948",
+      "process.48": "362b24ad75a019d702f9fe3f37740d8e54ac7e4a0c7f8046eeb02b09a30a7681",
+      "process.49": "a5c2a1034c64decb213b5e61b90f54b0a8164cbd1f9b5115b314f6ad4b95a862",
+      "process.50": "94796de5641476240e91bd60be3c6b084b50112afe5c5e364c70e9e22dcc4986",
+      "process.51": "774f5cc22beccd9667070792fcf2552b92aa9f3830244a8d0dd6e3c50d0a371d",
+      "process.52": "2076883004369e8e83406c60446817315eee9d97aaf019a16cefdee150cac927",
+      "process.53": "c6c4213e5051e7523e040b1030b671a2b91c910007939c62837563d5ff9e6b2e",
+      "process.54": "7a01f92b91141871bc40516b53dc5e5795ae0ea5f00e86f2ee5123e524f7f01a",
+      "process.55": "ed56b776192278bda24e5193d0b5ecc969f73943a5f7cd7db26f330f77398a40",
+      "process.56": "5531f32dc6a3518a2f65ef782780082bec9581134a13983e8728fddc8e2cdbbf",
+      "process.57": "2b2b08e9d5b2cd54f71fda38702a0e3160f0eaff68b07a39553de1bade014d9b",
+      "process.58": "8dcb962d27e201891535df0978f1f5a846716350942ed018a2d47dddf336e9d3",
+      "process.59": "89daaf41afa0fe8f2fa3f47d4e72e0326f60e1b39b831f585fedf63e1188d65a",
+      "process.60": "c3c185908836fbf59f8c921e9cf0877994cfab17f5941052e33c84b8fcd75bb1",
+      "process.61": "114f32911eb37fbf6996ec05cc8809db37d89a3d5ebeddf5a5d24289bc66d9d9",
+      "process.62": "f6b1f9606b5e23d81411bb459083ef7ff07dbe4262a354b8887ad4af906a479d",
+      "process.63": "5183d94192b312e1982757bccabbdb8d896ae680d70d3606f02ee1f61e70e8f4",
+      "process.64": "db8568a9ecb411d60b3067607077a02fa1d4d19b6a11a880a15c37893c61b345",
+      "process.65": "5cbaa1a1c4e541076ef54ec737de4eefbd2d033992a6b07b8b7c1c4b4bb827c2",
+      "process.66": "590e82200d56af3b82da55add5c4a65183e96d97ac8b265eb32415e6abbbf1ab",
+      "process.67": "ffc78b9a1d498a923d9e8900fff47be0881513894846814653227be45fae36ef",
+      "process.68": "aeaee8cb2c009f7214b19dd6705778e9775fffdea00f9196feb5f19f1688f5c1",
+      "process.69": "fea7d7d80fb06f68e688e254e96d8cbb484dcc257489aca76712e67db3c57a5e",
+      "process.70": "e5897f3927ca5cd30aa58d75de4b01a56a04220d65c140a81a87f3c771cdcfa1",
+      "process.71": "c4c5340a6e36da450b7dddd696c55045bfa5d6ceb2c328d66e61108c6c24ed3d",
+      "process.72": "d1dfb4d2115e6e3b1751148aa542529dca5403d6f85d301346f8c2cd02ba72c8",
+      "process.73": "7c068047e2d59945196125e87a942ce438282e9b887e742f695b6eda4f3208f0",
+      "process.74": "febd0ec74b59d495c1217554e328219972768954b70a1427ae377c21c1ed6694",
+      "process.75": "8e05b63af565158dba9a4a645b5537ea198432fc772373d6a59961fd535c5792",
+      "process.76": "2b2ed8d77c8f0826a40c4585ad5d394f059d76e5d8d95789d7f76943ff3d18b9",
+      "process.77": "390a56cd3e598d2ff119cd83097f9e5dd24dfb1d26c3401c082bb5a182266ac7",
+      "process.78": "8abbb4982ffdbdaeb095c59f65d825229f3e3cfb24affb83b801932502962e13",
+      "process.79": "a426672a3ca9e65ab9f2399713bffd7c42841a46c61274ac6e3e44cac7fbf2b2",
+      "process.80": "fea25c8723b6a327411d96c4f79df46745ff2674af2f87744b60487052c027c8",
+      "process.81": "02d686b3d7304fee07cba0c9756a186bba9759c4a45998f681eaa68af4ee13dc",
+      "process.82": "948258d6ebe04dbbfd6818f879badd0fef804d5c9003f5aba62b88a2a40cfa2e",
+      "process.83": "d7ec8b9494b87de2e88632d6a25d08120d087914e22cc73f7f8f8ffdce1144b4",
+      "process.84": "18c73c7061474c8df1fdb93a8044cdf00a3472435bac4ab95ff820d82acd5514",
+      "process.85": "29b95aa1e619a26e63e408eb3c81ee3f89821ebc995ca7da1feee01c2f2638b5",
+      "process.86": "f418da92a6b72bc72fe9c49015cf471b0db2a2d27d1b43a43ad375c30c740318",
+      "process.87": "d1b67b630b06065576fac4064797f09fc424603da5180ec823245f2729525dd5",
+      "process.88": "e5b804f8b4e6040306bdae9fbd57e7e64c58205a048e2e331324c93fd88a3dc6",
+      "process.89": "4bf356e02a0e9923c82e140746cbab3d1a9bf98277e1e6d0a41b81cd63422f4f",
+      "process.90": "20c3f1049f946fe99fedf94facec13be53cd7b4705d896cb0d0f7eef027fe670",
+      "process.91": "e8d2147859e5fa22ac6a144a9d9c71fd136542343674446d38308a86fbdf5b89",
+      "process.92": "505b5234c9a46c576ef3200a46b2a68d24701070cfcd8238c5409ac53c9808ab",
+      "process.93": "5aad30a43cf39462127ace38c6ec9deb5b99656f0be77b53e6094d36adcae67d",
+      "process.94": "423bf080617f1997d13b23adef5c284014f99ccb9fc7b7dd738991faa46520a8",
+      "process.95": "50e9a653dfc87fb1d12996d3be438d8a07942d946b39b63d95f49c4f5cf49ffb",
+      "process.96": "a3fe11749f26f9aeae801b48a262f0171f9f2f4ca2cf961a101645741d9e6f8f",
+      "process.97": "951be1c4d80d873f7fe53c917f8b8dae076e58d44e20e7ac2aaf0ca5d58c14f4",
+      "process.98": "269b38740a8c5d5630b13694e1a4ba91eecd60e325bd298b4aa6fa1727e39570",
+      "process.99": "b1ce0b7410e5dfad5941bf91069050fc752e689591cfe0af532063c949f37b38"
+    },
+    "pid_in_test_namespace": {
+      "server": "40",
+      "agent": "42",
+      "bun": "48",
+      "git_remove": "150",
+      "waiter": "30",
+      "harness": "19"
+    },
+    "successful_worktree_removals": 1,
+    "args": [
+      "git",
+      "worktree",
+      "remove",
+      "--",
+      "PARENT/owned"
+    ],
+    "force": false,
+    "global_prune": false,
+    "git_wait_exit": 0,
+    "exit_codes": {
+      "server": 0,
+      "agent": 0,
+      "bun": 0,
+      "harness": 0
+    },
+    "order": [
+      "git exited",
+      "git reaped by server",
+      "bridge profile removed",
+      "server exited",
+      "test sent SIGTERM to control process",
+      "control process reaped by test"
+    ],
+    "signal_after_server_exit_ms": 86.013
+  },
+  "review_triage": "При сверке с неизменённым публичным Promise-клиентом 2.3.2 обнаружено обязательное поле _tag. Для отказа в удалении корня и незарегистрированного каталога API теперь отдаёт WorktreeError с путём, а отсутствие force обрабатывается при разборе тела запроса. При загрузке нового теста устранён пропуск импорта http.server. Тест выполнен в двух независимых профилях. Трассировка подтверждает единственный git worktree remove без принудительного удаления и сохранность контрольного процесса до закрытия сервера. Независимое ревью W01–W05 CLEAR."
+}
