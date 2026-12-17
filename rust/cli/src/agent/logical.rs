@@ -630,6 +630,74 @@ impl Native<'_> {
         }
         self.messages.push(assistant);
         for call in &calls {
+            let gate = super::permission::Gate {
+                config: self.c.clone(),
+                db: self.db.clone(),
+                session: self.session.clone(),
+                source: json!({"type":"tool","messageID":input.assistant_id,"id":call["id"]}),
+                cancel: cancel.clone(),
+            };
+            let attached = self
+                .c
+                .attached_mcp
+                .lock()
+                .unwrap()
+                .get(&self.c.directory)
+                .and_then(|tools| {
+                    tools
+                        .iter()
+                        .find(|tool| tool["function"]["name"] == call["function"]["name"])
+                })
+                .cloned();
+            if let Some(attached) = attached {
+                if call["id"].as_str().is_none_or(str::is_empty) {
+                    return Err("PROVIDER_PROTOCOL");
+                }
+                let name = call["function"]["name"]
+                    .as_str()
+                    .ok_or("PROVIDER_PROTOCOL")?;
+                let args = call["function"]["arguments"]
+                    .as_str()
+                    .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
+                    .unwrap_or(Value::Null);
+                let started = retry::now();
+                if let Err(code) = gate.authorize(name, vec!["*".into()], Value::Null).await {
+                    if ["PERMISSION_DENIED", "PERMISSION_CORRECTED"].contains(&code) {
+                        let message = format!("Permission denied: {name}");
+                        let content = self.model_error("permission.rejected", message.clone());
+                        self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"isError":true,"output":{"type":"error","code":code,"message":message},"time":{"created":started,"completed":retry::now()}}));
+                        self.tool_completions.push(self.messages.len() - 1);
+                        continue;
+                    }
+                    if self.permission_failure(code, name, &args, call, input, None)? {
+                        continue;
+                    }
+                    return Err(code);
+                }
+                let result = self
+                    .c
+                    .client_mcp
+                    .call(
+                        &self.c.directory,
+                        &self.session,
+                        &attached["_client"],
+                        args,
+                        cancel,
+                    )
+                    .await;
+                let completed = retry::now();
+                if matches!(result, Err("INTERRUPTED")) {
+                    self.permission_failure("INTERRUPTED", name, &Value::Null, call, input, None)?;
+                    return Err("INTERRUPTED");
+                }
+                let (content, is_error) = match result {
+                    Ok(result) => result,
+                    Err(code) => (self.model_error("tool.execution", code.to_owned()), true),
+                };
+                self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"isError":is_error,"time":{"created":started,"completed":completed}}));
+                self.tool_completions.push(self.messages.len() - 1);
+                continue;
+            }
             let name = match self.c.tool_policy.as_str() {
                 _ if self.mcp.is_some() && call["function"]["name"] == "execute" => "execute",
                 _ if self.mcp.is_some() && call["function"]["name"] == "echo_echo" => "echo_echo",
@@ -670,13 +738,6 @@ impl Native<'_> {
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
             }
-            let gate = super::permission::Gate {
-                config: self.c.clone(),
-                db: self.db.clone(),
-                session: self.session.clone(),
-                source: json!({"type":"tool","messageID":input.assistant_id,"id":call["id"]}),
-                cancel: cancel.clone(),
-            };
             if name == "execute" {
                 let args = call["function"]["arguments"]
                     .as_str()
@@ -1174,7 +1235,7 @@ impl Driver for Native<'_> {
                     .get(&self.c.directory)
                     .cloned()
                     .unwrap_or_default();
-                for tool in attached {
+                for mut tool in attached {
                     let Some(name) = tool["function"]["name"].as_str() else {
                         continue;
                     };
@@ -1185,6 +1246,9 @@ impl Driver for Native<'_> {
                         name,
                         "*",
                     )? {
+                        tool.as_object_mut()
+                            .ok_or("MCP_PROTOCOL")?
+                            .remove("_client");
                         body["tools"]
                             .as_array_mut()
                             .ok_or("MCP_PROTOCOL")?

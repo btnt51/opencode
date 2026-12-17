@@ -2380,6 +2380,10 @@ pub(super) async fn run_ready(
             }
         }
         let envelope = serde_json::from_slice::<Value>(&frame).unwrap_or(Value::Null);
+        if transport && engine.adapter.c.tui_compat && envelope["transport"] == "mcp.result" {
+            engine.adapter.c.client_mcp.receive(&envelope);
+            continue;
+        }
         if transport && engine.adapter.c.tui_compat && envelope["transport"] == "mcp.catalog" {
             if let (Some(directory), Some(tools)) =
                 (envelope["directory"].as_str(), envelope["tools"].as_array())

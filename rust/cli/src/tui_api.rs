@@ -582,6 +582,82 @@ fn preserved_time(value: &Value) -> Option<Value> {
         .map(|_| value.clone())
 }
 
+fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Result<Value, ()> {
+    let calls = native["tool_calls"].as_array().ok_or(())?;
+    if calls.is_empty() || native["finish"] == "error" {
+        return Err(());
+    }
+    let results = following
+        .iter()
+        .take_while(|message| message["role"] == "tool")
+        .collect::<Vec<_>>();
+    if results.len() != calls.len() {
+        return Err(());
+    }
+    let mut content = Vec::new();
+    let text = native["content"].as_str().ok_or(())?;
+    if !text.is_empty() {
+        content.push(json!({"type":"text","text":text}));
+    }
+    let mut seen = std::collections::HashSet::new();
+    for call in calls {
+        let id = call["id"].as_str().filter(|id| !id.is_empty()).ok_or(())?;
+        if !seen.insert(id) {
+            return Err(());
+        }
+        let name = call["function"]["name"].as_str().ok_or(())?;
+        let input: Value = serde_json::from_str(call["function"]["arguments"].as_str().ok_or(())?)
+            .map_err(|_| ())?;
+        if !input.is_object() {
+            return Err(());
+        }
+        let matched = results
+            .iter()
+            .filter(|message| message["tool_call_id"] == id)
+            .collect::<Vec<_>>();
+        if matched.len() != 1 {
+            return Err(());
+        }
+        let result = matched[0];
+        if result["name"] != name {
+            return Err(());
+        }
+        let output = result["content"].as_str().ok_or(())?;
+        let state = if result["isError"] == true {
+            let error: Value = serde_json::from_str(output).map_err(|_| ())?;
+            if !error["error"].is_object() || error["content"] != json!([]) {
+                return Err(());
+            }
+            json!({"status":"error","input":input,"error":error["error"]})
+        } else if result["status"] == "aborted" {
+            let error: Value = serde_json::from_str(output).map_err(|_| ())?;
+            json!({"status":"error","input":input,"error":error["error"]})
+        } else {
+            if result["isError"] != false {
+                return Err(());
+            }
+            json!({"status":"completed","input":input,"content":[{"type":"text","text":output}]})
+        };
+        content.push(json!({"type":"tool","id":id,"name":name,"executed":false,"state":state,"time":result["time"]}));
+    }
+    let created = results
+        .iter()
+        .filter_map(|result| result["time"]["created"].as_u64())
+        .min()
+        .ok_or(())?;
+    let completed = results
+        .iter()
+        .filter_map(|result| result["time"]["completed"].as_u64())
+        .max()
+        .ok_or(())?;
+    if completed < created {
+        return Err(());
+    }
+    Ok(
+        json!({"id":native["id"],"type":"assistant","agent":session["agent"],"model":session["model"],"time":{"created":created,"completed":completed},"content":content,"finish":"tool-calls"}),
+    )
+}
+
 // Completed assistants follow native order. Started spans belong only to the
 // public projection and remain anchored to their preceding projected message.
 fn reconcile_history<'a>(
@@ -602,7 +678,12 @@ fn reconcile_history<'a>(
         .collect::<Vec<_>>();
     let native_assistants = messages
         .iter()
-        .filter(|message| message["role"] == "assistant")
+        .filter(|message| {
+            message["role"] == "assistant"
+                && message["tool_calls"]
+                    .as_array()
+                    .is_none_or(|calls| calls.is_empty())
+        })
         .collect::<Vec<_>>();
     if assistants.len() != native_assistants.len() {
         return Err(());
@@ -642,9 +723,17 @@ fn reconcile_history<'a>(
     let mut assistant = 0;
     let mut ids = std::collections::HashSet::new();
     let mut result = Vec::with_capacity(messages.len());
-    for message in messages {
+    for (position, message) in messages.iter().enumerate() {
         let value = match message["role"].as_str() {
             None if message["type"] == "compaction" && matches!(message["status"].as_str(), Some("completed" | "failed")) => message.clone(),
+            Some("assistant") if message["tool_calls"].as_array().is_some_and(|calls| !calls.is_empty()) => {
+                tool_assistant(message, &messages[position + 1..], session)?
+            }
+            Some("tool") => {
+                let owner = messages[..position].iter().rfind(|message| message["role"] != "tool").ok_or(())?;
+                if owner["role"] != "assistant" || !owner["tool_calls"].as_array().is_some_and(|calls| calls.iter().any(|call| call["id"] == message["tool_call_id"])) { return Err(()) }
+                continue;
+            },
             Some("assistant") => {
                 let value = assistants[assistant].clone();
                 assistant += 1;

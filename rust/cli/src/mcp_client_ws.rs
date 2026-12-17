@@ -9,6 +9,7 @@ use hyper_util::rt::TokioIo;
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::sync::{atomic::Ordering, Arc};
+use tokio::sync::{mpsc, oneshot};
 use tokio_tungstenite::tungstenite::{
     handshake::server::create_response,
     protocol::{frame::coding::CloseCode, CloseFrame, Role},
@@ -70,10 +71,12 @@ pub(super) async fn upgrade(state: Arc<State>, request: Request<Incoming>) -> Re
             list["tools"].as_array()?.iter().map(|tool| {
                 let tool_name = tool["name"].as_str().filter(|name| valid_name(name))?;
                 if !tool["inputSchema"].is_object() { return None }
-                Some(json!({"type":"function","function":{"name":format!("{name}_{tool_name}"),"description":tool["description"].as_str().unwrap_or(""),"parameters":tool["inputSchema"],"strict":false}}))
+                Some(json!({"type":"function","function":{"name":format!("{name}_{tool_name}"),"description":tool["description"].as_str().unwrap_or(""),"parameters":tool["inputSchema"],"strict":false},"_client":{"connectionID":id,"client":name,"tool":tool_name}}))
             }).collect::<Option<Vec<_>>>()
         }.await;
+        let (calls, mut receive) = mpsc::channel::<Call>(16);
         if let Some(catalog) = catalog {
+            state.mcp_calls.lock().unwrap().insert(id, calls);
             let mut attached = state.attached_mcp.lock().unwrap();
             attached.insert(id, catalog);
             publish(&state, &attached);
@@ -86,19 +89,33 @@ pub(super) async fn upgrade(state: Arc<State>, request: Request<Incoming>) -> Re
                 .await;
             return;
         }
-        while let Some(frame) = socket.next().await {
-            match frame {
-                Ok(Message::Close(_)) => {
-                    let _ = socket.flush().await;
-                    break;
+        let mut next_id = 3u64;
+        let mut pending = HashMap::<u64, Call>::new();
+        loop {
+            tokio::select! {
+                call = receive.recv() => {
+                    let Some(call) = call else { break };
+                    let id = next_id;
+                    next_id += 1;
+                    let frame = json!({"jsonrpc":"2.0","id":id,"method":"tools/call","params":{"name":call.tool,"arguments":call.arguments,"_meta":{"ai.opencode/sessionID":call.session,"progressToken":id}}});
+                    pending.insert(id, call);
+                    if send(&mut socket, frame).await.is_none() { break; }
                 }
-                Ok(Message::Ping(_)) => {
-                    if socket.flush().await.is_err() {
-                        break;
+                frame = socket.next() => {
+                    match frame {
+                        Some(Ok(Message::Close(_))) => { let _ = socket.flush().await; break; }
+                        Some(Ok(Message::Ping(_))) => { if socket.flush().await.is_err() { break; } }
+                        Some(Ok(Message::Text(text))) => {
+                            let Ok(value) = serde_json::from_str::<Value>(&text) else { break };
+                            if value["jsonrpc"] != "2.0" { break; }
+                            if let Some(id) = value["id"].as_u64() {
+                                if let Some(call) = pending.remove(&id) { let _ = call.reply.send(value); }
+                            }
+                        }
+                        Some(Ok(_)) => {},
+                        _ => break,
                     }
                 }
-                Ok(_) => {}
-                Err(_) => break,
             }
         }
         drop(registration);
@@ -119,6 +136,7 @@ struct Registration {
 }
 impl Drop for Registration {
     fn drop(&mut self) {
+        self.state.mcp_calls.lock().unwrap().remove(&self.id);
         let mut attached = self.state.attached_mcp.lock().unwrap();
         if attached.remove(&self.id).is_some() {
             publish(&self.state, &attached);
@@ -176,4 +194,50 @@ async fn rpc(socket: &mut Socket, id: u64, method: &str, params: Value) -> Optio
         }
     }
     None
+}
+
+pub(super) struct Call {
+    tool: String,
+    arguments: Value,
+    session: String,
+    reply: oneshot::Sender<Value>,
+}
+
+pub(super) fn dispatch(state: Arc<State>, frame: Value) {
+    tokio::spawn(async move {
+        let connection = frame["connectionID"].as_u64();
+        let sender = connection.and_then(|id| state.mcp_calls.lock().unwrap().get(&id).cloned());
+        let (reply, receive) = oneshot::channel();
+        let call = match (frame["tool"].as_str(), frame["sessionID"].as_str()) {
+            (Some(tool), Some(session))
+                if frame["directory"] == state.directory && frame["arguments"].is_object() =>
+            {
+                Some(Call {
+                    tool: tool.to_owned(),
+                    arguments: frame["arguments"].clone(),
+                    session: session.to_owned(),
+                    reply,
+                })
+            }
+            _ => None,
+        };
+        let queued = sender
+            .zip(call)
+            .is_some_and(|(sender, call)| sender.try_send(call).is_ok());
+        let response = if queued {
+            receive
+                .await
+                .unwrap_or_else(|_| json!({"error":{"message":"Client disconnected"}}))
+        } else {
+            json!({"error":{"message":"Client unavailable"}})
+        };
+        let reply =
+            json!({"transport":"mcp.result","requestID":frame["requestID"],"response":response})
+                .to_string()
+                + "\n";
+        if state.input.try_send(reply.into_bytes()).is_err() {
+            state.failed.store(true, Ordering::SeqCst);
+            state.stopping.store(true, Ordering::SeqCst);
+        }
+    });
 }

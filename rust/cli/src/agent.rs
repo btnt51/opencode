@@ -5,6 +5,8 @@ use instruction_json::Json;
 use opencode_rust::session_compaction;
 pub(super) use session_storage::instruction_json;
 use session_storage::{append_json, event_log, projection, raw_messages};
+#[path = "agent/client_mcp.rs"]
+mod client_mcp;
 #[path = "instructions.rs"]
 mod instructions;
 #[path = "mcp.rs"]
@@ -65,6 +67,7 @@ struct Config {
     model_transport_ws: bool,
     model_host: Arc<logical::ModelHost>,
     attached_mcp: Arc<Mutex<std::collections::HashMap<String, Vec<Value>>>>,
+    client_mcp: Arc<client_mcp::Client>,
     locations: std::collections::HashMap<String, Arc<Config>>,
     transport: bool,
     tui_compat: bool,
@@ -552,9 +555,11 @@ fn config(args: &[OsString]) -> Result<Config> {
     }
     let model_host = Arc::new(logical::ModelHost::default());
     let attached_mcp = Arc::new(Mutex::new(std::collections::HashMap::new()));
+    let client_mcp = Arc::new(client_mcp::Client::default());
     for profile in locations.values_mut() {
         Arc::get_mut(profile).unwrap().model_host = model_host.clone();
         Arc::get_mut(profile).unwrap().attached_mcp = attached_mcp.clone();
+        Arc::get_mut(profile).unwrap().client_mcp = client_mcp.clone();
     }
     Ok(Config {
         provider_disabled,
@@ -563,6 +568,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         model_transport_ws,
         model_host,
         attached_mcp,
+        client_mcp,
         locations,
         transport: false,
         tui_compat: false,
@@ -1189,6 +1195,10 @@ fn normalize_provider_messages(
         let instructions = message
             .get("type")
             .is_some_and(|kind| kind.is("instructions"));
+        // Attached-call timing belongs to durable history, not provider wire messages.
+        if message.get("role").is_some_and(|role| role.is("tool")) {
+            message.remove("time");
+        }
         for key in ["seq", "itemID", "usage", "snapshot"] {
             message.remove(key);
         }

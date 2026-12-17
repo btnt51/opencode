@@ -74,6 +74,7 @@ struct Subscriber {
 struct State {
     token: String,
     attached_mcp: Mutex<HashMap<u64, Vec<Value>>>,
+    mcp_calls: Mutex<HashMap<u64, mpsc::Sender<mcp_client_ws::Call>>>,
     directory: String,
     profile: std::path::PathBuf,
     tui: Option<tui_api::Api>,
@@ -226,7 +227,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 let Ok(address) = listener.local_addr() else { return false };
                 let tui = match tui { Some(args) => match tui_api::Api::new(&args) { Ok(api) => Some(api), Err(_) => return false }, None => None };
                 let state = Arc::new(State {
-                    token, attached_mcp: Mutex::new(HashMap::new()), directory, profile, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
+                    token, attached_mcp: Mutex::new(HashMap::new()), mcp_calls: Mutex::new(HashMap::new()), directory, profile, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
                     dispatch: Arc::new(Semaphore::new(10)), commands: Arc::new(Semaphore::new(16)),
                     stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false), sequence: std::sync::atomic::AtomicU64::new(1),
                 });
@@ -306,6 +307,12 @@ pub fn main(args: &[OsString]) -> ExitCode {
 
 async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
     while let Some(frame) = frames.recv().await {
+        if let Ok(value) = serde_json::from_slice::<Value>(&frame) {
+            if value["transport"] == "mcp.call" {
+                mcp_client_ws::dispatch(state.clone(), value);
+                continue;
+            }
+        }
         let Ok(mut value) = instruction_json::parse(&frame) else {
             break;
         };
