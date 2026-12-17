@@ -1,0 +1,222 @@
+{
+  "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "platform": "linux-arm64-gnu",
+  "network": "loopback",
+  "net": "net:[4026532566]",
+  "fixture_sha256": "4646b390983bd28c10e1d15c1ec4bdf5502bf2e0fc2eccc8e9a044c1695856d2",
+  "observer_sha256": "adbf098eafe439288aeffa169de0d7262bb738a063ff9367fdecfe578e1420cb",
+  "profiles": [
+    {
+      "trusted_allow": [
+        "echo"
+      ],
+      "project_self_grant": false,
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-stdio-232-l64npd81/project",
+      "version": "2.3.2",
+      "catalog": {
+        "name": "echo",
+        "status": {
+          "status": "connected"
+        },
+        "title": "Local catalog fixture"
+      },
+      "prompt_status": 200,
+      "model_requests": [
+        {
+          "echo": [
+            {
+              "name": "echo_echo",
+              "description": "Return one message.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "description": "Catalog message"
+                  }
+                },
+                "required": [
+                  "message"
+                ]
+              },
+              "strict": false
+            }
+          ],
+          "has_guidance": true
+        }
+      ],
+      "before_disconnect": [
+        {
+          "pid": 24,
+          "name": "bwrap",
+          "net": "net:[4026532566]"
+        },
+        {
+          "pid": 25,
+          "name": "bwrap",
+          "net": "net:[4026532989]"
+        },
+        {
+          "pid": 26,
+          "name": "python3.13",
+          "net": "net:[4026532989]"
+        }
+      ],
+      "events_before": [
+        {
+          "event": "start",
+          "monotonic_ns": 548647703926554,
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-l64npd81/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548647704413458,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548647724122452,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548647724342376,
+          "method": "tools/list",
+          "request_id": 1
+        }
+      ],
+      "disconnect_start_ns": 548648100565956,
+      "disconnect_status": 204,
+      "disconnect_return_ns": 548648490696463,
+      "catalog_after": [
+        {
+          "name": "echo",
+          "status": {
+            "status": "disabled"
+          }
+        }
+      ],
+      "events_after": [
+        {
+          "event": "start",
+          "monotonic_ns": 548647703926554,
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-l64npd81/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548647704413458,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548647724122452,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548647724342376,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 548648279177949
+        }
+      ],
+      "after_disconnect": [],
+      "pids_gone_before_service_shutdown": false,
+      "checked_ns": 548656505869251,
+      "service_alive_at_check": true,
+      "service_stop_start_ns": 548656505894177,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "events_final": [
+        {
+          "event": "start",
+          "monotonic_ns": 548647703926554,
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-l64npd81/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548647704413458,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548647724122452,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548647724342376,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 548648279177949
+        }
+      ],
+      "after_service_stop": [],
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    },
+    {
+      "trusted_allow": [],
+      "project_self_grant": true,
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-stdio-232-lvgcm17x/project",
+      "version": "2.3.2",
+      "catalog": {
+        "name": "echo",
+        "status": {
+          "status": "failed",
+          "error": ""
+        }
+      },
+      "prompt_status": 200,
+      "model_requests": [
+        {
+          "echo": [],
+          "has_guidance": false
+        }
+      ],
+      "before_disconnect": [],
+      "events_before": [],
+      "events_after": [],
+      "after_disconnect": [],
+      "pids_gone_before_service_shutdown": true,
+      "checked_ns": 548662399516774,
+      "service_alive_at_check": true,
+      "service_stop_start_ns": 548662399590866,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "events_final": [],
+      "after_service_stop": [],
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    }
+  ]
+}

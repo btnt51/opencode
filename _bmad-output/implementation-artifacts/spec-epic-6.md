@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mcp-http-cancel-implementation-v1.0.md]
+context: [specs/rust-m5-mcp-stdio-list-implementation-v1.1.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -239,6 +239,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-mcp-http-cancel-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mcp-http-cancel-tester-v1.0.md) для CD01–CD05 использовать [наблюдение 2.3.2](../../specs/evidence/rust-m5/6-016.streamable-http.cancel-disconnect/reference.json) после [регистрации пробела](../../specs/evidence/rust-m5/6-016.streamable-http.cancel-disconnect/reference-scope.md). Различать время ожидания DELETE, контрольную границу в тесте и норматив завершения Agent.
 
+### 6-016.stdio.connect-list. Локальный каталог MCP
+
+По [заданию исполнителю](../../specs/rust-m5-mcp-stdio-list-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-mcp-stdio-list-tester-v1.1.md) для SL01–SL05 использовать [парное наблюдение 2.3.2](../../specs/evidence/rust-m5/6-016.stdio.connect-list/reference.json) и [снимки процессов](../../specs/evidence/rust-m5/6-016.stdio.connect-list/reference-process.json) после [регистрации пробелов](../../specs/evidence/rust-m5/6-016.stdio.connect-list/reference-scope.md). Для Native запускать local только по внешнему OPENCODE_CONFIG и явной политике вне проекта. В профиле два доступных шага, модель завершает первый без вызова инструмента.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -406,6 +410,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 Ревью CD01–CD05 подтвердило обработку двух удержанных соединений, прерывание работы, отсутствие события успешного инструмента, обслуживание обратных вызовов при закрытии и очистку. На первой попытке git diff --check обнаружил лишнюю строку. Перед запуском исправлены также регистрация DELETE в тесте и проверка публичного события. Контрольный допуск 500 мс и наблюдение Original не задают универсального срока отключения.
 
+### 6-016.stdio.connect-list. Локальное подключение и каталог инструментов MCP
+
+Ревью SL01–SL05 подтвердило выбор команды из внешней конфигурации при явном разрешении, изоляцию и пределы cwd, получение схемы через stdio, EOF и завершение процессов. Проверены семь профилей и отдельная трассировка. Регрессии клиента, плагинов и TUI завершились успешно. Прежние пробелы в наблюдении Original ограничены символической ссылкой Python и различением состояний PID.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -482,6 +490,8 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 Для 6-016.streamable-http.call выполнить обе команды MC05 с Node 24, отдельными временными проектами и loopback. Сохранить сопоставимые проверки неизменённых клиента, плагинов и TUI на этом кандидате.
 
 Для 6-016.streamable-http.cancel-disconnect выполнить CD02 и CD05 в отдельных сетях с loopback. Повторить предыдущие операции HTTP, регрессии закрытия Agent, неизменённых клиента, плагинов и TUI на одном кандидате.
+
+Для 6-016.stdio.connect-list выполнить SL05 с закреплённым образцом и /usr/bin/python3.13. Отдельно проверить реальные процессы и их завершение. Повторить предыдущие операции Streamable HTTP, закрытие Agent и проверки неизменённых клиента, плагинов и TUI.
 
 ## Контрольные точки
 
@@ -653,3 +663,7 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 ### 6-016.streamable-http.cancel-disconnect. Отмена вызова и отключение MCP
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-016.streamable-http.cancel-disconnect/attempt-02.json). Осталось 12 из 14. Продуктовый коммит `9e3386f9e2eb851807d5499bdaadfb56905a8426`. В [сопоставлении](../../specs/evidence/rust-m5/6-016.streamable-http.cancel-disconnect/comparison.md) разграничены HTTP disconnect Original и close Rust Agent. Для DELETE установлен предел 1000 мс, для завершения текущего исполнения при остановке выделено 2 с из существующего бюджета ожиданий. В новом тесте оба удержанных сокета завершились EOF. Сокет DELETE закрыт за 1002,4 мс, Agent завершил очистку за 1535,2 мс. При обычном прерывании M4 зафиксирован EOF через 3,45 мс с получения вызова и успешный следующий запрос. Пройдены 22 публичные проверки, 57 тестов Rust с 10 ignored, типы bridge и 35 задач bun run check. Существующий M2A выдал предупреждение Python о файле при закрытии до ready. Остаточных процессов нет. Принято 3 из 9 операций M5.15.
+
+### 6-016.stdio.connect-list. Локальное подключение и каталог инструментов MCP
+
+[Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-016.stdio.connect-list/attempt-03.json). Осталось 11 из 14. Продуктовый коммит `a4769fd0004a44eea605344328e3df58b3a98ff6`. [Сопоставление](../../specs/evidence/rust-m5/6-016.stdio.connect-list/comparison.md) описывает дополнительный сбор уже завершившегося внутреннего bwrap наблюдателем Original. Rust выполнил ровно один запуск на семь профилей. Модель получила схему echo_echo и инструкции. При шести отказах дочерняя команда не запускалась. В трассировке Rust собрал собственный bwrap, внутренний bwrap собрал Python, все завершились с кодом 0. Пройдены 29 публичных проверок и повтор семи с трассировкой, 57 тестов Rust с 10 ignored, типы bridge и 35 задач bun run check. Старая проверка M2A выдала ResourceWarning о файле при закрытии до ready. Остаточных процессов нет. Вызов и отмена stdio подлежат отдельной проверке. Принято 4 из 9 операций M5.15.

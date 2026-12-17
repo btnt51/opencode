@@ -1,0 +1,380 @@
+{
+  "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "platform": "linux-arm64-gnu",
+  "network": "loopback",
+  "net": "net:[4026532566]",
+  "fixture_sha256": "4646b390983bd28c10e1d15c1ec4bdf5502bf2e0fc2eccc8e9a044c1695856d2",
+  "observer_sha256": "304d9923c77308f30b63c9153337131ee319690e66b6c6c261767a71348a9978",
+  "profiles": [
+    {
+      "trusted_allow": [
+        "echo"
+      ],
+      "project_self_grant": false,
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-stdio-232-rneyp58n/project",
+      "version": "2.3.2",
+      "catalog": {
+        "name": "echo",
+        "status": {
+          "status": "connected"
+        },
+        "title": "Local catalog fixture"
+      },
+      "prompt_status": 200,
+      "model_requests": [
+        {
+          "echo": [
+            {
+              "name": "echo_echo",
+              "description": "Return one message.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "description": "Catalog message"
+                  }
+                },
+                "required": [
+                  "message"
+                ]
+              },
+              "strict": false
+            }
+          ],
+          "has_guidance": true
+        }
+      ],
+      "observer_pid": 1,
+      "service_pid": 6,
+      "before_disconnect": [
+        {
+          "pid": 25,
+          "name": "bwrap",
+          "command": [
+            "bwrap",
+            "--die-with-parent",
+            "--new-session",
+            "--unshare-all",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--ro-bind-try",
+            "/usr",
+            "/usr",
+            "--ro-bind-try",
+            "/bin",
+            "/bin",
+            "--ro-bind-try",
+            "/sbin",
+            "/sbin",
+            "--ro-bind-try",
+            "/lib",
+            "/lib",
+            "--ro-bind-try",
+            "/lib64",
+            "/lib64",
+            "--dir",
+            "/etc",
+            "--ro-bind-try",
+            "/etc/ld.so.cache",
+            "/etc/ld.so.cache",
+            "--ro-bind-try",
+            "/etc/nsswitch.conf",
+            "/etc/nsswitch.conf",
+            "--ro-bind-try",
+            "/etc/hosts",
+            "/etc/hosts",
+            "--ro-bind-try",
+            "/etc/ssl",
+            "/etc/ssl",
+            "--ro-bind",
+            "/usr/bin/python3.13",
+            "/usr/bin/python3.13",
+            "--bind",
+            "/tmp/mcp-stdio-232-rneyp58n/project",
+            "/tmp/mcp-stdio-232-rneyp58n/project",
+            "--chdir",
+            "/tmp/mcp-stdio-232-rneyp58n/project",
+            "--",
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-rneyp58n/project/catalog-server.py"
+          ],
+          "net": "net:[4026532566]"
+        },
+        {
+          "pid": 26,
+          "name": "bwrap",
+          "command": [
+            "bwrap",
+            "--die-with-parent",
+            "--new-session",
+            "--unshare-all",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--ro-bind-try",
+            "/usr",
+            "/usr",
+            "--ro-bind-try",
+            "/bin",
+            "/bin",
+            "--ro-bind-try",
+            "/sbin",
+            "/sbin",
+            "--ro-bind-try",
+            "/lib",
+            "/lib",
+            "--ro-bind-try",
+            "/lib64",
+            "/lib64",
+            "--dir",
+            "/etc",
+            "--ro-bind-try",
+            "/etc/ld.so.cache",
+            "/etc/ld.so.cache",
+            "--ro-bind-try",
+            "/etc/nsswitch.conf",
+            "/etc/nsswitch.conf",
+            "--ro-bind-try",
+            "/etc/hosts",
+            "/etc/hosts",
+            "--ro-bind-try",
+            "/etc/ssl",
+            "/etc/ssl",
+            "--ro-bind",
+            "/usr/bin/python3.13",
+            "/usr/bin/python3.13",
+            "--bind",
+            "/tmp/mcp-stdio-232-rneyp58n/project",
+            "/tmp/mcp-stdio-232-rneyp58n/project",
+            "--chdir",
+            "/tmp/mcp-stdio-232-rneyp58n/project",
+            "--",
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-rneyp58n/project/catalog-server.py"
+          ],
+          "net": "net:[4026532989]"
+        },
+        {
+          "pid": 27,
+          "name": "python3.13",
+          "command": [
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-rneyp58n/project/catalog-server.py"
+          ],
+          "net": "net:[4026532989]"
+        }
+      ],
+      "before": [
+        {
+          "pid": 25,
+          "state": "S",
+          "ppid": 6,
+          "starttime": 54876015,
+          "name": "bwrap"
+        },
+        {
+          "pid": 26,
+          "state": "S",
+          "ppid": 25,
+          "starttime": 54876016,
+          "name": "bwrap"
+        },
+        {
+          "pid": 27,
+          "state": "S",
+          "ppid": 26,
+          "starttime": 54876017,
+          "name": "python3.13"
+        }
+      ],
+      "events_before": [
+        {
+          "event": "start",
+          "monotonic_ns": 548760257419943,
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-rneyp58n/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548760257852921,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548760277242530,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548760277450472,
+          "method": "tools/list",
+          "request_id": 1
+        }
+      ],
+      "disconnect_start_ns": 548760651383660,
+      "disconnect_status": 204,
+      "disconnect_return_ns": 548761041995089,
+      "after_204": [
+        {
+          "pid": 25,
+          "state": "gone",
+          "starttime": 54876015
+        },
+        {
+          "pid": 26,
+          "state": "Z",
+          "ppid": 1,
+          "starttime": 54876016,
+          "name": "bwrap"
+        },
+        {
+          "pid": 27,
+          "state": "gone",
+          "starttime": 54876017
+        }
+      ],
+      "before_observer_reap": [
+        {
+          "pid": 25,
+          "state": "gone",
+          "starttime": 54876015
+        },
+        {
+          "pid": 26,
+          "state": "Z",
+          "ppid": 1,
+          "starttime": 54876016,
+          "name": "bwrap"
+        },
+        {
+          "pid": 27,
+          "state": "gone",
+          "starttime": 54876017
+        }
+      ],
+      "adopted_collected": [
+        {
+          "pid": 26,
+          "status": 0
+        }
+      ],
+      "after_observer_reap": [
+        {
+          "pid": 25,
+          "state": "gone",
+          "starttime": 54876015
+        },
+        {
+          "pid": 26,
+          "state": "gone",
+          "starttime": 54876016
+        },
+        {
+          "pid": 27,
+          "state": "gone",
+          "starttime": 54876017
+        }
+      ],
+      "catalog_after": [
+        {
+          "name": "echo",
+          "status": {
+            "status": "disabled"
+          }
+        }
+      ],
+      "events_after": [
+        {
+          "event": "start",
+          "monotonic_ns": 548760257419943,
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-rneyp58n/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548760257852921,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548760277242530,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548760277450472,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 548760871133546
+        }
+      ],
+      "after_disconnect": [],
+      "pids_gone_before_service_shutdown": true,
+      "checked_ns": 548761053625702,
+      "service_alive_at_check": true,
+      "service_stop_start_ns": 548761053653221,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "events_final": [
+        {
+          "event": "start",
+          "monotonic_ns": 548760257419943,
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-rneyp58n/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548760257852921,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548760277242530,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 548760277450472,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 548760871133546
+        }
+      ],
+      "after_service_stop": [],
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    }
+  ]
+}

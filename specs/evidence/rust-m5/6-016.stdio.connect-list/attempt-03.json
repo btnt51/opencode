@@ -1,0 +1,333 @@
+{
+  "platform": "linux-arm64",
+  "product_revision": "a4769fd0004a44eea605344328e3df58b3a98ff6",
+  "product_branch": "epic-six",
+  "binary_sha256": "b2c6eede6528c5f0ce7212c163456ef82964ce65a4907202907fae5203ce41f5",
+  "cli_tree": "0f3fd4a59dedbc2015213296661a69def819cc01",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "9b5530d169c627de3a036cbf74483c1baf88dd99a5b1e70f824c8ef882b2b211",
+      "clippy": "14be1dc4eeddee1d10ef1b13927dc7bafd7d087047718ef8e08af1e10c7e2fe1",
+      "build": "89477840dfe14ba0e9ee0ddadb856407966f5d3d301f8ef712ff20109be68b2b",
+      "cargo-tests": "1dc6675799d9a6997bcd52f1e5382981f6b06ba66dc769866208a65e4f1c2d06"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "35e15f33d6e304656ab6f88ad0a60defba398329a8213b902f5243f49d0dcefc"
+  },
+  "public": [
+    {
+      "suite": "stdio-list",
+      "passed": [
+        "test_catalog_cwd_outside_root_is_not_trusted",
+        "test_explicit_config_inside_root_does_not_launch_catalog",
+        "test_external_empty_mcp_config_does_not_import_project_server",
+        "test_external_policy_deny_overrides_project_enablement",
+        "test_positive_stdio_catalog_visible_under_isolated_network_namespace",
+        "test_project_config_without_explicit_config_does_not_launch_catalog",
+        "test_sandbox_allow_without_mcp_policy_does_not_launch_catalog"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "50e42609a6f381a0db81465d18fd29a0743d4f85f925af52229b8aaa13e1800c"
+    },
+    {
+      "suite": "stdio-trace",
+      "passed": [
+        "test_catalog_cwd_outside_root_is_not_trusted",
+        "test_explicit_config_inside_root_does_not_launch_catalog",
+        "test_external_empty_mcp_config_does_not_import_project_server",
+        "test_external_policy_deny_overrides_project_enablement",
+        "test_positive_stdio_catalog_visible_under_isolated_network_namespace",
+        "test_project_config_without_explicit_config_does_not_launch_catalog",
+        "test_sandbox_allow_without_mcp_policy_does_not_launch_catalog"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2348a436047ca3b9e9efe4fdb940e8f9047cd78a83a5c89fe45b4623c6d966a8"
+    },
+    {
+      "suite": "mcp-held",
+      "passed": [
+        "test_close_cancels_pending_remote_mcp_http_call"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9d252f073b9d6a2c583dd5bd820216acd81a93c5d9d7726a950c547ac08f2349"
+    },
+    {
+      "suite": "mcp-cancel",
+      "passed": [
+        "test_cancel_pending_mcp_call_and_continue_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1230a05e43c11b269c6506710d0b2669bbec38515ee4726cbe6e973fd7e0c21a"
+    },
+    {
+      "suite": "mcp-policy",
+      "passed": [
+        "test_mcp_policy_allow_deny_and_invalid_config"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b1909a04627de12168672190ee3115e670b4a41a902a0ab5eec41deaa32855e5"
+    },
+    {
+      "suite": "mcp-call",
+      "passed": [
+        "test_positive_guidance_schema_call_result_and_history",
+        "test_tool_iserror_protocol_error_and_timeout_are_correlated_failures"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "947c335a6e01d9f40c85e56e818ca9e25414ff5f6df812963b84dae96b9da487"
+    },
+    {
+      "suite": "m2close",
+      "passed": [
+        "test_pre_ready_eof_cleans_up_within_ten_seconds",
+        "test_pre_ready_close_replies_without_ready_and_exits_within_ten_seconds",
+        "test_pre_ready_sigterm_exits_nonzero_within_ten_seconds",
+        "test_sigint_after_ready_exits_nonzero_within_ten_seconds",
+        "test_owned_children_are_gone_after_close",
+        "test_active_close_and_eof_shutdown_within_ten_seconds"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "78e8a95444c057529af186ad1852b2e4c2f90e6bfaf08d983d91a73bea6511e9"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1029a6a4f3ed9fae367016209fa66b3d251cca4c4892fc5658665a1953e89d27"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "39491656d70ddbce70fba06ec172738ebe4b5dc80787b342af2f59122cbf877d"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6949e9816c23092ff44aad1b36eccf4abf5be500aaea7baf4938327ae78ee1da"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "В /groups/5 исторические материалы, применимого runtime 2.3.2 не было. См. reference-scope.md. Вначале два запуска с нерабочим символьным путём, затем сопоставимые allow и deny с каноническим Python. Дополнительный повтор только для разрешения вопроса о состоянии оставшегося PID при отключении.",
+    "new_original_profiles": 5,
+    "inputs": {
+      "specs/evidence/rust-m5/6-016/manifest.json.gz": "7967e9f91c5aa6abca5d99936bbc641752e83c79316a3d59d83fa7e3c1bdb874",
+      "specs/evidence/rust-m5/6-016.stdio.connect-list/reference-scope.md": "d11c35bf803d5bbd9fd40cdb39d4b35d42705c9daf5aa91e5619ae1ada9860a5",
+      "specs/evidence/rust-m5/6-016.stdio.connect-list/reference-symlink.json": "b32ff1647e0f4ab823d3ffb80b1d4b4f45b1dbb913e9c4b2db16773c64c1bc23",
+      "specs/evidence/rust-m5/6-016.stdio.connect-list/reference.json": "4242696b5d96e16f7fdb03ac6dfa9fe51fe1167e58a2b75bb1e4bcf66d530f4c",
+      "specs/evidence/rust-m5/6-016.stdio.connect-list/reference-process.json": "ad0435be023bbcbfd9fc51b201094e89a94b511212290900b7acecfcf5b99935",
+      "specs/evidence/rust-m5/6-016.stdio.connect-list/catalog-server.py": "4646b390983bd28c10e1d15c1ec4bdf5502bf2e0fc2eccc8e9a044c1695856d2",
+      "specs/evidence/rust-m5/6-016.stdio.connect-list/comparison.md": "208ea7ebf6ad4623de41c117c49e72c167b955ce714dfbc10454f4dbe5d2266f"
+    },
+    "group": "M5.15.r.stdio.connect-list",
+    "original_child_cleanup": "Python и непосредственный bwrap прекратили работу и исчезли. Второй bwrap после отключения находился в состоянии Z, был усыновлён PID 1 пространства проверки. Его собрал наблюдатель со статусом 0 до остановки сервиса.",
+    "source_blobs": {
+      "packages/core/src/mcp/client.ts": "d04cfc3e354c9195d37e6ec52549fcc52aa851d2",
+      "packages/core/src/mcp/connection.ts": "2e80b898afb95dc718be571561b054e8ba53373c",
+      "packages/core/src/mcp/stdio.ts": "0154e6521793cf421e3feef5a5ac6495dc1e7812",
+      "packages/core/src/sandbox.ts": "402efc6cd9e259a4768828853b269039e853b9c1",
+      "packages/schema/src/mcp.ts": "1e92126fea0db0eb504c91bfe07cc57b6318e6e0"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "312f89969ff8f2af9027baa61ccefdc908fcb3961506b2c4a288237fb64e6d82",
+  "briefs": {
+    "rust-m5-mcp-stdio-list-tester-v1.1.md": "0e860c4024572a2fb45be019836960598afd922c63efea36fe2df24cdf36da29",
+    "rust-m5-mcp-stdio-list-implementation-v1.1.md": "3144a010ed33e5d926ae1862ca4fe6cf025c9aab054bf674ca3783a1eeec7965"
+  },
+  "changes": [
+    "rust/cli/src/agent/logical.rs",
+    "rust/cli/src/mcp.rs",
+    "rust/cli/src/mcp_stdio.rs",
+    "rust/e2e/tests/mcp-stdio-list/test_mcp_stdio_list.py"
+  ],
+  "test_inputs": {
+    "rust/e2e/tests/native-mcp-cancel/test_mcp_cancel.py": "682f3582764144e7c83c0074809212da03e38963924305dd81eb6b46e564e0be",
+    "rust/e2e/tests/m3-mcp-guidance/test_mcp_guidance.py": "4af51314998c4894425c6039ebd362b9a4bbfdd9fb89e26658114f30396e2541",
+    "rust/e2e/tests/native-mcp-policy/test_mcp_policy.py": "21c033c7ebb256c87fbc60fa3255d3a46cd7c7f7777b039de1ef991fffbe9ce8",
+    "rust/e2e/tests/native-search/test_search.py": "1f4e7d72ca522184381eba28a1d103ec7accc19f1262a83715454de945c8c13c",
+    "rust/e2e/tests/mcp-stdio-list/test_mcp_stdio_list.py": "b1dc0f39c83649d593fff4b73d809ff3d2dcefcae046386d4826183c5b78b3a1",
+    "rust/e2e/tests/mcp-http-cancel/test_mcp_http_cancel.py": "2f0e14fc635ce7e83abfd9bb1a0e69521d48da50b6ee25c777ad9bf21a8c6158"
+  },
+  "fixture_dependencies": {
+    "versions": {
+      "node-linux-arm64": "24.21.0",
+      "@modelcontextprotocol/node": "2.1.2",
+      "@modelcontextprotocol/server": "2.4.0",
+      "@modelcontextprotocol/server-everything": "2.4.1",
+      "zod": "4.6.7"
+    },
+    "lock_sha256": "f4926dc384c87f20ea98d041e0f4a8e8df33ebad0f22759d93f8b56575457e22",
+    "node_sha256": "0f8949d1028f6d61506b2d5bc57e7e6fe893d7b1997509b7847294fc9c616584"
+  },
+  "requirements": "SL01–SL05",
+  "http_regressions": {
+    "mcp_policy_capture_digest": "7d63e7dc545b02f6c53065fa01ebc80cfa57c0f1bfabd7f9c2b55d504037e88a",
+    "allow_methods": [
+      "initialize",
+      "notifications/initialized",
+      "tools/list",
+      "tools/call",
+      "DELETE"
+    ],
+    "deny_tcp_accepts": 0,
+    "deny_http_requests": 0,
+    "session_delete_matches": true
+  },
+  "observed_processes": {
+    "agents": 7,
+    "stdio_activations": 1,
+    "negative_profiles_without_stdio_exec": 6,
+    "agent_pid": 108,
+    "outer_bwrap_pid": 128,
+    "agent_waited_for_outer_bwrap": true,
+    "inner_init_pid": 129,
+    "inner_init_waited_for_fixture_pid_in_its_namespace": 2,
+    "fixture_pid": 130,
+    "all_four_exit_codes": 0,
+    "separate_pid_and_network_namespaces": true,
+    "cleanup": "Rust собрал свой непосредственный bwrap. Внутренний bwrap собрал Python как PID 2 в новой области PID. Оба bwrap завершились с кодом 0. Сбор внутреннего bwrap не приписан Rust. Остатки проверены отдельно после работы наблюдателя.",
+    "trace_sha256": {
+      "108": "cf764a02a18d9e055b4e29efa062144c56d0a6e7b05db0d14ac6e084bce41119",
+      "128": "d11624cae5d1c6d62a21d5cec227f26d0edc31759ce16bdb7a96c80a99b0b5b3",
+      "129": "46fd392cd3c2f54a19623fc6a4a0e6e0d6a1c12ea86a55a6021ff6733d1631a3",
+      "130": "5adf7a3e83feca280311ee172a57c23f3e5e5b682dc01ab211fa9c9ae907eacd"
+    },
+    "observed_task_count": 158
+  },
+  "limits": "Один локальный сервер echo и инструмент echo_echo в режиме legacy с codemode false, по явному OPENCODE_CONFIG и --mcp-policy вне рабочего дерева. В профиле Native разрешение CLI обязательно. Linux ARM64 с bwrap, без сети в дочернем процессе и с рабочим каталогом в границах проекта. Прежняя версия CLI и HTTP-управление подключениями не квалифицированы. Для stdio не засчитаны вызов, отмена и аварийное отключение.",
+  "observed": {
+    "positive": {
+      "events": [
+        "start",
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "eof"
+      ],
+      "marker": "local-catalog",
+      "private_inherited": false,
+      "model_requests": 1,
+      "steps": 1,
+      "tool_calls": 0,
+      "model_tool": {
+        "name": "echo_echo",
+        "description": "Return one message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "description": "Catalog message"
+            }
+          },
+          "required": [
+            "message"
+          ]
+        },
+        "strict": false
+      },
+      "model_guidance": "Local echo catalog marker.",
+      "bridge_profile_removed": true,
+      "close_limit_ms": 10000
+    },
+    "negative_profiles": [
+      "explicit deny and project self-grant",
+      "missing policy",
+      "config in project",
+      "project-only local command",
+      "empty trusted file with project local command",
+      "cwd outside workspace"
+    ],
+    "negative": {
+      "model_requests_per_case": 1,
+      "steps": 1,
+      "local_processes": 0,
+      "echo_tool": false,
+      "echo_guidance": false
+    },
+    "trace_is_separate_repeat": true
+  },
+  "warnings": [
+    "Старый тест M2A для close до ready сообщил ResourceWarning о незакрытом файловом объекте Python. Все шесть проверок прошли, временный профиль удалён и оставшихся процессов нет."
+  ],
+  "review_triage": "Ревью SL01–SL05 подтвердило выбор команды из внешней конфигурации при явном разрешении, изоляцию и пределы cwd, получение схемы через stdio, EOF и завершение процессов. Проверены семь профилей и отдельная трассировка. Регрессии клиента, плагинов и TUI завершились успешно. Прежние пробелы в наблюдении Original ограничены символической ссылкой Python и различением состояний PID.",
+  "story": "6-016.stdio.connect-list",
+  "task": "M5.15.r.stdio.connect-list",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "После повторной сверки аналитиком снять раздельные состояния PID и их родителей в разрешённом профиле при отключении. Использовать принятое наблюдение запрета. Реализовать и проверить stdio connect/list на этой основе.",
+  "result": "SL01–SL05. Реальный stdio MCP с явно разрешённой командой, каталог и инструкции, запрет запуска по шести профилям и завершение с EOF подтверждены. Ревью CLEAR.",
+  "inventory_story": "6-016",
+  "operation_ref": "/groups/5"
+}

@@ -1,0 +1,22 @@
+{
+  "profile": "allow, deny",
+  "log": "specs/evidence/rust-m5/6-016.stdio.connect-list/reference.json",
+  "log_sha256": "4242696b5d96e16f7fdb03ac6dfa9fe51fe1167e58a2b75bb1e4bcf66d530f4c",
+  "observed": {
+    "connected": true,
+    "deny_no_start": true,
+    "eof": true,
+    "catalog_after": "disabled",
+    "matching_processes_after_disconnect": [],
+    "all_three_pid_entries_gone": false
+  },
+  "unresolved": "Какой из трёх PID остался после завершения и в каком состоянии.",
+  "story": "6-016.stdio.connect-list",
+  "task": "M5.15.r.stdio.connect-list",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "scope": "Уточнить оба профиля с каноническим абсолютным /usr/bin/python3.13, сравнить обычный запуск и независимый запрет. Файл сервера, контроль доверия и sandbox не менять.",
+  "result": "На каноническом пути подтверждены allow/deny, схема, EOF и исчезновение команд из /proc. Через 8 с у одного или нескольких из трёх ранее замеченных PID сохранилась запись /proc. Не записано, кому она принадлежит и в каком состоянии. Общая проверка исчезновения всех записей отрицательна.",
+  "inventory_story": "6-016",
+  "operation_ref": "/groups/5"
+}
