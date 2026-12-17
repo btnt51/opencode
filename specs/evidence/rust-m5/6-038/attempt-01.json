@@ -1,0 +1,37 @@
+{
+  "story": "6-038",
+  "task": "M5.18.r02",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "scope": "В отдельном временном Git-репозитории проверить фактический diff изменений выбранного worktree через публичную поверхность 2.3.2. Сопоставить закреплённый контракт, принятые свидетельства и поведение Rust, проверить отсутствие мутаций и регрессий r01.",
+  "result": "При сверке GD02–04 с Git выявлено расхождение в подсчёте строк. Содержимое с префиксом ++ или -- ошибочно отбрасывается вместе с заголовками. Н 2.3.2 для 15 случаев сохранено.",
+  "stage": "manual comparison before release build",
+  "reference_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "reference_profiles": 1,
+  "inputs": {
+    "specs/evidence/rust-m5/6-038/observe-git-diff.py": "75304875045b0bebe86d2d4b39bb5bc0e9ebb941b459ff1c98113f181868a7cd",
+    "specs/evidence/rust-m5/6-038/public.json": "b6781d02d9babf55036b543ec913c5b07eb63411f6339da79736eaa553b3f5e9",
+    "specs/evidence/rust-m5/6-038/reference-scope.md": "9a0656b8939002bd7c8a47c52f810aa3aa099e919a7053c3a1c2dbaea98d0599",
+    "specs/evidence/rust-m5/6-038/reference.json.gz": "7b51ca68b6625c5a0f54163e38ea7a015c7e64ba7b76a08875cfae22a41c5410"
+  },
+  "draft_sha256": "cddd1e3b33080e8b18aa73a8d8f36c914b60f3e741407fc8573b8978060b498b",
+  "fixture": "++count\n+++ title\nbody\n",
+  "git": {
+    "--patch": {
+      "text": "diff --git a/example.txt b/example.txt\nnew file mode 100644\nindex 0000000..88989dc\n--- /dev/null\n+++ b/example.txt\n@@ -0,0 +1,3 @@\n+++count\n++++ title\n+body\n",
+      "exit": 1
+    },
+    "--numstat": {
+      "text": "3\t0\t/dev/null => example.txt\n\ndiff --git a/example.txt b/example.txt\nnew file mode 100644\nindex 0000000..88989dc\n--- /dev/null\n+++ b/example.txt\n@@ -0,0 +1,3 @@\n+++count\n++++ title\n+body\n",
+      "exit": 1
+    }
+  },
+  "issue": "К в packages/core/src/plugin/vcs/git.ts получает статистику через --numstat. При разборе текста всего патча с исключением всех строк +++ и --- два добавления в данном примере не были бы учтены. Проверка статическая, новый Rust ещё не запускался.",
+  "checks": [
+    "fmt",
+    "check",
+    "clippy",
+    "bridge typecheck",
+    "bun run check 35/35"
+  ]
+}

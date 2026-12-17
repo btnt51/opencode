@@ -1,0 +1,439 @@
+[
+  {
+    "case": "clean",
+    "location": "selected",
+    "query": {
+      "mode": "working"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SELECTED"
+      },
+      "data": []
+    }
+  },
+  {
+    "case": "working",
+    "location": "selected",
+    "query": {
+      "mode": "working"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SELECTED"
+      },
+      "data": [
+        {
+          "file": "new/alpha.txt",
+          "patch": "diff --git a/new/alpha.txt b/new/alpha.txt\nnew file mode 100644\nindex 0000000..4a58007\n--- /dev/null\n+++ b/new/alpha.txt\n@@ -0,0 +1 @@\n+alpha\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "new/beta.txt",
+          "patch": "diff --git a/new/beta.txt b/new/beta.txt\nnew file mode 100644\nindex 0000000..1d3a15e\n--- /dev/null\n+++ b/new/beta.txt\n@@ -0,0 +1,2 @@\n+beta\n+second\n",
+          "additions": 2,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "obsolete.txt",
+          "patch": "diff --git a/obsolete.txt b/obsolete.txt\ndeleted file mode 100644\nindex 39e599f..0000000\n--- a/obsolete.txt\n+++ /dev/null\n@@ -1,2 +0,0 @@\n-remove one\n-remove two\n",
+          "additions": 0,
+          "deletions": 2,
+          "status": "deleted"
+        },
+        {
+          "file": "staged file.txt",
+          "patch": "diff --git a/staged file.txt b/staged file.txt\nnew file mode 100644\nindex 0000000..d552e68\n--- /dev/null\n+++ b/staged file.txt\t\n@@ -0,0 +1 @@\n+line in index\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "story.txt",
+          "patch": "diff --git a/story.txt b/story.txt\nindex f207dcc..079c32d 100644\n--- a/story.txt\n+++ b/story.txt\n@@ -1,20 +1,20 @@\n line-00\n line-01\n line-02\n line-03\n line-04\n line-05\n line-06\n line-07\n line-08\n line-09\n-feature commit\n+dirty строка\n line-11\n line-12\n line-13\n line-14\n line-15\n line-16\n line-17\n line-18\n line-19\n",
+          "additions": 1,
+          "deletions": 1,
+          "status": "modified"
+        },
+        {
+          "file": "untracked.txt",
+          "patch": "diff --git a/untracked.txt b/untracked.txt\nnew file mode 100644\nindex 0000000..3f4c56d\n--- /dev/null\n+++ b/untracked.txt\n@@ -0,0 +1 @@\n+untracked content\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "case": "compact",
+    "location": "selected",
+    "query": {
+      "mode": "working",
+      "context": 0,
+      "untracked": "files"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SELECTED"
+      },
+      "data": [
+        {
+          "file": "new/alpha.txt",
+          "patch": "diff --git a/new/alpha.txt b/new/alpha.txt\nnew file mode 100644\nindex 0000000..4a58007\n--- /dev/null\n+++ b/new/alpha.txt\n@@ -0,0 +1 @@\n+alpha\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "new/beta.txt",
+          "patch": "diff --git a/new/beta.txt b/new/beta.txt\nnew file mode 100644\nindex 0000000..1d3a15e\n--- /dev/null\n+++ b/new/beta.txt\n@@ -0,0 +1,2 @@\n+beta\n+second\n",
+          "additions": 2,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "obsolete.txt",
+          "patch": "diff --git a/obsolete.txt b/obsolete.txt\ndeleted file mode 100644\nindex 39e599f..0000000\n--- a/obsolete.txt\n+++ /dev/null\n@@ -1,2 +0,0 @@\n-remove one\n-remove two\n",
+          "additions": 0,
+          "deletions": 2,
+          "status": "deleted"
+        },
+        {
+          "file": "staged file.txt",
+          "patch": "diff --git a/staged file.txt b/staged file.txt\nnew file mode 100644\nindex 0000000..d552e68\n--- /dev/null\n+++ b/staged file.txt\t\n@@ -0,0 +1 @@\n+line in index\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "story.txt",
+          "patch": "diff --git a/story.txt b/story.txt\nindex f207dcc..079c32d 100644\n--- a/story.txt\n+++ b/story.txt\n@@ -11 +11 @@ line-09\n-feature commit\n+dirty строка\n",
+          "additions": 1,
+          "deletions": 1,
+          "status": "modified"
+        },
+        {
+          "file": "untracked.txt",
+          "patch": "diff --git a/untracked.txt b/untracked.txt\nnew file mode 100644\nindex 0000000..3f4c56d\n--- /dev/null\n+++ b/untracked.txt\n@@ -0,0 +1 @@\n+untracked content\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "case": "folders",
+    "location": "selected",
+    "query": {
+      "mode": "working",
+      "context": 3,
+      "untracked": "folders"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SELECTED"
+      },
+      "data": [
+        {
+          "file": "new/",
+          "patch": "Index: new/\n===================================================================\n--- new/\t\n+++ new/\t\n",
+          "additions": 0,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "obsolete.txt",
+          "patch": "diff --git a/obsolete.txt b/obsolete.txt\ndeleted file mode 100644\nindex 39e599f..0000000\n--- a/obsolete.txt\n+++ /dev/null\n@@ -1,2 +0,0 @@\n-remove one\n-remove two\n",
+          "additions": 0,
+          "deletions": 2,
+          "status": "deleted"
+        },
+        {
+          "file": "staged file.txt",
+          "patch": "diff --git a/staged file.txt b/staged file.txt\nnew file mode 100644\nindex 0000000..d552e68\n--- /dev/null\n+++ b/staged file.txt\t\n@@ -0,0 +1 @@\n+line in index\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "story.txt",
+          "patch": "diff --git a/story.txt b/story.txt\nindex f207dcc..079c32d 100644\n--- a/story.txt\n+++ b/story.txt\n@@ -8,7 +8,7 @@ line-06\n line-07\n line-08\n line-09\n-feature commit\n+dirty строка\n line-11\n line-12\n line-13\n",
+          "additions": 1,
+          "deletions": 1,
+          "status": "modified"
+        },
+        {
+          "file": "untracked.txt",
+          "patch": "diff --git a/untracked.txt b/untracked.txt\nnew file mode 100644\nindex 0000000..3f4c56d\n--- /dev/null\n+++ b/untracked.txt\n@@ -0,0 +1 @@\n+untracked content\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "case": "branch",
+    "location": "selected",
+    "query": {
+      "mode": "branch",
+      "base": "refs/heads/main"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SELECTED"
+      },
+      "data": [
+        {
+          "file": "new/alpha.txt",
+          "patch": "diff --git a/new/alpha.txt b/new/alpha.txt\nnew file mode 100644\nindex 0000000..4a58007\n--- /dev/null\n+++ b/new/alpha.txt\n@@ -0,0 +1 @@\n+alpha\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "new/beta.txt",
+          "patch": "diff --git a/new/beta.txt b/new/beta.txt\nnew file mode 100644\nindex 0000000..1d3a15e\n--- /dev/null\n+++ b/new/beta.txt\n@@ -0,0 +1,2 @@\n+beta\n+second\n",
+          "additions": 2,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "obsolete.txt",
+          "patch": "diff --git a/obsolete.txt b/obsolete.txt\ndeleted file mode 100644\nindex 39e599f..0000000\n--- a/obsolete.txt\n+++ /dev/null\n@@ -1,2 +0,0 @@\n-remove one\n-remove two\n",
+          "additions": 0,
+          "deletions": 2,
+          "status": "deleted"
+        },
+        {
+          "file": "staged file.txt",
+          "patch": "diff --git a/staged file.txt b/staged file.txt\nnew file mode 100644\nindex 0000000..d552e68\n--- /dev/null\n+++ b/staged file.txt\t\n@@ -0,0 +1 @@\n+line in index\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "story.txt",
+          "patch": "diff --git a/story.txt b/story.txt\nindex 5c58208..079c32d 100644\n--- a/story.txt\n+++ b/story.txt\n@@ -1,20 +1,20 @@\n line-00\n line-01\n line-02\n line-03\n line-04\n line-05\n line-06\n line-07\n line-08\n line-09\n-line-10\n+dirty строка\n line-11\n line-12\n line-13\n line-14\n line-15\n line-16\n line-17\n line-18\n line-19\n",
+          "additions": 1,
+          "deletions": 1,
+          "status": "modified"
+        },
+        {
+          "file": "untracked.txt",
+          "patch": "diff --git a/untracked.txt b/untracked.txt\nnew file mode 100644\nindex 0000000..3f4c56d\n--- /dev/null\n+++ b/untracked.txt\n@@ -0,0 +1 @@\n+untracked content\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "case": "branch-default",
+    "location": "selected",
+    "query": {
+      "mode": "branch"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SELECTED"
+      },
+      "data": [
+        {
+          "file": "new/alpha.txt",
+          "patch": "diff --git a/new/alpha.txt b/new/alpha.txt\nnew file mode 100644\nindex 0000000..4a58007\n--- /dev/null\n+++ b/new/alpha.txt\n@@ -0,0 +1 @@\n+alpha\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "new/beta.txt",
+          "patch": "diff --git a/new/beta.txt b/new/beta.txt\nnew file mode 100644\nindex 0000000..1d3a15e\n--- /dev/null\n+++ b/new/beta.txt\n@@ -0,0 +1,2 @@\n+beta\n+second\n",
+          "additions": 2,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "obsolete.txt",
+          "patch": "diff --git a/obsolete.txt b/obsolete.txt\ndeleted file mode 100644\nindex 39e599f..0000000\n--- a/obsolete.txt\n+++ /dev/null\n@@ -1,2 +0,0 @@\n-remove one\n-remove two\n",
+          "additions": 0,
+          "deletions": 2,
+          "status": "deleted"
+        },
+        {
+          "file": "staged file.txt",
+          "patch": "diff --git a/staged file.txt b/staged file.txt\nnew file mode 100644\nindex 0000000..d552e68\n--- /dev/null\n+++ b/staged file.txt\t\n@@ -0,0 +1 @@\n+line in index\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        },
+        {
+          "file": "story.txt",
+          "patch": "diff --git a/story.txt b/story.txt\nindex 5c58208..079c32d 100644\n--- a/story.txt\n+++ b/story.txt\n@@ -1,20 +1,20 @@\n line-00\n line-01\n line-02\n line-03\n line-04\n line-05\n line-06\n line-07\n line-08\n line-09\n-line-10\n+dirty строка\n line-11\n line-12\n line-13\n line-14\n line-15\n line-16\n line-17\n line-18\n line-19\n",
+          "additions": 1,
+          "deletions": 1,
+          "status": "modified"
+        },
+        {
+          "file": "untracked.txt",
+          "patch": "diff --git a/untracked.txt b/untracked.txt\nnew file mode 100644\nindex 0000000..3f4c56d\n--- /dev/null\n+++ b/untracked.txt\n@@ -0,0 +1 @@\n+untracked content\n",
+          "additions": 1,
+          "deletions": 0,
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "case": "committed",
+    "location": "selected",
+    "query": {
+      "mode": "committed",
+      "base": "refs/heads/main"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SELECTED"
+      },
+      "data": [
+        {
+          "file": "story.txt",
+          "patch": "diff --git a/story.txt b/story.txt\nindex 5c58208..f207dcc 100644\n--- a/story.txt\n+++ b/story.txt\n@@ -1,20 +1,20 @@\n line-00\n line-01\n line-02\n line-03\n line-04\n line-05\n line-06\n line-07\n line-08\n line-09\n-line-10\n+feature commit\n line-11\n line-12\n line-13\n line-14\n line-15\n line-16\n line-17\n line-18\n line-19\n",
+          "additions": 1,
+          "deletions": 1,
+          "status": "modified"
+        }
+      ]
+    }
+  },
+  {
+    "case": "committed-default",
+    "location": "selected",
+    "query": {
+      "mode": "committed"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SELECTED"
+      },
+      "data": [
+        {
+          "file": "story.txt",
+          "patch": "diff --git a/story.txt b/story.txt\nindex 5c58208..f207dcc 100644\n--- a/story.txt\n+++ b/story.txt\n@@ -1,20 +1,20 @@\n line-00\n line-01\n line-02\n line-03\n line-04\n line-05\n line-06\n line-07\n line-08\n line-09\n-line-10\n+feature commit\n line-11\n line-12\n line-13\n line-14\n line-15\n line-16\n line-17\n line-18\n line-19\n",
+          "additions": 1,
+          "deletions": 1,
+          "status": "modified"
+        }
+      ]
+    }
+  },
+  {
+    "case": "explicit-head",
+    "location": "selected",
+    "query": {
+      "mode": "committed",
+      "base": "HEAD"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SELECTED"
+      },
+      "data": []
+    }
+  },
+  {
+    "case": "missing-base",
+    "location": "selected",
+    "query": {
+      "mode": "branch",
+      "base": "missing-fixture-base"
+    },
+    "http": 503,
+    "body": {
+      "_tag": "ServiceUnavailableError",
+      "message": "No merge base available for missing-fixture-base",
+      "service": "vcs"
+    }
+  },
+  {
+    "case": "no-mode",
+    "location": "selected",
+    "query": {},
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Missing key\n  at [\"mode\"]",
+      "kind": "Query"
+    }
+  },
+  {
+    "case": "bad-mode",
+    "location": "selected",
+    "query": {
+      "mode": "unstaged"
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected Vcs.Mode\n  at [\"mode\"]",
+      "kind": "Query"
+    }
+  },
+  {
+    "case": "negative",
+    "location": "selected",
+    "query": {
+      "mode": "working",
+      "context": -1
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected a value greater than or equal to 0\n  at [\"context\"]",
+      "kind": "Query"
+    }
+  },
+  {
+    "case": "bad-untracked",
+    "location": "selected",
+    "query": {
+      "mode": "working",
+      "untracked": "no"
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected Vcs.Untracked\n  at [\"untracked\"]",
+      "kind": "Query"
+    }
+  },
+  {
+    "case": "source",
+    "location": "source",
+    "query": {
+      "mode": "working"
+    },
+    "http": 200,
+    "body": {
+      "location": {
+        "directory": "$SOURCE"
+      },
+      "data": []
+    }
+  }
+]

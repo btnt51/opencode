@@ -1,0 +1,252 @@
+{
+  "story": "6-038",
+  "task": "M5.18.r02",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Использовать в тесте исходный профиль запуска W02 без model-route. Проверить 15 ответов и GD04–05 на уже собранном Rust, регрессии и провести ревью.",
+  "result": "GD01–GD05. В выбранном worktree совпали все 15 исходных ответов и два последующих чтения. Состояние обоих деревьев сохранилось. Проверены регрессии создания worktree и diff сессии, клиент, плагины и TUI. Независимое ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "8384b169edb6456d5c32b23ad54335fd586c22b3",
+  "product_branch": "epic-six",
+  "binary_sha256": "818b0b82539b469d0285ef122a9ea826643c9c72a70b94fed66dbe580abb6f0a",
+  "cli_tree": "b0c1c91d9be27df1192cccba6a92d8d5b43ad493",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "87134875db2eec39a9f837d7afd8a8f999d67d46246f7095e6ac0a1d7343add4",
+      "clippy": "f0ead7f000753c2900165dcabd3c887275004af886a3a42fc3a9041a1161e9fb",
+      "build": "92c17890c073f6c3daa533667cbea9e92497acca01b87aa75a0d0aaf8cb8effe",
+      "cargo-tests": "d11963163115671d18bd4c667b37dd50788876ef8a35ab3306d6af9ba93c4551"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "77302165522d7ccfc589cae4da7423ba9d1db67bccbdd928dbc2b16de89cc115"
+  },
+  "public": [
+    {
+      "suite": "git-diff",
+      "passed": [
+        "test_public_git_diff_matrix_and_read_only_state"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3c6825cd96b3ae111862009cd0762bc512a7d1062b7ecbbd01cbc5486eb9b8da"
+    },
+    {
+      "suite": "worktree",
+      "passed": [
+        "test_create_explicit_and_default_head_worktrees_over_http",
+        "test_session_created_by_previous_binary_survives_reopen"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0641c03dac9a115a05d1b79ba7d7397a031eb09c168746f00be1dfe053e237ac"
+    },
+    {
+      "suite": "placement",
+      "passed": [
+        "test_manifest_git_remote_worktree_subpath_and_nested_marker_identity",
+        "test_move_expands_home_and_resolves_relative_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "60a2e064f4fc4075648cf9cbcb18b50f106406a452a227de1f6c1bdc1a66cf3c"
+    },
+    {
+      "suite": "snapshot-diff",
+      "passed": [
+        "test_write_and_next_step_snapshots_survive_session_reopen"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8b413b5123dea932fe16981be28960c8a71d2bf3e30ec363859ba982316e41cd"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a52feb1662a00a26f1a472875178000ae53cb44bc99424a53662fdcacacc2331"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e2a1f7f23d135a63ae9e44e4bfe02f5c8a5d7ab0d4f45ad74b717075f30949b0"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ad75575e2a5214d4c39b5a7e5247eefea2f83a4f444d4a70010092b8b8d1d20c"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, WebSocket, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-038. Один профиль OpenCode 2.3.2 и два дерева. Выбранный checkout создан через публичный API. Для разных вершин общая база A, при чтении проверялись индексы обоих деревьев и неизменность содержимого. Н M4.13.r03 применяется отдельно только к diff сессии.",
+    "original_profiles": 1,
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "git": "git version 2.47.3",
+    "inputs": {
+      "specs/evidence/rust-m5/6-038/reference.json.gz": "7b51ca68b6625c5a0f54163e38ea7a015c7e64ba7b76a08875cfae22a41c5410",
+      "specs/evidence/rust-m5/6-038/public.json": "b6781d02d9babf55036b543ec913c5b07eb63411f6339da79736eaa553b3f5e9",
+      "specs/evidence/rust-m5/6-038/observe-git-diff.py": "75304875045b0bebe86d2d4b39bb5bc0e9ebb941b459ff1c98113f181868a7cd",
+      "specs/evidence/rust-m5/6-038/reference-scope.md": "9a0656b8939002bd7c8a47c52f810aa3aa099e919a7053c3a1c2dbaea98d0599",
+      "specs/evidence/rust-m5/6-018/attempt-05.json": "3f86cb269ffcdcfe63853b8eac04d9a36e442d346c25cda89210c1469f6a1f38",
+      "specs/evidence/rust-m4-worktree-snapshot-diff/attempt-01.json": "e79cd0039d01fdd6205b4d882891e1e8b1fea5f900dd129c50a551926845a36e"
+    },
+    "pinned_files": {
+      "packages/schema/src/vcs.ts": "382ddf61a7e4aa7c8612b950d54cdc45e58c135a693dbab6d77db67961c7c949",
+      "packages/schema/src/file-diff.ts": "4a299caedfe79891ded263a76270650dbd362bb7470fc6033e7eef8d2baec04f",
+      "packages/schema/src/location.ts": "cc899b5b9430c1edf62f353c8f49611a382511a544c09889e2da24f9ab2ddec4",
+      "packages/protocol/src/groups/vcs.ts": "a428fbd933b0bd2a5f18211e53065bee315864e33b3733a35494d224a7f7a15c",
+      "packages/server/src/handlers/vcs.ts": "15a1dbb83a8ea1ea0743783fa3f8d5b6ea2b0d000fc44a08e0f7c201246c3560",
+      "packages/core/src/plugin/vcs/git.ts": "e586568822e22330f4d0526db4691600560ad5177114db90a939179208863303",
+      "packages/core/src/vcs.ts": "875b6933e73494f34e22eca789d1cca3cffb63b41f20a64dfcf58a8cda019fd2",
+      "packages/core/src/vcs/patch.ts": "f5e8d66d3dbbb5e49271992d44fc6a46cac6ec3195c57b29173b23db107d78b6",
+      "packages/core/test/vcs.test.ts": "ffab0d3963b54669672c591925934bdbc973d5444bc4cdc233d7736461e39e1c",
+      "packages/server/test/vcs.test.ts": "bb6c154b50dd65cd23c3b7b116a82256a0b10aca82cf1a4df911554dadd7ebbe"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "51211c29a13cc2a4f91464cf82d30fa1d9dfb410392009e9333fd82cc1ba5ecd",
+  "briefs": {
+    "rust-m5-git-diff-tester-v1.1.md": "88ee749e8413ad4e6b51396690e590991d063afad50ab50d82761df541da4cbe",
+    "rust-m5-git-diff-implementation-v1.1.md": "b40e0c92fd16153ffa351c45155acc9348d88c5105a914efbed93e1bbfb00e9d"
+  },
+  "changes": [
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_vcs.rs",
+    "rust/e2e/tests/git-diff/test_git_diff.py"
+  ],
+  "requirements": "GD01–GD05",
+  "public_passed": 17,
+  "qualification": {
+    "modes": {
+      "clean": {
+        "http": 200,
+        "records": 0
+      },
+      "working": {
+        "http": 200,
+        "records": 6
+      },
+      "compact": {
+        "http": 200,
+        "records": 6
+      },
+      "folders": {
+        "http": 200,
+        "records": 5
+      },
+      "branch": {
+        "http": 200,
+        "records": 6
+      },
+      "branch-default": {
+        "http": 200,
+        "records": 6
+      },
+      "committed": {
+        "http": 200,
+        "records": 1
+      },
+      "committed-default": {
+        "http": 200,
+        "records": 1
+      },
+      "explicit-head": {
+        "http": 200,
+        "records": 0
+      },
+      "missing-base": {
+        "http": 503,
+        "records": null
+      },
+      "no-mode": {
+        "http": 400,
+        "records": null
+      },
+      "bad-mode": {
+        "http": 400,
+        "records": null
+      },
+      "negative": {
+        "http": 400,
+        "records": null
+      },
+      "bad-untracked": {
+        "http": 400,
+        "records": null
+      },
+      "source": {
+        "http": 200,
+        "records": 0
+      }
+    },
+    "patches": "Полное сравнение пятнадцати ответов с подстановкой только двух временных каталогов. Контекст по умолчанию содержит все 20 строк, ограниченные ответы проверены с context=0 и 3. Явная и обычная база приводят к одной точке расхождения. HEAD как база даёт пустой результат в committed.",
+    "changes": "В рабочем дереве отдельно представлены добавленный в индекс файл с пробелом, удаление, изменённый текст с Unicode и три неотслеживаемых файла. В режиме folders пара файлов свёрнута в одну запись. Основное дерево без изменений.",
+    "independent": "Новый неотслеживаемый файл сверяется с Git отдельно. Строки с начальными ++ и +++ внутри данных учтены, получено 3 добавления. После его удаления исходное сравнение восстанавливается.",
+    "session_snapshot": {
+      "evidence_sha256": "4df4de8f08aca2cf518985bd6d669728c536c0ef649dfa455c05f9bfa0c6092e",
+      "expected_sha256": "dd9289d37b3f23c6ae114913ef1b58c4b72cee7cf22cc91a249a7adcd32f1e9e",
+      "expected_trees": {
+        "start": "f46a6a9d2d0dfeb46eba9132c1a874fd01cd776f",
+        "end": "fa0b386084e3a6e9c958e7456350eda68d19b8f6"
+      },
+      "sessions_reopened": true
+    },
+    "r01_previous_binary_sha256": "f79efbc287728a0eb675b82983dca5a9c8b2effd72b7d775c3ac000e25241e60"
+  },
+  "limits": "Квалифицированы выбранное отсоединённое и основное деревья с локальными ссылками и небольшими текстовыми файлами. Другие провайдеры VCS, callback плагина, бинарные и усечённые патчи, пользовательские Git-драйверы и ветки с удалённым origin этим наблюдением не проверялись. Очистка и конфликты worktree относятся к r04 и r05.",
+  "review_triage": "В первой версии счётчика исключались все строки, начинающиеся с +++ и ---. По К и локальному Git проверены три строки, включая похожие на заголовки. Теперь подсчёт учитывает границы блоков патча и отдельно проверяет код выхода Git. В первой попытке запустить HTTP-проверку был добавлен параметр model-route вне профиля W02. После возврата к точному профилю W02 все сравнения прошли без изменения ожиданий. Независимое ревью GD01–GD05 не выявило существенных замечаний."
+}
