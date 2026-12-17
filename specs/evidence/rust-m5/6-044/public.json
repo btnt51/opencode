@@ -1,0 +1,182 @@
+{
+  "version": "2.3.2",
+  "plugins": {
+    "refresh.ts": "5bc0fd9c4dab6cbb1d746d7452e7ed01b563935f68b9b28b267c38dbb8a8ea8a",
+    "token_consumer.ts": "b55629dcd9aa4518d31ed50680b1f52389a8cd03764b0cfac878e2e610e08686"
+  },
+  "initial": {
+    "id": "fixture-login",
+    "name": "Fixture Login",
+    "methods": [
+      {
+        "id": "fixture-code",
+        "type": "oauth",
+        "label": "Fixture Code"
+      }
+    ],
+    "connections": []
+  },
+  "cases": [
+    {
+      "name": "expired",
+      "events_before": [
+        "authorize",
+        "callback"
+      ],
+      "events_after": [
+        "authorize",
+        "callback",
+        "refresh"
+      ],
+      "requests": [
+        {
+          "path": "/v1/chat/completions",
+          "model": "token-model",
+          "response": "RESULT_1",
+          "auth_count": 1,
+          "matches": {
+            "a": false,
+            "b": true,
+            "c": false
+          },
+          "others_clean": true
+        }
+      ],
+      "input": "REFRESH_1",
+      "login": {
+        "label": "Test expired",
+        "code": "expired",
+        "mode": "code",
+        "completed": 204,
+        "status": "complete"
+      },
+      "connections_before": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ],
+      "connections_after": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ]
+    },
+    {
+      "name": "reuse",
+      "events_before": [
+        "authorize",
+        "callback",
+        "refresh"
+      ],
+      "events_after": [
+        "authorize",
+        "callback",
+        "refresh"
+      ],
+      "requests": [
+        {
+          "path": "/v1/chat/completions",
+          "model": "token-model",
+          "response": "RESULT_2",
+          "auth_count": 1,
+          "matches": {
+            "a": false,
+            "b": true,
+            "c": false
+          },
+          "others_clean": true
+        }
+      ],
+      "input": "REFRESH_2",
+      "connections_before": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ],
+      "connections_after": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ]
+    },
+    {
+      "name": "valid",
+      "events_before": [
+        "authorize",
+        "callback",
+        "refresh",
+        "authorize",
+        "callback"
+      ],
+      "events_after": [
+        "authorize",
+        "callback",
+        "refresh",
+        "authorize",
+        "callback"
+      ],
+      "requests": [
+        {
+          "path": "/v1/chat/completions",
+          "model": "token-model",
+          "response": "RESULT_3",
+          "auth_count": 1,
+          "matches": {
+            "a": false,
+            "b": false,
+            "c": true
+          },
+          "others_clean": true
+        }
+      ],
+      "input": "REFRESH_3",
+      "login": {
+        "label": "Test valid",
+        "code": "valid",
+        "mode": "code",
+        "completed": 204,
+        "status": "complete"
+      },
+      "connections_before": [
+        {
+          "type": "credential",
+          "id": "$ID2",
+          "label": "Test valid",
+          "method": "oauth"
+        },
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ],
+      "connections_after": [
+        {
+          "type": "credential",
+          "id": "$ID2",
+          "label": "Test valid",
+          "method": "oauth"
+        },
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ]
+    }
+  ]
+}
