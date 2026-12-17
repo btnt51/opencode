@@ -1,0 +1,412 @@
+{
+  "story": "6-047",
+  "task": "M5.08.r06",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Исправить только диагностику теста при обнаружении синтетического токена в потоках процесса. Повторить четыре профиля и проверить затронутую строку.",
+  "result": "SF01–SF05. Все четыре источника отказали до setup, при этом соседний плагин остался активным. Записи, метки и кратность запросов совпали с 2.3.2. Все шесть операций M5.08 проверены на одной сборке.",
+  "platform": "linux-arm64",
+  "product_revision": "3392a1de403cec214a7ced23fff84595b3954447",
+  "product_branch": "epic-six",
+  "binary_sha256": "d28500e030fb9240c286ef187bce929565fa0af518bd2e8cf0e176347676f15d",
+  "cli_tree": "bfb839c072db4c3bf55f128e68eeb6d0ad34a4a5",
+  "bridge_tree": "8fb90c7fc52978f99d1704964fdc0452cd8370e1",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "b2c020f27a01faabb96e5d55c11fd219cf7c484c9cf34b3342bfc8444d934c89",
+      "clippy": "520a2dfdec7786fd380c2ba4d4a0c5f0b1cb1b39a1783b8a6bbf09dd0c7a25da",
+      "build": "802338ffbeb86143ebd68dfca793bdd6ab761da92285bcb9c5466df19a78e8dc",
+      "cargo-tests": "e93aabb52a8c2e41da37e4bae0df5ba0efaf49b2b488730dd32d941c65523271"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "18f8ee4aba09bb84ba42f2d9af741d4adf46905a3a9ff82b114c84d31b1ee88b"
+  },
+  "public": [
+    {
+      "suite": "source-failure",
+      "passed": [
+        "test_broken_local_source",
+        "test_dependency_leaf_missing_source",
+        "test_missing_git_source",
+        "test_registry_missing_source"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "54f8860b3c0b0c401a491008173bcffb5739898a2aff8b88d8442a3cb8d835d1"
+    },
+    {
+      "suite": "package",
+      "passed": [
+        "test_agent_accepts_exact_plugin_target_and_closes",
+        "test_bridge_installs_and_activates_exact_registry_package"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0acf8138e61545af3e28ca013282ffcf9aa1e29b3507f2b5844f622396cf3ed6"
+    },
+    {
+      "suite": "local",
+      "passed": [
+        "test_agent_exports_directory",
+        "test_agent_fallback_directory",
+        "test_agent_j_direct_file",
+        "test_agent_j_directory",
+        "test_bridge_exports_directory",
+        "test_bridge_fallback_directory",
+        "test_bridge_j_direct_file",
+        "test_bridge_j_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "47bcfa700f37cc4d5beb7fc7265542b1057e26e00798ea5375ca2db81193a695"
+    },
+    {
+      "suite": "git",
+      "passed": [
+        "test_agent_accepts_full_commit_target_without_installing",
+        "test_agent_rejects_branch_target",
+        "test_agent_rejects_credentials_target",
+        "test_agent_rejects_query_target",
+        "test_agent_rejects_short_target",
+        "test_bridge_installs_full_commit_from_local_http_repository",
+        "test_bridge_rejects_all_invalid_targets"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "faea77d30557aebde8bf7e504fe7a15b7496c1d63902e30ddc895d90831203c4"
+    },
+    {
+      "suite": "dependency",
+      "passed": [
+        "test_cold_bridge_installs_pinned_dependency_graph"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "71a4b3727fd5ff6235960f60d0cfde0da31e8fb24e5ef5c1d96f83802f859025"
+    },
+    {
+      "suite": "options",
+      "passed": [
+        "test_explicit_config_plugin_options_are_typed_and_scoped"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "470e943ece9a722e3b7a1ae54980d3bd3274c975aa45c8042b7bc54962f8d000"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6e8e89605545b0553e7f30707d4a75d7002bb21ac9c860606086a8106e5de5ca"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1285df771cadb7160a1415732d4c6e22a96d5b060c0fd008a30f550d1510b21c"
+    },
+    {
+      "suite": "rpc",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "27e215a140c0a45afd6b173b1a9c4a39bdf1e773926965c84c2561de3882c1b6"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0a5d94a017352c088dda682d1554e552704a4110a596d8df2f26bb53d9efe83f"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fd8eb10945c2f830940092038dc6332ad346fa9ff1dda31fe7b1ee20d52fc458"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "be05e30584fc11234b81589694a5331315f4699406d1e2516147f7310410e8ae"
+    },
+    {
+      "suite": "denial",
+      "passed": [
+        "test_denied_database_open_keeps_public_storage_available"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a8dac857073b3d015e9ab2a9668917c653329c1da07fffec79984665b4d2cc48"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Четыре изолированных профиля 2.3.2 с одной исправной и одной неисправной загрузкой. Инвентарь после активации, учёт запросов и меток до остановки, сохранность входов. Значения ref в публичном представлении нормализованы.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-047/reference.json.gz": "21d9aa3822524aa8ffe1348a45aac70eb7e858857031fb5f3998aba84fd3f619",
+      "specs/evidence/rust-m5/6-047/public.json": "27f33764b5b76b8aa77182ae609583e6648731b40cfc89e3bd13e5fe2984c546",
+      "specs/evidence/rust-m5/6-047/reference-scope.md": "fb6fbfd739fc5c030e27af7aa262fff66134da0343123436ba78949c82186858",
+      "specs/evidence/rust-m5/6-047/observe-sources.py": "33b178627617aa3140ab70a377e6e7ac2149aabc83cf5b35eedc9a4a37f0438a",
+      "specs/evidence/rust-m5/6-047/project.py": "66b4aa6af37187e1e8fa9eb72ba87b5f959253011e5313d2ecfb09dc202e214c",
+      "specs/evidence/rust-m5/6-047/prepare.py": "6b34168659bec9f58186d77bedb8ac2048e979860b8952215174728b45470d82",
+      "specs/evidence/rust-m5/6-047/inputs.json": "c702d6ec098143e2a2f8947cdb3dfad8d3f7f4f91226a5d92e3fc5d4ca44c596",
+      "specs/evidence/rust-m5/6-026/registry/inputs.json": "3c04ed851333be269ff2e6fb3743fcfe0df81f2e38304a197eeb1731245a33bf",
+      "specs/evidence/rust-m5/6-026/public.json": "7b7d16f0f193bfe4fec9f65229d8da3c0f5174776a127ae60995dcf56382ae26",
+      "specs/evidence/rust-m5/6-027/public.json": "f3e974577d998a8cdafec75c68905b47c96558add43f39940aa61717a0b35e2a",
+      "specs/fixtures/rust-m0r1-plugin-remote/opaque-inputs.tar": "e79ff14a079391146b5e2725876238edb872f2b9867353d468d0d41bd7dfa503"
+    },
+    "pinned_files": {
+      "packages/core/src/plugin/module.ts": "b86b6f84b06ba89796618ee36db1bcb7364200107fa80e0f31296645804a1bb2",
+      "packages/core/src/plugin/supervisor.ts": "160341c6f193e6fb0d1b709200485fab6a6b30fe4f1eae6037d21acc732b4745",
+      "packages/core/src/config/plugin/source.ts": "d0babd1da99593f83d121f91efc8e177641e72ca154ab5eab0e8ef0c3c85059f",
+      "packages/util/src/npm.ts": "85d304a7a58d05ab3505d78bae590452fbb4ae697390cd6e5cfe72bdffc0ba34",
+      "packages/plugin/src/host.ts": "bed6c9ef56f82870c58a1af37608da6c3a04f0103c8d04d1b90115b7a0e79953"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "c01feac68858508e7f3af97902af3921088fbe63484b26b32e40a29be4b2fe00"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "f51869b8db85ece36be1acf367029cbf17b914990ceb89d1903138ba0254bada",
+  "briefs": {
+    "rust-m5-plugin-source-failure-tester-v1.0.md": "ba467c48c70f3fff44558633e9d332eeb726e5c4cf408bb3947425c613d1f0b9",
+    "rust-m5-plugin-source-failure-implementation-v1.0.md": "5f133d3a220c1a27978e0acd51273532dbaba66a24e35d089f5b5a935766e493"
+  },
+  "changes": [
+    "rust/bridge-host/sdk.ts",
+    "rust/e2e/tests/plugin-source-failure/test_plugin_source_failure.py"
+  ],
+  "public_passed": 53,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/package-plugin",
+      "git_object": "b9dae5ea5fac96899a510b66e54256b27dd3c1b0"
+    },
+    {
+      "path": "rust/e2e/tests/local-plugin",
+      "git_object": "96113bd386659e65b3877dba704a1ef3adfc0e76"
+    },
+    {
+      "path": "rust/e2e/tests/git-plugin",
+      "git_object": "a329d7e162e372a846e5e442c05c60ffb950ced3"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-dependencies",
+      "git_object": "bacc01c7ca318b60c94c2e88cf739d03bc8f0a7f"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-options",
+      "git_object": "7e4868b98a0d6546ad3261c0c5bf5a0ea74cfbf0"
+    },
+    {
+      "path": "rust/e2e/tests/login-hook",
+      "git_object": "21529b53b5628b495855c92f9f5673c7bf5f3a03"
+    },
+    {
+      "path": "rust/e2e/tests/rpc-correlation",
+      "git_object": "5f3092a1e96685c83ba2284d328f6583adae9cc3"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-storage-denial",
+      "git_object": "d5130448dc7af9b4ff873800ae9fa76d6c0ed183"
+    },
+    {
+      "path": "rust/e2e/test_bridge_m1a.py",
+      "git_object": "803e118d51b85d8119e83b23ab0811ec18aee22c"
+    },
+    {
+      "path": "rust/e2e/test_m1b_bridge.py",
+      "git_object": "c912defb1cb4feb1c26e7f57afa7aa7ca07c3338"
+    },
+    {
+      "path": "rust/e2e/test_m1c_bridge.py",
+      "git_object": "c766c22ddad85efed88af2153ea8c7c39ac137a9"
+    },
+    {
+      "path": "rust/e2e/fixtures",
+      "git_object": "7924e98a48123203a785e8e954a4b95376e65f53"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    }
+  ],
+  "qualification": {
+    "profiles": [
+      "registry",
+      "dependency",
+      "local",
+      "git"
+    ],
+    "traffic": {
+      "registry": 1,
+      "dependency": 7,
+      "local": 0,
+      "git": 11
+    },
+    "fixture_count": 26,
+    "flow": "Два явно выбранных источника в одном serve. Контрольный локальный пакет J активен, у второго источника нет id и регистрации. Проверены ошибка с повторным чтением, сохранение ref, отсутствие перехода на доступную замену и завершение до уборки."
+  },
+  "limits": "Холодная загрузка явно выбранных источников Promise в serve на Linux ARM64. Публичный bridge open проверяется отдельно. Отказ после начала setup, откат зарегистрированных обработчиков, замена версии в работающем процессе и полная очистка установочного кэша здесь не квалифицированы. Только локальные файлы и HTTP loopback без аутентификации. Нет проверки TLS или внешних реестров.",
+  "requirements": "SF01–SF05",
+  "m5_08": [
+    {
+      "step": "r01",
+      "story": "6-008",
+      "suites": [
+        "package"
+      ],
+      "passed": 2,
+      "previous_act": "specs/evidence/rust-m5/6-008/attempt-03.json",
+      "previous_sha256": "30d0396832e259f5d3cda627d2d4ca802dbedbe8995c9abaedbff6d8f99a8d70"
+    },
+    {
+      "step": "r02",
+      "story": "6-009",
+      "suites": [
+        "local"
+      ],
+      "passed": 8,
+      "previous_act": "specs/evidence/rust-m5/6-009/attempt-01.json",
+      "previous_sha256": "dde0f2d5f77e6d46046b6d369795ccbe5554c45795dcdd3a6f8ea66d708e2f8d"
+    },
+    {
+      "step": "r03",
+      "story": "6-010",
+      "suites": [
+        "git"
+      ],
+      "passed": 7,
+      "previous_act": "specs/evidence/rust-m5/6-010/attempt-01.json",
+      "previous_sha256": "5f9b44ab67006d147a774b2d5c43c118d367c937f9a7ad8b0e237b7ba02d30fd"
+    },
+    {
+      "step": "r04",
+      "story": "6-026",
+      "suites": [
+        "dependency"
+      ],
+      "passed": 1,
+      "previous_act": "specs/evidence/rust-m5/6-026/attempt-01.json",
+      "previous_sha256": "982d92f2ae763f8a0a8f77b7b90ba0635a4990ce0fc8efd4e01107272d512b68"
+    },
+    {
+      "step": "r05",
+      "story": "6-027",
+      "suites": [
+        "options"
+      ],
+      "passed": 1,
+      "previous_act": "specs/evidence/rust-m5/6-027/attempt-02.json",
+      "previous_sha256": "fcb2f6ca2a61fc5e43407698e308ad9e5464d310a089706d2be859cfcba126be"
+    },
+    {
+      "step": "r06",
+      "story": "6-047",
+      "suites": [
+        "source-failure"
+      ],
+      "passed": 4
+    }
+  ],
+  "review_triage": "Тест ошибочно требовал хеш вложенного реестра внутри ответов API. После независимой сверки двух файлов тест проверяет исходный порядок выбранных записей и второй GET в том же окне. Проверку продолжил тестер с чистым контекстом. Независимое ревью SF01–05 прошло. Дополнительная проверка координатора обнаружила раскрытие тестового значения в сообщении unittest при нештатном выводе токена. Теперь тест проверяет условие без вывода операндов. В запусках продукта утечки не наблюдалось. Повторная проверка искусственной ошибки и ревью SF05 подтвердили исправление."
+}

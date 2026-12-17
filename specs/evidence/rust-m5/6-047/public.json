@@ -1,0 +1,337 @@
+{
+  "version": "2.3.2",
+  "profiles": {
+    "registry": {
+      "config": {
+        "plugins": [
+          {
+            "package": "/sandbox/fixtures/j"
+          },
+          {
+            "package": "m0r1-missing-plugin@1.0.0"
+          }
+        ]
+      },
+      "plugins": [
+        {
+          "id": "fixture.javascript",
+          "source": {
+            "type": "local",
+            "path": "/sandbox/fixtures/j"
+          },
+          "features": {
+            "server": true
+          },
+          "state": {
+            "status": "active"
+          }
+        },
+        {
+          "source": {
+            "type": "package",
+            "target": "m0r1-missing-plugin@1.0.0"
+          },
+          "features": {
+            "server": true
+          },
+          "state": {
+            "status": "failed",
+            "error": "Plugin failed to load",
+            "ref": "<ref>"
+          }
+        }
+      ],
+      "markers": {
+        "j.json": {
+          "id": "fixture.javascript",
+          "revision": "a",
+          "options": {}
+        }
+      },
+      "traffic": [
+        {
+          "port": 49376,
+          "path": "/m0r1-missing-plugin",
+          "method": "GET",
+          "status": 404,
+          "authorization": false
+        }
+      ]
+    },
+    "dependency": {
+      "config": {
+        "plugins": [
+          {
+            "package": "/sandbox/fixtures/j"
+          },
+          {
+            "package": "fixture-dependency-plugin@1.0.0"
+          }
+        ]
+      },
+      "plugins": [
+        {
+          "id": "fixture.javascript",
+          "source": {
+            "type": "local",
+            "path": "/sandbox/fixtures/j"
+          },
+          "features": {
+            "server": true
+          },
+          "state": {
+            "status": "active"
+          }
+        },
+        {
+          "source": {
+            "type": "package",
+            "target": "fixture-dependency-plugin@1.0.0"
+          },
+          "features": {
+            "server": true
+          },
+          "state": {
+            "status": "failed",
+            "error": "Plugin failed to load",
+            "ref": "<ref>"
+          }
+        }
+      ],
+      "markers": {
+        "j.json": {
+          "id": "fixture.javascript",
+          "revision": "a",
+          "options": {}
+        }
+      },
+      "traffic": [
+        {
+          "port": 49376,
+          "path": "/fixture-dependency-plugin",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49376,
+          "path": "/fixture-dependency-helper",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49376,
+          "path": "/fixture-dependency-leaf",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49376,
+          "path": "/fixture-dependency-leaf/-/fixture-dependency-leaf-1.0.0.tgz",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49376,
+          "path": "/fixture-dependency-helper/-/fixture-dependency-helper-1.1.0.tgz",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49376,
+          "path": "/fixture-dependency-leaf/-/fixture-dependency-leaf-2.0.0.tgz",
+          "method": "GET",
+          "status": 404,
+          "authorization": false
+        },
+        {
+          "port": 49376,
+          "path": "/fixture-dependency-plugin/-/fixture-dependency-plugin-1.0.0.tgz",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        }
+      ]
+    },
+    "local": {
+      "config": {
+        "plugins": [
+          {
+            "package": "/sandbox/fixtures/j"
+          },
+          {
+            "package": "/sandbox/broken"
+          }
+        ]
+      },
+      "plugins": [
+        {
+          "id": "fixture.javascript",
+          "source": {
+            "type": "local",
+            "path": "/sandbox/fixtures/j"
+          },
+          "features": {
+            "server": true
+          },
+          "state": {
+            "status": "active"
+          }
+        },
+        {
+          "source": {
+            "type": "local",
+            "path": "/sandbox/broken"
+          },
+          "features": {
+            "server": true
+          },
+          "state": {
+            "status": "failed",
+            "error": "Plugin failed to load",
+            "ref": "<ref>"
+          }
+        }
+      ],
+      "markers": {
+        "j.json": {
+          "id": "fixture.javascript",
+          "revision": "a",
+          "options": {}
+        }
+      },
+      "traffic": []
+    },
+    "git": {
+      "config": {
+        "plugins": [
+          {
+            "package": "/sandbox/fixtures/j"
+          },
+          {
+            "package": "git+http://127.0.0.1:49377/plugin.git#ffffffffffffffffffffffffffffffffffffffff"
+          }
+        ]
+      },
+      "plugins": [
+        {
+          "id": "fixture.javascript",
+          "source": {
+            "type": "local",
+            "path": "/sandbox/fixtures/j"
+          },
+          "features": {
+            "server": true
+          },
+          "state": {
+            "status": "active"
+          }
+        },
+        {
+          "source": {
+            "type": "package",
+            "target": "git+http://127.0.0.1:49377/plugin.git#ffffffffffffffffffffffffffffffffffffffff"
+          },
+          "features": {
+            "server": true
+          },
+          "state": {
+            "status": "failed",
+            "error": "Plugin failed to load",
+            "ref": "<ref>"
+          }
+        }
+      ],
+      "markers": {
+        "j.json": {
+          "id": "fixture.javascript",
+          "revision": "a",
+          "options": {}
+        }
+      },
+      "traffic": [
+        {
+          "port": 49377,
+          "path": "/plugin.git/info/refs",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/HEAD",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/info/refs",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/HEAD",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/objects/34/19ffc7c33fe2872e355c08082ca3eb7dc46f35",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/objects/50/c065eec649039961ec51646f03e2bc514370ea",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/objects/84/2e59aa907f9f3df28562388e1c80b351d598c9",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/objects/b2/176fdf23a4f09ed4313c39d6e010eb14f25f6a",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/objects/40/2a05e77769f6cd40c76c146d058f974861adc5",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/objects/e6/ec808ebabf224f63772cc7bb5de1fc76fe0a8d",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        },
+        {
+          "port": 49377,
+          "path": "/plugin.git/objects/ea/eff0d628f1d16321041f4973df49678c602373",
+          "method": "GET",
+          "status": 200,
+          "authorization": false
+        }
+      ]
+    }
+  }
+}
