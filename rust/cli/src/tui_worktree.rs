@@ -75,7 +75,7 @@ pub(super) async fn route(api: &Api, method: &str, query: &str, body: &Value) ->
             }
             Err(message) => reply(
                 400,
-                json!({"_tag":"WorktreeError","name":"WorktreeError","data":{"message":message}}),
+                json!({"_tag":"WorktreeError","name":"WorktreeError","data":{"message":message,"forceRequired":null}}),
             ),
         };
     }

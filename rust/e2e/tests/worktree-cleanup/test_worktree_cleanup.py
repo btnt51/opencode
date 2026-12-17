@@ -401,7 +401,8 @@ class WorktreeCleanupTests(unittest.TestCase):
             expected = {
                 "_tag": "WorktreeError",
                 "name": "WorktreeError",
-                "data": {"message": "Invalid worktree directory: " + str(protected)},
+                "data": {"message": "Invalid worktree directory: " + str(protected),
+                         "forceRequired": None},
             }
             self.assertEqual(body, expected, "protected worktree deletion error body mismatch")
             self.assert_repositories_unchanged(before, profile, "after protected delete refusal")
