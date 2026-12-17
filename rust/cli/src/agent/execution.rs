@@ -2199,7 +2199,9 @@ impl Engine {
         }
         self.adapter.c.model_host.close().await;
         let coordinator = self.coordinator.clone();
-        tokio::time::timeout(Duration::from_secs(1), async {
+        // An interrupted MCP call may spend 250ms on its advisory notification
+        // and 1000ms terminating the session before the drain becomes idle.
+        tokio::time::timeout(Duration::from_secs(2), async {
             for s in coordinator.active().await {
                 coordinator.await_idle(&s).await;
             }
@@ -2211,7 +2213,9 @@ impl Engine {
         }
         // A graceful host close can issue reverse calls while releasing plugin
         // instances. Service those calls before acknowledging agent shutdown.
-        let mut bridge = tokio::time::timeout(Duration::from_secs(4), self.adapter.bridge.lock())
+        // Keep the existing ten-second combined wait budget: idle 2s, bridge
+        // lock 3s, then Bridge::shutdown's own 5s cleanup bound.
+        let mut bridge = tokio::time::timeout(Duration::from_secs(3), self.adapter.bridge.lock())
             .await
             .map_err(|_| "BRIDGE_FAILED")?;
         bridge.shutdown().await?;

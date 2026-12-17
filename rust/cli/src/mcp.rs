@@ -274,7 +274,7 @@ impl Connection {
             let _ = self
                 .client
                 .delete(self.url.clone())
-                .timeout(Duration::from_millis(2000))
+                .timeout(Duration::from_millis(1000))
                 .header("mcp-session-id", session)
                 .header("mcp-protocol-version", &self.version)
                 .send()
