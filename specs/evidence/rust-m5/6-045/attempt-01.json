@@ -1,0 +1,26 @@
+{
+  "story": "6-045",
+  "task": "M5.02.r04",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "scope": "Установить эталон ошибки и состояния при отказе refresh для истёкшего доступа, проверить отсутствие секрета, продолжение и ограничения M4. Зависимость 6-025 принята.",
+  "result": "Статическая проверка RR04 выявила передачу исходного message всех Integration.Authorization без проверки содержимого. При наличии Authorization Bearer или refresh_token в тексте плагина такой ответ раскрыл бы данные через SSE и историю. Остановлено до запуска теста, требуется узкая защита и отдельный контроль.",
+  "reference": "reference.json.gz",
+  "observed_types": [
+    "session.execution.failed",
+    "session.execution.succeeded",
+    "session.execution.succeeded"
+  ],
+  "observed_tcp": [
+    0,
+    1,
+    1
+  ],
+  "production_diff_sha256": "c91dcfddca746f710f0261faa3c367e4085d366ebff8ee0952f4a4669c033231",
+  "check": "static-RR04",
+  "fmt": true,
+  "cargo_check": true,
+  "clippy": true,
+  "root_tasks": 35,
+  "focused_test_run": false
+}

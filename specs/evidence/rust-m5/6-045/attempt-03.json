@@ -1,0 +1,341 @@
+{
+  "story": "6-045",
+  "task": "M5.02.r04",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Согласовать обработку фактической ошибки Integration.Authorization с типом канала Effect, сохранить фильтр сообщений и остальные пределы RR01–RR05. Повторить typecheck и выполнить проверку.",
+  "result": "RR01–RR05. Отказ автоматического обновления возвращает provider.auth без обращения к модели. Подключение сохраняется, два последующих задания завершаются успешно после одного повторного обновления.",
+  "platform": "linux-arm64",
+  "product_revision": "51f6d1de8d5b62f04e6a816727a3e81d77d26d74",
+  "product_branch": "epic-six",
+  "binary_sha256": "6b289a0acacbfdc8fbcfb1b54279a888bd116d7f2c3578b3f85cb45491c1adbd",
+  "cli_tree": "cd22fd422e6efb4ee525089d6087834f913225b4",
+  "bridge_tree": "cdb51a6c76035376e350a25c6da63bb50b64e6b9",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "50d7c5226c6686d9fd7d2627bd23839dc13ee8383fe9823565b691ccfacf358d",
+      "clippy": "d8e7be27693f18bdd0bb2bc7fac7ff672e29e0751c2e6f3e6d114e7550864c9f",
+      "build": "89aa4769e54bb50d65a67dd340ec1c8feb3090a58fc5bd94727365ba94745770",
+      "cargo-tests": "7b7f47d3277769f955bdb94dc94345ece72432cb6fad863521d3e4ded3214867"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "4130d5cce1c5bc818351576e9bdad433da5b1d9d43b74db0ef4ca2ce287156f8"
+  },
+  "public": [
+    {
+      "suite": "refusal",
+      "passed": [
+        "test_refusal_error_redacts_grant_and_retry_keeps_connection",
+        "test_refused_refresh_then_retry_and_reuse"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9d54a3bbc5c96405633379358b9e6a943fcf38366676776235cd87301b29196b"
+    },
+    {
+      "suite": "provider-error",
+      "passed": [
+        "test_provider_error_is_sanitized"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "eec231f2f073e6830d18d0d917d7df27ea2887cddb7dcd6baf0f142a02ae2cd1"
+    },
+    {
+      "suite": "refresh",
+      "passed": [
+        "test_oauth_refresh_reuses_and_replaces_connection"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3d2c913ba163ab48dc73c1e71743fa0363b1611d93cbf4445bead8d8525b8044"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f48a33844662ea0679ed35cf3b455efe8469963f20ddd37373d10f72fb342920"
+    },
+    {
+      "suite": "token",
+      "passed": [
+        "test_oauth_credential_is_applied_only_to_matching_model_requests"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ad97bda40cc552ae6b216890b86821e33d2160c52facd576f32c39959bda35e8"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "eea2f0496fafba8be209192b4a4e63420f5cc33cfee1f22e9f7958206243c7d1"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "73e6ca826f65e1dd564f7fd0a5d7443a9425e463517530b2ed6322d40098787a"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f9e1098f1ad60c68616ef57520ccfa411cec71811687eedcd2adee1e9e2a827b"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f3e9f56c25004da3e126550dfbe5ba5338d2d0c711166f22294bc689d3ab8f09"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f8f6bbfd5279010010406f64c3568e18d0555bb1c4f053ff34e0b819835c6fdb"
+    },
+    {
+      "suite": "tui-reopen",
+      "passed": [
+        "test_tui_restart_reopens_history_and_continues"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b5ebca8593fd200b77d6ac435cda4589ff54fa1ab69f2a7c4dd72f0e345070aa"
+    },
+    {
+      "suite": "goal-instructions",
+      "passed": [
+        "test_goal_command_instructions_and_rpc",
+        "test_goal_compaction_and_queued_continuation",
+        "test_goal_pauses_after_three_nonprogress_rounds"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4a6f220a67df9b1c9608f3c5ec95fa2cd643833453a2acecd0b7de7fe632f310"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Эталонный chat без отдельного ключа пакета. Один сервер и два плагина. Принято наблюдение без apiKey. При отказе refresh ошибку возвращают SSE и idle, запросов и соединений к модели нет. После отказа зафиксированы восстановление и повторное использование.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-045/reference.json.gz": "22811a8ec295b4d563313f58453632e146ac5d5e05d1c1dd4db1ebb8564afd22",
+      "specs/evidence/rust-m5/6-045/public.json": "68de983186ece0798d07c72bc7979c768998589670b174bff5e49f2246d46c73",
+      "specs/evidence/rust-m5/6-045/reference-scope.md": "2ac1580fb84e7b8f657987ea50474314ede544526219b6ccd3bef6c165ac4d14",
+      "specs/evidence/rust-m5/6-045/observe-refusal.py": "c2e82916d7dab6e52af875654d74b01b502b0331bb096eda88ebe9449b788b43",
+      "specs/evidence/rust-m5/6-045/refusal.ts": "b4708be390b0e05e2bcff012855bcc4cf02364ad7776d313ae74e3d7fdda7d1f",
+      "specs/evidence/rust-m0r2-plugin-success/current-stock-v232/core-run.json": "6c97ae6d564daf2e20bcc383cf840607bae12e5e3b16185667495ddedacb9731",
+      "specs/evidence/rust-m5/6-044/attempt-05.json": "fda761579553921aa5b2efdbb1f975362d343faf8008814c39409817be59c38f",
+      "specs/evidence/rust-m5/6-025/attempt-02.json": "14c1d166a0aa7b6e8c2aec35ae25bfdeafe2f4514440afe551ab5bbfece1a566",
+      "specs/evidence/rust-m5/6-025/reference.json": "6db7ac9b95dd6a2e298407d30e28fb60ce4dacc6a1e12f1f1f0a85c36bb4ab2e",
+      "specs/evidence/rust-m5/6-002/attempt-02.json": "4ad20e7a3b86217fa1bc969e4ccb8ffd8769a6deaab482c0dbc96e6634eb6777"
+    },
+    "pinned_files": {
+      "packages/core/src/plugin/hooks.ts": "2e475ccada7437c648d81c16403671deeb2de74517e4b05a397c5c2513cbbe48",
+      "packages/core/test/credential-refresh.test.ts": "60d90a54b5dd73a19eabcdaac7f4e06b88d66854a1cf76d218eb0ddfa74fa009",
+      "packages/core/src/integration.ts": "0f1f3db2541b39d558682825572e626cbf299800c8744718d2681ad4d5109a22",
+      "packages/core/src/credential.ts": "9e9236cef8c4e63b6fe34f6692cfc974435122accb1831ea4d4323c31726d887",
+      "packages/core/src/session/model-request.ts": "2a7b1730cb7b222347bec4b3bfbd7143574f1960ccec68ca3dff736ab36321ab",
+      "packages/core/src/model-resolver.ts": "1e8bfc94f9a33a32963af92dd276b09fe1ddc9f7b4796a575a38f7c1b418f7b7",
+      "packages/plugin/src/effect/integration.ts": "745f79056569ec4131b6858f136a466366b459081888607609293a2ab6e47b65",
+      "packages/ai/src/route/auth.ts": "c2d1eda060c9f2e566f2fe9f248151741307c7c00d801e02bf2ef4d469069a35",
+      "packages/ai/src/route/transport/http.ts": "cc9d039a29fe5e537c262f4bcb63843c75755aaed5fc0801cf3d0218993923e7",
+      "packages/ai/src/route/auth-options.ts": "1079b84a666ea943b799ae0bd275d4340aa9dc5b02627db2e5bb146f7449e37c",
+      "packages/server/src/handlers/integration.ts": "984cb1905ad84dd969d780fa739d0353710c312d2641c8494033e328d024a97c"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "1b048fda5394afa20a1464cc79779c8c1f605969fa86a39e2e321e582fc601a0"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "1ee6db1f9a49a6d8c8f4b27bd7999a71b15c7af1f8bb75fb2718f488c146e195",
+  "briefs": {
+    "rust-m5-provider-refusal-tester-v1.1.md": "3a0bc5fb6c4b1a52b6ecca73565454a44a0e7d34b3a49275d3e85d4a00292c02",
+    "rust-m5-provider-refusal-implementation-v1.1.md": "2db5c01a9066b9908681aca8fe3745b0df3b1dbb4cefb687508225b8d2da7947"
+  },
+  "changes": [
+    "rust/bridge-host/sdk.ts",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/agent/logical.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/e2e/tests/provider-refusal/test_provider_refusal.py"
+  ],
+  "public_passed": 26,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/login-hook",
+      "git_object": "21529b53b5628b495855c92f9f5673c7bf5f3a03"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/provider-token",
+      "git_object": "d3db761ea81690650b7b97170e3124c36e529a5f"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/provider-refresh",
+      "git_object": "d7ecce3955867b545b0c772e64b60a03fa020e71"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    }
+  ],
+  "qualification": {
+    "inputs": {
+      "refusal.ts": "b4708be390b0e05e2bcff012855bcc4cf02364ad7776d313ae74e3d7fdda7d1f",
+      "token_consumer.ts": "b55629dcd9aa4518d31ed50680b1f52389a8cd03764b0cfac878e2e610e08686"
+    },
+    "flow": "expires=1. Первый refresh отказал. История сохранила пользователя и ошибку provider.auth, без ответа модели. Второй refresh получил ту же пару и тот же срок, выдал новый доступ. Два запроса приняли обновлённый доступ. Один ID подключения.",
+    "refused": {
+      "type": "session.execution.failed",
+      "data": {
+        "sessionID": "$SESSION",
+        "error": {
+          "type": "provider.auth",
+          "message": "Fixture refresh denied"
+        }
+      }
+    },
+    "requests": [
+      {
+        "path": "/v1/chat/completions",
+        "model": "token-model",
+        "response": "RESULT_1",
+        "auth_count": 1,
+        "matches": {
+          "a": false,
+          "b": true
+        },
+        "others_clean": true
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "token-model",
+        "response": "RESULT_2",
+        "auth_count": 1,
+        "matches": {
+          "a": false,
+          "b": true
+        },
+        "others_clean": true
+      }
+    ]
+  },
+  "limits": "Один процесс и первичные текстовые запросы к локальному HTTP-приёмнику. Явный OAuth-метод Effect, без другого ключа у провайдера. Эталон с безопасным сообщением и отдельный контроль Bearer и refresh_token. Произвольный вывод сторонних плагинов вне проверки. Без 401, перезапуска, отзыва и конкуренции.",
+  "m4_agent": {
+    "disabled": {
+      "firstLifetime": {
+        "accepts": 0,
+        "requests": 0
+      },
+      "reopenLifetime": {
+        "accepts": 0,
+        "requests": 0
+      }
+    },
+    "evidence_sha256": "52529b8e271b41aeb15d83991bd60c90cc1d0c7865681e512c5807b19f1c888f",
+    "scope": "Самостоятельный Agent, configured, omitted и disabled. Прежняя проверка M4, перенос на другие режимы не заявлен."
+  },
+  "requirements": "RR01–RR05",
+  "product_unchanged": false,
+  "guard": {
+    "comparison": "Отдельный контроль RR04 без запуска Original. В тексте отказа присутствуют Bearer и refresh_token.",
+    "loaded_sha256": "a444272d2b3ebe972424660a2de97158a38873eba6d98d93c4eb293101d74240",
+    "expected": {
+      "type": "provider.auth",
+      "message": "Authorization failed"
+    }
+  },
+  "tui_reopen": {
+    "entry": "packages/cli/src/index.ts",
+    "runtime": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "profile": "Отдельный технический сервер без параметров V2 logical. Два запуска неизменённого терминального клиента в PTY с локальной моделью, повторное открытие и продолжение. Без утверждения о сохранности OAuth после restart.",
+    "packages/cli": "841f93abc164d7c834b470615cfc3c365c0d68e7",
+    "packages/tui": "2ce10e079bbf6f61bf5778d6d927211e9e4ed0e6"
+  },
+  "review_triage": "Наблюдение 2.3.2 для истёкшего доступа с зарегистрированным refresh показало одинаковую ошибку provider.auth в SSE и записи idle. В первом исполнении не было соединения с моделью. В контрольном профиле сообщение отказа безопасно. Прежняя общая ошибка скрывала причину отказа. В первой правке сообщение Integration.Authorization могло раскрыть значение Bearer или refresh_token. Дополнено RR04. Затем исправлена типизация реального канала ошибок SDK. Проверены обычный отказ и защитная замена текста. Независимое ревью CLEAR."
+}

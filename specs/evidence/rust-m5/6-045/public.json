@@ -1,0 +1,271 @@
+{
+  "version": "2.3.2",
+  "plugins": {
+    "refusal.ts": "b4708be390b0e05e2bcff012855bcc4cf02364ad7776d313ae74e3d7fdda7d1f",
+    "token_consumer.ts": "b55629dcd9aa4518d31ed50680b1f52389a8cd03764b0cfac878e2e610e08686"
+  },
+  "initial": {
+    "id": "fixture-login",
+    "name": "Fixture Login",
+    "methods": [
+      {
+        "id": "fixture-code",
+        "type": "oauth",
+        "label": "Fixture Code"
+      }
+    ],
+    "connections": []
+  },
+  "login": {
+    "label": "Test expired",
+    "code": "expired",
+    "mode": "code",
+    "completed": 204,
+    "status": "complete"
+  },
+  "cases": [
+    {
+      "name": "refused",
+      "events_before": [
+        "authorize",
+        "callback"
+      ],
+      "events_after": [
+        "authorize",
+        "callback",
+        "refresh.denied"
+      ],
+      "requests": [],
+      "inbox": [],
+      "active": {},
+      "input": "REFUSAL_1",
+      "terminal": {
+        "type": "session.execution.failed",
+        "data": {
+          "sessionID": "$SESSION",
+          "error": {
+            "type": "provider.auth",
+            "message": "Fixture refresh denied"
+          }
+        }
+      },
+      "messages": [
+        {
+          "type": "user",
+          "text": "REFUSAL_1"
+        },
+        {
+          "type": "idle",
+          "outcome": "failed",
+          "error": {
+            "type": "provider.auth",
+            "message": "Fixture refresh denied"
+          }
+        }
+      ],
+      "connections_before": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ],
+      "connections_after": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ]
+    },
+    {
+      "name": "retry",
+      "events_before": [
+        "authorize",
+        "callback",
+        "refresh.denied"
+      ],
+      "events_after": [
+        "authorize",
+        "callback",
+        "refresh.denied",
+        "refresh.accepted"
+      ],
+      "requests": [
+        {
+          "path": "/v1/chat/completions",
+          "model": "token-model",
+          "response": "RESULT_1",
+          "auth_count": 1,
+          "matches": {
+            "a": false,
+            "b": true
+          },
+          "others_clean": true
+        }
+      ],
+      "inbox": [],
+      "active": {},
+      "input": "REFUSAL_2",
+      "terminal": {
+        "type": "session.execution.succeeded",
+        "data": {
+          "sessionID": "$SESSION"
+        }
+      },
+      "messages": [
+        {
+          "type": "user",
+          "text": "REFUSAL_1"
+        },
+        {
+          "type": "idle",
+          "outcome": "failed",
+          "error": {
+            "type": "provider.auth",
+            "message": "Fixture refresh denied"
+          }
+        },
+        {
+          "type": "user",
+          "text": "REFUSAL_2"
+        },
+        {
+          "type": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "RESULT_1"
+            }
+          ],
+          "finish": "stop"
+        },
+        {
+          "type": "idle",
+          "outcome": "succeeded"
+        }
+      ],
+      "connections_before": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ],
+      "connections_after": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ]
+    },
+    {
+      "name": "reuse",
+      "events_before": [
+        "authorize",
+        "callback",
+        "refresh.denied",
+        "refresh.accepted"
+      ],
+      "events_after": [
+        "authorize",
+        "callback",
+        "refresh.denied",
+        "refresh.accepted"
+      ],
+      "requests": [
+        {
+          "path": "/v1/chat/completions",
+          "model": "token-model",
+          "response": "RESULT_2",
+          "auth_count": 1,
+          "matches": {
+            "a": false,
+            "b": true
+          },
+          "others_clean": true
+        }
+      ],
+      "inbox": [],
+      "active": {},
+      "input": "REFUSAL_3",
+      "terminal": {
+        "type": "session.execution.succeeded",
+        "data": {
+          "sessionID": "$SESSION"
+        }
+      },
+      "messages": [
+        {
+          "type": "user",
+          "text": "REFUSAL_1"
+        },
+        {
+          "type": "idle",
+          "outcome": "failed",
+          "error": {
+            "type": "provider.auth",
+            "message": "Fixture refresh denied"
+          }
+        },
+        {
+          "type": "user",
+          "text": "REFUSAL_2"
+        },
+        {
+          "type": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "RESULT_1"
+            }
+          ],
+          "finish": "stop"
+        },
+        {
+          "type": "idle",
+          "outcome": "succeeded"
+        },
+        {
+          "type": "user",
+          "text": "REFUSAL_3"
+        },
+        {
+          "type": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "RESULT_2"
+            }
+          ],
+          "finish": "stop"
+        },
+        {
+          "type": "idle",
+          "outcome": "succeeded"
+        }
+      ],
+      "connections_before": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ],
+      "connections_after": [
+        {
+          "type": "credential",
+          "id": "$ID1",
+          "label": "Test expired",
+          "method": "oauth"
+        }
+      ]
+    }
+  ]
+}
