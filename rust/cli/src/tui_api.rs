@@ -20,6 +20,7 @@ pub(super) struct Api {
     project: Value,
     worktree_access: Box<dyn Fn(&std::path::Path) -> bool + Send + Sync>,
     config: tui_config::Config,
+    catalog: crate::model_selection::Catalog,
     discovery: tui_discovery::Catalog,
     pub(super) url: Mutex<String>,
     events: tokio::sync::broadcast::Sender<String>,
@@ -83,6 +84,7 @@ impl Api {
             model: get("--model")?.into(),
             project,
             worktree_access,
+            catalog: crate::model_selection::Catalog::new(&config.entries, &config.models),
             config,
             discovery,
             url: Mutex::new(String::new()),
@@ -107,9 +109,20 @@ impl Api {
         json!({"directory":self.directory,"project":self.project})
     }
     fn agents(&self) -> Vec<Value> {
+        if !self.catalog.agents().is_empty() {
+            return self.catalog.agents().to_vec();
+        }
         vec![
             json!({"id":"rust","name":"rust","description":"Experimental native text-only backend","mode":"primary","hidden":false,"model":self.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}),
         ]
+    }
+    fn selected(&self, sid: &str) -> (String, Value) {
+        let session = self.session(sid).unwrap_or(Value::Null);
+        let agent = session["agent"].as_str().unwrap_or("rust");
+        match self.catalog.select(agent, session.get("model")) {
+            Ok(Some(model)) => (model.agent, model.public),
+            _ => (agent.to_owned(), self.model()),
+        }
     }
     fn model_info(&self) -> Value {
         json!({"id":self.model,"modelID":self.model,"providerID":"rust","name":format!("{} (experimental text-only)",self.model),"capabilities":{"tools":false,"input":["text"],"output":["text"]},"variants":[],"time":{"released":0},"cost":[],"status":"alpha","enabled":true,"limit":{"context":65536,"output":256}})
@@ -213,14 +226,16 @@ impl Api {
             .lock()
             .unwrap()
             .insert(sid.into(), json!({"id":mid,"text":"","started":started}));
-        self.event("session.step.started",json!({"sessionID":sid,"assistantMessageID":mid,"agent":"rust","model":self.model(),"started":started}));
+        let (agent, model) = self.selected(sid);
+        self.event("session.step.started",json!({"sessionID":sid,"assistantMessageID":mid,"agent":agent,"model":model,"started":started}));
         self.event(
             "session.text.started",
             json!({"sessionID":sid,"assistantMessageID":mid,"ordinal":0}),
         );
     }
     fn finish_span(&self, sid: &str, span: Value) -> bool {
-        let mut message = json!({"id":span["id"],"type":"assistant","agent":"rust","model":self.model(),"time":{"created":span["started"],"completed":now()},"content":[{"type":"text","text":span["text"]}],"finish":"stop"});
+        let (agent, model) = self.selected(sid);
+        let mut message = json!({"id":span["id"],"type":"assistant","agent":agent,"model":model,"time":{"created":span["started"],"completed":now()},"content":[{"type":"text","text":span["text"]}],"finish":"stop"});
         if let Some(first_token) = span.get("firstToken") {
             message["time"]["firstToken"] = first_token.clone();
         }
@@ -759,6 +774,9 @@ fn reconcile_history<'a>(
                 value.as_object_mut().ok_or(())?.remove("seq");
                 value
             }
+            None if message["type"] == "model-switched" => {
+                let mut value = message.clone(); value.as_object_mut().ok_or(())?.remove("seq"); value
+            }
             None if message["type"] == "compaction" && matches!(message["status"].as_str(), Some("completed" | "failed")) => message.clone(),
             Some("assistant") if message["tool_calls"].as_array().is_some_and(|calls| !calls.is_empty()) => {
                 tool_assistant(message, &messages[position + 1..], session)?
@@ -769,7 +787,11 @@ fn reconcile_history<'a>(
                 continue;
             },
             Some("assistant") => {
-                let value = assistants[assistant].clone();
+                let mut value = assistants[assistant].clone();
+                // Preserve the model that actually produced each historical span.
+                for key in ["model","agent"] {
+                    if let Some(selected) = message.get(key) { value[key] = selected.clone(); }
+                }
                 assistant += 1;
                 value
             }
@@ -1356,7 +1378,9 @@ async fn route_api(
                 };
                 Some(json!({"location":location,"data":data}))
             }
-            "/api/model/default" => Some(json!({"location":location,"data":api.model_info()})),
+            "/api/model/default" => Some(
+                json!({"location":location,"data":api.catalog.default_model().cloned().unwrap_or_else(|| api.model_info())}),
+            ),
             "/api/agent" => Some(json!({"location":location,"data":api.agents()})),
             "/api/provider" => Some(
                 json!({"location":location,"data":if api.config.providers.is_empty() { vec![json!({"id":"rust","name":"Experimental native text-only","activation":"enabled","package":"rust"})] } else { api.config.providers.clone() }}),
@@ -1422,11 +1446,20 @@ async fn session_route(
         return reply(200, json!({"data":data}));
     }
     if path == "/api/session" && method == "POST" {
-        if body.get("agent").is_some_and(|v| v != "rust")
-            || body.get("model").is_some_and(|v| v != &api.model())
-            || body
-                .get("location")
-                .is_some_and(|v| v["directory"] != api.directory)
+        if body.get("agent").is_some_and(|v| {
+            v.as_str()
+                .is_none_or(|agent| !api.catalog.valid_agent(agent))
+        }) || body.get("model").is_some_and(|v| {
+            if api.catalog.configured() {
+                crate::model_selection::explicit(v)
+                    .ok()
+                    .is_none_or(|model| api.catalog.find(&model).is_none())
+            } else {
+                v != &api.model()
+            }
+        }) || body
+            .get("location")
+            .is_some_and(|v| v["directory"] != api.directory)
         {
             return failure(400, "Unsupported selection");
         }
@@ -1445,6 +1478,15 @@ async fn session_route(
             None => api.id("ses"),
         };
         let mut request = json!({"op":"session.create","sessionID":sid});
+        if api.catalog.configured() {
+            request["agent"] = body
+                .get("agent")
+                .cloned()
+                .unwrap_or_else(|| json!(api.catalog.default_agent()));
+            if let Some(model) = body.get("model") {
+                request["model"] = model.clone();
+            }
+        }
         if let Some(rules) = body.get("permissions") {
             request["permissions"] = rules.clone();
         }
@@ -1464,6 +1506,18 @@ async fn session_route(
         if body.get("title").is_none() {
             session.as_object_mut().unwrap().remove("title");
         }
+        if api.catalog.configured() {
+            session["agent"] = body
+                .get("agent")
+                .cloned()
+                .unwrap_or_else(|| json!(api.catalog.default_agent()));
+            match body.get("model") {
+                Some(model) => session["model"] = crate::model_selection::explicit(model).unwrap(),
+                None => {
+                    session.as_object_mut().unwrap().remove("model");
+                }
+            }
+        }
         if body.get("title").is_some_and(|v| !v.is_string()) {
             return failure(400, "Invalid title");
         }
@@ -1482,6 +1536,14 @@ async fn session_route(
         let mut created = json!({"sessionID":sid,"projectID":api.project["id"],"location":{"directory":api.directory},"slug":sid,"title":body["title"],"agent":"rust","model":api.model(),"version":"2.0.16+rust-tui-mvp"});
         if body.get("title").is_none() {
             created.as_object_mut().unwrap().remove("title");
+        }
+        if api.catalog.configured() {
+            created["agent"] = session["agent"].clone();
+            if let Some(model) = session.get("model") {
+                created["model"] = model.clone();
+            } else {
+                created.as_object_mut().unwrap().remove("model");
+            }
         }
         api.event("session.created", created);
         return reply(200, json!({"data":session}));
@@ -1616,6 +1678,36 @@ async fn session_route(
                 }
             }
             reply(200, json!({"data":effective_session(session)}))
+        }
+        ("POST", "model") if api.catalog.configured() => {
+            let model = match rpc(
+                state,
+                json!({"op":"session.model.set","sessionID":sid,"model":body["model"]}),
+            )
+            .await
+            {
+                Ok(model) => model,
+                Err(status) => return failure(status, "Model selection failed"),
+            };
+            let mut session = session;
+            session["model"] = model;
+            session["time"]["updated"] = json!(now());
+            if api
+                .db
+                .lock()
+                .unwrap()
+                .execute(
+                    "UPDATE tui_sessions SET data=? WHERE id=?",
+                    params![session.to_string(), sid],
+                )
+                .is_err()
+            {
+                return failure(503, "Storage unavailable");
+            }
+            Response::builder()
+                .status(204)
+                .body(Full::new(Bytes::new()).boxed_unsync())
+                .unwrap()
         }
         ("POST", "agent") | ("POST", "model") => {
             if action == "agent" && body["agent"] != "rust"

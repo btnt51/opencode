@@ -30,11 +30,19 @@ pub(super) async fn call(
     mut input: Value,
     cancel: CancelSignal,
 ) -> Result<Value> {
-    let selected = {
+    let (selected, model) = {
         let db = db.lock().unwrap();
         input["nativeSession"] = native_snapshot(c, &db, session)?;
-        selection(&db, session)?
+        (
+            selection(&db, session)?,
+            crate::model_selection::resolve(&db, &c.catalog, session)?,
+        )
     };
+    if let Some(model) = &model {
+        crate::model_selection::prepare(model, &mut input)?;
+        input["nativeSession"]["model"] = model.public.clone();
+        input["nativeSession"]["agent"] = json!(model.agent);
+    }
     let selected = if selected.is_null() {
         json!({"mode":"effect","paths":[]})
     } else {
@@ -52,7 +60,13 @@ pub(super) async fn call(
     if cancel.is_cancelled() {
         return Err("INTERRUPTED");
     }
-    result
+    result.map(|mut result| {
+        if let Some(model) = model {
+            result["provenance"]["model"] = model.public;
+            result["provenance"]["agent"] = json!(model.agent);
+        }
+        result
+    })
 }
 
 pub(super) async fn compact(

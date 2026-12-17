@@ -63,6 +63,7 @@ pub(super) fn worktree_project(directory: &str) -> Result<Value> {
 }
 
 struct Config {
+    catalog: crate::model_selection::Catalog,
     provider_disabled: bool,
     mcp_policy: Option<mcp::Policy>,
     mcp_auth: Arc<mcp_auth::Registry>,
@@ -566,6 +567,7 @@ fn config(args: &[OsString]) -> Result<Config> {
     }
     let mcp_auth = mcp_auth::Registry::load(&directory, mcp_policy.as_ref());
     Ok(Config {
+        catalog: crate::model_selection::Catalog::new(&[], &[]),
         provider_disabled,
         mcp_policy,
         mcp_auth,
@@ -711,6 +713,7 @@ fn database(c: &Config) -> Result<Connection> {
     db.execute_batch("CREATE TABLE IF NOT EXISTS session_locations(session TEXT PRIMARY KEY, directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS session_runtime_locations(session TEXT PRIMARY KEY,directory TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")?;
     projection::initialize(&db)?;
     plugin_storage::initialize(&db)?;
+    crate::model_selection::initialize(&db)?;
     if c.permission.is_some()
         || c.locations
             .values()
@@ -1175,6 +1178,11 @@ fn normalize_provider_messages(
                     .is_none_or(|seq| seq >= epoch)
         });
     }
+    messages.retain(|message| {
+        !message
+            .get("type")
+            .is_some_and(|kind| kind.is("model-switched"))
+    });
     let restart_notices = if logical && tui_compat {
         session_storage::restart_notice_sequences(db, session)?
     } else {
@@ -1566,9 +1574,16 @@ fn start(args: &[OsString], transport: bool, tui_compat: bool) -> ExitCode {
         Ok(mut c) => {
             c.transport = transport;
             c.tui_compat = tui_compat;
+            if tui_compat {
+                c.catalog = crate::model_selection::Catalog::load(&c.directory);
+            }
             for profile in c.locations.values_mut() {
                 Arc::get_mut(profile).unwrap().transport = transport;
                 Arc::get_mut(profile).unwrap().tui_compat = tui_compat;
+                if tui_compat {
+                    let profile = Arc::get_mut(profile).unwrap();
+                    profile.catalog = crate::model_selection::Catalog::load(&profile.directory);
+                }
             }
             Arc::new(c)
         }

@@ -619,6 +619,14 @@ impl Native<'_> {
             return Ok(false);
         }
         let mut assistant = json!({"id":input.assistant_id,"role":"assistant","content":content,"tool_calls":calls});
+        if let Some(model) = crate::model_selection::resolve(
+            &self.db.lock().unwrap(),
+            &self.c.catalog,
+            &self.session,
+        )? {
+            assistant["model"] = model.public;
+            assistant["agent"] = json!(model.agent);
+        }
         if let Some(code) = failed {
             assistant["finish"] = json!("error");
             assistant["error"] = json!({"code":code});

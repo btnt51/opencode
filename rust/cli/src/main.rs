@@ -1,4 +1,5 @@
 mod agent;
+mod model_selection;
 mod plugin_config;
 mod reference;
 mod retry;

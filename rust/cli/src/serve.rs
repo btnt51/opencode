@@ -27,7 +27,7 @@ mod command_render;
 #[path = "tui_api.rs"]
 mod tui_api;
 #[path = "tui_config.rs"]
-mod tui_config;
+pub(crate) mod tui_config;
 #[path = "tui_discovery.rs"]
 mod tui_discovery;
 

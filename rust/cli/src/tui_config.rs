@@ -7,14 +7,14 @@ mod catalog;
 #[path = "tui_variants.rs"]
 mod variants;
 
-pub(super) struct Config {
-    pub(super) entries: Vec<Value>,
+pub(crate) struct Config {
+    pub(crate) entries: Vec<Value>,
     pub(super) providers: Vec<Value>,
-    pub(super) models: Vec<Value>,
+    pub(crate) models: Vec<Value>,
 }
 
 impl Config {
-    pub(super) fn load(directory: &str) -> Self {
+    pub(crate) fn load(directory: &str) -> Self {
         let mut config = Self {
             entries: Vec::new(),
             providers: Vec::new(),

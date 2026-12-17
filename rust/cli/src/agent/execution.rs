@@ -1361,6 +1361,15 @@ impl Engine {
                         params![s, selected.to_string()],
                     )
                     .map_err(|_| "STORAGE_FAILED")?;
+                    if adapter && c.tui_compat {
+                        crate::model_selection::create(
+                            &db,
+                            &c.catalog,
+                            s,
+                            r["agent"].as_str(),
+                            r.get("model"),
+                        )?;
+                    }
                     if c.permission.is_some() {
                         db.execute(
                             "INSERT INTO session_permission VALUES (?,?)",
@@ -1489,6 +1498,45 @@ impl Engine {
             .map(Some);
         }
         let h = history(&self.adapter.db.lock().unwrap(), s)?;
+        if op == "session.model.set" {
+            if !adapter || !c.tui_compat {
+                return Err("INVALID_REQUEST");
+            }
+            if self.coordinator.is_active(s).await {
+                return Err("BUSY");
+            }
+            let db = self.adapter.db.lock().unwrap();
+            db.execute_batch("SAVEPOINT select_model;")
+                .map_err(|_| "STORAGE_FAILED")?;
+            let changed = (|| {
+                let (previous, model) =
+                    crate::model_selection::switch(&db, &c.catalog, s, &r["model"])?;
+                let id: String = db
+                    .query_row("SELECT 'msg_' || lower(hex(randomblob(16)))", [], |row| {
+                        row.get(0)
+                    })
+                    .map_err(|_| "STORAGE_FAILED")?;
+                append(
+                    &db,
+                    s,
+                    vec![
+                        json!({"id":id,"type":"model-switched","model":r["model"],"previous":previous,"time":{"created":retry::now()}}),
+                    ],
+                )?;
+                Ok(model)
+            })();
+            match changed {
+                Ok(model) => {
+                    db.execute_batch("RELEASE select_model;")
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    return Ok(Some(model));
+                }
+                Err(code) => {
+                    let _ = db.execute_batch("ROLLBACK TO select_model; RELEASE select_model;");
+                    return Err(code);
+                }
+            }
+        }
         if op == "session.goal.start" {
             if !adapter || !c.tui_compat || !r["text"].is_string() {
                 return Err("INVALID_REQUEST");
