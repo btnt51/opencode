@@ -1,4 +1,5 @@
 mod agent;
+mod command_render;
 mod model_selection;
 mod plugin_config;
 mod reference;

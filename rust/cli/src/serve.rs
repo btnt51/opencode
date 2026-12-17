@@ -22,8 +22,6 @@ use tokio::sync::{mpsc, oneshot, Semaphore};
 #[path = "mcp_client_ws.rs"]
 mod mcp_client_ws;
 
-#[path = "command_render.rs"]
-mod command_render;
 #[path = "tui_api.rs"]
 mod tui_api;
 #[path = "tui_config.rs"]

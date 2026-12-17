@@ -30,6 +30,10 @@ pub struct CancelSignal {
     state: watch::Receiver<bool>,
 }
 impl CancelSignal {
+    pub fn channel() -> (watch::Sender<bool>, Self) {
+        let (send, state) = watch::channel(false);
+        (send, Self { state })
+    }
     pub fn is_cancelled(&self) -> bool {
         *self.state.borrow()
     }

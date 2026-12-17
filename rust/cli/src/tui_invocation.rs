@@ -114,16 +114,24 @@ pub(super) async fn route(
     }
     let text = body["text"].as_str().unwrap();
     let rendered = if api.discovery.builtin_commands.contains(name) {
-        super::super::command_render::builtin(
+        crate::command_render::builtin(
             template,
             text,
             api.project["directory"].as_str().unwrap_or(&api.directory),
         )
     } else {
-        let Some(rendered) = super::super::command_render::render(template, text) else {
-            return failure(501, "Shell interpolation unsupported");
-        };
-        rendered
+        match crate::command_render::render(template, text) {
+            Some(rendered) => rendered,
+            None => {
+                if !api.discovery.trusted_commands.contains(name) {
+                    return failure(403, "Command execution not permitted");
+                }
+                match rpc(state, json!({"op":"session.command.render","sessionID":sid,"name":name,"template":template,"text":text})).await {
+                    Ok(value) => match value.as_str() { Some(text) => text.to_owned(), None => return failure(400, "Command execution failed") },
+                    Err(_) => return failure(403, "Command execution not permitted"),
+                }
+            }
+        }
     };
     let item = api.id("msg");
     let delivery = body["delivery"].as_str().unwrap_or("steer");

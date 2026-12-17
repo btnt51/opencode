@@ -4,9 +4,6 @@ use super::*;
 // aliases/descriptors/future sidecars. Keep the existing filesystem and devices.
 #[cfg(target_os = "linux")]
 pub(super) fn command(c: &Config) -> Result<(Command, Vec<std::fs::File>)> {
-    use std::os::fd::AsRawFd;
-    use std::os::unix::process::CommandExt;
-
     let mut command = Command::new("/usr/bin/bwrap");
     command.args([
         "--unshare-user",
@@ -20,9 +17,25 @@ pub(super) fn command(c: &Config) -> Result<(Command, Vec<std::fs::File>)> {
         "--cap-drop",
         "ALL",
     ]);
+    let masks = protect(&mut command, c, None)?;
+    command.arg("--").arg(&c.bun);
+    Ok((command, masks))
+}
+
+#[cfg(target_os = "linux")]
+pub(super) fn protect(
+    command: &mut Command,
+    c: &Config,
+    visible: Option<&std::path::Path>,
+) -> Result<Vec<std::fs::File>> {
+    use std::os::fd::AsRawFd;
+    use std::os::unix::process::CommandExt;
     let mut masks = Vec::new();
     for suffix in ["", "-wal", "-shm", "-journal"] {
         let path = format!("{}{suffix}", c.db);
+        if visible.is_some_and(|root| !std::path::Path::new(&path).starts_with(root)) {
+            continue;
+        }
         match std::fs::metadata(&path) {
             Ok(metadata) if metadata.is_file() => {}
             Err(error) if !suffix.is_empty() && error.kind() == io::ErrorKind::NotFound => continue,
@@ -53,8 +66,7 @@ pub(super) fn command(c: &Config) -> Result<(Command, Vec<std::fs::File>)> {
             Ok(())
         });
     }
-    command.arg("--").arg(&c.bun);
-    Ok((command, masks))
+    Ok(masks)
 }
 
 #[cfg(not(target_os = "linux"))]

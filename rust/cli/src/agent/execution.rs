@@ -48,6 +48,7 @@ struct Wait {
     detach: watch::Sender<bool>,
     task: tokio::task::JoinHandle<()>,
     resume: bool,
+    cancel: Option<watch::Sender<bool>>,
 }
 struct Engine {
     shells: shell::Registry,
@@ -1020,12 +1021,17 @@ impl Engine {
                 detach,
                 task,
                 resume,
+                cancel: None,
             },
         );
     }
     fn detach(&mut self, id: &Value) {
         for wait in self.waits.values().filter(|w| &w.id == id) {
-            wait.detach.send_replace(true);
+            if let Some(cancel) = &wait.cancel {
+                cancel.send_replace(true);
+            } else {
+                wait.detach.send_replace(true);
+            }
         }
     }
     async fn tick(&mut self) -> Result<()> {
@@ -1536,6 +1542,35 @@ impl Engine {
             .map(Some);
         }
         let h = history(&self.adapter.db.lock().unwrap(), s)?;
+        if op == "session.command.render" {
+            if !adapter || !c.tui_compat || c.instructions.is_none() || self.waits.len() >= 8 {
+                return Err("INVALID_REQUEST");
+            }
+            let (cancel, signal) = opencode_rust::session_execution::CancelSignal::channel();
+            let request = r.clone();
+            let db = self.adapter.db.clone();
+            let session = s.to_owned();
+            let public = id.clone();
+            let task = tokio::spawn(async move {
+                reply(
+                    public,
+                    command_invocation::render(c, db, &session, &request, signal).await,
+                );
+            });
+            let (detach, _) = watch::channel(false);
+            self.seq += 1;
+            self.waits.insert(
+                self.seq,
+                Wait {
+                    id,
+                    detach,
+                    task,
+                    resume: false,
+                    cancel: Some(cancel),
+                },
+            );
+            return Ok(None);
+        }
         if op == "session.model.set" {
             if !adapter || !c.tui_compat {
                 return Err("INVALID_REQUEST");
@@ -2310,6 +2345,11 @@ impl Engine {
     async fn shutdown(&mut self) -> Result<()> {
         let deadline = tokio::time::Instant::now() + Duration::from_secs(10);
         self.shells.close();
+        for wait in self.waits.values() {
+            if let Some(cancel) = &wait.cancel {
+                cancel.send_replace(true);
+            }
+        }
         for profile in self.adapter.c.locations.values() {
             profile.forms.close();
             if let Some(permission) = &profile.permission {

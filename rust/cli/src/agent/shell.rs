@@ -202,17 +202,43 @@ pub(super) async fn execute(
     result
 }
 
-async fn run(
-    mut process: Command,
+// The owner must observe cancellation even while the current-thread executor
+// is inside synchronous durable storage. Keep all process/group operations on
+// one blocking worker, and retain the unreaped leader until cleanup finishes.
+struct RunCancellation(std::sync::Arc<std::sync::atomic::AtomicBool>);
+impl Drop for RunCancellation {
+    fn drop(&mut self) {
+        self.0.store(true, std::sync::atomic::Ordering::SeqCst);
+    }
+}
+pub(super) async fn run(
+    process: Command,
     restricted: bool,
     timeout: u64,
     cancel: &CancelSignal,
     context: Value,
 ) -> std::result::Result<Value, super::permission::Failure> {
-    if cancel.is_cancelled() {
+    let dropped = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let _owner = RunCancellation(dropped.clone());
+    let cancel = cancel.clone();
+    tokio::task::spawn_blocking(move || {
+        run_owned(process, restricted, timeout, cancel, dropped, context)
+    })
+    .await
+    .map_err(|_| "TOOL_FAILED")?
+}
+fn run_owned(
+    mut process: Command,
+    restricted: bool,
+    timeout: u64,
+    cancel: CancelSignal,
+    dropped: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    context: Value,
+) -> std::result::Result<Value, super::permission::Failure> {
+    if cancel.is_cancelled() || dropped.load(std::sync::atomic::Ordering::SeqCst) {
         return Err("INTERRUPTED".into());
     }
-    let mut child = process
+    let child = process
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -225,72 +251,54 @@ async fn run(
                 "TOOL_FAILED"
             }
         })?;
-    drop(child.stdin.take());
+    let mut child = ChildOwner { child, owned: true };
+    drop(child.child.stdin.take());
     let mut event = context.clone();
     event["event"] = json!("tool.started");
-    event["pid"] = json!(child.id());
+    event["pid"] = json!(child.child.id());
     emit(event);
     let pipes: Result<_> = (|| {
         Ok((
-            Pipe::new(child.stdout.take().ok_or("TOOL_FAILED")?)?,
-            Pipe::new(child.stderr.take().ok_or("TOOL_FAILED")?)?,
+            Pipe::new(child.child.stdout.take().ok_or("TOOL_FAILED")?)?,
+            Pipe::new(child.child.stderr.take().ok_or("TOOL_FAILED")?)?,
         ))
     })();
     let (mut stdout, mut stderr) = match pipes {
         Ok(pipes) => pipes,
-        Err(error) => {
-            unsafe {
-                libc::kill(-(child.id() as i32), libc::SIGKILL);
-            }
-            let _ = child.wait();
-            return Err(error.into());
-        }
+        Err(error) => return Err(error.into()),
     };
     let started = Instant::now();
     let mut termination = None;
     let mut timed_out = false;
     let mut cancelled = false;
-    let mut status = None;
+    let mut exited = false;
     loop {
         stdout.drain("stdout", Some(&context));
         stderr.drain("stderr", Some(&context));
-        if status.is_none() {
-            status = match child.try_wait() {
-                Ok(status) => status,
-                Err(_) => {
-                    unsafe {
-                        libc::kill(-(child.id() as i32), libc::SIGKILL);
-                    }
-                    let _ = child.wait();
-                    return Err("TOOL_FAILED".into());
-                }
-            };
+        if !exited {
+            exited = child.exited().map_err(|_| "TOOL_FAILED")?;
         }
-        cancelled |= cancel.is_cancelled();
+        cancelled |= cancel.is_cancelled() || dropped.load(std::sync::atomic::Ordering::SeqCst);
         timed_out |= termination.is_none() && started.elapsed() >= Duration::from_millis(timeout);
-        if termination.is_none() && (cancelled || timed_out || status.is_some()) {
+        if termination.is_none() && (cancelled || timed_out || exited) {
             // Reap leftover descendants even after the foreground shell exits.
-            unsafe {
-                libc::kill(-(child.id() as i32), libc::SIGTERM);
-            }
+            child.signal(libc::SIGTERM);
             termination = Some(Instant::now());
         }
         if termination.is_some_and(|at: Instant| at.elapsed() >= Duration::from_millis(200)) {
-            unsafe {
-                libc::kill(-(child.id() as i32), libc::SIGKILL);
-            }
-            if status.is_some() && stdout.closed && stderr.closed {
+            child.signal(libc::SIGKILL);
+            if exited && stdout.closed && stderr.closed {
                 break;
             }
         }
         if termination.is_some_and(|at| at.elapsed() >= Duration::from_millis(1000)) {
             break;
         }
-        tokio::time::sleep(Duration::from_millis(10)).await;
+        std::thread::sleep(Duration::from_millis(10));
     }
     stdout.output("stdout", &context, true);
     stderr.output("stderr", &context, true);
-    let status = status.or_else(|| child.wait().ok());
+    let status = child.finish().ok();
     Ok(
         json!({"stdout":String::from_utf8_lossy(&stdout.bytes),"stderr":String::from_utf8_lossy(&stderr.bytes),"exit":status.and_then(|s| s.code()),"signal":status.and_then(|s| s.signal()),"timedOut":timed_out,"cancelled":cancelled,"truncated":stdout.truncated || stderr.truncated}),
     )

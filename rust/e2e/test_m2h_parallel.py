@@ -957,6 +957,8 @@ class ParallelSessions(unittest.TestCase):
 
     def stage_owned_drains(self, client, sessions):
         drain_ids = {}
+        held_requests = {}
+        held_deadlines = {}
         for session in sessions:
             marker = "M2H-" + session.upper()
             self.assertTrue(client.command("session.create", sessionID=session)["ok"])
@@ -966,10 +968,15 @@ class ParallelSessions(unittest.TestCase):
             drain_reply = client.reply(drain_id)[0]
             self.assertTrue(drain_reply["ok"])
             drain_ids[session] = drain_id
-            self.assertTrue(client.command("session.steer", sessionID=session, itemID=session + "s", text=marker + " STEER")["ok"])
-        for session in sessions:
-            marker = "M2H-" + session.upper()
-            self.provider.wait_request(marker)
+            request = self.provider.wait_request_containing(marker + " ACTIVE")
+            held_requests[session] = request
+            held_deadlines[session] = time.monotonic() + 14
+            self.assertEqual(request[0], marker)
+            self.assertEqual(request[1], 1)
+            self.assertTrue(any(message.get("role") == "user" and message.get("content") == marker + " ACTIVE"
+                                for message in request[2]["messages"]))
+            self.assertFalse(self.provider.release[marker].is_set(),
+                             "ACTIVE provider response was released before the steer")
             drain_started = self.wait_record(client, lambda record: isinstance(record, dict)
                 and record.get("event") == "drain.started"
                 and record.get("sessionID") == session
@@ -978,6 +985,30 @@ class ParallelSessions(unittest.TestCase):
             reply_position = next(i for i, record in enumerate(records) if isinstance(record, dict) and record.get("id") == drain_ids[session])
             started_position = records.index(drain_started)
             self.assertLess(reply_position, started_position)
+            history = client.command("session.history", sessionID=session)["result"]
+            self.assertEqual(history["lastExecution"]["itemID"], session + "1")
+            self.assertEqual(history["lastExecution"]["status"], "running")
+            self.assertTrue(client.command("session.steer", sessionID=session, itemID=session + "s", text=marker + " STEER")["ok"])
+
+        for session in sessions:
+            marker = "M2H-" + session.upper()
+            self.assertLess(time.monotonic(), held_deadlines[session],
+                            "ACTIVE provider response exceeded its 15-second hold window")
+            self.assertFalse(self.provider.release[marker].is_set(),
+                             "ACTIVE provider response was released before shutdown")
+            self.assertEqual(self.provider.count(marker), 1)
+            request = held_requests[session]
+            self.assertTrue(any(message.get("role") == "user" and message.get("content") == marker + " ACTIVE"
+                                for message in request[2]["messages"]))
+            history = client.command("session.history", sessionID=session)["result"]
+            self.assertEqual(history["lastExecution"]["itemID"], session + "1")
+            self.assertEqual(history["lastExecution"]["status"], "running")
+            terminals = [record for record in client.observed() if isinstance(record, dict)
+                         and record.get("sessionID") == session
+                         and record.get("itemID") == session + "1"
+                         and record.get("event") in ("execution.completed", "execution.failed",
+                                                      "execution.interrupted")]
+            self.assertEqual(terminals, [])
         return drain_ids
 
     def shutdown_fixture(self, mode):

@@ -143,6 +143,13 @@ fn configured(profile: &Profile, db: &Connection, session_id: &str) -> Result<Ve
     }
     Ok(rules)
 }
+pub(super) fn explicitly_allowed(config: &Config, action: &str, resources: &[String]) -> bool {
+    config.permission.as_ref().is_some_and(|profile| {
+        resources.iter().all(|resource| {
+            evaluate(action, resource, profile.rules.as_array().unwrap()) == "allow"
+        })
+    })
+}
 pub(super) fn available_resource(
     config: &Config,
     db: &Connection,

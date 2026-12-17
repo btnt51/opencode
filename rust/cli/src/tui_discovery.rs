@@ -11,6 +11,7 @@ pub(super) struct Catalog {
     pub(super) skills: Arc<Mutex<Vec<Value>>>,
     pub(super) commands: Vec<Value>,
     pub(super) templates: Map<String, Value>,
+    pub(super) trusted_commands: HashSet<String>,
     pub(super) command_agents: Map<String, Value>,
     pub(super) builtin_commands: HashSet<String>,
 }
@@ -28,6 +29,12 @@ impl Catalog {
         let mut skills = builtins(entries);
         let mut commands = Map::new();
         let mut templates = Map::new();
+        let mut trusted_commands = HashSet::new();
+        let trusted_config = std::env::var_os("OPENCODE_CONFIG")
+            .and_then(|path| std::fs::canonicalize(path).ok())
+            .filter(|path| {
+                std::fs::canonicalize(directory).is_ok_and(|root| !path.starts_with(root))
+            });
         let mut command_agents = Map::new();
         let mut builtin_commands = HashSet::new();
         for (name, description) in [
@@ -155,6 +162,15 @@ impl Catalog {
                     if let Some(agent) = item.get("agent").filter(|agent| agent.is_string()) {
                         command_agents.insert(name.clone(), agent.clone());
                     }
+                    trusted_commands.remove(name);
+                    if entry["path"]
+                        .as_str()
+                        .and_then(|path| std::fs::canonicalize(path).ok())
+                        .as_ref()
+                        .is_some_and(|path| Some(path) == trusted_config.as_ref())
+                    {
+                        trusted_commands.insert(name.clone());
+                    }
                     templates.insert(name.clone(), item["template"].clone());
                     commands.insert(name.clone(), command);
                 }
@@ -197,6 +213,7 @@ impl Catalog {
                 if let Some(description) = data.get("description") {
                     command["description"] = description.clone();
                 }
+                trusted_commands.remove(name);
                 builtin_commands.remove(name);
                 command_agents.remove(name);
                 if let Some(agent) = data.get("agent").filter(|agent| agent.is_string()) {
@@ -204,7 +221,7 @@ impl Catalog {
                 }
                 templates.insert(
                     name.to_owned(),
-                    json!(super::command_render::trim(&content)),
+                    json!(crate::command_render::trim(&content)),
                 );
                 commands.insert(name.to_owned(), command);
             }
@@ -236,6 +253,7 @@ impl Catalog {
             skills,
             commands: commands.into_iter().map(|(_, command)| command).collect(),
             templates,
+            trusted_commands,
             command_agents,
             builtin_commands,
         }

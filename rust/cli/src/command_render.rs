@@ -2,7 +2,7 @@
 use regex::{Captures, Regex};
 use std::sync::LazyLock;
 
-pub(super) fn trim(text: &str) -> &str {
+pub(crate) fn trim(text: &str) -> &str {
     text.trim_matches(|character| {
         matches!(character,
         '\u{0009}'..='\u{000d}' | ' ' | '\u{00a0}' | '\u{1680}' |
@@ -26,7 +26,22 @@ static REPLACE: LazyLock<Regex> = LazyLock::new(|| {
 static SHELL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"!`([^`]+)`").expect("static shell pattern"));
 
-pub(super) fn render(template: &str, input: &str) -> Option<String> {
+pub(crate) fn render(template: &str, input: &str) -> Option<String> {
+    let text = arguments(template, input);
+    (!SHELL.is_match(&text)).then_some(text)
+}
+pub(crate) fn shells(template: &str) -> Vec<(std::ops::Range<usize>, &str)> {
+    SHELL
+        .captures_iter(template)
+        .map(|capture| {
+            (
+                capture.get(0).unwrap().range(),
+                capture.get(1).unwrap().as_str(),
+            )
+        })
+        .collect()
+}
+pub(crate) fn arguments(template: &str, input: &str) -> String {
     let args = ARGUMENTS
         .find_iter(input)
         .map(|argument| {
@@ -59,14 +74,10 @@ pub(super) fn render(template: &str, input: &str) -> Option<String> {
     } else {
         text.into_owned()
     };
-    // Shell interpolation belongs to invocation with execution permissions.
-    if SHELL.is_match(&text) {
-        return None;
-    }
-    Some(trim(&text).to_owned())
+    trim(&text).to_owned()
 }
 
-pub(super) fn builtin(template: &str, input: &str, directory: &str) -> String {
+pub(crate) fn builtin(template: &str, input: &str, directory: &str) -> String {
     let template = template.replacen("${path}", directory, 1);
     let input = trim(input);
     if template.contains("$ARGUMENTS") {

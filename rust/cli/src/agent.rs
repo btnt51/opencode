@@ -1912,6 +1912,7 @@ async fn run(
     run_ready(c, db, bridge, input, early, transport).await
 }
 mod codemode;
+mod command_invocation;
 mod credential_storage;
 mod execution;
 mod filesystem_policy;
