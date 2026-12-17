@@ -1,0 +1,465 @@
+{
+  "story": "6-046",
+  "task": "M5.02.r05",
+  "attempt": 4,
+  "status": "accepted",
+  "scope": "После перепроверки аналитиком исправить LO05 для журнала SQLite, сохранить блокировки и исключить изменение прав чужих файлов. Сверить режимы, изоляцию и DB_BUSY на реальном чистом профиле, повторить suite и затронутое ревью.",
+  "result": "LO01–LO05. Обновлённый доступ и ID обоих аккаунтов пережили перезапуск. После удаления активного аккаунта остался первый, после удаления последнего авторизации нет, включая следующий запуск.",
+  "platform": "linux-arm64",
+  "product_revision": "1357a4588f34f334492382142219db7fba8fe233",
+  "product_branch": "epic-six",
+  "binary_sha256": "d28500e030fb9240c286ef187bce929565fa0af518bd2e8cf0e176347676f15d",
+  "cli_tree": "bfb839c072db4c3bf55f128e68eeb6d0ad34a4a5",
+  "bridge_tree": "51e4e5e56e912701678e46c72a93122ccc26bea6",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "d23c482fdeacdfccaa4f4cb8afffb14ffe2ec678e227f908840203c4130bd199",
+      "clippy": "8e990de55a3051530a330318187e9f80e960520515e8bcec571118017a9a6f82",
+      "build": "a0d547f467f2608f63890288d34df9f26da635293a96a51e0b961d7c8ef07a39",
+      "cargo-tests": "14eaccaeb0f4dc14118680a783011b24ccb4c23d36fd5de10026c00c0ffb9af9"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "00ae2057a6184412a20a80173e73b8e87ad51d8bc672c3bec5ec3f7ca3645a7c"
+  },
+  "public": [
+    {
+      "suite": "logout",
+      "passed": [
+        "test_logout_persists_and_revokes_between_restarts"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d216a373165ac544a8a31234a6288b37da33dd8b08e2fade5abaa767f93ace1f"
+    },
+    {
+      "suite": "denial",
+      "passed": [
+        "test_denied_database_open_keeps_public_storage_available"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cabd6515ec531e48ec5453b2c2003677e79adf99983db9697b85ba5c983ee398"
+    },
+    {
+      "suite": "rpc",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7a73010552984e882fd78d83762807f358a3849436454d9cc227fe09f305d623"
+    },
+    {
+      "suite": "refusal",
+      "passed": [
+        "test_refusal_error_redacts_grant_and_retry_keeps_connection",
+        "test_refused_refresh_then_retry_and_reuse"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "37c029232167fd7b63f966fee995248a83fcdf53e4bf1a8addf9cdd0b16468e3"
+    },
+    {
+      "suite": "refresh",
+      "passed": [
+        "test_oauth_refresh_reuses_and_replaces_connection"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "57e51f57c8f39be685069b3bf60cbd474e8cec4f8181a560ba265c1bb892bc76"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "22c83754d5cf3cdd183d745b43ffc0687209cf6abed33f5d5640180cdc8802b6"
+    },
+    {
+      "suite": "token",
+      "passed": [
+        "test_oauth_credential_is_applied_only_to_matching_model_requests"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8f1eeb8abbdb99f10c1fa37ceba350e58743eacf4a8f14e6f5977a0725970cec"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d49404ac0abb4884a58eeda0c1736268448928a9d6fadca815c68c74dff0f163"
+    },
+    {
+      "suite": "provider-error",
+      "passed": [
+        "test_provider_error_is_sanitized"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "832af89c7d9cff19eb41233ec951854dfef67de0199dd89bfd708e0e922e021c"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e62272527a3cadb49210d6b3893fe2140f366a8892bbdd775dd92ed7caf4b936"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a875aae498ebe6457d1fa50fefe811054562ceb61a4058e1a2a01923d85d6eaf"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a4bf0bf62eeb983308438b6f75f49de473e15bb15e858c2271493de01f5cb7ba"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1c5ba4a40e0e1c827141e18db62e8ad48744a265008fc75f4321c3feefd7ac86"
+    },
+    {
+      "suite": "ownership",
+      "passed": [
+        "test_prompt_byte_limit_and_database_isolation",
+        "test_directory_identity_is_persisted",
+        "test_exclusive_database_ownership_rejects_second_process"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "73bf5eefd5889fa29edba66986cbde271460a4f2759083c733ea5fd8c1671de9"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Три процесса с одним профилем. Сохранены обновлённый доступ, оба ID и их порядок. При удалении активного подключения выбран предыдущий аккаунт. После полного удаления авторизации нет, включая следующий процесс.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-046/reference.json.gz": "b38892db5f4d89e5412bb575e385d2fe14d498ad84ded8a3014fd5deba8a8d36",
+      "specs/evidence/rust-m5/6-046/public.json": "d2c567ea5f88c4061753295e1ead4856f9e62720f0288cfeaec744dcc911f822",
+      "specs/evidence/rust-m5/6-046/reference-scope.md": "d93104998175cc466da8056aaa06f943d4b7c2302c52b77e0f3e4f955776f5d6",
+      "specs/evidence/rust-m5/6-046/observe-logout.py": "b6542738ddde529b64b7a4745416697fb12d3d74e72e546fbc0dcc0bde093a87",
+      "specs/evidence/rust-m5/6-046/project.py": "a1fad190382c87e6a0892e6c4639d41ce47f6ffadb378a912874008630673931",
+      "specs/evidence/rust-m5/6-044/refresh.ts": "5bc0fd9c4dab6cbb1d746d7452e7ed01b563935f68b9b28b267c38dbb8a8ea8a",
+      "specs/evidence/rust-m5/6-044/attempt-05.json": "fda761579553921aa5b2efdbb1f975362d343faf8008814c39409817be59c38f",
+      "specs/evidence/rust-m5/6-045/attempt-03.json": "c51620fe57fdff867104ee9943b10145a07b45fa7a491d76037af8e401a4bbb0",
+      "specs/evidence/rust-m5/6-025/attempt-02.json": "14c1d166a0aa7b6e8c2aec35ae25bfdeafe2f4514440afe551ab5bbfece1a566",
+      "specs/evidence/rust-m5/6-002/attempt-02.json": "4ad20e7a3b86217fa1bc969e4ccb8ffd8769a6deaab482c0dbc96e6634eb6777"
+    },
+    "pinned_files": {
+      "packages/core/src/integration.ts": "0f1f3db2541b39d558682825572e626cbf299800c8744718d2681ad4d5109a22",
+      "packages/core/src/credential.ts": "9e9236cef8c4e63b6fe34f6692cfc974435122accb1831ea4d4323c31726d887",
+      "packages/core/src/session/model-request.ts": "2a7b1730cb7b222347bec4b3bfbd7143574f1960ccec68ca3dff736ab36321ab",
+      "packages/core/src/model-resolver.ts": "1e8bfc94f9a33a32963af92dd276b09fe1ddc9f7b4796a575a38f7c1b418f7b7",
+      "packages/plugin/src/effect/integration.ts": "745f79056569ec4131b6858f136a466366b459081888607609293a2ab6e47b65",
+      "packages/protocol/src/groups/credential.ts": "159b45805856ef68475c309ea742c6cb549ac896eee30d57c3a9471553913256",
+      "packages/server/src/handlers/credential.ts": "74ef5e23f785311a9db8c8da3eca283e4637e58c8e2ebdc59f273ae45c5432b4",
+      "packages/cli/src/commands/handlers/auth/logout.ts": "9d9988a388492af7fb5ba6d25ed71698854f886bc4809c27f9fab5abbf87fd56",
+      "packages/schema/src/credential.ts": "1c321f9982cd47f4dc82689d3dd4001796255e4b4325c77db5043c110dab8b3b"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "035634e2e7f0bc18eb31e3e9fbbb7afea8580a6bad3b9f44f6bc3044caa34ac2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "621d5792b9cf49ef3fc9de6fb6f0f945cc2cd5ccc3d3e70f07d0aec9a39de9f0",
+  "briefs": {
+    "rust-m5-provider-logout-tester-v1.0.md": "39ce53b52762688c0f8c604bf14d5ace21df52892d37a94b46974877dcfc19c3",
+    "rust-m5-provider-logout-implementation-v1.0.md": "4fabe0d761ddbe2b2a9609b119002bfcbae853d337fdf2b35a1a640100dbb1d4"
+  },
+  "changes": [
+    "rust/bridge-host/credentials.ts",
+    "rust/bridge-host/main.ts",
+    "rust/bridge-host/sdk.ts",
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/credential_storage.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/tui_integration.rs",
+    "rust/e2e/tests/provider-logout/test_provider_logout.py"
+  ],
+  "public_passed": 28,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/login-hook",
+      "git_object": "21529b53b5628b495855c92f9f5673c7bf5f3a03"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/provider-token",
+      "git_object": "d3db761ea81690650b7b97170e3124c36e529a5f"
+    },
+    {
+      "path": "rust/e2e/tests/provider-refusal",
+      "git_object": "c9d81366611ba8e885f14786d8421b48fefec810"
+    },
+    {
+      "path": "rust/e2e/tests/provider-refresh",
+      "git_object": "d7ecce3955867b545b0c772e64b60a03fa020e71"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-storage-denial",
+      "git_object": "d5130448dc7af9b4ff873800ae9fa76d6c0ed183"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    }
+  ],
+  "qualification": {
+    "inputs": {
+      "refresh.ts": "5bc0fd9c4dab6cbb1d746d7452e7ed01b563935f68b9b28b267c38dbb8a8ea8a",
+      "token_consumer.ts": "b55629dcd9aa4518d31ed50680b1f52389a8cd03764b0cfac878e2e610e08686"
+    },
+    "flow": "Полные запуски A/B/C на одной базе плюс чтение другой новой базы после A. Два входа, один refresh. Между A и B нет повторного входа. Удаление активной записи сохраняет вторую, удаление последней оставляет пустой список и в C. Повторные DELETE дают 204.",
+    "requests": [
+      {
+        "path": "/v1/chat/completions",
+        "model": "token-model",
+        "response": "RESULT_1",
+        "auth_count": 1,
+        "absent": false,
+        "matches": {
+          "a": false,
+          "b": true,
+          "c": false
+        },
+        "others_clean": true
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "token-model",
+        "response": "RESULT_2",
+        "auth_count": 1,
+        "absent": false,
+        "matches": {
+          "a": false,
+          "b": true,
+          "c": false
+        },
+        "others_clean": true
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "token-model",
+        "response": "RESULT_3",
+        "auth_count": 1,
+        "absent": false,
+        "matches": {
+          "a": false,
+          "b": false,
+          "c": true
+        },
+        "others_clean": true
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "token-model",
+        "response": "RESULT_4",
+        "auth_count": 0,
+        "absent": true,
+        "matches": {
+          "a": false,
+          "b": false,
+          "c": false
+        },
+        "others_clean": true
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "token-model",
+        "response": "RESULT_5",
+        "auth_count": 0,
+        "absent": true,
+        "matches": {
+          "a": false,
+          "b": false,
+          "c": false
+        },
+        "others_clean": true
+      }
+    ]
+  },
+  "limits": "Локальное удаление OAuth Effect с неизменёнными плагинами и обычными остановками. Не проверены внешний отзыв у поставщика, параллельность, удаление при незавершённом refresh, завершение процесса без shutdown и другие механизмы OAuth, в том числе MCP. Долговременное хранение в основной БД Rust без дополнительного шифрования только на Linux при доступном /proc/self/fd. Выбор ограничен тем же каталогом, набором плагинов и их параметрами. Права WAL/SHM и другие платформы не проверены.",
+  "requirements": "LO01–LO05",
+  "m4_agent": {
+    "disabled": {
+      "firstLifetime": {
+        "accepts": 0,
+        "requests": 0
+      },
+      "reopenLifetime": {
+        "accepts": 0,
+        "requests": 0
+      }
+    },
+    "evidence_sha256": "5ebe2c41c2bb7534386f4a8293c0f027ec438a470cd7ea3bad37586db4bdd527",
+    "scope": "Самостоятельный Agent, configured, omitted и disabled. Прежняя проверка M4, перенос на другие режимы не заявлен."
+  },
+  "m5_02": [
+    {
+      "step": "r01",
+      "story": "6-002",
+      "suites": [
+        "login"
+      ],
+      "passed": 2,
+      "previous_act": "specs/evidence/rust-m5/6-002/attempt-02.json",
+      "previous_sha256": "4ad20e7a3b86217fa1bc969e4ccb8ffd8769a6deaab482c0dbc96e6634eb6777"
+    },
+    {
+      "step": "r02",
+      "story": "6-025",
+      "suites": [
+        "token"
+      ],
+      "passed": 1,
+      "previous_act": "specs/evidence/rust-m5/6-025/attempt-02.json",
+      "previous_sha256": "14c1d166a0aa7b6e8c2aec35ae25bfdeafe2f4514440afe551ab5bbfece1a566"
+    },
+    {
+      "step": "r03",
+      "story": "6-044",
+      "suites": [
+        "refresh"
+      ],
+      "passed": 1,
+      "previous_act": "specs/evidence/rust-m5/6-044/attempt-05.json",
+      "previous_sha256": "fda761579553921aa5b2efdbb1f975362d343faf8008814c39409817be59c38f"
+    },
+    {
+      "step": "r04",
+      "story": "6-045",
+      "suites": [
+        "refusal"
+      ],
+      "passed": 2,
+      "previous_act": "specs/evidence/rust-m5/6-045/attempt-03.json",
+      "previous_sha256": "c51620fe57fdff867104ee9943b10145a07b45fa7a491d76037af8e401a4bbb0"
+    },
+    {
+      "step": "r05",
+      "story": "6-046",
+      "suites": [
+        "logout"
+      ],
+      "passed": 1
+    }
+  ],
+  "audit": {
+    "scope": "Внешнее наблюдение за режимами и попытка открытия после входа. На первом процессе исходная база и открытый rollback journal получили 0600, второму Agent отказано в доступе. Контроль без входа оставил прежние режимы.",
+    "inputs": {
+      "specs/evidence/rust-m5/6-046/audit-modes.py": "3b2d94cc59614ad36e6774288a81d012d4c6f9247037c02faddc8298271a3829",
+      "specs/evidence/rust-m5/6-046/modes-before.json": "8af6f4701af8501d0b443603f168ce25f77f797c8f3d77bd8a3c71ad7303322f",
+      "specs/evidence/rust-m5/6-046/modes-after.json": "538585e83d3d541941a46b780ebb6efc54cd45bf979ab8f64ddf314f3c75e6ba",
+      "specs/evidence/rust-m5/6-046/verification.md": "4e5271fb10296df4db2cd9a15603157e842805f1ee6cd858734305742eae32f6"
+    },
+    "other_agent": {
+      "code": 1,
+      "empty_output": true,
+      "db_busy": true
+    },
+    "modes": {
+      "logout.sqlite": [
+        "0o600"
+      ],
+      "logout.sqlite-journal": [
+        "0o600"
+      ],
+      "isolated.sqlite": [
+        "0o644"
+      ],
+      "isolated.sqlite-journal": [
+        "0o644"
+      ]
+    }
+  },
+  "review_triage": "Прежнее хранение SDK в памяти не позволяло отличить выход из аккаунта от потери всего профиля. Добавлена положительная проверка сохранности нового доступа, отдельная проверка чистой базы и удаление двух подключений по очереди. По замечанию P1 в LO05 исправлены права уже открытого журнала и потеря блокировки из-за закрытия дополнительного дескриптора основной базы. Внешнее наблюдение до и после исправления подтвердило переход обоих файлов на 0600 и DB_BUSY у второго процесса. Остальные замечания касались тестовой обвязки и отдельного /proc для запуска bwrap. Повторное ревью CLEAR."
+}

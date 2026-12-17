@@ -1,0 +1,18 @@
+{
+  "story": "6-046",
+  "task": "M5.02.r05",
+  "attempt": 3,
+  "status": "unsuccessful",
+  "scope": "LO05",
+  "result": "Исправлено тестовое окружение запрета БД. Неизменённый тест 6-030 прошёл. Ревью LO05 потребовало защитить активный журнал SQLite до записи OAuth. Права основного файла менялись до 0600, уже открытый в exclusive режиме журнал мог сохранить прежние права.",
+  "review": "CORRECTIONS",
+  "severity": "P1",
+  "static_finding": "Права активного журнала не проверялись при первом изменении credential. Вывод ревью о сохранении старых страниц получен по bundled SQLite.",
+  "retained_check": "6-030",
+  "denial_passed": 1,
+  "environment_cause": "bwrap: setting up uid map: Read-only file system",
+  "isolated_pid_and_proc": true,
+  "remaining": [],
+  "cleanup": true,
+  "reviewed_diff_sha256": "a28b3d289172de405a3d6a51bb7bc444e123b3dfbc662be0a6dc4516130feaa0"
+}

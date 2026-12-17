@@ -1,0 +1,441 @@
+{
+  "version": "2.3.2",
+  "plugins": {
+    "refresh.ts": "5bc0fd9c4dab6cbb1d746d7452e7ed01b563935f68b9b28b267c38dbb8a8ea8a",
+    "token_consumer.ts": "b55629dcd9aa4518d31ed50680b1f52389a8cd03764b0cfac878e2e610e08686"
+  },
+  "phases": [
+    {
+      "phase": "A",
+      "initial": {
+        "id": "fixture-login",
+        "name": "Fixture Login",
+        "methods": [
+          {
+            "id": "fixture-code",
+            "type": "oauth",
+            "label": "Fixture Code"
+          }
+        ],
+        "connections": []
+      },
+      "events_before": [],
+      "operations": [
+        {
+          "name": "login",
+          "code": "valid",
+          "mode": "code",
+          "complete": 204,
+          "status": "complete",
+          "connections": [
+            {
+              "type": "credential",
+              "id": "$ID1",
+              "label": "Test valid",
+              "method": "oauth"
+            }
+          ],
+          "events": [
+            "authorize",
+            "callback"
+          ]
+        },
+        {
+          "name": "login",
+          "code": "expired",
+          "mode": "code",
+          "complete": 204,
+          "status": "complete",
+          "connections": [
+            {
+              "type": "credential",
+              "id": "$ID2",
+              "label": "Test expired",
+              "method": "oauth"
+            },
+            {
+              "type": "credential",
+              "id": "$ID1",
+              "label": "Test valid",
+              "method": "oauth"
+            }
+          ],
+          "events": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback"
+          ]
+        },
+        {
+          "name": "prompt",
+          "input": "LOGOUT_1",
+          "connections_before": [
+            {
+              "type": "credential",
+              "id": "$ID2",
+              "label": "Test expired",
+              "method": "oauth"
+            },
+            {
+              "type": "credential",
+              "id": "$ID1",
+              "label": "Test valid",
+              "method": "oauth"
+            }
+          ],
+          "events_before": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback"
+          ],
+          "active": {},
+          "events": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ],
+          "connections": [
+            {
+              "type": "credential",
+              "id": "$ID2",
+              "label": "Test expired",
+              "method": "oauth"
+            },
+            {
+              "type": "credential",
+              "id": "$ID1",
+              "label": "Test valid",
+              "method": "oauth"
+            }
+          ],
+          "requests": [
+            {
+              "path": "/v1/chat/completions",
+              "model": "token-model",
+              "response": "RESULT_1",
+              "auth_count": 1,
+              "absent": false,
+              "matches": {
+                "a": false,
+                "b": true,
+                "c": false
+              },
+              "others_clean": true
+            }
+          ],
+          "reply": "RESULT_1"
+        }
+      ]
+    },
+    {
+      "phase": "B",
+      "initial": {
+        "id": "fixture-login",
+        "name": "Fixture Login",
+        "methods": [
+          {
+            "id": "fixture-code",
+            "type": "oauth",
+            "label": "Fixture Code"
+          }
+        ],
+        "connections": [
+          {
+            "type": "credential",
+            "id": "$ID2",
+            "label": "Test expired",
+            "method": "oauth"
+          },
+          {
+            "type": "credential",
+            "id": "$ID1",
+            "label": "Test valid",
+            "method": "oauth"
+          }
+        ]
+      },
+      "events_before": [
+        "authorize",
+        "callback",
+        "authorize",
+        "callback",
+        "refresh"
+      ],
+      "operations": [
+        {
+          "name": "prompt",
+          "input": "LOGOUT_2",
+          "connections_before": [
+            {
+              "type": "credential",
+              "id": "$ID2",
+              "label": "Test expired",
+              "method": "oauth"
+            },
+            {
+              "type": "credential",
+              "id": "$ID1",
+              "label": "Test valid",
+              "method": "oauth"
+            }
+          ],
+          "events_before": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ],
+          "active": {},
+          "events": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ],
+          "connections": [
+            {
+              "type": "credential",
+              "id": "$ID2",
+              "label": "Test expired",
+              "method": "oauth"
+            },
+            {
+              "type": "credential",
+              "id": "$ID1",
+              "label": "Test valid",
+              "method": "oauth"
+            }
+          ],
+          "requests": [
+            {
+              "path": "/v1/chat/completions",
+              "model": "token-model",
+              "response": "RESULT_2",
+              "auth_count": 1,
+              "absent": false,
+              "matches": {
+                "a": false,
+                "b": true,
+                "c": false
+              },
+              "others_clean": true
+            }
+          ],
+          "reply": "RESULT_2"
+        },
+        {
+          "name": "delete",
+          "id": "$ID2",
+          "first": 204,
+          "reads": [
+            [
+              {
+                "type": "credential",
+                "id": "$ID1",
+                "label": "Test valid",
+                "method": "oauth"
+              }
+            ],
+            [
+              {
+                "type": "credential",
+                "id": "$ID1",
+                "label": "Test valid",
+                "method": "oauth"
+              }
+            ]
+          ],
+          "second": 204,
+          "connections": [
+            {
+              "type": "credential",
+              "id": "$ID1",
+              "label": "Test valid",
+              "method": "oauth"
+            }
+          ],
+          "events": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ]
+        },
+        {
+          "name": "prompt",
+          "input": "LOGOUT_3",
+          "connections_before": [
+            {
+              "type": "credential",
+              "id": "$ID1",
+              "label": "Test valid",
+              "method": "oauth"
+            }
+          ],
+          "events_before": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ],
+          "active": {},
+          "events": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ],
+          "connections": [
+            {
+              "type": "credential",
+              "id": "$ID1",
+              "label": "Test valid",
+              "method": "oauth"
+            }
+          ],
+          "requests": [
+            {
+              "path": "/v1/chat/completions",
+              "model": "token-model",
+              "response": "RESULT_3",
+              "auth_count": 1,
+              "absent": false,
+              "matches": {
+                "a": false,
+                "b": false,
+                "c": true
+              },
+              "others_clean": true
+            }
+          ],
+          "reply": "RESULT_3"
+        },
+        {
+          "name": "delete",
+          "id": "$ID1",
+          "first": 204,
+          "reads": [
+            [],
+            []
+          ],
+          "second": 204,
+          "connections": [],
+          "events": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ]
+        },
+        {
+          "name": "prompt",
+          "input": "LOGOUT_4",
+          "connections_before": [],
+          "events_before": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ],
+          "active": {},
+          "events": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ],
+          "connections": [],
+          "requests": [
+            {
+              "path": "/v1/chat/completions",
+              "model": "token-model",
+              "response": "RESULT_4",
+              "auth_count": 0,
+              "absent": true,
+              "matches": {
+                "a": false,
+                "b": false,
+                "c": false
+              },
+              "others_clean": true
+            }
+          ],
+          "reply": "RESULT_4"
+        }
+      ]
+    },
+    {
+      "phase": "C",
+      "initial": {
+        "id": "fixture-login",
+        "name": "Fixture Login",
+        "methods": [
+          {
+            "id": "fixture-code",
+            "type": "oauth",
+            "label": "Fixture Code"
+          }
+        ],
+        "connections": []
+      },
+      "events_before": [
+        "authorize",
+        "callback",
+        "authorize",
+        "callback",
+        "refresh"
+      ],
+      "operations": [
+        {
+          "name": "prompt",
+          "input": "LOGOUT_5",
+          "connections_before": [],
+          "events_before": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ],
+          "active": {},
+          "events": [
+            "authorize",
+            "callback",
+            "authorize",
+            "callback",
+            "refresh"
+          ],
+          "connections": [],
+          "requests": [
+            {
+              "path": "/v1/chat/completions",
+              "model": "token-model",
+              "response": "RESULT_5",
+              "auth_count": 0,
+              "absent": true,
+              "matches": {
+                "a": false,
+                "b": false,
+                "c": false
+              },
+              "others_clean": true
+            }
+          ],
+          "reply": "RESULT_5"
+        }
+      ]
+    }
+  ]
+}
