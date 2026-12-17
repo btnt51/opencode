@@ -443,6 +443,10 @@ impl Connection {
         }
         Ok((text, false))
     }
+    pub(super) async fn close_without_auth(&mut self) {
+        self.bearer = None;
+        self.close().await;
+    }
     pub async fn close(&mut self) {
         if let Transport::Stdio(local) = &mut self.transport {
             local.close().await;

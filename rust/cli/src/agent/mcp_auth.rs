@@ -1,5 +1,5 @@
 //! Native OAuth state for explicitly trusted, loopback MCP servers.
-use super::{mcp, Result};
+use super::{credential_storage, mcp, Connection, Result};
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
 use http_body_util::Full;
 use hyper::{
@@ -17,7 +17,7 @@ use serde_json::{json, Value};
 use std::{
     fmt::Write,
     path::Path,
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, OnceLock},
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 use tokio::{net::TcpListener, sync::watch, task::JoinHandle};
@@ -33,6 +33,7 @@ struct Server {
     metadata_url: Url,
     client: Client,
     state: Mutex<State>,
+    storage: OnceLock<Arc<Mutex<Connection>>>,
     connection: tokio::sync::Mutex<Option<mcp::Connection>>,
     stop: watch::Sender<bool>,
     callback: Mutex<Option<JoinHandle<()>>>,
@@ -129,6 +130,7 @@ impl Registry {
                                 .build()
                                 .ok()?,
                             state: Mutex::new(State::default()),
+                            storage: OnceLock::new(),
                             connection: tokio::sync::Mutex::new(None),
                             stop: watch::channel(false).0,
                             callback: Mutex::new(None),
@@ -140,11 +142,26 @@ impl Registry {
         .unwrap_or_default();
         Arc::new(Self { servers })
     }
-    pub(super) fn start(&self) {
+    pub(super) fn start(&self, storage: Arc<Mutex<Connection>>) {
         for server in &self.servers {
+            if cfg!(target_os = "linux") {
+                let _ = server.storage.set(storage.clone());
+            }
             let server = server.clone();
             tokio::spawn(async move {
-                let _ = server.discover().await;
+                match server.restore() {
+                    Ok(true) => server.reconnect().await,
+                    Ok(false) => {
+                        let _ = server.discover().await;
+                    }
+                    Err(_) => {
+                        let mut state = server.state.lock().unwrap();
+                        state.challenged = true;
+                        state.status = Some(
+                            json!({"status":"failed","error":"Could not load OAuth credential"}),
+                        );
+                    }
+                }
             });
         }
     }
@@ -191,6 +208,22 @@ impl Registry {
             _ => Err("INVALID_REQUEST"),
         }
     }
+    pub(super) async fn remove_credential(&self, id: &str) -> Result<bool> {
+        let server = self.servers.iter().find(|server| {
+            server
+                .state
+                .lock()
+                .unwrap()
+                .credential
+                .as_ref()
+                .is_some_and(|credential| credential["id"] == id)
+        });
+        let Some(server) = server else {
+            return Ok(false);
+        };
+        server.remove_credential(id).await?;
+        Ok(true)
+    }
     pub(super) async fn control(&self, name: &str, action: &str) -> Result<Value> {
         let server = self
             .servers
@@ -218,6 +251,82 @@ impl Registry {
     }
 }
 impl Server {
+    fn restore(&self) -> Result<bool> {
+        let Some(storage) = self.storage.get() else {
+            return Ok(false);
+        };
+        let Some(record) = credential_storage::mcp_get(&storage.lock().unwrap(), &self.id)? else {
+            return Ok(false);
+        };
+        let credential = &record["credential"];
+        let token = &record["tokens"];
+        if credential["type"] != "credential"
+            || credential["method"] != "oauth"
+            || !credential["id"].is_string()
+            || !credential["label"].is_string()
+        {
+            return Err("STORAGE_FAILED");
+        }
+        let tokens = Tokens {
+            access: token["access"]
+                .as_str()
+                .filter(|value| !value.is_empty())
+                .ok_or("STORAGE_FAILED")?
+                .to_owned(),
+            refresh: match token.get("refresh") {
+                Some(Value::String(value)) => Some(value.clone()),
+                Some(Value::Null) | None => None,
+                _ => return Err("STORAGE_FAILED"),
+            },
+            issuer: token["issuer"].as_str().ok_or("STORAGE_FAILED")?.to_owned(),
+        };
+        let mut state = self.state.lock().unwrap();
+        state.credential = Some(credential.clone());
+        state.tokens = Some(tokens);
+        state.challenged = true;
+        Ok(true)
+    }
+    fn save(&self, credential: &Value, tokens: &Tokens) -> Result<()> {
+        if let Some(storage) = self.storage.get() {
+            credential_storage::mcp_set(
+                &storage.lock().unwrap(),
+                &self.id,
+                &json!({"credential":credential,"tokens":{"access":tokens.access,"refresh":tokens.refresh,"issuer":tokens.issuer}}),
+            )?;
+        }
+        Ok(())
+    }
+    fn forget(&self, id: &str) -> Result<()> {
+        if let Some(storage) = self.storage.get() {
+            credential_storage::mcp_remove(&storage.lock().unwrap(), &self.id, id)?;
+        }
+        Ok(())
+    }
+    async fn remove_credential(&self, id: &str) -> Result<()> {
+        let mut connection = self.connection.lock().await;
+        {
+            let mut state = self.state.lock().unwrap();
+            if state
+                .credential
+                .as_ref()
+                .is_none_or(|credential| credential["id"] != id)
+            {
+                return Ok(());
+            }
+            self.forget(id)?;
+            state.credential = None;
+            state.tokens = None;
+            state.connected = false;
+            state.status = Some(json!({"status":"pending"}));
+        }
+        if let Some(mut previous) = connection.take() {
+            previous.close_without_auth().await;
+        }
+        let _ = self.discover().await;
+        self.state.lock().unwrap().status =
+            Some(json!({"status":"needs_auth","error":"Unauthorized"}));
+        Ok(())
+    }
     async fn discover(&self) -> Option<()> {
         let response = self.client.post(self.url.clone())
             .header("accept", "application/json, text/event-stream")
@@ -420,6 +529,15 @@ impl Server {
         let result = self.refresh(refresh, &tokens.issuer).await;
         match result {
             Ok(Refresh::Updated(updated)) => {
+                let credential = self.state.lock().unwrap().credential.clone();
+                if credential
+                    .as_ref()
+                    .is_some_and(|credential| self.save(credential, &updated).is_err())
+                {
+                    self.state.lock().unwrap().status =
+                        Some(json!({"status":"failed","error":"Could not save OAuth credential"}));
+                    return;
+                }
                 self.state.lock().unwrap().tokens = Some(updated.clone());
                 match mcp::Connection::authenticated_result(self.url.clone(), updated.access).await
                 {
@@ -448,6 +566,17 @@ impl Server {
             Ok(Refresh::Rejected) => {
                 {
                     let mut state = self.state.lock().unwrap();
+                    if state
+                        .credential
+                        .as_ref()
+                        .and_then(|credential| credential["id"].as_str())
+                        .is_some_and(|id| self.forget(id).is_err())
+                    {
+                        state.status = Some(
+                            json!({"status":"failed","error":"Could not remove OAuth credential"}),
+                        );
+                        return;
+                    }
                     state.tokens = None;
                     state.credential = None;
                     state.connected = false;
@@ -572,9 +701,13 @@ impl Server {
                 .map(str::to_owned),
             issuer: metadata.issuer.clone(),
         };
-        let connection =
+        let mut connection =
             mcp::Connection::authenticated(self.url.clone(), tokens.access.clone()).await?;
         let credential = json!({"type":"credential","id":format!("cred_{}",random().ok()?),"label":attempt.label,"method":"oauth"});
+        if self.save(&credential, &tokens).is_err() {
+            connection.close().await;
+            return None;
+        }
         *self.connection.lock().await = Some(connection);
         let mut state = self.state.lock().unwrap();
         state.credential = Some(credential);

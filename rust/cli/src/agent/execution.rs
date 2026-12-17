@@ -1230,6 +1230,17 @@ impl Engine {
             }
             let operation = r["input"]["operation"].as_str().ok_or("INVALID_REQUEST")?;
             let native = c.mcp_auth.integrations();
+            if operation == "remove"
+                && c.mcp_auth
+                    .remove_credential(
+                        r["input"]["credentialID"]
+                            .as_str()
+                            .ok_or("INVALID_REQUEST")?,
+                    )
+                    .await?
+            {
+                return Ok(Some(Value::Null));
+            }
             if operation != "list"
                 && r["input"]["integrationID"]
                     .as_str()
@@ -1240,6 +1251,8 @@ impl Engine {
             if c.plugins["mode"] != "effect" {
                 return if operation == "list" {
                     Ok(Some(json!(native)))
+                } else if operation == "remove" {
+                    Ok(Some(Value::Null))
                 } else {
                     Err("NOT_FOUND")
                 };
@@ -2411,9 +2424,9 @@ pub(super) async fn run_ready(
         }
     }
     let mut engine = Engine::new(c, db, bridge, client);
-    engine.adapter.c.mcp_auth.start();
+    engine.adapter.c.mcp_auth.start(engine.adapter.db.clone());
     for profile in engine.adapter.c.locations.values() {
-        profile.mcp_auth.start();
+        profile.mcp_auth.start(engine.adapter.db.clone());
     }
     if engine.adapter.c.tui_compat && !engine.adapter.c.plugins.is_null() {
         let adapter = engine.adapter.clone();

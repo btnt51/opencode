@@ -113,7 +113,36 @@ fn secure(db: &Connection) -> Result<()> {
 }
 
 pub(super) fn initialize(db: &Connection) -> Result<()> {
-    db.execute_batch("CREATE TABLE IF NOT EXISTS native_credentials(scope TEXT NOT NULL,id TEXT NOT NULL,integration TEXT NOT NULL,label TEXT NOT NULL,value TEXT NOT NULL,active INTEGER NOT NULL,created INTEGER NOT NULL,PRIMARY KEY(scope,id));").map_err(|_| "STORAGE_FAILED")
+    db.execute_batch("CREATE TABLE IF NOT EXISTS native_credentials(scope TEXT NOT NULL,id TEXT NOT NULL,integration TEXT NOT NULL,label TEXT NOT NULL,value TEXT NOT NULL,active INTEGER NOT NULL,created INTEGER NOT NULL,PRIMARY KEY(scope,id)); CREATE TABLE IF NOT EXISTS native_mcp_credentials(integration TEXT PRIMARY KEY,record TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")
+}
+// MCP records are deliberately separate from every JS instance's credential scope.
+pub(super) fn mcp_get(db: &Connection, integration: &str) -> Result<Option<Value>> {
+    let raw: Option<String> = db
+        .query_row(
+            "SELECT record FROM native_mcp_credentials WHERE integration=?",
+            [integration],
+            |row| row.get(0),
+        )
+        .optional()
+        .map_err(|_| "STORAGE_FAILED")?;
+    raw.map(|raw| serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED"))
+        .transpose()
+}
+pub(super) fn mcp_set(db: &Connection, integration: &str, record: &Value) -> Result<()> {
+    secure(db)?;
+    db.execute("INSERT INTO native_mcp_credentials VALUES (?,?) ON CONFLICT(integration) DO UPDATE SET record=excluded.record",params![integration,record.to_string()]).map_err(|_| "STORAGE_FAILED")?;
+    Ok(())
+}
+pub(super) fn mcp_remove(db: &Connection, integration: &str, credential: &str) -> Result<bool> {
+    let existing = mcp_get(db, integration)?;
+    if existing
+        .as_ref()
+        .is_none_or(|record| record["credential"]["id"] != credential)
+    {
+        return Ok(false);
+    }
+    secure(db)?;
+    db.execute("DELETE FROM native_mcp_credentials WHERE integration=?1 AND json_extract(record,'$.credential.id')=?2",params![integration,credential]).map(|count| count == 1).map_err(|_| "STORAGE_FAILED")
 }
 pub(super) fn call(db: &Connection, frame: &Value, scope: &str) -> Value {
     match dispatch(db, frame, scope) {
