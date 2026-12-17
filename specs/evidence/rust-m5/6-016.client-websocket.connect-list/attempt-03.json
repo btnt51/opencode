@@ -1,0 +1,30 @@
+{
+  "cases": {
+    "client": "runner did not exit after closed, 10s",
+    "raw": "GET messages HTTP 503 while active"
+  },
+  "same_candidate": "907a8b0c888905d55251a4a40891cc48baab1d7a39d7d3e74a94d6ff15fb9547",
+  "retained": {
+    "rust": 57,
+    "ignored": 10
+  },
+  "cleanup": {
+    "remaining": [],
+    "removed": true
+  },
+  "log_hashes": {
+    "ws-list-after.json": "d94243468b70bb1c20ea1add8a6cbb24542449e81567708541514c3ea111573d",
+    "ws-list.log": "0a2b42d4dc3fedc5accd7f98cd492c08b1b81eebc19fa26c541cd1059dd86874",
+    "ws-list-bridge.log": "c8d3bcab8dd9750e5ceb417ee6f7a02a3313d2974b3131f705ef644b84f2081d",
+    "ws-list-interfaces.json": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+    "ws-list-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "story": "6-016.client-websocket.connect-list",
+  "task": "M5.15.r.client-websocket.connect-list",
+  "attempt": 3,
+  "status": "unsuccessful",
+  "scope": "Подтвердить границу завершения каждого prompt через публичные данные сессии и повторить WL01–WL05 на том же релизном бинарнике. Не принимать 409 за успешное выполнение.",
+  "result": "Проверка с неизменённым клиентом дошла до закрытия, затем Bun не вышел за 10 секунд. Во втором сценарии чтение истории raw-attached при ещё выполняющемся шаге вернуло HTTP 503. Профили удалены и процессов не осталось.",
+  "inventory_story": "6-016",
+  "operation_ref": "/groups/2"
+}

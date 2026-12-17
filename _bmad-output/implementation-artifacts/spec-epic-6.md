@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mcp-stdio-cancel-implementation-v1.0.md]
+context: [specs/rust-m5-mcp-ws-list-implementation-v1.1.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -251,6 +251,14 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-mcp-stdio-cancel-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mcp-stdio-cancel-tester-v1.0.md) для SD01–SD05 использовать [наблюдение 2.3.2](../../specs/evidence/rust-m5/6-016.stdio.cancel-disconnect/reference.json) и [записи сигналов](../../specs/evidence/rust-m5/6-016.stdio.cancel-disconnect/reference-process.json) после [регистрации пробелов](../../specs/evidence/rust-m5/6-016.stdio.cancel-disconnect/reference-scope.md). Различать отмену при живой сессии и завершение агента с неотвечающим сервером.
 
+### 6-016.client-websocket.connect-list. Клиентский каталог MCP в WebSocket
+
+По [заданию исполнителю](../../specs/rust-m5-mcp-ws-list-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mcp-ws-list-tester-v1.0.md) для WL01–WL05 подключить клиентский сервер через авторизованный WebSocket, проверить прямую схему при запрете execute, отсутствие каталога после закрытия, отрицательные запросы и неизменённый connectClientMcp.
+
+### 6-016.client-websocket.connect-list. Окончание каждой пробы
+
+Уточнение v1.1 по [заданию исполнителю](../../specs/rust-m5-mcp-ws-list-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-mcp-ws-list-tester-v1.1.md) сохраняет продуктовый контракт. Для перехода к следующей сессии проверять сохранённый LIST_OK со stop и пустой active. Список настроенных серверов проверять при уже доказанной регистрации.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -430,6 +438,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 В SD03 ревью выявило пропуск проверки точного текста ответа после прерывания. Теперь проверяются user с новым itemID, следующее сообщение assistant с текстом STDIO_NEXT_DONE и терминальные поля исполнения. До EOF исключён retry.scheduled исходного элемента. Оба теста и повторная трассировка прошли, прицельное ревью CLEAR.
 
+### 6-016.client-websocket.connect-list. Регистрация инструментов на время WebSocket
+
+Независимое ревью WL01–WL05 v1.1 — CLEAR. Авторизация и Origin проверены до upgrade. Каталог относится к выбранной Location и не публикуется как настроенный сервер. Приёмка проверяет сохранённый LIST_OK со stop и пустой active, затем штатные EOF и завершение обоих процессов. Утечек реализации в публичное задание не обнаружено.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -512,6 +524,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 Для 6-016.stdio.call выполнить SC05 с закреплённым call-server.py и /usr/bin/python3.13, повторить SL05, HTTP MCP, отмену M4 и закрытие Agent. Проверить неизменённых клиента, плагины и TUI на одном кандидате.
 
 Для 6-016.stdio.cancel-disconnect выполнить SD05 с cancel-server.py и /usr/bin/python3.13, проверить процессы и очистку, повторить SL05, SC05, HTTP MCP, закрытие Agent и проверки неизменённых клиента, плагинов и TUI.
+
+Для 6-016.client-websocket.connect-list запустить в rust/e2e `python3 -m unittest discover -s tests/mcp-ws-list -p 'test_*.py' -v` с закреплённым клиентом 2.3.2. Повторить все шесть операций Streamable HTTP и stdio, клиент, плагин, TUI и проверки релизной сборки Rust, bridge и корня.
+
+В обоих сценариях WL03–WL04 подтвердить завершение сессии до следующего prompt. HTTP 409 не засчитывать. См. версию 1.1.
 
 ## Контрольные точки
 
@@ -695,3 +711,7 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 ### 6-016.stdio.cancel-disconnect. Отмена и завершение локального MCP
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-016.stdio.cancel-disconnect/attempt-02.json). Осталось 12 из 14. Продуктовый коммит `f418e8ee0d47c7b92501d2c87fc59edf54cccadf`. В [сопоставлении](../../specs/evidence/rust-m5/6-016.stdio.cancel-disconnect/comparison.md) сохранены раздельные наблюдения двух режимов. Пользовательская отмена дала одно уведомление с правильным ID, остановку и следующий ответ в той же сессии. Закрытие владельца при удержании работы после EOF заняло 2354,0 мс до очистки. В трассировке Python завершился до выхода Agent. Повторены все шесть операций Streamable HTTP и stdio на одном кандидате. Пройдены 32 публичные проверки, ещё две под трассировкой, 57 тестов Rust с 10 ignored, типы bridge и 35 задач bun run check. Существующее предупреждение M2A о файле при закрытии до ready осталось, остаточных процессов нет. Принято 6 из 9 операций M5.15.
+
+### 6-016.client-websocket.connect-list. Регистрация инструментов на время WebSocket
+
+[Приёмка на попытке 4/14](../../specs/evidence/rust-m5/6-016.client-websocket.connect-list/attempt-04.json). Осталось 10 из 14. Продуктовый коммит `8181cf72885453e52242651ba1c751b4836717ee`. [Сопоставление](../../specs/evidence/rust-m5/6-016.client-websocket.connect-list/comparison.md) с 2.3.2 по двум профилям, raw и неизменённому connectClientMcp. HTTP 401, 403, 101, нормальное закрытие 1000. При запрете execute схема видна только во время подключения, настроенных MCP нет. Пройдено 34 публичных проверки и ещё 2 в повторе, Rust 57 и 10 игнорируемых, 35 задач корня из кеша, bridge, fmt, check, clippy и release. Ответ 503 при чтении до завершения в прежнем прогоне остаётся за границами этого результата. Rust по-прежнему запрещает все Origin, clientInfo и capabilities отличаются. Принято 7 из 9 операций M5.15.

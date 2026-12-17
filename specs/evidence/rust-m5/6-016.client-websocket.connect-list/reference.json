@@ -1,0 +1,228 @@
+{
+  "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "platform": "linux-arm64-gnu",
+  "network": "loopback",
+  "net": "net:[4026532566]",
+  "observer_sha256": "5a4cbb95dbf3f59f5a6552bd8f7f89da15b50a7d585f7c29c44e6a3db6b8ee4b",
+  "profiles": [
+    {
+      "trusted_allow": [],
+      "execute": "deny",
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-ws-232-9vge9kza/project",
+      "version": "2.3.2",
+      "scenarios": [
+        {
+          "message": "BEFORE",
+          "catalog": [],
+          "started_ns": 554131577305753,
+          "prompt_http": 200,
+          "settled_ns": 554132683458551,
+          "requests": [
+            {
+              "case": "BEFORE",
+              "at_ns": 554132503839690,
+              "tools": [],
+              "visible": [
+                "edit",
+                "glob",
+                "grep",
+                "opencode_list_mcp_resources",
+                "opencode_models",
+                "opencode_read_mcp_resource",
+                "opencode_session_move",
+                "opencode_session_rename",
+                "opencode_worktree_create",
+                "opencode_worktree_list",
+                "opencode_worktree_remove",
+                "question",
+                "read",
+                "shell",
+                "skill",
+                "subagent",
+                "webfetch",
+                "websearch",
+                "write"
+              ],
+              "mentioned": false
+            }
+          ]
+        },
+        {
+          "message": "ATTACHED",
+          "catalog": [],
+          "started_ns": 554133282656315,
+          "prompt_http": 200,
+          "settled_ns": 554133572524497,
+          "requests": [
+            {
+              "case": "ATTACHED",
+              "at_ns": 554133403451562,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object"
+                  },
+                  "strict": false
+                }
+              ],
+              "visible": [
+                "edit",
+                "glob",
+                "grep",
+                "opencode_list_mcp_resources",
+                "opencode_models",
+                "opencode_read_mcp_resource",
+                "opencode_session_move",
+                "opencode_session_rename",
+                "opencode_worktree_create",
+                "opencode_worktree_list",
+                "opencode_worktree_remove",
+                "question",
+                "read",
+                "shell",
+                "skill",
+                "subagent",
+                "tui_open_terminal",
+                "webfetch",
+                "websearch",
+                "write"
+              ],
+              "mentioned": true
+            }
+          ]
+        },
+        {
+          "message": "AFTER",
+          "catalog": [],
+          "started_ns": 554134083739022,
+          "prompt_http": 200,
+          "settled_ns": 554134353280589,
+          "requests": [
+            {
+              "case": "AFTER",
+              "at_ns": 554134183098327,
+              "tools": [],
+              "visible": [
+                "edit",
+                "glob",
+                "grep",
+                "opencode_list_mcp_resources",
+                "opencode_models",
+                "opencode_read_mcp_resource",
+                "opencode_session_move",
+                "opencode_session_rename",
+                "opencode_worktree_create",
+                "opencode_worktree_list",
+                "opencode_worktree_remove",
+                "question",
+                "read",
+                "shell",
+                "skill",
+                "subagent",
+                "webfetch",
+                "websearch",
+                "write"
+              ],
+              "mentioned": false
+            }
+          ]
+        }
+      ],
+      "missing_auth": 401,
+      "forbidden_origin": 403,
+      "status": 101,
+      "frames": [
+        {
+          "direction": "from_opencode",
+          "value": {
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "elicitation": {
+                  "form": {},
+                  "url": {}
+                },
+                "roots": {}
+              },
+              "clientInfo": {
+                "name": "opencode",
+                "version": "2.3.2"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 0
+          }
+        },
+        {
+          "direction": "to_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "id": 0,
+            "result": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "tools": {}
+              },
+              "serverInfo": {
+                "name": "tui",
+                "version": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "direction": "from_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        },
+        {
+          "direction": "from_opencode",
+          "value": {
+            "method": "tools/list",
+            "jsonrpc": "2.0",
+            "id": 1
+          }
+        },
+        {
+          "direction": "to_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "tools": [
+                {
+                  "name": "open_terminal",
+                  "description": "Open a terminal",
+                  "inputSchema": {
+                    "type": "object"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "upgraded_ns": 554132697828401,
+      "listed_ns": 554132791565404,
+      "closed_ns": 554133573234901,
+      "peer_close": {
+        "close_code": 1000,
+        "reason": ""
+      },
+      "service_alive_at_check": true,
+      "service_stop_start_ns": 554134353929716,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    }
+  ]
+}
