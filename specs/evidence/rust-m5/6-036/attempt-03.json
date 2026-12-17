@@ -1,0 +1,202 @@
+{
+  "story": "6-036",
+  "task": "M5.17.r03",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Повторить Q05 отдельно на том же кандидате без изменений времени, ожиданий и среды. Проверить хеши и результат.",
+  "result": "На Linux ARM64 подтверждены 55 вариантов статического содержимого и регрессии, включая отдельный повтор Q05 на тех же файлах с исходным сроком. Ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "d46d295b0ed6b852ee1c1eb5afaf484748380699",
+  "product_branch": "epic-six",
+  "binary_sha256": "96067a47d9c6e27f5cca79be8731a772dc3623ae76bf0fe8a2fe539dbf70c1ad",
+  "cli_tree": "99875a7c0eb781c29dd3d0d16aa9cad8442a2dcf",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "bcbee6a4786d544ba261f8d2da60398c1c26e91f6715f7764ae7dfa9baeb7e59",
+      "clippy": "e47971029524e00cab87780b3249db8c705cfed6c26cb9e91e1ac2124a5099e2",
+      "build": "39aaed01d152ab27c7495d0bdc2a8edb4ccbb142a1b5f2b61827dc5abc222f09",
+      "cargo-tests": "da7c2130239831094619cae4658b6e62e439f7601733643c6e9e9e57b6e698e2"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "f653805d9fe445d62ceca4d74ca2fca9b258927d494ab6014fa0581f790e9f12"
+  },
+  "public": [
+    {
+      "suite": "render",
+      "passed": [
+        "test_command_rendering_and_exact_history"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9c325f28f03dda228cd9cdbdb2e2eb8af9a04fbc6ba631cdab727e4f38ef2b22"
+    },
+    {
+      "suite": "params",
+      "passed": [
+        "test_public_payload_matrix_and_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1cf187f3b38cd44e83fab49d882808a630c9d0f289d4514e02607aa448ca2898"
+    },
+    {
+      "suite": "discovery",
+      "passed": [
+        "test_config_directory_fallbacks",
+        "test_disable_options_keep_other_source_classes",
+        "test_document_skill_order_replacement_and_command_key_order",
+        "test_document_skill_paths_remote_cache_and_repeat_source",
+        "test_markdown_commands_and_yaml_descriptions",
+        "test_native_json_commands_are_replaced_without_moving_ids",
+        "test_skill_file_metadata_depth_and_exclusions",
+        "test_skill_source_order_and_duplicate_id_precedence"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b2f258948c234071e7b4f2cb31fc39b21f4fd3b7e88440badf877217bdbed075"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "bc8150f98d715d0fdb9f95de99e0ff2f40da71c4fefac02a1fe13d831b8d4569"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "59ade05a51f79804a253bb107678ae2f7f098402dd83818b918b3c87a6456779"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9abdd88306a031771f9a9c9d9effc73fa51155054b8a13cb6260989eed7dd7d1"
+    },
+    {
+      "suite": "goal",
+      "passed": [
+        "test_goal_command_and_rpc_follow_plugin_configuration"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7ce17e8dc819b897da20b07e10fcf76909d86f3c10062e9d7f520d81149f6385"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, WebSocket, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Статические преобразования по закреплённым исходным текстам и тестам. 6-035 уже подтверждает прохождение трёх обычных команд из положительного набора и тела отдельного навыка в реальные запросы модели. Новые Unicode-примеры и подстановки сверяются с К и не обозначают отдельного наблюдения Original.",
+    "new_original_profiles": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-035/reference.json.gz": "d9aae286a96b372f9738da4665c88e1930c758b6712190eb27ec24fedd8e2523",
+      "specs/evidence/rust-m5/6-035/attempt-04.json": "643f4b3d2945de4eb25d5f1b994c316fb78f0174dee0623101e498003bce3168",
+      "specs/evidence/rust-m5/6-036/public.json": "c8fc43289d13a3dc9c29e6b3a679f05440b3356c71ecd9365d14e7ff637a0611"
+    },
+    "pinned_files": {
+      "packages/core/src/config/plugin/command.ts": "733fe531af844e9c5e2072b85f08d4cf762dd8e160e04a7866d16b449407eeee",
+      "packages/core/src/config/plugin/skill-file.ts": "21046ab5318eab36f9c35dbe56fa4391db78cd6c385d25d424cc0411d168a0e1",
+      "packages/core/src/session/runner/to-llm-message.ts": "5289561c1304387d811ef42d8e75f6f79e8152d1950cb19da434d2a46473d490",
+      "packages/core/src/plugin/command.ts": "a8efe5fb2fd28ec14d3286ed72beda982adad8ca76dddf26278475abf5ad3aa2",
+      "packages/core/src/plugin/command/initialize.txt": "bc5243883cdcc4c5e73e98604b3e3d263fe0fbccc0fc38140b650873c7fd175a",
+      "packages/core/src/plugin/command/review.txt": "727292c08ee718fff8852ec91408a255ce08c716b3d46cc56be3d399589e3479",
+      "packages/core/test/config/command.test.ts": "951ee6e4d977a78d2686da9971dc6a54fc399cb67d3ce1eecb4347ee42d87df5",
+      "packages/core/test/plugin/command.test.ts": "859b9702a69d6fdd247d34e4d96c8a1781f6ac56c64d10a8bad97d985a735480",
+      "packages/core/test/session-skill.test.ts": "a6f4c4bbbff1c5a753e17c71ce7dd4d4f899eca298eadff8aba3ea541a5c058f"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "b1b70a4fda2689ad9dd6085700e2a3d09ab5188bcc030f97fbe6bf9aea50b17a",
+  "briefs": {
+    "rust-m5-skill-rendering-implementation-v1.0.md": "e0cd4cc0d2ded6013d0bd755f63b4727a83749bd6126449d0b0ac9a8188bb3e3",
+    "rust-m5-skill-rendering-tester-v1.0.md": "7a03e39797a30b46c0e7a6a3879c9fb97153f68f821048c24f04e32c31676961"
+  },
+  "changes": [
+    "rust/cli/assets/initialize.txt",
+    "rust/cli/assets/review.txt",
+    "rust/cli/src/command_render.rs",
+    "rust/cli/src/serve.rs",
+    "rust/cli/src/tui_discovery.rs",
+    "rust/cli/src/tui_invocation.rs",
+    "rust/e2e/tests/skill-rendering/test_skill_rendering.py"
+  ],
+  "requirements": "RT01–RT05",
+  "public_passed": 22,
+  "qualification": {
+    "operation": "Новые Session на каждую команду или навык. В V2 history сохранён точный текст, модель получила тот же user content и ответила RENDER_DONE с finish stop. Штатный close ≤10 с, без оставшихся процессов и профиля bridge.",
+    "configured": {
+      "JSON": 26,
+      "Markdown": 26,
+      "groups": [
+        "пустые, пропущенные, заключённые в одинарные и двойные кавычки аргументы",
+        "повторения, пропуски и десятая позиция, последний номер поглощает остаток",
+        "маркер Image с числом и разным регистром",
+        "буквальные $ARGUMENTS, $0, спецсимволы replacement без повторной подстановки",
+        "NBSP, FEFF, U+0085, combining mark и emoji",
+        "различие двух переносов в Markdown и трёх в JSON при fallback с завершающим LF шаблона"
+      ]
+    },
+    "builtin": {
+      "init": 1,
+      "review": 1,
+      "check": "Полные два текста с учётом ROOT. Обычный Git-репозиторий с изолированной конфигурацией. Путь сверяется с /api/location. Ресурсы продукта побайтно совпадают с двумя исходными файлами 2.3.2."
+    },
+    "standalone_skill": "Один случай активации Render α с сохранением ведущего LF, пробелов, буквальных placeholders и последнего LF как сообщения type skill и user content в запросе модели.",
+    "total": 55,
+    "parameters_regression": 44
+  },
+  "limits": "Статические шаблоны, обычный репозиторий Linux ARM64 и текстовый профиль. Не квалифицированы запуск shell-подстановок, смена agent/model, subagent, сложные вложения, динамические MCP-команды и полный жизненный цикл вызова. В этой версии пользовательские shell-подстановки завершаются 501 до приёма текста.",
+  "review_triage": "Координатор вернул RT04 для коррекции байтов образца и различия type skill в V2 и role user в запросе модели. После уточнения контракта и исправления теста прошли все 55 проверок. Независимое финальное ревью двух брифов и итогового diff CLEAR.",
+  "retained_rerun": "В Q05 allow-then-deny-goal последний опрос зарегистрирован на 1,10 мс позже общей границы 10 с. Отдельный повтор всех 10 профилей Q05 на тех же файлах и бинарнике с прежними сроками дал PASS. Точная причина превышения не установлена. Нестабильность на границе окна не исключена."
+}
