@@ -1,0 +1,17 @@
+{
+  "story": "6-053",
+  "task": "M5.18.r03",
+  "attempt": 3,
+  "status": "unsuccessful",
+  "scope": "VC05. Сохранить доступность встроенного Git в профиле с пользовательским Effect-плагином без выбранного поставщика VCS во время удерживаемой операции расширения. Сверить проверку до и после исправления, повторить затронутые сценарии.",
+  "result": "Дополнительная регрессия до исправления воспроизвела замечание VC05. Удерживаемый обработчик model.request без регистрации VCS, GET Git вернул 503 вместо 200. Выбранный пользовательский VCS-провайдер прошёл прежний тест.",
+  "binary_sha256": "715527ea6961b4dfda9cb3a1113558e0591b01f2d9d62d6d2ad1df0f94ca9248",
+  "tests": 2,
+  "passed": 1,
+  "failed": "test_native_git_reads_complete_while_primary_model_hook_is_held",
+  "expected_http": 200,
+  "observed_http": 503,
+  "remaining": [],
+  "removed": true,
+  "patch": "bba345e9563017c2a1f7a438b388b6672629cc4460b17d687e4ed8d9fe9dcefa"
+}

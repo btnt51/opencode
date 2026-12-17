@@ -1,0 +1,194 @@
+{
+  "version": "2.3.2",
+  "plugin_sha256": "197baba10891f00c57e010200ea6e19325e4cfcd5d69e2d39d076056b4cc8c5d",
+  "providers": [
+    {
+      "location": {
+        "directory": "SOURCE"
+      },
+      "data": {
+        "provider": "callback-vcs",
+        "branch": {
+          "current": "fixture",
+          "default": "trunk"
+        }
+      }
+    },
+    {
+      "location": {
+        "directory": "SELECTED"
+      },
+      "data": {
+        "provider": "callback-vcs",
+        "branch": {
+          "current": "fixture",
+          "default": "trunk"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case": "source",
+      "location": "source",
+      "query": {
+        "mode": "branch",
+        "base": "SHA_A",
+        "context": 7,
+        "untracked": "folders"
+      },
+      "http": 200,
+      "body": {
+        "location": {
+          "directory": "SOURCE"
+        },
+        "data": [
+          {
+            "file": "observed.txt",
+            "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+branch SHA_A 7\n",
+            "additions": 1,
+            "deletions": 1,
+            "status": "modified"
+          }
+        ]
+      },
+      "before": 0,
+      "calls": [
+        {
+          "input": {
+            "directory": "SOURCE",
+            "worktree": "SOURCE",
+            "canonical": "SOURCE",
+            "store": "SOURCE/.git",
+            "mode": "branch",
+            "base": "SHA_A",
+            "untracked": "folders",
+            "context": 7,
+            "maxOutputBytes": 10000000
+          },
+          "row": {
+            "file": "observed.txt",
+            "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+branch SHA_A 7\n",
+            "additions": 1,
+            "deletions": 1,
+            "status": "modified"
+          }
+        }
+      ],
+      "other_unchanged": true,
+      "prior_unchanged": true
+    },
+    {
+      "case": "selected",
+      "location": "selected",
+      "query": {
+        "mode": "committed",
+        "base": "refs/heads/main",
+        "context": 0,
+        "untracked": "files"
+      },
+      "http": 200,
+      "body": {
+        "location": {
+          "directory": "SELECTED"
+        },
+        "data": [
+          {
+            "file": "observed.txt",
+            "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+committed refs/heads/main 0\n",
+            "additions": 1,
+            "deletions": 1,
+            "status": "modified"
+          }
+        ]
+      },
+      "before": 0,
+      "calls": [
+        {
+          "input": {
+            "directory": "SELECTED",
+            "worktree": "SELECTED",
+            "canonical": "SOURCE",
+            "store": "SOURCE/.git",
+            "mode": "committed",
+            "base": "refs/heads/main",
+            "untracked": "files",
+            "context": 0,
+            "maxOutputBytes": 10000000
+          },
+          "row": {
+            "file": "observed.txt",
+            "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+committed refs/heads/main 0\n",
+            "additions": 1,
+            "deletions": 1,
+            "status": "modified"
+          }
+        }
+      ],
+      "other_unchanged": true,
+      "prior_unchanged": true
+    },
+    {
+      "case": "default",
+      "location": "selected",
+      "query": {
+        "mode": "working"
+      },
+      "http": 200,
+      "body": {
+        "location": {
+          "directory": "SELECTED"
+        },
+        "data": [
+          {
+            "file": "observed.txt",
+            "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+working NONE 2147483647\n",
+            "additions": 1,
+            "deletions": 1,
+            "status": "modified"
+          }
+        ]
+      },
+      "before": 1,
+      "calls": [
+        {
+          "input": {
+            "directory": "SELECTED",
+            "worktree": "SELECTED",
+            "canonical": "SOURCE",
+            "store": "SOURCE/.git",
+            "mode": "working",
+            "context": 2147483647,
+            "maxOutputBytes": 10000000
+          },
+          "row": {
+            "file": "observed.txt",
+            "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+working NONE 2147483647\n",
+            "additions": 1,
+            "deletions": 1,
+            "status": "modified"
+          }
+        }
+      ],
+      "other_unchanged": true,
+      "prior_unchanged": true
+    },
+    {
+      "case": "invalid",
+      "location": "source",
+      "query": {
+        "mode": "unstaged"
+      },
+      "http": 400,
+      "body": {
+        "_tag": "InvalidRequestError",
+        "message": "Expected Vcs.Mode\n  at [\"mode\"]",
+        "kind": "Query"
+      },
+      "before": 1,
+      "calls": [],
+      "other_unchanged": true,
+      "prior_unchanged": true
+    }
+  ]
+}

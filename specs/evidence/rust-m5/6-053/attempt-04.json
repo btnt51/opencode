@@ -1,0 +1,574 @@
+{
+  "story": "6-053",
+  "task": "M5.18.r03",
+  "attempt": 4,
+  "status": "accepted",
+  "scope": "Устранить ложную зависимость Git от занятости моста для профиля без выбранного VCS. Сохранить выбор активного VCS-провайдера, проверить оба теста с теми же данными, повторить M5.18, проверки SDK, клиентов и ревью.",
+  "result": "Выбранный Effect VCS-провайдер получил точные параметры исходного репозитория и рабочей копии. Три diff вернули его результаты, неверный mode и незарегистрированная Location не вызвали callback. Доступность встроенного Git подтверждена при занятом плагине. Все пять операций M5.18 приняты на Linux ARM64.",
+  "platform": "linux-arm64",
+  "product_revision": "5bb42b68913574c19ad76e9aeccfe6cdf501c854",
+  "product_branch": "epic-six",
+  "binary_sha256": "6eb4ae670ddaf5049e7fdf06182774c71a7ffefc218c60672677ff7d3dd8e259",
+  "cli_tree": "f1b7b2fb6e31abd17c291d4de58147ec5edec6f4",
+  "bridge_tree": "4067bb87296998abb5680385e51867a9f9751740",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "904334374b498f96b6f61de36ea537935d926ca0e58b1c09c785ea94a1cc649c",
+      "clippy": "f8121b902e29938c46bcf9a155a7e19d487428c4f45571018bafbb988d199c8e",
+      "build": "9d165026886f5021fe594f6d40622effbd464483493e04185caaf1dba3ecbbf0",
+      "cargo-tests": "ffb27c0b3267c2a7d330e569636ba4d9dc60aa982c291557ed8fc436c9d35d0d"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "dd972b4088fae0da6a7c033e7de66c4b8515ac087621cd07dec6c132ae04a159"
+  },
+  "public": [
+    {
+      "suite": "vcs-callback",
+      "passed": [
+        "test_native_git_reads_complete_while_primary_model_hook_is_held",
+        "test_public_callback_vcs_queries_are_exact_and_read_only"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9c5de5340f8bceff04644f56c8fafa5573998d17e24340a9c9d6775970cf4450"
+    },
+    {
+      "suite": "worktree",
+      "passed": [
+        "test_create_explicit_and_default_head_worktrees_over_http",
+        "test_session_created_by_previous_binary_survives_reopen"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7359eb69d33ec49128a5eb74e33ebc62bdb315ec2a50989acc729fa98bc73f7b"
+    },
+    {
+      "suite": "git-diff",
+      "passed": [
+        "test_public_git_diff_matrix_and_read_only_state"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "86dc191549dee088964e7ba2376c7447ab534855556806d492933af195e90a6f"
+    },
+    {
+      "suite": "git-cleanup",
+      "passed": [
+        "test_selected_worktree_can_be_deleted_without_touching_other_trees"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c3240bf04f029e1a0b5194c352af8214d7cada0b4f5395b6fdf043d9bd3fb8c1"
+    },
+    {
+      "suite": "git-conflict",
+      "passed": [
+        "test_conflict_suffix_and_failed_creations_are_non_destructive"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f499c9b9cd9b9a0c7d8b034d30fd33220ebb3e9b7de0c614740f5f29d413a78b"
+    },
+    {
+      "suite": "placement",
+      "passed": [
+        "test_manifest_git_remote_worktree_subpath_and_nested_marker_identity",
+        "test_move_expands_home_and_resolves_relative_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e2d8e2401ddb3b755f8280886092dd869e46103e38152fc36d923f646b45e464"
+    },
+    {
+      "suite": "denial",
+      "passed": [
+        "test_denied_database_open_keeps_public_storage_available"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "51f8b5d7283c6fe4175d116983be5850c0a379f04640aa3d6a52e18f847c9fcf"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e9ba23b9d918203c89c8f9a9a5c5b281152b298d039d9bfca485c28dc21a37d9"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "10f894fa4d572d3207ea9fc4e58912b0fe88ff21ca362e1fb37ade70d3dc470b"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "539b15dd9f7d00e45d96f1e10f2375d3cfa5665c40e24f932590c654073fe97a"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9af5ebe2622fee38a16672f864fccbc142dbf8352d5c9d25b2066632b26ff2e7"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "36c3349ff373a9fc880bee150f6f93e0a40a17c40b4047a432c9ab59f27abd5d"
+    },
+    {
+      "suite": "rpc",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e5dfdff6946b7094cb0b2a38830958edba20b8d615b3a747e06ed424a094756c"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н. Один процесс Original 2.3.2. Один неизменённый Effect-плагин. Три точных входа и результата VCS diff в двух Git-каталогах, четвёртый запрос с ошибкой без вызова. Незарегистрированный каталог проверяется отдельно на Rust.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-053/reference.json.gz": "0c7aa79146e3aca7bffd6f05ada93acec11cb00de6ae622b38dc9245c714d2d2",
+      "specs/evidence/rust-m5/6-053/public.json": "3872717290d3a07439c232d21221c4e9df300f406b61818a51fde4ba288ad63c",
+      "specs/evidence/rust-m5/6-053/reference-scope.md": "a793653ac18c0e3ee454f6a72f69c0bc2bc0337797c5478ac51340de864121e4",
+      "specs/evidence/rust-m5/6-053/verification.md": "7b905dfd2f42c73417469c640f6b93357179fd7953fca43afc3cdddf563aa058",
+      "specs/evidence/rust-m5/6-053/observe-callback.py": "79334a12e1dcbe306c65a1f67530c6e36b6e2290005edb13004d82e56bca1eea",
+      "specs/evidence/rust-m5/6-053/provider.ts": "197baba10891f00c57e010200ea6e19325e4cfcd5d69e2d39d076056b4cc8c5d",
+      "specs/evidence/rust-m5/6-053/project.py": "5bca03a9b23eb11cd4dcbfda83270cc691346a0e6467faf79dadcf088df8c9de",
+      "specs/evidence/rust-m5/6-018/attempt-05.json": "3f86cb269ffcdcfe63853b8eac04d9a36e442d346c25cda89210c1469f6a1f38",
+      "specs/evidence/rust-m5/6-038/attempt-03.json": "32964ac2ae8cc33d5528df349a1fa7b34f1ebbff921ca183d573302bd87ffee3",
+      "specs/evidence/rust-m5/6-039/attempt-05.json": "14d4fae1bef71044b7617e8112c0df8f8d8aa93b32f665867d5e880c74af2e08",
+      "specs/evidence/rust-m5/6-040/attempt-02.json": "30faa4c3fa9b18ff773a93a38ff888f58fe7609b67de674329934ba263afd77a",
+      "specs/evidence/rust-m5/6-017/attempt-07.json": "a7fcd7a7eb1eb7e0775e555621249f15f95424a686f1414e7cf0cccebbfc8b45",
+      "specs/evidence/rust-m5/6-038/public.json": "b6781d02d9babf55036b543ec913c5b07eb63411f6339da79736eaa553b3f5e9"
+    },
+    "pinned_files": {
+      "packages/core/src/vcs.ts": "875b6933e73494f34e22eca789d1cca3cffb63b41f20a64dfcf58a8cda019fd2",
+      "packages/core/src/vcs/patch.ts": "f5e8d66d3dbbb5e49271992d44fc6a46cac6ec3195c57b29173b23db107d78b6",
+      "packages/core/src/plugin/vcs/git.ts": "e586568822e22330f4d0526db4691600560ad5177114db90a939179208863303",
+      "packages/core/test/vcs.test.ts": "ffab0d3963b54669672c591925934bdbc973d5444bc4cdc233d7736461e39e1c",
+      "packages/plugin/src/effect/vcs.ts": "0c962c4e8db7664604decf49ccd94b67579e590961399129b369af9e139703fc",
+      "packages/schema/src/file-diff.ts": "4a299caedfe79891ded263a76270650dbd362bb7470fc6033e7eef8d2baec04f",
+      "packages/schema/src/vcs.ts": "382ddf61a7e4aa7c8612b950d54cdc45e58c135a693dbab6d77db67961c7c949",
+      "packages/server/src/handlers/vcs.ts": "15a1dbb83a8ea1ea0743783fa3f8d5b6ea2b0d000fc44a08e0f7c201246c3560",
+      "packages/server/test/vcs.test.ts": "bb6c154b50dd65cd23c3b7b116a82256a0b10aca82cf1a4df911554dadd7ebbe"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "e03b68d7779868026bd55f77a75f28032942358fc994b03138d48eef0cae4236"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "625ca6fe224c21a5dd7c794ed5cc0f2cfd731a5e1c5f56724a79d09e76b1d9f6",
+  "briefs": {
+    "rust-m5-callback-tester-v1.1.md": "2560cbdf655cd0381ae9a584be7c211f8af362a20ebdcc6d14a180e739e72d8b",
+    "rust-m5-callback-implementation-v1.1.md": "7f7d8c9694da026cf403a32587e0c029dffb0c113212215bf63bce7a416c2e91"
+  },
+  "changes": [
+    "rust/bridge-host/main.ts",
+    "rust/bridge-host/sdk.ts",
+    "rust/bridge-host/vcs.ts",
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_vcs.rs",
+    "rust/e2e/tests/vcs-callback/held_model_request.ts",
+    "rust/e2e/tests/vcs-callback/test_vcs_callback.py"
+  ],
+  "public_passed": 39,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/worktree-create",
+      "git_object": "9ce480d4c29d845b29b57018f126c2e90d16ab74"
+    },
+    {
+      "path": "rust/e2e/tests/git-diff",
+      "git_object": "b1bd59ab078559cc8f69ef356021916da653a2d1"
+    },
+    {
+      "path": "rust/e2e/tests/worktree-cleanup",
+      "git_object": "6f76fc51ee90ffc85f6cdfb58792892577d1d3e8"
+    },
+    {
+      "path": "rust/e2e/tests/worktree-conflict",
+      "git_object": "fd99f992819f29dd1a0d8f2103e259aad2f616c3"
+    },
+    {
+      "path": "rust/e2e/tests/m3-control-admission",
+      "git_object": "1fa72d880666a268be1e5e0a8df9bbc0770784f7"
+    },
+    {
+      "path": "rust/e2e/tests/m3-location-host",
+      "git_object": "ea4043c86b07e6ad9ef280128571f14a233e0b4f"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-storage-denial",
+      "git_object": "d5130448dc7af9b4ff873800ae9fa76d6c0ed183"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    }
+  ],
+  "requirements": "VC01–VC05",
+  "limits": "Выбранный Effect-провайдер в двух зарегистрированных Git-каталогах на Linux ARM64. Небольшие текстовые патчи. Не проверены init, ошибки callback, смена плагина, другие типы VCS, принудительное удаление грязного дерева и остальные области вне прежних актов.",
+  "qualification": {
+    "original": {
+      "version": "2.3.2",
+      "plugin_sha256": "197baba10891f00c57e010200ea6e19325e4cfcd5d69e2d39d076056b4cc8c5d",
+      "providers": [
+        {
+          "location": {
+            "directory": "SOURCE"
+          },
+          "data": {
+            "provider": "callback-vcs",
+            "branch": {
+              "current": "fixture",
+              "default": "trunk"
+            }
+          }
+        },
+        {
+          "location": {
+            "directory": "SELECTED"
+          },
+          "data": {
+            "provider": "callback-vcs",
+            "branch": {
+              "current": "fixture",
+              "default": "trunk"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "case": "source",
+          "location": "source",
+          "query": {
+            "mode": "branch",
+            "base": "SHA_A",
+            "context": 7,
+            "untracked": "folders"
+          },
+          "http": 200,
+          "body": {
+            "location": {
+              "directory": "SOURCE"
+            },
+            "data": [
+              {
+                "file": "observed.txt",
+                "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+branch SHA_A 7\n",
+                "additions": 1,
+                "deletions": 1,
+                "status": "modified"
+              }
+            ]
+          },
+          "before": 0,
+          "calls": [
+            {
+              "input": {
+                "directory": "SOURCE",
+                "worktree": "SOURCE",
+                "canonical": "SOURCE",
+                "store": "SOURCE/.git",
+                "mode": "branch",
+                "base": "SHA_A",
+                "untracked": "folders",
+                "context": 7,
+                "maxOutputBytes": 10000000
+              },
+              "row": {
+                "file": "observed.txt",
+                "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+branch SHA_A 7\n",
+                "additions": 1,
+                "deletions": 1,
+                "status": "modified"
+              }
+            }
+          ],
+          "other_unchanged": true,
+          "prior_unchanged": true
+        },
+        {
+          "case": "selected",
+          "location": "selected",
+          "query": {
+            "mode": "committed",
+            "base": "refs/heads/main",
+            "context": 0,
+            "untracked": "files"
+          },
+          "http": 200,
+          "body": {
+            "location": {
+              "directory": "SELECTED"
+            },
+            "data": [
+              {
+                "file": "observed.txt",
+                "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+committed refs/heads/main 0\n",
+                "additions": 1,
+                "deletions": 1,
+                "status": "modified"
+              }
+            ]
+          },
+          "before": 0,
+          "calls": [
+            {
+              "input": {
+                "directory": "SELECTED",
+                "worktree": "SELECTED",
+                "canonical": "SOURCE",
+                "store": "SOURCE/.git",
+                "mode": "committed",
+                "base": "refs/heads/main",
+                "untracked": "files",
+                "context": 0,
+                "maxOutputBytes": 10000000
+              },
+              "row": {
+                "file": "observed.txt",
+                "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+committed refs/heads/main 0\n",
+                "additions": 1,
+                "deletions": 1,
+                "status": "modified"
+              }
+            }
+          ],
+          "other_unchanged": true,
+          "prior_unchanged": true
+        },
+        {
+          "case": "default",
+          "location": "selected",
+          "query": {
+            "mode": "working"
+          },
+          "http": 200,
+          "body": {
+            "location": {
+              "directory": "SELECTED"
+            },
+            "data": [
+              {
+                "file": "observed.txt",
+                "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+working NONE 2147483647\n",
+                "additions": 1,
+                "deletions": 1,
+                "status": "modified"
+              }
+            ]
+          },
+          "before": 1,
+          "calls": [
+            {
+              "input": {
+                "directory": "SELECTED",
+                "worktree": "SELECTED",
+                "canonical": "SOURCE",
+                "store": "SOURCE/.git",
+                "mode": "working",
+                "context": 2147483647,
+                "maxOutputBytes": 10000000
+              },
+              "row": {
+                "file": "observed.txt",
+                "patch": "--- a/observed.txt\n+++ b/observed.txt\n@@ -1 +1 @@\n-before\n+working NONE 2147483647\n",
+                "additions": 1,
+                "deletions": 1,
+                "status": "modified"
+              }
+            }
+          ],
+          "other_unchanged": true,
+          "prior_unchanged": true
+        },
+        {
+          "case": "invalid",
+          "location": "source",
+          "query": {
+            "mode": "unstaged"
+          },
+          "http": 400,
+          "body": {
+            "_tag": "InvalidRequestError",
+            "message": "Expected Vcs.Mode\n  at [\"mode\"]",
+            "kind": "Query"
+          },
+          "before": 1,
+          "calls": [],
+          "other_unchanged": true,
+          "prior_unchanged": true
+        }
+      ]
+    },
+    "native_only": "Посторонний незарегистрированный каталог отклоняется без вызова провайдера.",
+    "r01_prior_build": {
+      "commit": "22b47e49680c639b160d23e75e93f144a43cb09e",
+      "sha256": "f79efbc287728a0eb675b82983dca5a9c8b2effd72b7d775c3ac000e25241e60",
+      "rebuilt": true,
+      "build_log_sha256": "6fe4ffa4dfb77e26be51f259d881cf41368e5aa9e3d33778ab9b8cb107414c47"
+    },
+    "held_model_request": {
+      "prior_http": 503,
+      "prior_binary_sha256": "715527ea6961b4dfda9cb3a1113558e0591b01f2d9d62d6d2ad1df0f94ca9248",
+      "prior_log_sha256": "f927e863ae2960b582dd0017a14faee78bd19eed6c8d362aada530df66a4a75f",
+      "current_http": [
+        200,
+        200
+      ],
+      "same_git_content": true,
+      "terminal_after_release": "completed",
+      "fixture_template_sha256": "a871a923ad4a29e858602ad30ae82af85aff7843557073ea752aed1c88d8cdb1"
+    }
+  },
+  "candidate_m5_18": {
+    "binary_sha256": "6eb4ae670ddaf5049e7fdf06182774c71a7ffefc218c60672677ff7d3dd8e259",
+    "product_revision": "5bb42b68913574c19ad76e9aeccfe6cdf501c854",
+    "platform": "linux-arm64",
+    "operations": [
+      {
+        "id": "M5.18.r01",
+        "suite": "worktree",
+        "passed": [
+          "test_create_explicit_and_default_head_worktrees_over_http",
+          "test_session_created_by_previous_binary_survives_reopen"
+        ]
+      },
+      {
+        "id": "M5.18.r02",
+        "suite": "git-diff",
+        "passed": [
+          "test_public_git_diff_matrix_and_read_only_state"
+        ]
+      },
+      {
+        "id": "M5.18.r03",
+        "suite": "vcs-callback",
+        "passed": [
+          "test_native_git_reads_complete_while_primary_model_hook_is_held",
+          "test_public_callback_vcs_queries_are_exact_and_read_only"
+        ]
+      },
+      {
+        "id": "M5.18.r04",
+        "suite": "git-cleanup",
+        "passed": [
+          "test_selected_worktree_can_be_deleted_without_touching_other_trees"
+        ]
+      },
+      {
+        "id": "M5.18.r05",
+        "suite": "git-conflict",
+        "passed": [
+          "test_conflict_suffix_and_failed_creations_are_non_destructive"
+        ]
+      }
+    ]
+  },
+  "review_triage": "Проверка P2 подтвердила 503 при занятом обработчике модели и отсутствии пользовательского VCS. После исправления Rust хранит только признак выбора поставщика для соответствующего профиля независимо от блокировки моста. В повторе при продолжающемся удержании оба обычных GET Git дали 200 и те же байты, затем сессия завершилась. Выбранный пользовательский VCS также прошёл все прежние проверки. Повторное ревью CLEAR."
+}
