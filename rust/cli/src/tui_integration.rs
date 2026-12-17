@@ -7,6 +7,28 @@ pub(super) async fn route(
     path: &str,
     body: &Value,
 ) -> Option<Response<Body>> {
+    if let Some(id) = path
+        .strip_prefix("/api/credential/")
+        .filter(|id| !id.is_empty() && !id.contains('/'))
+    {
+        if method != "DELETE" {
+            return Some(failure(404, "Credential route not found"));
+        }
+        if let Err(status) = rpc(
+            state,
+            json!({"op":"integration.call","input":{"operation":"remove","credentialID":id}}),
+        )
+        .await
+        {
+            return Some(failure(status, "Credential removal unavailable"));
+        }
+        return Some(
+            Response::builder()
+                .status(204)
+                .body(Full::new(Bytes::new()).boxed_unsync())
+                .unwrap(),
+        );
+    }
     let suffix = path.strip_prefix("/api/integration")?;
     if !suffix.is_empty() && !suffix.starts_with('/') {
         return None;

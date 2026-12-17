@@ -127,6 +127,7 @@ async function construct(
   formatter?: unknown,
   storage = false,
   pluginOptions: Record<string, Record<string, unknown>> = {},
+  credentialScope?: string,
 ) {
   const abort = new AbortController()
   constructions.add(abort)
@@ -146,6 +147,7 @@ async function construct(
     packageRegistry,
     storage,
     pluginOptions,
+    credentialScope,
   )
   try {
     return await bounded(work, 60000)
@@ -229,6 +231,7 @@ function validOpen(request: Envelope) {
         Object.entries(request.pluginOptions).some(
           ([target, options]) => !plugins.includes(target) || !options || typeof options !== "object" || Array.isArray(options),
         ))) ||
+    (request.credentialScope !== undefined && (request.storage !== true || typeof request.credentialScope !== "string" || !request.credentialScope.length)) ||
     (request.storage !== undefined && (request.op !== "instance.open" || typeof request.storage !== "boolean")) ||
     (request.formatter !== undefined && (request.op !== "instance.open" || request.mode !== "effect" || plugins.length !== 0))
   )
@@ -242,6 +245,7 @@ function validOpen(request: Envelope) {
 function integrationInput(value: unknown): IntegrationInput | undefined {
   if (!value || typeof value !== "object" || Array.isArray(value)) return
   const input = value as Record<string, unknown>
+  if (input.operation === "remove" && typeof input.credentialID === "string" && input.credentialID.length) return { operation: "remove", credentialID: input.credentialID }
   if (input.operation === "list" && Object.keys(input).length === 1) return { operation: "list" }
   if (typeof input.integrationID !== "string" || !input.integrationID.length) return
   if (input.operation === "get") return { operation: "get", integrationID: input.integrationID }
@@ -278,7 +282,7 @@ async function dispatch(request: Envelope, job: Job) {
       const instance = request.op === "instance.open" ? request.formatter === undefined ? await handle("instance.create") : `formatter-${++sequence}` : undefined
       try {
         const pluginOptions = request.pluginOptions as Record<string, Record<string, unknown>> | undefined
-        const sdk = await construct(mode, directory, plugins, instance, request.formatter, request.storage === true, pluginOptions)
+        const sdk = await construct(mode, directory, plugins, instance, request.formatter, request.storage === true, pluginOptions, request.credentialScope as string | undefined)
         if (instance) instances.set(instance, { active: sdk, mode, directory, plugins, formatter: request.formatter, storage: request.storage === true, pluginOptions })
         else active = sdk
         await reply(instance ? { instance } : { mode })

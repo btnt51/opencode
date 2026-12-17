@@ -2,6 +2,7 @@ import type { StorageScanOptions, StorageScanResult } from "@opencode/plugin/sto
 import { isAbsolute } from "node:path"
 import type { PreparedHttpInput, PreparedModelInput } from "../../packages/sdk/src/internal/host"
 import { retryResult } from "./retry"
+import type { Credential } from "@opencode/schema/credential"
 import type { Integration } from "@opencode/schema/integration"
 import type { Location } from "@opencode/schema/location"
 import type { Session } from "@opencode/schema/session"
@@ -21,6 +22,7 @@ type EffectPlugin = {
 
 export type IntegrationInput =
   | { operation: "list" }
+  | { operation: "remove"; credentialID: string }
   | { operation: "get"; integrationID: string }
   | { operation: "connect"; integrationID: string; methodID: string; label?: string }
   | { operation: "status"; integrationID: string; attemptID: string }
@@ -95,6 +97,7 @@ export async function createSDK(
   packageRegistry?: string,
   nativeStorage = false,
   pluginOptions: Record<string, Record<string, unknown>> = {},
+  credentialScope?: string,
 ): Promise<Active> {
   if (formatter) {
     const { createFormatter } = await import("./formatter")
@@ -322,7 +325,13 @@ export async function createSDK(
   own(close)
   try {
     signal.throwIfAborted()
-    const sdk = await Effect.runPromise(OpenCode.create(options, { nativeSessions: true }).pipe(Scope.provide(scope)), { signal })
+    const overrides = nativeStorage && instance && credentialScope
+      ? [await (async () => {
+          const { nativeCredentials } = await import("./credentials")
+          return nativeCredentials(reverse, instance, credentialScope)
+        })()]
+      : []
+    const sdk = await Effect.runPromise(OpenCode.create(options, { nativeSessions: true, overrides }).pipe(Scope.provide(scope)), { signal })
     signal.throwIfAborted()
     const errors = {
       INVALID_REQUEST: Schema.Unknown,
@@ -421,6 +430,10 @@ export async function createSDK(
       integration: (input, signal) =>
         track(
           (async () => {
+            if (input.operation === "remove") {
+              await Effect.runPromise(sdk.credential.remove({ credentialID: input.credentialID as Credential.ID }), { signal })
+              return null
+            }
             if (input.operation === "list")
               return (await Effect.runPromise(sdk.integration.list({ location }), { signal })).data
             const integrationID = input.integrationID as Integration.ID

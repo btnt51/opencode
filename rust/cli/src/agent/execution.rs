@@ -1231,7 +1231,7 @@ impl Engine {
                     Err("NOT_FOUND")
                 };
             }
-            if !["list", "get", "connect", "status", "complete"].contains(&operation) {
+            if !["list", "get", "connect", "status", "complete", "remove"].contains(&operation) {
                 return Err("INVALID_REQUEST");
             }
             let state = self.adapter.integration_state.load(Ordering::SeqCst);

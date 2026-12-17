@@ -713,6 +713,7 @@ fn database(c: &Config) -> Result<Connection> {
     db.execute_batch("CREATE TABLE IF NOT EXISTS session_locations(session TEXT PRIMARY KEY, directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS session_runtime_locations(session TEXT PRIMARY KEY,directory TEXT NOT NULL);").map_err(|_| "STORAGE_FAILED")?;
     projection::initialize(&db)?;
     plugin_storage::initialize(&db)?;
+    credential_storage::initialize(&db)?;
     crate::model_selection::initialize(&db)?;
     if c.permission.is_some()
         || c.locations
@@ -1313,6 +1314,8 @@ struct Bridge {
     seq: u64,
     instances: Vec<(Value, String)>,
     formatter_instances: std::collections::HashMap<String, String>,
+    credential_scopes: std::collections::HashMap<String, String>,
+    opening_credentials: Option<String>,
 }
 impl Bridge {
     fn spawn(c: &Config, storage: Arc<Mutex<Connection>>) -> Result<Self> {
@@ -1343,6 +1346,8 @@ impl Bridge {
             seq: 0,
             instances: Vec::new(),
             formatter_instances: std::collections::HashMap::new(),
+            credential_scopes: std::collections::HashMap::new(),
+            opening_credentials: None,
         })
     }
     async fn instance(&mut self, c: &Config, selection: &Value) -> Result<Option<String>> {
@@ -1370,11 +1375,32 @@ impl Bridge {
                     .map(|options| (target.to_owned(), options.clone()))
             })
             .collect();
-        let result = self.call(json!({"op":"instance.open","mode":selection["mode"],"directory":c.directory,"plugins":selection["paths"],"pluginOptions":options,"storage":true})).await.map_err(|_| "BRIDGE_FAILED")?;
+        let binding =
+            json!({"directory":c.directory,"plugins":selection,"options":options}).to_string();
+        let digest = ring::digest::digest(&ring::digest::SHA256, binding.as_bytes());
+        let mut credential_scope = String::with_capacity(64);
+        for byte in digest.as_ref() {
+            std::fmt::Write::write_fmt(&mut credential_scope, format_args!("{byte:02x}"))
+                .map_err(|_| "BRIDGE_FAILED")?;
+        }
+        let mut request = json!({"op":"instance.open","mode":selection["mode"],"directory":c.directory,"plugins":selection["paths"],"pluginOptions":options,"storage":true});
+        // Durable credentials use the Linux descriptor protection below. Other
+        // platforms retain the SDK's existing in-memory credential service.
+        if cfg!(target_os = "linux") {
+            self.opening_credentials = Some(credential_scope.clone());
+            request["credentialScope"] = json!(credential_scope);
+        }
+        let result = self.call(request).await;
+        self.opening_credentials = None;
+        let result = result.map_err(|_| "BRIDGE_FAILED")?;
         let handle = result["instance"]
             .as_str()
             .ok_or("BRIDGE_FAILED")?
             .to_owned();
+        if cfg!(target_os = "linux") {
+            self.credential_scopes
+                .insert(handle.clone(), credential_scope);
+        }
         self.instances.push((
             json!({"directory":c.directory,"plugins":selection}),
             handle.clone(),
@@ -1504,6 +1530,29 @@ impl Bridge {
         result.map_err(|_| "BRIDGE_FAILED")
     }
     fn reverse(&mut self, frame: &Value) -> Value {
+        if frame["method"]
+            .as_str()
+            .is_some_and(|method| method.starts_with("credential."))
+        {
+            let instance = frame["instance"].as_str();
+            let scope = frame["input"]["scope"].as_str();
+            if let (Some(instance), Some(scope)) = (instance, scope) {
+                if !self.credential_scopes.contains_key(instance)
+                    && self.opening_credentials.as_deref() == Some(scope)
+                {
+                    self.credential_scopes
+                        .insert(instance.to_owned(), scope.to_owned());
+                }
+                if self
+                    .credential_scopes
+                    .get(instance)
+                    .is_some_and(|bound| bound == scope)
+                {
+                    return credential_storage::call(&self.storage.lock().unwrap(), frame, scope);
+                }
+            }
+            return json!({"bridge":"m1c","kind":"reply","callID":frame["callID"],"ok":false,"error":{"code":"INVALID_REQUEST","message":"INVALID_REQUEST"}});
+        }
         if matches!(
             frame["method"].as_str(),
             Some("storage.get" | "storage.set" | "storage.remove" | "storage.scan")
@@ -1719,6 +1768,7 @@ async fn run(
     run_ready(c, db, bridge, input, early, transport).await
 }
 mod codemode;
+mod credential_storage;
 mod execution;
 mod filesystem_policy;
 mod form;
