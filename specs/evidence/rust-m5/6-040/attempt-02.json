@@ -1,0 +1,182 @@
+{
+  "story": "6-040",
+  "task": "M5.18.r05",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Исправить тестовое описание созданного checkout, сравнение прежних файлов и точных JSON-типов, не меняя ожидаемые ответы. Проверить четыре результата и регрессии на том же продукте.",
+  "result": "CF01–CF05. Подтверждены занятая main и частичная коллизия, исчерпание десяти имён, отказ неизвестной и похожей на опцию ссылки. Все снимки и регистрации ожидаемы. Ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "39e9ffdba087738889735fec87f6b1083186c85d",
+  "product_branch": "epic-six",
+  "binary_sha256": "2e943ad4950ec3b2c9560923ecf3bb5c623e2b91c3f00f539280c550b98cf687",
+  "cli_tree": "9b0a61538354bf30d92b0cc87117332ea1bcdfe1",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "108af4c6da35b0dabfd76cd24bdc4d83fddd40fdf3a2a7fd5dcb179bbef5d6cc",
+      "clippy": "3283d562dceed859c313f71587fcc73b38117648b82e18baec3c3e31d268d83f",
+      "build": "d82489db45de44f577e0b5de0a34d96c8fce14c1de9c423ebb7c672414c84241",
+      "cargo-tests": "b741fc8e431ea4758bc5a4a35a847f42ef6179eb6c0d8930f37e4cd6cbb46e47"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "ef4c538abc4ab9457c917b22e275054e6e3fd835c24cbdf0ceb448cfe84ee1f5"
+  },
+  "public": [
+    {
+      "suite": "git-conflict",
+      "passed": [
+        "test_conflict_suffix_and_failed_creations_are_non_destructive"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b0dc79f4fce820cb45b29f803deb568be3330e450a0bbcb209458d0001597040"
+    },
+    {
+      "suite": "worktree",
+      "passed": [
+        "test_create_explicit_and_default_head_worktrees_over_http",
+        "test_session_created_by_previous_binary_survives_reopen"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "35ad62a3e6005dd55a92bded0e1e4f934d20d2d0310f009754566e78ed032132"
+    },
+    {
+      "suite": "git-diff",
+      "passed": [
+        "test_public_git_diff_matrix_and_read_only_state"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ec0cb84710826884df17e8987d06d3f0b5b1d7a2406ab6d0dace00508849ced0"
+    },
+    {
+      "suite": "placement",
+      "passed": [
+        "test_manifest_git_remote_worktree_subpath_and_nested_marker_identity",
+        "test_move_expands_home_and_resolves_relative_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d3b393edf50405dc06cef401945e2e26b12d32b268b9abb3d5c0afea41a3e5da"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c6afe4f816df00fc3de4eb3816d94a2fb7110b3eaf917cb5d7c12bbd8e944d52"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9c1f0cd81ccf21cd689b16b9da3eaf77b04fe51943565f3b6af2db3f3efeb7f7"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4ea572d7006301866d7e34eec9fd5c22b3afb838ab5c2457b4046ba978d1d9bc"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, WebSocket, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-040. Один профиль OpenCode 2.3.2, четыре POST в одном проекте с выбранной веткой main и локальными изменениями MM. Сохранены каталог Git и API, файлы, индексы, ссылки и ответы. Первое дерево осталось после остановки сервера.",
+    "original_profiles": 1,
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "git": "git version 2.47.3",
+    "inputs": {
+      "specs/evidence/rust-m5/6-040/reference.json": "13c84ef5f3d4b7e499be05856a3ddfce11b834fd8525b3c6edd64c73b786f3d7",
+      "specs/evidence/rust-m5/6-040/observe-conflicts.py": "67a65aeaaaf5747e096ea0a6b0dbe5c7c21834f4543f3cb7ce2085cf4cf1e9a4",
+      "specs/evidence/rust-m5/6-040/reference-scope.md": "feb6c1c8828c0f0c40fbabf05ef25458f0587100fa911bf677b525ffda8c5d1d",
+      "specs/evidence/rust-m5/6-018/attempt-05.json": "3f86cb269ffcdcfe63853b8eac04d9a36e442d346c25cda89210c1469f6a1f38",
+      "specs/evidence/rust-m5/6-038/attempt-03.json": "32964ac2ae8cc33d5528df349a1fa7b34f1ebbff921ca183d573302bd87ffee3"
+    },
+    "pinned_files": {
+      "packages/schema/src/worktree.ts": "43e30e5ec23b6749ef802ee7cb48c752b2bfd3e38b817e74b3962dad180bb323",
+      "packages/protocol/src/groups/worktree.ts": "2a7e51e7fcf2649b517c01171d46d068bdd930142298977b153836ea0394751b",
+      "packages/server/src/handlers/worktree.ts": "8ad35410623f4d79f18e72ef8abe97fba82fb05588c098d4734aad93bd127eec",
+      "packages/core/src/worktree.ts": "502a5ddb77ed6cbff4da98367a7cccd5a8705e47ae828dd6e070ced7ce77a255",
+      "packages/core/src/worktree/git.ts": "2637708270ed1ff589f254b0b76c0249f4216fb959fe593e3c663a0fe417d1b3",
+      "packages/core/src/git.ts": "cae4539d1ffe0ab56c612ab0658e0da15754c1fd489b4b7436e54f4f2074e4f2",
+      "packages/core/test/worktree.test.ts": "ea831bbf3324cf7e091dfde3fec506871d4fa7ca4ca97da8917f082da0bc6da6",
+      "packages/server/test/worktree.test.ts": "25535236f4ba2438d39fdbb61e913dba9070e93abf10f49cc527692da864cdf1"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "25bf10484738abd3cc1cc45b6904d83c9fb62d4e88aeb62b11aa2e189d9464cb",
+  "briefs": {
+    "rust-m5-worktree-conflict-tester-v1.0.md": "1583be7585fc887b3791ef55888d6b769112ce4a8f92da0618630a0f166b40ee",
+    "rust-m5-worktree-conflict-implementation-v1.0.md": "1565d60e3f238b0ea6f9ef5cbd9bcdf2523fed1065f71dec67e9055711567f3a"
+  },
+  "changes": [
+    "rust/cli/src/tui_worktree.rs",
+    "rust/e2e/tests/worktree-conflict/test_worktree_conflict.py"
+  ],
+  "requirements": "CF01–CF05",
+  "public_passed": 17,
+  "qualification": {
+    "input": "Выбранная в исходнике ветка main, локальные изменения sample.txt в индексе и рабочем каталоге, соседний KEEP и двенадцать занятых целевых каталогов. В исходнике 2.3.2 рабочий текст unstaged, в Rust — working. В обоих отдельных запусках сравниваются неизменные байты конкретной фикстуры.",
+    "result": "При двух коллизиях создан task-3 с отсоединённым HEAD на коммите A. Незафиксированные изменения остались в исходном каталоге. При десяти коллизиях ответ содержит конечный путь task-10 и forceRequired=null. Два неразрешимых ref, включая --no-checkout, дают WorktreeError с forceRequired=false. Сохранены все прежние ссылки, индексы и файлы.",
+    "responses": [
+      200,
+      400,
+      400,
+      400
+    ],
+    "shutdown": "Успешное дерево осталось после штатного закрытия. Сервис, дочерние процессы и профиль моста проверены отдельно от удаления временной фикстуры."
+  },
+  "limits": "Для r05 проверено только создание. Не проверены настройка проекта, гонки, нестандартные стратегии и callback. В ответе 2.3.2 для конфликта назначения поле forceRequired имеет значение null. Для отрицательных проверок DELETE из r04 это требует отдельной сверки в бюджете M5.18.r04.",
+  "review_triage": "В первой версии теста ожидаемый перечень не включал файл .git связанного дерева, а при успешном выборе нового имени не сравнивались хеши всех уже существующих файлов. Исправлена проверка сохранности каталогов. Строгое сравнение JSON отличает false от 0, null и отсутствия поля. Ревью CF01–CF05 подтвердило выбор свободного имени и защиту аргументов Git, существенных замечаний нет."
+}
