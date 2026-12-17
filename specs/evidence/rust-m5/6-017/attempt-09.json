@@ -1,0 +1,206 @@
+{
+  "story": "6-017",
+  "task": "M5.17.r01",
+  "attempt": 9,
+  "status": "accepted",
+  "scope": "D03.B01–B05. Изолировать чистые испытания встроенного browser от тестового collision. Повторить все discovery-профили, PA, RT, неизменённых клиентов и прежние регрессии.",
+  "result": "Повторно приняты D01–D06 и D03.B01–B05. Учтена встроенная запись browser из наблюдения 6-037, отключение и замена. Прошли все 38 публичных тестов и 57 Rust, проверки сборки, независимое ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "61a6c9d021a85cc9010b78a0a1653b7f2e1d8439",
+  "product_branch": "epic-six",
+  "binary_sha256": "0b1ab490a45185c1d1455504eca19ce6845f6bb38bdb434e82a1f2fab6f22e2b",
+  "cli_tree": "6a33f9b1ebb6034d4e3ce4b08e4e60eb61be6296",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "d67a9c7d69a458d88a5bc2d9f77f8a85d6b106ea92cac68e9659c5fb323c4621",
+      "clippy": "a8a9636dd768cc48f36e5a0c17557b197e35d4819288976d27237ce9df173418",
+      "build": "92c17890c073f6c3daa533667cbea9e92497acca01b87aa75a0d0aaf8cb8effe",
+      "cargo-tests": "1edef5822dab7ec84ea7ea1664f3efc1e7b6a814c0d9cff3bce8f09eb7227233"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "147bed61deff2f063cd535fc6a394dee29f86954b802c3c9829f61ec30c5a5fb"
+  },
+  "public": [
+    {
+      "suite": "discovery",
+      "passed": [
+        "test_builtin_browser_can_be_disabled",
+        "test_builtin_browser_matches_public_fixture",
+        "test_config_directory_fallbacks",
+        "test_disable_options_keep_other_source_classes",
+        "test_document_skill_order_replacement_and_command_key_order",
+        "test_document_skill_paths_remote_cache_and_repeat_source",
+        "test_markdown_commands_and_yaml_descriptions",
+        "test_native_json_commands_are_replaced_without_moving_ids",
+        "test_skill_file_metadata_depth_and_exclusions",
+        "test_skill_source_order_and_duplicate_id_precedence",
+        "test_user_browser_replaces_builtin"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a779a1c929a9d36d892be174a126493aead8443bdba7eedb9d2ef5a7912bab44"
+    },
+    {
+      "suite": "params",
+      "passed": [
+        "test_public_payload_matrix_and_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "562f9500921bb6de77a3b7c1dafc72479a21842529d5afeb8f96126efb1fc4b1"
+    },
+    {
+      "suite": "render",
+      "passed": [
+        "test_command_rendering_and_exact_history"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9f5e30895f2c1493549eb2c6665c1d52f2ab642489468af541c2ec6109672682"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c63fb66dee0fe9efe470f87d11bb7ded3c228e6a3f7cfc4d5c443de7534e21ba"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5775d9c1f0e4a86c234cbbdf3b071f8664b89491063efcd57116b7e5b05d64b5"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "261e7a6c1a618f540d5a244ee73b41c9e79cb80dda6d8f468c5b0534c31075c9"
+    },
+    {
+      "suite": "config",
+      "passed": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3b58a9f7e2e94b0fa35a1d569efc6f214087c702191ff2b8e216bff67e6f5d77"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, WebSocket, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-037 подтверждает browser в списке стандартных навыков 2.3.2 до файловых источников, без присоединённого Desktop. Ранее не включён в двухэлементный префикс 6-017. В исходниках регистрация безусловна при выбранном плагине, несмотря на устаревший комментарий в skill.ts. Новый запуск Original для этой корректировки не требовался.",
+    "new_original_profiles": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-037/reference.json.gz": "a1ed61101650dab532b1c49119240ad1037c4e93644890dd0421dbf40501db18",
+      "specs/evidence/rust-m5/6-037/attempt-01.json": "5d5b5b0170b96cc37d1690a64a587158cc74f6055a6907ec4eb9c6f01025ca6a",
+      "specs/evidence/rust-m5/6-017/browser-public.json": "4d5eaff3777cf2fc19c83097e4a1889077320410b2a7162094b31e13f171d0f8",
+      "specs/evidence/rust-m5/6-017/attempt-07.json": "a7fcd7a7eb1eb7e0775e555621249f15f95424a686f1414e7cf0cccebbfc8b45"
+    },
+    "pinned_files": {
+      "packages/core/src/plugin/internal.ts": "a5ce234d1e41d4ee4971b8e5701778312b9043a5914cb0ed1a245e614ce5dc28",
+      "packages/plugin-browser/src/index.ts": "5342fec04af6f53af64f0560ac6bc1936109645178ea006f0353b8241dd9db7b",
+      "packages/plugin-browser/src/tools.ts": "84d56eb2e9d32597d0c9c0b710164eb2d07f2f26b54c58b219cbe2db631db30c",
+      "packages/plugin-browser/src/skill.ts": "d80386f3dda7af8e40f7d7653943df0e62f715d5b2f9af06f9f927cf4c9ae618",
+      "packages/plugin-browser/src/rpc.ts": "1613079f3d679a5ee9548ccf1e95d10ff652054858f4358ed20253b88804bb6d",
+      "packages/plugin-browser/test/tools.test.ts": "8846f1669f01bbb457aab811ac782a0607c74902da49e45733454cc6d37ad913"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "7dcf400f8352ac1b957a71cf57fa8de44f8d2beba8c2605691e03daa6b1badb9",
+  "briefs": {
+    "rust-m5-discovery-tester-v1.2.md": "7e7ba085b4fdba5cd0109655039c6edac31f17a4e60804d9f7ec3b0931a92c38",
+    "rust-m5-discovery-implementation-v1.2.md": "8feef220c858f00befacfb9fa9364641ad3c67a68c105673820f5848b4ea11bf"
+  },
+  "changes": [
+    "rust/cli/assets/skill-browser.md",
+    "rust/cli/src/tui_discovery.rs",
+    "rust/e2e/tests/skill-discovery/test_skill_discovery.py"
+  ],
+  "requirements": "D01–D06 и D03.B01–B05, исправление принятого результата в бюджете M5.17.r01",
+  "public_passed": 38,
+  "qualification": {
+    "previous_product": "22b47e49680c639b160d23e75e93f144a43cb09e",
+    "previous_discovery": [
+      "test_config_directory_fallbacks",
+      "test_disable_options_keep_other_source_classes",
+      "test_document_skill_order_replacement_and_command_key_order",
+      "test_document_skill_paths_remote_cache_and_repeat_source",
+      "test_markdown_commands_and_yaml_descriptions",
+      "test_native_json_commands_are_replaced_without_moving_ids",
+      "test_skill_file_metadata_depth_and_exclusions",
+      "test_skill_source_order_and_duplicate_id_precedence"
+    ],
+    "source": "Н 6-037 /profiles/0/after_catalog/skills, объект id=browser. Контрольный образец — весь опубликованный объект. В production-ресурс перенесено без нормализации только значение content в UTF-8.",
+    "content_bytes": 11234,
+    "content_sha256": "9d7315546d3dabf13eb0f81d1ee5635814dd6735523a06ca53cf7f7a61498f8a",
+    "catalog": "GET /api/skill начинается с opencode, report, browser. Стандартная запись содержит те же поля и контент. Проверены отключение -opencode.browser и замена по ID локальным файлом с сохранением третьей позиции.",
+    "rechecks": "Прежние проверки обнаружения, PA 44 и два дополнительных вызова, RT 55 на этом же кандидате."
+  },
+  "limits": "Исправлена статическая запись каталога. Браузер, вкладки Desktop, RPC и инструменты браузера не запускались и этой записью не квалифицируются.",
+  "review_triage": "Сопоставление нового наблюдения с прежней приёмкой и регистрацией в исходном коде устранило пропуск browser. В двух новых сценариях прежний тестовый helper первоначально добавлял ненужный управляемый навык collision. Для трёх новых чистых сценариев он исключён. Прежние восемь проверок с исходными профилями сохранены. Независимое ревью D03.B01–B05 CLEAR."
+}

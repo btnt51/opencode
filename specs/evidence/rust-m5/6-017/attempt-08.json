@@ -1,0 +1,32 @@
+{
+  "story": "6-017",
+  "task": "M5.17.r01",
+  "attempt": 8,
+  "status": "unsuccessful",
+  "scope": "Поправка по Н 6-037. Встроенный навык opencode.browser после report, до файлов. Подтвердить точное содержимое, место при замене, исключение через plugin selector и регрессии. Сохраняется история 1–7.",
+  "result": "9 из 11 discovery прошли. Два новых теста с отключением и заменой browser использовали профиль с дополнительным управляемым навыком collision, но требовали чистый список. Исправить только входные данные этих новых профилей, сохранив строгие ожидания.",
+  "stage": "D03.B03/B04",
+  "log_sha256": "84049c86070cbd385246a1716587ce02790e011028d53476f149aaed2e1485ea",
+  "diff_sha256": "694535435711303827c0f278d505be5cb8e84a53748d5a76c2dcaeb794e99369",
+  "passed": 9,
+  "failed": 2,
+  "observed": [
+    [
+      "opencode",
+      "report",
+      "collision"
+    ],
+    [
+      "opencode",
+      "report",
+      "browser",
+      "collision"
+    ]
+  ],
+  "cleanup": {
+    "returncode": 1,
+    "remaining": [],
+    "removed": true
+  },
+  "source": "Существующий управляемый профиль helper создаёт дополнительный навык collision из /etc/opencode/skills/collision/SKILL.md во всех каталогах. Чистым входам нужны отдельные профили без этого дополнительного файла."
+}
