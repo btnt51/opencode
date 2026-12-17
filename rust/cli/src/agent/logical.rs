@@ -149,6 +149,7 @@ impl ModelHost {
 
 struct Native<'a> {
     mcp: &'a mut Option<super::mcp::Connection>,
+    authenticated_mcp: bool,
     mcp_available: bool,
     execute_available: bool,
     c: Arc<Config>,
@@ -450,6 +451,10 @@ impl Native<'_> {
                 message.to_owned()
             };
             let mut aborted = json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}});
+            if self.authenticated_mcp && name == "echo_echo" {
+                let time = retry::now();
+                aborted["time"] = json!({"created":time,"completed":time});
+            }
             if let Some(output) = output {
                 aborted["output"] = output.clone();
                 aborted["isError"] = json!(true);
@@ -774,7 +779,12 @@ impl Native<'_> {
             if !available {
                 let message = format!("No tool named \"{name}\" is currently available. Please use a tool from the available tool list.");
                 let content = self.model_error("tool.execution", message.clone());
-                self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":"TOOL_UNAVAILABLE","message":message},"isError":true}));
+                let mut result = json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":"TOOL_UNAVAILABLE","message":message},"isError":true});
+                if name == "echo_echo" && self.authenticated_mcp {
+                    let time = retry::now();
+                    result["time"] = json!({"created":time,"completed":time});
+                }
+                self.messages.push(result);
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
             }
@@ -821,8 +831,18 @@ impl Native<'_> {
                     }
                     return Err(code);
                 }
-                let connection = self.mcp.as_mut().ok_or("TOOL_UNAVAILABLE")?;
-                let result = connection.call_cancellable(args, Some(cancel)).await;
+                let authenticated = self.authenticated_mcp;
+                let started = retry::now();
+                let result = if authenticated {
+                    self.c.mcp_auth.call_tool(args, &self.session, cancel).await
+                } else {
+                    self.mcp
+                        .as_mut()
+                        .ok_or("TOOL_UNAVAILABLE")?
+                        .call_cancellable(args, Some(cancel))
+                        .await
+                };
+                let completed = retry::now();
                 if matches!(result, Err("INTERRUPTED")) {
                     self.permission_failure("INTERRUPTED", name, &Value::Null, call, input, None)?;
                     return Err("INTERRUPTED");
@@ -831,7 +851,11 @@ impl Native<'_> {
                     Ok(result) => result,
                     Err(code) => (self.model_error("tool.execution", code.to_owned()), true),
                 };
-                self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"isError":is_error}));
+                let mut result = json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"isError":is_error});
+                if authenticated {
+                    result["time"] = json!({"created":started,"completed":completed});
+                }
+                self.messages.push(result);
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
             }
@@ -1186,7 +1210,10 @@ impl Driver for Native<'_> {
             let final_allowance = self.epoch == self.c.max_steps;
             self.mcp_available = !final_allowance
                 && self.c.tool_policy != "none"
-                && self.mcp.is_some()
+                && self
+                    .mcp
+                    .as_ref()
+                    .is_some_and(|connection| connection.tool.is_object())
                 && super::permission::available_resource(
                     &self.c,
                     &self.db.lock().unwrap(),
@@ -1805,12 +1832,12 @@ async fn execute_connected(
     c: Arc<Config>,
     db: Arc<Mutex<Connection>>,
     bridge: Arc<tokio::sync::Mutex<Bridge>>,
-    transport: (Client, &mut Option<super::mcp::Connection>),
+    transport: (Client, &mut Option<super::mcp::Connection>, bool),
     s: &str,
     item: &Value,
     progress: (Arc<AtomicU64>, CancelSignal),
 ) -> Result<()> {
-    let (client, mcp) = transport;
+    let (client, mcp, authenticated_mcp) = transport;
     let cancel = progress.1;
     let saved = claim(&db.lock().unwrap(), s)?.ok_or("STORAGE_FAILED")?;
     if saved["phase"] == "done" {
@@ -1823,6 +1850,7 @@ async fn execute_connected(
     let mut promotions = saved["promotions"].as_u64().unwrap_or(0) as usize;
     let mut native = Native {
         mcp,
+        authenticated_mcp,
         mcp_available: false,
         execute_available: false,
         c: c.clone(),
@@ -1903,12 +1931,28 @@ pub(super) async fn execute(
     item: &Value,
     progress: (Arc<AtomicU64>, CancelSignal),
 ) -> Result<()> {
+    if c.instructions.is_some() && !c.model_transport_ws {
+        if let Some(connection) = c.mcp_auth.catalog(&progress.1).await? {
+            let mut catalog = Some(connection);
+            return execute_connected(
+                c,
+                db,
+                bridge,
+                (client, &mut catalog, true),
+                s,
+                item,
+                progress,
+            )
+            .await;
+        }
+    }
     let mut mcp = if c.instructions.is_some() && !c.model_transport_ws {
         super::mcp::Connection::discover(&c.directory, c.mcp_policy.as_ref()).await
     } else {
         None
     };
-    let result = execute_connected(c, db, bridge, (client, &mut mcp), s, item, progress).await;
+    let result =
+        execute_connected(c, db, bridge, (client, &mut mcp, false), s, item, progress).await;
     if let Some(mut mcp) = mcp {
         mcp.close().await;
     }

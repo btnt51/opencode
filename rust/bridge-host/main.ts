@@ -215,6 +215,9 @@ type Job = {
   done: Promise<void>
 }
 let ordinary: Job | undefined
+const modelJobs = new Map<string | number, Job>()
+const closingInstances = new Set<string>()
+let lifecycleClosing = false
 const success = (id: unknown, result: unknown) => respond({ id, ok: true, result })
 function validOpen(request: Envelope) {
   const plugins = request.plugins
@@ -403,7 +406,7 @@ async function cancelOwned(request: Envelope) {
     await failure(request.id, "INVALID_REQUEST", "Invalid fields")
     return
   }
-  const job = ordinary
+  const job = modelJobs.get(request.requestID as string | number) ?? ordinary
   if (
     !job ||
     !(request.op === "session.retry.cancel"
@@ -439,7 +442,17 @@ async function cancelOwned(request: Envelope) {
   await job.acknowledgements
 }
 async function control(request: Envelope, eof = false) {
+  if (request.op === "close") lifecycleClosing = true
+  else if (typeof request.instance === "string") closingInstances.add(request.instance)
   const deadline = setTimeout(() => process.exit(1), 4500)
+  const concurrent = [...modelJobs.values()].filter((job) => request.op === "close" || job.request.instance === request.instance)
+  for (const job of concurrent) {
+    if (!job.cancelled && !job.responded) {
+      job.cancelled = true
+      job.abort.abort()
+      await failure(job.request.id, "CALL_CANCELLED", "Call cancelled")
+    }
+  }
   const cancelled =
     ordinary &&
     ["plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) &&
@@ -455,12 +468,13 @@ async function control(request: Envelope, eof = false) {
   }
   try {
     if (request.op === "close") {
-      await bounded(Promise.all([cleanup(), cancelled?.done]))
+      await bounded(Promise.all([cleanup(), cancelled?.done, ...concurrent.map((job) => job.done)]))
       await rm(temporary, { recursive: true, force: true })
       if (!eof) await success(request.id, null)
       await writing
       process.exit(status)
     }
+    await bounded(Promise.all(concurrent.map((job) => job.done)))
     const instance = request.instance as string
     const entry = instances.get(instance)!
     instances.delete(instance)
@@ -495,6 +509,7 @@ async function control(request: Envelope, eof = false) {
     if (request.op === "close") process.exit(1)
   } finally {
     clearTimeout(deadline)
+    if (typeof request.instance === "string") closingInstances.delete(request.instance)
   }
 }
 
@@ -523,6 +538,7 @@ async function drain() {
       if (!entry.barrier || !ordinary || !["plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) ||
         (ordinary.request.instance === undefined && ordinary.request.op !== "session.retry"))
         await ordinary?.done
+      if (!entry.barrier) await Promise.all([...modelJobs.values()].map((job) => job.done))
       queue.shift()
       queuedBytes -= entry.bytes
       await entry.run()
@@ -586,6 +602,10 @@ async function execute(request: Envelope, explicit: boolean) {
     await failure(request.id, "INVALID_HANDLE", "Unknown instance")
     return
   }
+  if (lifecycleClosing || (typeof request.instance === "string" && closingInstances.has(request.instance))) {
+    await failure(request.id, "RESOURCE_BUSY", "Bridge is busy")
+    return
+  }
   if (["instance.reload", "instance.dispose"].includes(request.op)) {
     await control(request)
     return
@@ -608,7 +628,14 @@ async function execute(request: Envelope, explicit: boolean) {
     await failure(request.id, "INVALID_STATE", "SDK already open")
     return
   }
-  if (explicit && (ordinary || draining || queue.length)) {
+  const concurrent = request.nativeConcurrent === true &&
+    ["skills.list", "agents.list", "plugins.list", "model.request", "session.retry", "model.execute", "model.prepare", "model.http"].includes(request.op) &&
+    typeof request.instance === "string" && instances.get(request.instance)?.storage === true
+  if (request.nativeConcurrent !== undefined && !concurrent) {
+    await failure(request.id, "INVALID_REQUEST", "Invalid fields")
+    return
+  }
+  if (explicit && (ordinary || draining || queue.length || (!concurrent && modelJobs.size) || (concurrent && (modelJobs.size >= 8 || modelJobs.has(request.id))))) {
     await failure(request.id, "RESOURCE_BUSY", "Bridge is busy")
     return
   }
@@ -621,7 +648,8 @@ async function execute(request: Envelope, explicit: boolean) {
     acknowledgements: Promise.resolve(),
     done: Promise.resolve(),
   }
-  ordinary = job
+  if (concurrent) modelJobs.set(request.id, job)
+  else ordinary = job
   job.settled = dispatch(request, job)
   job.done = (async () => {
     try {
@@ -632,7 +660,8 @@ async function execute(request: Envelope, explicit: boolean) {
         if (acknowledgements === job.acknowledgements) break
       }
     } finally {
-      if (ordinary === job) ordinary = undefined
+      if (concurrent) modelJobs.delete(request.id)
+      else if (ordinary === job) ordinary = undefined
     }
   })()
   await job.done
@@ -721,7 +750,7 @@ try {
     admissionClosed = true
     enqueue(0, () => control({ id: "", op: "close" }, true), true)
   }
-  while (draining || ordinary) await Bun.sleep(10)
+  while (draining || ordinary || modelJobs.size) await Bun.sleep(10)
 } catch {
   await failure(null, "FRAME_TOO_LARGE", "Frame exceeds limit")
   status = 1

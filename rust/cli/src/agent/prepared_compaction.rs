@@ -48,15 +48,20 @@ pub(super) async fn call(
     } else {
         selected
     };
-    let mut bridge = bridge.lock().await;
-    let instance = bridge.instance(c, &selected).await?;
-    let mut request = json!({"op":operation,"input":input,"timeoutMs":c.timeout});
-    if let Some(instance) = instance {
-        request["instance"] = json!(instance);
-    }
-    let result = bridge
-        .cancellable_call(request, cancel.clone(), "session.retry.cancel")
-        .await;
+    let request = json!({"op":operation,"input":input,"timeoutMs":c.timeout});
+    let result = if c.max_active_sessions > 1 {
+        Bridge::shared_call(bridge, c, &selected, request, cancel.clone()).await
+    } else {
+        let mut bridge = bridge.lock().await;
+        let instance = bridge.instance(c, &selected).await?;
+        let mut request = request;
+        if let Some(instance) = instance {
+            request["instance"] = json!(instance);
+        }
+        bridge
+            .cancellable_call(request, cancel.clone(), "session.retry.cancel")
+            .await
+    };
     if cancel.is_cancelled() {
         return Err("INTERRUPTED");
     }

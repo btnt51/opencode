@@ -1308,9 +1308,12 @@ struct Bridge {
     child: Child,
     input: std::process::ChildStdin,
     receive: mpsc::UnboundedReceiver<Value>,
+    received: Arc<tokio::sync::Notify>,
+    pending: std::collections::HashMap<String, tokio::sync::oneshot::Sender<Value>>,
     state: super::State,
     storage: Arc<Mutex<Connection>>,
     close_started: bool,
+    parallel_sessions: bool,
     seq: u64,
     instances: Vec<(Value, String)>,
     formatter_instances: std::collections::HashMap<String, String>,
@@ -1330,19 +1333,27 @@ impl Bridge {
         let input = child.stdin.take().ok_or("BRIDGE_FAILED")?;
         let output = child.stdout.take().ok_or("BRIDGE_FAILED")?;
         let (send, receive) = mpsc::unbounded_channel();
+        let received = Arc::new(tokio::sync::Notify::new());
+        let wake = received.clone();
         std::thread::spawn(move || {
             let _ = super::forward(BufReader::new(output), |frame| {
                 let value = serde_json::from_slice(frame).map_err(io::Error::other)?;
-                send.send(value).map_err(io::Error::other)
+                send.send(value).map_err(io::Error::other)?;
+                wake.notify_one();
+                Ok(())
             });
+            wake.notify_one();
         });
         Ok(Self {
             child,
             input,
             receive,
+            received,
+            pending: std::collections::HashMap::new(),
             state: super::State::default(),
             storage,
             close_started: false,
+            parallel_sessions: c.max_active_sessions > 1,
             seq: 0,
             instances: Vec::new(),
             formatter_instances: std::collections::HashMap::new(),
@@ -1351,6 +1362,12 @@ impl Bridge {
         })
     }
     async fn instance(&mut self, c: &Config, selection: &Value) -> Result<Option<String>> {
+        // Parallel V2 preparation uses the same empty Effect instance as the
+        // model request, including catalog reads and retry hooks before it.
+        let implicit =
+            (selection.is_null() && c.max_active_sessions > 1 && c.instructions.is_some())
+                .then(|| json!({"mode":"effect","paths":[]}));
+        let selection = implicit.as_ref().unwrap_or(selection);
         if selection.is_null() {
             return Ok(None);
         }
@@ -1407,6 +1424,26 @@ impl Bridge {
         ));
         Ok(Some(handle))
     }
+    fn concurrent_request(&self, request: &mut Value) {
+        if self.parallel_sessions
+            && request["instance"].is_string()
+            && matches!(
+                request["op"].as_str(),
+                Some(
+                    "skills.list"
+                        | "agents.list"
+                        | "plugins.list"
+                        | "model.request"
+                        | "model.prepare"
+                        | "model.execute"
+                        | "model.http"
+                        | "session.retry"
+                )
+            )
+        {
+            request["nativeConcurrent"] = json!(true);
+        }
+    }
     fn send(&mut self, v: &Value) -> Result<()> {
         writeln!(self.input, "{v}")
             .and_then(|()| self.input.flush())
@@ -1442,6 +1479,7 @@ impl Bridge {
         cancel: opencode_rust::session_execution::CancelSignal,
         control_op: &str,
     ) -> Result<Value> {
+        self.concurrent_request(&mut request);
         self.seq += 1;
         let id = json!(format!("agent-{}", self.seq));
         request["id"] = id.clone();
@@ -1463,6 +1501,9 @@ impl Bridge {
                     continue;
                 }
             };
+            if self.dispatch_pending(&frame) {
+                continue;
+            }
             if frame["bridge"] == "m1c" && frame["kind"] == "call" {
                 let reply = self.reverse(&frame);
                 self.send(&reply)?;
@@ -1488,6 +1529,105 @@ impl Bridge {
                 if let Some(result) = result {
                     return if valid_ack {
                         result
+                    } else {
+                        Err("TOOL_FAILED")
+                    };
+                }
+            }
+        }
+    }
+    fn dispatch_pending(&mut self, frame: &Value) -> bool {
+        if frame["bridge"] == "m1c" && frame["kind"] == "call" {
+            return false;
+        }
+        let Some(id) = frame["id"].as_str() else {
+            return false;
+        };
+        let Some(reply) = self.pending.remove(id) else {
+            return false;
+        };
+        let _ = reply.send(frame.clone());
+        true
+    }
+    fn begin(
+        &mut self,
+        mut request: Value,
+    ) -> Result<(String, tokio::sync::oneshot::Receiver<Value>)> {
+        self.seq += 1;
+        let id = format!("agent-{}", self.seq);
+        request["id"] = json!(id);
+        let (send, receive) = tokio::sync::oneshot::channel();
+        self.send(&request)?;
+        self.pending.insert(id.clone(), send);
+        Ok((id, receive))
+    }
+    async fn shared_call(
+        bridge: &Arc<tokio::sync::Mutex<Self>>,
+        c: &Config,
+        selected: &Value,
+        mut request: Value,
+        cancel: opencode_rust::session_execution::CancelSignal,
+    ) -> Result<Value> {
+        let (id, mut reply, received) = {
+            let mut bridge = tokio::select! {
+                biased;
+                _ = cancel.cancelled() => return Err("INTERRUPTED"),
+                bridge = bridge.lock() => bridge,
+            };
+            if let Some(instance) = bridge.instance(c, selected).await? {
+                request["instance"] = json!(instance);
+            }
+            request["nativeConcurrent"] = json!(true);
+            let (id, reply) = bridge.begin(request)?;
+            (id, reply, bridge.received.clone())
+        };
+        let mut result = None;
+        let mut control: Option<tokio::sync::oneshot::Receiver<Value>> = None;
+        let mut acknowledged = false;
+        let mut valid_ack = true;
+        loop {
+            tokio::select! {
+                frame = &mut reply, if result.is_none() => {
+                    result = Some(frame.map_err(|_| "TOOL_FAILED")?);
+                }
+                frame = async { control.as_mut().unwrap().await }, if control.is_some() && !acknowledged => {
+                    let frame: Value = frame.map_err(|_| "TOOL_FAILED")?;
+                    valid_ack = frame["ok"] == true && frame["result"]["cancelled"].is_boolean();
+                    acknowledged = true;
+                }
+                _ = cancel.cancelled(), if control.is_none() => {
+                    let mut bridge = bridge.lock().await;
+                    let (_, reply) = bridge.begin(json!({"op":"session.retry.cancel","requestID":id}))?;
+                    control = Some(reply);
+                }
+                _ = received.notified() => {
+                    let mut bridge = bridge.lock().await;
+                    loop {
+                        match bridge.receive.try_recv() {
+                            Ok(frame) => {
+                                if bridge.dispatch_pending(&frame) { continue; }
+                                if frame["bridge"] == "m1c" && frame["kind"] == "call" {
+                                    let reply = bridge.reverse(&frame);
+                                    bridge.send(&reply)?;
+                                }
+                            }
+                            Err(mpsc::error::TryRecvError::Empty) => break,
+                            Err(mpsc::error::TryRecvError::Disconnected) => {
+                                bridge.pending.clear();
+                                return Err("TOOL_FAILED");
+                            }
+                        }
+                    }
+                }
+            }
+            if control.is_none() || acknowledged {
+                if let Some(frame) = result.take() {
+                    return if !valid_ack {
+                        Err("TOOL_FAILED")
+                    } else if cancel.is_cancelled() {
+                        Err("INTERRUPTED")
+                    } else if frame["ok"] == true {
+                        Ok(frame["result"].clone())
                     } else {
                         Err("TOOL_FAILED")
                     };
@@ -1562,12 +1702,16 @@ impl Bridge {
         self.state.call(frame)
     }
     async fn call(&mut self, mut v: Value) -> Result<Value> {
+        self.concurrent_request(&mut v);
         self.seq += 1;
         let id = format!("agent-{}", self.seq);
         v["id"] = json!(id);
         self.send(&v)?;
         loop {
             let frame = self.receive.recv().await.ok_or("TOOL_FAILED")?;
+            if self.dispatch_pending(&frame) {
+                continue;
+            }
             if frame["bridge"] == "m1c" && frame["kind"] == "call" {
                 let reply = self.reverse(&frame);
                 self.send(&reply)?;

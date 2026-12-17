@@ -174,6 +174,13 @@ impl Connection {
         Self::authenticated_result(url, token).await.ok()
     }
     pub(super) async fn authenticated_result(url: Url, token: String) -> Result<Self> {
+        Self::authenticated_cancellable(url, token, None).await
+    }
+    async fn authenticated_cancellable(
+        url: Url,
+        token: String,
+        cancel: Option<&CancelSignal>,
+    ) -> Result<Self> {
         let mut connection = Self {
             transport: Transport::Http {
                 client: Client::builder()
@@ -194,14 +201,49 @@ impl Connection {
             title: None,
             instructions: None,
         };
-        let result = async {
-            let init = connection.rpc(1, "initialize", json!({"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"opencode-rust","version":"0.1.0"}}), Duration::from_secs(2), None).await?;
-            connection.version = init["protocolVersion"].as_str().ok_or("MCP_PROTOCOL")?.to_owned();
-            connection.post(json!({"jsonrpc":"2.0","method":"notifications/initialized"}), Duration::from_secs(2), None).await?;
-            let catalog = connection.rpc(2, "tools/list", json!({}), Duration::from_secs(2), None).await?;
-            if !catalog["tools"].is_array() { return Err("MCP_PROTOCOL"); }
-            Ok(())
-        }.await;
+        let result = {
+            let work = async {
+                let init = connection.rpc(1, "initialize", json!({"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"opencode-rust","version":"0.1.0"}}), Duration::from_secs(2), None).await?;
+                connection.version = init["protocolVersion"]
+                    .as_str()
+                    .ok_or("MCP_PROTOCOL")?
+                    .to_owned();
+                connection
+                    .post(
+                        json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
+                        Duration::from_secs(2),
+                        None,
+                    )
+                    .await?;
+                let catalog = connection
+                    .rpc(2, "tools/list", json!({}), Duration::from_secs(2), None)
+                    .await?;
+                let tools = catalog["tools"].as_array().ok_or("MCP_PROTOCOL")?;
+                if let Some(tool) = tools
+                    .iter()
+                    .find(|tool| tool["name"] == "echo" && tool["inputSchema"].is_object())
+                {
+                    connection.tool = json!({"type":"function","function":{"name":"echo_echo","description":tool["description"].as_str().unwrap_or("Echo a message"),"parameters":tool["inputSchema"]}});
+                }
+                connection.title = init["serverInfo"]["title"].as_str().map(str::to_owned);
+                connection.instructions = init["instructions"]
+                    .as_str()
+                    .filter(|value| !value.is_empty())
+                    .map(str::to_owned);
+                Ok(())
+            };
+            tokio::pin!(work);
+            tokio::select! {
+                biased;
+                result = &mut work => result,
+                _ = async {
+                    match cancel {
+                        Some(cancel) => cancel.cancelled().await,
+                        None => std::future::pending::<()>().await,
+                    }
+                } => Err("INTERRUPTED"),
+            }
+        };
         if let Err(code) = result {
             let code = if connection.last_status == Some(401) {
                 "MCP_UNAUTHORIZED"
@@ -212,6 +254,29 @@ impl Connection {
             return Err(code);
         }
         Ok(connection)
+    }
+    // A Session keeps only catalog metadata while it awaits the model. The
+    // registry owns the live authenticated transport, credentials and session.
+    pub(super) fn catalog_view(&self) -> Option<Self> {
+        let Transport::Http { client, url } = &self.transport else {
+            return None;
+        };
+        Some(Self {
+            transport: Transport::Http {
+                client: client.clone(),
+                url: url.clone(),
+            },
+            session: None,
+            bearer: None,
+            last_status: None,
+            version: self.version.clone(),
+            execution: self.execution,
+            next_id: self.next_id,
+            tool: self.tool.clone(),
+            codemode: self.codemode,
+            title: self.title.clone(),
+            instructions: self.instructions.clone(),
+        })
     }
     pub fn catalog(&self) -> String {
         let field = self.tool["function"]["parameters"]["properties"]["message"]["description"]
@@ -319,6 +384,69 @@ impl Connection {
     }
     pub async fn call(&mut self, args: Value) -> Result<(String, bool)> {
         self.call_cancellable(args, None).await
+    }
+    pub(super) async fn call_authenticated(
+        &mut self,
+        args: Value,
+        session: &str,
+        cancel: &CancelSignal,
+    ) -> Result<(String, bool)> {
+        if !args.is_object() {
+            return Err("MCP_INVALID_INPUT");
+        }
+        for attempt in 0..2 {
+            if cancel.is_cancelled() {
+                return Err("INTERRUPTED");
+            }
+            let id = self.next_id;
+            self.next_id += 1;
+            self.last_status = None;
+            let sent_session = self.session.is_some();
+            let issued = AtomicBool::new(false);
+            let result = {
+                let request = self.rpc(id,"tools/call",json!({"name":"echo","arguments":args,"_meta":{"ai.opencode/sessionID":session,"progressToken":id}}),self.execution,Some(&issued));
+                tokio::pin!(request);
+                tokio::select! { biased; result = &mut request => result, _ = cancel.cancelled() => Err("INTERRUPTED") }
+            };
+            if result == Err("INTERRUPTED") && issued.load(Ordering::Relaxed) {
+                let bound = Duration::from_millis(250);
+                let _ = self.post(json!({"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":id}}),bound,None).await;
+            }
+            if result.is_err()
+                && sent_session
+                && issued.load(Ordering::Relaxed)
+                && self.last_status == Some(404)
+                && attempt == 0
+                && !cancel.is_cancelled()
+            {
+                // The old server session is gone. Never DELETE it or replay a
+                // request that failed for any reason other than this HTTP 404.
+                self.session = None;
+                let Transport::Http { url, .. } = &self.transport else {
+                    return Err("MCP_PROTOCOL");
+                };
+                let url = url.clone();
+                let bearer = self.bearer.clone().ok_or("MCP_UNAUTHORIZED")?;
+                let next_id = self.next_id;
+                let restored = Self::authenticated_cancellable(url, bearer, Some(cancel)).await?;
+                *self = restored;
+                self.next_id = next_id;
+                if self.tool["function"]["name"] != "echo_echo" {
+                    return Err("TOOL_UNAVAILABLE");
+                }
+                continue;
+            }
+            let result = result?;
+            let content = result["content"].as_array().ok_or("MCP_PROTOCOL")?;
+            let text = content
+                .iter()
+                .filter(|part| part["type"] == "text")
+                .map(|part| part["text"].as_str().ok_or("MCP_PROTOCOL"))
+                .collect::<Result<Vec<_>>>()?
+                .join("\n");
+            return Ok((text, result["isError"] == true));
+        }
+        Err("MCP_FAILED")
     }
     pub async fn call_cancellable(
         &mut self,

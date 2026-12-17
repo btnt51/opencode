@@ -2058,7 +2058,7 @@ impl Engine {
                     return Err("INVALID_REQUEST");
                 }
                 let active = self.coordinator.active().await;
-                if !active.is_empty() && !active.contains(s) {
+                if active.len() >= self.adapter.c.max_active_sessions && !active.contains(s) {
                     return Err("BUSY");
                 }
                 r["delivery"].as_str().unwrap_or("steer")

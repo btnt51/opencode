@@ -18,6 +18,7 @@ pub(super) struct Api {
     directory: String,
     model: String,
     execution_history: bool,
+    max_active_sessions: usize,
     project: Value,
     worktree_access: Box<dyn Fn(&std::path::Path) -> bool + Send + Sync>,
     config: tui_config::Config,
@@ -113,6 +114,10 @@ impl Api {
             model: get("--model")?.into(),
             execution_history: get("--step-accounting").ok() == Some("logical")
                 && get("--instructions").ok() == Some("v2"),
+            max_active_sessions: get("--max-active-sessions")
+                .unwrap_or("1")
+                .parse()
+                .map_err(|_| ())?,
             project,
             worktree_access,
             catalog: crate::model_selection::Catalog::new(&config.entries, &config.models),
@@ -2041,7 +2046,8 @@ async fn session_route(
                 .await
                 .unwrap_or(json!([]));
             if active.as_array().is_some_and(|sessions| {
-                !sessions.is_empty() && !sessions.iter().any(|session| session == sid)
+                sessions.len() >= api.max_active_sessions
+                    && !sessions.iter().any(|session| session == sid)
             }) {
                 return failure(409, "Native execution already active");
             }

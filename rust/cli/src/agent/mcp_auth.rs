@@ -208,6 +208,46 @@ impl Registry {
             _ => Err("INVALID_REQUEST"),
         }
     }
+    pub(super) async fn catalog(
+        &self,
+        cancel: &opencode_rust::session_execution::CancelSignal,
+    ) -> Result<Option<mcp::Connection>> {
+        let Some(server) = self
+            .servers
+            .iter()
+            .find(|server| server.name == "echo" && server.state.lock().unwrap().connected)
+        else {
+            return Ok(None);
+        };
+        let connection = tokio::select! {
+            biased;
+            _ = cancel.cancelled() => return Err("INTERRUPTED"),
+            connection = server.connection.lock() => connection,
+        };
+        Ok(connection.as_ref().and_then(mcp::Connection::catalog_view))
+    }
+    pub(super) async fn call_tool(
+        &self,
+        args: Value,
+        session: &str,
+        cancel: &opencode_rust::session_execution::CancelSignal,
+    ) -> Result<(String, bool)> {
+        let server = self
+            .servers
+            .iter()
+            .find(|server| server.name == "echo" && server.state.lock().unwrap().connected)
+            .ok_or("TOOL_UNAVAILABLE")?;
+        let mut connection = tokio::select! {
+            biased;
+            _ = cancel.cancelled() => return Err("INTERRUPTED"),
+            connection = server.connection.lock() => connection,
+        };
+        let connection = connection.as_mut().ok_or("TOOL_UNAVAILABLE")?;
+        if connection.tool["function"]["name"] != "echo_echo" {
+            return Err("TOOL_UNAVAILABLE");
+        }
+        connection.call_authenticated(args, session, cancel).await
+    }
     pub(super) async fn remove_credential(&self, id: &str) -> Result<bool> {
         let server = self.servers.iter().find(|server| {
             server
