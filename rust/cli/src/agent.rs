@@ -64,6 +64,7 @@ struct Config {
     model_route: Option<String>,
     model_transport_ws: bool,
     model_host: Arc<logical::ModelHost>,
+    attached_mcp: Arc<Mutex<std::collections::HashMap<String, Vec<Value>>>>,
     locations: std::collections::HashMap<String, Arc<Config>>,
     transport: bool,
     tui_compat: bool,
@@ -550,8 +551,10 @@ fn config(args: &[OsString]) -> Result<Config> {
         }
     }
     let model_host = Arc::new(logical::ModelHost::default());
+    let attached_mcp = Arc::new(Mutex::new(std::collections::HashMap::new()));
     for profile in locations.values_mut() {
         Arc::get_mut(profile).unwrap().model_host = model_host.clone();
+        Arc::get_mut(profile).unwrap().attached_mcp = attached_mcp.clone();
     }
     Ok(Config {
         provider_disabled,
@@ -559,6 +562,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         model_route,
         model_transport_ws,
         model_host,
+        attached_mcp,
         locations,
         transport: false,
         tui_compat: false,

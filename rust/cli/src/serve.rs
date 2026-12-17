@@ -19,6 +19,9 @@ use std::time::Duration;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::sync::{mpsc, oneshot, Semaphore};
 
+#[path = "mcp_client_ws.rs"]
+mod mcp_client_ws;
+
 #[path = "tui_api.rs"]
 mod tui_api;
 #[path = "tui_config.rs"]
@@ -70,6 +73,7 @@ struct Subscriber {
 }
 struct State {
     token: String,
+    attached_mcp: Mutex<HashMap<u64, Vec<Value>>>,
     directory: String,
     profile: std::path::PathBuf,
     tui: Option<tui_api::Api>,
@@ -222,7 +226,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 let Ok(address) = listener.local_addr() else { return false };
                 let tui = match tui { Some(args) => match tui_api::Api::new(&args) { Ok(api) => Some(api), Err(_) => return false }, None => None };
                 let state = Arc::new(State {
-                    token, directory, profile, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
+                    token, attached_mcp: Mutex::new(HashMap::new()), directory, profile, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
                     dispatch: Arc::new(Semaphore::new(10)), commands: Arc::new(Semaphore::new(16)),
                     stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false), sequence: std::sync::atomic::AtomicU64::new(1),
                 });
@@ -257,7 +261,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
                                 let io = TokioIo::new(WriteDeadline { socket, timer: None });
                                 let mut builder = http1::Builder::new();
                                 builder.timer(TokioTimer::new()).header_read_timeout(Duration::from_secs(5)).max_buf_size(16384);
-                                let _ = builder.serve_connection(io, service_fn(move |request| handle(state.clone(), request, disconnect.clone()))).await;
+                                let _ = builder.serve_connection(io, service_fn(move |request| handle(state.clone(), request, disconnect.clone()))).with_upgrades().await;
                                 monitor.abort();
                                 let _ = monitor.await;
                             });

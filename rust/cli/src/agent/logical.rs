@@ -1165,6 +1165,33 @@ impl Driver for Native<'_> {
                 _ => vec![tool()],
             };
             let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":tools,"tool_choice":choice});
+            if !final_allowance && self.c.tool_policy != "none" {
+                let attached = self
+                    .c
+                    .attached_mcp
+                    .lock()
+                    .unwrap()
+                    .get(&self.c.directory)
+                    .cloned()
+                    .unwrap_or_default();
+                for tool in attached {
+                    let Some(name) = tool["function"]["name"].as_str() else {
+                        continue;
+                    };
+                    if super::permission::available_resource(
+                        &self.c,
+                        &self.db.lock().unwrap(),
+                        &self.session,
+                        name,
+                        "*",
+                    )? {
+                        body["tools"]
+                            .as_array_mut()
+                            .ok_or("MCP_PROTOCOL")?
+                            .push(tool);
+                    }
+                }
+            }
             if self.mcp_available && !final_allowance && self.c.tool_policy != "none" {
                 body["tools"].as_array_mut().ok_or("MCP_PROTOCOL")?.push(
                     if self.execute_available {

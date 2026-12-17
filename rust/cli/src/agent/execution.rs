@@ -2380,6 +2380,21 @@ pub(super) async fn run_ready(
             }
         }
         let envelope = serde_json::from_slice::<Value>(&frame).unwrap_or(Value::Null);
+        if transport && engine.adapter.c.tui_compat && envelope["transport"] == "mcp.catalog" {
+            if let (Some(directory), Some(tools)) =
+                (envelope["directory"].as_str(), envelope["tools"].as_array())
+            {
+                let profile = &engine.adapter.c;
+                if profile.owns_directory(directory) || profile.location(directory).is_some() {
+                    profile
+                        .attached_mcp
+                        .lock()
+                        .unwrap()
+                        .insert(directory.to_owned(), tools.clone());
+                }
+            }
+            continue;
+        }
         if transport && envelope["transport"] == "detach" {
             engine.detach(&envelope["correlationID"]);
             continue;

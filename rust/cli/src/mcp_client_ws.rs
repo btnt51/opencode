@@ -1,0 +1,179 @@
+//! Location-scoped MCP catalogs supplied by authenticated WebSocket clients.
+use super::{Body, State};
+use futures_util::{SinkExt, StreamExt};
+use http::{Request, Response};
+use http_body_util::{BodyExt, Full};
+use hyper::body::{Bytes, Incoming};
+use hyper::upgrade::Upgraded;
+use hyper_util::rt::TokioIo;
+use serde_json::{json, Value};
+use std::collections::HashMap;
+use std::sync::{atomic::Ordering, Arc};
+use tokio_tungstenite::tungstenite::{
+    handshake::server::create_response,
+    protocol::{frame::coding::CloseCode, CloseFrame, Role},
+    Message,
+};
+use tokio_tungstenite::WebSocketStream;
+
+type Socket = WebSocketStream<TokioIo<Upgraded>>;
+
+pub(super) async fn upgrade(state: Arc<State>, request: Request<Incoming>) -> Response<Body> {
+    if request.method() != http::Method::GET {
+        return super::tui_api::failure(405, "Method not allowed");
+    }
+    let query = reqwest::Url::parse(&format!(
+        "http://localhost/?{}",
+        request.uri().query().unwrap_or("")
+    ))
+    .unwrap();
+    let name = query
+        .query_pairs()
+        .find(|(key, _)| key == "name")
+        .map(|(_, value)| value.into_owned());
+    let directory = query
+        .query_pairs()
+        .find(|(key, _)| key == "location[directory]")
+        .map(|(_, value)| value.into_owned())
+        .unwrap_or_else(|| state.directory.clone());
+    if name.as_deref().is_none_or(|name| !valid_name(name))
+        || query
+            .query_pairs()
+            .any(|(key, _)| key != "name" && key != "location[directory]")
+        || std::fs::canonicalize(&directory)
+            .ok()
+            .zip(std::fs::canonicalize(&state.directory).ok())
+            .is_none_or(|(requested, own)| requested != own)
+    {
+        return super::tui_api::failure(400, "Unsupported client or location");
+    }
+    let mut request = request.map(|_| ());
+    let Ok(response) = create_response(&request) else {
+        return super::tui_api::failure(400, "Invalid WebSocket upgrade");
+    };
+    let upgraded = hyper::upgrade::on(&mut request);
+    tokio::spawn(async move {
+        let Ok(upgraded) = upgraded.await else { return };
+        let mut socket =
+            WebSocketStream::from_raw_socket(TokioIo::new(upgraded), Role::Server, None).await;
+        let id = state.sequence.fetch_add(1, Ordering::SeqCst);
+        let registration = Registration {
+            state: state.clone(),
+            id,
+        };
+        let catalog = async {
+            let init = rpc(&mut socket, 1, "initialize", json!({"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"opencode-rust","version":"0.1.0"}})).await?;
+            if init["protocolVersion"] != "2025-11-25" { return None }
+            send(&mut socket, json!({"jsonrpc":"2.0","method":"notifications/initialized"})).await?;
+            let list = rpc(&mut socket, 2, "tools/list", json!({})).await?;
+            let name = name.as_deref()?;
+            list["tools"].as_array()?.iter().map(|tool| {
+                let tool_name = tool["name"].as_str().filter(|name| valid_name(name))?;
+                if !tool["inputSchema"].is_object() { return None }
+                Some(json!({"type":"function","function":{"name":format!("{name}_{tool_name}"),"description":tool["description"].as_str().unwrap_or(""),"parameters":tool["inputSchema"],"strict":false}}))
+            }).collect::<Option<Vec<_>>>()
+        }.await;
+        if let Some(catalog) = catalog {
+            let mut attached = state.attached_mcp.lock().unwrap();
+            attached.insert(id, catalog);
+            publish(&state, &attached);
+        } else {
+            let _ = socket
+                .close(Some(CloseFrame {
+                    code: CloseCode::Error,
+                    reason: "attach failed".into(),
+                }))
+                .await;
+            return;
+        }
+        while let Some(frame) = socket.next().await {
+            match frame {
+                Ok(Message::Close(_)) => {
+                    let _ = socket.flush().await;
+                    break;
+                }
+                Ok(Message::Ping(_)) => {
+                    if socket.flush().await.is_err() {
+                        break;
+                    }
+                }
+                Ok(_) => {}
+                Err(_) => break,
+            }
+        }
+        drop(registration);
+    });
+    response.map(|_| Full::new(Bytes::new()).boxed_unsync())
+}
+
+fn valid_name(name: &str) -> bool {
+    !name.is_empty()
+        && name
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-'))
+}
+
+struct Registration {
+    state: Arc<State>,
+    id: u64,
+}
+impl Drop for Registration {
+    fn drop(&mut self) {
+        let mut attached = self.state.attached_mcp.lock().unwrap();
+        if attached.remove(&self.id).is_some() {
+            publish(&self.state, &attached);
+        }
+    }
+}
+
+fn publish(state: &State, attached: &HashMap<u64, Vec<Value>>) {
+    let mut entries = attached.iter().collect::<Vec<_>>();
+    entries.sort_by_key(|(id, _)| **id);
+    let tools = entries
+        .into_iter()
+        .flat_map(|(_, tools)| tools.iter().cloned())
+        .collect::<Vec<_>>();
+    let frame = json!({"transport":"mcp.catalog","directory":state.directory,"tools":tools})
+        .to_string()
+        + "\n";
+    // Losing an update must not leave a detached client's catalog available.
+    if state.input.try_send(frame.into_bytes()).is_err() {
+        state.failed.store(true, Ordering::SeqCst);
+        state.stopping.store(true, Ordering::SeqCst);
+    }
+}
+
+async fn send(socket: &mut Socket, value: Value) -> Option<()> {
+    socket
+        .send(Message::Text(value.to_string().into()))
+        .await
+        .ok()
+}
+async fn rpc(socket: &mut Socket, id: u64, method: &str, params: Value) -> Option<Value> {
+    send(
+        socket,
+        json!({"jsonrpc":"2.0","id":id,"method":method,"params":params}),
+    )
+    .await?;
+    while let Some(frame) = socket.next().await {
+        match frame.ok()? {
+            Message::Text(text) => {
+                let value: Value = serde_json::from_str(&text).ok()?;
+                if value["id"] != id {
+                    continue;
+                }
+                if value["jsonrpc"] != "2.0" || value.get("error").is_some() {
+                    return None;
+                }
+                return value.get("result").cloned();
+            }
+            Message::Ping(_) => socket.flush().await.ok()?,
+            Message::Close(_) => {
+                socket.flush().await.ok()?;
+                return None;
+            }
+            _ => {}
+        }
+    }
+    None
+}

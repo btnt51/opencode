@@ -416,7 +416,7 @@ fn reply(status: u16, value: Value) -> Response<Body> {
         .body(Full::new(Bytes::from(value.to_string())).boxed_unsync())
         .unwrap()
 }
-fn failure(status: u16, message: &str) -> Response<Body> {
+pub(super) fn failure(status: u16, message: &str) -> Response<Body> {
     reply(status, json!({"message":message}))
 }
 async fn rpc_frame(state: &Arc<State>, mut value: Value) -> Result<Value, u16> {
@@ -840,6 +840,9 @@ async fn handle_request(state: Arc<State>, request: Request<Incoming>) -> Respon
             .header("cache-control", "no-cache")
             .body(StreamBody::new(body).boxed_unsync())
             .unwrap();
+    }
+    if path == "/api/experimental/client-mcp" {
+        return super::mcp_client_ws::upgrade(state, request).await;
     }
     let body = if matches!(method.as_str(), "POST" | "PATCH") {
         match request.into_body().collect().await {
