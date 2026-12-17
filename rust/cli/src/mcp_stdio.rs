@@ -160,7 +160,7 @@ impl Local {
             }
         })
         .await
-        .map_err(|_| "MCP_FAILED")?
+        .map_err(|_| "MCP_TIMEOUT")?
     }
 
     pub(super) async fn close(&mut self) {

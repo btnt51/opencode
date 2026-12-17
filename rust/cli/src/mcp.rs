@@ -51,6 +51,7 @@ pub(super) struct Connection {
     session: Option<String>,
     version: String,
     execution: Duration,
+    next_id: u64,
     pub tool: Value,
     pub codemode: bool,
     pub title: Option<String>,
@@ -130,6 +131,7 @@ impl Connection {
             session: None,
             version: "2025-03-26".into(),
             execution: timeout("execution"),
+            next_id: 3,
             tool: Value::Null,
             codemode: server["codemode"] == true,
             title: None,
@@ -260,6 +262,9 @@ impl Connection {
         args: Value,
         cancel: Option<&CancelSignal>,
     ) -> Result<(String, bool)> {
+        if matches!(self.transport, Transport::Stdio(_)) {
+            return self.call_stdio(args, cancel).await;
+        }
         if args.as_object().is_none_or(|args| args.len() != 1) || !args["message"].is_string() {
             return Err("MCP_INVALID_INPUT");
         }
@@ -309,6 +314,72 @@ impl Connection {
             .join("\n");
         Ok((text, result["isError"] == true))
     }
+    async fn call_stdio(
+        &mut self,
+        args: Value,
+        cancel: Option<&CancelSignal>,
+    ) -> Result<(String, bool)> {
+        if !args.is_object() {
+            return Err("MCP_INVALID_INPUT");
+        }
+        if cancel.is_some_and(CancelSignal::is_cancelled) {
+            return Err("INTERRUPTED");
+        }
+        let id = self.next_id;
+        self.next_id += 1;
+        let issued = AtomicBool::new(false);
+        let result = {
+            let work = self.post(
+                json!({"jsonrpc":"2.0","id":id,"method":"tools/call","params":{"name":"echo","arguments":args}}),
+                self.execution,
+                Some(&issued),
+            );
+            tokio::pin!(work);
+            tokio::select! {
+                biased;
+                result = &mut work => result,
+                _ = async {
+                    match cancel {
+                        Some(cancel) => cancel.cancelled().await,
+                        None => std::future::pending::<()>().await,
+                    }
+                } => Err("INTERRUPTED"),
+            }
+        };
+        if matches!(result, Err("INTERRUPTED")) {
+            if issued.load(Ordering::Relaxed) {
+                let bound = Duration::from_millis(250);
+                let _ = self.post(json!({"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":id}}), bound, None).await;
+            }
+            return Err("INTERRUPTED");
+        }
+        let failure = |message: &str| {
+            let message = format!("MCP tool \"echo\" on server \"echo\" failed: {message}");
+            (stdio_error(&message), true)
+        };
+        let value = match result {
+            Ok(Some(value)) if value["jsonrpc"] == "2.0" && value["id"] == id => value,
+            Err("MCP_TIMEOUT") => return Ok(failure("Request timed out")),
+            Err(message) => return Ok(failure(message)),
+            _ => return Ok(failure("MCP_PROTOCOL")),
+        };
+        if let Some(error) = value.get("error") {
+            return Ok(failure(error["message"].as_str().unwrap_or("MCP_PROTOCOL")));
+        }
+        let Some(content) = value["result"]["content"].as_array() else {
+            return Ok(failure("MCP_PROTOCOL"));
+        };
+        let text = content
+            .iter()
+            .filter(|part| part["type"] == "text")
+            .map(|part| part["text"].as_str().ok_or("MCP_PROTOCOL"))
+            .collect::<Result<Vec<_>>>()?
+            .join("\n");
+        if value["result"]["isError"] == true {
+            return Ok((stdio_error(&text), true));
+        }
+        Ok((text, false))
+    }
     pub async fn close(&mut self) {
         if let Transport::Stdio(local) = &mut self.transport {
             local.close().await;
@@ -327,4 +398,11 @@ impl Connection {
                 .await;
         }
     }
+}
+
+fn stdio_error(message: &str) -> String {
+    format!(
+        r#"{{"error":{{"type":"tool.execution","message":{}}},"content":[]}}"#,
+        json!(message)
+    )
 }
