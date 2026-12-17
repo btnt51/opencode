@@ -466,7 +466,37 @@ pub(crate) fn projected_history(
         result.extend(original[cursor..length].iter().cloned());
         let id = event["id"].as_str().ok_or("STORAGE_FAILED")?;
         let failed = event["type"] == "session.compaction.failed";
-        let mut projected = json!({"id":format!("msg_{}",id.strip_prefix("evt_").unwrap_or(id)),"type":"compaction","status":if failed {"failed"} else {"completed"},"time":{"created":event["created"],"completed":event["created"]}});
+        // Manual start and terminal events retain the same inbox operation key.
+        // Keep legacy and automatic IDs when that exact binding is absent.
+        let input: Option<String> = if event["data"]["reason"] == "manual" {
+            db.query_row(
+                "SELECT terminal.item FROM inbox_events terminal
+                 WHERE terminal.session=?1 AND json_extract(terminal.event,'$.id')=?2
+                   AND terminal.kind=?3 AND terminal.item<>''
+                   AND EXISTS (SELECT 1 FROM inbox_events started
+                     WHERE started.session=terminal.session AND started.item=terminal.item
+                       AND started.kind='session.compaction.started' AND started.seq<terminal.seq
+                       AND json_extract(started.event,'$.data.reason')='manual'
+                       AND json_extract(started.event,'$.data.inputID')=terminal.item)",
+                params![
+                    session,
+                    id,
+                    if failed {
+                        "session.compaction.failed"
+                    } else {
+                        "session.compaction.ended"
+                    }
+                ],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(|_| "STORAGE_FAILED")?
+        } else {
+            None
+        };
+        let message_id =
+            input.unwrap_or_else(|| format!("msg_{}", id.strip_prefix("evt_").unwrap_or(id)));
+        let mut projected = json!({"id":message_id,"type":"compaction","status":if failed {"failed"} else {"completed"},"time":{"created":event["created"],"completed":event["created"]}});
         if failed {
             projected["reason"] = event["data"]["reason"].clone();
             projected["error"] = event["data"]["error"].clone();

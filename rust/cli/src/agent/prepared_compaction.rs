@@ -877,12 +877,12 @@ fn native_snapshot(c: &Config, db: &Connection, session: &str) -> Result<Value> 
         .map(|message| message.well_formed().value())
         .collect::<Result<Vec<_>>>()?;
     let (created,updated): (Option<u64>,Option<u64>) = db.query_row("SELECT MIN(created),MAX(created) FROM (SELECT CAST(json_extract(event,'$.created') AS INTEGER) AS created FROM admission_events WHERE session=?1 UNION ALL SELECT CAST(json_extract(event,'$.created') AS INTEGER) FROM inbox_events WHERE session=?1)",[session],|row| Ok((row.get(0)?,row.get(1)?))).map_err(|_| "STORAGE_FAILED")?;
-    // Activating a skill can start a Session without any inbox admission.
-    // Its authoritative history carries the actual activation time.
+    // A skill or synthetic instruction can start a Session without inbox admission.
+    // Authoritative history carries its actual creation time.
     let skill_times = || {
         messages
             .iter()
-            .filter(|message| message["type"] == "skill")
+            .filter(|message| message["type"] == "skill" || message["type"] == "synthetic")
             .filter_map(|message| message["time"]["created"].as_u64())
     };
     let created = created

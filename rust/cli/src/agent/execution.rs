@@ -817,6 +817,16 @@ impl Adapter {
                 emit(event);
             }
             result?;
+            let idle = inbox(&self.db.lock().unwrap(), s)?.is_empty();
+            if idle && goal::review(&c, &self.db, &self.bridge, s, request.cancel.clone()).await? {
+                self.placement
+                    .lock()
+                    .unwrap()
+                    .entries
+                    .get_mut(s)
+                    .unwrap()
+                    .force = true;
+            }
             {
                 let mut p = self.placement.lock().unwrap();
                 let e = p.entries.get_mut(s).unwrap();
@@ -1479,6 +1489,23 @@ impl Engine {
             .map(Some);
         }
         let h = history(&self.adapter.db.lock().unwrap(), s)?;
+        if op == "session.goal.start" {
+            if !adapter || !c.tui_compat || !r["text"].is_string() {
+                return Err("INVALID_REQUEST");
+            }
+            if self.coordinator.is_active(s).await {
+                return Err("BUSY");
+            }
+            goal::start(
+                &self.adapter.db.lock().unwrap(),
+                s,
+                r["text"].as_str().unwrap(),
+            )?;
+            self.adapter.prepare(s, true, Some(Scope::Input));
+            self.coordinator.wake(s, Scope::Input).await;
+            self.adapter.persist(s)?;
+            return Ok(Some(Value::Null));
+        }
         if op == "session.skill.admit" {
             if !adapter
                 || !c.tui_compat

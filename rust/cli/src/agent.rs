@@ -1189,7 +1189,11 @@ fn normalize_provider_messages(
         });
     }
     for message in &mut messages {
-        if message.get("type").is_some_and(|kind| kind.is("skill")) {
+        if message
+            .get("type")
+            .is_some_and(|kind| kind.is("skill") || kind.is("synthetic"))
+            && message.get("role").is_none()
+        {
             let text = message.get("text").cloned().ok_or("STORAGE_FAILED")?;
             *message = Json::object();
             message.set("role", Json::string("user"));
@@ -1704,6 +1708,7 @@ mod execution;
 mod filesystem_policy;
 mod form;
 mod formatter;
+mod goal;
 mod logical;
 mod patch;
 mod permission;

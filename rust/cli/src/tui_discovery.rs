@@ -51,6 +51,7 @@ impl Catalog {
                 let template = match name {
                     "init" => Some(include_str!("../assets/initialize.txt")),
                     "review" => Some(include_str!("../assets/review.txt")),
+                    "goal" => Some(""),
                     _ => None,
                 };
                 if let Some(template) = template {

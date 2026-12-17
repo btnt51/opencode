@@ -101,6 +101,17 @@ pub(super) async fn route(
     {
         return failure(501, "Attachments unsupported");
     }
+    if name == "goal" && api.discovery.builtin_commands.contains(name) {
+        if let Err(status) = rpc(
+            state,
+            json!({"op":"session.goal.start","sessionID":sid,"text":body["text"]}),
+        )
+        .await
+        {
+            return failure(status, "Goal admission failed");
+        }
+        return empty();
+    }
     let text = body["text"].as_str().unwrap();
     let rendered = if api.discovery.builtin_commands.contains(name) {
         super::super::command_render::builtin(

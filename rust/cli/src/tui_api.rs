@@ -747,6 +747,12 @@ fn reconcile_history<'a>(
     let mut result = Vec::with_capacity(messages.len());
     for (position, message) in messages.iter().enumerate() {
         let value = match message["role"].as_str() {
+            None if message["type"] == "synthetic" && message["metadata"]["source"] == "goal" => {
+                if !message["text"].is_string() || !message["metadata"]["goalID"].is_string() || preserved_time(&message["time"]["created"]).is_none() { return Err(()); }
+                let mut value = message.clone();
+                value.as_object_mut().ok_or(())?.remove("seq");
+                value
+            }
             None if message["type"] == "skill" => {
                 if !message["skill"].is_string() || !message["name"].is_string() || !message["text"].is_string() || preserved_time(&message["time"]["created"]).is_none() { return Err(()); }
                 let mut value = message.clone();

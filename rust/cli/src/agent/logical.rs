@@ -1144,6 +1144,7 @@ impl Driver for Native<'_> {
                     !self.c.model_transport_ws && self.c.model_route.is_none(),
                 )?
             };
+            super::goal::remind(&self.db.lock().unwrap(), &self.session, &mut messages)?;
             if self.c.instructions.is_some() {
                 if let Some(baseline) =
                     super::instructions::baseline(&self.db.lock().unwrap(), &self.session)?
