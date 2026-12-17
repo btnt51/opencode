@@ -154,7 +154,10 @@ pub(super) async fn route(
     } else {
         value
     };
-    Some(reply(200, json!({"location":api.location(),"data":value})))
+    Some(reply(
+        200,
+        json!({"location":{"directory":api.directory},"data":value}),
+    ))
 }
 
 fn connectable(api: &Api, id: &str) -> bool {

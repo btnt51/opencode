@@ -42,7 +42,7 @@ struct Server {
 struct State {
     challenged: bool,
     credential: Option<Value>,
-    attempt: Option<Arc<Attempt>>,
+    attempts: Vec<Arc<AttemptRecord>>,
     connected: bool,
     status: Option<Value>,
     tokens: Option<Tokens>,
@@ -65,14 +65,22 @@ struct Metadata {
     token: Url,
 }
 struct Attempt {
-    id: String,
+    record: Arc<AttemptRecord>,
     url: Url,
     redirect: String,
     state: String,
     verifier: String,
     label: String,
+}
+struct AttemptRecord {
+    id: String,
     time: Value,
-    status: Mutex<&'static str>,
+    status: Mutex<AttemptStatus>,
+}
+struct AttemptStatus {
+    name: &'static str,
+    message: Option<String>,
+    remove_at: Option<u64>,
 }
 impl Registry {
     pub(super) fn load(directory: &str, policy: Option<&mcp::Policy>) -> Arc<Self> {
@@ -196,14 +204,26 @@ impl Registry {
                     .await
             }
             Some("status") => {
-                let state = server.state.lock().unwrap();
+                let mut state = server.state.lock().unwrap();
+                state.attempts.retain(|attempt| {
+                    attempt
+                        .status
+                        .lock()
+                        .unwrap()
+                        .remove_at
+                        .is_none_or(|at| at > now())
+                });
                 let attempt = state
-                    .attempt
-                    .as_ref()
-                    .filter(|attempt| input["attemptID"] == attempt.id)
+                    .attempts
+                    .iter()
+                    .find(|attempt| input["attemptID"] == attempt.id)
                     .ok_or("NOT_FOUND")?;
-                let status = *attempt.status.lock().unwrap();
-                Ok(json!({"status":status,"time":attempt.time}))
+                let status = attempt.status.lock().unwrap();
+                let mut result = json!({"status":status.name,"time":attempt.time});
+                if let Some(message) = status.message.as_ref() {
+                    result["message"] = json!(message);
+                }
+                Ok(result)
             }
             _ => Err("INVALID_REQUEST"),
         }
@@ -405,11 +425,19 @@ impl Server {
     }
     async fn connect(self: &Arc<Self>, label: &str) -> Result<Value> {
         {
-            let state = self.state.lock().unwrap();
+            let mut state = self.state.lock().unwrap();
+            state.attempts.retain(|attempt| {
+                attempt
+                    .status
+                    .lock()
+                    .unwrap()
+                    .remove_at
+                    .is_none_or(|at| at > now())
+            });
             if state
-                .attempt
-                .as_ref()
-                .is_some_and(|attempt| *attempt.status.lock().unwrap() == "pending")
+                .attempts
+                .iter()
+                .any(|attempt| attempt.status.lock().unwrap().name == "pending")
             {
                 return Err("BUSY");
             }
@@ -417,6 +445,9 @@ impl Server {
                 return Err("NOT_FOUND");
             }
         }
+        // A new login challenges anonymously; the working authenticated
+        // connection remains owned separately until a new grant succeeds.
+        self.discover().await.ok_or("MCP_AUTH_FAILED")?;
         let metadata = self.metadata().await.ok_or("MCP_AUTH_FAILED")?;
         let listener = TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, 0))
             .await
@@ -440,17 +471,24 @@ impl Server {
             ("code_challenge_method", "S256"),
         ]);
         let created = now();
-        let attempt = Arc::new(Attempt {
+        let record = Arc::new(AttemptRecord {
             id: format!("con_{}", random()?),
+            time: json!({"created":created,"expires":created + 600_000}),
+            status: Mutex::new(AttemptStatus {
+                name: "pending",
+                message: None,
+                remove_at: None,
+            }),
+        });
+        let attempt = Arc::new(Attempt {
+            record: record.clone(),
             url,
             redirect,
             state,
             verifier,
             label: label.to_owned(),
-            time: json!({"created":created,"expires":created + 600_000}),
-            status: Mutex::new("pending"),
         });
-        self.state.lock().unwrap().attempt = Some(attempt.clone());
+        self.state.lock().unwrap().attempts.push(record);
         let mut stop = self.stop.subscribe();
         let server = self.clone();
         let callback = attempt.clone();
@@ -482,7 +520,7 @@ impl Server {
         });
         *self.callback.lock().unwrap() = Some(task);
         Ok(
-            json!({"attemptID":attempt.id,"url":attempt.url.as_str(),"mode":"auto","paste":true,"instructions":format!("Authorize {} in your browser. This window will close automatically.",self.name),"time":attempt.time}),
+            json!({"attemptID":attempt.record.id,"url":attempt.url.as_str(),"mode":"auto","paste":true,"instructions":format!("Authorize {} in your browser. This window will close automatically.",self.name),"time":attempt.record.time}),
         )
     }
     async fn callback(
@@ -497,33 +535,81 @@ impl Server {
                 return None;
             }
             let pairs = query.query_pairs().collect::<Vec<_>>();
-            if pairs
-                .iter()
-                .filter(|(key, value)| key == "state" && value == &attempt.state)
-                .count()
-                != 1
-                || pairs.iter().filter(|(key, _)| key == "code").count() != 1
+            if pairs.iter().filter(|(key, _)| key == "state").count() != 1
+                || !pairs
+                    .iter()
+                    .any(|(key, value)| key == "state" && value == &attempt.state)
+                || pairs
+                    .iter()
+                    .any(|(key, value)| key == "iss" && value.as_ref() != metadata.issuer)
             {
                 return None;
             }
-            if pairs
+            if let Some((_, error)) = pairs
                 .iter()
-                .any(|(key, value)| key == "iss" && value.as_ref() != metadata.issuer)
+                .find(|(key, _)| key == "error_description")
+                .or_else(|| pairs.iter().find(|(key, _)| key == "error"))
+                .filter(|(_, error)| !error.is_empty())
             {
+                return Some(Err(self.authorization_message(error)));
+            }
+            if pairs.iter().filter(|(key, _)| key == "code").count() != 1 {
                 return None;
             }
             pairs
                 .iter()
                 .find(|(key, _)| key == "code")
-                .map(|(_, code)| code.to_string())
+                .filter(|(_, code)| !code.is_empty())
+                .map(|(_, code)| Ok(code.to_string()))
         });
-        let success = if let Some(code) = valid {
-            self.exchange(&attempt, &metadata, code).await.is_some()
-        } else {
-            false
+        let (success, message) = match valid {
+            Some(Ok(code)) => (
+                self.exchange(&attempt, &metadata, code).await.is_some(),
+                None,
+            ),
+            Some(Err(message)) => (false, Some(message)),
+            None => (false, None),
         };
-        *attempt.status.lock().unwrap() = if success { "complete" } else { "failed" };
-        Response::builder().status(if success {200} else {400}).header("content-type", "text/html; charset=utf-8").header("cache-control", "no-store").body(Full::new(Bytes::from_static(if success {b"<!doctype html><title>Authorized</title>Authorization complete. You can close this window."} else {b"<!doctype html><title>Authorization failed</title>Authorization failed."}))).unwrap()
+        *attempt.record.status.lock().unwrap() = AttemptStatus {
+            name: if success { "complete" } else { "failed" },
+            message: message.clone(),
+            remove_at: Some(now() + 60_000),
+        };
+        let body = if success {
+            "<!doctype html><title>Authorized</title>Authorization complete. You can close this window.".to_owned()
+        } else {
+            let message = message
+                .as_deref()
+                .unwrap_or("Authorization failed")
+                .replace('&', "&amp;")
+                .replace('<', "&lt;")
+                .replace('>', "&gt;")
+                .replace('"', "&quot;")
+                .replace('\'', "&#39;");
+            format!("<!doctype html><title>Authorization failed</title>{message}")
+        };
+        Response::builder()
+            .status(if success { 200 } else { 400 })
+            .header("content-type", "text/html; charset=utf-8")
+            .header("cache-control", "no-store")
+            .body(Full::new(Bytes::from(body)))
+            .unwrap()
+    }
+    fn authorization_message(&self, message: &str) -> String {
+        let state = self.state.lock().unwrap();
+        let secret = state.tokens.as_ref().is_some_and(|tokens| {
+            message.contains(&tokens.access)
+                || tokens
+                    .refresh
+                    .as_ref()
+                    .is_some_and(|token| !token.is_empty() && message.contains(token))
+        });
+        static BEARER: std::sync::LazyLock<regex::Regex> =
+            std::sync::LazyLock::new(|| regex::Regex::new(r"(?i)\bbearer\s+\S+").unwrap());
+        if secret || BEARER.is_match(message) || message.len() > 4096 {
+            return "Authorization failed".to_owned();
+        }
+        message.to_owned()
     }
     async fn disconnect(&self) {
         let mut connection = self.connection.lock().await;
