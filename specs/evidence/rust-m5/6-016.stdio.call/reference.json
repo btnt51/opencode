@@ -1,0 +1,1843 @@
+{
+  "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "platform": "linux-arm64-gnu",
+  "network": "loopback",
+  "net": "net:[4026532566]",
+  "fixture_sha256": "ad850c9ef09c8ac0435b45341a96b807aae79ea66cd52c3955f48dd28fb427db",
+  "observer_sha256": "dac72a10b0b6cbf7422ffb45cfc42750b6947489f02a4fccc313f6f3d4dcbffe",
+  "profiles": [
+    {
+      "trusted_allow": [
+        "echo"
+      ],
+      "project_self_grant": false,
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-stdio-232-peghwx54/project",
+      "version": "2.3.2",
+      "catalog": {
+        "name": "echo",
+        "status": {
+          "status": "connected"
+        },
+        "title": "Local catalog fixture"
+      },
+      "scenarios": [
+        {
+          "message": "STDIO_SUCCESS",
+          "session_id": "ses_d7e74e4afffeYHGZx9hOGRUFlO",
+          "call_id": "call-stdio-success",
+          "started_ns": 550223081569081,
+          "prompt_http": 200,
+          "history": [
+            {
+              "id": "msg_2818b1b82001kbXAoXr4GW1cgH",
+              "time": {
+                "created": 1797469707336
+              },
+              "text": "Check stdio fixture STDIO_SUCCESS",
+              "type": "user"
+            },
+            {
+              "id": "msg_2818b1c77001d77R7QR8LVotFK",
+              "time": {
+                "created": 1797469707417,
+                "firstToken": 1797469707718,
+                "streamed": 1797469707780,
+                "completed": 1797469707829
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-stdio-success",
+                  "name": "echo_echo",
+                  "executed": false,
+                  "state": {
+                    "status": "completed",
+                    "input": {
+                      "message": "STDIO_SUCCESS"
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Echo: STDIO_SUCCESS"
+                      }
+                    ],
+                    "metadata": {
+                      "truncated": false
+                    }
+                  },
+                  "time": {
+                    "created": 1797469707730,
+                    "ran": 1797469707762,
+                    "completed": 1797469707816
+                  }
+                }
+              ],
+              "finish": "tool-calls",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b1e7b001cYphFy63xqPdjX",
+              "time": {
+                "created": 1797469707920,
+                "firstToken": 1797469707954,
+                "streamed": 1797469707988,
+                "completed": 1797469707997
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_STDIO_SUCCESS"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b1eef0016RmDuKqkdwG4Yk",
+              "time": {
+                "created": 1797469708015
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ],
+          "settled_ns": 550224086577472,
+          "requests": [
+            {
+              "case": "STDIO_SUCCESS",
+              "at_ns": 550223407310895,
+              "tools": [
+                "echo_echo"
+              ],
+              "tool_results": [],
+              "assistant_calls": []
+            },
+            {
+              "case": "STDIO_SUCCESS",
+              "at_ns": 550223885164786,
+              "tools": [
+                "echo_echo"
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-stdio-success",
+                  "content": "Echo: STDIO_SUCCESS"
+                }
+              ],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-stdio-success",
+                    "type": "function",
+                    "function": {
+                      "name": "echo_echo",
+                      "arguments": "{\"message\":\"STDIO_SUCCESS\"}"
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          "events": [
+            {
+              "event": "start",
+              "monotonic_ns": 550222986203287,
+              "pid": 2,
+              "cwd": "/tmp/mcp-stdio-232-peghwx54/project",
+              "network": "net:[4026532989]",
+              "marker": "local-catalog",
+              "inherited": false
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550222986672265,
+              "method": "initialize",
+              "request_id": 0
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223007165337,
+              "method": "notifications/initialized",
+              "request_id": null
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223007504076,
+              "method": "tools/list",
+              "request_id": 1
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223763331495,
+              "method": "tools/call",
+              "request_id": 2
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550223763652326,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_SUCCESS"
+              },
+              "request_id": 2
+            },
+            {
+              "event": "response",
+              "monotonic_ns": 550223763861528,
+              "frame": {
+                "jsonrpc": "2.0",
+                "id": 2,
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Echo: STDIO_SUCCESS"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "message": "STDIO_ISERROR",
+          "session_id": "ses_d7e74e095ffeYAbAPdit52T0rH",
+          "call_id": "call-stdio-iserror",
+          "started_ns": 550224128940329,
+          "prompt_http": 200,
+          "history": [
+            {
+              "id": "msg_2818b1f98001hX8M44d5RD04X2",
+              "time": {
+                "created": 1797469708234
+              },
+              "text": "Check stdio fixture STDIO_ISERROR",
+              "type": "user"
+            },
+            {
+              "id": "msg_2818b1fe80013AwOHVq98qNg7K",
+              "time": {
+                "created": 1797469708281,
+                "firstToken": 1797469708313,
+                "streamed": 1797469708352,
+                "completed": 1797469708378
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-stdio-iserror",
+                  "name": "echo_echo",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "STDIO_ISERROR"
+                    },
+                    "error": {
+                      "type": "tool.execution",
+                      "message": "fixture isError failure"
+                    }
+                  },
+                  "time": {
+                    "created": 1797469708323,
+                    "ran": 1797469708343,
+                    "completed": 1797469708369
+                  }
+                }
+              ],
+              "finish": "tool-calls",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b2082001ZURaWm4EJBNdks",
+              "time": {
+                "created": 1797469708435,
+                "firstToken": 1797469708467,
+                "streamed": 1797469708493,
+                "completed": 1797469708500
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_STDIO_ISERROR"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b20e7001uNlZf4DxphuVwz",
+              "time": {
+                "created": 1797469708519
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ],
+          "settled_ns": 550224569040074,
+          "requests": [
+            {
+              "case": "STDIO_ISERROR",
+              "at_ns": 550224245620579,
+              "tools": [
+                "echo_echo"
+              ],
+              "tool_results": [],
+              "assistant_calls": []
+            },
+            {
+              "case": "STDIO_ISERROR",
+              "at_ns": 550224398373060,
+              "tools": [
+                "echo_echo"
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-stdio-iserror",
+                  "content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"fixture isError failure\"},\"content\":[]}"
+                }
+              ],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-stdio-iserror",
+                    "type": "function",
+                    "function": {
+                      "name": "echo_echo",
+                      "arguments": "{\"message\":\"STDIO_ISERROR\"}"
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          "events": [
+            {
+              "event": "start",
+              "monotonic_ns": 550222986203287,
+              "pid": 2,
+              "cwd": "/tmp/mcp-stdio-232-peghwx54/project",
+              "network": "net:[4026532989]",
+              "marker": "local-catalog",
+              "inherited": false
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550222986672265,
+              "method": "initialize",
+              "request_id": 0
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223007165337,
+              "method": "notifications/initialized",
+              "request_id": null
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223007504076,
+              "method": "tools/list",
+              "request_id": 1
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223763331495,
+              "method": "tools/call",
+              "request_id": 2
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550223763652326,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_SUCCESS"
+              },
+              "request_id": 2
+            },
+            {
+              "event": "response",
+              "monotonic_ns": 550223763861528,
+              "frame": {
+                "jsonrpc": "2.0",
+                "id": 2,
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Echo: STDIO_SUCCESS"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550224319172606,
+              "method": "tools/call",
+              "request_id": 3
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550224319468382,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_ISERROR"
+              },
+              "request_id": 3
+            },
+            {
+              "event": "response",
+              "monotonic_ns": 550224319667436,
+              "frame": {
+                "jsonrpc": "2.0",
+                "id": 3,
+                "result": {
+                  "isError": true,
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "fixture isError failure"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "message": "STDIO_PROTOCOL_ERROR",
+          "session_id": "ses_d7e74deb0ffePZWCHe8nSQWiHF",
+          "call_id": "call-stdio-protocol-error",
+          "started_ns": 550224634947520,
+          "prompt_http": 200,
+          "history": [
+            {
+              "id": "msg_2818b2191001KqvfL46llx3i56",
+              "time": {
+                "created": 1797469708729
+              },
+              "text": "Check stdio fixture STDIO_PROTOCOL_ERROR",
+              "type": "user"
+            },
+            {
+              "id": "msg_2818b21d5001R9sbbaJJPNE8rn",
+              "time": {
+                "created": 1797469708778,
+                "firstToken": 1797469708805,
+                "streamed": 1797469708851,
+                "completed": 1797469708878
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-stdio-protocol-error",
+                  "name": "echo_echo",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "STDIO_PROTOCOL_ERROR"
+                    },
+                    "error": {
+                      "type": "tool.execution",
+                      "message": "MCP tool \"echo\" on server \"echo\" failed: fixture protocol failure"
+                    }
+                  },
+                  "time": {
+                    "created": 1797469708813,
+                    "ran": 1797469708840,
+                    "completed": 1797469708870
+                  }
+                }
+              ],
+              "finish": "tool-calls",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b2270001GtPsqhEmNWdUrr",
+              "time": {
+                "created": 1797469708929,
+                "firstToken": 1797469708948,
+                "streamed": 1797469708973,
+                "completed": 1797469708979
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_STDIO_PROTOCOL_ERROR"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b22c1001Yd1n857OGYl6BD",
+              "time": {
+                "created": 1797469708993
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ],
+          "settled_ns": 550224963399279,
+          "requests": [
+            {
+              "case": "STDIO_PROTOCOL_ERROR",
+              "at_ns": 550224740586471,
+              "tools": [
+                "echo_echo"
+              ],
+              "tool_results": [],
+              "assistant_calls": []
+            },
+            {
+              "case": "STDIO_PROTOCOL_ERROR",
+              "at_ns": 550224889658475,
+              "tools": [
+                "echo_echo"
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-stdio-protocol-error",
+                  "content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"MCP tool \\\"echo\\\" on server \\\"echo\\\" failed: fixture protocol failure\"},\"content\":[]}"
+                }
+              ],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-stdio-protocol-error",
+                    "type": "function",
+                    "function": {
+                      "name": "echo_echo",
+                      "arguments": "{\"message\":\"STDIO_PROTOCOL_ERROR\"}"
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          "events": [
+            {
+              "event": "start",
+              "monotonic_ns": 550222986203287,
+              "pid": 2,
+              "cwd": "/tmp/mcp-stdio-232-peghwx54/project",
+              "network": "net:[4026532989]",
+              "marker": "local-catalog",
+              "inherited": false
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550222986672265,
+              "method": "initialize",
+              "request_id": 0
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223007165337,
+              "method": "notifications/initialized",
+              "request_id": null
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223007504076,
+              "method": "tools/list",
+              "request_id": 1
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223763331495,
+              "method": "tools/call",
+              "request_id": 2
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550223763652326,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_SUCCESS"
+              },
+              "request_id": 2
+            },
+            {
+              "event": "response",
+              "monotonic_ns": 550223763861528,
+              "frame": {
+                "jsonrpc": "2.0",
+                "id": 2,
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Echo: STDIO_SUCCESS"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550224319172606,
+              "method": "tools/call",
+              "request_id": 3
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550224319468382,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_ISERROR"
+              },
+              "request_id": 3
+            },
+            {
+              "event": "response",
+              "monotonic_ns": 550224319667436,
+              "frame": {
+                "jsonrpc": "2.0",
+                "id": 3,
+                "result": {
+                  "isError": true,
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "fixture isError failure"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550224816953406,
+              "method": "tools/call",
+              "request_id": 4
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550224817251848,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_PROTOCOL_ERROR"
+              },
+              "request_id": 4
+            },
+            {
+              "event": "response",
+              "monotonic_ns": 550224817469476,
+              "frame": {
+                "jsonrpc": "2.0",
+                "id": 4,
+                "error": {
+                  "code": -32000,
+                  "message": "fixture protocol failure"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "message": "STDIO_TIMEOUT",
+          "session_id": "ses_d7e74dd29ffeXxiE3LQ0I4EoQ2",
+          "call_id": "call-stdio-timeout",
+          "started_ns": 550224994282173,
+          "prompt_http": 200,
+          "history": [
+            {
+              "id": "msg_2818b22fb001HjmyDR6C4j06s1",
+              "time": {
+                "created": 1797469709098
+              },
+              "text": "Check stdio fixture STDIO_TIMEOUT",
+              "type": "user"
+            },
+            {
+              "id": "msg_2818b2345001EOsGERuelj0K0t",
+              "time": {
+                "created": 1797469709145,
+                "firstToken": 1797469709175,
+                "streamed": 1797469709212,
+                "completed": 1797469711239
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-stdio-timeout",
+                  "name": "echo_echo",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "STDIO_TIMEOUT"
+                    },
+                    "error": {
+                      "type": "tool.execution",
+                      "message": "MCP tool \"echo\" on server \"echo\" failed: Request timed out"
+                    }
+                  },
+                  "time": {
+                    "created": 1797469709181,
+                    "ran": 1797469709204,
+                    "completed": 1797469711226
+                  }
+                }
+              ],
+              "finish": "tool-calls",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b2bc3001xznlZBk5Ayfvok",
+              "time": {
+                "created": 1797469711318,
+                "firstToken": 1797469711345,
+                "streamed": 1797469711371,
+                "completed": 1797469711377
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_STDIO_TIMEOUT"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b2c220015ZDVxMwIrBOeK3",
+              "time": {
+                "created": 1797469711394
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ],
+          "settled_ns": 550227443883268,
+          "requests": [
+            {
+              "case": "STDIO_TIMEOUT",
+              "at_ns": 550225108176959,
+              "tools": [
+                "echo_echo"
+              ],
+              "tool_results": [],
+              "assistant_calls": []
+            },
+            {
+              "case": "STDIO_TIMEOUT",
+              "at_ns": 550227279776990,
+              "tools": [
+                "echo_echo"
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-stdio-timeout",
+                  "content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"MCP tool \\\"echo\\\" on server \\\"echo\\\" failed: Request timed out\"},\"content\":[]}"
+                }
+              ],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-stdio-timeout",
+                    "type": "function",
+                    "function": {
+                      "name": "echo_echo",
+                      "arguments": "{\"message\":\"STDIO_TIMEOUT\"}"
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          "events": [
+            {
+              "event": "start",
+              "monotonic_ns": 550222986203287,
+              "pid": 2,
+              "cwd": "/tmp/mcp-stdio-232-peghwx54/project",
+              "network": "net:[4026532989]",
+              "marker": "local-catalog",
+              "inherited": false
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550222986672265,
+              "method": "initialize",
+              "request_id": 0
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223007165337,
+              "method": "notifications/initialized",
+              "request_id": null
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223007504076,
+              "method": "tools/list",
+              "request_id": 1
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550223763331495,
+              "method": "tools/call",
+              "request_id": 2
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550223763652326,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_SUCCESS"
+              },
+              "request_id": 2
+            },
+            {
+              "event": "response",
+              "monotonic_ns": 550223763861528,
+              "frame": {
+                "jsonrpc": "2.0",
+                "id": 2,
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Echo: STDIO_SUCCESS"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550224319172606,
+              "method": "tools/call",
+              "request_id": 3
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550224319468382,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_ISERROR"
+              },
+              "request_id": 3
+            },
+            {
+              "event": "response",
+              "monotonic_ns": 550224319667436,
+              "frame": {
+                "jsonrpc": "2.0",
+                "id": 3,
+                "result": {
+                  "isError": true,
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "fixture isError failure"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550224816953406,
+              "method": "tools/call",
+              "request_id": 4
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550224817251848,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_PROTOCOL_ERROR"
+              },
+              "request_id": 4
+            },
+            {
+              "event": "response",
+              "monotonic_ns": 550224817469476,
+              "frame": {
+                "jsonrpc": "2.0",
+                "id": 4,
+                "error": {
+                  "code": -32000,
+                  "message": "fixture protocol failure"
+                }
+              }
+            },
+            {
+              "event": "received",
+              "monotonic_ns": 550225176712240,
+              "method": "tools/call",
+              "request_id": 5
+            },
+            {
+              "event": "call",
+              "monotonic_ns": 550225177012812,
+              "name": "echo",
+              "arguments": {
+                "message": "STDIO_TIMEOUT"
+              },
+              "request_id": 5
+            }
+          ],
+          "history_after_delay": [
+            {
+              "id": "msg_2818b22fb001HjmyDR6C4j06s1",
+              "time": {
+                "created": 1797469709098
+              },
+              "text": "Check stdio fixture STDIO_TIMEOUT",
+              "type": "user"
+            },
+            {
+              "id": "msg_2818b2345001EOsGERuelj0K0t",
+              "time": {
+                "created": 1797469709145,
+                "firstToken": 1797469709175,
+                "streamed": 1797469709212,
+                "completed": 1797469711239
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-stdio-timeout",
+                  "name": "echo_echo",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "STDIO_TIMEOUT"
+                    },
+                    "error": {
+                      "type": "tool.execution",
+                      "message": "MCP tool \"echo\" on server \"echo\" failed: Request timed out"
+                    }
+                  },
+                  "time": {
+                    "created": 1797469709181,
+                    "ran": 1797469709204,
+                    "completed": 1797469711226
+                  }
+                }
+              ],
+              "finish": "tool-calls",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b2bc3001xznlZBk5Ayfvok",
+              "time": {
+                "created": 1797469711318,
+                "firstToken": 1797469711345,
+                "streamed": 1797469711371,
+                "completed": 1797469711377
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_STDIO_TIMEOUT"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2818b2c220015ZDVxMwIrBOeK3",
+              "time": {
+                "created": 1797469711394
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ]
+        }
+      ],
+      "observer_pid": 1,
+      "service_pid": 6,
+      "before_disconnect": [
+        {
+          "pid": 23,
+          "name": "bwrap",
+          "command": [
+            "bwrap",
+            "--die-with-parent",
+            "--new-session",
+            "--unshare-all",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--ro-bind-try",
+            "/usr",
+            "/usr",
+            "--ro-bind-try",
+            "/bin",
+            "/bin",
+            "--ro-bind-try",
+            "/sbin",
+            "/sbin",
+            "--ro-bind-try",
+            "/lib",
+            "/lib",
+            "--ro-bind-try",
+            "/lib64",
+            "/lib64",
+            "--dir",
+            "/etc",
+            "--ro-bind-try",
+            "/etc/ld.so.cache",
+            "/etc/ld.so.cache",
+            "--ro-bind-try",
+            "/etc/nsswitch.conf",
+            "/etc/nsswitch.conf",
+            "--ro-bind-try",
+            "/etc/hosts",
+            "/etc/hosts",
+            "--ro-bind-try",
+            "/etc/ssl",
+            "/etc/ssl",
+            "--ro-bind",
+            "/usr/bin/python3.13",
+            "/usr/bin/python3.13",
+            "--bind",
+            "/tmp/mcp-stdio-232-peghwx54/project",
+            "/tmp/mcp-stdio-232-peghwx54/project",
+            "--chdir",
+            "/tmp/mcp-stdio-232-peghwx54/project",
+            "--",
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-peghwx54/project/call-server.py"
+          ],
+          "net": "net:[4026532566]"
+        },
+        {
+          "pid": 24,
+          "name": "bwrap",
+          "command": [
+            "bwrap",
+            "--die-with-parent",
+            "--new-session",
+            "--unshare-all",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--ro-bind-try",
+            "/usr",
+            "/usr",
+            "--ro-bind-try",
+            "/bin",
+            "/bin",
+            "--ro-bind-try",
+            "/sbin",
+            "/sbin",
+            "--ro-bind-try",
+            "/lib",
+            "/lib",
+            "--ro-bind-try",
+            "/lib64",
+            "/lib64",
+            "--dir",
+            "/etc",
+            "--ro-bind-try",
+            "/etc/ld.so.cache",
+            "/etc/ld.so.cache",
+            "--ro-bind-try",
+            "/etc/nsswitch.conf",
+            "/etc/nsswitch.conf",
+            "--ro-bind-try",
+            "/etc/hosts",
+            "/etc/hosts",
+            "--ro-bind-try",
+            "/etc/ssl",
+            "/etc/ssl",
+            "--ro-bind",
+            "/usr/bin/python3.13",
+            "/usr/bin/python3.13",
+            "--bind",
+            "/tmp/mcp-stdio-232-peghwx54/project",
+            "/tmp/mcp-stdio-232-peghwx54/project",
+            "--chdir",
+            "/tmp/mcp-stdio-232-peghwx54/project",
+            "--",
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-peghwx54/project/call-server.py"
+          ],
+          "net": "net:[4026532989]"
+        },
+        {
+          "pid": 25,
+          "name": "python3.13",
+          "command": [
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-peghwx54/project/call-server.py"
+          ],
+          "net": "net:[4026532989]"
+        }
+      ],
+      "before": [
+        {
+          "pid": 23,
+          "state": "S",
+          "ppid": 6,
+          "starttime": 55022288,
+          "name": "bwrap"
+        },
+        {
+          "pid": 24,
+          "state": "S",
+          "ppid": 23,
+          "starttime": 55022289,
+          "name": "bwrap"
+        },
+        {
+          "pid": 25,
+          "state": "S",
+          "ppid": 24,
+          "starttime": 55022290,
+          "name": "python3.13"
+        }
+      ],
+      "events_before": [
+        {
+          "event": "start",
+          "monotonic_ns": 550222986203287,
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-peghwx54/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550222986672265,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550223007165337,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550223007504076,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550223763331495,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550223763652326,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_SUCCESS"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550223763861528,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Echo: STDIO_SUCCESS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550224319172606,
+          "method": "tools/call",
+          "request_id": 3
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550224319468382,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_ISERROR"
+          },
+          "request_id": 3
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550224319667436,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result": {
+              "isError": true,
+              "content": [
+                {
+                  "type": "text",
+                  "text": "fixture isError failure"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550224816953406,
+          "method": "tools/call",
+          "request_id": 4
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550224817251848,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_PROTOCOL_ERROR"
+          },
+          "request_id": 4
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550224817469476,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "error": {
+              "code": -32000,
+              "message": "fixture protocol failure"
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550225176712240,
+          "method": "tools/call",
+          "request_id": 5
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550225177012812,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_TIMEOUT"
+          },
+          "request_id": 5
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550228377351854,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "LATE_STDIO_SUCCESS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550228377719833,
+          "method": "notifications/cancelled",
+          "request_id": null
+        }
+      ],
+      "disconnect_start_ns": 550228418629569,
+      "disconnect_status": 204,
+      "disconnect_return_ns": 550228453794232,
+      "after_204": [
+        {
+          "pid": 23,
+          "state": "gone",
+          "starttime": 55022288
+        },
+        {
+          "pid": 24,
+          "state": "Z",
+          "ppid": 1,
+          "starttime": 55022289,
+          "name": "bwrap"
+        },
+        {
+          "pid": 25,
+          "state": "gone",
+          "starttime": 55022290
+        }
+      ],
+      "before_observer_reap": [
+        {
+          "pid": 23,
+          "state": "gone",
+          "starttime": 55022288
+        },
+        {
+          "pid": 24,
+          "state": "Z",
+          "ppid": 1,
+          "starttime": 55022289,
+          "name": "bwrap"
+        },
+        {
+          "pid": 25,
+          "state": "gone",
+          "starttime": 55022290
+        }
+      ],
+      "adopted_collected": [
+        {
+          "pid": 24,
+          "status": 0
+        }
+      ],
+      "after_observer_reap": [
+        {
+          "pid": 23,
+          "state": "gone",
+          "starttime": 55022288
+        },
+        {
+          "pid": 24,
+          "state": "gone",
+          "starttime": 55022289
+        },
+        {
+          "pid": 25,
+          "state": "gone",
+          "starttime": 55022290
+        }
+      ],
+      "catalog_after": [
+        {
+          "name": "echo",
+          "status": {
+            "status": "disabled"
+          }
+        }
+      ],
+      "events_after": [
+        {
+          "event": "start",
+          "monotonic_ns": 550222986203287,
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-peghwx54/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550222986672265,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550223007165337,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550223007504076,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550223763331495,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550223763652326,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_SUCCESS"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550223763861528,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Echo: STDIO_SUCCESS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550224319172606,
+          "method": "tools/call",
+          "request_id": 3
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550224319468382,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_ISERROR"
+          },
+          "request_id": 3
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550224319667436,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result": {
+              "isError": true,
+              "content": [
+                {
+                  "type": "text",
+                  "text": "fixture isError failure"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550224816953406,
+          "method": "tools/call",
+          "request_id": 4
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550224817251848,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_PROTOCOL_ERROR"
+          },
+          "request_id": 4
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550224817469476,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "error": {
+              "code": -32000,
+              "message": "fixture protocol failure"
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550225176712240,
+          "method": "tools/call",
+          "request_id": 5
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550225177012812,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_TIMEOUT"
+          },
+          "request_id": 5
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550228377351854,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "LATE_STDIO_SUCCESS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550228377719833,
+          "method": "notifications/cancelled",
+          "request_id": null
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 550228424051923
+        }
+      ],
+      "after_disconnect": [],
+      "pids_gone_before_service_shutdown": true,
+      "checked_ns": 550228461473238,
+      "service_alive_at_check": true,
+      "service_stop_start_ns": 550228461503738,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "events_final": [
+        {
+          "event": "start",
+          "monotonic_ns": 550222986203287,
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-peghwx54/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550222986672265,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550223007165337,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550223007504076,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550223763331495,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550223763652326,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_SUCCESS"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550223763861528,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Echo: STDIO_SUCCESS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550224319172606,
+          "method": "tools/call",
+          "request_id": 3
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550224319468382,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_ISERROR"
+          },
+          "request_id": 3
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550224319667436,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result": {
+              "isError": true,
+              "content": [
+                {
+                  "type": "text",
+                  "text": "fixture isError failure"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550224816953406,
+          "method": "tools/call",
+          "request_id": 4
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550224817251848,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_PROTOCOL_ERROR"
+          },
+          "request_id": 4
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550224817469476,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "error": {
+              "code": -32000,
+              "message": "fixture protocol failure"
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550225176712240,
+          "method": "tools/call",
+          "request_id": 5
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 550225177012812,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_TIMEOUT"
+          },
+          "request_id": 5
+        },
+        {
+          "event": "response",
+          "monotonic_ns": 550228377351854,
+          "frame": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "LATE_STDIO_SUCCESS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 550228377719833,
+          "method": "notifications/cancelled",
+          "request_id": null
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 550228424051923
+        }
+      ],
+      "after_service_stop": [],
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    }
+  ]
+}

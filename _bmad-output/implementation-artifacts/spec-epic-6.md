@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mcp-stdio-list-implementation-v1.1.md]
+context: [specs/rust-m5-mcp-stdio-call-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -243,6 +243,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-mcp-stdio-list-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-mcp-stdio-list-tester-v1.1.md) для SL01–SL05 использовать [парное наблюдение 2.3.2](../../specs/evidence/rust-m5/6-016.stdio.connect-list/reference.json) и [снимки процессов](../../specs/evidence/rust-m5/6-016.stdio.connect-list/reference-process.json) после [регистрации пробелов](../../specs/evidence/rust-m5/6-016.stdio.connect-list/reference-scope.md). Для Native запускать local только по внешнему OPENCODE_CONFIG и явной политике вне проекта. В профиле два доступных шага, модель завершает первый без вызова инструмента.
 
+### 6-016.stdio.call. Вызов локального инструмента MCP
+
+По [заданию исполнителю](../../specs/rust-m5-mcp-stdio-call-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mcp-stdio-call-tester-v1.0.md) для SC01–SC05 использовать [четыре сессии 2.3.2](../../specs/evidence/rust-m5/6-016.stdio.call/reference.json) после [регистрации пробела](../../specs/evidence/rust-m5/6-016.stdio.call/reference-scope.md). Проверить успех, точное сообщение каждой ошибки и неизменность истории после запоздалого ответа.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -414,6 +418,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 Ревью SL01–SL05 подтвердило выбор команды из внешней конфигурации при явном разрешении, изоляцию и пределы cwd, получение схемы через stdio, EOF и завершение процессов. Проверены семь профилей и отдельная трассировка. Регрессии клиента, плагинов и TUI завершились успешно. Прежние пробелы в наблюдении Original ограничены символической ссылкой Python и различением состояний PID.
 
+### 6-016.stdio.call. Передача аргументов и ошибок stdio
+
+Ревью SC01–SC05 подтвердило четыре исхода, точный JSON, аргументы, привязку к запуску и сравнение времени продолжения модели с регистрацией позднего ответа. На первой попытке входы теста превышали лимит M2A в 64 символа. Исправлены только идентификаторы теста и разделение методов. Пользовательская отмена в результат не входит.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -492,6 +500,8 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 Для 6-016.streamable-http.cancel-disconnect выполнить CD02 и CD05 в отдельных сетях с loopback. Повторить предыдущие операции HTTP, регрессии закрытия Agent, неизменённых клиента, плагинов и TUI на одном кандидате.
 
 Для 6-016.stdio.connect-list выполнить SL05 с закреплённым образцом и /usr/bin/python3.13. Отдельно проверить реальные процессы и их завершение. Повторить предыдущие операции Streamable HTTP, закрытие Agent и проверки неизменённых клиента, плагинов и TUI.
+
+Для 6-016.stdio.call выполнить SC05 с закреплённым call-server.py и /usr/bin/python3.13, повторить SL05, HTTP MCP, отмену M4 и закрытие Agent. Проверить неизменённых клиента, плагины и TUI на одном кандидате.
 
 ## Контрольные точки
 
@@ -667,3 +677,7 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 ### 6-016.stdio.connect-list. Локальное подключение и каталог инструментов MCP
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-016.stdio.connect-list/attempt-03.json). Осталось 11 из 14. Продуктовый коммит `a4769fd0004a44eea605344328e3df58b3a98ff6`. [Сопоставление](../../specs/evidence/rust-m5/6-016.stdio.connect-list/comparison.md) описывает дополнительный сбор уже завершившегося внутреннего bwrap наблюдателем Original. Rust выполнил ровно один запуск на семь профилей. Модель получила схему echo_echo и инструкции. При шести отказах дочерняя команда не запускалась. В трассировке Rust собрал собственный bwrap, внутренний bwrap собрал Python, все завершились с кодом 0. Пройдены 29 публичных проверок и повтор семи с трассировкой, 57 тестов Rust с 10 ignored, типы bridge и 35 задач bun run check. Старая проверка M2A выдала ResourceWarning о файле при закрытии до ready. Остаточных процессов нет. Вызов и отмена stdio подлежат отдельной проверке. Принято 4 из 9 операций M5.15.
+
+### 6-016.stdio.call. Передача аргументов и ошибок stdio
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-016.stdio.call/attempt-02.json). Осталось 12 из 14. Продуктовый коммит `7a27bb2e21161d0f3096b53f841c77a9ecd45b5b`. В [сопоставлении](../../specs/evidence/rust-m5/6-016.stdio.call/comparison.md) отражены четыре вызова и восемь обращений к модели. Проверены успешный ответ, isError, JSON-RPC error, превышение 2000 мс и сохранность истории после запоздалого результата. В Original четыре Session использовали один процесс, в Native открыты четыре подключения по числу исполнений. Состояние долгоживущего процесса между сессиями не квалифицировано. Пройдены 30 публичных проверок и отдельный повтор четырёх исходов с трассировкой, 57 тестов Rust с 10 ignored, типы bridge и 35 задач bun run check. Старая проверка M2A выдала ResourceWarning о файле при закрытии до ready. Остаточных процессов нет. Принято 5 из 9 операций M5.15.
