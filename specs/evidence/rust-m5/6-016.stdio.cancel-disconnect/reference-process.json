@@ -1,0 +1,86 @@
+[
+  {
+    "mode": "cooperative",
+    "events": [
+      {
+        "pid": 8,
+        "trace_sha256": "f6e1e26a9dc13ee377a4cc516555132b35812f3cd16bab7f5ba97930b30a7202",
+        "lines": [
+          "1797471761.682227 wait4(31, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], WNOHANG, NULL) = 31"
+        ]
+      },
+      {
+        "pid": 12,
+        "trace_sha256": "88e0b07d8038e9ff46445b7b04282665f6a9626b9e1ee09d45e8ebb74c10f09c",
+        "lines": [
+          "1797471761.659791 wait4(30, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], WNOHANG, {ru_utime={tv_sec=0, tv_usec=0}, ru_stime={tv_sec=0, tv_usec=5475}, ...}) = 30",
+          "1797471761.671327 kill(-30, SIGTERM)    = -1 ESRCH (No such process)"
+        ]
+      },
+      {
+        "pid": 30,
+        "trace_sha256": "d2cb2ac302cae2581f7fa9b367675afae08d23564a517dfe233f1f32ff956432",
+        "lines": [
+          "1797471761.659691 +++ exited with 0 +++"
+        ]
+      },
+      {
+        "pid": 31,
+        "trace_sha256": "f1ac8586557a417857af99ce5a24729ee5a20788ef0937d7ead286ce849f48ba",
+        "lines": [
+          "1797471759.657981 wait4(-1, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 2",
+          "1797471761.660990 +++ exited with 0 +++"
+        ]
+      },
+      {
+        "pid": 32,
+        "trace_sha256": "aab647f892a5d3a3c8fc599f0ce8d31d3e08adec3e2b22c00749bc2e7ab23f88",
+        "lines": [
+          "1797471761.658902 +++ exited with 0 +++"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hold",
+    "events": [
+      {
+        "pid": 8,
+        "trace_sha256": "f6e1e26a9dc13ee377a4cc516555132b35812f3cd16bab7f5ba97930b30a7202",
+        "lines": [
+          "1797471773.217206 wait4(59, [{WIFSIGNALED(s) && WTERMSIG(s) == SIGKILL}], WNOHANG, NULL) = 59"
+        ]
+      },
+      {
+        "pid": 40,
+        "trace_sha256": "748ff5d53121ad40c678f3f56b56c0c9116f890b4c16b7d943e99695910113e4",
+        "lines": [
+          "1797471772.764696 kill(-58, SIGTERM)    = 0",
+          "1797471772.765492 wait4(58, [{WIFSIGNALED(s) && WTERMSIG(s) == SIGTERM}], WNOHANG, {ru_utime={tv_sec=0, tv_usec=0}, ru_stime={tv_sec=0, tv_usec=5704}, ...}) = 58"
+        ]
+      },
+      {
+        "pid": 58,
+        "trace_sha256": "6a49630dc9ba27496b62962e5695572c90422cb5d6c9bb8734b1a708f787bdd4",
+        "lines": [
+          "1797471772.764856 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=40, si_uid=0} ---",
+          "1797471772.765422 +++ killed by SIGTERM +++"
+        ]
+      },
+      {
+        "pid": 59,
+        "trace_sha256": "fa963ebb3fbdf8fa0acf26e44259633625208feb102364ec9c4168ec8e6f29a8",
+        "lines": [
+          "1797471772.767923 +++ killed by SIGKILL +++"
+        ]
+      },
+      {
+        "pid": 60,
+        "trace_sha256": "e7a71871e530e30d15e0d17cec91e62e4bd3e67c1902b2c390dfedd9e5d5e9de",
+        "lines": [
+          "1797471772.767868 +++ killed by SIGKILL +++"
+        ]
+      }
+    ]
+  }
+]

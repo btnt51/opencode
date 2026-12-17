@@ -1,0 +1,1469 @@
+{
+  "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "platform": "linux-arm64-gnu",
+  "network": "loopback",
+  "net": "net:[4026532566]",
+  "fixture_sha256": "44e955dced4ddb04f1d3b833ed87338b56091e9f2c92f20c2a50e3aebdd6a9ad",
+  "observer_sha256": "985d4bc7b9a7b8e021a74160c6dedd2f5d00263bcd7a8f730e1f3ca174fe3560",
+  "profiles": [
+    {
+      "mode": "cooperative",
+      "trusted_allow": [
+        "echo"
+      ],
+      "project_self_grant": false,
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-stdio-232-1tdbs7c8/project",
+      "version": "2.3.2",
+      "catalog": {
+        "name": "echo",
+        "status": {
+          "status": "connected"
+        },
+        "title": "Local catalog fixture"
+      },
+      "session_id": "ses_d7e559088ffeIp1XjRLZjacgx9",
+      "prompt_status": 200,
+      "events_pending": [
+        {
+          "event": "start",
+          "monotonic_ns": 552275699722460,
+          "mode": "cooperative",
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-1tdbs7c8/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275700321379,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275727508094,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275728171828,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552277049649988,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 552277050483886,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_INTERRUPT"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "pending",
+          "monotonic_ns": 552277053940665,
+          "request_id": 2
+        }
+      ],
+      "interrupt_start_ns": 552277079570026,
+      "interruption": {
+        "status": 200,
+        "reply": {
+          "interrupted": true
+        },
+        "return_ns": 552277167844767
+      },
+      "user_seen": true,
+      "worker_stopped": true,
+      "terminal": [
+        {
+          "id": "evt_281aa7323001Mf0fsYTAAYKltE",
+          "created": 1797471761187,
+          "type": "session.execution.interrupted",
+          "data": {
+            "sessionID": "ses_d7e559088ffeIp1XjRLZjacgx9",
+            "reason": "user"
+          },
+          "durable": {
+            "aggregateID": "ses_d7e559088ffeIp1XjRLZjacgx9",
+            "seq": 13,
+            "version": 1
+          }
+        }
+      ],
+      "first_history": [
+        {
+          "id": "msg_281aa7053001BWQ56HYicwZfcW",
+          "time": {
+            "created": 1797471760628
+          },
+          "text": "Check stdio fixture STDIO_INTERRUPT",
+          "type": "user"
+        },
+        {
+          "id": "msg_281aa715d001P1AuZxk56cUXEQ",
+          "time": {
+            "created": 1797471760800,
+            "firstToken": 1797471760930,
+            "streamed": 1797471761061,
+            "completed": 1797471761155
+          },
+          "type": "assistant",
+          "agent": "native",
+          "model": {
+            "id": "policy-model",
+            "providerID": "native",
+            "variant": "default"
+          },
+          "content": [
+            {
+              "type": "tool",
+              "id": "call-stdio_interrupt",
+              "name": "echo_echo",
+              "executed": false,
+              "state": {
+                "status": "error",
+                "input": {
+                  "message": "STDIO_INTERRUPT"
+                },
+                "error": {
+                  "type": "aborted",
+                  "message": "Tool execution interrupted"
+                }
+              },
+              "time": {
+                "created": 1797471760953,
+                "ran": 1797471761018,
+                "completed": 1797471761138
+              }
+            }
+          ],
+          "finish": "error",
+          "rawFinish": "tool_calls",
+          "cost": 0,
+          "tokens": {
+            "input": 8,
+            "output": 4,
+            "reasoning": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          "error": {
+            "type": "aborted",
+            "message": "Step interrupted"
+          }
+        },
+        {
+          "id": "msg_281aa7323001Mf0fsYTAAYKltE",
+          "time": {
+            "created": 1797471761187
+          },
+          "type": "idle",
+          "outcome": "interrupted"
+        }
+      ],
+      "events_after_interrupt": [
+        {
+          "event": "start",
+          "monotonic_ns": 552275699722460,
+          "mode": "cooperative",
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-1tdbs7c8/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275700321379,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275727508094,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275728171828,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552277049649988,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 552277050483886,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_INTERRUPT"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "pending",
+          "monotonic_ns": 552277053940665,
+          "request_id": 2
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552277176228994,
+          "method": "notifications/cancelled",
+          "request_id": null
+        },
+        {
+          "event": "cancel",
+          "monotonic_ns": 552277176819284,
+          "request_id": 2,
+          "matches": true,
+          "version": "2.0",
+          "has_id": false
+        },
+        {
+          "event": "stopped",
+          "monotonic_ns": 552277184570666,
+          "request_id": 2
+        }
+      ],
+      "continuation_status": 200,
+      "history_after_next": [
+        {
+          "id": "msg_281aa7053001BWQ56HYicwZfcW",
+          "time": {
+            "created": 1797471760628
+          },
+          "text": "Check stdio fixture STDIO_INTERRUPT",
+          "type": "user"
+        },
+        {
+          "id": "msg_281aa715d001P1AuZxk56cUXEQ",
+          "time": {
+            "created": 1797471760800,
+            "firstToken": 1797471760930,
+            "streamed": 1797471761061,
+            "completed": 1797471761155
+          },
+          "type": "assistant",
+          "agent": "native",
+          "model": {
+            "id": "policy-model",
+            "providerID": "native",
+            "variant": "default"
+          },
+          "content": [
+            {
+              "type": "tool",
+              "id": "call-stdio_interrupt",
+              "name": "echo_echo",
+              "executed": false,
+              "state": {
+                "status": "error",
+                "input": {
+                  "message": "STDIO_INTERRUPT"
+                },
+                "error": {
+                  "type": "aborted",
+                  "message": "Tool execution interrupted"
+                }
+              },
+              "time": {
+                "created": 1797471760953,
+                "ran": 1797471761018,
+                "completed": 1797471761138
+              }
+            }
+          ],
+          "finish": "error",
+          "rawFinish": "tool_calls",
+          "cost": 0,
+          "tokens": {
+            "input": 8,
+            "output": 4,
+            "reasoning": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          "error": {
+            "type": "aborted",
+            "message": "Step interrupted"
+          }
+        },
+        {
+          "id": "msg_281aa7323001Mf0fsYTAAYKltE",
+          "time": {
+            "created": 1797471761187
+          },
+          "type": "idle",
+          "outcome": "interrupted"
+        },
+        {
+          "id": "msg_281aa73ac001NWD6Ne1DkC6rgH",
+          "time": {
+            "created": 1797471761402
+          },
+          "text": "Continue after held work.",
+          "type": "user"
+        },
+        {
+          "id": "msg_281aa7428001rfwIaoPrZH0936",
+          "time": {
+            "created": 1797471761471,
+            "firstToken": 1797471761520,
+            "streamed": 1797471761564,
+            "completed": 1797471761572
+          },
+          "type": "assistant",
+          "agent": "native",
+          "model": {
+            "id": "policy-model",
+            "providerID": "native",
+            "variant": "default"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "STDIO_NEXT_DONE"
+            }
+          ],
+          "finish": "stop",
+          "rawFinish": "stop",
+          "cost": 0,
+          "tokens": {
+            "input": 8,
+            "output": 4,
+            "reasoning": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        },
+        {
+          "id": "msg_281aa74b7001dqojGLGByUL11Z",
+          "time": {
+            "created": 1797471761591
+          },
+          "type": "idle",
+          "outcome": "succeeded"
+        }
+      ],
+      "next_completed": true,
+      "sse_cleanup": {
+        "reader_joined": true,
+        "event_error": null
+      },
+      "model_requests": [
+        {
+          "case": "STDIO_INTERRUPT",
+          "at_ns": 552276815373666,
+          "tools": [
+            "echo_echo"
+          ],
+          "tool_results": [],
+          "assistant_calls": []
+        },
+        {
+          "case": "STDIO_INTERRUPT",
+          "at_ns": 552277455797026,
+          "tools": [
+            "echo_echo"
+          ],
+          "tool_results": [
+            {
+              "role": "tool",
+              "tool_call_id": "call-stdio_interrupt",
+              "content": "{\"error\":{\"type\":\"aborted\",\"message\":\"Tool execution interrupted\"},\"content\":[]}"
+            }
+          ],
+          "assistant_calls": [
+            [
+              {
+                "id": "call-stdio_interrupt",
+                "type": "function",
+                "function": {
+                  "name": "echo_echo",
+                  "arguments": "{\"message\":\"STDIO_INTERRUPT\"}"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "observer_pid": 8,
+      "service_pid": 12,
+      "before_disconnect": [
+        {
+          "pid": 30,
+          "name": "bwrap",
+          "command": [
+            "bwrap",
+            "--die-with-parent",
+            "--new-session",
+            "--unshare-all",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--ro-bind-try",
+            "/usr",
+            "/usr",
+            "--ro-bind-try",
+            "/bin",
+            "/bin",
+            "--ro-bind-try",
+            "/sbin",
+            "/sbin",
+            "--ro-bind-try",
+            "/lib",
+            "/lib",
+            "--ro-bind-try",
+            "/lib64",
+            "/lib64",
+            "--dir",
+            "/etc",
+            "--ro-bind-try",
+            "/etc/ld.so.cache",
+            "/etc/ld.so.cache",
+            "--ro-bind-try",
+            "/etc/nsswitch.conf",
+            "/etc/nsswitch.conf",
+            "--ro-bind-try",
+            "/etc/hosts",
+            "/etc/hosts",
+            "--ro-bind-try",
+            "/etc/ssl",
+            "/etc/ssl",
+            "--ro-bind",
+            "/usr/bin/python3.13",
+            "/usr/bin/python3.13",
+            "--bind",
+            "/tmp/mcp-stdio-232-1tdbs7c8/project",
+            "/tmp/mcp-stdio-232-1tdbs7c8/project",
+            "--chdir",
+            "/tmp/mcp-stdio-232-1tdbs7c8/project",
+            "--",
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-1tdbs7c8/project/cancel-server.py"
+          ],
+          "net": "net:[4026532566]"
+        },
+        {
+          "pid": 31,
+          "name": "bwrap",
+          "command": [
+            "bwrap",
+            "--die-with-parent",
+            "--new-session",
+            "--unshare-all",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--ro-bind-try",
+            "/usr",
+            "/usr",
+            "--ro-bind-try",
+            "/bin",
+            "/bin",
+            "--ro-bind-try",
+            "/sbin",
+            "/sbin",
+            "--ro-bind-try",
+            "/lib",
+            "/lib",
+            "--ro-bind-try",
+            "/lib64",
+            "/lib64",
+            "--dir",
+            "/etc",
+            "--ro-bind-try",
+            "/etc/ld.so.cache",
+            "/etc/ld.so.cache",
+            "--ro-bind-try",
+            "/etc/nsswitch.conf",
+            "/etc/nsswitch.conf",
+            "--ro-bind-try",
+            "/etc/hosts",
+            "/etc/hosts",
+            "--ro-bind-try",
+            "/etc/ssl",
+            "/etc/ssl",
+            "--ro-bind",
+            "/usr/bin/python3.13",
+            "/usr/bin/python3.13",
+            "--bind",
+            "/tmp/mcp-stdio-232-1tdbs7c8/project",
+            "/tmp/mcp-stdio-232-1tdbs7c8/project",
+            "--chdir",
+            "/tmp/mcp-stdio-232-1tdbs7c8/project",
+            "--",
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-1tdbs7c8/project/cancel-server.py"
+          ],
+          "net": "net:[4026532989]"
+        },
+        {
+          "pid": 32,
+          "name": "python3.13",
+          "command": [
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-1tdbs7c8/project/cancel-server.py"
+          ],
+          "net": "net:[4026532989]"
+        }
+      ],
+      "before": [
+        {
+          "pid": 30,
+          "state": "S",
+          "ppid": 12,
+          "starttime": 55227556,
+          "name": "bwrap"
+        },
+        {
+          "pid": 31,
+          "state": "S",
+          "ppid": 30,
+          "starttime": 55227556,
+          "name": "bwrap"
+        },
+        {
+          "pid": 32,
+          "state": "S",
+          "ppid": 31,
+          "starttime": 55227561,
+          "name": "python3.13"
+        }
+      ],
+      "events_before": [
+        {
+          "event": "start",
+          "monotonic_ns": 552275699722460,
+          "mode": "cooperative",
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-1tdbs7c8/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275700321379,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275727508094,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275728171828,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552277049649988,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 552277050483886,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_INTERRUPT"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "pending",
+          "monotonic_ns": 552277053940665,
+          "request_id": 2
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552277176228994,
+          "method": "notifications/cancelled",
+          "request_id": null
+        },
+        {
+          "event": "cancel",
+          "monotonic_ns": 552277176819284,
+          "request_id": 2,
+          "matches": true,
+          "version": "2.0",
+          "has_id": false
+        },
+        {
+          "event": "stopped",
+          "monotonic_ns": 552277184570666,
+          "request_id": 2
+        }
+      ],
+      "disconnect_start_ns": 552277577225957,
+      "disconnect_status": 204,
+      "disconnect_return_ns": 552277632078159,
+      "after_204": [
+        {
+          "pid": 30,
+          "state": "gone",
+          "starttime": 55227556
+        },
+        {
+          "pid": 31,
+          "state": "Z",
+          "ppid": 8,
+          "starttime": 55227556,
+          "name": "bwrap"
+        },
+        {
+          "pid": 32,
+          "state": "gone",
+          "starttime": 55227561
+        }
+      ],
+      "before_observer_reap": [
+        {
+          "pid": 30,
+          "state": "gone",
+          "starttime": 55227556
+        },
+        {
+          "pid": 31,
+          "state": "Z",
+          "ppid": 8,
+          "starttime": 55227556,
+          "name": "bwrap"
+        },
+        {
+          "pid": 32,
+          "state": "gone",
+          "starttime": 55227561
+        }
+      ],
+      "changes": [
+        {
+          "at_ns": 552277581526652,
+          "state": [
+            {
+              "pid": 30,
+              "state": "S",
+              "ppid": 12,
+              "starttime": 55227556,
+              "name": "bwrap"
+            },
+            {
+              "pid": 31,
+              "state": "S",
+              "ppid": 30,
+              "starttime": 55227556,
+              "name": "bwrap"
+            },
+            {
+              "pid": 32,
+              "state": "S",
+              "ppid": 31,
+              "starttime": 55227561,
+              "name": "python3.13"
+            }
+          ]
+        },
+        {
+          "at_ns": 552277625139658,
+          "state": [
+            {
+              "pid": 30,
+              "state": "gone",
+              "starttime": 55227556
+            },
+            {
+              "pid": 31,
+              "state": "Z",
+              "ppid": 8,
+              "starttime": 55227556,
+              "name": "bwrap"
+            },
+            {
+              "pid": 32,
+              "state": "gone",
+              "starttime": 55227561
+            }
+          ]
+        }
+      ],
+      "adopted_collected": [
+        {
+          "pid": 31,
+          "status": 0
+        }
+      ],
+      "after_observer_reap": [
+        {
+          "pid": 30,
+          "state": "gone",
+          "starttime": 55227556
+        },
+        {
+          "pid": 31,
+          "state": "gone",
+          "starttime": 55227556
+        },
+        {
+          "pid": 32,
+          "state": "gone",
+          "starttime": 55227561
+        }
+      ],
+      "catalog_after": [
+        {
+          "name": "echo",
+          "status": {
+            "status": "disabled"
+          }
+        }
+      ],
+      "events_after": [
+        {
+          "event": "start",
+          "monotonic_ns": 552275699722460,
+          "mode": "cooperative",
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-1tdbs7c8/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275700321379,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275727508094,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275728171828,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552277049649988,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 552277050483886,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_INTERRUPT"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "pending",
+          "monotonic_ns": 552277053940665,
+          "request_id": 2
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552277176228994,
+          "method": "notifications/cancelled",
+          "request_id": null
+        },
+        {
+          "event": "cancel",
+          "monotonic_ns": 552277176819284,
+          "request_id": 2,
+          "matches": true,
+          "version": "2.0",
+          "has_id": false
+        },
+        {
+          "event": "stopped",
+          "monotonic_ns": 552277184570666,
+          "request_id": 2
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 552277585278039
+        },
+        {
+          "event": "exit",
+          "monotonic_ns": 552277585626091
+        }
+      ],
+      "after_disconnect": [],
+      "pids_gone_before_service_shutdown": true,
+      "checked_ns": 552277643475318,
+      "service_alive_at_check": true,
+      "service_stop_start_ns": 552277647264389,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "events_final": [
+        {
+          "event": "start",
+          "monotonic_ns": 552275699722460,
+          "mode": "cooperative",
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-1tdbs7c8/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275700321379,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275727508094,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552275728171828,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552277049649988,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 552277050483886,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_INTERRUPT"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "pending",
+          "monotonic_ns": 552277053940665,
+          "request_id": 2
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552277176228994,
+          "method": "notifications/cancelled",
+          "request_id": null
+        },
+        {
+          "event": "cancel",
+          "monotonic_ns": 552277176819284,
+          "request_id": 2,
+          "matches": true,
+          "version": "2.0",
+          "has_id": false
+        },
+        {
+          "event": "stopped",
+          "monotonic_ns": 552277184570666,
+          "request_id": 2
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 552277585278039
+        },
+        {
+          "event": "exit",
+          "monotonic_ns": 552277585626091
+        }
+      ],
+      "after_service_stop": [],
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    },
+    {
+      "mode": "hold",
+      "trusted_allow": [
+        "echo"
+      ],
+      "project_self_grant": false,
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-stdio-232-w8lmjvmt/project",
+      "version": "2.3.2",
+      "catalog": {
+        "name": "echo",
+        "status": {
+          "status": "connected"
+        },
+        "title": "Local catalog fixture"
+      },
+      "session_id": "ses_d7e556b6fffe3rBFt4VBKGH4Gp",
+      "prompt_status": 200,
+      "events_pending": [
+        {
+          "event": "start",
+          "monotonic_ns": 552285397423299,
+          "mode": "hold",
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-w8lmjvmt/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285397877183,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285443094895,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285443503169,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552286671778975,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 552286672163638,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_SHUTDOWN"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "pending",
+          "monotonic_ns": 552286675479603,
+          "request_id": 2
+        }
+      ],
+      "sse_cleanup": {
+        "reader_joined": true,
+        "event_error": null
+      },
+      "model_requests": [
+        {
+          "case": "STDIO_SHUTDOWN",
+          "at_ns": 552286284110417,
+          "tools": [
+            "echo_echo"
+          ],
+          "tool_results": [],
+          "assistant_calls": []
+        },
+        {
+          "case": "STDIO_SHUTDOWN",
+          "at_ns": 552289153812762,
+          "tools": [],
+          "tool_results": [
+            {
+              "role": "tool",
+              "tool_call_id": "call-stdio_shutdown",
+              "content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"MCP tool \\\"echo\\\" on server \\\"echo\\\" failed: Connection closed\"},\"content\":[]}"
+            }
+          ],
+          "assistant_calls": [
+            [
+              {
+                "id": "call-stdio_shutdown",
+                "type": "function",
+                "function": {
+                  "name": "echo_echo",
+                  "arguments": "{\"message\":\"STDIO_SHUTDOWN\"}"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "observer_pid": 8,
+      "service_pid": 40,
+      "before_disconnect": [
+        {
+          "pid": 58,
+          "name": "bwrap",
+          "command": [
+            "bwrap",
+            "--die-with-parent",
+            "--new-session",
+            "--unshare-all",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--ro-bind-try",
+            "/usr",
+            "/usr",
+            "--ro-bind-try",
+            "/bin",
+            "/bin",
+            "--ro-bind-try",
+            "/sbin",
+            "/sbin",
+            "--ro-bind-try",
+            "/lib",
+            "/lib",
+            "--ro-bind-try",
+            "/lib64",
+            "/lib64",
+            "--dir",
+            "/etc",
+            "--ro-bind-try",
+            "/etc/ld.so.cache",
+            "/etc/ld.so.cache",
+            "--ro-bind-try",
+            "/etc/nsswitch.conf",
+            "/etc/nsswitch.conf",
+            "--ro-bind-try",
+            "/etc/hosts",
+            "/etc/hosts",
+            "--ro-bind-try",
+            "/etc/ssl",
+            "/etc/ssl",
+            "--ro-bind",
+            "/usr/bin/python3.13",
+            "/usr/bin/python3.13",
+            "--bind",
+            "/tmp/mcp-stdio-232-w8lmjvmt/project",
+            "/tmp/mcp-stdio-232-w8lmjvmt/project",
+            "--chdir",
+            "/tmp/mcp-stdio-232-w8lmjvmt/project",
+            "--",
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-w8lmjvmt/project/cancel-server.py"
+          ],
+          "net": "net:[4026532566]"
+        },
+        {
+          "pid": 59,
+          "name": "bwrap",
+          "command": [
+            "bwrap",
+            "--die-with-parent",
+            "--new-session",
+            "--unshare-all",
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--ro-bind-try",
+            "/usr",
+            "/usr",
+            "--ro-bind-try",
+            "/bin",
+            "/bin",
+            "--ro-bind-try",
+            "/sbin",
+            "/sbin",
+            "--ro-bind-try",
+            "/lib",
+            "/lib",
+            "--ro-bind-try",
+            "/lib64",
+            "/lib64",
+            "--dir",
+            "/etc",
+            "--ro-bind-try",
+            "/etc/ld.so.cache",
+            "/etc/ld.so.cache",
+            "--ro-bind-try",
+            "/etc/nsswitch.conf",
+            "/etc/nsswitch.conf",
+            "--ro-bind-try",
+            "/etc/hosts",
+            "/etc/hosts",
+            "--ro-bind-try",
+            "/etc/ssl",
+            "/etc/ssl",
+            "--ro-bind",
+            "/usr/bin/python3.13",
+            "/usr/bin/python3.13",
+            "--bind",
+            "/tmp/mcp-stdio-232-w8lmjvmt/project",
+            "/tmp/mcp-stdio-232-w8lmjvmt/project",
+            "--chdir",
+            "/tmp/mcp-stdio-232-w8lmjvmt/project",
+            "--",
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-w8lmjvmt/project/cancel-server.py"
+          ],
+          "net": "net:[4026532989]"
+        },
+        {
+          "pid": 60,
+          "name": "python3.13",
+          "command": [
+            "/usr/bin/python3.13",
+            "/tmp/mcp-stdio-232-w8lmjvmt/project/cancel-server.py"
+          ],
+          "net": "net:[4026532989]"
+        }
+      ],
+      "before": [
+        {
+          "pid": 58,
+          "state": "S",
+          "ppid": 40,
+          "starttime": 55228521,
+          "name": "bwrap"
+        },
+        {
+          "pid": 59,
+          "state": "S",
+          "ppid": 58,
+          "starttime": 55228522,
+          "name": "bwrap"
+        },
+        {
+          "pid": 60,
+          "state": "S",
+          "ppid": 59,
+          "starttime": 55228529,
+          "name": "python3.13"
+        }
+      ],
+      "events_before": [
+        {
+          "event": "start",
+          "monotonic_ns": 552285397423299,
+          "mode": "hold",
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-w8lmjvmt/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285397877183,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285443094895,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285443503169,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552286671778975,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 552286672163638,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_SHUTDOWN"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "pending",
+          "monotonic_ns": 552286675479603,
+          "request_id": 2
+        }
+      ],
+      "disconnect_start_ns": 552286704362227,
+      "disconnect_status": 204,
+      "disconnect_return_ns": 552289158355955,
+      "after_204": [
+        {
+          "pid": 58,
+          "state": "gone",
+          "starttime": 55228521
+        },
+        {
+          "pid": 59,
+          "state": "Z",
+          "ppid": 8,
+          "starttime": 55228522,
+          "name": "bwrap"
+        },
+        {
+          "pid": 60,
+          "state": "gone",
+          "starttime": 55228529
+        }
+      ],
+      "before_observer_reap": [
+        {
+          "pid": 58,
+          "state": "gone",
+          "starttime": 55228521
+        },
+        {
+          "pid": 59,
+          "state": "Z",
+          "ppid": 8,
+          "starttime": 55228522,
+          "name": "bwrap"
+        },
+        {
+          "pid": 60,
+          "state": "gone",
+          "starttime": 55228529
+        }
+      ],
+      "changes": [
+        {
+          "at_ns": 552286709177732,
+          "state": [
+            {
+              "pid": 58,
+              "state": "S",
+              "ppid": 40,
+              "starttime": 55228521,
+              "name": "bwrap"
+            },
+            {
+              "pid": 59,
+              "state": "S",
+              "ppid": 58,
+              "starttime": 55228522,
+              "name": "bwrap"
+            },
+            {
+              "pid": 60,
+              "state": "S",
+              "ppid": 59,
+              "starttime": 55228529,
+              "name": "python3.13"
+            }
+          ]
+        },
+        {
+          "at_ns": 552288737845200,
+          "state": [
+            {
+              "pid": 58,
+              "state": "gone",
+              "starttime": 55228521
+            },
+            {
+              "pid": 59,
+              "state": "Z",
+              "ppid": 8,
+              "starttime": 55228522,
+              "name": "bwrap"
+            },
+            {
+              "pid": 60,
+              "state": "gone",
+              "starttime": 55228529
+            }
+          ]
+        }
+      ],
+      "adopted_collected": [
+        {
+          "pid": 59,
+          "status": 9
+        }
+      ],
+      "after_observer_reap": [
+        {
+          "pid": 58,
+          "state": "gone",
+          "starttime": 55228521
+        },
+        {
+          "pid": 59,
+          "state": "gone",
+          "starttime": 55228522
+        },
+        {
+          "pid": 60,
+          "state": "gone",
+          "starttime": 55228529
+        }
+      ],
+      "catalog_after": [
+        {
+          "name": "echo",
+          "status": {
+            "status": "disabled"
+          }
+        }
+      ],
+      "events_after": [
+        {
+          "event": "start",
+          "monotonic_ns": 552285397423299,
+          "mode": "hold",
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-w8lmjvmt/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285397877183,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285443094895,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285443503169,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552286671778975,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 552286672163638,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_SHUTDOWN"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "pending",
+          "monotonic_ns": 552286675479603,
+          "request_id": 2
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 552286715551443
+        }
+      ],
+      "after_disconnect": [],
+      "pids_gone_before_service_shutdown": true,
+      "checked_ns": 552289305648750,
+      "service_alive_at_check": true,
+      "service_stop_start_ns": 552289306233059,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "events_final": [
+        {
+          "event": "start",
+          "monotonic_ns": 552285397423299,
+          "mode": "hold",
+          "pid": 2,
+          "cwd": "/tmp/mcp-stdio-232-w8lmjvmt/project",
+          "network": "net:[4026532989]",
+          "marker": "local-catalog",
+          "inherited": false
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285397877183,
+          "method": "initialize",
+          "request_id": 0
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285443094895,
+          "method": "notifications/initialized",
+          "request_id": null
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552285443503169,
+          "method": "tools/list",
+          "request_id": 1
+        },
+        {
+          "event": "received",
+          "monotonic_ns": 552286671778975,
+          "method": "tools/call",
+          "request_id": 2
+        },
+        {
+          "event": "call",
+          "monotonic_ns": 552286672163638,
+          "name": "echo",
+          "arguments": {
+            "message": "STDIO_SHUTDOWN"
+          },
+          "request_id": 2
+        },
+        {
+          "event": "pending",
+          "monotonic_ns": 552286675479603,
+          "request_id": 2
+        },
+        {
+          "event": "eof",
+          "monotonic_ns": 552286715551443
+        }
+      ],
+      "after_service_stop": [],
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    }
+  ]
+}
