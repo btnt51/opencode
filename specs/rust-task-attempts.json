@@ -27877,7 +27877,56 @@
           ]
         }
       ]
+    },
+    "M5.15.r.streamable-http.cancel-disconnect": {
+      "budget_id": "M5.15.r.streamable-http.cancel-disconnect",
+      "aliases": [
+        "6-016.streamable-http.cancel-disconnect"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, журналы обоих рабочих деревьев, история Git всех веток, акты и отчёт прежнего запуска эпика 6.",
+        "prior_records": [
+          "Проверена приёмка перечня M5.15.r000. Операция /groups/7 остаётся в плане. Публикация перечня не квалифицирует исполнение."
+        ],
+        "result": "Прежних циклов этой операции не обнаружено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-17T00:10:35.074943+00:00",
+          "scope": "Отмена и отключение MCP Streamable HTTP. Проверить 6-016 /groups/7, основания для срока завершения операции и фактическую очистку процессов и сетевых соединений на Linux ARM64.",
+          "reason": "После сборки и 21 успешной публичной проверки git diff --cached --check сообщил лишнюю пустую строку в конце нового теста на строке 523. Новый сценарий CD03–CD05 ещё не запускался.",
+          "ended_at": "2026-12-17T00:35:14.779478+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-016.streamable-http.cancel-disconnect/attempt-01.json",
+              "sha256": "917ae713deb1b369accdbfe0c668a253b719a496d98f51099b7b9bdd6b1a2ff2"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-17T00:35:15.062430+00:00",
+          "scope": "Исправить завершение тестового файла, сверить индекс и проверить CD01–CD05 на собранном бинарнике. Сохранить пройденные проверки неизменённого продукта.",
+          "product_revision": "9e3386f9e2eb851807d5499bdaadfb56905a8426",
+          "outcome": "CD01–CD05. На Linux ARM64 Streamable HTTP закрывает активный вызов и ограничивает ожидание DELETE. Отмена M4 и закрытие Agent M2A прошли, socket EOF при удержанных ответах подтверждён. Ревью CLEAR.",
+          "ended_at": "2026-12-17T00:38:02.826543+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-016.streamable-http.cancel-disconnect/attempt-02.json",
+              "sha256": "271842c932b1a5fbdcf763099bbd70ac32777fa87f19552c43b3ff1ad6b4cab3"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-17T00:10:09.942760+00:00"
+  "updated_at": "2026-12-17T00:38:02.826543+00:00"
 }

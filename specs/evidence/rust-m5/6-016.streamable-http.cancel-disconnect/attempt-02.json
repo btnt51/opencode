@@ -1,0 +1,330 @@
+{
+  "platform": "linux-arm64",
+  "product_revision": "9e3386f9e2eb851807d5499bdaadfb56905a8426",
+  "product_branch": "epic-six",
+  "binary_sha256": "ffd2dfc0c32d39581f45920ae9cea4d5fb34774354f03696fe0a13d5a4b8b740",
+  "cli_tree": "cadc02ff896c8b8707287c790b24617fd41a372e",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "735f9eca3019e9cf54f88b2f838ddb609678fec3f29fd79074958433ffd0ecb0",
+      "clippy": "c8dfbeb53a81b86ff00941926abdca5addaa84fc7abfd35364ccf0dfc211eef8",
+      "build": "89477840dfe14ba0e9ee0ddadb856407966f5d3d301f8ef712ff20109be68b2b",
+      "cargo-tests": "5de417d9f6969489eaffcef1ed2f82dc1d0d49565cd1602d3b528da135dbbcc7"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "6d44f7c0021ff2d9fb47ef5905d1c0c50d4d47b5e442ebee54d93d65f8e7eef9"
+  },
+  "public": [
+    {
+      "suite": "mcp-held",
+      "passed": [
+        "test_close_cancels_pending_remote_mcp_http_call"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3fa1ef7df4324ca86107e92158365f74f0f78a8234a584d94fcdf60785378b15"
+    },
+    {
+      "suite": "mcp-cancel",
+      "passed": [
+        "test_cancel_pending_mcp_call_and_continue_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d0d51d98f1d2fcfc39c38d4e04dffd8024450ee27bb11ee192b03deb48e511f6"
+    },
+    {
+      "suite": "mcp-policy",
+      "passed": [
+        "test_mcp_policy_allow_deny_and_invalid_config"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c4888c6f24bc21c64933dab4fe1212eb7ad68002ece434fa36ab6015c14e4b32"
+    },
+    {
+      "suite": "mcp-call",
+      "passed": [
+        "test_positive_guidance_schema_call_result_and_history",
+        "test_tool_iserror_protocol_error_and_timeout_are_correlated_failures"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ecd9fc290faa0dddc3cd443deaf7217058c54b818f541199dad9c35b37b86704"
+    },
+    {
+      "suite": "m2close",
+      "passed": [
+        "test_pre_ready_eof_cleans_up_within_ten_seconds",
+        "test_pre_ready_close_replies_without_ready_and_exits_within_ten_seconds",
+        "test_pre_ready_sigterm_exits_nonzero_within_ten_seconds",
+        "test_sigint_after_ready_exits_nonzero_within_ten_seconds",
+        "test_owned_children_are_gone_after_close",
+        "test_active_close_and_eof_shutdown_within_ten_seconds"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9ba502fc2e0752d8ef9201faee7a7ee17855efcbe169ebd7cc7cebe2ebe47754"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f7e257f91cefa9c5f2605a55af1d16d0556cfd3a55f7159cc212f46250dcaca0"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "493ea58b75dab03a3e71f30884ec84a11401df3c913127dcf07e78a6244a4945"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a3626736b0c89fd42ab0186b5373ef24aa54e9116f46f1dd7ac46535f05e51a6"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Отмена подтверждённого POST и штатное закрытие по M4. Пробел при удержанном DELETE зарегистрирован до одного наблюдения Original 2.3.2. Различать команду отключения MCP в Original и закрытие Agent в Rust. См. reference-scope.md и comparison.md. Общего норматива времени для всех операций disconnect в эталоне нет.",
+    "new_original_runs": 1,
+    "inputs": {
+      "specs/evidence/rust-m5/6-016/manifest.json.gz": "7967e9f91c5aa6abca5d99936bbc641752e83c79316a3d59d83fa7e3c1bdb874",
+      "specs/evidence/rust-m4-mcp-cancel/attempt-03.json": "25fc30541e2d8dd03c6870897f1b0837cd5fb0218b8a4082fdecde500071662f",
+      "specs/evidence/rust-m4-mcp-policy/attempt-06.json": "5dbf707b33665b287808d1aac40e4607c6bb79edf773be37abaed1661177bab5",
+      "specs/evidence/rust-m5/6-016.streamable-http.cancel-disconnect/reference-scope.md": "6a10c3e4b332228bbfa4597ff65a48ff63763c7f7b428be095ef397c7545947f",
+      "specs/evidence/rust-m5/6-016.streamable-http.cancel-disconnect/reference.json": "d5cc1f830421f4da36b442cc9710bd7c40c160ab9bb040dd295744c3f6597e50",
+      "specs/evidence/rust-m5/6-016.streamable-http.cancel-disconnect/comparison.md": "27f24ac03e5f37a64e10d476b4689bef2a855ba9224bf40bed076bf4d103ce45",
+      "specs/rust-m2a-public-contract.md": "68d1ab770784a4bb1951b1d62a27c081fd961977d13bd8a371784ff842f63fc0"
+    },
+    "observations": [
+      {
+        "input_id": "specs/evidence/rust-m4-mcp-cancel/attempt-03.json",
+        "pointer": "/original",
+        "sha256": "20a45f636eeb000634815feaa63c52ba338da33bc991627c5884a41e0cc55e98"
+      },
+      {
+        "input_id": "specs/evidence/rust-m4-mcp-cancel/attempt-03.json",
+        "pointer": "/scope_boundaries",
+        "sha256": "dcb965a19e5f743254f3be647b4f4fe0717e584411842883d015a5e36c2f975a"
+      },
+      {
+        "input_id": "specs/evidence/rust-m4-mcp-policy/attempt-06.json",
+        "pointer": "/original_reference/observed/allow/mcp_methods",
+        "sha256": "5885e81eb87d5254633e5248ffc7be5bb7368d8dd19a2bc59a0943d2b77b8e77"
+      }
+    ],
+    "client_blob": "d04cfc3e354c9195d37e6ec52549fcc52aa851d2"
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "6fd35d023a32a13e5a3797288d1bd8ded62d95e15c9e127983bf440f7182bedf",
+  "briefs": {
+    "rust-m5-mcp-http-cancel-tester-v1.0.md": "c290377820886c378aacf4b776f296aaccccebebe53f38bca9d568239c1276a7",
+    "rust-m5-mcp-http-cancel-implementation-v1.0.md": "7c01ca4dec19fbd9497c4556bdc7ed97de6f43b9fe7eb5b73da7073095156cdf"
+  },
+  "changes": [
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/mcp.rs",
+    "rust/e2e/tests/mcp-http-cancel/test_mcp_http_cancel.py"
+  ],
+  "test_inputs": {
+    "rust/e2e/tests/native-mcp-cancel/test_mcp_cancel.py": "682f3582764144e7c83c0074809212da03e38963924305dd81eb6b46e564e0be",
+    "rust/e2e/tests/m3-mcp-guidance/test_mcp_guidance.py": "4af51314998c4894425c6039ebd362b9a4bbfdd9fb89e26658114f30396e2541",
+    "rust/e2e/tests/native-mcp-policy/test_mcp_policy.py": "21c033c7ebb256c87fbc60fa3255d3a46cd7c7f7777b039de1ef991fffbe9ce8",
+    "rust/e2e/tests/native-search/test_search.py": "1f4e7d72ca522184381eba28a1d103ec7accc19f1262a83715454de945c8c13c",
+    "rust/e2e/tests/mcp-http-cancel/test_mcp_http_cancel.py": "2f0e14fc635ce7e83abfd9bb1a0e69521d48da50b6ee25c777ad9bf21a8c6158"
+  },
+  "fixture_dependencies": {
+    "versions": {
+      "node-linux-arm64": "24.21.0",
+      "@modelcontextprotocol/node": "2.1.2",
+      "@modelcontextprotocol/server": "2.4.0",
+      "@modelcontextprotocol/server-everything": "2.4.1",
+      "zod": "4.6.7"
+    },
+    "lock_sha256": "f4926dc384c87f20ea98d041e0f4a8e8df33ebad0f22759d93f8b56575457e22",
+    "node_sha256": "0f8949d1028f6d61506b2d5bc57e7e6fe893d7b1997509b7847294fc9c616584"
+  },
+  "requirements": "CD01–CD05",
+  "limits": "M4 контролирует уведомление и прерывание активного вызова. В новом сценарии отдельный предел ожидания DELETE 1000 мс из client.ts:45,514–530. Допуск в тесте на loopback 500 мс отделяет прежнее ожидание 2000 мс. M2A-07 задаёт 10 с для close и завершения Agent. Универсальный срок всего disconnect у Original не установлен. Для Native использован Agent close, без квалификации отдельного HTTP disconnect. Другие транспорты, отмена во время обнаружения и OAuth вне объёма.",
+  "deadline_scope": {
+    "original_universal_disconnect_ms": null,
+    "original_legacy_termination_timeout_ms": 1000,
+    "native_delete_timeout_ms": 1000,
+    "held_delete_test_tolerance_ms": 500,
+    "agent_close_to_exit_ms": 10000,
+    "ordinary_m4_call_receipt_to_peer_close_strict_ms": 1500
+  },
+  "http_regressions": {
+    "mcp_policy_capture_digest": "29152857f9cedcd57f3a3aa82d86a46a51d0c06394587a57cc086c764f6b321a",
+    "allow_methods": [
+      "initialize",
+      "notifications/initialized",
+      "tools/list",
+      "tools/call",
+      "DELETE"
+    ],
+    "deny_tcp_accepts": 0,
+    "deny_http_requests": 0,
+    "session_delete_matches": true
+  },
+  "user_interruption": {
+    "capture_sha256": "2c61c4369d6afa26515cc60722130919eeb441cf71e783520e22846d2e23bc29",
+    "witness_kind": "eof",
+    "milliseconds_from_call_received_to_peer_close": 3.453317,
+    "notice_status": 202,
+    "preflight": {
+      "pendingCallStarted": true,
+      "exactMcpCall": true,
+      "interruptSettled": true,
+      "actualPostCloseWitness": true,
+      "gateClosed": true,
+      "afterInterruptStart": true,
+      "withinCallDeadline": true,
+      "oneMatchingNotification": true,
+      "notificationAfterInterrupt": true,
+      "notificationFlushCaptured": true,
+      "workerStoppedWithoutSuccess": true,
+      "workerStopTimeCaptured": true,
+      "oneProviderRequest": true,
+      "oneMcpCall": true,
+      "userInterruption": true
+    },
+    "methods": [
+      "initialize",
+      "notifications/initialized",
+      "tools/list",
+      "tools/call",
+      "notifications/cancelled",
+      "DELETE",
+      "initialize",
+      "notifications/initialized",
+      "tools/list",
+      "DELETE"
+    ],
+    "matched_session_deletes": 2,
+    "next_assistant": "MCP_NEXT_DONE",
+    "cleanup": [
+      {
+        "agent": {
+          "replyOk": true,
+          "exit": 0,
+          "fallback": false,
+          "errorCount": 0,
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "mcpGateReleased": true
+      },
+      {
+        "part": "mcp.shutdown",
+        "ok": true
+      },
+      {
+        "part": "mcp.join",
+        "ok": true
+      },
+      {
+        "part": "mcp.socket-close",
+        "ok": true
+      },
+      {
+        "part": "provider.shutdown",
+        "ok": true
+      },
+      {
+        "part": "provider.join",
+        "ok": true
+      },
+      {
+        "part": "provider.socket-close",
+        "ok": true
+      }
+    ]
+  },
+  "active_agent_close": {
+    "post": "eof",
+    "delete": "eof",
+    "delete_close_ms": 1002.4,
+    "close_to_cleanup_ms": 1535.2,
+    "reason": "shutdown",
+    "id": "close-held",
+    "exit": 0,
+    "successful_tool_events": 0,
+    "profile_removed": true,
+    "replies": 1,
+    "held_post_and_delete": true
+  },
+  "warnings": [
+    "Старый тест M2A для close до ready сообщил ResourceWarning о незакрытом файловом объекте Python. Все шесть проверок прошли, временный профиль удалён и оставшихся процессов нет."
+  ],
+  "review_triage": "Ревью CD01–CD05 подтвердило обработку двух удержанных соединений, прерывание работы, отсутствие события успешного инструмента, обслуживание обратных вызовов при закрытии и очистку. На первой попытке git diff --check обнаружил лишнюю строку. Перед запуском исправлены также регистрация DELETE в тесте и проверка публичного события. Контрольный допуск 500 мс и наблюдение Original не задают универсального срока отключения.",
+  "story": "6-016.streamable-http.cancel-disconnect",
+  "task": "M5.15.r.streamable-http.cancel-disconnect",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Исправить завершение тестового файла, сверить индекс и проверить CD01–CD05 на собранном бинарнике. Сохранить пройденные проверки неизменённого продукта.",
+  "result": "CD01–CD05. На Linux ARM64 Streamable HTTP закрывает активный вызов и ограничивает ожидание DELETE. Отмена M4 и закрытие Agent M2A прошли, socket EOF при удержанных ответах подтверждён. Ревью CLEAR.",
+  "inventory_story": "6-016",
+  "operation_ref": "/groups/7"
+}
