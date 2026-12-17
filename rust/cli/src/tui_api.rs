@@ -269,6 +269,13 @@ impl Api {
             json!({"sessionID":sid,"assistantMessageID":mid,"ordinal":0}),
         );
     }
+    fn succeeded_idle(&self, sid: &str) -> bool {
+        if !self.save_message(sid, json!({"id":self.id("msg"),"type":"idle","outcome":"succeeded","time":{"created":now()}})) {
+            self.event("session.execution.failed", json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+            return false;
+        }
+        true
+    }
     fn finish_span(&self, sid: &str, span: Value) -> bool {
         let (agent, model) = self.selected(sid);
         let mut message = json!({"id":span["id"],"type":"assistant","agent":agent,"model":model,"time":{"created":span["started"],"completed":now()},"content":[{"type":"text","text":span["text"]}],"finish":"stop"});
@@ -291,6 +298,11 @@ impl Api {
             return;
         };
         match event["event"].as_str().unwrap_or("") {
+            "goal.review.settled" => {
+                if self.execution_history {
+                    self.succeeded_idle(sid);
+                }
+            }
             "inbox.promoted" => {
                 // Promotion follows the committed model span in both accounting profiles.
                 let continuation = event["afterStep"].as_u64().is_some_and(|step| step > 0);
@@ -407,8 +419,10 @@ impl Api {
                             return;
                         }
                     }
-                    if self.execution_history && !self.save_message(sid,json!({"id":self.id("msg"),"type":"idle","outcome":"succeeded","time":{"created":now()}})) {
-                        self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                    if self.execution_history
+                        && event["_goalReview"] != true
+                        && !self.succeeded_idle(sid)
+                    {
                         return;
                     }
                     self.event("session.execution.succeeded", json!({"sessionID":sid}));

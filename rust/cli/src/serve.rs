@@ -360,6 +360,14 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
                 api.native_event(&event);
             }
         }
+        // Goal review only changes the V2 projection, not the native protocol.
+        if value
+            .get("event")
+            .is_some_and(|event| event.is("goal.review.settled"))
+        {
+            continue;
+        }
+        value.remove("_goalReview");
         // Committed User views are private to the adapter; preserve public native frames.
         value.remove("_users");
         if let Some(event) = value.get("event").and_then(Json::text).filter(|event| {

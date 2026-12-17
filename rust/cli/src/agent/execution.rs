@@ -789,7 +789,7 @@ impl Adapter {
                     .recovery = Some(state);
                 continue;
             }
-            {
+            let goal_review = {
                 let db = self.db.lock().unwrap();
                 let state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
                 // Parking leaves the control pending, but this root still owns
@@ -828,8 +828,18 @@ impl Adapter {
                 if state["physicalAttempts"].is_number() {
                     event["physicalAttempts"] = state["physicalAttempts"].clone();
                 }
+                let goal_review = c.tui_compat
+                    && c.logical
+                    && c.instructions.is_some()
+                    && result.is_ok()
+                    && inbox(&db, s)?.is_empty()
+                    && plugin_storage::goal(&db, s)?["status"] == "active";
+                if goal_review {
+                    event["_goalReview"] = json!(true);
+                }
                 emit(event);
-            }
+                goal_review
+            };
             result?;
             let idle = inbox(&self.db.lock().unwrap(), s)?.is_empty();
             if idle && goal::review(&c, &self.db, &self.bridge, s, request.cancel.clone()).await? {
@@ -840,6 +850,8 @@ impl Adapter {
                     .get_mut(s)
                     .unwrap()
                     .force = true;
+            } else if goal_review {
+                emit(json!({"event":"goal.review.settled","sessionID":s}));
             }
             {
                 let mut p = self.placement.lock().unwrap();

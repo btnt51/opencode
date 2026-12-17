@@ -274,7 +274,42 @@ class GoalDiscoveryTests(unittest.TestCase):
 
     def wait_registration(self, server, profile, session_id):
         deadline = server["registration_deadline"]
-        latest_sample = None
+        if not profile["rpc"]:
+            unavailable = {
+                "_tag": "RpcError", "type": "rpc.unavailable",
+                "message": "RPC is unavailable: opencode.goal",
+            }
+            final_window_start = deadline - 1.1
+            final_window_end = deadline - 1.0
+            while True:
+                now = time.monotonic()
+                self.assertLess(now, deadline, "negative registration poll exceeded its deadline")
+                final_pair = now >= final_window_start
+                if final_pair:
+                    self.assertLessEqual(now, final_window_end,
+                                         "final negative registration pair missed its start window")
+                else:
+                    if now >= final_window_start - 0.1:
+                        time.sleep(min(0.1, max(0, final_window_start - time.monotonic())))
+                        continue
+                commands = self.goal_commands(server, deadline)
+                catalog_matches = (
+                    len(commands) == 0 if profile["description"] is None
+                    else len(commands) == 1 and commands[0].get("description") == profile["description"]
+                )
+                self.assertTrue(catalog_matches,
+                                "disabled goal command catalog changed during negative polling")
+                self.assertLessEqual(time.monotonic(), deadline,
+                                     "negative catalog response arrived after deadline")
+                rpc = self.rpc(server, "get", {"input": {"sessionID": session_id}}, deadline)
+                self.assertEqual(rpc, (400, unavailable),
+                                 "disabled goal RPC unexpectedly became available")
+                self.assertLessEqual(time.monotonic(), deadline,
+                                     "negative RPC response arrived after deadline")
+                if final_pair:
+                    return
+                time.sleep(min(0.1, max(0, final_window_start - time.monotonic())))
+
         while time.monotonic() < deadline:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
@@ -283,7 +318,6 @@ class GoalDiscoveryTests(unittest.TestCase):
             if deadline - time.monotonic() <= 0:
                 break
             rpc = self.rpc(server, "get", {"input": {"sessionID": session_id}}, deadline)
-            latest_sample = (commands, rpc)
             catalog_matches = (
                 len(commands) == 0 if profile["description"] is None
                 else len(commands) == 1 and commands[0].get("description") == profile["description"]
@@ -293,16 +327,7 @@ class GoalDiscoveryTests(unittest.TestCase):
                     self.check_rpc_contract(server, session_id, True, deadline)
                     return
             time.sleep(min(0.1, max(0, deadline - time.monotonic())))
-        if profile["rpc"]:
-            self.fail("goal command or RPC did not register within 10 seconds")
-        self.assertIsNotNone(latest_sample, "no complete registration poll finished within 10 seconds")
-        latest_commands, latest_rpc = latest_sample
-        self.assertEqual(len(latest_commands), 0 if profile["description"] is None else 1)
-        if profile["description"] is not None:
-            self.assertEqual(latest_commands[0].get("description"), profile["description"])
-        self.assertEqual(latest_rpc, (400, {
-            "_tag": "RpcError", "type": "rpc.unavailable", "message": "RPC is unavailable: opencode.goal",
-        }))
+        self.fail("goal command or RPC did not register within 10 seconds")
 
     def descendants(self, root_pid):
         parents = {}
