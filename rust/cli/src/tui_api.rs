@@ -4,6 +4,8 @@ use super::*;
 mod integration;
 #[path = "tui_invocation.rs"]
 mod invocation;
+#[path = "tui_vcs.rs"]
+mod vcs;
 #[path = "tui_worktree.rs"]
 mod worktree;
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -1244,6 +1246,9 @@ async fn route_api(
     if let Some(response) = integration::route(state, api, method, path, &body).await {
         return response;
     }
+    if matches!(path, "/api/vcs" | "/api/vcs/diff") && method == "GET" {
+        return vcs::route(api, path, query).await;
+    }
     if path == "/api/worktree" {
         return worktree::route(api, method, query, &body).await;
     }
@@ -1294,7 +1299,7 @@ async fn route_api(
             "/api/experimental/migration/v1" => Some(json!({"status":"completed"})),
             "/api/project" => Some(json!([])),
             "/api/config" => Some(json!(api.config.entries)),
-            "/api/vcs" => Some(json!({"location":location,"data":{"branch":{}}})),
+
             "/api/reference" => {
                 let data = match rpc(state, json!({"op":"reference.list"})).await {
                     Ok(data) => data,
