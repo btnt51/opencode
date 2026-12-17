@@ -1205,6 +1205,19 @@ impl Engine {
                 .await
                 .map(Some);
         }
+        if op == "mcp.control" {
+            if !adapter || !c.tui_compat {
+                return Err("INVALID_REQUEST");
+            }
+            return c
+                .mcp_auth
+                .control(
+                    r["name"].as_str().ok_or("INVALID_REQUEST")?,
+                    r["action"].as_str().ok_or("INVALID_REQUEST")?,
+                )
+                .await
+                .map(Some);
+        }
         if op == "mcp.list" {
             if !adapter || !c.tui_compat {
                 return Err("INVALID_REQUEST");

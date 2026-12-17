@@ -600,14 +600,18 @@ class MCPProviderCancelTests(unittest.TestCase):
         next_prompt = self._send("session.prompt", {"sessionID": session, "itemID": next_item, "text": "NEXT", "resume": True})
         next_history_reply, next_history = self._wait_history_text(session, NEXT_TEXT)
         next_completed = self._wait_public_event("execution.completed", session, next_item, frame_start)
+        terminal_history_reply, terminal_history = (self._history(session)
+                                                    if next_completed is not None else (None, None))
         first_completed = [entry["frame"] for entry in self.agent.frames[frame_start:] if entry["frame"].get("event") == "execution.completed" and entry["frame"].get("sessionID") == session and entry["frame"].get("itemID") == first_item]
         retry_scheduled = [entry["frame"] for entry in self.agent.frames[frame_start:] if entry["frame"].get("event") == "retry.scheduled" and entry["frame"].get("sessionID") == session and entry["frame"].get("itemID") == first_item]
         aborted_first_rows = [message for message in first_history.get("messages", []) if message.get("role") == "tool" and message.get("name") == "echo_echo" and message.get("tool_call_id") == PROVIDER_TOOL_CALL_ID]
         aborted_next_rows = [message for message in next_history.get("messages", []) if message.get("role") == "tool" and message.get("name") == "echo_echo" and message.get("tool_call_id") == PROVIDER_TOOL_CALL_ID]
-        next_last_execution = next_history.get("lastExecution") if next_history else None
+        terminal_messages = terminal_history.get("messages", []) if terminal_history else []
+        aborted_terminal_rows = [message for message in terminal_messages if message.get("role") == "tool" and message.get("name") == "echo_echo" and message.get("tool_call_id") == PROVIDER_TOOL_CALL_ID]
+        next_last_execution = terminal_history.get("lastExecution") if terminal_history else None
         provider_after_next = self._provider_snapshot()
         mcp_after_next = self._listener_snapshot(self.mcp)
-        case.update({"nextPrompt": next_prompt, "nextHistoryReply": next_history_reply, "nextHistory": next_history, "nextCompletedEvent": next_completed, "firstCompletedEvents": first_completed, "retryScheduledForFirstItem": retry_scheduled, "abortedFirstRows": aborted_first_rows, "abortedNextRows": aborted_next_rows, "nextLastExecution": next_last_execution, "providerAfterNext": provider_after_next, "mcpAfterNext": mcp_after_next})
+        case.update({"nextPrompt": next_prompt, "nextHistoryReply": next_history_reply, "nextHistory": next_history, "nextCompletedEvent": next_completed, "terminalHistoryReply": terminal_history_reply, "terminalHistory": terminal_history, "firstCompletedEvents": first_completed, "retryScheduledForFirstItem": retry_scheduled, "abortedFirstRows": aborted_first_rows, "abortedNextRows": aborted_next_rows, "abortedTerminalRows": aborted_terminal_rows, "nextLastExecution": next_last_execution, "providerAfterNext": provider_after_next, "mcpAfterNext": mcp_after_next})
         self._save()
 
         self._close_agent()
@@ -642,23 +646,36 @@ class MCPProviderCancelTests(unittest.TestCase):
         self.assertEqual(first_last_execution.get("reason"), "user")
         self.assertLessEqual(len(aborted_first_rows), 1)
         self.assertLessEqual(len(aborted_next_rows), 1)
-        for row in (*aborted_first_rows, *aborted_next_rows):
+        self.assertEqual(len(aborted_terminal_rows), 1)
+        for row in (*aborted_first_rows, *aborted_next_rows, *aborted_terminal_rows):
             self.assertEqual(row.get("status"), "aborted")
             self.assertEqual(row.get("error", {}).get("type"), "aborted")
             self.assertNotIn("Echo: " + ECHO_INPUT, json.dumps(row, ensure_ascii=False))
+        for terminal_row in aborted_terminal_rows:
+            self.assertEqual(terminal_row.get("tool_call_id"), PROVIDER_TOOL_CALL_ID)
+            for previous_row in (*aborted_first_rows, *aborted_next_rows):
+                for key in ("id", "tool_call_id", "call_id", "callID"):
+                    if key in previous_row:
+                        self.assertEqual(terminal_row.get(key), previous_row.get(key))
         self.assertTrue(next_prompt.get("ok"))
         self.assertTrue(next_history_reply.get("ok"))
         self.assertIsNotNone(next_completed)
+        self.assertTrue(terminal_history_reply.get("ok"))
+        self.assertIsNotNone(terminal_history)
         self.assertEqual(next_completed.get("sessionID"), session)
         self.assertEqual(next_completed.get("itemID"), next_item)
         self.assertEqual(first_completed, [])
         self.assertTrue(any(message.get("role") == "assistant" and message.get("content") == NEXT_TEXT for message in next_history.get("messages", [])))
+        self.assertTrue(any(message.get("role") == "assistant" and message.get("content") == NEXT_TEXT for message in terminal_history.get("messages", [])))
         self.assertIn("echo_echo", provider_after_next["requests"][0]["toolNames"])
         self.assertEqual(next_last_execution.get("itemID"), next_item)
         self.assertEqual(next_last_execution.get("status"), "completed")
-        users = [message.get("content") for message in next_history.get("messages", []) if message.get("role") == "user"]
-        self.assertIn("FIRST", users)
-        self.assertIn("NEXT", users)
+        next_users = [message.get("content") for message in next_history.get("messages", []) if message.get("role") == "user"]
+        self.assertIn("FIRST", next_users)
+        self.assertIn("NEXT", next_users)
+        terminal_users = [message.get("content") for message in terminal_history.get("messages", []) if message.get("role") == "user"]
+        self.assertIn("FIRST", terminal_users)
+        self.assertIn("NEXT", terminal_users)
         self.assertEqual(len(provider_after_next["requests"]), 2)
         self.assertIn("NEXT", str(provider_after_next["requests"][1]["latestUser"]))
         self.assertEqual(retry_scheduled, [])

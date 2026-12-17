@@ -24,11 +24,34 @@ pub(super) struct Api {
     catalog: crate::model_selection::Catalog,
     discovery: tui_discovery::Catalog,
     pub(super) url: Mutex<String>,
-    events: tokio::sync::broadcast::Sender<String>,
+    events: Events,
     active: Mutex<HashMap<String, Value>>,
     watermark: Mutex<Connection>,
     admission: tokio::sync::Mutex<()>,
     sequence: AtomicU64,
+}
+struct Events(Mutex<Option<tokio::sync::broadcast::Sender<String>>>);
+impl Events {
+    fn send(
+        &self,
+        event: String,
+    ) -> Result<usize, tokio::sync::broadcast::error::SendError<String>> {
+        let sender = self.0.lock().unwrap();
+        match sender.as_ref() {
+            Some(sender) => sender.send(event),
+            None => Err(tokio::sync::broadcast::error::SendError(event)),
+        }
+    }
+    fn subscribe(&self) -> tokio::sync::broadcast::Receiver<String> {
+        let sender = self.0.lock().unwrap();
+        match sender.as_ref() {
+            Some(sender) => sender.subscribe(),
+            None => {
+                let (_, receive) = tokio::sync::broadcast::channel(1);
+                receive
+            }
+        }
+    }
 }
 fn now() -> u64 {
     std::time::SystemTime::now()
@@ -40,6 +63,11 @@ fn tokens() -> Value {
     json!({"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}})
 }
 impl Api {
+    pub(super) fn close_events(&self) {
+        // Dropping the last sender wakes receivers; they drain queued frames
+        // before reporting Closed and ending the HTTP body normally.
+        let _ = self.events.0.lock().unwrap().take();
+    }
     pub(super) fn new(args: &[OsString]) -> Result<Self, ()> {
         let get = |key: &str| {
             args.chunks_exact(2)
@@ -91,7 +119,7 @@ impl Api {
             config,
             discovery,
             url: Mutex::new(String::new()),
-            events: tokio::sync::broadcast::channel(256).0,
+            events: Events(Mutex::new(Some(tokio::sync::broadcast::channel(256).0))),
             active: Mutex::new(HashMap::new()),
             watermark: Mutex::new(watermark),
             admission: tokio::sync::Mutex::new(()),

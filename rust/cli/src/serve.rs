@@ -86,6 +86,7 @@ struct State {
     dispatch: Arc<Semaphore>,
     commands: Arc<Semaphore>,
     stopping: std::sync::atomic::AtomicBool,
+    http_stop: tokio::sync::watch::Sender<bool>,
     failed: std::sync::atomic::AtomicBool,
     sequence: std::sync::atomic::AtomicU64,
 }
@@ -231,6 +232,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 let state = Arc::new(State {
                     token, attached_mcp: Mutex::new(HashMap::new()), mcp_calls: Mutex::new(HashMap::new()), directory, profile, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
                     dispatch: Arc::new(Semaphore::new(10)), commands: Arc::new(Semaphore::new(16)),
+                    http_stop: tokio::sync::watch::channel(false).0,
                     stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false), sequence: std::sync::atomic::AtomicU64::new(1),
                 });
                 if let Some(api) = &state.tui { *api.url.lock().unwrap() = format!("http://{address}"); }
@@ -246,7 +248,9 @@ pub fn main(args: &[OsString]) -> ExitCode {
                             let Ok((socket, _)) = accepted else { state.failed.store(true, Ordering::SeqCst); break };
                             let Ok(permit) = connections.clone().try_acquire_owned() else { continue };
                             let state = state.clone();
-                            tokio::spawn(async move {
+                            let tui = state.tui.is_some();
+                            let connection = async move {
+                                let mut shutdown = state.http_stop.subscribe();
                                 let _permit = permit;
                                 let Ok(socket) = socket.into_std() else { return; };
                                 let Ok(monitor) = socket.try_clone().and_then(tokio::net::TcpStream::from_std) else { return; };
@@ -264,10 +268,22 @@ pub fn main(args: &[OsString]) -> ExitCode {
                                 let io = TokioIo::new(WriteDeadline { socket, timer: None });
                                 let mut builder = http1::Builder::new();
                                 builder.timer(TokioTimer::new()).header_read_timeout(Duration::from_secs(5)).max_buf_size(16384);
-                                let _ = builder.serve_connection(io, service_fn(move |request| handle(state.clone(), request, disconnect.clone()))).with_upgrades().await;
+                                let connection = builder.serve_connection(io, service_fn(move |request| handle(state.clone(), request, disconnect.clone()))).with_upgrades();
+                                tokio::pin!(connection);
+                                if tui {
+                                    let stopping = *shutdown.borrow();
+                                    if !stopping {
+                                        tokio::select! { _ = &mut connection => { monitor.abort(); let _ = monitor.await; return; }, _ = shutdown.changed() => {} }
+                                    }
+                                    connection.as_mut().graceful_shutdown();
+                                    let _ = connection.await;
+                                } else {
+                                    let _ = connection.await;
+                                }
                                 monitor.abort();
                                 let _ = monitor.await;
-                            });
+                            };
+                            tokio::spawn(connection);
                         }
                         _ = tokio::time::sleep(Duration::from_millis(20)) => {}
                     }
@@ -275,8 +291,16 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 }
                 state.stopping.store(true, Ordering::SeqCst);
                 state.subscribers.lock().unwrap().clear();
-                // Give the close response a bounded opportunity to reach its socket.
-                tokio::time::sleep(Duration::from_millis(100)).await;
+                if let Some(api) = &state.tui {
+                    api.close_events();
+                    state.http_stop.send_replace(true);
+                    // A permit is released after Hyper writes the terminating
+                    // chunk. Reuse the pool to wait within the existing HTTP bound.
+                    let _ = tokio::time::timeout(Duration::from_millis(100), connections.acquire_many(32)).await;
+                } else {
+                    // Preserve the existing M2-only shutdown behavior.
+                    tokio::time::sleep(Duration::from_millis(100)).await;
+                }
                 !state.failed.load(Ordering::SeqCst) && !super::interrupted()
             });
             runtime.shutdown_timeout(Duration::from_millis(100));

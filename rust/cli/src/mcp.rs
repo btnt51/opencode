@@ -50,6 +50,7 @@ pub(super) struct Connection {
     transport: Transport,
     session: Option<String>,
     bearer: Option<String>,
+    last_status: Option<u16>,
     version: String,
     execution: Duration,
     next_id: u64,
@@ -141,6 +142,7 @@ impl Connection {
             transport,
             session: None,
             bearer: None,
+            last_status: None,
             version: "2025-03-26".into(),
             execution,
             next_id: 3,
@@ -169,17 +171,21 @@ impl Connection {
         Some(connection)
     }
     pub(super) async fn authenticated(url: Url, token: String) -> Option<Self> {
+        Self::authenticated_result(url, token).await.ok()
+    }
+    pub(super) async fn authenticated_result(url: Url, token: String) -> Result<Self> {
         let mut connection = Self {
             transport: Transport::Http {
                 client: Client::builder()
                     .no_proxy()
                     .redirect(reqwest::redirect::Policy::none())
                     .build()
-                    .ok()?,
+                    .map_err(|_| "MCP_FAILED")?,
                 url,
             },
             session: None,
             bearer: Some(token),
+            last_status: None,
             version: "2025-03-26".into(),
             execution: Duration::from_secs(2),
             next_id: 3,
@@ -196,11 +202,16 @@ impl Connection {
             if !catalog["tools"].is_array() { return Err("MCP_PROTOCOL"); }
             Ok(())
         }.await;
-        if result.is_err() {
+        if let Err(code) = result {
+            let code = if connection.last_status == Some(401) {
+                "MCP_UNAUTHORIZED"
+            } else {
+                code
+            };
             connection.close().await;
-            return None;
+            return Err(code);
         }
-        Some(connection)
+        Ok(connection)
     }
     pub fn catalog(&self) -> String {
         let field = self.tool["function"]["parameters"]["properties"]["message"]["description"]
@@ -241,6 +252,7 @@ impl Connection {
         if let Some(issued) = issued {
             issued.store(true, Ordering::Relaxed);
         }
+        self.last_status = Some(response.status().as_u16());
         if !response.status().is_success() {
             return Err("MCP_FAILED");
         }

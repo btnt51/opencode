@@ -29,6 +29,48 @@ pub(super) async fn route(
                 .unwrap(),
         );
     }
+    if let Some((name, action)) = path
+        .strip_prefix("/api/experimental/mcp/")
+        .and_then(|path| path.split_once('/'))
+        .filter(|(name, action)| !name.is_empty() && matches!(*action, "connect" | "disconnect"))
+    {
+        if method != "POST" {
+            return Some(failure(404, "MCP route not found"));
+        }
+        if action == "connect" {
+            let servers = match rpc(state, json!({"op":"mcp.list"})).await {
+                Ok(servers) => servers,
+                Err(status) => return Some(failure(status, "MCP state unavailable")),
+            };
+            let id = servers
+                .as_array()
+                .and_then(|servers| servers.iter().find(|server| server["name"] == name))
+                .and_then(|server| server["integrationID"].as_str());
+            let Some(id) = id else {
+                return Some(failure(404, "MCP server not found"));
+            };
+            if !connectable(api, id) {
+                return Some(reply(
+                    400,
+                    json!({"kind":"integration_policy","message":format!("Blocked by configuration policy: connecting {id} is not allowed")}),
+                ));
+            }
+        }
+        if let Err(status) = rpc(
+            state,
+            json!({"op":"mcp.control","name":name,"action":action}),
+        )
+        .await
+        {
+            return Some(failure(status, "MCP operation unavailable"));
+        }
+        return Some(
+            Response::builder()
+                .status(204)
+                .body(Full::new(Bytes::new()).boxed_unsync())
+                .unwrap(),
+        );
+    }
     let suffix = path.strip_prefix("/api/integration")?;
     if !suffix.is_empty() && !suffix.starts_with('/') {
         return None;

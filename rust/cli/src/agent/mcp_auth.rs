@@ -43,6 +43,19 @@ struct State {
     credential: Option<Value>,
     attempt: Option<Arc<Attempt>>,
     connected: bool,
+    status: Option<Value>,
+    tokens: Option<Tokens>,
+}
+#[derive(Clone)]
+struct Tokens {
+    access: String,
+    refresh: Option<String>,
+    issuer: String,
+}
+enum Refresh {
+    Updated(Tokens),
+    Rejected,
+    IssuerChanged,
 }
 #[derive(Clone)]
 struct Metadata {
@@ -146,7 +159,7 @@ impl Registry {
         self.servers.iter().filter_map(|server| {
             let state = server.state.lock().unwrap();
             if !state.challenged { return None; }
-            Some(json!({"name":server.name,"status":if state.connected {json!({"status":"connected"})} else {json!({"status":"needs_auth","error":"Unauthorized"})},"integrationID":server.id}))
+            Some(json!({"name":server.name,"status":state.status.clone().unwrap_or_else(|| if state.connected {json!({"status":"connected"})} else {json!({"status":"needs_auth","error":"Unauthorized"})}),"integrationID":server.id}))
         }).collect()
     }
     pub(super) fn owns(&self, id: &str) -> bool {
@@ -177,6 +190,19 @@ impl Registry {
             }
             _ => Err("INVALID_REQUEST"),
         }
+    }
+    pub(super) async fn control(&self, name: &str, action: &str) -> Result<Value> {
+        let server = self
+            .servers
+            .iter()
+            .find(|server| server.name == name)
+            .ok_or("NOT_FOUND")?;
+        match action {
+            "connect" => server.reconnect().await,
+            "disconnect" => server.disconnect().await,
+            _ => return Err("INVALID_REQUEST"),
+        }
+        Ok(Value::Null)
     }
     pub(super) async fn shutdown(&self) {
         for server in &self.servers {
@@ -350,6 +376,170 @@ impl Server {
         *attempt.status.lock().unwrap() = if success { "complete" } else { "failed" };
         Response::builder().status(if success {200} else {400}).header("content-type", "text/html; charset=utf-8").header("cache-control", "no-store").body(Full::new(Bytes::from_static(if success {b"<!doctype html><title>Authorized</title>Authorization complete. You can close this window."} else {b"<!doctype html><title>Authorization failed</title>Authorization failed."}))).unwrap()
     }
+    async fn disconnect(&self) {
+        let mut connection = self.connection.lock().await;
+        if let Some(mut previous) = connection.take() {
+            previous.close().await;
+        }
+        let mut state = self.state.lock().unwrap();
+        state.connected = false;
+        state.status = Some(json!({"status":"disabled"}));
+    }
+    async fn reconnect(&self) {
+        let mut connection = self.connection.lock().await;
+        if connection.is_some() {
+            return;
+        }
+        let tokens = self.state.lock().unwrap().tokens.clone();
+        let Some(tokens) = tokens else {
+            let _ = self.discover().await;
+            self.state.lock().unwrap().status =
+                Some(json!({"status":"needs_auth","error":"Unauthorized"}));
+            return;
+        };
+        match mcp::Connection::authenticated_result(self.url.clone(), tokens.access.clone()).await {
+            Ok(opened) => {
+                *connection = Some(opened);
+                let mut state = self.state.lock().unwrap();
+                state.connected = true;
+                state.status = Some(json!({"status":"connected"}));
+                return;
+            }
+            Err("MCP_UNAUTHORIZED") => {}
+            Err(_) => {
+                self.state.lock().unwrap().status =
+                    Some(json!({"status":"failed","error":"Could not connect to MCP server"}));
+                return;
+            }
+        }
+        let Some(refresh) = &tokens.refresh else {
+            self.state.lock().unwrap().status =
+                Some(json!({"status":"needs_auth","error":"Unauthorized"}));
+            return;
+        };
+        let result = self.refresh(refresh, &tokens.issuer).await;
+        match result {
+            Ok(Refresh::Updated(updated)) => {
+                self.state.lock().unwrap().tokens = Some(updated.clone());
+                match mcp::Connection::authenticated_result(self.url.clone(), updated.access).await
+                {
+                    Ok(opened) => {
+                        *connection = Some(opened);
+                        let mut state = self.state.lock().unwrap();
+                        state.connected = true;
+                        state.status = Some(json!({"status":"connected"}));
+                    }
+                    Err("MCP_UNAUTHORIZED") => {
+                        self.state.lock().unwrap().status =
+                            Some(json!({"status":"needs_auth","error":"Unauthorized"}))
+                    }
+                    Err(_) => {
+                        self.state.lock().unwrap().status = Some(
+                            json!({"status":"failed","error":"Could not connect to MCP server"}),
+                        )
+                    }
+                }
+            }
+            Ok(Refresh::IssuerChanged) => {
+                let mut state = self.state.lock().unwrap();
+                state.connected = false;
+                state.status = Some(json!({"status":"needs_auth","error":"Unauthorized"}));
+            }
+            Ok(Refresh::Rejected) => {
+                {
+                    let mut state = self.state.lock().unwrap();
+                    state.tokens = None;
+                    state.credential = None;
+                    state.connected = false;
+                    state.status = Some(json!({"status":"needs_auth","error":"Unauthorized"}));
+                }
+                let _ = self.discover().await;
+            }
+            Err(message) => {
+                let mut state = self.state.lock().unwrap();
+                state.connected = false;
+                state.status = Some(json!({"status":"failed","error":message}));
+            }
+        }
+    }
+    async fn refresh(&self, refresh: &str, issuer: &str) -> std::result::Result<Refresh, String> {
+        let failure = || "Could not refresh the OAuth token".to_owned();
+        let metadata = self.metadata().await.ok_or_else(failure)?;
+        if metadata
+            .issuer
+            .strip_suffix('/')
+            .unwrap_or(&metadata.issuer)
+            != issuer.strip_suffix('/').unwrap_or(issuer)
+        {
+            return Ok(Refresh::IssuerChanged);
+        }
+        let response = self
+            .client
+            .post(metadata.token)
+            .form(&[
+                ("grant_type", "refresh_token"),
+                ("client_id", self.client_id.as_str()),
+                ("refresh_token", refresh),
+                ("resource", self.url.as_str()),
+            ])
+            .send()
+            .await
+            .map_err(|_| failure())?;
+        let status = response.status();
+        // A temporary token endpoint failure says nothing about the grant.
+        // Report only its status, irrespective of its body or content type.
+        if status == reqwest::StatusCode::TOO_MANY_REQUESTS || status.is_server_error() {
+            return Err(format!(
+                "Could not refresh the OAuth token: HTTP {} (temporarily_unavailable)",
+                status.as_u16()
+            ));
+        }
+        let value: Value = response.json().await.map_err(|_| failure())?;
+        if !status.is_success() {
+            let code = value["error"].as_str();
+            if status == reqwest::StatusCode::BAD_REQUEST && code == Some("invalid_grant") {
+                return Ok(Refresh::Rejected);
+            }
+            // OAuth descriptions may quote tokens or whole request bodies.
+            let code = code.filter(|code| {
+                matches!(
+                    *code,
+                    "invalid_request"
+                        | "invalid_client"
+                        | "invalid_grant"
+                        | "unauthorized_client"
+                        | "unsupported_grant_type"
+                        | "invalid_scope"
+                        | "server_error"
+                        | "temporarily_unavailable"
+                )
+            });
+            return Err(format!(
+                "Could not refresh the OAuth token: HTTP {}{}",
+                status.as_u16(),
+                code.map_or_else(String::new, |code| format!(" ({code})"))
+            ));
+        }
+        if !value["token_type"]
+            .as_str()
+            .is_some_and(|kind| kind.eq_ignore_ascii_case("bearer"))
+        {
+            return Err(failure());
+        }
+        let access = value["access_token"]
+            .as_str()
+            .filter(|token| !token.is_empty())
+            .ok_or_else(failure)?;
+        let refresh = value["refresh_token"]
+            .as_str()
+            .filter(|token| !token.is_empty())
+            .unwrap_or(refresh);
+        Ok(Refresh::Updated(Tokens {
+            access: access.to_owned(),
+            refresh: Some(refresh.to_owned()),
+            issuer: metadata.issuer,
+        }))
+    }
     async fn exchange(&self, attempt: &Attempt, metadata: &Metadata, code: String) -> Option<()> {
         let response = self
             .client
@@ -371,15 +561,25 @@ impl Server {
         if !token["token_type"].as_str()?.eq_ignore_ascii_case("bearer") {
             return None;
         }
-        let token = token["access_token"]
-            .as_str()
-            .filter(|token| !token.is_empty())?
-            .to_owned();
-        let connection = mcp::Connection::authenticated(self.url.clone(), token).await?;
+        let tokens = Tokens {
+            access: token["access_token"]
+                .as_str()
+                .filter(|token| !token.is_empty())?
+                .to_owned(),
+            refresh: token["refresh_token"]
+                .as_str()
+                .filter(|token| !token.is_empty())
+                .map(str::to_owned),
+            issuer: metadata.issuer.clone(),
+        };
+        let connection =
+            mcp::Connection::authenticated(self.url.clone(), tokens.access.clone()).await?;
         let credential = json!({"type":"credential","id":format!("cred_{}",random().ok()?),"label":attempt.label,"method":"oauth"});
         *self.connection.lock().await = Some(connection);
         let mut state = self.state.lock().unwrap();
         state.credential = Some(credential);
+        state.tokens = Some(tokens);
+        state.status = Some(json!({"status":"connected"}));
         state.connected = true;
         Some(())
     }
