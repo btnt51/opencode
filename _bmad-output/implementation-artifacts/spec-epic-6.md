@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mcp-ws-call-implementation-v1.1.md]
+context: [specs/rust-m5-mcp-ws-cancel-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -267,6 +267,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 Для WC02–WC04 v1.1 по [заданию исполнителю](../../specs/rust-m5-mcp-ws-call-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-mcp-ws-call-tester-v1.1.md) проверять итоговое сообщение отдельно по каждому аргументу. Если модель предлагает запрещённое имя, не вызывать клиент, сохранить отказ под тем же именем и обеспечить корректную выдачу истории V2.
 
+### 6-016.client-websocket.cancel-disconnect. Прерывание и закрытие клиентского соединения
+
+По [заданию исполнителю](../../specs/rust-m5-mcp-ws-cancel-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mcp-ws-cancel-tester-v1.0.md) для WD01–WD05 различать прерывание пользователем, закрытие соединения клиентом с освобождением TCP и закрытие владельца. Проверить кадры, состояние инструмента в истории, продолжение и освобождение ресурсов.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -454,6 +458,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 Ревью WC01–WC05 дало два замечания P2 к WC04. При deny на реальном клиенте проверяются полное рукопожатие, объявление схемы, отсутствие закрытия и ошибки до конца вызова. В продолжении и истории подтверждены завершённый отказ под исходным именем, отсутствие успешных блоков и последующий ответ модели. Повторное ревью WC04 — CLEAR.
 
+### 6-016.client-websocket.cancel-disconnect. Отмена, поздний результат и завершение владельца
+
+Независимое ревью WD01–WD05 обнаружило один пробел P2 в проверке очистки. В обоих профилях перед закрытием теперь фиксируется созданный bridge-каталог и до уборки проверяется его исчезновение. На ответ, выход процесса и удаление профилей действует один общий предел в 10 секунд. Повторное ревью WD05 — CLEAR.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -544,6 +552,8 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 Для 6-016.client-websocket.call запустить в rust/e2e `python3 -m unittest discover -s tests/mcp-ws-call -p 'test_*.py' -v`. Повторить WL, предыдущие операции HTTP и stdio, проверки неизменённых клиента, плагина и TUI, ошибок и прерывания, сборки и корня.
 
 Для WC04 v1.1 подтвердить отсутствие отправки tools/call при запрете, работоспособность подключения и выдачу HTTP 200 для истории с корректной записью отказа после idle.
+
+Для 6-016.client-websocket.cancel-disconnect запустить в rust/e2e `python3 -m unittest discover -s tests/mcp-ws-cancel -p 'test_*.py' -v`. На этом же бинарнике перепроверить все восемь предыдущих операций M5.15, клиент, плагин, TUI и M2A. Сверить акты по девяти ID до приёмки родителя.
 
 ## Контрольные точки
 
@@ -735,3 +745,7 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 ### 6-016.client-websocket.call. Вызов инструмента подключённого клиента
 
 [Приёмка на попытке 6/14](../../specs/evidence/rust-m5/6-016.client-websocket.call/attempt-06.json). Осталось 8 из 14. Продуктовый коммит `b916128c6315f7b8814182433e04db0fee16c6f0`. [Сопоставление](../../specs/evidence/rust-m5/6-016.client-websocket.call/comparison.md) с 2.3.2 для успеха, isError и JSON-RPC error в трёх сессиях. Неизменённый connectClientMcp передал аргументы и идентификатор сессии. Отдельно проверены два отказа без отправки tools/call. На одном бинарнике пройден 41 публичный тест, включая 37 регрессий, 57 Rust и 10 игнорируемых, 35 задач корня из кеша, bridge, fmt, check, clippy и release. Проверены текстовые ответы. Принято 8 из 9 операций M5.15.
+
+### 6-016.client-websocket.cancel-disconnect. Отмена, поздний результат и завершение владельца
+
+[Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-016.client-websocket.cancel-disconnect/attempt-03.json). Осталось 11 из 14. Продуктовый коммит `a462a3d37bc203f8fec708c2f7664b62ab53e173`. [Сопоставление](../../specs/evidence/rust-m5/6-016.client-websocket.cancel-disconnect/comparison.md) с двумя наблюдениями 2.3.2. При user interrupt зарегистрировано одно совпадающее уведомление, запоздалый результат не меняет историю и модель продолжает работу по новому prompt. Полное отключение клиента с закрытием TCP даёт Connection closed. Закрытие владельца — 1012. На одном бинарнике Linux ARM64 пройдены все девять операций M5.15. Всего 43 публичных проверки, Rust 57 и 10 игнорируемых, 35 задач корня из кеша, bridge, fmt, check, clippy и release. Исход первого опыта с незакрытым дескриптором сохранён отдельно, причина задержки не установлена. Принято 9 из 9 операций M5.15.

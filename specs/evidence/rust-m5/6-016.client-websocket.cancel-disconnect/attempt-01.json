@@ -1,0 +1,20 @@
+{
+  "scope": "Закрывающая операция M5.15. Наблюдать отмену ожидающего ответа и отключение клиентского WebSocket на 2.3.2, проверить поведение Rust и все девять операций трёх транспортов одним кандидатом.",
+  "user_interrupt": true,
+  "disconnect_completed_in_window": false,
+  "window_seconds": 22,
+  "owner_shutdown": 1,
+  "profile_removed": true,
+  "reference": "reference-pending.json",
+  "log_hashes": {
+    "reference.json": "eeed4058432371b3649922d2549e4ff790ce5674c746a901080c1c3163b7fe54",
+    "bun-check.log": "e93f22321d09f5d99e69b162754158b02c50a56a26659680e3d526a214c4237a"
+  },
+  "story": "6-016.client-websocket.cancel-disconnect",
+  "task": "M5.15.r.client-websocket.cancel-disconnect",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "result": "Н 2.3.2 подтвердило прерывание, поздний результат и close 1000, но после закрытия второго сокета ожидающий вызов оставался running через 22 секунды. При дальнейшей остановке SIGINT новое соединение получило 1012, процесс вышел с кодом 1 через 11,7 секунды. Ожидаемая ошибка в продолжении не наблюдалась.",
+  "inventory_story": "6-016",
+  "operation_ref": "/groups/1"
+}

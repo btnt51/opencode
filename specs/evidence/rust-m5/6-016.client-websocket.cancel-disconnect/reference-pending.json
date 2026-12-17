@@ -1,0 +1,803 @@
+{
+  "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "platform": "linux-arm64-gnu",
+  "network": "loopback",
+  "net": "net:[4026532566]",
+  "observer_sha256": "97b6bfe8b70eb476cdabd279ab3750f4404f453e4050552b962993bafdd5ba65",
+  "profiles": [
+    {
+      "trusted_allow": [],
+      "execute": "deny",
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-ws-232-uprmskd9/project",
+      "version": "2.3.2",
+      "scenarios": [
+        {
+          "message": "WS_INTERRUPT",
+          "session_id": "ses_d7df46b43ffeC1T2uy3P1XsS16",
+          "call_id": "call-ws-interrupt",
+          "frames": [
+            {
+              "value": {
+                "jsonrpc": "2.0",
+                "method": "notifications/cancelled",
+                "params": {
+                  "requestId": 2,
+                  "reason": "AbortError: The operation was aborted."
+                }
+              },
+              "at_ns": 558643222231775
+            }
+          ],
+          "started_ns": 558642793202545,
+          "prompt_http": 200,
+          "received_ns": 558643154142427,
+          "call": {
+            "method": "tools/call",
+            "params": {
+              "name": "open_terminal",
+              "arguments": {
+                "message": "WS_INTERRUPT"
+              },
+              "_meta": {
+                "ai.opencode/sessionID": "ses_d7df46b43ffeC1T2uy3P1XsS16",
+                "progressToken": 2
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 2
+          },
+          "action_ns": 558643154739644,
+          "interrupt": {
+            "status": 200,
+            "reply": {
+              "interrupted": true
+            },
+            "return_ns": 558643220267253
+          },
+          "settled": true,
+          "terminal": [
+            {
+              "id": "evt_2820b968e001yJZRa6HBcBKK17",
+              "created": 1797478127246,
+              "type": "session.execution.interrupted",
+              "data": {
+                "sessionID": "ses_d7df46b43ffeC1T2uy3P1XsS16",
+                "reason": "user"
+              },
+              "durable": {
+                "aggregateID": "ses_d7df46b43ffeC1T2uy3P1XsS16",
+                "seq": 13,
+                "version": 1
+              }
+            }
+          ],
+          "settled_ns": 558643252132731,
+          "history": [
+            {
+              "id": "msg_2820b9506001TSKYhHQSP6X83i",
+              "time": {
+                "created": 1797478126915
+              },
+              "text": "Check WS fixture WS_INTERRUPT",
+              "type": "user"
+            },
+            {
+              "id": "msg_2820b9573001sEpdf2z7oH3oM4",
+              "time": {
+                "created": 1797478126991,
+                "firstToken": 1797478127056,
+                "streamed": 1797478127130,
+                "completed": 1797478127223
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-ws-interrupt",
+                  "name": "tui_open_terminal",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "WS_INTERRUPT"
+                    },
+                    "error": {
+                      "type": "aborted",
+                      "message": "Tool execution interrupted"
+                    }
+                  },
+                  "time": {
+                    "created": 1797478127070,
+                    "ran": 1797478127112,
+                    "completed": 1797478127211
+                  }
+                }
+              ],
+              "finish": "error",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "error": {
+                "type": "aborted",
+                "message": "Step interrupted"
+              }
+            },
+            {
+              "id": "msg_2820b968e001yJZRa6HBcBKK17",
+              "time": {
+                "created": 1797478127246
+              },
+              "type": "idle",
+              "outcome": "interrupted"
+            }
+          ],
+          "late": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "LATE_WS_RESULT"
+                }
+              ]
+            }
+          },
+          "late_ns": 558643268927325,
+          "after_late": [
+            {
+              "id": "msg_2820b9506001TSKYhHQSP6X83i",
+              "time": {
+                "created": 1797478126915
+              },
+              "text": "Check WS fixture WS_INTERRUPT",
+              "type": "user"
+            },
+            {
+              "id": "msg_2820b9573001sEpdf2z7oH3oM4",
+              "time": {
+                "created": 1797478126991,
+                "firstToken": 1797478127056,
+                "streamed": 1797478127130,
+                "completed": 1797478127223
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-ws-interrupt",
+                  "name": "tui_open_terminal",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "WS_INTERRUPT"
+                    },
+                    "error": {
+                      "type": "aborted",
+                      "message": "Tool execution interrupted"
+                    }
+                  },
+                  "time": {
+                    "created": 1797478127070,
+                    "ran": 1797478127112,
+                    "completed": 1797478127211
+                  }
+                }
+              ],
+              "finish": "error",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "error": {
+                "type": "aborted",
+                "message": "Step interrupted"
+              }
+            },
+            {
+              "id": "msg_2820b968e001yJZRa6HBcBKK17",
+              "time": {
+                "created": 1797478127246
+              },
+              "type": "idle",
+              "outcome": "interrupted"
+            }
+          ],
+          "after_late_terminal": [
+            {
+              "id": "evt_2820b968e001yJZRa6HBcBKK17",
+              "created": 1797478127246,
+              "type": "session.execution.interrupted",
+              "data": {
+                "sessionID": "ses_d7df46b43ffeC1T2uy3P1XsS16",
+                "reason": "user"
+              },
+              "durable": {
+                "aggregateID": "ses_d7df46b43ffeC1T2uy3P1XsS16",
+                "seq": 13,
+                "version": 1
+              }
+            }
+          ],
+          "before_next_ns": 558643729078020,
+          "next_prompt_http": 200,
+          "done": true,
+          "done_ns": 558643995769939,
+          "final_history": [
+            {
+              "id": "msg_2820b9506001TSKYhHQSP6X83i",
+              "time": {
+                "created": 1797478126915
+              },
+              "text": "Check WS fixture WS_INTERRUPT",
+              "type": "user"
+            },
+            {
+              "id": "msg_2820b9573001sEpdf2z7oH3oM4",
+              "time": {
+                "created": 1797478126991,
+                "firstToken": 1797478127056,
+                "streamed": 1797478127130,
+                "completed": 1797478127223
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-ws-interrupt",
+                  "name": "tui_open_terminal",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "WS_INTERRUPT"
+                    },
+                    "error": {
+                      "type": "aborted",
+                      "message": "Tool execution interrupted"
+                    }
+                  },
+                  "time": {
+                    "created": 1797478127070,
+                    "ran": 1797478127112,
+                    "completed": 1797478127211
+                  }
+                }
+              ],
+              "finish": "error",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "error": {
+                "type": "aborted",
+                "message": "Step interrupted"
+              }
+            },
+            {
+              "id": "msg_2820b968e001yJZRa6HBcBKK17",
+              "time": {
+                "created": 1797478127246
+              },
+              "type": "idle",
+              "outcome": "interrupted"
+            },
+            {
+              "id": "msg_2820b98c1001PTZhTFAjpIEAN6",
+              "time": {
+                "created": 1797478127850
+              },
+              "text": "Continue after held work.",
+              "type": "user"
+            },
+            {
+              "id": "msg_2820b9909001it61QE7rtVMfmi",
+              "time": {
+                "created": 1797478127914,
+                "firstToken": 1797478127953,
+                "streamed": 1797478127987,
+                "completed": 1797478127999
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_WS_INTERRUPT"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2820b99920019DiQ9DOL5O3eEG",
+              "time": {
+                "created": 1797478128018
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ],
+          "terminal_after": [
+            {
+              "id": "evt_2820b968e001yJZRa6HBcBKK17",
+              "created": 1797478127246,
+              "type": "session.execution.interrupted",
+              "data": {
+                "sessionID": "ses_d7df46b43ffeC1T2uy3P1XsS16",
+                "reason": "user"
+              },
+              "durable": {
+                "aggregateID": "ses_d7df46b43ffeC1T2uy3P1XsS16",
+                "seq": 13,
+                "version": 1
+              }
+            },
+            {
+              "id": "evt_2820b99920019DiQ9DOL5O3eEG",
+              "created": 1797478128018,
+              "type": "session.execution.succeeded",
+              "data": {
+                "sessionID": "ses_d7df46b43ffeC1T2uy3P1XsS16"
+              },
+              "durable": {
+                "aggregateID": "ses_d7df46b43ffeC1T2uy3P1XsS16",
+                "seq": 23,
+                "version": 1
+              }
+            }
+          ],
+          "requests": [
+            {
+              "case": "WS_INTERRUPT",
+              "at_ns": 558642971782417,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [],
+              "tool_results": [],
+              "response_delta": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "call-ws-interrupt",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\": \"WS_INTERRUPT\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            },
+            {
+              "case": "WS_INTERRUPT",
+              "at_ns": 558643891246425,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-ws-interrupt",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\":\"WS_INTERRUPT\"}"
+                    }
+                  }
+                ]
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-ws-interrupt",
+                  "content": "{\"error\":{\"type\":\"aborted\",\"message\":\"Tool execution interrupted\"},\"content\":[]}"
+                }
+              ],
+              "response_delta": {
+                "role": "assistant",
+                "content": "FINISHED_WS_INTERRUPT"
+              },
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "message": "WS_DISCONNECT",
+          "session_id": "ses_d7df46647ffexF0Cjl5yjpAfqQ",
+          "call_id": "call-ws-disconnect",
+          "frames": [
+            {
+              "value": {
+                "close_code": 1000,
+                "reason": ""
+              },
+              "at_ns": 558644240953782
+            }
+          ],
+          "started_ns": 558644041711976,
+          "prompt_http": 200,
+          "received_ns": 558644239769272,
+          "call": {
+            "method": "tools/call",
+            "params": {
+              "name": "open_terminal",
+              "arguments": {
+                "message": "WS_DISCONNECT"
+              },
+              "_meta": {
+                "ai.opencode/sessionID": "ses_d7df46647ffexF0Cjl5yjpAfqQ",
+                "progressToken": 3
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 3
+          },
+          "action_ns": 558644240676673,
+          "done": false,
+          "done_ns": 558666245902219,
+          "final_history": [
+            {
+              "id": "msg_2820b99e1001SV6yygxghBR7D3",
+              "time": {
+                "created": 1797478128134
+              },
+              "text": "Check WS fixture WS_DISCONNECT",
+              "type": "user"
+            },
+            {
+              "id": "msg_2820b9a1b001RUzMT5wLtVaxoV",
+              "time": {
+                "created": 1797478128172,
+                "firstToken": 1797478128233,
+                "streamed": 1797478128273
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-ws-disconnect",
+                  "name": "tui_open_terminal",
+                  "executed": false,
+                  "state": {
+                    "status": "running",
+                    "input": {
+                      "message": "WS_DISCONNECT"
+                    },
+                    "metadata": {}
+                  },
+                  "time": {
+                    "created": 1797478128243,
+                    "ran": 1797478128263
+                  }
+                }
+              ]
+            }
+          ],
+          "terminal_after": [],
+          "requests": [
+            {
+              "case": "WS_DISCONNECT",
+              "at_ns": 558644137123374,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [],
+              "tool_results": [],
+              "response_delta": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "call-ws-disconnect",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\": \"WS_DISCONNECT\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ]
+        }
+      ],
+      "status": 101,
+      "frames": [
+        {
+          "direction": "from_opencode",
+          "value": {
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "elicitation": {
+                  "form": {},
+                  "url": {}
+                },
+                "roots": {}
+              },
+              "clientInfo": {
+                "name": "opencode",
+                "version": "2.3.2"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 0
+          }
+        },
+        {
+          "direction": "to_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "id": 0,
+            "result": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "tools": {}
+              },
+              "serverInfo": {
+                "name": "tui",
+                "version": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "direction": "from_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        },
+        {
+          "direction": "from_opencode",
+          "value": {
+            "method": "tools/list",
+            "jsonrpc": "2.0",
+            "id": 1
+          }
+        },
+        {
+          "direction": "to_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "tools": [
+                {
+                  "name": "open_terminal",
+                  "description": "Open a terminal",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "upgraded_ns": 558639480120849,
+      "listed_ns": 558641951364924,
+      "after_close": {
+        "prompt_http": 200,
+        "done": true,
+        "history": [
+          {
+            "id": "msg_2820bf28b001RoDSeBFbmGchU8",
+            "time": {
+              "created": 1797478150835
+            },
+            "text": "Check WS fixture WS_AFTER",
+            "type": "user"
+          },
+          {
+            "id": "msg_2820bf2cf001MCWF7uSFoOTeHY",
+            "time": {
+              "created": 1797478150885,
+              "firstToken": 1797478150909,
+              "streamed": 1797478150935,
+              "completed": 1797478150942
+            },
+            "type": "assistant",
+            "agent": "native",
+            "model": {
+              "id": "policy-model",
+              "providerID": "native",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "FINISHED_WS_AFTER"
+              }
+            ],
+            "finish": "stop",
+            "rawFinish": "stop",
+            "cost": 0,
+            "tokens": {
+              "input": 8,
+              "output": 4,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            }
+          },
+          {
+            "id": "msg_2820bf332001wo1cx5SSKBTAUQ",
+            "time": {
+              "created": 1797478150963
+            },
+            "type": "idle",
+            "outcome": "succeeded"
+          }
+        ],
+        "requests": [
+          {
+            "case": "WS_AFTER",
+            "at_ns": 558666848380033,
+            "tools": [],
+            "assistant_calls": [],
+            "tool_results": [],
+            "response_delta": {
+              "role": "assistant",
+              "content": "FINISHED_WS_AFTER"
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "service_alive_at_check": true,
+      "sse_cleanup": {
+        "reader_joined": true,
+        "event_error": null
+      },
+      "idle_attachment": {
+        "status": 101,
+        "frames": [
+          {
+            "value": {
+              "close_code": 1012,
+              "reason": "location shut down"
+            },
+            "at_ns": 558667659362104
+          }
+        ],
+        "upgraded_ns": 558666976392165,
+        "listed_ns": 558666988470313,
+        "sent_sigint_ns": 558667438575423,
+        "pid_exit_after_sigint": 1,
+        "collected_ns": 558679151962907
+      },
+      "service_stop_start_ns": 558679152338367,
+      "exit_code": 1,
+      "reaped": true,
+      "files_unchanged": true,
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    }
+  ]
+}

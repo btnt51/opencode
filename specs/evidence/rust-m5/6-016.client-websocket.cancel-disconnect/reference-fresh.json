@@ -1,0 +1,497 @@
+{
+  "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "platform": "linux-arm64-gnu",
+  "network": "loopback",
+  "net": "net:[4026532566]",
+  "observer_sha256": "13abc8e04d34d19570642c965e79f21677552794e8db165293349a2b06cdb36e",
+  "profiles": [
+    {
+      "trusted_allow": [],
+      "execute": "deny",
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-ws-232-nspwza32/project",
+      "version": "2.3.2",
+      "scenarios": [
+        {
+          "message": "WS_DISCONNECT",
+          "session_id": "ses_d7df26709ffejRQ5BPh8zCGpVl",
+          "call_id": "call-ws-disconnect",
+          "frames": [
+            {
+              "value": {
+                "close_code": 1000,
+                "reason": ""
+              },
+              "at_ns": 558775261291068
+            }
+          ],
+          "started_ns": 558774949639385,
+          "prompt_http": 200,
+          "received_ns": 558775260469074,
+          "call": {
+            "method": "tools/call",
+            "params": {
+              "name": "open_terminal",
+              "arguments": {
+                "message": "WS_DISCONNECT"
+              },
+              "_meta": {
+                "ai.opencode/sessionID": "ses_d7df26709ffejRQ5BPh8zCGpVl",
+                "progressToken": 2
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 2
+          },
+          "action_ns": 558775260989607,
+          "tcp_closed_ns": 558775261390975,
+          "done": true,
+          "done_ns": 558775774243108,
+          "final_history": [
+            {
+              "id": "msg_2820d9940001GO9WH6BaMu1rVa",
+              "time": {
+                "created": 1797478259068
+              },
+              "text": "Check WS fixture WS_DISCONNECT",
+              "type": "user"
+            },
+            {
+              "id": "msg_2820d99ab001lioGeST9uA0AsT",
+              "time": {
+                "created": 1797478259142,
+                "firstToken": 1797478259207,
+                "streamed": 1797478259280,
+                "completed": 1797478259325
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-ws-disconnect",
+                  "name": "tui_open_terminal",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "WS_DISCONNECT"
+                    },
+                    "error": {
+                      "type": "tool.execution",
+                      "message": "MCP tool \"open_terminal\" on client \"tui\" failed: Connection closed"
+                    }
+                  },
+                  "time": {
+                    "created": 1797478259221,
+                    "ran": 1797478259263,
+                    "completed": 1797478259314
+                  }
+                }
+              ],
+              "finish": "tool-calls",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2820d9b07001mncAi7yaf42JMb",
+              "time": {
+                "created": 1797478259487,
+                "firstToken": 1797478259579,
+                "streamed": 1797478259612,
+                "completed": 1797478259622
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_WS_DISCONNECT"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_2820d9bbc001XT7DRBe9T3R2AG",
+              "time": {
+                "created": 1797478259644
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ],
+          "terminal_after": [
+            {
+              "id": "evt_2820d9bbc001XT7DRBe9T3R2AG",
+              "created": 1797478259644,
+              "type": "session.execution.succeeded",
+              "data": {
+                "sessionID": "ses_d7df26709ffejRQ5BPh8zCGpVl"
+              },
+              "durable": {
+                "aggregateID": "ses_d7df26709ffejRQ5BPh8zCGpVl",
+                "seq": 19,
+                "version": 1
+              }
+            }
+          ],
+          "requests": [
+            {
+              "case": "WS_DISCONNECT",
+              "at_ns": 558775122650420,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [],
+              "tool_results": [],
+              "response_delta": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "call-ws-disconnect",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\": \"WS_DISCONNECT\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            },
+            {
+              "case": "WS_DISCONNECT",
+              "at_ns": 558775465354792,
+              "tools": [],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-ws-disconnect",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\":\"WS_DISCONNECT\"}"
+                    }
+                  }
+                ]
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-ws-disconnect",
+                  "content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"MCP tool \\\"open_terminal\\\" on client \\\"tui\\\" failed: Connection closed\"},\"content\":[]}"
+                }
+              ],
+              "response_delta": {
+                "role": "assistant",
+                "content": "FINISHED_WS_DISCONNECT"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "active_after_close": {},
+          "requests_before_interrupt": [
+            {
+              "case": "WS_DISCONNECT",
+              "at_ns": 558775122650420,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [],
+              "tool_results": [],
+              "response_delta": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "call-ws-disconnect",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\": \"WS_DISCONNECT\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            },
+            {
+              "case": "WS_DISCONNECT",
+              "at_ns": 558775465354792,
+              "tools": [],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-ws-disconnect",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\":\"WS_DISCONNECT\"}"
+                    }
+                  }
+                ]
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-ws-disconnect",
+                  "content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"MCP tool \\\"open_terminal\\\" on client \\\"tui\\\" failed: Connection closed\"},\"content\":[]}"
+                }
+              ],
+              "response_delta": {
+                "role": "assistant",
+                "content": "FINISHED_WS_DISCONNECT"
+              },
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      ],
+      "status": 101,
+      "frames": [
+        {
+          "direction": "from_opencode",
+          "value": {
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "elicitation": {
+                  "form": {},
+                  "url": {}
+                },
+                "roots": {}
+              },
+              "clientInfo": {
+                "name": "opencode",
+                "version": "2.3.2"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 0
+          }
+        },
+        {
+          "direction": "to_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "id": 0,
+            "result": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "tools": {}
+              },
+              "serverInfo": {
+                "name": "tui",
+                "version": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "direction": "from_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        },
+        {
+          "direction": "from_opencode",
+          "value": {
+            "method": "tools/list",
+            "jsonrpc": "2.0",
+            "id": 1
+          }
+        },
+        {
+          "direction": "to_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "tools": [
+                {
+                  "name": "open_terminal",
+                  "description": "Open a terminal",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "upgraded_ns": 558771668171758,
+      "listed_ns": 558774142048385,
+      "after_close": {
+        "prompt_http": 200,
+        "done": true,
+        "history": [
+          {
+            "id": "msg_2820d9e910011fOUHbk09E9hFz",
+            "time": {
+              "created": 1797478260417
+            },
+            "text": "Check WS fixture WS_AFTER",
+            "type": "user"
+          },
+          {
+            "id": "msg_2820d9ed9001ItROH3dllmnzKS",
+            "time": {
+              "created": 1797478260459,
+              "firstToken": 1797478260490,
+              "streamed": 1797478260532,
+              "completed": 1797478260544
+            },
+            "type": "assistant",
+            "agent": "native",
+            "model": {
+              "id": "policy-model",
+              "providerID": "native",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "FINISHED_WS_AFTER"
+              }
+            ],
+            "finish": "stop",
+            "rawFinish": "stop",
+            "cost": 0,
+            "tokens": {
+              "input": 8,
+              "output": 4,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            }
+          },
+          {
+            "id": "msg_2820d9f54001RX5BJlwY9dXq4X",
+            "time": {
+              "created": 1797478260564
+            },
+            "type": "idle",
+            "outcome": "succeeded"
+          }
+        ],
+        "requests": [
+          {
+            "case": "WS_AFTER",
+            "at_ns": 558776425155504,
+            "tools": [],
+            "assistant_calls": [],
+            "tool_results": [],
+            "response_delta": {
+              "role": "assistant",
+              "content": "FINISHED_WS_AFTER"
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "service_alive_at_check": true,
+      "sse_cleanup": {
+        "reader_joined": true,
+        "event_error": null
+      },
+      "idle_attachment": {
+        "status": 101,
+        "frames": [
+          {
+            "value": {
+              "close_code": 1012,
+              "reason": "location shut down"
+            },
+            "at_ns": 558777290780452
+          }
+        ],
+        "upgraded_ns": 558776595364579,
+        "listed_ns": 558776602402118,
+        "sent_sigint_ns": 558777052499358,
+        "pid_exit_after_sigint": 130,
+        "collected_ns": 558777456162693
+      },
+      "service_stop_start_ns": 558777456341747,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    }
+  ]
+}
