@@ -803,6 +803,12 @@ impl Adapter {
                 if result == Err("PROVIDER_DISABLED") {
                     execution["error"] = json!({"type":"provider.no-route","message":format!("Model unavailable: native/{}",c.model)});
                 }
+                if result == Err("PROVIDER_AUTH")
+                    && state["providerError"]["type"] == "provider.auth"
+                    && state["providerError"]["message"].is_string()
+                {
+                    execution["error"] = state["providerError"].clone();
+                }
                 save_execution(&db, s, &execution)?;
                 let mut event = if interrupted {
                     json!({"event":"execution.interrupted","sessionID":s,"itemID":root,"reason":reason})
@@ -811,6 +817,12 @@ impl Adapter {
                 } else {
                     json!({"event":"execution.completed","sessionID":s,"itemID":root,"steps":steps})
                 };
+                if let Some(error) = execution
+                    .get("error")
+                    .filter(|_| result == Err("PROVIDER_AUTH"))
+                {
+                    event["error"] = error.clone();
+                }
                 if state["physicalAttempts"].is_number() {
                     event["physicalAttempts"] = state["physicalAttempts"].clone();
                 }

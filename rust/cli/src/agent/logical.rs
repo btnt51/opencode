@@ -1376,6 +1376,15 @@ impl Driver for Native<'_> {
                     })
                     .collect::<Result<serde_json::Map<String, Value>>>()?;
                 let result = self.bridge.lock().await.call(json!({"op":"model.request","instance":instance,"event":{"sessionID":self.session,"agent":"m2a","model":{"id":self.c.model,"providerID":"native"},"kind":"primary","headers":values,"baseURL":base.as_str()}})).await.map_err(|_| "BRIDGE_FAILED")?;
+                if result["authorizationError"]["type"] == "provider.auth"
+                    && result["authorizationError"]["message"].is_string()
+                {
+                    let db = self.db.lock().unwrap();
+                    let mut state = super::claim(&db, &self.session)?.ok_or("STORAGE_FAILED")?;
+                    state["providerError"] = result["authorizationError"].clone();
+                    super::save_claim(&db, &self.session, &state)?;
+                    return Err("PROVIDER_AUTH");
+                }
                 let base = result["baseURL"].as_str().ok_or("BRIDGE_FAILED")?;
                 url = reqwest::Url::parse(base).map_err(|_| "BRIDGE_FAILED")?;
                 if !["http", "https"].contains(&url.scheme())

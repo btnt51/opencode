@@ -17,6 +17,7 @@ pub(super) struct Api {
     db: Mutex<Connection>,
     directory: String,
     model: String,
+    execution_history: bool,
     project: Value,
     worktree_access: Box<dyn Fn(&std::path::Path) -> bool + Send + Sync>,
     config: tui_config::Config,
@@ -82,6 +83,8 @@ impl Api {
             db: Mutex::new(db),
             directory: get("--directory")?.into(),
             model: get("--model")?.into(),
+            execution_history: get("--step-accounting").ok() == Some("logical")
+                && get("--instructions").ok() == Some("v2"),
             project,
             worktree_access,
             catalog: crate::model_selection::Catalog::new(&config.entries, &config.models),
@@ -371,6 +374,10 @@ impl Api {
                             return;
                         }
                     }
+                    if self.execution_history && !self.save_message(sid,json!({"id":self.id("msg"),"type":"idle","outcome":"succeeded","time":{"created":now()}})) {
+                        self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                        return;
+                    }
                     self.event("session.execution.succeeded", json!({"sessionID":sid}));
                 } else if event["event"] == "execution.interrupted" {
                     if event["reason"] != "shutdown" {
@@ -389,7 +396,17 @@ impl Api {
                     }
                     self.event("session.execution.interrupted",json!({"sessionID":sid,"reason":if event["reason"] == "shutdown" {"shutdown"} else {"user"}}));
                 } else {
-                    let error = json!({"type":"provider","message":"Native execution failed"});
+                    let error = if event["error"]["type"] == "provider.auth"
+                        && event["error"]["message"].is_string()
+                    {
+                        event["error"].clone()
+                    } else {
+                        json!({"type":"provider","message":"Native execution failed"})
+                    };
+                    if self.execution_history && error["type"] == "provider.auth" && !self.save_message(sid,json!({"id":self.id("msg"),"type":"idle","outcome":"failed","error":error,"time":{"created":now()}})) {
+                        self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                        return;
+                    }
                     if let Some(span) = span {
                         self.event(
                             "session.step.failed",
@@ -867,6 +884,28 @@ fn reconcile_history<'a>(
             return Err(());
         }
         result.push(value);
+    }
+    // Terminal outcomes are projections of native execution events, anchored
+    // to the preceding persisted message rather than the current execution.
+    for (index, value) in projected
+        .iter()
+        .enumerate()
+        .filter(|(_, value)| value["type"] == "idle")
+    {
+        let id = value["id"].as_str().filter(|id| !id.is_empty()).ok_or(())?;
+        if preserved_time(&value["time"]["created"]).is_none() || !ids.insert(id.to_owned()) {
+            return Err(());
+        }
+        let at = projected[..index]
+            .iter()
+            .rev()
+            .find_map(|previous| {
+                result
+                    .iter()
+                    .position(|message| message["id"] == previous["id"])
+            })
+            .map_or(0, |at| at + 1);
+        result.insert(at, value.clone());
     }
     for (index, value) in projected
         .iter()

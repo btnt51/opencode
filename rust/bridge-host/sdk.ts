@@ -479,7 +479,31 @@ export async function createSDK(
       modelPrepare: (input, signal) => track(Effect.runPromise(sdk.bridge.modelPrepare(input, { location }), { signal })),
       modelHttp: (input, signal) => track(Effect.runPromise(sdk.bridge.modelHttp(input, { location }), { signal })),
       modelExecute: (input, signal) => track(Effect.runPromise(sdk.bridge.modelExecute(input, { location }), { signal })),
-      modelRequest: (event, signal) => track(Effect.runPromise(sdk.bridge.modelRequest(event, { location }), { signal })),
+      modelRequest: (event, signal) => {
+        // Hook declarations exclude failures, but callbacks may resolve an integration's unknown error channel.
+        const request: Effect.Effect<SessionModelRequest, unknown> = sdk.bridge.modelRequest(event, { location })
+        return track(
+          Effect.runPromise(
+            request.pipe(
+              Effect.catchIf(
+                (error: unknown): error is { _tag: "Integration.Authorization"; message: string } =>
+                  typeof error === "object" && error !== null && "_tag" in error &&
+                  error._tag === "Integration.Authorization" && "message" in error && typeof error.message === "string",
+                (error) => Effect.succeed({
+                  authorizationError: {
+                    type: "provider.auth",
+                    // Never move credential-bearing diagnostics across the native/public boundary.
+                    message: /\bbearer\s+\S+|\b(?:(?:access|refresh|id)[\s_-]*token|api[\s_-]*key|client[\s_-]*secret|password|access|refresh|token|authorization)\b["']?\s*[:=]\s*\S/i.test(error.message)
+                      ? "Authorization failed"
+                      : error.message,
+                  },
+                }),
+              ),
+            ),
+            { signal },
+          ),
+        )
+      },
       async retry(event, signal) {
         return retryResult(await track(Effect.runPromise(sdk.bridge.retry(event, { location }), { signal })))
       },
