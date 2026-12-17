@@ -104,6 +104,11 @@ impl Api {
     fn location(&self) -> Value {
         json!({"directory":self.directory,"project":self.project})
     }
+    fn agents(&self) -> Vec<Value> {
+        vec![
+            json!({"id":"rust","name":"rust","description":"Experimental native text-only backend","mode":"primary","hidden":false,"model":self.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}),
+        ]
+    }
     fn model_info(&self) -> Value {
         json!({"id":self.model,"modelID":self.model,"providerID":"rust","name":format!("{} (experimental text-only)",self.model),"capabilities":{"tools":false,"input":["text"],"output":["text"]},"variants":[],"time":{"released":0},"cost":[],"status":"alpha","enabled":true,"limit":{"context":65536,"output":256}})
     }
@@ -1339,9 +1344,7 @@ async fn route_api(
                 Some(json!({"location":location,"data":data}))
             }
             "/api/model/default" => Some(json!({"location":location,"data":api.model_info()})),
-            "/api/agent" => Some(
-                json!({"location":location,"data":[{"id":"rust","name":"rust","description":"Experimental native text-only backend","mode":"primary","hidden":false,"model":api.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}]}),
-            ),
+            "/api/agent" => Some(json!({"location":location,"data":api.agents()})),
             "/api/provider" => Some(
                 json!({"location":location,"data":if api.config.providers.is_empty() { vec![json!({"id":"rust","name":"Experimental native text-only","activation":"enabled","package":"rust"})] } else { api.config.providers.clone() }}),
             ),

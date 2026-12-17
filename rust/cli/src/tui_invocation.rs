@@ -69,6 +69,32 @@ pub(super) async fn route(
     let Some(template) = api.discovery.templates.get(name).and_then(Value::as_str) else {
         return failure(501, "Command execution unsupported");
     };
+    if let Some(agent) = api
+        .discovery
+        .command_agents
+        .get(name)
+        .and_then(Value::as_str)
+    {
+        if !api.agents().iter().any(|entry| entry["id"] == agent) {
+            return reply(
+                500,
+                json!({"_tag":"CommandExecutionError","command":name,"message":format!("Agent not found: {agent}")}),
+            );
+        }
+    }
+    if let Some(skills) = body["skills"].as_array() {
+        let available = api.discovery.skills.lock().unwrap();
+        if skills.iter().any(|attachment| {
+            !available
+                .iter()
+                .any(|skill| skill["id"] == attachment["id"])
+        }) {
+            return reply(
+                500,
+                json!({"_tag":"CommandExecutionError","command":name,"message":""}),
+            );
+        }
+    }
     if ["files", "agents", "skills"]
         .iter()
         .any(|key| body[*key].as_array().is_some_and(|items| !items.is_empty()))

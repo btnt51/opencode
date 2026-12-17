@@ -11,6 +11,7 @@ pub(super) struct Catalog {
     pub(super) skills: Arc<Mutex<Vec<Value>>>,
     pub(super) commands: Vec<Value>,
     pub(super) templates: Map<String, Value>,
+    pub(super) command_agents: Map<String, Value>,
     pub(super) builtin_commands: HashSet<String>,
 }
 
@@ -27,6 +28,7 @@ impl Catalog {
         let mut skills = builtins(entries);
         let mut commands = Map::new();
         let mut templates = Map::new();
+        let mut command_agents = Map::new();
         let mut builtin_commands = HashSet::new();
         for (name, description) in [
             ("init", "guided AGENTS.md setup"),
@@ -148,6 +150,10 @@ impl Catalog {
                         command["description"] = json!(description);
                     }
                     builtin_commands.remove(name);
+                    command_agents.remove(name);
+                    if let Some(agent) = item.get("agent").filter(|agent| agent.is_string()) {
+                        command_agents.insert(name.clone(), agent.clone());
+                    }
                     templates.insert(name.clone(), item["template"].clone());
                     commands.insert(name.clone(), command);
                 }
@@ -191,6 +197,10 @@ impl Catalog {
                     command["description"] = description.clone();
                 }
                 builtin_commands.remove(name);
+                command_agents.remove(name);
+                if let Some(agent) = data.get("agent").filter(|agent| agent.is_string()) {
+                    command_agents.insert(name.to_owned(), agent.clone());
+                }
                 templates.insert(
                     name.to_owned(),
                     json!(super::command_render::trim(&content)),
@@ -198,7 +208,8 @@ impl Catalog {
                 commands.insert(name.to_owned(), command);
             }
         }
-        let skills = Arc::new(Mutex::new(fold_skills(&layers)));
+        let policies = skill_policies(entries);
+        let skills = Arc::new(Mutex::new(fold_skills(&layers, &policies)));
         if !remote.is_empty() {
             let published = skills.clone();
             tokio::spawn(async move {
@@ -216,7 +227,7 @@ impl Catalog {
                     }
                     // Re-fold fixed source positions so a late URL response
                     // never wins over a higher-priority local document source.
-                    *published.lock().unwrap() = fold_skills(&layers);
+                    *published.lock().unwrap() = fold_skills(&layers, &policies);
                 }
             });
         }
@@ -224,17 +235,71 @@ impl Catalog {
             skills,
             commands: commands.into_iter().map(|(_, command)| command).collect(),
             templates,
+            command_agents,
             builtin_commands,
         }
     }
 }
 
-fn fold_skills(layers: &[Map<String, Value>]) -> Vec<Value> {
+fn fold_skills(layers: &[Map<String, Value>], policies: &[(regex::Regex, bool)]) -> Vec<Value> {
     let mut skills = Map::new();
     for layer in layers {
         skills.extend(layer.iter().map(|(id, skill)| (id.clone(), skill.clone())));
     }
-    skills.into_iter().map(|(_, skill)| skill).collect()
+    skills
+        .into_iter()
+        .filter(|(id, _)| {
+            policies
+                .iter()
+                .rev()
+                .find(|(pattern, _)| pattern.is_match(&id.replace('\\', "/")))
+                .is_none_or(|(_, allowed)| *allowed)
+        })
+        .map(|(_, skill)| skill)
+        .collect()
+}
+
+fn skill_policies(entries: &[Value]) -> Vec<(regex::Regex, bool)> {
+    if !tui_config::plugin_enabled(entries, "opencode.config.policy") {
+        return Vec::new();
+    }
+    // ManagedPolicy reverses documents and then uses the last matching rule.
+    entries
+        .iter()
+        .filter(|entry| entry["type"] == "document")
+        .rev()
+        .filter_map(|entry| entry["info"]["policies"].as_array())
+        .flatten()
+        .filter_map(|policy| {
+            let resource = policy["resource"].as_str()?;
+            let resource = match policy["action"].as_str()? {
+                "skill.use" => resource,
+                "integration.use" => resource.strip_prefix("skill:")?,
+                _ => return None,
+            };
+            let allowed = match policy["effect"].as_str()? {
+                "allow" => true,
+                "deny" => false,
+                _ => return None,
+            };
+            let pattern = resource
+                .replace('\\', "/")
+                .chars()
+                .map(|character| match character {
+                    '*' => ".*".to_owned(),
+                    '?' => ".".to_owned(),
+                    _ => regex::escape(&character.to_string()),
+                })
+                .collect::<String>();
+            let pattern = pattern
+                .strip_suffix(" .*")
+                .map_or_else(|| pattern.clone(), |prefix| format!("{prefix}( .*)?"));
+            Some((
+                regex::Regex::new(&format!("(?s)^{pattern}$")).ok()?,
+                allowed,
+            ))
+        })
+        .collect()
 }
 
 fn absolute(path: impl AsRef<Path>) -> PathBuf {
