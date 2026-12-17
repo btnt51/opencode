@@ -2,6 +2,7 @@
 
 import base64
 import contextlib
+import hashlib
 import http.server
 import json
 import os
@@ -21,6 +22,8 @@ from pathlib import Path
 
 
 MANAGED_DIR = Path("/etc/opencode")
+BROWSER_FIXTURE_SHA256 = "4d5eaff3777cf2fc19c83097e4a1889077320410b2a7162094b31e13f171d0f8"
+BROWSER_CONTENT_SHA256 = "9d7315546d3dabf13eb0f81d1ee5635814dd6735523a06ca53cf7f7a61498f8a"
 
 
 class ModelHandler(http.server.BaseHTTPRequestHandler):
@@ -123,7 +126,7 @@ class SkillDiscoveryTests(unittest.TestCase):
         return {"root": root, "home": home, "project": project, "tmp": tmp, "xdg": config, "env": env}
 
     @contextlib.contextmanager
-    def managed_source(self, env, documents=None):
+    def managed_source(self, env, documents=None, include_managed_skills=True):
         managed_value = os.environ.get("OPENCODE_TEST_MANAGED_DIR")
         if managed_value != str(MANAGED_DIR):
             raise AssertionError("OPENCODE_TEST_MANAGED_DIR must name the isolated /etc/opencode mount")
@@ -135,9 +138,10 @@ class SkillDiscoveryTests(unittest.TestCase):
         self.assertFalse(any((MANAGED_DIR / name).exists() for name in ("opencode.json", "opencode.jsonc")),
                          "managed fixture filenames are already occupied")
         managed_skill_files = [MANAGED_DIR / "skill" / "collision" / "SKILL.md",
-                               MANAGED_DIR / "skills" / "collision" / "SKILL.md"]
-        self.assertFalse(any(path.exists() or path.parent.exists() for path in managed_skill_files),
-                         "managed skill fixture paths are already occupied")
+                               MANAGED_DIR / "skills" / "collision" / "SKILL.md"] if include_managed_skills else []
+        if include_managed_skills:
+            self.assertFalse(any(path.exists() or path.parent.exists() for path in managed_skill_files),
+                             "managed skill fixture paths are already occupied")
         created_directories = []
         try:
             for path, content in zip(managed_paths, documents.values()):
@@ -189,7 +193,8 @@ class SkillDiscoveryTests(unittest.TestCase):
         self.fail("serve ready event was not received within 70 seconds")
 
     @contextlib.contextmanager
-    def serve(self, profile, extra_env=None, unset_env=(), managed_documents=None):
+    def serve(self, profile, extra_env=None, unset_env=(), managed_documents=None,
+              include_managed_skills=True):
         binary, bun, host = self.runtime()
         ModelHandler.requests_seen = 0
         model_server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), ModelHandler)
@@ -203,7 +208,8 @@ class SkillDiscoveryTests(unittest.TestCase):
             env.pop(name, None)
         env.update(extra_env or {})
         db_file = profile["root"] / ("m5-storage-" + uuid.uuid4().hex + ".sqlite")
-        with self.managed_source(env, documents=managed_documents):
+        with self.managed_source(env, documents=managed_documents,
+                                 include_managed_skills=include_managed_skills):
             process = subprocess.Popen(
                 [binary, "serve", "--db", str(db_file), "--directory", str(profile["project"]),
                  "--base-url", "http://127.0.0.1:" + str(model_server.server_address[1]),
@@ -293,7 +299,36 @@ class SkillDiscoveryTests(unittest.TestCase):
         return collision, (unique_id, unique)
 
     def skills(self, session, project):
-        return self.get_catalog(session, project, "skill")
+        data = self.get_catalog(session, project, "skill")
+        self.assertEqual([item.get("id") for item in data[:3]], ["opencode", "report", "browser"],
+                         "built-in skill prefix changed")
+        return data
+
+    def browser_fixture(self):
+        value = os.environ.get("OPENCODE_TEST_BROWSER_SKILL")
+        self.assertTrue(value and Path(value).is_absolute(), "absolute OPENCODE_TEST_BROWSER_SKILL is required")
+        raw = Path(value).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), BROWSER_FIXTURE_SHA256,
+                         "public browser skill fixture SHA-256 mismatch")
+        fixture = json.loads(raw)
+        self.assertTrue(isinstance(fixture, dict), "public browser skill fixture is not an object")
+        self.assertEqual(set(fixture), {"id", "name", "description", "path", "content"},
+                         "public browser skill fixture fields mismatch")
+        self.assertEqual(fixture.get("id"), "browser")
+        self.assertEqual(fixture.get("path"), "skill://browser/SKILL.md")
+        content = fixture.get("content")
+        self.assertTrue(isinstance(content, str), "public browser skill content is not text")
+        self.assertEqual(hashlib.sha256(content.encode("utf-8")).hexdigest(), BROWSER_CONTENT_SHA256,
+                         "public browser skill content SHA-256 mismatch")
+        return fixture
+
+    def test_builtin_browser_matches_public_fixture(self):
+        fixture = self.browser_fixture()
+        profile = self.profile("builtin-browser")
+        with self.serve(profile, include_managed_skills=False) as session:
+            data = self.skills(session, profile["project"])
+            self.assertEqual([item.get("id") for item in data], ["opencode", "report", "browser"])
+            self.assertEqual(data[2], fixture, "complete built-in browser skill differs from public fixture")
 
     def test_skill_source_order_and_duplicate_id_precedence(self):
         profile = self.profile("order")
@@ -317,7 +352,7 @@ class SkillDiscoveryTests(unittest.TestCase):
             ("agents-near", near / ".agents" / "skills"),
             ("agents-project", project / ".agents" / "skills"),
         ]
-        all_ids = ["opencode", "report"]
+        all_ids = ["opencode", "report", "browser"]
         seen = set(all_ids)
         for label, root in source_specs:
             collision, unique = self.write_source(root, label, "DESC-" + label)
@@ -473,7 +508,7 @@ class SkillDiscoveryTests(unittest.TestCase):
         labels += ["direct-" + label + "-" + extension for label in ("far", "near", "project") for extension in ("json", "jsonc")]
         labels += ["opencode-" + label + "-" + extension for label in ("far", "near", "project") for extension in ("json", "jsonc")]
         labels += ["config-content", "managed-json", "managed-jsonc"]
-        expected_ids = ["opencode", "report", "collision"] + ["z-" + label for label in labels]
+        expected_ids = ["opencode", "report", "browser", "collision"] + ["z-" + label for label in labels]
 
         with self.serve(profile, extra_env={"OPENCODE_CONFIG_DIR": str(config_dir),
                                              "OPENCODE_CONFIG": str(config_file_path),
@@ -551,7 +586,7 @@ class SkillDiscoveryTests(unittest.TestCase):
         with self.serve(profile, extra_env={"OPENCODE_CONFIG_CONTENT": json.dumps(content, ensure_ascii=False)}) as session:
             deadline = time.monotonic() + 10
             data = []
-            expected_ids = ["opencode", "report", "collision", "url-one"]
+            expected_ids = ["opencode", "report", "browser", "collision", "url-one"]
             while time.monotonic() < deadline:
                 remaining = deadline - time.monotonic()
                 data = self.get_catalog(session, project, "skill", timeout=max(0.1, remaining))
@@ -571,6 +606,35 @@ class SkillDiscoveryTests(unittest.TestCase):
             self.assertTrue(Path(remote["path"]).is_absolute())
             self.assertTrue(Path(remote["path"]).exists())
             self.assertEqual({"/catalog/index.json", "/catalog/url-one/SKILL.md"}, set(SkillUrlHandler.requests_seen))
+
+    def test_builtin_browser_can_be_disabled(self):
+        profile = self.profile("browser-disabled")
+        config = profile["root"] / "explicit.json"
+        config.write_text(json.dumps({"plugins": ["-opencode.browser"]}), encoding="utf-8")
+        with self.serve(profile, extra_env={"OPENCODE_CONFIG": str(config)},
+                        include_managed_skills=False) as session:
+            data = self.get_catalog(session, profile["project"], "skill")
+            ids = [item.get("id") for item in data]
+            self.assertEqual(ids, ["opencode", "report"], "disabled browser altered remaining clean catalog")
+            self.assertNotIn("browser", ids)
+
+    def test_user_browser_replaces_builtin(self):
+        profile = self.profile("browser-replacement")
+        config_dir = profile["root"] / "config"
+        path = self.write_skill(config_dir, "skills/browser", "Browser replacement fixture",
+                                "USER_BROWSER\n", name="User browser")
+        with self.serve(profile, extra_env={"OPENCODE_CONFIG_DIR": str(config_dir)},
+                        include_managed_skills=False) as session:
+            data = self.skills(session, profile["project"])
+            ids = [item.get("id") for item in data]
+            self.assertEqual(ids, ["opencode", "report", "browser"],
+                             "user browser replacement changed catalog order or multiplicity")
+            browser = [item for item in data if item.get("id") == "browser"]
+            self.assertEqual(len(browser), 1)
+            self.assertEqual(browser[0].get("name"), "User browser")
+            self.assertEqual(browser[0].get("description"), "Browser replacement fixture")
+            self.assertEqual(browser[0].get("path"), str(path))
+            self.assertEqual(browser[0].get("content"), "USER_BROWSER\n")
 
     def test_config_directory_fallbacks(self):
         profile = self.profile("xdg-fallback")

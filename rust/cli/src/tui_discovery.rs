@@ -604,5 +604,8 @@ fn builtins(entries: &[Value]) -> Map<String, Value> {
     let report_content = format!("{}\n\n## Runtime Diagnostics Snapshot\n\nThese values were captured when the built-in report skill was registered. Verify them before publishing.\n\n- opencode version: {}\n- install/channel: local Rust ({})\n- OS: Linux {} ({} {})\n- Terminal: {}\n- Shell: {}\n- Active plugins: {}", include_str!("../assets/skill-report.md"), env!("CARGO_PKG_VERSION"), if cfg!(debug_assertions) { "debug" } else { "release" }, release.trim(), std::env::consts::OS, if std::env::consts::ARCH == "aarch64" { "arm64" } else { std::env::consts::ARCH }, if terminal.is_empty() { "Unavailable: terminal environment variables are not set" } else { &terminal }, std::env::var("SHELL").unwrap_or_else(|_| "Unavailable: shell environment variable is not set".into()), if plugins.is_empty() { "None found in config".to_owned() } else { plugins.join(", ") });
     result.insert("opencode".into(), json!({"id":"opencode","name":"OpenCode","description":opencode,"path":"skill://opencode/SKILL.md","content":include_str!("../assets/skill-opencode.md")}));
     result.insert("report".into(), json!({"id":"report","name":"Report","description":report,"path":"skill://report/SKILL.md","content":report_content}));
+    if tui_config::plugin_enabled(entries, "opencode.browser") {
+        result.insert("browser".into(), json!({"id":"browser","name":"Browser","description":"Use the in-app browser: open and read pages, click and fill forms, take screenshots, check console and network logs, and profile performance and memory. Load it before your first browser tool call.","path":"skill://browser/SKILL.md","content":include_str!("../assets/skill-browser.md")}));
+    }
     result
 }
