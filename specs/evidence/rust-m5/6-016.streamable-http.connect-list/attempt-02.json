@@ -1,0 +1,258 @@
+{
+  "platform": "linux-arm64",
+  "product_revision": "b96715f7e9f760921d05cf4f4da97482a3b92df9",
+  "product_branch": "epic-six",
+  "binary_sha256": "e8cf4a5d62f92a48dc4bf19e82b3be052d37ff3c3e2d8909e34976ebde51a69c",
+  "cli_tree": "d74292052913d17e3960cd22f7ded9be3f1ae60e",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "b8b5e3ef34b836b5445d6b25e7705156096f63965fc62af22d3273196eec060a",
+      "clippy": "50030225e5ae0694fd524bd6ffaf6739a71feab2d9e42ecddfc4945633e875e4",
+      "build": "ea443ce5ecdb04d56b3579fce71f4e6a2cc4c77b3cf8bcf374a23cf2174ea2de",
+      "cargo-tests": "2cd9f0cbfc309d58758aa58cb46e14db6171447ec28cfe72b06028c3d7343522"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "349226b460b72adc29d23cc66471724fd9ddafa86854de808bb0ee31f40b31a3"
+  },
+  "public": [
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f74c25bc5658a810469bf9dc3f9e76c47ded945a730fd99b61628d3d6653cda7"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c90412b0cc96a285f8f903b9a9e6c39c40f05bfcfd1946627ba66a7aad1cfca6"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3620fd268526ac5ab3af3528f858868b10269d07245b4466b22b51b7a055337c"
+    },
+    {
+      "suite": "mcp-positive",
+      "passed": [
+        "test_positive_guidance_schema_call_result_and_history"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5906bcf17ce789253a5c6587a36ee17bd38179a4038eecdd4f823b6056e7055c"
+    },
+    {
+      "suite": "mcp-policy",
+      "passed": [
+        "test_mcp_policy_allow_deny_and_invalid_config"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "893c9f1c0a9c216ac0174af3435cd14134d92570f26c34e1ddec42b316989e00"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Наблюдения версии 2.3.2 для M3 и M4 покрывают схему, доступность инструмента, запросы и завершение сессии. См. шесть указателей /groups/8 принятого перечня и M4 /original_reference/observed/deny. Отдельный legacy GET исходного клиента не воспроизводится. Новый Original не нужен.",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-016/manifest.json.gz": "7967e9f91c5aa6abca5d99936bbc641752e83c79316a3d59d83fa7e3c1bdb874",
+      "specs/evidence/rust-m3-mcp-guidance/act.json": "6dd6bd28c70450ecfa1751999e2ece61c2f1528f4c86a1bc5658e355b4e30302",
+      "specs/evidence/rust-m3-mcp-guidance/reference.json": "e4f39bee79a73ddc0e3d4bf9f086ae37709d11c4229da58d174ea48d621faefd",
+      "specs/evidence/rust-m4-mcp-policy/attempt-06.json": "5dbf707b33665b287808d1aac40e4607c6bb79edf773be37abaed1661177bab5"
+    },
+    "observations": [
+      {
+        "input_id": "specs/evidence/rust-m3-mcp-guidance/act.json",
+        "pointer": "/reference",
+        "sha256": "8a75ff246623303023eb7f6f14c26023f95c7e76922a0495eab7cbf24d7be90c"
+      },
+      {
+        "input_id": "specs/evidence/rust-m3-mcp-guidance/reference.json",
+        "pointer": "/connected",
+        "sha256": "04f6ac9fadeaf89cb44c0ab2cb78623f456165219bbc49430afb9cd1fb42cffa"
+      },
+      {
+        "input_id": "specs/evidence/rust-m3-mcp-guidance/reference.json",
+        "pointer": "/direct_tool",
+        "sha256": "2fa79a27ad58e6e63b184ff1a2fe7858b1d3b63965773df00ab78d9a8792fbf6"
+      },
+      {
+        "input_id": "specs/evidence/rust-m3-mcp-guidance/reference.json",
+        "pointer": "/schema",
+        "sha256": "5e202c28db3b437e721f25cb1778a2c32085f346588ee3250d2dfa51115b20b7"
+      },
+      {
+        "input_id": "specs/evidence/rust-m4-mcp-policy/attempt-06.json",
+        "pointer": "/original_reference/observed/allow/catalog",
+        "sha256": "db92b56e8026955f0f85f3cf8dc3375cfa272e3cc4fe1ceed7f8463bd8c62c4b"
+      },
+      {
+        "input_id": "specs/evidence/rust-m4-mcp-policy/attempt-06.json",
+        "pointer": "/original_reference/observed/allow/mcp_methods",
+        "sha256": "5885e81eb87d5254633e5248ffc7be5bb7368d8dd19a2bc59a0943d2b77b8e77"
+      }
+    ]
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "briefs": {
+    "rust-m5-mcp-http-list-implementation-v1.0.md": "056c44fa21035e541d7f59e049f48796949bc041a4c6774845a3f8ec59776d28",
+    "rust-m5-mcp-http-list-tester-v1.0.md": "dd13d64e43a96b3015f3c4d3dd671409ece288e5ad22246e5de1287353583750"
+  },
+  "changes": [],
+  "test_inputs": {
+    "rust/e2e/tests/m3-mcp-guidance/test_mcp_guidance.py": "4af51314998c4894425c6039ebd362b9a4bbfdd9fb89e26658114f30396e2541",
+    "rust/e2e/tests/native-mcp-policy/test_mcp_policy.py": "21c033c7ebb256c87fbc60fa3255d3a46cd7c7f7777b039de1ef991fffbe9ce8",
+    "rust/e2e/tests/native-search/test_search.py": "1f4e7d72ca522184381eba28a1d103ec7accc19f1262a83715454de945c8c13c"
+  },
+  "fixture_dependencies": {
+    "versions": {
+      "node-linux-arm64": "24.21.0",
+      "@modelcontextprotocol/node": "2.1.2",
+      "@modelcontextprotocol/server": "2.4.0",
+      "@modelcontextprotocol/server-everything": "2.4.1",
+      "zod": "4.6.7"
+    },
+    "lock_sha256": "f4926dc384c87f20ea98d041e0f4a8e8df33ebad0f22759d93f8b56575457e22",
+    "node_sha256": "0f8949d1028f6d61506b2d5bc57e7e6fe893d7b1997509b7847294fc9c616584"
+  },
+  "requirements": "HC01–HC05",
+  "limits": "Один сервер echo через Streamable HTTP на loopback. Профиль legacy без OAuth и codemode, Native Agent с инструкциями v2. Оценены каталог в запросе модели и завершение сессии. Не проверены GET /api/mcp, CLI list, произвольные серверы, отдельное поведение при отмене и авторизация. Вызов внутри тестов не закрывает соседнюю задачу.",
+  "observed": {
+    "policy_capture_sha256": "1f75e36d8787dc534351ac8ca02eb2adc62429021b1ff39a4c661bfce88d63a3",
+    "allow": {
+      "methods": [
+        "initialize",
+        "notifications/initialized",
+        "tools/list",
+        "tools/call",
+        "DELETE"
+      ],
+      "final_session_matches": true,
+      "tcp_accepts": 2,
+      "tool": "echo_echo",
+      "required": [
+        "message"
+      ],
+      "message_type": "string"
+    },
+    "deleted_session_probe": 404,
+    "deny": {
+      "tcp_accepts": 0,
+      "http_requests": 0
+    },
+    "profiles_unchanged": true,
+    "cleanup": [
+      {
+        "agent": "mcp-enabled",
+        "receipt": {
+          "replyOk": true,
+          "exit": 0,
+          "elapsed": 0.3014521000441164,
+          "fallback": false,
+          "errorCount": 0,
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "agent": "mcp-disabled",
+        "receipt": {
+          "replyOk": true,
+          "exit": 0,
+          "elapsed": 0.3655013890238479,
+          "fallback": false,
+          "errorCount": 0,
+          "reaped": true,
+          "readerStopped": true,
+          "stdinClosed": true,
+          "stdoutClosed": true
+        }
+      },
+      {
+        "part": "provider.shutdown",
+        "ok": true
+      },
+      {
+        "part": "provider.join",
+        "ok": true
+      },
+      {
+        "part": "provider.socket-close",
+        "ok": true
+      },
+      {
+        "part": "mcp.shutdown",
+        "ok": true
+      },
+      {
+        "part": "mcp.join",
+        "ok": true
+      },
+      {
+        "part": "mcp.socket-close",
+        "ok": true
+      }
+    ]
+  },
+  "attempt_context": "Первое ожидание session.create истекло при параллельной проверке типов. Текущие HC05 запущены последовательно после завершения других процессов проверок, с прежним ожиданием 15 с и тем же бинарником. Причина задержки не установлена. Сохранены успешные общие проверки этого же кандидата.",
+  "review_triage": "Ревью подтвердило покрытие HC01–HC05 без правок продукта и тестов. Различие в дополнительном GET клиента Original отражено в границах. Первая попытка истекла на session.create. Причина не установлена. Повтор с тем же лимитом 15 с после завершения других проверок прошёл.",
+  "story": "6-016.streamable-http.connect-list",
+  "task": "M5.15.r.streamable-http.connect-list",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "HC01–HC05 на том же кандидате с последовательными проверками. Сроки и команды оставить прежними. Повторить M3 и M4 отдельно от проверки типов.",
+  "result": "HC01–HC05. На Linux ARM64 Streamable HTTP в профиле M3 и M4 передал схему инструмента и завершил сессию. При запрете соединений нет. Публичные проверки прошли, ревью CLEAR.",
+  "inventory_story": "6-016",
+  "operation_ref": "/groups/8"
+}

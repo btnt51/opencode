@@ -27793,7 +27793,56 @@
           "product_revision": "b96715f7e9f760921d05cf4f4da97482a3b92df9"
         }
       ]
+    },
+    "M5.15.r.streamable-http.connect-list": {
+      "budget_id": "M5.15.r.streamable-http.connect-list",
+      "aliases": [
+        "6-016.streamable-http.connect-list"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, журналы обоих рабочих деревьев, история Git всех веток, акты и отчёт прежнего запуска эпика 6.",
+        "prior_records": [
+          "Проверена приёмка перечня M5.15.r000. Операция /groups/8 остаётся в плане. Публикация перечня не квалифицирует исполнение."
+        ],
+        "result": "Прежних циклов этой операции не обнаружено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-16T23:50:54.066008+00:00",
+          "scope": "M5.15.r.streamable-http.connect-list. Проверить подключение, список и состояние контролируемого MCP Streamable HTTP по группе 8 перечня 6-016 и принятой политике M4. Работа выполняется до зависимой истории 6-034.",
+          "reason": "При одновременной проверке типов bridge тест M3 не дождался ответа session.create в пределах установленного срока. Исполнение MCP не подтверждено. Временный каталог удалён и процессов не осталось.",
+          "ended_at": "2026-12-16T23:59:31.445644+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-016.streamable-http.connect-list/attempt-01.json",
+              "sha256": "774aee03c196ff7070af0de16dec585792cab826fac9f8422b1657828e4ec296"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-16T23:59:31.958987+00:00",
+          "scope": "HC01–HC05 на том же кандидате с последовательными проверками. Сроки и команды оставить прежними. Повторить M3 и M4 отдельно от проверки типов.",
+          "product_revision": "b96715f7e9f760921d05cf4f4da97482a3b92df9",
+          "outcome": "HC01–HC05. На Linux ARM64 Streamable HTTP в профиле M3 и M4 передал схему инструмента и завершил сессию. При запрете соединений нет. Публичные проверки прошли, ревью CLEAR.",
+          "ended_at": "2026-12-17T00:05:41.828782+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-016.streamable-http.connect-list/attempt-02.json",
+              "sha256": "228b261061f92d35d217ab02ebee03d349a4de13c4017a4273120c5fffd68c5e"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-16T23:49:33.947913+00:00"
+  "updated_at": "2026-12-17T00:05:41.828782+00:00"
 }
