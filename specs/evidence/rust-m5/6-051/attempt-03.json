@@ -1,0 +1,488 @@
+{
+  "story": "6-051",
+  "task": "M5.16.r05",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "MF02–03. Привести оболочку ответов API integration, connect/status и MCP к закреплённому Location.PublicRef. Сохранить project у отдельного GET /api/location. Проверить три отказа и повторить группу на новой сборке.",
+  "result": "На Linux ARM64 проверены два отказа провайдера MCP, сохранение действующей S1 с реальным echo и отдельная защита от раскрытия Bearer в сообщении. Все пять операций M5.16 прошли на одном кандидате. Ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "37547edbd87d5c2fbee6944c1de1a94d89343e9c",
+  "product_branch": "epic-six",
+  "binary_sha256": "0f3d66c2065e2dc4f5a7f7fa76bb72cb2bc238c144f2a0b9c83976587ff4b719",
+  "cli_tree": "651252122511cf092df500ed206e02a879ed0311",
+  "bridge_tree": "d0d3830bbd5ed7f0b9eb71860acd543631b76495",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "09a3bc49133ce070df73738385084f9988a29fa07754e18b43be5124301db242",
+      "clippy": "11bc1c210715f62e26acf9b0a8ea898be8d7b4a0659ff5b233557986f7ee3124",
+      "build": "dae6c589c053f605f56516bd771bc3eecc497eb2b6b53c76fce61a40ff0fcc0b",
+      "cargo-tests": "0a60f1f7f51311fe5e7e1511906ba889a0102ff879a12e053027a8786dfe3273"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "6a39deb5520343e4e69a165548c88b0b4abcda30e32f0baafc86c971dc7531c2"
+  },
+  "public": [
+    {
+      "suite": "mcp-refusal",
+      "passed": [
+        "test_access_token_in_refusal_description_is_redacted",
+        "test_active_connection_survives_oauth_refusal_and_retained_echo",
+        "test_empty_profile_refuses_first_oauth_attempt"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8a82eabb991185b39fe2e591a355b811162730638e7240b82a057be19d0d6d26"
+    },
+    {
+      "suite": "mcp-auth",
+      "passed": [
+        "test_oauth_discovery_callback_and_protected_mcp"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2c535948665c664c80c75bc19eaac2c4368b137a52558b524a5e040a6b618866"
+    },
+    {
+      "suite": "mcp-refresh",
+      "passed": [
+        "test_refresh_rotation_then_invalid_grant",
+        "test_refresh_temporary_failure_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8cdeb39648c459f96d407669ad22b5485c6ba322c7bca6cb03574cc6ca5e06df"
+    },
+    {
+      "suite": "mcp-logout",
+      "passed": [
+        "test_oauth_persistence_logout_and_database_isolation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d9c9333638f114cd7dc9282e64808492da8c9e00d43df79e593a73e8113f44a7"
+    },
+    {
+      "suite": "mcp-reconnect",
+      "passed": [
+        "test_default_capacity_rejection_preserves_b_inbox_and_allows_same_item_retry",
+        "test_denied_tool_is_not_advertised_or_sent_to_mcp",
+        "test_independent_sessions_complete_while_first_model_response_is_held",
+        "test_interrupt_settles_recovery_while_tools_list_response_is_held",
+        "test_session_reconnect_preserves_calls_and_results"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c39be67be5c4f53f9b7d05f7acbc20afe1136f35c2742f3945fdbe4330bff4d5"
+    },
+    {
+      "suite": "mcp-policy",
+      "passed": [
+        "test_mcp_policy_allow_deny_and_invalid_config"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fcc62b38877813ef6113819511ee628ac4384f4d0ec6599ba45b6b528d5a5769"
+    },
+    {
+      "suite": "mcp-cancel",
+      "passed": [
+        "test_cancel_pending_mcp_call_and_continue_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0269b7c5c439ac05db62dddfdccd86dcc223b49b2be22282106d809b11d840dc"
+    },
+    {
+      "suite": "mcp-held",
+      "passed": [
+        "test_close_cancels_pending_remote_mcp_http_call"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0ba22301bc7cf8905df6b48f35ebd81eb5bad8c87158c86970de196a4564bf4c"
+    },
+    {
+      "suite": "mcp-call",
+      "passed": [
+        "test_positive_guidance_schema_call_result_and_history",
+        "test_tool_iserror_protocol_error_and_timeout_are_correlated_failures"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b8a393bae85b5fd98f36b4492ef9d94a178c4fc333a390bf08352fbedf0f9104"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "853641cb48168c8c713bd54ade1e1d80f5b7c985c5be54ee57d705da8499ef4c"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7bb40cbf91b46cc7dffb864521fcc25ddbfd3d7d999505879fa25cd0176bd455"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "98cdd0fa1f9853cf90eb96295fd33e09ad4ac08deb239716f295c6c74a171723"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4e99db2954ad0aa7bc4acb8f4fc9085c4b51cf50c0996efe538f6921e60af5cf"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Два профиля Original 2.3.2. Отказ с настоящим state, отказ после первого успешного входа и реальное использование S1 после отказа. Содержимое SSE и диагностических потоков проверено в памяти. Секреты в описание ошибки вводились только в дополнительном защитном контроле Rust.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-051/reference.json.gz": "e2914e14a38f306ccf17d696401428f0805a5c529af028e89a5cefdb3526713b",
+      "specs/evidence/rust-m5/6-051/public.json": "de1dcb37d850f365eb2bf23d8ee28ed6e9a5b4a7d412e5b77bdfd7c4a41c28c3",
+      "specs/evidence/rust-m5/6-051/reference-scope.md": "7c82a9bfcc31da434dd1f317da31986d95fb9abef53a33bc917ffdfefb71c0f8",
+      "specs/evidence/rust-m5/6-051/verification.md": "5a205515a75dd34a19931b9145453bcfa19574bffad0af6735fbbe4acd17492b",
+      "specs/evidence/rust-m5/6-051/observe-refusal.py": "0ccba3c6a5c383d6e8c2d8897c115907279a85de090d08b093214d8e2771a15e",
+      "specs/evidence/rust-m5/6-051/project.py": "c998b9e4bb6726f243a9d026ec6a2393ea2067fd03888e426475b967c78cd6b8",
+      "specs/evidence/rust-m5/6-034/attempt-03.json": "d8d8512abf57688795b0c8fdeff484dcee841ff74a59cea6d085ca7b25a56a15",
+      "specs/evidence/rust-m5/6-048/attempt-07.json": "e161d0b084e99c35f089a2493e99b202b8b1631c6d127a2568991f126bdc7b31",
+      "specs/evidence/rust-m5/6-049/attempt-02.json": "770468f78bb50b4927e29887b310950a08ae312726032761a6e6cbccaccf33cb",
+      "specs/evidence/rust-m5/6-050/attempt-11.json": "a05c52a667b2767d278f8f3273706d989e5134d44929383bdbc0922b1e0ea96a",
+      "specs/evidence/rust-m5/6-050/public.json": "e4a9b5d38941b305137a68f4aad9851d51bd5888f3e6789e106f72697c12f5ef",
+      "specs/evidence/rust-m5/6-048/public.json": "5b4518baf648b0ca5af7ad35aa7c3bb97e605fab96cef16dc19650072c767a15",
+      "specs/rust-m0r1-mcp-auth-qualification.json": "8abe7afcc39b35db799f2640933110c5f76649c9ce03ddfe5dfd8b68ae4ba621",
+      "specs/evidence/rust-m0r1-mcp-auth/public-observations.tar.gz": "f108d775b92f3d1783d8b02e5329e0affb3e7d5aca54b04243d85a708b21a5e0"
+    },
+    "pinned_files": {
+      "packages/core/src/mcp/client.ts": "33a870792535d93aa13fbe75e8014f523349360e7701d682bcde984a7195a64b",
+      "packages/core/src/mcp/connection.ts": "dcffeeffeff6666ca1c72bdff37ca90f35fc7381cf4385c95f206ef6cf1c20fa",
+      "packages/core/src/mcp/index.ts": "453d089cf3c89e1f3f1f18765f84295d117a756cb5d46836d57d58ec06508d26",
+      "packages/core/src/mcp/oauth.ts": "52acbd5a4bebdcd4bac31116fbcb21c2af86c483e3b673b6b60b7e681eff96d5",
+      "packages/core/src/credential.ts": "9e9236cef8c4e63b6fe34f6692cfc974435122accb1831ea4d4323c31726d887",
+      "packages/core/src/integration.ts": "0f1f3db2541b39d558682825572e626cbf299800c8744718d2681ad4d5109a22",
+      "packages/core/test/mcp-oauth.test.ts": "33b76cd2e1c5843dba560898874e524ebc294984b4aaa2f75a1290b83e6e6a74",
+      "packages/protocol/src/groups/mcp.ts": "6e6f52b090957b3a411e52acfede367ac6c7bb6f80f7ce564bd1192cbb3e4db7",
+      "packages/protocol/src/groups/integration.ts": "62c8828452041845e1c62e4e40b57e15c6c682b00e0bbd1a1c3b6e7e52588c12",
+      "packages/schema/src/location.ts": "cc899b5b9430c1edf62f353c8f49611a382511a544c09889e2da24f9ab2ddec4",
+      "packages/protocol/src/groups/location.ts": "574f2502d1927d8884805bec252b11670803be9422c6ad40b533ec4492236119"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "63677d66ea22e051175a3bdbbe4f90aba59d36672962842ce4942f4061ec840f"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "d48726812f6d97491b08fa0522ced7a654fd7f70881fbfe4867efa66f746b921",
+  "briefs": {
+    "rust-m5-mcp-refusal-implementation-v1.0.md": "5037ad195945978ada28746a80a0a6e4e860fb51d19d5136579d01fe0925f1c2",
+    "rust-m5-mcp-refusal-tester-v1.0.md": "b38bc23ea4d63815cec3b7327de7e01a4eff781a6ad602a8b432786ab5dd0728"
+  },
+  "changes": [
+    "rust/cli/src/agent/mcp_auth.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_integration.rs",
+    "rust/e2e/tests/mcp-refusal/test_mcp_refusal.py"
+  ],
+  "public_passed": 30,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/mcp-auth",
+      "git_object": "ed3a50d47c7c244d002b61e1f5834d6b2516ad9a"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-refresh",
+      "git_object": "cfb739a406586846c676e5827a65ce8c565e3b11"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-logout",
+      "git_object": "0c4bfc60b96dd5a22b9d5550db9ad58cc19866f3"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-reconnect",
+      "git_object": "5c97dbb3e7e4bd7323d0cd5bff910b3a5269f675"
+    },
+    {
+      "path": "rust/e2e/tests/native-mcp-policy",
+      "git_object": "9bda6a22c410c64ea59fa0f8b75bb5dffd8b726b"
+    },
+    {
+      "path": "rust/e2e/tests/native-mcp-cancel",
+      "git_object": "bd270f9f95988cfdbd2426264b8a14062d5ce291"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-http-cancel",
+      "git_object": "7010a065b5b2a8cd41496c862569e2537b29d191"
+    },
+    {
+      "path": "rust/e2e/tests/m3-mcp-guidance",
+      "git_object": "c4b7c47a46c113a03e5fbcfa3f1c8c4651f2c61c"
+    },
+    {
+      "path": "rust/e2e/tests/login-hook",
+      "git_object": "21529b53b5628b495855c92f9f5673c7bf5f3a03"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    }
+  ],
+  "qualification": {
+    "original": {
+      "version": "2.3.2",
+      "profiles": {
+        "empty": {
+          "connections": 0,
+          "status": {
+            "status": "needs_auth",
+            "error": "Unauthorized"
+          },
+          "callback": {
+            "status": 400,
+            "type": "text/html",
+            "same_state": true,
+            "error": [
+              "access_denied"
+            ],
+            "description": [
+              "MCPAUTH_REFUSED"
+            ],
+            "has_code": false,
+            "description_in_html": true,
+            "redacted": true
+          },
+          "terminal": {
+            "status": "failed",
+            "message": "MCPAUTH_REFUSED"
+          },
+          "duration_ms": 600000,
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 401,
+              "absent": true,
+              "rpc": "initialize",
+              "session": "absent"
+            },
+            {
+              "method": "GET",
+              "path": "/metadata",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "path": "/authorize",
+              "status": 302
+            }
+          ]
+        },
+        "active": {
+          "connections": 1,
+          "status": {
+            "status": "connected"
+          },
+          "callback": {
+            "status": 400,
+            "type": "text/html",
+            "same_state": true,
+            "error": [
+              "access_denied"
+            ],
+            "description": [
+              "MCPAUTH_REFUSED"
+            ],
+            "has_code": false,
+            "description_in_html": true,
+            "redacted": true
+          },
+          "terminal": {
+            "status": "failed",
+            "message": "MCPAUTH_REFUSED"
+          },
+          "duration_ms": 600000,
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 401,
+              "absent": true,
+              "rpc": "initialize",
+              "session": "absent"
+            },
+            {
+              "method": "GET",
+              "path": "/metadata",
+              "status": 200
+            },
+            {
+              "method": "GET",
+              "path": "/authorize",
+              "status": 302
+            }
+          ]
+        }
+      },
+      "retained": {
+        "prompt": "Check MCP_RETAINED",
+        "message": "MCP_RETAINED",
+        "name": "echo_echo",
+        "call_id": "call-mcp-retained",
+        "result": "Echo: MCP_RETAINED",
+        "finish": "FINISHED_MCP_RETAINED",
+        "outcome": "succeeded"
+      }
+    },
+    "protective": "Собственный провайдер намеренно включает выданный им синтетический Bearer в error_description. Проверка Rust требует безопасного сообщения и сохранения действующего подключения. Поведение Original в этом случае не измерялось."
+  },
+  "limits": "MCP legacy HTTP, статический клиент в сети loopback на Linux ARM64. При отказе проверены безопасное описание и отдельная защита от раскрытия Bearer. Универсальная очистка произвольного текста не доказана. Другие платформы, внешний TLS и динамическая регистрация не проверены.",
+  "requirements": "MF01–MF05",
+  "fixture_dependencies": {
+    "versions": {
+      "@modelcontextprotocol/server": "2.4.0",
+      "hono": "4.13.13",
+      "@hono/node-server": "2.1.5",
+      "zod": "4.6.7",
+      "@modelcontextprotocol/node": "2.1.2"
+    },
+    "node_sha256": "0f8949d1028f6d61506b2d5bc57e7e6fe893d7b1997509b7847294fc9c616584",
+    "node_package_integrity": "sha512-IIcIqBpr6NCQQs5DgJTgvbSOAw+3iaR/uquqg+e0nXCdudfjPg/80x0TseUnQx14AUAtE4fsJCEpJKPyb6WPVA==",
+    "manifests": {
+      "@modelcontextprotocol/server": "c82767fbf0247c56e39a2b757245d56109a538a12ea0b6162fd65a1d3c0a3c52",
+      "hono": "169a02072e32d85aacb089ad14b62b027d975479d811f741771fbd0f559fb5c9",
+      "@hono/node-server": "28b7c255c6c7ae6b994ceae9326211b6c6877c4746adb85b780b759ce1ceba41",
+      "zod": "c2d190d9ee4e0bdb60332aaa2130a6a98d65ddb903fe1d29248b15de57832c45",
+      "@modelcontextprotocol/node": "c87b0e296d424f3b4523d964da4778c9c49f6c5423778b20c4016c45dc0ee7c1"
+    },
+    "scope": "Неизменённый HTTP MCP-драйвер M3. После перезагрузки узел @modelcontextprotocol/node 2.1.2 восстановлен из npm с проверкой integrity и без install scripts. Остальные пакеты из рабочего дерева. Прежние версии прямых зависимостей подтверждены, идентичность полного временного npm lock не заявлена."
+  },
+  "candidate_m5_16": {
+    "binary_sha256": "0f3d66c2065e2dc4f5a7f7fa76bb72cb2bc238c144f2a0b9c83976587ff4b719",
+    "product_revision": "37547edbd87d5c2fbee6944c1de1a94d89343e9c",
+    "platform": "linux-arm64",
+    "operations": [
+      {
+        "id": "M5.16.r01",
+        "suite": "mcp-auth",
+        "passed": [
+          "test_oauth_discovery_callback_and_protected_mcp"
+        ]
+      },
+      {
+        "id": "M5.16.r02",
+        "suite": "mcp-refresh",
+        "passed": [
+          "test_refresh_rotation_then_invalid_grant",
+          "test_refresh_temporary_failure_and_recovery"
+        ]
+      },
+      {
+        "id": "M5.16.r03",
+        "suite": "mcp-logout",
+        "passed": [
+          "test_oauth_persistence_logout_and_database_isolation"
+        ]
+      },
+      {
+        "id": "M5.16.r04",
+        "suite": "mcp-reconnect",
+        "passed": [
+          "test_default_capacity_rejection_preserves_b_inbox_and_allows_same_item_retry",
+          "test_denied_tool_is_not_advertised_or_sent_to_mcp",
+          "test_independent_sessions_complete_while_first_model_response_is_held",
+          "test_interrupt_settles_recovery_while_tools_list_response_is_held",
+          "test_session_reconnect_preserves_calls_and_results"
+        ]
+      },
+      {
+        "id": "M5.16.r05",
+        "suite": "mcp-refusal",
+        "passed": [
+          "test_access_token_in_refusal_description_is_redacted",
+          "test_active_connection_survives_oauth_refusal_and_retained_echo",
+          "test_empty_profile_refuses_first_oauth_attempt"
+        ]
+      }
+    ]
+  },
+  "review_triage": "Первый запуск наблюдателя остановился до входа из-за подмены имени HTTP-функции импортом. После исправления получены оба эталонных исхода. При сравнении Rust выявлено лишнее поле project в location. Сверка с Location.PublicRef в 2.3.2 подтвердила контракт. Исправлены только ответы integration и списка MCP. В отдельном GET /api/location сохранён проект. Итоговое ревью MF01–05 не выявило существенных замечаний."
+}

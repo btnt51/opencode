@@ -1,0 +1,105 @@
+{
+  "version": "2.3.2",
+  "profiles": {
+    "empty": {
+      "connections": 0,
+      "status": {
+        "status": "needs_auth",
+        "error": "Unauthorized"
+      },
+      "callback": {
+        "status": 400,
+        "type": "text/html",
+        "same_state": true,
+        "error": [
+          "access_denied"
+        ],
+        "description": [
+          "MCPAUTH_REFUSED"
+        ],
+        "has_code": false,
+        "description_in_html": true,
+        "redacted": true
+      },
+      "terminal": {
+        "status": "failed",
+        "message": "MCPAUTH_REFUSED"
+      },
+      "duration_ms": 600000,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 401,
+          "absent": true,
+          "rpc": "initialize",
+          "session": "absent"
+        },
+        {
+          "method": "GET",
+          "path": "/metadata",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/authorize",
+          "status": 302
+        }
+      ]
+    },
+    "active": {
+      "connections": 1,
+      "status": {
+        "status": "connected"
+      },
+      "callback": {
+        "status": 400,
+        "type": "text/html",
+        "same_state": true,
+        "error": [
+          "access_denied"
+        ],
+        "description": [
+          "MCPAUTH_REFUSED"
+        ],
+        "has_code": false,
+        "description_in_html": true,
+        "redacted": true
+      },
+      "terminal": {
+        "status": "failed",
+        "message": "MCPAUTH_REFUSED"
+      },
+      "duration_ms": 600000,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 401,
+          "absent": true,
+          "rpc": "initialize",
+          "session": "absent"
+        },
+        {
+          "method": "GET",
+          "path": "/metadata",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/authorize",
+          "status": 302
+        }
+      ]
+    }
+  },
+  "retained": {
+    "prompt": "Check MCP_RETAINED",
+    "message": "MCP_RETAINED",
+    "name": "echo_echo",
+    "call_id": "call-mcp-retained",
+    "result": "Echo: MCP_RETAINED",
+    "finish": "FINISHED_MCP_RETAINED",
+    "outcome": "succeeded"
+  }
+}
