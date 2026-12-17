@@ -1768,7 +1768,7 @@ pub(super) async fn execute(
         None
     };
     let result = execute_connected(c, db, bridge, (client, &mut mcp), s, item, progress).await;
-    if let Some(mcp) = mcp {
+    if let Some(mut mcp) = mcp {
         mcp.close().await;
     }
     result

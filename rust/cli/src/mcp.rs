@@ -1,4 +1,4 @@
-//! Deliberately narrow direct, loopback MCP echo adapter.
+//! Direct MCP echo transport with explicit policy for local commands.
 use super::Result;
 use opencode_rust::session_execution::CancelSignal;
 use reqwest::{Client, Url};
@@ -38,9 +38,16 @@ impl Policy {
     }
 }
 
+#[path = "mcp_stdio.rs"]
+mod stdio;
+
+enum Transport {
+    Http { client: Client, url: Url },
+    Stdio(stdio::Local),
+}
+
 pub(super) struct Connection {
-    client: Client,
-    url: Url,
+    transport: Transport,
     session: Option<String>,
     version: String,
     execution: Duration,
@@ -54,30 +61,62 @@ impl Connection {
         if policy.is_some_and(|policy| !policy.allow.iter().any(|name| name == "echo")) {
             return None;
         }
-        let raw = std::fs::read(std::path::Path::new(directory).join("opencode.json")).ok()?;
-        let profile: Value = serde_json::from_slice(&raw).ok()?;
+        let local = std::env::var_os("OPENCODE_CONFIG").and_then(|path| {
+            let path = std::path::Path::new(&path).canonicalize().ok()?;
+            let root = std::path::Path::new(directory).canonicalize().ok()?;
+            if path.starts_with(root) || policy.is_none() {
+                return None;
+            }
+            let profile = crate::plugin_config::parse_jsonc(&std::fs::read_to_string(path).ok()?)?;
+            (profile["mcp"]["servers"]["echo"]["type"] == "local").then_some(profile)
+        });
+        let trusted_local = local.is_some();
+        let profile = if let Some(profile) = local {
+            profile
+        } else {
+            let raw = std::fs::read(std::path::Path::new(directory).join("opencode.json")).ok()?;
+            serde_json::from_slice::<Value>(&raw).ok()?
+        };
         let server = &profile["mcp"]["servers"]["echo"];
-        if server["type"] != "remote"
-            || server["oauth"] != false
-            || !server["codemode"].is_boolean()
+        if !server["codemode"].is_boolean()
             || server["protocol"] != "legacy"
             || server["enabled"] == false
             || server["disabled"] == true
         {
             return None;
         }
-        let url = Url::parse(server["url"].as_str()?).ok()?;
-        if url.scheme() != "http"
-            || url.host_str() != Some("127.0.0.1")
-            || url.port().is_none()
-            || url.path() != "/mcp"
-            || !url.username().is_empty()
-            || url.password().is_some()
-            || url.query().is_some()
-            || url.fragment().is_some()
-        {
-            return None;
-        }
+        let transport = if server["type"] == "local" {
+            // Keep the command bound to the selected external document, even
+            // when an unrelated external document exists beside a project one.
+            if !trusted_local {
+                return None;
+            }
+            Transport::Stdio(stdio::Local::spawn(directory, server)?)
+        } else {
+            if server["type"] != "remote" || server["oauth"] != false {
+                return None;
+            }
+            let url = Url::parse(server["url"].as_str()?).ok()?;
+            if url.scheme() != "http"
+                || url.host_str() != Some("127.0.0.1")
+                || url.port().is_none()
+                || url.path() != "/mcp"
+                || !url.username().is_empty()
+                || url.password().is_some()
+                || url.query().is_some()
+                || url.fragment().is_some()
+            {
+                return None;
+            }
+            Transport::Http {
+                client: Client::builder()
+                    .redirect(reqwest::redirect::Policy::none())
+                    .no_proxy()
+                    .build()
+                    .ok()?,
+                url,
+            }
+        };
         let timeout = |key| {
             Duration::from_millis(
                 server["timeout"][key]
@@ -87,12 +126,7 @@ impl Connection {
             )
         };
         let mut connection = Self {
-            client: Client::builder()
-                .redirect(reqwest::redirect::Policy::none())
-                .no_proxy()
-                .build()
-                .ok()?,
-            url,
+            transport,
             session: None,
             version: "2025-03-26".into(),
             execution: timeout("execution"),
@@ -111,6 +145,7 @@ impl Connection {
             let tool = catalog["tools"].as_array().ok_or("MCP_PROTOCOL")?.iter()
                 .find(|tool| tool["name"] == "echo" && tool["inputSchema"].is_object()).ok_or("MCP_PROTOCOL")?;
             connection.tool = json!({"type":"function","function":{"name":"echo_echo","description":tool["description"].as_str().unwrap_or("Echo a message"),"parameters":tool["inputSchema"]}});
+            if matches!(connection.transport, Transport::Stdio(_)) {connection.tool["function"]["strict"]=json!(false);}
             Ok::<_, &'static str>(())
         }.await;
         if result.is_err() {
@@ -132,9 +167,14 @@ impl Connection {
         timeout: Duration,
         issued: Option<&AtomicBool>,
     ) -> Result<Option<Value>> {
-        let request = self
-            .client
-            .post(self.url.clone())
+        if let Transport::Stdio(local) = &mut self.transport {
+            return local.post(body, timeout, issued).await;
+        }
+        let Transport::Http { client, url } = &self.transport else {
+            unreachable!()
+        };
+        let request = client
+            .post(url.clone())
             .timeout(timeout)
             .header("accept", "application/json, text/event-stream")
             .header("mcp-protocol-version", &self.version)
@@ -269,11 +309,17 @@ impl Connection {
             .join("\n");
         Ok((text, result["isError"] == true))
     }
-    pub async fn close(&self) {
+    pub async fn close(&mut self) {
+        if let Transport::Stdio(local) = &mut self.transport {
+            local.close().await;
+            return;
+        }
+        let Transport::Http { client, url } = &self.transport else {
+            unreachable!()
+        };
         if let Some(session) = &self.session {
-            let _ = self
-                .client
-                .delete(self.url.clone())
+            let _ = client
+                .delete(url.clone())
                 .timeout(Duration::from_millis(1000))
                 .header("mcp-session-id", session)
                 .header("mcp-protocol-version", &self.version)
