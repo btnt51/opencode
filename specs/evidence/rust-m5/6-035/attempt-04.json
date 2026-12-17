@@ -1,0 +1,255 @@
+{
+  "story": "6-035",
+  "task": "M5.17.r02",
+  "attempt": 4,
+  "status": "accepted",
+  "scope": "После повторного разбора аналитиком отследить выход Agent на skill с resume:null и устранить сбой, затем повторить проверки.",
+  "result": "Подтверждены 44/44 ответов 2.3.2 для команд и навыков, отсутствие эффектов ошибок и реальное принятие. Дополнительно два других имени, отдельный запуск skill на пустой Session, неизменённые клиенты и плагины. Проверки PASS, независимое ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "61354f7d13cd1ed1bf66f4f48eb31bb19b693d5c",
+  "product_branch": "epic-six",
+  "binary_sha256": "de52da98e1522600ffe7cdb827bef71fb26f83c6a1af64ba2efb19d70c2af8a9",
+  "cli_tree": "20ad91f2db670b1c6f9b480128536649c6a9d4d4",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "9bc7ac4a562a387e21521232e727c1d0ae8534eb285e47d5ee9b312c5c82b1f6",
+      "clippy": "4c04f54cf145f253817111db1998f7ea49020ebad372703e9df280d0f9bc933f",
+      "build": "03b731ab6757041d5d7655974d785c983a3c403498bf8cff022ecfcd64338dac",
+      "cargo-tests": "4a546e5cb3fddc4a3e3004df69f70be92c72bc363218e6aab00838919cf203da"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "5447502b783c1bc2148a8ffb5ae3b67949411025a50e959b0c04caa946e8474d"
+  },
+  "public": [
+    {
+      "suite": "params",
+      "passed": [
+        "test_public_payload_matrix_and_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "472186e1e66a9dc1da8f88a9d19eab5f97c2c74731d95269501ee57c2ddeada8"
+    },
+    {
+      "suite": "session-get",
+      "passed": [
+        "test_cp_r05_session_get_exposes_stable_public_accounting_snapshots"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "87f341cb032f9f663b56f881e0ddd955a16d08503d80505436596b338c168b47"
+    },
+    {
+      "suite": "wakes",
+      "passed": [
+        "test_steers_during_held_prompt_coalesce_into_one_followup_request"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0ea359b56139e4f14ef20223cb15dc427afae0f5296df8ae9440002c2b1379c3"
+    },
+    {
+      "suite": "inbox",
+      "passed": [
+        "test_promise_client_cancel_and_readmission"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ca6ef7688445bbc069a9ff20a2645869cbf01bf2d9009f30ccb82e3ba25a75f1"
+    },
+    {
+      "suite": "discovery",
+      "passed": [
+        "test_config_directory_fallbacks",
+        "test_disable_options_keep_other_source_classes",
+        "test_document_skill_order_replacement_and_command_key_order",
+        "test_document_skill_paths_remote_cache_and_repeat_source",
+        "test_markdown_commands_and_yaml_descriptions",
+        "test_native_json_commands_are_replaced_without_moving_ids",
+        "test_skill_file_metadata_depth_and_exclusions",
+        "test_skill_source_order_and_duplicate_id_precedence"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5cea62533e19d2d381cc56d168fd813bee80144b610249c0cc8c85774cf32d71"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3074df6f4d5ab3d550ca7fba5b2dceba95a725ce17c85d59abec773d133d2d7f"
+    },
+    {
+      "suite": "tui-more",
+      "passed": [
+        "test_interruption_discards_partial",
+        "test_provider_error_is_sanitized",
+        "test_validation_and_duplicate_admission"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7011d17ace32ada897a5d12f26d364110b1608b850129c0dd61efed0d0620636"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "397ceb272cce6b3c66eb4c53bf9408cb3122590d7f1284c707a637d562743d45"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "eb739dc6119e6b991af3bee75288837db5442ede9d666d533aa4144dabfae228"
+    },
+    {
+      "suite": "goal",
+      "passed": [
+        "test_goal_command_and_rpc_follow_plugin_configuration"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e669ad5d0a1d2d5410c541eece2fae8eea26174278253f27df5cec07f18a8f6a"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, WebSocket, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Фактические ответы 2.3.2 и состояние Session на 44 входах. В группе negative находятся мутации исходных параметров, среди них две успешные. Состояние сравнивается с непосредственно предыдущим снимком, а не только с изначальной пустой сессией.",
+    "new_original_profiles": 1,
+    "inputs": {
+      "specs/evidence/rust-m5/6-035/reference.json.gz": "d9aae286a96b372f9738da4665c88e1930c758b6712190eb27ec24fedd8e2523",
+      "specs/evidence/rust-m5/6-035/reference-scope.md": "75fd2bc3d045723acca60a415df3ab04061f28130f19b420d1774c145f9fc615",
+      "specs/evidence/rust-m5/6-035/observe-params.py": "a709667a19776e3bcd119be819b6994c7cb328bfe5b785835108b2a8fbfac82b",
+      "specs/evidence/rust-m5/6-035/public.json": "1de3a435bb05de28572dbb08badfa9b972e84e812ddac04c076f47277da2adfd"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "33c97d897c5a73a2f09bbda52258161c8250606c89954a0fbbdea73836ae6116",
+  "briefs": {
+    "rust-m5-skill-parameters-tester-v1.0.md": "8185fc361a54aabd617aa5896d2b4d6c4ededc68d23f14e5bb1c9e8645afca68",
+    "rust-m5-skill-parameters-implementation-v1.0.md": "cd961bbea976ecab9f93df9062bb605d14ee7d66d0866fc112c340c58470ef66"
+  },
+  "changes": [
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/agent/prepared_compaction.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_discovery.rs",
+    "rust/cli/src/tui_invocation.rs",
+    "rust/e2e/tests/skill-parameters/test_skill_parameters.py"
+  ],
+  "requirements": "PA01–PA05",
+  "public_passed": 27,
+  "qualification": {
+    "matrix": "44 эталонных вызова. Для 36 ошибок InvalidRequestError проверены status 400, все поля и точные пути в message. Две пустые строки идентификатора дают типизированный 404. При 38 отказах проверяются история, inbox, состояние выполнения и счётчик модели до и после каждого вызова.",
+    "successful": "Шесть запросов с HTTP 204 без тела на отдельных сессиях. Четыре команды, включая delivery:null, и навык при resume:null вызывают модель. При resume:false сохранено skill-сообщение, нет запроса модели и новых элементов inbox. Два дополнительных положительных вызова с другими именами команды и навыка.",
+    "cleanup": "Контролируемый SSE-провайдер. Успешный ответ close, exit 0, EOF и исчезновение заранее зафиксированных обычных каталогов bridge в общем 10-секундном сроке. Окружение временное, нет оставшихся процессов."
+  },
+  "limits": "Статические безопасные шаблоны, штатная и отложенная активация в свободной Session на Linux ARM64. Проверены пустые массивы вложений и ошибки отдельных полей. Сложные непустые вложения не квалифицированы. Точное разворачивание аргументов, интерполяция, полное исполнение, приоритеты, agent/model и subagent не закрываются r02.",
+  "isolated_skill": {
+    "params-sse": {
+      "binary_sha256": "c87434ae8bc7d8fb8456ec18c793b020045bf6c47bc4d6b98525a05c97572dc2",
+      "log": [
+        "{}",
+        "{'event': 'execution.period.started'}",
+        "status 204",
+        "{'event': 'instructions.updated'}",
+        "{'event': 'execution.started', 'itemID': None}",
+        "{'event': 'attempt.started', 'itemID': None, 'step': 1}",
+        "{'event': 'execution.failed', 'itemID': None, 'code': 'STORAGE_FAILED'}",
+        "{'event': 'execution.period.settled', 'outcome': 'failed', 'code': 'STORAGE_FAILED', 'reason': None}",
+        "model requests 0",
+        "process exit 1"
+      ],
+      "observer_cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    "params-fixed": {
+      "binary_sha256": "de52da98e1522600ffe7cdb827bef71fb26f83c6a1af64ba2efb19d70c2af8a9",
+      "log": [
+        "{}",
+        "{'event': 'execution.period.started'}",
+        "status 204",
+        "{'event': 'instructions.updated'}",
+        "{'event': 'execution.started', 'itemID': None}",
+        "{'event': 'attempt.started', 'itemID': None, 'step': 1}",
+        "{'event': 'text.delta', 'itemID': None, 'step': 1}",
+        "{'event': 'execution.completed', 'itemID': None, 'steps': 1}",
+        "{'event': 'execution.period.settled', 'outcome': 'succeeded', 'code': None, 'reason': None}",
+        "model requests 1",
+        "process exit None"
+      ],
+      "observer_cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    "interpretation": "В первом запуске процесс завершился с кодом 1 после STORAGE_FAILED. Во втором process exit None означает, что через две секунды он был жив. Затем наблюдатель выполнил штатное закрытие и проверил снятие профиля. Оба наблюдения использовали одну новую сессию с первым skill, resume:null и без пользовательской очереди."
+  },
+  "review_triage": "Координатор обнаружил лишние пути при общей маршрутизации и сбой построения native snapshot без событий inbox. Исправлены выбор полных путей и чтение времени первой skill. Обычные admission timestamps сохранены. Независимое ревью обоих брифов и финального diff CLEAR."
+}

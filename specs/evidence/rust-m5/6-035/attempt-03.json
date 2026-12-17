@@ -1,0 +1,23 @@
+{
+  "story": "6-035",
+  "task": "M5.17.r02",
+  "attempt": 3,
+  "status": "unsuccessful",
+  "scope": "PA04. Установить причину отсутствия модельного ответа после активации skill, исправить путь native execution и повторить приёмку без увеличения срока.",
+  "result": "Отдельный вызов навыка на новой сессии воспроизводит потерю сервера. После 204 нет вызова модели, GET inbox вернул 503, чтение истории завершилось сбросом TCP. Тестовые таймауты непричастны.",
+  "stage": "isolate skill failure",
+  "diff_sha256": "ad985d62d5155575dc54af47c3de98858aeae33fd455e196e6da31240f7a82c3",
+  "log_sha256": "dd77840d1091d1eb95392cee82658c198b337b8c5ecaa3808984eed709b3e35b",
+  "sequence": [
+    "POST skill resume:null 204",
+    "60 ms, model_count=0",
+    "GET active 200 data:{}",
+    "GET inbox 503 Inbox unavailable",
+    "GET message connection reset by peer"
+  ],
+  "cleanup": {
+    "returncode": 1,
+    "remaining": [],
+    "removed": true
+  }
+}

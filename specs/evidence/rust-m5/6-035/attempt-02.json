@@ -1,0 +1,22 @@
+{
+  "story": "6-035",
+  "task": "M5.17.r02",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "scope": "Исправить PA02, ограничить передачу управления точными путями и проверить PA01–05 по 44 ответам.",
+  "result": "PA04. После skill с resume:null HTTP 204 получен, но тест не дождался ответа модели. До этого 38 отказов и четыре успешные команды проверены. Очистка без остаточных процессов.",
+  "stage": "runtime PA04",
+  "diff_sha256": "ad985d62d5155575dc54af47c3de98858aeae33fd455e196e6da31240f7a82c3",
+  "checks_passed": [
+    "cargo fmt/check/clippy/release",
+    "PA03 38 отказов без изменения и 4 положительные команды с моделью до PA04 skill"
+  ],
+  "check": "python3 -m unittest discover -s tests/skill-parameters -p test_*.py -v",
+  "test_log_sha256": "43535e5e538dcc538c76122526968544dc10b1d8d8bc5c7d690961ae255f593b",
+  "result_location": "test_public_payload_matrix_and_effects, строка 463. Skill resume_null принят, ожидание модели не выполнено в срок.",
+  "cleanup": {
+    "returncode": 1,
+    "remaining": [],
+    "removed": true
+  }
+}

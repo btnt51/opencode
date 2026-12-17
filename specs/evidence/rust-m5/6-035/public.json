@@ -1,0 +1,675 @@
+[
+  {
+    "operation": "command",
+    "case": "null",
+    "payload": null,
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected object",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "array",
+    "payload": [],
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected object",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "name_omitted",
+    "payload": {
+      "text": "one"
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Missing key\n  at [\"name\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "name_null",
+    "payload": {
+      "name": null,
+      "text": "one"
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected string\n  at [\"name\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "name_number",
+    "payload": {
+      "name": 1,
+      "text": "one"
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected string\n  at [\"name\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "text_omitted",
+    "payload": {
+      "name": "fixture-params"
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Missing key\n  at [\"text\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "text_null",
+    "payload": {
+      "name": "fixture-params",
+      "text": null
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected string\n  at [\"text\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "text_number",
+    "payload": {
+      "name": "fixture-params",
+      "text": 1
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected string\n  at [\"text\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "name_empty",
+    "payload": {
+      "name": "",
+      "text": "one"
+    },
+    "http": 404,
+    "body": {
+      "_tag": "CommandNotFoundError",
+      "command": "",
+      "message": "Command not found: "
+    }
+  },
+  {
+    "operation": "command",
+    "case": "delivery_null",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "delivery": null
+    },
+    "http": 204,
+    "body": ""
+  },
+  {
+    "operation": "command",
+    "case": "delivery_unknown",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "delivery": "invalid"
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected Session.Inbox.Delivery\n  at [\"delivery\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "files_null",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "files": null
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected array\n  at [\"files\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "files_object",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "files": {}
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected array\n  at [\"files\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "files_missing",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "files": [
+        {}
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Missing key\n  at [\"files\"][0][\"uri\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "files_number",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "files": [
+        {
+          "uri": 1
+        }
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected string\n  at [\"files\"][0][\"uri\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "files_item-null",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "files": [
+        null
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected PromptInput.FileAttachment\n  at [\"files\"][0]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "files_mention",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "files": [
+        {
+          "uri": "none",
+          "mention": {
+            "start": "x",
+            "end": 1,
+            "text": "t"
+          }
+        }
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected number\n  at [\"files\"][0][\"mention\"][\"start\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "agents_null",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "agents": null
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected array\n  at [\"agents\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "agents_object",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "agents": {}
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected array\n  at [\"agents\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "agents_missing",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "agents": [
+        {}
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Missing key\n  at [\"agents\"][0][\"name\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "agents_number",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "agents": [
+        {
+          "name": 1
+        }
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected string\n  at [\"agents\"][0][\"name\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "agents_item-null",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "agents": [
+        null
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected Prompt.AgentAttachment\n  at [\"agents\"][0]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "agents_mention",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "agents": [
+        {
+          "name": "none",
+          "mention": {
+            "start": "x",
+            "end": 1,
+            "text": "t"
+          }
+        }
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected number\n  at [\"agents\"][0][\"mention\"][\"start\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "skills_null",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "skills": null
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected array\n  at [\"skills\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "skills_object",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "skills": {}
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected array\n  at [\"skills\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "skills_missing",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "skills": [
+        {}
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Missing key\n  at [\"skills\"][0][\"id\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "skills_number",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "skills": [
+        {
+          "id": 1
+        }
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected Skill.ID\n  at [\"skills\"][0][\"id\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "skills_item-null",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "skills": [
+        null
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected PromptInput.SkillAttachment\n  at [\"skills\"][0]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "skills_mention",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "skills": [
+        {
+          "id": "none",
+          "mention": {
+            "start": "x",
+            "end": 1,
+            "text": "t"
+          }
+        }
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected number\n  at [\"skills\"][0][\"mention\"][\"start\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "file_source",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "files": [
+        {
+          "uri": "data:text/plain;base64,QQ==",
+          "source": {
+            "type": "uri"
+          }
+        }
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Missing key\n  at [\"files\"][0][\"source\"][\"uri\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "file_name",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "files": [
+        {
+          "uri": "data:text/plain;base64,QQ==",
+          "name": true
+        }
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected string\n  at [\"files\"][0][\"name\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "file_description",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "files": [
+        {
+          "uri": "data:text/plain;base64,QQ==",
+          "description": 1
+        }
+      ]
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected string\n  at [\"files\"][0][\"description\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "null",
+    "payload": null,
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected object",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "array",
+    "payload": [],
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected object",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "id_omitted",
+    "payload": {
+      "resume": false
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Missing key\n  at [\"id\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "id_null",
+    "payload": {
+      "id": null,
+      "resume": false
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected Skill.ID\n  at [\"id\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "id_number",
+    "payload": {
+      "id": 1,
+      "resume": false
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected Skill.ID\n  at [\"id\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "resume_null",
+    "payload": {
+      "id": "params-one",
+      "resume": null
+    },
+    "http": 204,
+    "body": ""
+  },
+  {
+    "operation": "skill",
+    "case": "resume_string",
+    "payload": {
+      "id": "params-one",
+      "resume": "false"
+    },
+    "http": 400,
+    "body": {
+      "_tag": "InvalidRequestError",
+      "message": "Expected boolean | null\n  at [\"resume\"]",
+      "kind": "Payload"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "id_empty",
+    "payload": {
+      "id": "",
+      "resume": false
+    },
+    "http": 404,
+    "body": {
+      "_tag": "SkillNotFoundError",
+      "skill": "",
+      "message": "Skill not found: "
+    }
+  },
+  {
+    "operation": "command",
+    "case": "empty_text",
+    "payload": {
+      "name": "fixture-params",
+      "text": ""
+    },
+    "http": 204,
+    "body": ""
+  },
+  {
+    "operation": "command",
+    "case": "steer",
+    "payload": {
+      "name": "fixture-params",
+      "text": "\"alpha beta\" tail",
+      "delivery": "steer",
+      "files": [],
+      "agents": [],
+      "skills": []
+    },
+    "http": 204,
+    "body": ""
+  },
+  {
+    "operation": "command",
+    "case": "queue",
+    "payload": {
+      "name": "fixture-params",
+      "text": "one",
+      "delivery": "queue"
+    },
+    "http": 204,
+    "body": ""
+  },
+  {
+    "operation": "skill",
+    "case": "skill_deferred",
+    "payload": {
+      "id": "params-one",
+      "resume": false
+    },
+    "http": 204,
+    "body": ""
+  }
+]
