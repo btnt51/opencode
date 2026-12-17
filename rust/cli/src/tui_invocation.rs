@@ -75,9 +75,22 @@ pub(super) async fn route(
     {
         return failure(501, "Attachments unsupported");
     }
+    let text = body["text"].as_str().unwrap();
+    let rendered = if api.discovery.builtin_commands.contains(name) {
+        super::super::command_render::builtin(
+            template,
+            text,
+            api.project["directory"].as_str().unwrap_or(&api.directory),
+        )
+    } else {
+        let Some(rendered) = super::super::command_render::render(template, text) else {
+            return failure(501, "Shell interpolation unsupported");
+        };
+        rendered
+    };
     let item = api.id("msg");
     let delivery = body["delivery"].as_str().unwrap_or("steer");
-    let event = match rpc(state, json!({"op":"session.enqueue","sessionID":sid,"itemID":item,"text":template,"admission":true,"delivery":delivery,"admissionSeq":api.sequence.fetch_add(1, Ordering::SeqCst)})).await {
+    let event = match rpc(state, json!({"op":"session.enqueue","sessionID":sid,"itemID":item,"text":rendered,"admission":true,"delivery":delivery,"admissionSeq":api.sequence.fetch_add(1, Ordering::SeqCst)})).await {
         Ok(event) => event,
         Err(status) => return failure(status, "Command admission failed"),
     };

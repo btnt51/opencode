@@ -11,6 +11,7 @@ pub(super) struct Catalog {
     pub(super) skills: Arc<Mutex<Vec<Value>>>,
     pub(super) commands: Vec<Value>,
     pub(super) templates: Map<String, Value>,
+    pub(super) builtin_commands: HashSet<String>,
 }
 
 impl Catalog {
@@ -26,6 +27,7 @@ impl Catalog {
         let mut skills = builtins(entries);
         let mut commands = Map::new();
         let mut templates = Map::new();
+        let mut builtin_commands = HashSet::new();
         for (name, description) in [
             ("init", "guided AGENTS.md setup"),
             (
@@ -44,6 +46,15 @@ impl Catalog {
             };
             if tui_config::plugin_enabled(entries, plugin) {
                 commands.insert(name.into(), json!({"name":name,"description":description}));
+                let template = match name {
+                    "init" => Some(include_str!("../assets/initialize.txt")),
+                    "review" => Some(include_str!("../assets/review.txt")),
+                    _ => None,
+                };
+                if let Some(template) = template {
+                    templates.insert(name.into(), json!(template));
+                    builtin_commands.insert(name.to_owned());
+                }
             }
         }
         let mut compatibility = Vec::new();
@@ -136,6 +147,7 @@ impl Catalog {
                     if let Some(description) = item.get("description").and_then(Value::as_str) {
                         command["description"] = json!(description);
                     }
+                    builtin_commands.remove(name);
                     templates.insert(name.clone(), item["template"].clone());
                     commands.insert(name.clone(), command);
                 }
@@ -178,7 +190,11 @@ impl Catalog {
                 if let Some(description) = data.get("description") {
                     command["description"] = description.clone();
                 }
-                templates.insert(name.to_owned(), json!(content));
+                builtin_commands.remove(name);
+                templates.insert(
+                    name.to_owned(),
+                    json!(super::command_render::trim(&content)),
+                );
                 commands.insert(name.to_owned(), command);
             }
         }
@@ -208,6 +224,7 @@ impl Catalog {
             skills,
             commands: commands.into_iter().map(|(_, command)| command).collect(),
             templates,
+            builtin_commands,
         }
     }
 }
