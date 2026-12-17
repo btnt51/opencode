@@ -1,0 +1,825 @@
+{
+  "story": "6-052",
+  "task": "M5.17.r04",
+  "attempt": 7,
+  "status": "accepted",
+  "scope": "Сохранить прежние сроки и исходный тест cwd. Проверить завершение читателей и запись свидетельств на диске и в памяти. Повторить оставшийся набор регрессий на той же сборке.",
+  "result": "Одна статическая shell-вставка в команде из доверенного внешнего файла. Реальный процесс, точные файловые эффекты и текст модели и истории. Четыре отказа без исполнения. Закрыты пять операций M5.17 на Linux ARM64.",
+  "platform": "linux-arm64",
+  "product_revision": "2d8327d70759f260754488f80c69d1bba3e6f4f6",
+  "product_branch": "epic-six",
+  "binary_sha256": "0641bc50c355d9bce60de29e82a1d566413ab992af77510aef009d6a77ccc481",
+  "cli_tree": "8f29dcb9a9d601c1ab8102bfec63350c29599d56",
+  "bridge_tree": "d0d3830bbd5ed7f0b9eb71860acd543631b76495",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "96824366f73558c3b2e48154717bd197e97f99d699f7184701c67f3ab2c9b16c",
+      "clippy": "824103540122aceba228f9a23c4949e412d9098fd7ca97283d8cb4e55e203e5d",
+      "build": "db581a314773ace5a5f304ea1291ec2887dc7c5514343754c401cea74d48ae69",
+      "cargo-tests": "ad1b11906e3b8eed5b876eff867f761000d4399748357538974d149f3dd4b6eb"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "3f16ef17cd90d8a6838ee3c410c486cbc4fac3cd3c17019d846e2881b101cfe3"
+  },
+  "public": [
+    {
+      "suite": "invocation",
+      "passed": [
+        "test_allowed_invocation_creates_only_expected_marker_and_history",
+        "test_invocation_with_explicit_shell_deny_is_rejected",
+        "test_invocation_without_shell_allow_is_rejected",
+        "test_project_command_and_self_assigned_policy_are_not_authority",
+        "test_shell_syntax_in_user_input_is_not_executed"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7f04e1d908d7b7c180b18f335997bbc21ba661cd1817ea7aa0df8b860d0e386b"
+    },
+    {
+      "suite": "invocation-audit",
+      "passed": [
+        "test_allowed_invocation_creates_only_expected_marker_and_history",
+        "test_invocation_with_explicit_shell_deny_is_rejected",
+        "test_invocation_without_shell_allow_is_rejected",
+        "test_project_command_and_self_assigned_policy_are_not_authority",
+        "test_shell_syntax_in_user_input_is_not_executed"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f8032903a9ff94e6223e91503b7b758dccf92cd8683e83ae070e86108b90f703"
+    },
+    {
+      "suite": "params",
+      "passed": [
+        "test_public_payload_matrix_and_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "beff77e87b4a3dd267768c58311c6d1a14eab74b99a60b008e126e5e7e940247"
+    },
+    {
+      "suite": "render",
+      "passed": [
+        "test_command_rendering_and_exact_history"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "efc198106a21ce7b1148e95f6f848d2dbb3626804ae455880e26754b3e6a2e14"
+    },
+    {
+      "suite": "priority",
+      "passed": [
+        "test_independent_names",
+        "test_priority_fixture_and_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "761298c9b12fcd83d0fd2e626188f180223b62d6b9ec8f5ce1ea20e17cc82148"
+    },
+    {
+      "suite": "discovery",
+      "passed": [
+        "test_builtin_browser_can_be_disabled",
+        "test_builtin_browser_matches_public_fixture",
+        "test_config_directory_fallbacks",
+        "test_disable_options_keep_other_source_classes",
+        "test_document_skill_order_replacement_and_command_key_order",
+        "test_document_skill_paths_remote_cache_and_repeat_source",
+        "test_markdown_commands_and_yaml_descriptions",
+        "test_native_json_commands_are_replaced_without_moving_ids",
+        "test_skill_file_metadata_depth_and_exclusions",
+        "test_skill_source_order_and_duplicate_id_precedence",
+        "test_user_browser_replaces_builtin"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "84df61e30c15ce754dc9cab6b490d4e3e691cea69121da638d53a2200eda1d34"
+    },
+    {
+      "suite": "shell-permission",
+      "passed": [
+        "test_corpus_and_runtime"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7f28f2a82996e9b66e2849e4e8a18f68d6a3e3ea3415afc744c3ab9ee1a141b7"
+    },
+    {
+      "suite": "native-shell",
+      "passed": [
+        "test_shell_pwd_uses_requested_working_directory",
+        "test_shell_command_environment_overrides_are_scoped",
+        "test_shell_stdin",
+        "test_shell_stdout_and_stderr_streams"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "aa2f2481c905ac7329e44090a9debb3719e5ef4b1bda884d3a4c91ee03a53956"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "98c41e61a4f63fec053651da136f7003e3ec6f9099389f140a0dafe86f6a313c"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "702af278d336d973fae2d502a7abbc932ca6ac584e306d5ec769e30c1cff3047"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1926aca5f6320e73b4beea214d29209064dd47dd7db7b324716cc63fc4d0eda3"
+    },
+    {
+      "suite": "denial",
+      "passed": [
+        "test_denied_database_open_keeps_public_storage_available"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9d3901a83ecd10a166f0266a8d9ce6c0a1cdf3b09db54cc05731503f4998685f"
+    },
+    {
+      "suite": "parallel",
+      "passed": [
+        "test_distinct_session_prompt_queues_when_period_capacity_is_full",
+        "test_parallel_http_drains_keep_per_session_ids",
+        "test_default_limit_one_and_invalid_capacity_options",
+        "test_same_session_steer_joins_full_capacity_and_resets_allowance",
+        "test_interrupt_stops_only_the_named_owned_drain",
+        "test_resume_joins_selected_period_and_returns_after_settlement"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "428754411d98a0050013c50915ecf478f2490919945320b7d610b0169000eb06"
+    },
+    {
+      "suite": "shell-trace",
+      "passed": [
+        "test_corpus_and_runtime"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "300197984626de6ed7c917a28d05ff773ebd2dd31908dd2e7966f5a68cbdaedd"
+    },
+    {
+      "suite": "shell-on-disk",
+      "passed": [
+        "test_corpus_and_runtime"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "375c7f4cf0c279062cc686184c83bff9c50009de7186b93748c100218c49aa3e"
+    },
+    {
+      "suite": "execution-recovery",
+      "passed": [
+        "test_user_interruption_is_terminal_for_managed_reopen",
+        "test_close_preserves_managed_recovery_of_shutdown_work",
+        "test_interrupt_with_resume_runs_retained_steer_and_keeps_queue_parked",
+        "test_close_stops_all_active_sessions",
+        "test_eof_stops_all_active_sessions",
+        "test_sigterm_stops_all_active_sessions",
+        "test_sigkill_reopen_marks_both_sessions_restart_without_auto_run"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0fdeea21384cb9429a8fdfc7ad7d8414d2ab2842e088e473b1855ca44e7da992"
+    },
+    {
+      "suite": "execution-audit",
+      "passed": [
+        "test_close_stops_all_active_sessions",
+        "test_eof_stops_all_active_sessions",
+        "test_sigterm_stops_all_active_sessions",
+        "test_sigkill_reopen_marks_both_sessions_restart_without_auto_run"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7e7193aaba4b71e1bd64e4e602c615a123817a4d3e683b0c289b434be3e3d992"
+    },
+    {
+      "suite": "native-shell-observe",
+      "passed": [
+        "test_shell_pwd_uses_requested_working_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1ffe05ae9f1d7c10a06d577690c2a954dacbcb84786a67db458c8344607ca747"
+    },
+    {
+      "suite": "native-shell-memory",
+      "passed": [
+        "test_shell_pwd_uses_requested_working_directory",
+        "test_shell_command_environment_overrides_are_scoped",
+        "test_shell_stdin",
+        "test_shell_stdout_and_stderr_streams"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b9b9abd4aeba78a74d80bdccaa673f4b3136be91b48af04feba1076382e09d80"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Статическая вставка внешней команды в новом Git-каталоге Original 2.3.2. Запуск bash -c и cat подтверждён execve. Одна строка добавлена в файл до обращения к локальной модели. Совпадает текст модели и истории с сохранённым LF. Четыре отказа в исполнении проверены отдельно как ограничения M4 для Rust.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-052/reference.json.gz": "ee477a61617819c357106a0a16c61ab59ba83f2aa3d88a2f9dd032ecad71aed2",
+      "specs/evidence/rust-m5/6-052/public.json": "434002789df63321b4fef2e9577ae3a15151df46861f3ec161b19fc6b7c8da4d",
+      "specs/evidence/rust-m5/6-052/reference-scope.md": "83f8826316c5716f98054543e4d2e9ebf1e4a3a406ad4b01193b1e252398504b",
+      "specs/evidence/rust-m5/6-052/verification.md": "37a7d24f00be2e1ffe7058783d65d582613772a9e278ec82c87ff9b0fdc1691c",
+      "specs/evidence/rust-m5/6-052/observe-invocation.py": "c739ed5fe50f1ff36c6f21119af111ea678cc4520d099473d6f1c0f931f01c11",
+      "specs/evidence/rust-m5/6-052/audit.py": "92126474032945569ada0c96629c6350353ae4d1e1e165f1cdc29c18bae53f53",
+      "specs/evidence/rust-m5/6-052/project.py": "4d8bab9aa9f3ecc5bed9ac87de88c1feb310e75a6a30def00116f22d08085821",
+      "specs/evidence/rust-m5/6-017/attempt-09.json": "ad85197b11b2f6f3e28d2948ed1ec825027d99b6eb924f8feb5784100b27308d",
+      "specs/evidence/rust-m5/6-035/attempt-04.json": "643f4b3d2945de4eb25d5f1b994c316fb78f0174dee0623101e498003bce3168",
+      "specs/evidence/rust-m5/6-036/attempt-03.json": "670fda9a48b91df2c049ecd6816292422dd3c3b436ca74479cd13893c841ec04",
+      "specs/evidence/rust-m5/6-037/attempt-03.json": "171fe040ccd3650830a6915fd80b5f1a2a2f1b17a0d9bf7bf47a98d9d5a8cd54",
+      "specs/evidence/rust-m5/6-017/browser-public.json": "4d5eaff3777cf2fc19c83097e4a1889077320410b2a7162094b31e13f171d0f8",
+      "specs/evidence/rust-m5/6-035/public.json": "1de3a435bb05de28572dbb08badfa9b972e84e812ddac04c076f47277da2adfd",
+      "specs/evidence/rust-m5/6-036/public.json": "c8fc43289d13a3dc9c29e6b3a679f05440b3356c71ecd9365d14e7ff637a0611",
+      "specs/evidence/rust-m5/6-037/public.json": "0602994d910ee661de8acb6dfbf91a237310aa1ffec9f90f137e5e6c38b56308",
+      "specs/rust-native-shell-permission-public-corpus.json": "39bc09101c7e2c5cd998c483b87959cda1c39e31c730b432ce392f5fc9cdd1e0",
+      "specs/evidence/rust-m4-shell-permission/attempt-12.json": "2d91e451fa5cbea45b229b0d86fb1ce6821f6c0118f3c0627b7a96013a9128fc",
+      "specs/evidence/rust-m5/6-052/cancellation.json": "7d544db9d27d49ebf731cdb7dc7d1df489438633bc035374ee0bcb363ab3d23e"
+    },
+    "pinned_files": {
+      "packages/core/src/config/plugin/command.ts": "733fe531af844e9c5e2072b85f08d4cf762dd8e160e04a7866d16b449407eeee",
+      "packages/core/src/shell/select.ts": "87a676584a275cd72f7dd793de7eb65db55fcf5ae18ebcdc94acea6f6c891085",
+      "packages/core/src/session/prompt.ts": "c573616ea8f92e2566214198f70ec395cac9ed54ea2f73e1b15162c0e104b31b",
+      "packages/core/test/config/command.test.ts": "951ee6e4d977a78d2686da9971dc6a54fc399cb67d3ce1eecb4347ee42d87df5",
+      "packages/core/test/plugin/command.test.ts": "859b9702a69d6fdd247d34e4d96c8a1781f6ac56c64d10a8bad97d985a735480",
+      "packages/schema/src/config/command.ts": "2ce02c91db9b73166962f3432d17a0b8f988668ebefc3b5c080e98b21464cca1",
+      "packages/server/src/handlers/session.ts": "325a94325a541c95166ee4ff35b127b05a7caa31af9010da0c26eca1536725c8",
+      "packages/util/src/process.ts": "74d57034dcea4ac1a85da3687aebe35f3b1ccceb5001962df36a528cef46d75f"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "63677d66ea22e051175a3bdbbe4f90aba59d36672962842ce4942f4061ec840f"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "7d7aa527782b561dacf3de57981e4345899a618ce1cbe27e21ffd693371da233",
+  "briefs": {
+    "rust-m5-invocation-implementation-v1.1.md": "cd2e8429b9d4abc8a8c1318415e1051d1c49460733b28b0886445ea94b499841",
+    "rust-m5-invocation-tester-v1.1.md": "80be01543ae7d2322c779996b428d1269c71c61b586384e74b7a10320f9ee5c9"
+  },
+  "changes": [
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/command_invocation.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/agent/permission.rs",
+    "rust/cli/src/agent/shell.rs",
+    "rust/cli/src/agent/storage_guard.rs",
+    "rust/cli/src/command_render.rs",
+    "rust/cli/src/main.rs",
+    "rust/cli/src/serve.rs",
+    "rust/cli/src/session_execution.rs",
+    "rust/cli/src/tui_discovery.rs",
+    "rust/cli/src/tui_invocation.rs",
+    "rust/e2e/test_m2h_parallel.py",
+    "rust/e2e/tests/command-invocation/test_command_invocation.py"
+  ],
+  "public_passed": 66,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/skill-discovery",
+      "git_object": "01abe70c66d1fe635e0e2cd8018a8b99404dddd1"
+    },
+    {
+      "path": "rust/e2e/tests/skill-parameters",
+      "git_object": "253c4cdd327a076d11868d28f9c670971fbdb0e3"
+    },
+    {
+      "path": "rust/e2e/tests/skill-rendering",
+      "git_object": "b5a86739fa8046d00a5dc09538596fefb513019b"
+    },
+    {
+      "path": "rust/e2e/tests/skill-priority",
+      "git_object": "5910d247e099fa6a9a66953a4cb0734dfffe729e"
+    },
+    {
+      "path": "rust/e2e/tests/native-shell",
+      "git_object": "07dd894931a9a601d8e81622debd22eb428a13bc"
+    },
+    {
+      "path": "rust/e2e/tests/native-shell-permission",
+      "git_object": "6dffeddf2eee812f9d421bf42e85bf4802bc7058"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-storage-denial",
+      "git_object": "d5130448dc7af9b4ff873800ae9fa76d6c0ed183"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/e2e/test_m3a_recovery.py",
+      "git_object": "92959b3b1817f10e7813952ec79168a6053b5e71"
+    },
+    {
+      "path": "rust/e2e/test_m3c_execution.py",
+      "git_object": "8b70eee44f48b8dbe2b452dafa28ec2a7a5dfcfb"
+    },
+    {
+      "path": "specs/rust-native-shell-permission-public-corpus.json",
+      "git_object": "3f5d83e208de63cd516c7cbb17b5dec7487c53c6"
+    }
+  ],
+  "qualification": {
+    "original": {
+      "version": "2.3.2",
+      "commands": {
+        "fixture-invoke": {
+          "description": "Controlled local invocation",
+          "template": "BEGIN\n!`printf 'INVOKED\\n' >> invocation-marker.txt; cat invocation-input.txt`\nEND"
+        }
+      },
+      "catalog": [
+        {
+          "name": "fixture-invoke",
+          "description": "Controlled local invocation"
+        }
+      ],
+      "source": "printf 'INVOKED\\n' >> invocation-marker.txt; cat invocation-input.txt",
+      "input": {
+        "invocation-input.txt": "LOCAL_RESULT\n"
+      },
+      "created": {
+        "invocation-marker.txt": "INVOKED\n"
+      },
+      "payload": {
+        "name": "fixture-invoke",
+        "text": ""
+      },
+      "http": 204,
+      "user": "BEGIN\nLOCAL_RESULT\n\nEND",
+      "answer": "INVOKE_DONE",
+      "finish": "stop",
+      "outcome": "succeeded"
+    },
+    "native_only": [
+      "Отсутствует явное разрешение",
+      "Явный отказ",
+      "Команда и самостоятельное предоставление прав проектом",
+      "Shell-программа из пользовательского ввода"
+    ],
+    "audit": {
+      "binary_sha256": "0641bc50c355d9bce60de29e82a1d566413ab992af77510aef009d6a77ccc481",
+      "public_servers": 5,
+      "traced_tasks": 204,
+      "shells": [
+        {
+          "pid": 59,
+          "executable": "/bin/bash",
+          "server_ancestors": [
+            23
+          ],
+          "parent_chain": [
+            59,
+            58,
+            57,
+            56,
+            25,
+            23,
+            17
+          ],
+          "command_flag": true,
+          "source_matches": true,
+          "bubblewrap": true,
+          "private_network_requested": true,
+          "private_network_created": true,
+          "exit_zero": true
+        }
+      ],
+      "reads": [
+        {
+          "pid": 59,
+          "executable": "/usr/bin/cat",
+          "exit_zero": true
+        }
+      ],
+      "network_connections": 0
+    },
+    "m4_permission_cases": 20,
+    "m4_manifest_sha256": "81d672ec0f79711837ab6b599e6a348b696949a6f3e668a9ab8ba5bd2d59da63",
+    "cancellation": {
+      "shell-permission": {
+        "corpus_calls": 20,
+        "manifest_sha256": "81d672ec0f79711837ab6b599e6a348b696949a6f3e668a9ab8ba5bd2d59da63",
+        "late_marker": false,
+        "signal": 15,
+        "stdout": "READY\n",
+        "terminal_reason": "user",
+        "following_execution_completed": true,
+        "interrupt_ms": 212.786
+      },
+      "shell-on-disk": {
+        "corpus_calls": 20,
+        "manifest_sha256": "92ac08f8201b20b0be23520581797b4d5036ab130e853ecd05e1dda95f841042",
+        "late_marker": false,
+        "signal": 15,
+        "stdout": "READY\n",
+        "terminal_reason": "user",
+        "following_execution_completed": true,
+        "interrupt_ms": 396.866
+      },
+      "shell-trace": {
+        "corpus_calls": 20,
+        "manifest_sha256": "7f11ad179ed1c2cf06a18c41e08996ce5e62a280f0c9b8c75d017461938be865",
+        "late_marker": false,
+        "signal": 15,
+        "stdout": "READY\n",
+        "terminal_reason": "user",
+        "following_execution_completed": true,
+        "interrupt_ms": 1495.391
+      }
+    },
+    "signal_during_fsync_ms": {
+      "fsync_start_ms": 140.61,
+      "term_ms": 149.094,
+      "fsync_end_ms": 161.855,
+      "reap_ms": 351.916
+    },
+    "parallel_lifecycle": {
+      "trace_sha256": "c0bf256fea4fd2c68a5179d6b1bf0d4284db982f163dc08745ff8bdd75fc08ae",
+      "order_fields": [
+        "ack",
+        "drain.started",
+        "execution.started",
+        "steer.ack"
+      ],
+      "rows": [
+        {
+          "mode": "close",
+          "session": "sa",
+          "order": [
+            4,
+            5,
+            7,
+            9
+          ],
+          "active": "sa1",
+          "reason": "shutdown",
+          "pending": [
+            "saq",
+            "sas"
+          ]
+        },
+        {
+          "mode": "close",
+          "session": "sb",
+          "order": [
+            13,
+            14,
+            16,
+            18
+          ],
+          "active": "sb1",
+          "reason": "shutdown",
+          "pending": [
+            "sbq",
+            "sbs"
+          ]
+        },
+        {
+          "mode": "eof",
+          "session": "sa",
+          "order": [
+            4,
+            5,
+            7,
+            9
+          ],
+          "active": "sa1",
+          "reason": "shutdown",
+          "pending": [
+            "saq",
+            "sas"
+          ]
+        },
+        {
+          "mode": "eof",
+          "session": "sb",
+          "order": [
+            13,
+            14,
+            16,
+            18
+          ],
+          "active": "sb1",
+          "reason": "shutdown",
+          "pending": [
+            "sbq",
+            "sbs"
+          ]
+        },
+        {
+          "mode": "sigterm",
+          "session": "sa",
+          "order": [
+            4,
+            5,
+            7,
+            9
+          ],
+          "active": "sa1",
+          "reason": "shutdown",
+          "pending": [
+            "saq",
+            "sas"
+          ]
+        },
+        {
+          "mode": "sigterm",
+          "session": "sb",
+          "order": [
+            13,
+            14,
+            16,
+            18
+          ],
+          "active": "sb1",
+          "reason": "shutdown",
+          "pending": [
+            "sbq",
+            "sbs"
+          ]
+        },
+        {
+          "mode": "sigkill",
+          "session": "ka",
+          "order": [
+            4,
+            5,
+            7,
+            9
+          ],
+          "active": "ka1",
+          "reason": "restart",
+          "pending": [
+            "kaq",
+            "kas"
+          ]
+        },
+        {
+          "mode": "sigkill",
+          "session": "kb",
+          "order": [
+            13,
+            14,
+            16,
+            18
+          ],
+          "active": "kb1",
+          "reason": "restart",
+          "pending": [
+            "kbq",
+            "kbs"
+          ]
+        }
+      ]
+    },
+    "prior_setup_repeated": {
+      "passed": 3,
+      "trace_sha256": "d43282d1f3be787e115bf3b7fc9ec206955bddb15feb2ecb96a1456029e69013",
+      "conclusion": "Старая подготовка также прошла в отдельном повторе с записью вывода. Порядок сообщений на двух прежних сбоях не установили."
+    },
+    "native_shell_close": {
+      "runs": [
+        {
+          "suite": "native-shell",
+          "case": "streams",
+          "evidence_sha256": "0d063808cfdfa8ca5dcc12f51bac424ae07628421602ae5cd701a5447418d34a",
+          "elapsed_ms": 374.883,
+          "exit_code": 0,
+          "readers_finished": true
+        },
+        {
+          "suite": "native-shell",
+          "case": "env-scope",
+          "evidence_sha256": "3061916afd2b5af6bc38bc7f7bffbbdc1fff24e7caa153da14ff59d8a193cadb",
+          "elapsed_ms": 348.872,
+          "exit_code": 0,
+          "readers_finished": true
+        },
+        {
+          "suite": "native-shell",
+          "case": "cwd",
+          "evidence_sha256": "106bd80cd1aa137eec677fa3d907d6d158db36623fdc070a11146069ee83fea5",
+          "elapsed_ms": 952.481,
+          "exit_code": 0,
+          "readers_finished": true
+        },
+        {
+          "suite": "native-shell",
+          "case": "stdin",
+          "evidence_sha256": "76a21fb7d704fd0275c9b176968fe58f46e2170fc7e0b41483ac16cbc920ebb9",
+          "elapsed_ms": 322.758,
+          "exit_code": 0,
+          "readers_finished": true
+        },
+        {
+          "suite": "native-shell-observe",
+          "case": "cwd",
+          "evidence_sha256": "96ac255d3bb2e9d1db0dabb1e631511f3fcc2ff975524d332d64899bc3404822",
+          "elapsed_ms": 304.902,
+          "exit_code": 0,
+          "readers_finished": true
+        },
+        {
+          "suite": "native-shell-memory",
+          "case": "cwd",
+          "evidence_sha256": "c2120ea303f1ede323901c6daadf0dd5d1cc9ec3377924b96019777525f940ee",
+          "elapsed_ms": 378.782,
+          "exit_code": 0,
+          "readers_finished": true
+        },
+        {
+          "suite": "native-shell-memory",
+          "case": "stdin",
+          "evidence_sha256": "0cec194a42c5b475161924e0a9dbd4d1f1b1ae54e70c1939444597e0f11f56ee",
+          "elapsed_ms": 315.433,
+          "exit_code": 0,
+          "readers_finished": true
+        },
+        {
+          "suite": "native-shell-memory",
+          "case": "streams",
+          "evidence_sha256": "587ae2c6dec3768ecf1fc6e718b585ee3bccf9ae42e167c9e72c7d70b063b77d",
+          "elapsed_ms": 421.425,
+          "exit_code": 0,
+          "readers_finished": true
+        },
+        {
+          "suite": "native-shell-memory",
+          "case": "env-scope",
+          "evidence_sha256": "e163978fe0fa3fd24112605c78b971aa09a6a79b4391e467b183419118b86ad2",
+          "elapsed_ms": 309.889,
+          "exit_code": 0,
+          "readers_finished": true
+        }
+      ],
+      "trace_sha256": "8ebde89c861640d0dc2521f4c85cc03108159cbb6980f4679d93dc04dc407421",
+      "observed_reader_exit_ms_after_exit_group": 3.17,
+      "limit": "Отдельное наблюдение. Не устанавливает причину опоздания потока в предыдущем запуске."
+    }
+  },
+  "requirements": "CI01–CI05",
+  "limits": "Одна статическая shell-вставка в команде из внешнего файла при разрешённой локальной операции на Linux ARM64. Не квалифицированы сеть, подчинённые агенты, смена провайдера/модели, нетекстовые вложения и все возможные shell-программы.",
+  "candidate_m5_17": {
+    "binary_sha256": "0641bc50c355d9bce60de29e82a1d566413ab992af77510aef009d6a77ccc481",
+    "product_revision": "2d8327d70759f260754488f80c69d1bba3e6f4f6",
+    "platform": "linux-arm64",
+    "operations": [
+      {
+        "id": "M5.17.r01",
+        "suite": "discovery",
+        "passed": [
+          "test_builtin_browser_can_be_disabled",
+          "test_builtin_browser_matches_public_fixture",
+          "test_config_directory_fallbacks",
+          "test_disable_options_keep_other_source_classes",
+          "test_document_skill_order_replacement_and_command_key_order",
+          "test_document_skill_paths_remote_cache_and_repeat_source",
+          "test_markdown_commands_and_yaml_descriptions",
+          "test_native_json_commands_are_replaced_without_moving_ids",
+          "test_skill_file_metadata_depth_and_exclusions",
+          "test_skill_source_order_and_duplicate_id_precedence",
+          "test_user_browser_replaces_builtin"
+        ]
+      },
+      {
+        "id": "M5.17.r02",
+        "suite": "params",
+        "passed": [
+          "test_public_payload_matrix_and_effects"
+        ]
+      },
+      {
+        "id": "M5.17.r03",
+        "suite": "render",
+        "passed": [
+          "test_command_rendering_and_exact_history"
+        ]
+      },
+      {
+        "id": "M5.17.r04",
+        "suite": "invocation",
+        "passed": [
+          "test_allowed_invocation_creates_only_expected_marker_and_history",
+          "test_invocation_with_explicit_shell_deny_is_rejected",
+          "test_invocation_without_shell_allow_is_rejected",
+          "test_project_command_and_self_assigned_policy_are_not_authority",
+          "test_shell_syntax_in_user_input_is_not_executed"
+        ]
+      },
+      {
+        "id": "M5.17.r05",
+        "suite": "priority",
+        "passed": [
+          "test_independent_names",
+          "test_priority_fixture_and_effects"
+        ]
+      }
+    ]
+  },
+  "review_triage": "Первое ревью CI01–05 прошло без замечаний. Проверка M4 выявила позднюю остановку дочернего процесса в двух запусках с дисковой базой. Отдельный поток следит за отменой независимо от синхронного сохранения. Владелец группы сохраняет PID до отправки сигналов и вызова wait. Повторное ревью изменения подтвердило сохранение правил допуска и очистки. При уточнении CI05 ранний steer исключён из подготовки двух параллельных сессий до подтверждения первого запроса ACTIVE. Наблюдавшиеся ранее расхождения EOF и SIGTERM не воспроизвелись даже при повторе прежней подготовки с трассировкой, их точная причина не установлена. Ревьюер подтвердил сохранение всех исходных проверок M2H. Повтор семи проверок восстановления и четырёх случаев с трассировкой прошёл. В проверке pwd один раз после выхода процесса остался активным тестовый поток разбора stdout. Девять повторов прошли при исходных сроках. Причина единичной задержки не установлена."
+}

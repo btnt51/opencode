@@ -1,0 +1,21 @@
+{
+  "story": "6-052",
+  "task": "M5.17.r04",
+  "attempt": 6,
+  "status": "unsuccessful",
+  "scope": "Выяснить причину расхождения EOF и SIGTERM с M2H при управляемом завершении. Сверить текущий контракт и применимость стенда, проверить оба пути и остальные регрессии. Сохранить проверки shell на диске.",
+  "result": "CI05 с уточнённой границей прошёл 7 проверок и аудит 4 способов остановки. Пройдены 20 случаев M4 в tmpfs. Из четырёх старых native-shell проверок cwd не уложился в два join по 100 мс тестового stdout_dispatcher. Публичный close успешен, exit 0. Повторить с наблюдением фактического завершения и файловых записей стенда.",
+  "binary_sha256": "0641bc50c355d9bce60de29e82a1d566413ab992af77510aef009d6a77ccc481",
+  "review": "CLEAR для уточнения подготовки M2H",
+  "passed": "7/7 lifecycle, 4/4 strace по 2 Session, M4 20 вызовов, 3/4 native-shell",
+  "failed": "test_shell_pwd_uses_requested_working_directory, жив stdout_dispatcher после второго join",
+  "close": {
+    "ok": true,
+    "exit": 0,
+    "elapsed_seconds": 0.883886,
+    "stdin_stdout_stderr_closed": true,
+    "stderr_reader_finished": true
+  },
+  "remaining": [],
+  "removed": true
+}

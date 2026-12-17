@@ -1,0 +1,15 @@
+{
+  "story": "6-052",
+  "task": "M5.17.r04",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "scope": "Обеспечить общий доступ к renderer внутри Rust без копирования логики и выполнить CI01–05, аудит процесса и регрессии.",
+  "result": "Обычные пять публичных случаев и пять под strace прошли. Внешний аудит увидел пять serve и один cat, но не восстановил цепочку предков Bash из PID разных пространств имён. Причину потери связи надо уточнить до приёмки.",
+  "checks": "fmt, check, clippy, release, bridge typecheck, root 35/35, Rust 57 PASS + 10 ignored, 5 публичных и 5 под strace PASS, затем FAIL разбора происхождения дочерних процессов.",
+  "patch": "b9ec72fb672582d9f6f8c465b202380722dd91db07c6dd64b6a78e387e5d0492",
+  "tasks": 203,
+  "servers": 5,
+  "cat": 1,
+  "remaining": [],
+  "removed": true
+}

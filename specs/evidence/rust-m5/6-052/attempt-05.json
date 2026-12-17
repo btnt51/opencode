@@ -1,0 +1,21 @@
+{
+  "story": "6-052",
+  "task": "M5.17.r04",
+  "attempt": 5,
+  "status": "unsuccessful",
+  "scope": "Сохранить M4 case 16 при файловой SQLite. Остановка группы shell при отмене не должна откладываться из-за синхронного checkpoint. Проверить на диске, в tmpfs, с CI01–05, M3 restart/close и повторным ревью.",
+  "result": "Исправление остановки shell подтверждено на диске с трассировкой и без неё. В добавленной проверке сохранности M2H при EOF и SIGTERM после перезапуска lastExecution.itemID был sas вместо sa1. Закрытие через close и три проверки M3 прошли.",
+  "binary_sha256": "0641bc50c355d9bce60de29e82a1d566413ab992af77510aef009d6a77ccc481",
+  "review": "CLEAR для дельты agent/shell.rs",
+  "passed": "Rust 57, 10 ignored, root 35/35, CI01–05 + повтор под strace 10/10, M4 20 случаев на диске с трассой и без, M3 3/3 и close M2H.",
+  "disk": {
+    "regular_interrupt_ms": 396.866,
+    "traced_interrupt_ms": 1495.391,
+    "traced_term_since_ready_ms": 149.094,
+    "both_signal": 15,
+    "late_marker": false
+  },
+  "failed": "test_eof_stops_all_active_sessions, test_sigterm_stops_all_active_sessions. В обоих случаях sas вместо sa1 после перезапуска.",
+  "remaining": [],
+  "removed": true
+}

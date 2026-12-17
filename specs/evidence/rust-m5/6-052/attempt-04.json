@@ -1,0 +1,24 @@
+{
+  "story": "6-052",
+  "task": "M5.17.r04",
+  "attempt": 4,
+  "status": "unsuccessful",
+  "scope": "Отдельно перепроверить неизменённый M4 shell-permission, включая случай 16 и прежний 2-секундный таймер. Сохранить измерения нагрузки и диагностировать задержку без корректировки тайм-аутов. Повторить оставшиеся регрессии.",
+  "result": "Повторный M4 c2 случай 16 при файловой базе снова создал markers/late.txt. На tmpfs прошли все 20 случаев. При дисковой записи обработчик сообщил об отмене, но дочерний процесс успел завершиться с кодом 0. Нужно исправить позднюю остановку.",
+  "binary_sha256": "81ec8165f169f5019f3406b0ee58f8d8c6f2ce109ef272912c59e63e38037be0",
+  "disk": {
+    "exit": 0,
+    "interruption_seconds": 3.01574,
+    "late_marker": true,
+    "minimum_available_kib": 2892608
+  },
+  "tmpfs": {
+    "exit": null,
+    "signal": 15,
+    "interruption_seconds": 0.222193,
+    "late_marker": false,
+    "all_20_passed": true
+  },
+  "other": "4 shell, 1 denial, 6 parallel, 5 client, 2 plugin, 4 TUI PASS",
+  "review": "CLEAR для разницы CI01–05. Отдельная проблема удержания процесса M4 не снята."
+}

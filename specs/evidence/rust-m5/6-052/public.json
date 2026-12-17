@@ -1,0 +1,31 @@
+{
+  "version": "2.3.2",
+  "commands": {
+    "fixture-invoke": {
+      "description": "Controlled local invocation",
+      "template": "BEGIN\n!`printf 'INVOKED\\n' >> invocation-marker.txt; cat invocation-input.txt`\nEND"
+    }
+  },
+  "catalog": [
+    {
+      "name": "fixture-invoke",
+      "description": "Controlled local invocation"
+    }
+  ],
+  "source": "printf 'INVOKED\\n' >> invocation-marker.txt; cat invocation-input.txt",
+  "input": {
+    "invocation-input.txt": "LOCAL_RESULT\n"
+  },
+  "created": {
+    "invocation-marker.txt": "INVOKED\n"
+  },
+  "payload": {
+    "name": "fixture-invoke",
+    "text": ""
+  },
+  "http": 204,
+  "user": "BEGIN\nLOCAL_RESULT\n\nEND",
+  "answer": "INVOKE_DONE",
+  "finish": "stop",
+  "outcome": "succeeded"
+}
