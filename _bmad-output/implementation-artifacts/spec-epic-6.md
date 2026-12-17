@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mcp-http-list-implementation-v1.0.md]
+context: [specs/rust-m5-mcp-http-call-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -231,6 +231,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-mcp-http-list-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mcp-http-list-tester-v1.0.md) для HC01–HC05 повторить подключение в режиме legacy через Streamable HTTP. Использовать M3 и M4 на одном кандидате. Отдельно учесть запрет политикой и удаление сессии.
 
+### 6-016.streamable-http.call. Вызов MCP
+
+По [заданию исполнителю](../../specs/rust-m5-mcp-http-call-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mcp-http-call-tester-v1.0.md) для MC01–MC05 сверить исходный аргумент, выдачу текстового ответа в истории и следующем запросе модели. Раздельно проверить isError, ошибку протокола и превышение срока выполнения.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -390,6 +394,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 Ревью подтвердило покрытие HC01–HC05 без правок продукта и тестов. Различие в дополнительном GET клиента Original отражено в границах. Первая попытка истекла на session.create. Причина не установлена. Повтор с тем же лимитом 15 с после завершения других проверок прошёл.
 
+### 6-016.streamable-http.call. Результат и ошибки вызова MCP
+
+Ревью MC01–MC05 подтвердило аргументы и текстовые ответы в M3 и M4, привязку результатов к вызову, количество выполнений при трёх ошибках, удаление сессии и очистку. По истечению времени ожидания нельзя судить об отмене на сервере.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -462,6 +470,8 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 Для 6-033 повторить команды RR04 без изменения плагинов и добавить отдельное наблюдение времени публичных запросов 6-014. Повторить 6-031, 6-032 и M1c. Отдельно выполнить test_cp_r05_session_get_exposes_stable_public_accounting_snapshots из m3-compaction-accounting.
 
 Для 6-016.streamable-http.connect-list выполнить обе команды HC05 с Node 24, изолированными HOME, XDG и loopback. Сохранить проверки неизменённых клиента, плагинов и TUI.
+
+Для 6-016.streamable-http.call выполнить обе команды MC05 с Node 24, отдельными временными проектами и loopback. Сохранить сопоставимые проверки неизменённых клиента, плагинов и TUI на этом кандидате.
 
 ## Контрольные точки
 
@@ -625,3 +635,7 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 ### 6-016.streamable-http.connect-list. Подключение и список инструментов MCP
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-016.streamable-http.connect-list/attempt-02.json). Осталось 12 из 14. Продуктовый коммит `b96715f7e9f760921d05cf4f4da97482a3b92df9`. Проверены подключение, схема echo_echo, отсутствие обращений при запрете политикой, DELETE созданной сессии и последующий 404. Сохранены 13 публичных проверок, 57 тестов Rust с 10 ignored, 35 задач bun run check и проверка типов bridge. Объём ограничен сервером echo на loopback, без OAuth. Отдельный legacy GET клиента Original не воспроизведён. Принято 1 из 9 операций M5.15.
+
+### 6-016.streamable-http.call. Результат и ошибки вызова MCP
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-016.streamable-http.call/attempt-01.json). Осталось 13 из 14. Продуктовый коммит `b96715f7e9f760921d05cf4f4da97482a3b92df9`. Повторены три публичных теста M3 и M4. Варианты isError, ошибка JSON-RPC и задержка дали соответственно одно, ноль и одно выполнение echo. У каждого вызова одно сообщение с ошибкой и одно событие, содержимое в истории и продолжении совпадает. На том же кандидате сохранены 11 проверок клиента, плагинов и TUI и проверка типов bridge. Прошли 57 тестов Rust с 10 ignored и 35 задач bun run check. Правок продукта и тестов нет. Принято 2 из 9 операций M5.15.
