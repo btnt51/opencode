@@ -1,0 +1,17 @@
+{
+  "story": "6-050",
+  "task": "M5.16.r04",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "scope": "Проверить реальную потерю связи и восстановление защищённого MCP без дублированных регистраций и утечки авторизации. Установить публичные исходы и механизм повторного подключения по К и Н. M5.15 и M5.16.r01 приняты.",
+  "result": "Первый разрешённый вызов не получил Echo: MCP_FIRST. Тестовый HTTP-сервер сравнивал ID OpenCode Session с транспортным S1. В профиле запрета тест требовал строку для state.error, хотя контракт допускает непустое значение иной формы. 31 ранее принятая публичная проверка и 57 Rust прошли, 10 пропущено.",
+  "positive": "tool.execution MCP_FAILED instead of Echo: MCP_FIRST",
+  "negative": "denied history omitted its error (test required str)",
+  "remaining": [],
+  "previous_passed": 31,
+  "rust": 57,
+  "ignored": 10,
+  "root": 35,
+  "bridge_typecheck": true,
+  "patch_sha256": "9356bfc1816204cefa09169a5a17df800e72887e74bbd191a48889eb5d016f1a"
+}

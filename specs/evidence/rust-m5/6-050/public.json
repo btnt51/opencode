@@ -1,0 +1,121 @@
+{
+  "version": "2.3.2",
+  "cases": [
+    {
+      "message": "MCP_FIRST",
+      "prompt": "Check MCP_FIRST",
+      "call_id": "call-mcp-first",
+      "name": "echo_echo",
+      "result": "Echo: MCP_FIRST",
+      "finish": "FINISHED_MCP_FIRST",
+      "outcome": "succeeded",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 200,
+          "session": "S1",
+          "name": "echo",
+          "arguments": {
+            "message": "MCP_FIRST"
+          },
+          "executed": true,
+          "rpc": "tools/call"
+        }
+      ]
+    },
+    {
+      "message": "MCP_RESTORE",
+      "prompt": "Check MCP_RESTORE",
+      "call_id": "call-mcp-restore",
+      "name": "echo_echo",
+      "result": "Echo: MCP_RESTORE",
+      "finish": "FINISHED_MCP_RESTORE",
+      "outcome": "succeeded",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 404,
+          "executed": false,
+          "session": "S1",
+          "name": "echo",
+          "arguments": {
+            "message": "MCP_RESTORE"
+          },
+          "rpc": "tools/call"
+        },
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 200,
+          "session": "absent",
+          "issued": "S2",
+          "rpc": "initialize"
+        },
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 202,
+          "session": "S2",
+          "rpc": "notifications/initialized"
+        },
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 200,
+          "session": "S2",
+          "rpc": "tools/list"
+        },
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 200,
+          "session": "S2",
+          "name": "echo",
+          "arguments": {
+            "message": "MCP_RESTORE"
+          },
+          "executed": true,
+          "rpc": "tools/call"
+        }
+      ]
+    },
+    {
+      "message": "MCP_NEXT",
+      "prompt": "Check MCP_NEXT",
+      "call_id": "call-mcp-next",
+      "name": "echo_echo",
+      "result": "Echo: MCP_NEXT",
+      "finish": "FINISHED_MCP_NEXT",
+      "outcome": "succeeded",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 200,
+          "session": "S2",
+          "name": "echo",
+          "arguments": {
+            "message": "MCP_NEXT"
+          },
+          "executed": true,
+          "rpc": "tools/call"
+        }
+      ]
+    }
+  ],
+  "executions": [
+    "MCP_FIRST",
+    "MCP_RESTORE",
+    "MCP_NEXT"
+  ],
+  "close": [
+    {
+      "method": "DELETE",
+      "path": "/mcp",
+      "status": 200,
+      "session": "S2"
+    }
+  ]
+}

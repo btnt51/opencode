@@ -1,0 +1,620 @@
+{
+  "story": "6-050",
+  "task": "M5.16.r04",
+  "attempt": 11,
+  "status": "accepted",
+  "scope": "Исправить сверку списков прошедших тестов с актами 6-034 и 6-049, повторно проверить хеши, журналы и итоговый diff без изменения продукта.",
+  "result": "На Linux ARM64 авторизованный HTTP MCP после 404 до исполнения получает S2 и повторяет запрос один раз. В трёх Session шесть обращений к модели и три исполнения. Повторный вход не нужен. Проверены запрет, удаление S2 до подтверждения прерывания и независимость при явной ёмкости 2. Ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "6e28a3e7810b41b4b6805d8d895f106330747439",
+  "product_branch": "epic-six",
+  "binary_sha256": "9d2caf6334d05d0a53143fa219a2430e92ddbc1cd914fc165f5207bceb89d974",
+  "cli_tree": "97935b8d9e9f3a0b511bcba1d33c7a01c4296e8e",
+  "bridge_tree": "d0d3830bbd5ed7f0b9eb71860acd543631b76495",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "7372c9efe1afd761089afc2e28c5d46249cae0562b0b1d3dca11f798216b8c53",
+      "clippy": "989733caacc64fa43b67f813cee94ca5f7448a598be0831adc6723a127d4482c",
+      "build": "2b562f8f85294f339d8658792ccc8244a3ddfe55935f3d171bb6119c57763845",
+      "cargo-tests": "d903972bbc6eb63e079639ed3923bd8f7554b74977e3eb856a987ff4fc3da611"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "dbcdd8bc0250ca164b41cb7ce942ff8936eb2a288cca5070f01c85c79118a716"
+  },
+  "public": [
+    {
+      "suite": "mcp-reconnect",
+      "passed": [
+        "test_default_capacity_rejection_preserves_b_inbox_and_allows_same_item_retry",
+        "test_denied_tool_is_not_advertised_or_sent_to_mcp",
+        "test_independent_sessions_complete_while_first_model_response_is_held",
+        "test_interrupt_settles_recovery_while_tools_list_response_is_held",
+        "test_session_reconnect_preserves_calls_and_results"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "54d2dd676f1bd753653f3beb6f53eef118bc85bfe44d91e56f4a2ecb1deaa07d"
+    },
+    {
+      "suite": "mcp-logout",
+      "passed": [
+        "test_oauth_persistence_logout_and_database_isolation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "06a7cc948ff46b4f709c5991056f769774ca0d9fa90989e8b9a11350d753d56c"
+    },
+    {
+      "suite": "mcp-refresh",
+      "passed": [
+        "test_refresh_rotation_then_invalid_grant",
+        "test_refresh_temporary_failure_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4fc80f4187f6b82f1ac89635e3b20c2b36a7e3ece3b2794a88557d1e641d515e"
+    },
+    {
+      "suite": "mcp-auth",
+      "passed": [
+        "test_oauth_discovery_callback_and_protected_mcp"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "216fb0f32f4ea3a7a54661b7356f63bdb566a8d9ac793e44629b0449a3ca8142"
+    },
+    {
+      "suite": "mcp-policy",
+      "passed": [
+        "test_mcp_policy_allow_deny_and_invalid_config"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8c84e3452279116dbdcc8497e919b84a3848b47d0d1552e3a9dc90cfd1892039"
+    },
+    {
+      "suite": "mcp-call",
+      "passed": [
+        "test_positive_guidance_schema_call_result_and_history",
+        "test_tool_iserror_protocol_error_and_timeout_are_correlated_failures"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d8c952d82c843191fd47de853bb43592ed3e8c9d4e617c721bcb124e1778fc2e"
+    },
+    {
+      "suite": "mcp-cancel",
+      "passed": [
+        "test_cancel_pending_mcp_call_and_continue_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "18a72e45fb312551ae9616f9fa623aee16dfbec9cf2fd8a1b1b7357bf5f977f8"
+    },
+    {
+      "suite": "mcp-held",
+      "passed": [
+        "test_close_cancels_pending_remote_mcp_http_call"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e801c0478028af424f5d15715a2253edbe3b25e0d01c8cf13d75d92ac2e6e006"
+    },
+    {
+      "suite": "ws-call",
+      "passed": [
+        "test_bun_client_success_and_iserror",
+        "test_denied_bun_client_handler_is_not_called",
+        "test_denied_raw_client_receives_no_tool_call",
+        "test_raw_websocket_three_results_and_history"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "94b112f414ba8c7389da15a6648dad284de0f02428c9635e14f498eb96ae776c"
+    },
+    {
+      "suite": "ws-cancel",
+      "passed": [
+        "test_disconnect_error_then_owner_close",
+        "test_user_interrupt_late_result_and_resume"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d4f77c33235004594337cb7a7e21a69f9ce6d601f95ef6b14cb6fb02077e02ce"
+    },
+    {
+      "suite": "stdio-call",
+      "passed": [
+        "test_all_stdio_outcomes_are_correlated_and_late_timeout_is_ignored"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6ac940328c6fe5fcc0b9a469fc0b5d29e4ee632ce60cbad4ced41d68da5bf0ca"
+    },
+    {
+      "suite": "stdio-cancel",
+      "passed": [
+        "test_cooperative_cancel_preserves_next_prompt",
+        "test_hold_close_cancels_pending_stdio_call"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0a14bfe2e7026399b49f21eeae1bede4b098f738997957e4ade9902441b1ae89"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a8fdf016b6d6c7f45fbecc80bf5203f4f96618fdea21d140a01ddc343df68534"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f3e9f56c25004da3e126550dfbe5ba5338d2d0c711166f22294bc689d3ab8f09"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cadec874bccda9770c40aa9022093e50f80e44f1689a67bb850f92fff4e41cdf"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "005e85d4f3735fce5798711485de68482c781fce5d9e0c987094ee85082937cd"
+    },
+    {
+      "suite": "parallel",
+      "passed": [
+        "test_distinct_session_prompt_queues_when_period_capacity_is_full",
+        "test_parallel_http_drains_keep_per_session_ids",
+        "test_default_limit_one_and_invalid_capacity_options",
+        "test_same_session_steer_joins_full_capacity_and_resets_allowance",
+        "test_interrupt_stops_only_the_named_owned_drain",
+        "test_resume_joins_selected_period_and_returns_after_settlement"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "bb13a59e9f09662512dadbe1363e507c3ffbc3c8bc946d51f29659fa2c35d7a7"
+    },
+    {
+      "suite": "bridge-busy",
+      "passed": [
+        "test_active_model_release_and_competing_start_are_busy",
+        "test_cancel_is_cooperative_and_model_can_be_reused",
+        "test_close_waits_for_active_stream_cancellation",
+        "test_busy_handle_validation_precedence",
+        "test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+        "test_dispose_and_reload_cleanup_finish_before_close"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6035e82298984f8308a7e6bde84f1223c53bf2275c9298350d0a4b92e4585da7"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "edf6e21ae2cc7633e6ae5bfb5981b71a908ca0e227bce8c284a7967db4d228d4"
+    },
+    {
+      "suite": "rpc",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "edb4ca7397bc94fe6448de3125125586bd1a5c9f9dd37abb54109bea41ac3d8b"
+    },
+    {
+      "suite": "compaction-control",
+      "passed": [
+        "test_cc_r03_success_failure_and_advisory_resume",
+        "test_cc_r04_active_delete_interrupt_and_new_control",
+        "test_cc_r05_cancellation_and_terminal_results_persist_independently"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ee0d09d5f5a39e40a8c45ac2de86e26bf7c711739eba29ff88e2270ed6cef1e3"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Один процесс Original 2.3.2, три разные Session после OAuth в одной Location. MCP забывает активную серверную сессию S1. Следующий вызов получает 404 до исполнения и однократно повторяется с S2. На одно действие приходится одно фактическое исполнение. Проверка запрета доступа к инструменту относится к M4.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-050/reference.json.gz": "42edaf617b41ebe06343595399656ae8a71a0c70b3948b19b4d007b00ca7eea1",
+      "specs/evidence/rust-m5/6-050/public.json": "e4a9b5d38941b305137a68f4aad9851d51bd5888f3e6789e106f72697c12f5ef",
+      "specs/evidence/rust-m5/6-050/reference-scope.md": "c8384b3379ca9657d3e1c063fc5cffd86ea45ab6a7d45e54ee1de959246e08c4",
+      "specs/evidence/rust-m5/6-050/observe-reconnect.py": "6074a695d1338267ace1bd50e60e184f4b3871075cf96dfe1e6a00ecbef7a8ed",
+      "specs/evidence/rust-m5/6-050/project.py": "f25d8734cb2460861f8a48eef1210a4e89c61b91ca366f90a0efcbeff287cda8",
+      "specs/evidence/rust-m5/6-050/verification.md": "0eeb3a2184c82d1c3d798caf4b5347b74f3ecd4bf2aced8a94a813c952c5a93a",
+      "specs/rust-m3-4-008-tester-v1.md": "f6f751d9cac7b1f9e2b76f04f0ddc66f6c97c9c0ee861e86d4eb7645e6b4d970",
+      "specs/rust-tui-mvp-public-contract.md": "a1a81b13bf682b9e68b2933b13bbe7093768553470c6a7c00a39a7c4347b997f",
+      "specs/evidence/rust-m5/6-034/attempt-03.json": "d8d8512abf57688795b0c8fdeff484dcee841ff74a59cea6d085ca7b25a56a15",
+      "specs/evidence/rust-m5/6-048/attempt-07.json": "e161d0b084e99c35f089a2493e99b202b8b1631c6d127a2568991f126bdc7b31",
+      "specs/evidence/rust-m5/6-049/attempt-02.json": "770468f78bb50b4927e29887b310950a08ae312726032761a6e6cbccaccf33cb",
+      "specs/evidence/rust-m5/6-016.streamable-http.call/attempt-01.json": "b39787708eec5db2a80c4b5a1e2b0aad5b6d768d744f084bd1a2099f5a6dfc7e",
+      "specs/evidence/rust-m5/6-016.client-websocket.call/attempt-06.json": "c06259e36db12fdf39081dd169e30143353130559613c4712b7e71aa34c40012",
+      "specs/evidence/rust-m5/6-016.stdio.call/attempt-02.json": "870c4925ba3b60401506cde77f0d0daa00fd1f346a7dee8c43478bae1262ddd9",
+      "specs/evidence/rust-m0r1-mcp-auth/public-observations.tar.gz": "f108d775b92f3d1783d8b02e5329e0affb3e7d5aca54b04243d85a708b21a5e0"
+    },
+    "pinned_files": {
+      "packages/core/src/mcp/client.ts": "33a870792535d93aa13fbe75e8014f523349360e7701d682bcde984a7195a64b",
+      "packages/core/src/mcp/connection.ts": "dcffeeffeff6666ca1c72bdff37ca90f35fc7381cf4385c95f206ef6cf1c20fa",
+      "packages/core/src/mcp/index.ts": "453d089cf3c89e1f3f1f18765f84295d117a756cb5d46836d57d58ec06508d26",
+      "packages/core/src/mcp/oauth.ts": "52acbd5a4bebdcd4bac31116fbcb21c2af86c483e3b673b6b60b7e681eff96d5",
+      "packages/core/test/mcp.test.ts": "f58f68ac9c6c3e2fbe7a3460351b0fdbff66a53549eae0f7719617ea901915b2",
+      "packages/protocol/src/groups/mcp.ts": "6e6f52b090957b3a411e52acfede367ac6c7bb6f80f7ce564bd1192cbb3e4db7",
+      "packages/client/src/mcp.ts": "c6c2eb2f43e2f3c7e73c06e82adaf3459d20f44e38c4829e0b35959f751f270f"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "63677d66ea22e051175a3bdbbe4f90aba59d36672962842ce4942f4061ec840f"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "7b4d284bcf114a493721c2c16d9728bf31071a30e5dd63662e37e30cef7bab6e",
+  "briefs": {
+    "rust-m5-mcp-reconnect-tester-v1.3.md": "f1d1d1f8d61fb83b9ec7f1f9cafffdda78589aeae4c0ba192047c87406d5467c",
+    "rust-m5-mcp-reconnect-implementation-v1.3.md": "631b3fd43292057ac4adbfaa8276aa8906c791cfc206da4c30616ebd74c24b6f"
+  },
+  "changes": [
+    "rust/bridge-host/main.ts",
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/agent/logical.rs",
+    "rust/cli/src/agent/mcp_auth.rs",
+    "rust/cli/src/agent/prepared_compaction.rs",
+    "rust/cli/src/mcp.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/e2e/tests/mcp-reconnect/test_mcp_reconnect.py"
+  ],
+  "public_passed": 67,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2h_parallel.py",
+      "git_object": "314a4c502a6905680e21dd237b2575fe698af042"
+    },
+    {
+      "path": "rust/e2e/test_m3c_execution.py",
+      "git_object": "8b70eee44f48b8dbe2b452dafa28ec2a7a5dfcfb"
+    },
+    {
+      "path": "rust/e2e/test_bridge_m1a.py",
+      "git_object": "803e118d51b85d8119e83b23ab0811ec18aee22c"
+    },
+    {
+      "path": "rust/e2e/test_m1b_bridge.py",
+      "git_object": "c912defb1cb4feb1c26e7f57afa7aa7ca07c3338"
+    },
+    {
+      "path": "rust/e2e/test_m1c_bridge.py",
+      "git_object": "c766c22ddad85efed88af2153ea8c7c39ac137a9"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-auth",
+      "git_object": "ed3a50d47c7c244d002b61e1f5834d6b2516ad9a"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-refresh",
+      "git_object": "cfb739a406586846c676e5827a65ce8c565e3b11"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-logout",
+      "git_object": "0c4bfc60b96dd5a22b9d5550db9ad58cc19866f3"
+    },
+    {
+      "path": "rust/e2e/tests/native-mcp-policy",
+      "git_object": "9bda6a22c410c64ea59fa0f8b75bb5dffd8b726b"
+    },
+    {
+      "path": "rust/e2e/tests/native-mcp-cancel",
+      "git_object": "bd270f9f95988cfdbd2426264b8a14062d5ce291"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-http-cancel",
+      "git_object": "7010a065b5b2a8cd41496c862569e2537b29d191"
+    },
+    {
+      "path": "rust/e2e/tests/m3-mcp-guidance",
+      "git_object": "c4b7c47a46c113a03e5fbcfa3f1c8c4651f2c61c"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-stdio-call",
+      "git_object": "6c937cbb718d79b21c5c77e6047b098d607c5655"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-stdio-cancel",
+      "git_object": "c015d74f4b0f07f2c7696668fa4899ff1bc6ed10"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-ws-call",
+      "git_object": "efcc8b8105fe6d9537ab1b25e7c9ba44cbcd1305"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-ws-cancel",
+      "git_object": "b9e0e48d591c0da5dadd9434f3601963c0f99caa"
+    },
+    {
+      "path": "rust/e2e/tests/login-hook",
+      "git_object": "21529b53b5628b495855c92f9f5673c7bf5f3a03"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    }
+  ],
+  "qualification": {
+    "positive": {
+      "version": "2.3.2",
+      "cases": [
+        {
+          "message": "MCP_FIRST",
+          "prompt": "Check MCP_FIRST",
+          "call_id": "call-mcp-first",
+          "name": "echo_echo",
+          "result": "Echo: MCP_FIRST",
+          "finish": "FINISHED_MCP_FIRST",
+          "outcome": "succeeded",
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 200,
+              "session": "S1",
+              "name": "echo",
+              "arguments": {
+                "message": "MCP_FIRST"
+              },
+              "executed": true,
+              "rpc": "tools/call"
+            }
+          ]
+        },
+        {
+          "message": "MCP_RESTORE",
+          "prompt": "Check MCP_RESTORE",
+          "call_id": "call-mcp-restore",
+          "name": "echo_echo",
+          "result": "Echo: MCP_RESTORE",
+          "finish": "FINISHED_MCP_RESTORE",
+          "outcome": "succeeded",
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 404,
+              "executed": false,
+              "session": "S1",
+              "name": "echo",
+              "arguments": {
+                "message": "MCP_RESTORE"
+              },
+              "rpc": "tools/call"
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 200,
+              "session": "absent",
+              "issued": "S2",
+              "rpc": "initialize"
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 202,
+              "session": "S2",
+              "rpc": "notifications/initialized"
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 200,
+              "session": "S2",
+              "rpc": "tools/list"
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 200,
+              "session": "S2",
+              "name": "echo",
+              "arguments": {
+                "message": "MCP_RESTORE"
+              },
+              "executed": true,
+              "rpc": "tools/call"
+            }
+          ]
+        },
+        {
+          "message": "MCP_NEXT",
+          "prompt": "Check MCP_NEXT",
+          "call_id": "call-mcp-next",
+          "name": "echo_echo",
+          "result": "Echo: MCP_NEXT",
+          "finish": "FINISHED_MCP_NEXT",
+          "outcome": "succeeded",
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 200,
+              "session": "S2",
+              "name": "echo",
+              "arguments": {
+                "message": "MCP_NEXT"
+              },
+              "executed": true,
+              "rpc": "tools/call"
+            }
+          ]
+        }
+      ],
+      "executions": [
+        "MCP_FIRST",
+        "MCP_RESTORE",
+        "MCP_NEXT"
+      ],
+      "close": [
+        {
+          "method": "DELETE",
+          "path": "/mcp",
+          "status": 200,
+          "session": "S2"
+        }
+      ]
+    },
+    "negative": "Отдельный свежий профиль с OAuth и запретом на echo_echo. Нет объявления и реального вызова после принудительного предложения моделью. Авторизация и единственная регистрация сохранены.",
+    "retained_guarantees": [
+      "Штатный одиночный режим отклоняет B с 409 без допуска и допускает тот же ID после завершения A.",
+      "При явной ёмкости 2, пока запрос модели A удерживается, независимая B получает ответ и завершается.",
+      "Пока после выдачи S2 удерживается ответ tools/list, прерывание закрывает S2 с действующим Bearer до подтверждения. Новое задание завершается."
+    ],
+    "initial_probes": "Два анонимных initialize в записи 2.3.2 до выдачи S1. В прогоне Rust на второй попытке один. Число проб до авторизации не фиксируется. Проверяется ровно одна переинициализация после получения каталога S1."
+  },
+  "limits": "MCP legacy HTTP, статический клиент в сети loopback на Linux ARM64. Сессия на сервере утрачена до выполнения действия, сервер отвечает 404. Не квалифицированы произвольная потеря TCP-ответа, повтор запроса с неизвестным результатом, другие инструменты, Code Mode, 400, потери сессии других транспортов и одновременное выполнение нескольких вызовов MCP. Три дополнительных контроля проверяют сохранение свойств M3/M4 в Rust.",
+  "requirements": "RC01–RC05, RC01.I, RC04.I, RC05.I",
+  "fixture_dependencies": {
+    "versions": {
+      "@modelcontextprotocol/server": "2.4.0",
+      "hono": "4.13.13",
+      "@hono/node-server": "2.1.5",
+      "zod": "4.6.7",
+      "@modelcontextprotocol/node": "2.1.2"
+    },
+    "node_sha256": "0f8949d1028f6d61506b2d5bc57e7e6fe893d7b1997509b7847294fc9c616584",
+    "node_package_integrity": "sha512-IIcIqBpr6NCQQs5DgJTgvbSOAw+3iaR/uquqg+e0nXCdudfjPg/80x0TseUnQx14AUAtE4fsJCEpJKPyb6WPVA==",
+    "manifests": {
+      "@modelcontextprotocol/server": "c82767fbf0247c56e39a2b757245d56109a538a12ea0b6162fd65a1d3c0a3c52",
+      "hono": "169a02072e32d85aacb089ad14b62b027d975479d811f741771fbd0f559fb5c9",
+      "@hono/node-server": "28b7c255c6c7ae6b994ceae9326211b6c6877c4746adb85b780b759ce1ceba41",
+      "zod": "c2d190d9ee4e0bdb60332aaa2130a6a98d65ddb903fe1d29248b15de57832c45",
+      "@modelcontextprotocol/node": "c87b0e296d424f3b4523d964da4778c9c49f6c5423778b20c4016c45dc0ee7c1"
+    },
+    "scope": "Неизменённый HTTP MCP-драйвер M3. После перезагрузки узел @modelcontextprotocol/node 2.1.2 восстановлен из npm с проверкой integrity и без install scripts. Остальные пакеты из рабочего дерева. Прежние версии прямых зависимостей подтверждены, идентичность полного временного npm lock не заявлена."
+  },
+  "review_triage": "Первое ревью выявило два P2. Общее соединение оставалось занятым на время модели и при прерывании до получения каталога терялся владелец S2. Устранены обе причины. Контроль независимости дополнительно выявил ожидание общего моста и два последовательных запрета при явной ёмкости 2. Согласованы допуск HTTP, нативная запись и планировщик. Отдельный профиль доказывает прежний отказ без записи при ёмкости 1. В повторном целевом ревью замечания сняты."
+}
