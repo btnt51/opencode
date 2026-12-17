@@ -126,11 +126,21 @@ impl Connection {
                     .clamp(1, 2000),
             )
         };
+        let execution = if matches!(transport, Transport::Stdio(_)) {
+            Duration::from_millis(
+                server["timeout"]["execution"]
+                    .as_u64()
+                    .unwrap_or(2000)
+                    .max(1),
+            )
+        } else {
+            timeout("execution")
+        };
         let mut connection = Self {
             transport,
             session: None,
             version: "2025-03-26".into(),
-            execution: timeout("execution"),
+            execution,
             next_id: 3,
             tool: Value::Null,
             codemode: server["codemode"] == true,

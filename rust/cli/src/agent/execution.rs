@@ -2148,6 +2148,7 @@ impl Engine {
         Ok(Some(Value::Null))
     }
     async fn shutdown(&mut self) -> Result<()> {
+        let deadline = tokio::time::Instant::now() + Duration::from_secs(10);
         self.shells.close();
         for profile in self.adapter.c.locations.values() {
             profile.forms.close();
@@ -2199,13 +2200,16 @@ impl Engine {
         }
         self.adapter.c.model_host.close().await;
         let coordinator = self.coordinator.clone();
-        // An interrupted MCP call may spend 250ms on its advisory notification
-        // and 1000ms terminating the session before the drain becomes idle.
-        tokio::time::timeout(Duration::from_secs(2), async {
-            for s in coordinator.active().await {
-                coordinator.await_idle(&s).await;
-            }
-        })
+        // Stdio cleanup can need two separate 2s process-exit waits after its
+        // cancellation notification. Allow escalation to finish before idle.
+        tokio::time::timeout_at(
+            deadline.min(tokio::time::Instant::now() + Duration::from_secs(5)),
+            async {
+                for s in coordinator.active().await {
+                    coordinator.await_idle(&s).await;
+                }
+            },
+        )
         .await
         .map_err(|_| "STORAGE_FAILED")?;
         for (_, wait) in std::mem::take(&mut self.waits) {
@@ -2213,12 +2217,17 @@ impl Engine {
         }
         // A graceful host close can issue reverse calls while releasing plugin
         // instances. Service those calls before acknowledging agent shutdown.
-        // Keep the existing ten-second combined wait budget: idle 2s, bridge
-        // lock 3s, then Bridge::shutdown's own 5s cleanup bound.
-        let mut bridge = tokio::time::timeout(Duration::from_secs(3), self.adapter.bridge.lock())
-            .await
-            .map_err(|_| "BRIDGE_FAILED")?;
-        bridge.shutdown().await?;
+        // Share the original 10s close budget across process settlement and
+        // bridge cleanup instead of allowing their individual bounds to add up.
+        tokio::time::timeout_at(deadline, async {
+            let mut bridge =
+                tokio::time::timeout(Duration::from_secs(3), self.adapter.bridge.lock())
+                    .await
+                    .map_err(|_| "BRIDGE_FAILED")?;
+            bridge.shutdown().await
+        })
+        .await
+        .map_err(|_| "BRIDGE_FAILED")??;
         Ok(())
     }
 }
