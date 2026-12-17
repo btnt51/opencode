@@ -1,0 +1,111 @@
+[
+  {
+    "operation": "command",
+    "case": "unknown-command",
+    "payload": {
+      "name": "absent-command",
+      "text": "ignored"
+    },
+    "http": 404,
+    "body": {
+      "_tag": "CommandNotFoundError",
+      "command": "absent-command",
+      "message": "Command not found: absent-command"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "unknown-skill",
+    "payload": {
+      "id": "absent-skill",
+      "resume": false
+    },
+    "http": 404,
+    "body": {
+      "_tag": "SkillNotFoundError",
+      "skill": "absent-skill",
+      "message": "Skill not found: absent-skill"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "policy-denied",
+    "payload": {
+      "id": "blocked-skill",
+      "resume": false
+    },
+    "http": 404,
+    "body": {
+      "_tag": "SkillNotFoundError",
+      "skill": "blocked-skill",
+      "message": "Skill not found: blocked-skill"
+    }
+  },
+  {
+    "operation": "skill",
+    "case": "legacy-denied",
+    "payload": {
+      "id": "legacy-hidden",
+      "resume": false
+    },
+    "http": 404,
+    "body": {
+      "_tag": "SkillNotFoundError",
+      "skill": "legacy-hidden",
+      "message": "Skill not found: legacy-hidden"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "unknown-agent",
+    "payload": {
+      "name": "failure-fixture",
+      "text": "ignored"
+    },
+    "http": 500,
+    "body": {
+      "_tag": "CommandExecutionError",
+      "command": "failure-fixture",
+      "message": "Agent not found: missing-fixture-agent"
+    }
+  },
+  {
+    "operation": "command",
+    "case": "denied-attachment",
+    "payload": {
+      "name": "collision",
+      "text": "",
+      "skills": [
+        {
+          "id": "blocked-skill"
+        }
+      ]
+    },
+    "http": 500,
+    "body": {
+      "_tag": "CommandExecutionError",
+      "command": "collision",
+      "message": ""
+    }
+  },
+  {
+    "operation": "command",
+    "case": "command-winner",
+    "payload": {
+      "name": "collision",
+      "text": ""
+    },
+    "http": 204,
+    "body": ""
+  },
+  {
+    "operation": "skill",
+    "case": "skill-winner",
+    "payload": {
+      "id": "collision-skill",
+      "resume": false
+    },
+    "http": 204,
+    "body": ""
+  }
+]
