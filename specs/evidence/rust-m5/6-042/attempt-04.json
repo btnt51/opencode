@@ -1,0 +1,16 @@
+{
+  "story": "6-042",
+  "task": "M5.21.r02",
+  "attempt": 4,
+  "status": "unsuccessful",
+  "scope": "Исправить противоречие публичных проверок GI03 и GI04, подтвердить три сценария GI01–GI06, сборку, регрессии и независимое ревью. Сохранить исходные условия и точные тексты.",
+  "result": "Сборка библиотеки и fmt прошли. Проверка всех целей остановилась с E0507 в GI06. При подготовке видимой истории использован заимствованный Json вместо владения значением.",
+  "stage": "cargo check --locked --offline --all-targets",
+  "compiler": "E0507",
+  "path": "rust/cli/src/agent/goal.rs:139",
+  "diff_sha256": "df224337a66ea1da00a5a03c803085a5dcf0a522bdd1c9f4a4019767999cdb4b",
+  "passed": [
+    "cargo build --release --locked --offline --lib",
+    "cargo fmt --all -- --check"
+  ]
+}

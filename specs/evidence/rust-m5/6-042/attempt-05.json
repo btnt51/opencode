@@ -1,0 +1,21 @@
+{
+  "story": "6-042",
+  "task": "M5.21.r02",
+  "attempt": 5,
+  "status": "unsuccessful",
+  "scope": "Исправить владение Json при учёте инструментов, выполнить полную сборку, GI01–GI06, обязательные регрессии и независимое ревью.",
+  "result": "Запуск трёх новых профилей отклонён до ready. В брифе ошибочно указано --max-steps 12. Публичный контракт M2G разрешает от 1 до 4, независимо от числа HTTP-запросов.",
+  "binary_sha256": "b6ccd7744b40a0288533dcc5b824ab4206136a3f347063cc5808d764cf16406f",
+  "passed": [
+    "cargo fmt",
+    "cargo check --all-targets",
+    "cargo clippy --all-targets -D warnings",
+    "cargo build --release"
+  ],
+  "public_contract": "specs/rust-m2g-tester-brief.md:19",
+  "failed": 3,
+  "cleanup": {
+    "remaining": [],
+    "removed": true
+  }
+}

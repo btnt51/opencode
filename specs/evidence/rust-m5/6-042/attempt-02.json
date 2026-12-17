@@ -1,0 +1,27 @@
+{
+  "story": "6-042",
+  "task": "M5.21.r02",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "scope": "Исправить запуск проверки эталона. Продолжить GI01–05 v1.0, проверить текущие реализацию, тесты, регрессии и ревью без нового Original.",
+  "result": "Перезагрузка хоста в ходе сборки. Процессы и временные файлы исчезли. Исход сборки release и проверки bridge неизвестен, результат не принят.",
+  "prior_product": "b7a98bb882df45d5d5caff14e5320c09579948cd",
+  "previous_management": "72dbb45943dce40a7e33b7f357531eb8b9506de5",
+  "observed_pass": [
+    "проверка Н и проекции, 12 закреплённых файлов, 9 входов",
+    "четыре файла шаблонов по байтам",
+    "cargo fmt --all -- --check",
+    "cargo check --locked --offline --all-targets",
+    "cargo clippy --locked --offline --all-targets -- -D warnings"
+  ],
+  "unknown": [
+    "cargo build --release --locked --offline",
+    "bridge typecheck"
+  ],
+  "missing": [
+    "/tmp/opencode-seq-rust",
+    "/tmp/opencode-epic6-local"
+  ],
+  "review": "pending",
+  "note": "Около 09:14 UTC хост перезагрузился. Сохранились исходные файлы и проверенные наблюдения цели. Контроль 6-042 после прерывания должен также исключить неограниченную серию continue."
+}

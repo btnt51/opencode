@@ -1,0 +1,334 @@
+{
+  "story": "6-042",
+  "task": "M5.21.r02",
+  "attempt": 8,
+  "status": "accepted",
+  "scope": "Измерить объём временных файлов прежнего goal-discovery в изолированном tmpfs с достаточной вместимостью. Не менять бинарник, тесты и лимиты. Довести обязательные регрессии и Rust до завершения.",
+  "result": "GI01–GI06. Два сценария дают исходный порядок четырёх и пяти запросов. Отдельная сессия останавливается после трёх раундов без инструментов. Проверены сохранённые записи, очередь и штатная уборка.",
+  "platform": "linux-arm64",
+  "product_revision": "d8a1014e0037257ee738224789ce9239f822429e",
+  "product_branch": "epic-six",
+  "binary_sha256": "612e6dcf66e8736eeb979e4992cafc7ea46020d3dca67f753ec3e27157afda55",
+  "cli_tree": "d8f304f6f4e9fb3f8500061974272d8a92a9b1b8",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "88e95d20e824b4656a86576e8cd25eb7a0da48000a1f5ceff1c5c748e998126e",
+      "clippy": "9ecff0d601696676796e646175dd3ff6668a601e64accc28905fd4b8b0dcc516",
+      "build": "e7066fef9b1b8422ac0bda07bbb15a4c61cdb1b5eebb0bf7bca9c2f95152b105",
+      "cargo-tests": "85805f62f65d8df1491cb9f24fa7371e6082a57f62e3f596820f72ee9e6bcdd8"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "cf7c9e6e236ca432b55b7459a0b2e12f01933b09c6c85337264201221d1b4588"
+  },
+  "public": [
+    {
+      "suite": "goal-instructions",
+      "passed": [
+        "test_goal_command_instructions_and_rpc",
+        "test_goal_compaction_and_queued_continuation",
+        "test_goal_pauses_after_three_nonprogress_rounds"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f601d7620ec10e1cfc2635fc4a468f41bf9544c00997fcf4386dd70e077f8b16"
+    },
+    {
+      "suite": "compaction-control",
+      "passed": [
+        "test_cc_r03_success_failure_and_advisory_resume",
+        "test_cc_r04_active_delete_interrupt_and_new_control",
+        "test_cc_r05_cancellation_and_terminal_results_persist_independently"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2a0f7441b996670aebff0447bea262511d1030bc44e6fcc40bcf22b0ad142f67"
+    },
+    {
+      "suite": "compaction-auto",
+      "passed": [
+        "test_du_r01_r02_overflow_usage_checkpoint_and_resumed_answer",
+        "test_du_r03_receipts_survive_two_reopens_and_unpriced_preparation",
+        "test_du_r04_recovery_keeps_checkpoint_and_discards_partial_output",
+        "test_du_r05_failed_automatic_compaction_keeps_previous_checkpoint"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6197d864849a245b5ca3227442c41314e20fc8c6a206555a145095b03f93e02e"
+    },
+    {
+      "suite": "goal",
+      "passed": [
+        "test_goal_command_and_rpc_follow_plugin_configuration"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2d28c50a11c5ce16199766bc93f7d7e35880da07bed7c1e50645a53f06f6de8e"
+    },
+    {
+      "suite": "goal-summary",
+      "passed": [
+        "test_cp_r03_effect_hook_can_supply_compaction_result",
+        "test_cp_r04_summary_only_compaction_continues_from_summary",
+        "test_cp_r05_session_get_exposes_stable_public_accounting_snapshots"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cbc082614e6f968ada55669eeced8665ca01d59948ed98f44f4400d9f84693bc"
+    },
+    {
+      "suite": "params",
+      "passed": [
+        "test_public_payload_matrix_and_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f79253c1f8238fba676594cd19c6abce01eb98199490aff51a51286b38c1d521"
+    },
+    {
+      "suite": "render",
+      "passed": [
+        "test_command_rendering_and_exact_history"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5c68000b91ba6037a1748ee31a6f29a9d840376f5b7eb4efe88944dfc73d2c95"
+    },
+    {
+      "suite": "wakes",
+      "passed": [
+        "test_steers_during_held_prompt_coalesce_into_one_followup_request"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d94e340a1b4c3ed8fea55fd0312db133f28bcda7844f6c13d2faa1f6ba5ff6fc"
+    },
+    {
+      "suite": "inbox",
+      "passed": [
+        "test_promise_client_cancel_and_readmission"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6142e86439b57c49e39af3870d3bd05e62485ea3ce65724b8f75981106516e70"
+    },
+    {
+      "suite": "move-failure",
+      "passed": [
+        "test_move_failures_preserve_queued_input"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e95773d3ab1c59285249dec6dccb7921b2a48865f5c879fb3ec60f8df94f0f48"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "659bcd091f764aeaf3486204149fc1af293ff33bc268833a36cf3de6334972ea"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3a2e0b5e109dfcf6a7ebbf011afc01c177231b64f5b26d61ea50edd9e91ece9c"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a43a5b52b6d0665087617fab28209663b543b59503a82d6c363cc8380d1f0f94"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-042. Две сессии 2.3.2 в одном изолированном профиле. Десять запросов к управляемой модели, из них один для получения сводки. В сравнении инструкций участвуют девять запросов. Полные исходные сообщения до отбора хранятся отдельно от публичного среза. Для GI06 применены Н M0.59.r03 и К закреплённых тестов.",
+    "original_profiles": 1,
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-042/reference.json.gz": "eb5e5561b76d5ce378d36c8ad51a5aedae690c68e06ce3190431f9e5bdc91dab",
+      "specs/evidence/rust-m5/6-042/observe-goal.py": "7dbb8fc6b848c0fda5242c0f4d5b9861d30d965bcf2c9fb1a66eee93247c8dbe",
+      "specs/evidence/rust-m5/6-042/reference-scope.md": "97708c08a5f403eda66318936e3979d38d76e9b40c09732e543ecdb6367600bc",
+      "specs/evidence/rust-m5/6-042/project.py": "62eedb9ce65cb7acf343ee0ae355899afc5f7441ab6113adc249dca7a77a3d51",
+      "specs/evidence/rust-m5/6-042/public.json": "821d0ec27837eda13931e8a7c2ab4af4753a34e9ed53b7a92e38dd5143cc8b9e",
+      "specs/evidence/rust-m5/6-023/attempt-02.json": "adbdecf719bff8e1e0731db8fa983c5a609061b8c70d0803b6756233e7de8ef8",
+      "specs/rust-m0-59-r01-goal-complete-qualification.json": "02da691c0d6cf24ee28ca26b2dfa5b13cab5253562baca927c7a21be026501e3",
+      "specs/rust-m0-59-r02-sandbox-blocked-goal-qualification.json": "ec9ef063b6bb1adf40d21c0371e36a16dcb991745f752a1fc81529171b5023a1",
+      "specs/rust-m0-59-r03-goal-continuation-limits-qualification.json": "b6ff6f4f6af4c8ced7f4c5edcca0584126889c15427868e6959f64a08b42a3e3"
+    },
+    "pinned_files": {
+      "packages/core/src/plugin/goal.ts": "dbe72ffbaa0bdcc1548ea1858312a44cfebdf4a083f90598555dfea5756d98ef",
+      "packages/core/src/session/message-updater.ts": "9a2374f6abc96059e2c943c283efc22784862a12e26b7211c2f394771fb033fa",
+      "packages/schema/src/goal.ts": "b2887dc1169f1f16b7b883d9e2a12513c493ae6830dd21ca3aa229c6c0453d37",
+      "packages/core/test/plugin/goal.test.ts": "bad179fbf890c61330f95fd5ded45d573bc660b5229ee9f52334b489afd28418",
+      "packages/core/test/plugin/goal-watchdog.test.ts": "aedf742fa7e2370e1ad3fcda221b76828d5fea57c72204e1c8291d2a838b7cc5",
+      "packages/core/src/session/runner/llm.ts": "04be4f888e90189a3e54ef0b85f7e80cd166842bf7c2f1018b971dc2b3bd44fe",
+      "packages/core/src/session/compaction.ts": "3b30a5945024e7518e79654b1701ab873d3bbf71cdb373e799c58e9259fe5cef",
+      "packages/schema/src/config/compaction.ts": "ce46ea160a98ac1b7f2cbecf21107d3f6bb1c441134b66c8d1e6976576f4f545",
+      "packages/protocol/src/groups/session.ts": "cd1b7063c80b7c5085c275f4f1f264ac9f04b31d3d58325690d47f68833388fa",
+      "packages/core/src/plugin/goal/judge.txt": "78882799017b598905f36e11f2670221bdb3a53a874e198c67af885ea3edf6ac",
+      "packages/core/src/plugin/goal/reminder.txt": "ec5e34bf4e88ed1b0aac5683bfef627390f1ccedea09f578d59f24d72aaf2cb2",
+      "packages/core/src/plugin/goal/kickoff.txt": "fd51f6fefbaba5b774224e7228950582a6533efbd6632551523840c9aec59cdf",
+      "packages/core/src/plugin/goal/continuation.txt": "a8c7cea3b1a984d25b598d1fb2bcc5a7d1d6d73f8fc07a265c48014733eea9ad"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "dd7a45e964346865c24f040f275c1fd0c2d99d1e468de53a70b6cc991c0754a4",
+  "briefs": {
+    "rust-m5-goal-instructions-tester-v1.2.md": "7000956b207ab283aec7d71fea8a976cb21738692e1d15024d2784d17eef9874",
+    "rust-m5-goal-instructions-implementation-v1.2.md": "1e11bd3727785e3d0246739d6bc1257fcaae1a100f22d4098422931f92ad29d6"
+  },
+  "changes": [
+    "rust/cli/assets/goal/continuation.txt",
+    "rust/cli/assets/goal/judge.txt",
+    "rust/cli/assets/goal/kickoff.txt",
+    "rust/cli/assets/goal/reminder.txt",
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/agent/goal.rs",
+    "rust/cli/src/agent/logical.rs",
+    "rust/cli/src/agent/prepared_compaction.rs",
+    "rust/cli/src/session_storage.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_discovery.rs",
+    "rust/cli/src/tui_invocation.rs",
+    "rust/e2e/tests/goal-instructions/test_goal_instructions.py"
+  ],
+  "public_passed": 30,
+  "templates": [
+    {
+      "path": "rust/cli/assets/goal/judge.txt",
+      "git_blob": "f76377256f15305955c6050774e0bc475b0c25fa",
+      "sha256": "78882799017b598905f36e11f2670221bdb3a53a874e198c67af885ea3edf6ac"
+    },
+    {
+      "path": "rust/cli/assets/goal/reminder.txt",
+      "git_blob": "98733566ea100b30760d1be78657005331e4fb38",
+      "sha256": "ec5e34bf4e88ed1b0aac5683bfef627390f1ccedea09f578d59f24d72aaf2cb2"
+    },
+    {
+      "path": "rust/cli/assets/goal/kickoff.txt",
+      "git_blob": "3075c76019e2358c2463ac783c97d22e9fd3a806",
+      "sha256": "fd51f6fefbaba5b774224e7228950582a6533efbd6632551523840c9aec59cdf"
+    },
+    {
+      "path": "rust/cli/assets/goal/continuation.txt",
+      "git_blob": "6ce19e4e84478d86b6a023adf521ac0beb6cce4a",
+      "sha256": "a8c7cea3b1a984d25b598d1fb2bcc5a7d1d6d73f8fc07a265c48014733eea9ad"
+    }
+  ],
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/m3-overflow-durability",
+      "git_object": "b0dd2f128c2e7b80cc63785767dbae37f38609ae"
+    },
+    {
+      "path": "rust/e2e/tests/m3-compaction-control",
+      "git_object": "265ab468acf99086f1f8b8771a9812f8d837bbd3"
+    },
+    {
+      "path": "rust/e2e/tests/m3-compaction-accounting/accounting-effect.ts",
+      "git_object": "fce8b04f678fe6eebf755003baf1e9cd4dbf3d92"
+    },
+    {
+      "path": "rust/e2e/tests/m3-compaction-accounting/test_accounting.py",
+      "git_object": "b2cc00bebd8f8f559cacf09a50e4a7995f5160a3"
+    },
+    {
+      "path": "rust/e2e/tests/goal-discovery",
+      "git_object": "ec79dd98ece23006054ee634c9d5566b03f9330a"
+    },
+    {
+      "path": "rust/e2e/tests/move-failure",
+      "git_object": "6d7a7ec7581816f61388df2b011dbf995b09b41d"
+    }
+  ],
+  "requirements": "GI01–GI06",
+  "qualification": {
+    "goal": "Команда с парными фигурными кавычками и без кавычек, экранирование <, > и &, буквальное сохранение подстановки в цели. Активная цель проверена через RPC при удержанном ответе.",
+    "order": "Реальные запросы локальной модели. В первой сессии проверены четыре запроса, во второй пять. Для каждого сравниваются все роли и полное поле content после исключения только сообщений system.",
+    "compact": "Вторая сессия принимает ручное сжатие и следующий ввод при занятом исполнителе. Сводку предоставляет неизменённый плагин M3 через hook. Напоминание между сводкой и Carry on не сохраняется. После продолжения дубликатов нет.",
+    "manual_compaction": "В истории сохранён исходный ID ручного запроса на сжатие. Первичные события не изменены. Дополнительно исполнены контроль отмены, перезапуска, ошибок и автоматического сжатия M3.",
+    "history": "Два synthetic с общим идентификатором, описанием только у начального сообщения и полным текстом. Инструкции проверки цели и ответ проверяющего остаются за пределами истории.",
+    "bounded": "Три раунда без вызовов инструментов с разными причинами продолжения. После шестого запроса цель переходит в paused, исходная причина остановки проверена. Третья инструкция продолжения не доставляется.",
+    "cleanup": "Проверены штатный close и удаление временного профиля. Ни в одном наборе не осталось процессов перед закрытием пространства PID."
+  },
+  "limits": "Эта проверка касается инструкций. В 2.3.2 сводку создавала управляемая модель. Для проверки места напоминания в Rust тот же текст передавался через существующий плагин сжатия. Не сравнивались системные сообщения и каталоги инструментов. Не воспроизводились фоновые оболочки, вложения, ограничение 50 продолжений и перезапуск. Терминальные статусы отдельно отнесены к 6-054 и 6-055.",
+  "registration_fixture": {
+    "peak_observed_bytes": 167829504,
+    "size": 805306368,
+    "previous_limit_bytes": 167772160,
+    "notes": "Новый прогон тех же десяти профилей показал потребление выше прежней вместимости tmpfs. Объём на неуспешном прогоне не измерялся. Таймауты и тесты не изменены."
+  },
+  "regression_notes": "Удержанный провайдер CC-R04 получил ConnectionResetError после прерывания рабочего запроса. Проверки отмены, истории и последующего успешного сжатия прошли. Временный профиль удалён и оставшихся процессов нет.",
+  "review_triage": "Восстановлена сборка после перезагрузки хоста. По M0.59.r03 добавлена граница автоматического продолжения. Публичный тест после уточнения отличает инструкцию проверяющего от пользовательских сообщений его контекста и проверяет завершение сжатия, отсутствие напоминания в истории и идентичность сессии. Для запуска сохранён профиль M2G с 4 основными шагами. Устранена ошибка владения при обработке сообщений. Получение нового ID ручного сжатия в истории расходилось с 2.3.2. Для восстановления исходного идентификатора используется связь с конкретной ручной операцией в той же сессии. Независимое ревью GI01–GI06 не выявило дефектов или утечек реализации. Итог CLEAR. Прежняя проверка регистрации прошла с теми же таймаутами после выделения места для всех временных профилей."
+}
