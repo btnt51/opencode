@@ -39,6 +39,46 @@ pub(super) async fn route(api: &Api, method: &str, query: &str, body: &Value) ->
             Err(_) => failure(503, "Worktree inventory unavailable"),
         };
     }
+    if method == "DELETE" {
+        let invalid = |message: &str| {
+            reply(
+                400,
+                json!({"_tag":"InvalidRequestError","message":message,"kind":"Payload"}),
+            )
+        };
+        let Some(force) = body.get("force") else {
+            return invalid("Missing key\n  at [\"force\"]");
+        };
+        let Some(force) = force.as_bool() else {
+            return invalid("Expected boolean\n  at [\"force\"]");
+        };
+        let _admission = api.admission.lock().await;
+        return match remove(api, root, body, force).await {
+            Ok(directory) => {
+                if api
+                    .db
+                    .lock()
+                    .unwrap()
+                    .execute(
+                        "DELETE FROM tui_worktrees WHERE project=?1 AND directory=?2",
+                        params![project, directory],
+                    )
+                    .is_err()
+                {
+                    return failure(503, "Worktree inventory unavailable");
+                }
+                api.event("worktree.updated", json!({"projectID":project}));
+                Response::builder()
+                    .status(204)
+                    .body(Full::new(Bytes::new()).boxed_unsync())
+                    .unwrap()
+            }
+            Err(message) => reply(
+                400,
+                json!({"_tag":"WorktreeError","name":"WorktreeError","data":{"message":message}}),
+            ),
+        };
+    }
     if method != "POST" {
         return failure(405, "Method not allowed");
     }
@@ -147,6 +187,85 @@ async fn create(api: &Api, root: &str, body: &Value) -> Result<String, &'static 
         .map_err(|_| "Invalid worktree directory")
 }
 
+async fn remove(api: &Api, root: &str, body: &Value, force: bool) -> Result<String, String> {
+    let directory = body["directory"]
+        .as_str()
+        .filter(|directory| Path::new(directory).is_absolute())
+        .ok_or("Worktree directory required")?;
+    let root = Path::new(root)
+        .canonicalize()
+        .map_err(|_| "Worktree source unavailable")?;
+    let checkout = Path::new(&api.directory)
+        .canonicalize()
+        .map_err(|_| "Worktree source unavailable")?;
+    if !(api.worktree_access)(Path::new(directory)) || !(api.worktree_access)(&root) {
+        return Err("Worktree filesystem access denied".into());
+    }
+    let target = Path::new(directory)
+        .canonicalize()
+        .map_err(|_| "Worktree directory unavailable")?;
+    if target == root
+        || target == checkout
+        || root.starts_with(&target)
+        || checkout.starts_with(&target)
+    {
+        return Err(format!("Invalid worktree directory: {}", target.display()));
+    }
+    if target != Path::new(directory) || !(api.worktree_access)(&target) {
+        return Err("Worktree directory must be canonical and accessible".into());
+    }
+    // Inventory contains only the Git strategy published after this server's creation.
+    let registered = api
+        .db
+        .lock()
+        .unwrap()
+        .query_row(
+            "SELECT 1 FROM tui_worktrees WHERE project=?1 AND directory=?2",
+            params![
+                api.project["id"].as_str().ok_or("Invalid project")?,
+                directory
+            ],
+            |_| Ok(()),
+        )
+        .optional()
+        .map_err(|_| "Worktree inventory unavailable")?
+        .is_some();
+    if !registered {
+        return Err(format!("Invalid worktree directory: {}", target.display()));
+    }
+    let common = git(&root, &["rev-parse", "--git-common-dir"]).await?;
+    let common = root
+        .join(common.trim())
+        .canonicalize()
+        .map_err(|_| "Git directory unavailable")?;
+    let target_common = git(&target, &["rev-parse", "--git-common-dir"]).await?;
+    let target_common = target
+        .join(target_common.trim())
+        .canonicalize()
+        .map_err(|_| "Git directory unavailable")?;
+    if common != target_common
+        || !(api.worktree_access)(&common)
+        || !(api.worktree_access)(&target_common)
+    {
+        return Err("Worktree Git directory is not permitted".into());
+    }
+    let top = git(&target, &["rev-parse", "--show-toplevel"]).await?;
+    if Path::new(top.trim())
+        .canonicalize()
+        .map_err(|_| "Worktree directory unavailable")?
+        != target
+    {
+        return Err("Invalid worktree root".into());
+    }
+    let mut args = vec!["worktree", "remove"];
+    if force {
+        args.push("--force");
+    }
+    args.extend(["--", directory]);
+    git(&root, &args).await?;
+    Ok(directory.to_owned())
+}
+
 // Resolve existing symlinks before extending a path through missing directories.
 fn prospective_directory(path: &Path) -> Result<std::path::PathBuf, &'static str> {
     let mut resolved = std::path::PathBuf::new();
@@ -177,12 +296,15 @@ fn prospective_directory(path: &Path) -> Result<std::path::PathBuf, &'static str
 }
 
 async fn git(directory: &Path, args: &[&str]) -> Result<String, &'static str> {
-    let mut command = tokio::process::Command::new("git");
+    let mut command = std::process::Command::new("git");
     command
         .current_dir(directory)
         .args(args)
-        .stdin(std::process::Stdio::null())
-        .kill_on_drop(true);
+        .stdin(std::process::Stdio::null());
+    super::super::super::configure_child(&mut command)
+        .map_err(|_| "Git worktree operation failed")?;
+    let mut command = tokio::process::Command::from(command);
+    command.kill_on_drop(true);
     let output = tokio::time::timeout(Duration::from_secs(15), command.output())
         .await
         .map_err(|_| "Git worktree operation timed out")?

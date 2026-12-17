@@ -961,7 +961,9 @@ async fn handle_request(state: Arc<State>, request: Request<Incoming>) -> Respon
     if path == "/api/experimental/client-mcp" {
         return super::mcp_client_ws::upgrade(state, request).await;
     }
-    let body = if matches!(method.as_str(), "POST" | "PATCH") {
+    let body = if matches!(method.as_str(), "POST" | "PATCH")
+        || method == "DELETE" && path == "/api/worktree"
+    {
         match request.into_body().collect().await {
             Ok(b) => {
                 let bytes = b.to_bytes();
