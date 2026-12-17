@@ -1,0 +1,387 @@
+{
+  "version": "2.3.2",
+  "config": {
+    "model": "fixture-a/alias-a",
+    "default_agent": "fixture-default",
+    "compaction": {
+      "auto": false
+    },
+    "agents": {
+      "title": {
+        "disabled": true
+      },
+      "fixture-default": {
+        "mode": "primary",
+        "system": "Return plain text.",
+        "steps": 4
+      },
+      "fixture-override": {
+        "mode": "primary",
+        "system": "Return plain text.",
+        "steps": 4,
+        "model": "fixture-b/alias-b"
+      }
+    },
+    "providers": {
+      "fixture-a": {
+        "package": "@opencode/ai/providers/openai-compatible",
+        "settings": {
+          "apiKey": "public",
+          "baseURL": "$URL_A",
+          "transport": "http"
+        },
+        "models": {
+          "alias-a": {
+            "modelID": "wire-a",
+            "capabilities": {
+              "tools": false,
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "limit": {
+              "context": 65536,
+              "output": 256
+            }
+          }
+        }
+      },
+      "fixture-b": {
+        "package": "@opencode/ai/providers/openai-compatible",
+        "settings": {
+          "apiKey": "public",
+          "baseURL": "$URL_B",
+          "transport": "http"
+        },
+        "models": {
+          "alias-b": {
+            "modelID": "wire-b",
+            "capabilities": {
+              "tools": false,
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "limit": {
+              "context": 65536,
+              "output": 256
+            }
+          }
+        }
+      }
+    }
+  },
+  "default": {
+    "id": "alias-a",
+    "modelID": "wire-a",
+    "providerID": "fixture-a",
+    "name": "alias-a",
+    "package": "@opencode/ai/providers/openai-compatible",
+    "settings": {
+      "apiKey": "public",
+      "baseURL": "$URL_A"
+    },
+    "capabilities": {
+      "tools": false,
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "variants": [
+      {
+        "id": "low",
+        "settings": {
+          "reasoningEffort": "low"
+        }
+      },
+      {
+        "id": "medium",
+        "settings": {
+          "reasoningEffort": "medium"
+        }
+      },
+      {
+        "id": "high",
+        "settings": {
+          "reasoningEffort": "high"
+        }
+      }
+    ],
+    "time": {
+      "released": 0
+    },
+    "cost": [],
+    "status": "active",
+    "enabled": true,
+    "limit": {
+      "context": 65536,
+      "output": 256
+    }
+  },
+  "cases": [
+    {
+      "name": "default",
+      "input": {
+        "title": "Selection default",
+        "agent": "fixture-default",
+        "location": {
+          "directory": "$ROOT"
+        }
+      },
+      "status": 200,
+      "session": {
+        "title": "Selection default",
+        "agent": "fixture-default"
+      },
+      "text": "SELECT_DEFAULT",
+      "receiver": "a",
+      "path": "/v1/chat/completions",
+      "model": "wire-a",
+      "conversation": [
+        {
+          "role": "user",
+          "content": "SELECT_DEFAULT"
+        }
+      ],
+      "response": "RESULT_A_1",
+      "history": [
+        {
+          "type": "user",
+          "text": "SELECT_DEFAULT"
+        },
+        {
+          "type": "assistant",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-a"
+          },
+          "agent": "fixture-default",
+          "finish": "stop",
+          "content": [
+            {
+              "type": "text",
+              "text": "RESULT_A_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "agent",
+      "input": {
+        "title": "Selection agent",
+        "agent": "fixture-override",
+        "location": {
+          "directory": "$ROOT"
+        }
+      },
+      "status": 200,
+      "session": {
+        "title": "Selection agent",
+        "agent": "fixture-override"
+      },
+      "text": "SELECT_AGENT",
+      "receiver": "b",
+      "path": "/v1/chat/completions",
+      "model": "wire-b",
+      "conversation": [
+        {
+          "role": "user",
+          "content": "SELECT_AGENT"
+        }
+      ],
+      "response": "RESULT_B_1",
+      "history": [
+        {
+          "type": "user",
+          "text": "SELECT_AGENT"
+        },
+        {
+          "type": "assistant",
+          "model": {
+            "id": "alias-b",
+            "providerID": "fixture-b"
+          },
+          "agent": "fixture-override",
+          "finish": "stop",
+          "content": [
+            {
+              "type": "text",
+              "text": "RESULT_B_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "explicit",
+      "input": {
+        "title": "Selection explicit",
+        "agent": "fixture-override",
+        "location": {
+          "directory": "$ROOT"
+        },
+        "model": {
+          "providerID": "fixture-a",
+          "id": "alias-a"
+        }
+      },
+      "status": 200,
+      "session": {
+        "title": "Selection explicit",
+        "model": {
+          "id": "alias-a",
+          "providerID": "fixture-a",
+          "variant": "default"
+        },
+        "agent": "fixture-override"
+      },
+      "text": "SELECT_EXPLICIT",
+      "receiver": "a",
+      "path": "/v1/chat/completions",
+      "model": "wire-a",
+      "conversation": [
+        {
+          "role": "user",
+          "content": "SELECT_EXPLICIT"
+        }
+      ],
+      "response": "RESULT_A_2",
+      "history": [
+        {
+          "type": "user",
+          "text": "SELECT_EXPLICIT"
+        },
+        {
+          "type": "assistant",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-override",
+          "finish": "stop",
+          "content": [
+            {
+              "type": "text",
+              "text": "RESULT_A_2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "input": {
+        "model": {
+          "providerID": "fixture-b",
+          "id": "alias-b"
+        }
+      },
+      "status": 204,
+      "session": {
+        "title": "Selection explicit",
+        "model": {
+          "id": "alias-b",
+          "providerID": "fixture-b",
+          "variant": "default"
+        },
+        "agent": "fixture-override"
+      },
+      "text": "SELECT_SWITCH",
+      "receiver": "b",
+      "path": "/v1/chat/completions",
+      "model": "wire-b",
+      "conversation": [
+        {
+          "role": "user",
+          "content": "SELECT_EXPLICIT"
+        },
+        {
+          "role": "assistant",
+          "content": "RESULT_A_2"
+        },
+        {
+          "role": "user",
+          "content": "SELECT_SWITCH"
+        }
+      ],
+      "response": "RESULT_B_2",
+      "history": [
+        {
+          "type": "user",
+          "text": "SELECT_EXPLICIT"
+        },
+        {
+          "type": "assistant",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-override",
+          "finish": "stop",
+          "content": [
+            {
+              "type": "text",
+              "text": "RESULT_A_2"
+            }
+          ]
+        },
+        {
+          "type": "model-switched",
+          "model": {
+            "id": "alias-b",
+            "providerID": "fixture-b"
+          },
+          "previous": {
+            "id": "alias-a",
+            "providerID": "fixture-a",
+            "variant": "default"
+          }
+        },
+        {
+          "type": "user",
+          "text": "SELECT_SWITCH"
+        },
+        {
+          "type": "assistant",
+          "model": {
+            "id": "alias-b",
+            "providerID": "fixture-b",
+            "variant": "default"
+          },
+          "agent": "fixture-override",
+          "finish": "stop",
+          "content": [
+            {
+              "type": "text",
+              "text": "RESULT_B_2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "fixture-default"
+    },
+    {
+      "id": "fixture-override",
+      "model": {
+        "id": "alias-b",
+        "providerID": "fixture-b"
+      }
+    }
+  ]
+}

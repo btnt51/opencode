@@ -1,0 +1,262 @@
+{
+  "story": "6-043",
+  "task": "M5.01.r03",
+  "attempt": 4,
+  "status": "accepted",
+  "scope": "MS04. Корреляция принятого ввода в публичной истории M2 использует role=user и itemID. Сохранить строгий исход, проверку после закрытия и прежние регрессии, повторить три теста и затронутое ревью.",
+  "result": "MS01–MS05. Настройки провайдера и модели определяют фактический запрос. При смене модели в сессии сохранены прежнее сообщение, контекст и публичные идентификаторы.",
+  "platform": "linux-arm64",
+  "product_revision": "c8e6347fc5a4f68f0f4cbdb77f60e873c614b34a",
+  "product_branch": "epic-six",
+  "binary_sha256": "adf1ce06769d810276f14d4a5878fed5648eefac179cc600454dc5fe18b0b7f3",
+  "cli_tree": "8cc8246c4ee57e8a92de3e52e6bf91dbfb6abf0d",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "58c2e5e8235e2d0a4354b0fe00b55c355bbe1f9cb80e7984d6336a0d80a3ba87",
+      "clippy": "f1938027080803b26a42fcbd291e7d068c0b7a025c10ac2c9f96030d3c0c30e0",
+      "build": "275351d9dccd7eb0fde0d6f8e1886667f1d4483c1461c5c9578ae43a71cb1e67",
+      "cargo-tests": "3b1d6ba279fa88fb54c9cc5a1f16914e5bd3da321dbb80eaad375a0e4b21a8ed"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "55ac2c9d2965e13620d75260006a6a9e87eecb120df0af5b13a9408073413623"
+  },
+  "public": [
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a407d8c7ebc4c92d1a0c5fdc450d0bea23d6f6d625753bb1188170992903a081"
+    },
+    {
+      "suite": "catalog",
+      "passed": [
+        "test_builtin_catalog_matches_complete_public_fixture",
+        "test_explicit_technical_model_without_provider_config",
+        "test_renamed_configured_provider_model_keeps_catalog_metadata"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "36971a14f6371a795e94c24229528102030907f88acad01670d2e69976b49647"
+    },
+    {
+      "suite": "config",
+      "passed": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "aa52ae0da9ce66ef16cdf93e0137a831b99e1fcca3dd4aae13c2f58cac5aede8"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d6e066b36607d7d86dff1ed9ba55385c21269dd5e3d3dcd9ca4a4a4d44a13cee"
+    },
+    {
+      "suite": "token",
+      "passed": [
+        "test_oauth_credential_is_applied_only_to_matching_model_requests"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e8ef3c3c7e588cf4bb5bea9c56a2e3ef989ccf76ec2efb4c898e576938a4c217"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3d5dd189726fb764786712689dbde7ca8b6a483f64b368ac74b1cc5d3f95016e"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "086cfde6d4da035b9f8f26b2cd9d4e93504267f5efbb71815613bf2c51059570"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1c802a2177e689a861e70cc042358e5b0a851f49845c63e77b7da3e3daeb52b0"
+    },
+    {
+      "suite": "goal-instructions",
+      "passed": [
+        "test_goal_command_instructions_and_rpc",
+        "test_goal_compaction_and_queued_continuation",
+        "test_goal_pauses_after_three_nonprogress_rounds"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a5f66fe870d7b26ce019211fdca2efe62f7751aa1548cb11927519a61267d40f"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-043. Три сессии 2.3.2 с двумя локальными приёмниками в одном изолированном профиле и четыре фактических запроса. Для выбора из настроек, предпочтения агента и явного выбора получены A, B, A. После смены модели тот же ID сессии и прежний ответ A сохранены. Следующий запрос уходит B. В исходном наблюдении не проверялось разделение различных ключей.",
+    "original_profiles": 1,
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-043/reference.json.gz": "090c02c651861102c2a8bcb51ebed3de5cf90766213b2eda80c68e037d99736f",
+      "specs/evidence/rust-m5/6-043/observe-selection.py": "ff9d56b89a2736bc9d18a522531c9365f1b8cfcf6c525a93bc3444705d61e11a",
+      "specs/evidence/rust-m5/6-043/reference-scope.md": "8285b187df848821c50a7dffd0c2968dd1b1eae8467d40b863a0fcc328db3262",
+      "specs/evidence/rust-m5/6-043/project.py": "980ee1d1ac182ad1c39467b85bd1ab6f656d3fd340f9b7fd48d8b3b43ebd1b20",
+      "specs/evidence/rust-m5/6-043/public.json": "00f6eb62919f9540a6b351a8af4d820e2ef955213b5d80414bc761ee59bbf9b4",
+      "specs/evidence/rust-m5/6-001/attempt-10.json": "102b49db8a57858b27f8c5a769402b179b6b1c662e2493b9303f095a9b740dd6",
+      "specs/evidence/rust-m5/6-024/attempt-03.json": "7f3bf923b36c00510a09ed3768a09ff250ad31c3a82426994c46390ddbd501f0",
+      "specs/evidence/rust-m5/6-025/attempt-02.json": "14c1d166a0aa7b6e8c2aec35ae25bfdeafe2f4514440afe551ab5bbfece1a566",
+      "specs/evidence/rust-m4-provider-policy/attempt-02.json": "476dc725cbad991108fcc60570e3fb2997ace634871f1333a8b03fe622cc567c"
+    },
+    "pinned_files": {
+      "packages/core/src/session/runner/model.ts": "d60af414540a66e52e0f918a2bed2809fe77d59f7b3b1b7ca7ae5afb48e790c8",
+      "packages/core/src/session/session.ts": "7cbf3f3f6b31aa0999843d353aaa67a9dfb9af56dd7cd6b0c4ce57a43d971b3f",
+      "packages/core/src/model-resolver.ts": "1e8bfc94f9a33a32963af92dd276b09fe1ddc9f7b4796a575a38f7c1b418f7b7",
+      "packages/core/src/model.ts": "1e10dc15c7ee932d37287dedc7af7e3b91caa00187c94c79c9f1f232753af72b",
+      "packages/core/src/config/plugin/provider.ts": "61f9ab3d689c792d4dbaaf42efe2c6c1c902b24da3a91c5745578ebcd93c77f0",
+      "packages/server/src/handlers/model.ts": "5eefbe521882d44a66f405c1418ca3a7329fc9620f5d8b5d80bafdb4fca6c400",
+      "packages/schema/src/model.ts": "b1879fe3a02f196d0e446db4b8c93b6d4ef39c387ccd6e1f9292030e10c132f5",
+      "packages/protocol/src/groups/session.ts": "cd1b7063c80b7c5085c275f4f1f264ac9f04b31d3d58325690d47f68833388fa"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "fbb3a172a12bad9fdf830be71e6ee472b43b7f982eefb581b37e61a85de3dcff",
+  "briefs": {
+    "rust-m5-model-selection-tester-v1.0.md": "a44c0511e8d9bb6386a3f29ad534471cca3ba1bd1aef58ee22009fd5d7242dd7",
+    "rust-m5-model-selection-implementation-v1.0.md": "49719273bbc53fa1980e376ca66812a6f04c569a5b5ced8ec7f0c8fd32e09165"
+  },
+  "changes": [
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/agent/logical.rs",
+    "rust/cli/src/agent/prepared_compaction.rs",
+    "rust/cli/src/main.rs",
+    "rust/cli/src/model_selection.rs",
+    "rust/cli/src/serve.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_config.rs",
+    "rust/e2e/tests/model-selection/test_model_selection.py"
+  ],
+  "public_passed": 36,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/model-catalog",
+      "git_object": "072bab167d25c98847af29d09add15e5e518aaea"
+    },
+    {
+      "path": "rust/e2e/tests/provider-config",
+      "git_object": "9aef14acdb2db7d3dd7b604bc7a07a7f01d4d937"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/provider-token",
+      "git_object": "d3db761ea81690650b7b97170e3124c36e529a5f"
+    }
+  ],
+  "requirements": "MS01–MS05",
+  "qualification": {
+    "primary": "Каталоги моделей и агентов, точные метаданные модели по умолчанию и фактические тела запросов с учётом публичного идентификатора модели и modelID у провайдера.",
+    "order": "Без явной модели сессии применяется доступная модель агента, при её отсутствии настроенная модель по умолчанию. Поле model в этих двух сессиях отсутствует.",
+    "explicit": "Выбор модели сессии имеет приоритет. Различаются model-switched.model без variant и previous с variant=default. Проверены прежний ответ A и продолжение в B с сохранением контекста.",
+    "authentication": "Разделение синтетических ключей A и B и отсутствие отправки доверенного ключа A на подменённый проектом адрес проверены отдельно на Rust.",
+    "cleanup": "Проверены штатный close и удаление созданных профилей."
+  },
+  "limits": "Два настроенных локальных OpenAI-совместимых HTTP-провайдера с текстовыми моделями, без внешнего трафика и реальных секретов. Сравнение истории относится к полям публичного примера без idle, запросов — к маршруту, model и сообщениям без system. Другие протоколы, обновление ключей, ошибка неизвестной модели и полный жизненный цикл провайдера здесь не квалифицируются.",
+  "m4_agent": {
+    "disabled": {
+      "firstLifetime": {
+        "accepts": 0,
+        "requests": 0
+      },
+      "reopenLifetime": {
+        "accepts": 0,
+        "requests": 0
+      }
+    },
+    "evidence_sha256": "f036991fcc02cecbc6d052c8d44b86f584c6565225c93378aeb03b1c5a4ee4aa",
+    "scope": "Самостоятельный Agent, configured, omitted и disabled. Прежняя проверка M4, перенос на другие режимы не заявлен."
+  },
+  "review_triage": "Принятый порядок документов 6-001 сохранён. Основные наблюдения сверены с неизменённым публичным профилем. Безопасность при подмене адреса и разделение синтетических ключей проверены отдельно. Два замечания P2 по MS04 и MS05 устранены. Завершение теперь привязано к ID и тексту сообщения через M2 history с role=user. Итоговый журнал обращений проверяется после закрытия, выхода процесса и EOF. Повторное ревью CLEAR."
+}
