@@ -41,6 +41,12 @@ export type Active = {
   retry: (event: SessionRetry, signal: AbortSignal) => Promise<unknown>
   call: (rpcID: string, method: string, input: unknown, signal: AbortSignal) => Promise<unknown>
 }
+type PluginSource = { type: "local"; path: string } | { type: "package"; target: string }
+type SelectedSource = { id: string; source: PluginSource } | {
+  source: PluginSource
+  features: { server: true }
+  state: { status: "failed"; error: string; ref: string }
+}
 type Reverse = (method: string, instance?: string, input?: unknown) => Promise<unknown>
 function storageCalls(pluginID: string, instance: string | undefined, reverse: Reverse) {
   return {
@@ -123,15 +129,50 @@ export async function createSDK(
       operations.delete(work)
     }
   }
-  const sources = new Map<string, { type: "local"; path: string } | { type: "package"; target: string }>()
+  const sources = new Map<string, PluginSource>()
+  const selected: SelectedSource[] = []
   const configured = new Map<string, Record<string, unknown>>()
   for (const path of paths) {
     signal.throwIfAborted()
-    const plugin = await loadPlugin(path, signal, temporary, packageRegistry)
+    const source: PluginSource = isAbsolute(path) ? { type: "local", path } : { type: "package", target: path }
+    const loaded = await loadPlugin(path, signal, temporary, packageRegistry).then(
+      (plugin) => ({ ok: true as const, plugin }),
+      (error: unknown) => ({ ok: false as const, error }),
+    )
+    if (!loaded.ok) {
+      signal.throwIfAborted()
+      // Application selections retain an inventory of actual source failures.
+      // Direct bridge opens keep their existing all-or-fail contract.
+      if (!instance || !nativeStorage) throw loaded.error
+      selected.push({
+        source,
+        features: { server: true },
+        state: {
+          status: "failed",
+          error: "Plugin failed to load",
+          ref: `err_${crypto.randomUUID().replaceAll("-", "").slice(0, 8)}`,
+        },
+      })
+      continue
+    }
+    const plugin = loaded.plugin
     plugins.push(plugin)
     const id = (plugin as { id: string }).id
-    sources.set(id, isAbsolute(path) ? { type: "local", path } : { type: "package", target: path })
+    sources.set(id, source)
+    selected.push({ id, source })
     if (Object.hasOwn(pluginOptions, path)) configured.set(id, pluginOptions[path])
+  }
+  const inventory = <T extends { readonly id?: string }>(loaded: readonly T[]) => {
+    const decorated = loaded.map((plugin) =>
+      plugin.id !== undefined && sources.has(plugin.id) ? { ...plugin, source: sources.get(plugin.id) } : plugin,
+    )
+    if (!instance || !nativeStorage) return decorated
+    const chosen = selected.flatMap<unknown>((entry) => {
+      if (!("id" in entry)) return [entry]
+      const plugin = decorated.find((plugin) => plugin.id === entry.id)
+      return plugin ? [{ ...plugin, source: entry.source }] : []
+    })
+    return [...decorated.filter((plugin) => plugin.id === undefined || !sources.has(plugin.id)), ...chosen]
   }
   signal.throwIfAborted()
   if (instance && plugins.some((plugin, index) => (plugin as { id: string }).id === reserved ||
@@ -265,10 +306,7 @@ export async function createSDK(
       return {
         close,
         list: () => sdk.agent.list({ location }),
-        pluginList: async () =>
-          (await sdk.plugin.list({ location })).data.map((plugin) =>
-            plugin.id !== undefined && sources.has(plugin.id) ? { ...plugin, source: sources.get(plugin.id) } : plugin,
-          ),
+        pluginList: async () => inventory((await sdk.plugin.list({ location })).data),
         skills: async (signal) => {
           await ready(
             async () => ({
@@ -423,10 +461,7 @@ export async function createSDK(
     return {
       close,
       list: () => Effect.runPromise(sdk.agent.list({ location })),
-      pluginList: async () =>
-        (await Effect.runPromise(sdk.plugin.list({ location }))).data.map((plugin) =>
-          plugin.id !== undefined && sources.has(plugin.id) ? { ...plugin, source: sources.get(plugin.id) } : plugin,
-        ),
+      pluginList: async () => inventory((await Effect.runPromise(sdk.plugin.list({ location }))).data),
       integration: (input, signal) =>
         track(
           (async () => {
