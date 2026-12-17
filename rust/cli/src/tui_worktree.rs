@@ -101,27 +101,40 @@ pub(super) async fn route(api: &Api, method: &str, query: &str, body: &Value) ->
             api.event("worktree.updated", json!({"projectID":project}));
             reply(200, json!({"directory":directory}))
         }
-        Err(message) => reply(
+        Err(error) => reply(
             400,
-            json!({"name":"WorktreeError","data":{"message":message}}),
+            json!({"_tag":"WorktreeError","name":"WorktreeError","data":{"message":error.message,"forceRequired":error.force_required}}),
         ),
     }
 }
 
-async fn create(api: &Api, root: &str, body: &Value) -> Result<String, &'static str> {
+struct CreateError {
+    message: String,
+    force_required: Option<bool>,
+}
+impl From<&'static str> for CreateError {
+    fn from(message: &'static str) -> Self {
+        Self {
+            message: message.to_owned(),
+            force_required: None,
+        }
+    }
+}
+
+async fn create(api: &Api, root: &str, body: &Value) -> Result<String, CreateError> {
     let source = match body.get("from") {
         None => Path::new(root).to_path_buf(),
         Some(Value::String(value)) if Path::new(value).is_absolute() => Path::new(value)
             .canonicalize()
             .map_err(|_| "Worktree source unavailable")?,
-        _ => return Err("Invalid worktree source"),
+        _ => return Err("Invalid worktree source".into()),
     };
     // This atom accepts the canonical checkout and this server's checkout only.
     let checkout = Path::new(&api.directory)
         .canonicalize()
         .map_err(|_| "Worktree source unavailable")?;
     if source != Path::new(root) && source != checkout {
-        return Err("Worktree source is not a known checkout of this project");
+        return Err("Worktree source is not a known checkout of this project".into());
     }
     let parent = body["directory"]
         .as_str()
@@ -139,20 +152,14 @@ async fn create(api: &Api, root: &str, body: &Value) -> Result<String, &'static 
     let branch = match body.get("branch") {
         None => "HEAD",
         Some(Value::String(value)) if !value.trim().is_empty() => value.trim(),
-        _ => return Err("Invalid worktree branch"),
+        _ => return Err("Invalid worktree branch".into()),
     };
     let target = Path::new(parent).join(name);
     if !(api.worktree_access)(&source) || !(api.worktree_access)(&target) {
-        return Err("Worktree filesystem access denied");
+        return Err("Worktree filesystem access denied".into());
     }
     let parent = prospective_directory(Path::new(parent))?;
-    let target = parent.join(name);
-    if !(api.worktree_access)(&target)
-        || target.symlink_metadata().is_ok()
-        || source.starts_with(&target)
-    {
-        return Err("Worktree destination already exists or is inaccessible");
-    }
+    let target = destination(api, &source, &parent, name)?;
     // Git writes both the target and the shared administrative directory.
     let common = git(&source, &["rev-parse", "--git-common-dir"]).await?;
     let common = source
@@ -160,7 +167,7 @@ async fn create(api: &Api, root: &str, body: &Value) -> Result<String, &'static 
         .canonicalize()
         .map_err(|_| "Git directory unavailable")?;
     if !(api.worktree_access)(&common) {
-        return Err("Worktree filesystem access denied");
+        return Err("Worktree filesystem access denied".into());
     }
     let directory = target.to_str().ok_or("Invalid worktree directory")?;
     std::fs::create_dir_all(&parent).map_err(|_| "Worktree parent unavailable")?;
@@ -172,19 +179,60 @@ async fn create(api: &Api, root: &str, body: &Value) -> Result<String, &'static 
         || !(api.worktree_access)(&target)
         || target.symlink_metadata().is_ok()
     {
-        return Err("Worktree destination already exists or is inaccessible");
+        return Err("Worktree destination already exists or is inaccessible".into());
     }
-    git(
+    let output = git_output(
         &source,
         &["worktree", "add", "--detach", "--", directory, branch],
     )
     .await?;
+    if !output.status.success() {
+        let message = String::from_utf8_lossy(&output.stderr).trim().to_owned();
+        return Err(CreateError {
+            message: if message.is_empty() {
+                "Git worktree operation failed".to_owned()
+            } else {
+                message
+            },
+            force_required: Some(false),
+        });
+    }
     target
         .canonicalize()
         .map_err(|_| "Created worktree unavailable")?
         .into_os_string()
         .into_string()
-        .map_err(|_| "Invalid worktree directory")
+        .map_err(|_| CreateError::from("Invalid worktree directory"))
+}
+
+fn destination(
+    api: &Api,
+    source: &Path,
+    parent: &Path,
+    name: &str,
+) -> Result<std::path::PathBuf, CreateError> {
+    for suffix in 1..=10 {
+        let target = parent.join(if suffix == 1 {
+            name.to_owned()
+        } else {
+            format!("{name}-{suffix}")
+        });
+        if !(api.worktree_access)(&target) || source.starts_with(&target) {
+            return Err("Worktree filesystem access denied".into());
+        }
+        match target.symlink_metadata() {
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(target),
+            Err(_) => return Err("Worktree destination unavailable".into()),
+            Ok(_) if suffix == 10 => {
+                return Err(CreateError {
+                    message: format!("Worktree destination already exists: {}", target.display()),
+                    force_required: None,
+                })
+            }
+            Ok(_) => {}
+        }
+    }
+    Err("Worktree destination unavailable".into())
 }
 
 async fn remove(api: &Api, root: &str, body: &Value, force: bool) -> Result<String, String> {
@@ -295,7 +343,7 @@ fn prospective_directory(path: &Path) -> Result<std::path::PathBuf, &'static str
     Ok(resolved)
 }
 
-async fn git(directory: &Path, args: &[&str]) -> Result<String, &'static str> {
+async fn git_output(directory: &Path, args: &[&str]) -> Result<std::process::Output, &'static str> {
     let mut command = std::process::Command::new("git");
     command
         .current_dir(directory)
@@ -309,6 +357,11 @@ async fn git(directory: &Path, args: &[&str]) -> Result<String, &'static str> {
         .await
         .map_err(|_| "Git worktree operation timed out")?
         .map_err(|_| "Git worktree operation failed")?;
+    Ok(output)
+}
+
+async fn git(directory: &Path, args: &[&str]) -> Result<String, &'static str> {
+    let output = git_output(directory, args).await?;
     if !output.status.success() {
         return Err("Git worktree operation failed");
     }
