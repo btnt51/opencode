@@ -1768,6 +1768,33 @@ async fn session_route(
             {
                 return failure(400, "Invalid delivery");
             }
+            if action == "move" {
+                if let Some(directory) = body["directory"]
+                    .as_str()
+                    .map(str::trim)
+                    .filter(|directory| std::path::Path::new(directory).is_absolute())
+                {
+                    let path = std::path::Path::new(directory);
+                    // Preserve native M4 validation for paths outside its access boundary.
+                    if (api.worktree_access)(path) {
+                        let message = match std::fs::metadata(path) {
+                            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                                Some(format!("Directory does not exist: {directory}"))
+                            }
+                            Ok(info) if !info.is_dir() => {
+                                Some(format!("Not a directory: {directory}"))
+                            }
+                            _ => None,
+                        };
+                        if let Some(message) = message {
+                            return reply(
+                                400,
+                                json!({"_tag":"InvalidRequestError","message":message}),
+                            );
+                        }
+                    }
+                }
+            }
             let item = match if action == "move" {
                 None
             } else {
