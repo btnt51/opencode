@@ -1,0 +1,22 @@
+{
+  "story": "6-048",
+  "task": "M5.16.r02",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "scope": "Диагностика отсутствия echo на прежней положительной HTTP-проверке без изменения драйвера. Проверить четыре результата обновления и точное сообщение 503 вне зависимости от тела ответа, отрицательные политики и завершение.",
+  "result": "Обе неизменённые проверки M3 HTTP прошли с тем же кодом, версиями и сроками. Причина предыдущего пропуска echo не установлена. Два новых теста после входа сравнили случайный секрет с меткой A, их проверка не дошла до команд. При сверке К найдено расхождение в обработке 503 при не-JSON ответе.",
+  "mcp_call": {
+    "passed": 2,
+    "unchanged": true,
+    "first_failure_cause": "not established"
+  },
+  "mcp_refresh": {
+    "discovered": 3,
+    "unrelated_driver_repeated": 1,
+    "failed": 2,
+    "observed": "initial OAuth access token was not retained",
+    "phase": "after login, before disconnect",
+    "remaining": []
+  },
+  "static_check": "К packages/core/src/mcp/oauth.ts. Для POST /token статус 503 со свободным телом обрабатывается до чтения JSON. Кандидат зависит от наличия OAuth error внутри JSON."
+}

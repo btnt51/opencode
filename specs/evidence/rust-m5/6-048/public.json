@@ -1,0 +1,314 @@
+{
+  "version": "2.3.2",
+  "profiles": {
+    "success": {
+      "operations": [
+        {
+          "phase": "detach-a",
+          "command": "disconnect",
+          "http": 204,
+          "status": {
+            "status": "disabled"
+          },
+          "connections": "same",
+          "requests": [
+            {
+              "method": "DELETE",
+              "path": "/mcp",
+              "status": 200,
+              "bearer": "A",
+              "phase": "detach-a",
+              "session": true
+            }
+          ]
+        },
+        {
+          "phase": "rotate",
+          "command": "connect",
+          "http": 204,
+          "status": {
+            "status": "connected"
+          },
+          "connections": "same",
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 401,
+              "rpc": "initialize",
+              "phase": "rotate",
+              "bearer": "A",
+              "session": false
+            },
+            {
+              "method": "GET",
+              "path": "/metadata",
+              "status": 200
+            },
+            {
+              "method": "POST",
+              "path": "/token",
+              "status": 200,
+              "phase": "rotate",
+              "grant": "refresh_token",
+              "keys": [
+                "client_id",
+                "grant_type",
+                "refresh_token",
+                "resource"
+              ],
+              "client": true,
+              "resource": true,
+              "token": "R1",
+              "auth": false
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 200,
+              "rpc": "initialize",
+              "phase": "rotate",
+              "bearer": "B",
+              "session": false
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 202,
+              "rpc": "notifications/initialized",
+              "phase": "rotate",
+              "bearer": "B",
+              "session": true
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 200,
+              "rpc": "tools/list",
+              "phase": "rotate",
+              "bearer": "B",
+              "session": true
+            }
+          ]
+        },
+        {
+          "phase": "detach-b",
+          "command": "disconnect",
+          "http": 204,
+          "status": {
+            "status": "disabled"
+          },
+          "connections": "same",
+          "requests": [
+            {
+              "method": "DELETE",
+              "path": "/mcp",
+              "status": 200,
+              "bearer": "B",
+              "phase": "detach-b",
+              "session": true
+            }
+          ]
+        },
+        {
+          "phase": "rejected",
+          "command": "connect",
+          "http": 204,
+          "status": {
+            "status": "needs_auth",
+            "error": "Unauthorized"
+          },
+          "connections": "empty",
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 401,
+              "rpc": "initialize",
+              "phase": "rejected",
+              "bearer": "B",
+              "session": false
+            },
+            {
+              "method": "GET",
+              "path": "/metadata",
+              "status": 200
+            },
+            {
+              "method": "POST",
+              "path": "/token",
+              "status": 400,
+              "phase": "rejected",
+              "grant": "refresh_token",
+              "keys": [
+                "client_id",
+                "grant_type",
+                "refresh_token",
+                "resource"
+              ],
+              "client": true,
+              "resource": true,
+              "token": "R2",
+              "auth": false
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 401,
+              "rpc": "initialize",
+              "phase": "rejected",
+              "bearer": "absent",
+              "session": false
+            }
+          ]
+        }
+      ],
+      "close": []
+    },
+    "failure": {
+      "operations": [
+        {
+          "phase": "detach-a",
+          "command": "disconnect",
+          "http": 204,
+          "status": {
+            "status": "disabled"
+          },
+          "connections": "same",
+          "requests": [
+            {
+              "method": "DELETE",
+              "path": "/mcp",
+              "status": 200,
+              "bearer": "A",
+              "phase": "detach-a",
+              "session": true
+            }
+          ]
+        },
+        {
+          "phase": "unavailable",
+          "command": "connect",
+          "http": 204,
+          "status": {
+            "status": "failed",
+            "error": "Could not refresh the OAuth token: HTTP 503 (temporarily_unavailable)"
+          },
+          "connections": "same",
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 401,
+              "rpc": "initialize",
+              "phase": "unavailable",
+              "bearer": "A",
+              "session": false
+            },
+            {
+              "method": "GET",
+              "path": "/metadata",
+              "status": 200
+            },
+            {
+              "method": "POST",
+              "path": "/token",
+              "status": 503,
+              "phase": "unavailable",
+              "grant": "refresh_token",
+              "keys": [
+                "client_id",
+                "grant_type",
+                "refresh_token",
+                "resource"
+              ],
+              "client": true,
+              "resource": true,
+              "token": "R1",
+              "auth": false
+            }
+          ]
+        },
+        {
+          "phase": "recover",
+          "command": "connect",
+          "http": 204,
+          "status": {
+            "status": "connected"
+          },
+          "connections": "same",
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 401,
+              "rpc": "initialize",
+              "phase": "recover",
+              "bearer": "A",
+              "session": false
+            },
+            {
+              "method": "GET",
+              "path": "/metadata",
+              "status": 200
+            },
+            {
+              "method": "POST",
+              "path": "/token",
+              "status": 200,
+              "phase": "recover",
+              "grant": "refresh_token",
+              "keys": [
+                "client_id",
+                "grant_type",
+                "refresh_token",
+                "resource"
+              ],
+              "client": true,
+              "resource": true,
+              "token": "R1",
+              "auth": false
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 200,
+              "rpc": "initialize",
+              "phase": "recover",
+              "bearer": "B",
+              "session": false
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 202,
+              "rpc": "notifications/initialized",
+              "phase": "recover",
+              "bearer": "B",
+              "session": true
+            },
+            {
+              "method": "POST",
+              "path": "/mcp",
+              "status": 200,
+              "rpc": "tools/list",
+              "phase": "recover",
+              "bearer": "B",
+              "session": true
+            }
+          ]
+        }
+      ],
+      "close": [
+        {
+          "method": "DELETE",
+          "path": "/mcp",
+          "status": 200,
+          "bearer": "B",
+          "phase": "recover",
+          "session": true
+        }
+      ]
+    }
+  }
+}

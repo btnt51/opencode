@@ -1,0 +1,17 @@
+{
+  "story": "6-048",
+  "task": "M5.16.r02",
+  "attempt": 6,
+  "status": "unsuccessful",
+  "scope": "После повторной сверки аналитика. Перечитать session.history в проверке M4 после соответствующего execution.completed, сохранив первый снимок, тайм-ауты и требования. Проверить оба профиля обновления, повторить M4 прерывание и проверки его потребителей.",
+  "result": "Оба профиля прошли семь команд, состояния учётных данных, HTTP-трафик, DELETE и завершение процесса. В обоих случаях длительный GET /api/event при штатном закрытии дал IncompleteRead вместо корректного окончания потока, полная проверка отсутствия секретов не завершилась.",
+  "failed": [
+    "test_refresh_rotation_then_invalid_grant",
+    "test_refresh_temporary_failure_and_recovery"
+  ],
+  "phase": "finish_event_stream",
+  "reason": "IncompleteRead",
+  "remaining": [],
+  "cleanup": true,
+  "credential_and_mcp_operations_checked": 7
+}

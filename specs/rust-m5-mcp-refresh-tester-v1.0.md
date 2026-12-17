@@ -1,0 +1,45 @@
+# Публичный контракт M5.16.r02 v1.0 для 6-048
+
+Два независимых теста только в rust/e2e/tests/mcp-refresh/. Разрешено импортировать неизменённый публичный драйвер из tests/mcp-auth через PYTHONPATH. У OPENCODE_TEST_MCP_REFRESH_CASES SHA-256 `5b4518baf648b0ca5af7ad35aa7c3bb97e605fab96cef16dc19650072c767a15`.
+
+**MR01. Запуск и вход**
+
+Собственные ROOT, DB, HOME, XDG и TMPDIR. Внешние CONFIG и POLICY, OPENCODE_CONFIG=CONFIG. В CONFIG задать
+
+```json
+{"mcp":{"servers":{"echo":{"type":"remote","url":"LOOPBACK/mcp","protocol":"legacy","codemode":false,"oauth":{"client_id":"MCPAUTH_CLIENT","auth_server_metadata_url":"LOOPBACK/metadata"}}}},"sandbox":{"enabled":true,"network":{"tools":"none","mcp":{"allow":["echo"]}}}}
+```
+
+POLICY содержит `{"enabled":true,"allow":["echo"]}`.
+
+```text
+BIN serve --port 0 --db DB --directory ROOT --base-url LOOPBACK_V1_URL --model fixture-model --bun BUN --host HOST --tui-compat on --model-route openai-chat --tool-policy read --max-steps 2 --step-accounting logical --instructions v2 --instruction-config EMPTY_DIR --mcp-policy POLICY
+```
+
+Все пути абсолютные. BIN, BUN и HOST переданы через OPENCODE_RUST_BIN, OPENCODE_BUN и OPENCODE_BRIDGE_HOST. EMPTY_DIR существует. Синтетический OPENCODE_RUST_HTTP_TOKEN. Basic opencode:TOKEN без Origin, /api/* с location[directory]=ROOT. Ожидание ready до 70 с, отдельный HTTP до 10 с. Не создавать Session и не обращаться к модели.
+
+По процедуре MA03 выполнить реальный локальный вход OAuth с PKCE S256. Через GET /api/integration найти echo, POST /api/integration/{ID}/connect/oauth с methodID и label «MCP auth fixture», посетить проверенный локальный URL авторизации с redirect на callback. Сервер токенов выдаёт собственные A/R1 без expires_in. Подтвердить connected, один connection ID, закрытый callback и статус complete с time у исходной попытки. Не читать /api/credential.
+
+**MR02. Успех и окончательный отказ**
+
+Выполнить success.operations последовательно через POST /api/experimental/mcp/echo/disconnect или /connect с телом {}. Все ответы 204 с нулевым телом.
+
+Для rotate сервер отклоняет A с 401, обновление R1 выдаёт B/R2. Для rejected B получает 401, обмен R2 даёт 400 invalid_grant. Проверить четыре status/connections и полный порядок requests по входам. Для same сравнивать исходный массив вместе с ID. Для empty ожидать []. После отказа ожидаются needs_auth, Unauthorized и один анонимный initialize. Исходная попытка всё ещё complete с прежним time.
+
+**MR03. Временный отказ**
+
+В новом профиле после входа выполнить failure.operations. В unavailable сервер токенов отвечает 503 безопасным телом. GET /api/mcp показывает точный status, подключение сохранено. Затем разрешить выдачу B/R2 и выполнить recover через connect. Проверить прежний R1, connected и прежний credential ID. Никаких новых authorize и callback.
+
+**MR04. Обмен**
+
+После каждой команды опросить GET /api/mcp и GET интеграции до ожидаемого состояния в общем окне 35 с. Сравнить requests по порядку и всем полям. Значения секретов сверять в памяти, выводить только метки и булевы результаты. В форме обновления точные keys и правильные client и resource, Authorization отсутствует. Проверять принадлежность MCP session ID соответствующему соединению. Необязательные GET /mcp учитывать отдельно как 405. Не скрывать иные запросы.
+
+**MR05. Закрытие и безопасность**
+
+Проверить отсутствие access, refresh и code в API, SSE, логах и метках. В success при закрытии нет DELETE, в failure ожидается fixture.close с DELETE B и правильным session ID. Закрытие M2 через Bearer даёт успешный null, exit 0 и очистку за 10 с до внешней уборки. Слушатели остановить после продукта. Регрессии 6-034 и M4 проверяет координатор.
+
+Из rust/e2e выполнить `PYTHONPATH=tests/mcp-auth python3 -m unittest discover -s tests/mcp-refresh -p 'test_*.py' -v`.
+
+### Наблюдение SSE для MR05
+
+До входа открыть GET /api/event?location[directory]=ROOT с Basic opencode:TOKEN, Accept text/event-stream и без Origin. Ожидается HTTP 200 и тип text/event-stream. Читать поток до EOF при штатном закрытии. Кадры разделены пустой строкой, JSON передаётся в data:, строка event: не обязательна. Комментарии heartbeat игнорировать. Учитывать частичные и несколько кадров. Проверить все полученные события и остаток потока на отсутствие секретов. Количество событий не фиксируется. Статусы GET и реальный обмен обязательны.
