@@ -687,7 +687,39 @@ impl Native<'_> {
                     .await;
                 let completed = retry::now();
                 if matches!(result, Err("INTERRUPTED")) {
-                    self.permission_failure("INTERRUPTED", name, &Value::Null, call, input, None)?;
+                    let content =
+                        self.model_error("aborted", "Tool execution interrupted".to_owned());
+                    if let Some(assistant) = self
+                        .messages
+                        .iter_mut()
+                        .find(|message| message["id"] == input.assistant_id)
+                    {
+                        assistant["finish"] = json!("error");
+                        assistant["error"] = json!({"type":"aborted","message":"Step interrupted"});
+                    }
+                    for pending in &calls {
+                        if self.messages.iter().any(|message| {
+                            message["role"] == "tool" && message["tool_call_id"] == pending["id"]
+                        }) {
+                            continue;
+                        }
+                        self.messages.push(json!({"role":"tool","name":pending["function"]["name"],"tool_call_id":pending["id"],"content":content,"isError":true,"status":"aborted","error":{"type":"aborted","message":"Tool execution interrupted"},"time":{"created":started,"completed":completed}}));
+                    }
+                    if !self.c.snapshots {
+                        append(
+                            &self.db.lock().unwrap(),
+                            &self.session,
+                            self.messages.clone(),
+                        )?;
+                    }
+                    emit(
+                        json!({"event":"tool.aborted","sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":name,"message":"Tool execution interrupted"}),
+                    );
+                    if !self.c.snapshots {
+                        self.messages.clear();
+                        self.tool_completions.clear();
+                    }
+                    self.post_text_eof = false;
                     return Err("INTERRUPTED");
                 }
                 let (content, is_error) = match result {

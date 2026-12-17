@@ -74,7 +74,7 @@ pub(super) async fn upgrade(state: Arc<State>, request: Request<Incoming>) -> Re
                 Some(json!({"type":"function","function":{"name":format!("{name}_{tool_name}"),"description":tool["description"].as_str().unwrap_or(""),"parameters":tool["inputSchema"],"strict":false},"_client":{"connectionID":id,"client":name,"tool":tool_name}}))
             }).collect::<Option<Vec<_>>>()
         }.await;
-        let (calls, mut receive) = mpsc::channel::<Call>(16);
+        let (calls, mut receive) = mpsc::channel::<Command>(16);
         if let Some(catalog) = catalog {
             state.mcp_calls.lock().unwrap().insert(id, calls);
             let mut attached = state.attached_mcp.lock().unwrap();
@@ -94,7 +94,23 @@ pub(super) async fn upgrade(state: Arc<State>, request: Request<Incoming>) -> Re
         loop {
             tokio::select! {
                 call = receive.recv() => {
-                    let Some(call) = call else { break };
+                    let Some(command) = call else { break };
+                    let call = match command {
+                        Command::Call(call) => call,
+                        Command::Cancel(request_id) => {
+                            let id = pending.iter().find(|(_, call)| call.request_id == request_id).map(|(id, _)| *id);
+                            if let Some(id) = id {
+                                pending.remove(&id);
+                                if send(&mut socket, json!({"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":id}})).await.is_none() { break; }
+                            }
+                            continue;
+                        }
+                        Command::Shutdown(done) => {
+                            let _ = socket.close(Some(CloseFrame { code: CloseCode::Restart, reason: "location shut down".into() })).await;
+                            let _ = done.send(());
+                            break;
+                        }
+                    };
                     let id = next_id;
                     next_id += 1;
                     let frame = json!({"jsonrpc":"2.0","id":id,"method":"tools/call","params":{"name":call.tool,"arguments":call.arguments,"_meta":{"ai.opencode/sessionID":call.session,"progressToken":id}}});
@@ -196,7 +212,14 @@ async fn rpc(socket: &mut Socket, id: u64, method: &str, params: Value) -> Optio
     None
 }
 
+pub(super) enum Command {
+    Call(Call),
+    Cancel(u64),
+    Shutdown(oneshot::Sender<()>),
+}
+
 pub(super) struct Call {
+    request_id: u64,
     tool: String,
     arguments: Value,
     session: String,
@@ -204,30 +227,47 @@ pub(super) struct Call {
 }
 
 pub(super) fn dispatch(state: Arc<State>, frame: Value) {
-    tokio::spawn(async move {
-        let connection = frame["connectionID"].as_u64();
-        let sender = connection.and_then(|id| state.mcp_calls.lock().unwrap().get(&id).cloned());
-        let (reply, receive) = oneshot::channel();
-        let call = match (frame["tool"].as_str(), frame["sessionID"].as_str()) {
-            (Some(tool), Some(session))
-                if frame["directory"] == state.directory && frame["arguments"].is_object() =>
-            {
-                Some(Call {
-                    tool: tool.to_owned(),
-                    arguments: frame["arguments"].clone(),
-                    session: session.to_owned(),
-                    reply,
-                })
+    let connection = frame["connectionID"].as_u64();
+    let sender = connection.and_then(|id| state.mcp_calls.lock().unwrap().get(&id).cloned());
+    if frame["transport"] == "mcp.cancel" {
+        if frame["directory"] == state.directory {
+            if let Some((sender, id)) = sender.zip(frame["requestID"].as_u64()) {
+                tokio::spawn(async move {
+                    let _ = sender.send(Command::Cancel(id)).await;
+                });
             }
-            _ => None,
-        };
-        let queued = sender
-            .zip(call)
-            .is_some_and(|(sender, call)| sender.try_send(call).is_ok());
+        }
+        return;
+    }
+    let (reply, receive) = oneshot::channel();
+    let call = match (
+        frame["requestID"].as_u64(),
+        frame["tool"].as_str(),
+        frame["sessionID"].as_str(),
+    ) {
+        (Some(request_id), Some(tool), Some(session))
+            if frame["directory"] == state.directory && frame["arguments"].is_object() =>
+        {
+            Some(Call {
+                request_id,
+                tool: tool.to_owned(),
+                arguments: frame["arguments"].clone(),
+                session: session.to_owned(),
+                reply,
+            })
+        }
+        _ => None,
+    };
+    // Queue before returning to the route loop so a following cancellation
+    // cannot overtake the call on this connection.
+    let queued = sender
+        .zip(call)
+        .is_some_and(|(sender, call)| sender.try_send(Command::Call(call)).is_ok());
+    tokio::spawn(async move {
         let response = if queued {
             receive
                 .await
-                .unwrap_or_else(|_| json!({"error":{"message":"Client disconnected"}}))
+                .unwrap_or_else(|_| json!({"error":{"message":"Connection closed"}}))
         } else {
             json!({"error":{"message":"Client unavailable"}})
         };
@@ -240,4 +280,23 @@ pub(super) fn dispatch(state: Arc<State>, frame: Value) {
             state.stopping.store(true, Ordering::SeqCst);
         }
     });
+}
+
+pub(super) async fn shutdown(state: &State) {
+    // The native owner is closed already; no catalog update should be written
+    // to its terminating stdin when the socket registrations are dropped.
+    state.attached_mcp.lock().unwrap().clear();
+    let clients = state
+        .mcp_calls
+        .lock()
+        .unwrap()
+        .drain()
+        .map(|(_, client)| client)
+        .collect::<Vec<_>>();
+    for client in clients {
+        let (done, receive) = oneshot::channel();
+        if client.send(Command::Shutdown(done)).await.is_ok() {
+            let _ = receive.await;
+        }
+    }
 }

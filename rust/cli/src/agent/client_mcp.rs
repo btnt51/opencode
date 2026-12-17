@@ -48,7 +48,10 @@ impl Client {
         );
         let response = tokio::select! {
             result = receive => result.map_err(|_| "MCP_FAILED")?,
-            _ = cancel.cancelled() => return Err("INTERRUPTED"),
+            _ = cancel.cancelled() => {
+                emit(json!({"transport":"mcp.cancel","requestID":id,"connectionID":source["connectionID"],"directory":directory}));
+                return Err("INTERRUPTED");
+            },
         };
         drop(guard);
         let failure = |message: &str| {

@@ -74,7 +74,7 @@ struct Subscriber {
 struct State {
     token: String,
     attached_mcp: Mutex<HashMap<u64, Vec<Value>>>,
-    mcp_calls: Mutex<HashMap<u64, mpsc::Sender<mcp_client_ws::Call>>>,
+    mcp_calls: Mutex<HashMap<u64, mpsc::Sender<mcp_client_ws::Command>>>,
     directory: String,
     profile: std::path::PathBuf,
     tui: Option<tui_api::Api>,
@@ -308,7 +308,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
 async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
     while let Some(frame) = frames.recv().await {
         if let Ok(value) = serde_json::from_slice::<Value>(&frame) {
-            if value["transport"] == "mcp.call" {
+            if value["transport"] == "mcp.call" || value["transport"] == "mcp.cancel" {
                 mcp_client_ws::dispatch(state.clone(), value);
                 continue;
             }
@@ -321,6 +321,9 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
             if let Some(pending) = pending {
                 value.set("id", pending.id);
                 let closed = pending.close && value.get("ok") == Some(&Json::Bool(true));
+                if closed {
+                    mcp_client_ws::shutdown(&state).await;
+                }
                 let _ = pending.reply.send(value);
                 if closed {
                     state.stopping.store(true, Ordering::SeqCst);

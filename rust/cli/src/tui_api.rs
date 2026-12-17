@@ -584,14 +584,25 @@ fn preserved_time(value: &Value) -> Option<Value> {
 
 fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Result<Value, ()> {
     let calls = native["tool_calls"].as_array().ok_or(())?;
-    if calls.is_empty() || native["finish"] == "error" {
+    if calls.is_empty() {
+        return Err(());
+    }
+    let interrupted = native["finish"] == "error";
+    if interrupted && native["error"] != json!({"type":"aborted","message":"Step interrupted"}) {
         return Err(());
     }
     let results = following
         .iter()
         .take_while(|message| message["role"] == "tool")
         .collect::<Vec<_>>();
-    if results.len() != calls.len() {
+    if results.len() != calls.len()
+        || interrupted
+            && results.iter().any(|result| {
+                result["status"] != "aborted"
+                    || result["error"]
+                        != json!({"type":"aborted","message":"Tool execution interrupted"})
+            })
+    {
         return Err(());
     }
     let mut content = Vec::new();
@@ -653,9 +664,11 @@ fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Resul
     if completed < created {
         return Err(());
     }
-    Ok(
-        json!({"id":native["id"],"type":"assistant","agent":session["agent"],"model":session["model"],"time":{"created":created,"completed":completed},"content":content,"finish":"tool-calls"}),
-    )
+    let mut message = json!({"id":native["id"],"type":"assistant","agent":session["agent"],"model":session["model"],"time":{"created":created,"completed":completed},"content":content,"finish":if interrupted {"error"} else {"tool-calls"}});
+    if interrupted {
+        message["error"] = native["error"].clone();
+    }
+    Ok(message)
 }
 
 // Completed assistants follow native order. Started spans belong only to the
