@@ -1,0 +1,234 @@
+{
+  "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "platform": "linux-arm64-gnu",
+  "network": "loopback",
+  "net": "net:[4026532566]",
+  "observer_sha256": "6bc758be9d213c97966871d7588256cd64119746fc1fc74d92b784a59d8bf4be",
+  "profiles": [
+    {
+      "trusted_allow": [
+        "echo"
+      ],
+      "fixture_sha256": "48d44710a132fefe99e0e2db342d5358a854d4ae0a7000d608d0e4ddb32b5487",
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-auth-232-o_izu_x7/project",
+      "version": "2.3.2",
+      "before": {
+        "id": "mcp_b4fa16cb5793dd2d",
+        "name": "echo",
+        "metadata": {
+          "source": "mcp"
+        },
+        "methods": [
+          {
+            "id": "mcp_b4fa16cb5793dd2d",
+            "type": "oauth",
+            "label": "echo"
+          }
+        ],
+        "connections": []
+      },
+      "last_mcp": [
+        {
+          "name": "echo",
+          "status": {
+            "status": "connected"
+          },
+          "integrationID": "mcp_b4fa16cb5793dd2d"
+        }
+      ],
+      "initial_mcp": [
+        {
+          "name": "echo",
+          "status": {
+            "status": "needs_auth",
+            "error": "Unauthorized"
+          },
+          "integrationID": "mcp_b4fa16cb5793dd2d"
+        }
+      ],
+      "start": {
+        "status": 200,
+        "instructions": "Authorize echo in your browser. This window will close automatically.",
+        "mode": "auto",
+        "paste": true,
+        "time": {
+          "created": 1797480379351,
+          "expires": 1797480979351
+        },
+        "has_id": true
+      },
+      "waiting": {
+        "status": "pending",
+        "time": {
+          "created": 1797480379351,
+          "expires": 1797480979351
+        }
+      },
+      "authorization": {
+        "names": [
+          "client_id",
+          "code_challenge",
+          "code_challenge_method",
+          "redirect_uri",
+          "resource",
+          "response_type",
+          "state"
+        ],
+        "redirect_path": "/callback",
+        "resource": true,
+        "state_present": true
+      },
+      "landing": {
+        "status": 200,
+        "type": "text/html",
+        "same_state": true
+      },
+      "result": {
+        "status": "complete",
+        "time": {
+          "created": 1797480379351,
+          "expires": 1797480979351
+        }
+      },
+      "after": {
+        "id": "mcp_b4fa16cb5793dd2d",
+        "name": "echo",
+        "metadata": {
+          "source": "mcp"
+        },
+        "methods": [
+          {
+            "id": "mcp_b4fa16cb5793dd2d",
+            "type": "oauth",
+            "label": "echo"
+          }
+        ],
+        "connections": [
+          {
+            "type": "credential",
+            "id": "cred_2822df3ff001a2vS2PvTIcUNea",
+            "label": "MCP auth fixture",
+            "method": "oauth"
+          }
+        ]
+      },
+      "updated_list": [
+        {
+          "id": "mcp_b4fa16cb5793dd2d",
+          "name": "echo",
+          "metadata": {
+            "source": "mcp"
+          },
+          "methods": [
+            {
+              "id": "mcp_b4fa16cb5793dd2d",
+              "type": "oauth",
+              "label": "echo"
+            }
+          ],
+          "connections": [
+            {
+              "type": "credential",
+              "id": "cred_2822df3ff001a2vS2PvTIcUNea",
+              "label": "MCP auth fixture",
+              "method": "oauth"
+            }
+          ]
+        }
+      ],
+      "connected": [
+        {
+          "name": "echo",
+          "status": {
+            "status": "connected"
+          },
+          "integrationID": "mcp_b4fa16cb5793dd2d"
+        }
+      ],
+      "callback_closed": true,
+      "redacted": true,
+      "service_stop_start_ns": 560895604051675,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "provider_stopped": true,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 401,
+          "rpc": "initialize",
+          "absent": true
+        },
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 401,
+          "rpc": "initialize",
+          "absent": true
+        },
+        {
+          "method": "GET",
+          "path": "/metadata",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/authorize",
+          "status": 302,
+          "client_id_valid": true,
+          "response_type_valid": true,
+          "state_present": true,
+          "redirect_loopback": true,
+          "pkce_s256_valid": true
+        },
+        {
+          "method": "POST",
+          "path": "/token",
+          "status": 200,
+          "grant_valid": true,
+          "code_valid": true,
+          "client_id_valid": true,
+          "redirect_uri_valid": true,
+          "verifier_matches_challenge": true
+        },
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 200,
+          "rpc": "initialize",
+          "bearer": true
+        },
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 202,
+          "rpc": "notifications/initialized",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/mcp",
+          "status": 405,
+          "unexpected": true
+        },
+        {
+          "method": "POST",
+          "path": "/mcp",
+          "status": 200,
+          "rpc": "tools/list",
+          "bearer": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/mcp",
+          "status": 200,
+          "bearer": true
+        }
+      ],
+      "temporary_profile_removed": true
+    }
+  ]
+}

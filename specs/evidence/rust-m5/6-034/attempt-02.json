@@ -1,0 +1,29 @@
+{
+  "story": "6-034",
+  "task": "M5.16.r01",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "scope": "MA02–MA05. Исправить протокол начального запроса и порядок загрузки metadata по Н. Уточнить входы MA05, проверить вход и регрессии.",
+  "result": "Сверка публичного теста с Н обнаружила неверное имя поля инструкции в MA03. Второй профиль требует сверки связанных ID. Реализация discovery исправлена, Rust и пять регрессий прошли.",
+  "stage": "coordinator diff check",
+  "source_sha256": "c55f658bf20de4834ef08d5c6ca7e73d617b6d46526c1ebbe001bb72638f7f5a",
+  "reference_sha256": "a30e47658b4b141488226f861d84069af4828e787e6e729d224d093b7bf4a2fa",
+  "reference_public_field_names": [
+    "has_id",
+    "instructions",
+    "mode",
+    "paste",
+    "status",
+    "time"
+  ],
+  "test": "MA03 считывает instruction, ожидаемая строка находится в instructions. Идентификатор интеграции не сверяется между двумя списками, а credential — между списком и карточкой.",
+  "checks_passed": [
+    "cargo fmt/check/clippy/release",
+    "cargo test 57/0/10",
+    "bridge typecheck",
+    "login 2",
+    "token 1",
+    "mcp-policy 1",
+    "provider-policy 1"
+  ]
+}
