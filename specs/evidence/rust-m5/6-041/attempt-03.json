@@ -1,0 +1,367 @@
+{
+  "story": "6-041",
+  "task": "M5.19.r04",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Определить причину global в M3, сравнить окружение с принятым актом и проверить корректный запуск. Отдельно выполнить MF01–05 v1.1, регрессии и ревью.",
+  "result": "MF01–MF05. При переносе в отсутствующий путь и в файл получены точные отказы. Прежняя сессия выполнила отложенный ввод один раз. Файлы сохранены, профиль удалён после штатного закрытия. Общий прогон M5.19 и регрессии прошли, ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "b7a98bb882df45d5d5caff14e5320c09579948cd",
+  "product_branch": "epic-six",
+  "binary_sha256": "8fb889099ece0f5fb5f0a42db93f882cdec710c1e158df0e4869f575b7f9916b",
+  "cli_tree": "6cfba5a280fe9cbde1ff498a8c6663c0e78c7db5",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "bcd9586d29a80e63a19222cda2070bded3227de0f9f34dad8ad880c61151d372",
+      "clippy": "e044c41d5f0299ad1adf4d070ea5c2b395102324081a1924b062136c866c00a0",
+      "build": "908db32013fd1d9aeaa1acec76378f5a408430e73d17df871b0ec45fbad686fb",
+      "cargo-tests": "8a06d49930fa990e03eec37cee7fb19bbaa1286ebc0e5478a7721389516a69d8"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "20fc3f0523b715733c6cb3d4c30bd22ada5c35adcbf5577c76ea3d21021ad9ca"
+  },
+  "public": [
+    {
+      "suite": "move-failure",
+      "passed": [
+        "test_move_failures_preserve_queued_input"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4e0f174cc0f538cdc6aacf25f850d1acc72e9369b0c3c40f6470f9cee9d2bf3d"
+    },
+    {
+      "suite": "move-admission",
+      "passed": [
+        "test_non_git_identity_trim_and_rejected_destinations"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "dfe86f7b7bf47f932bf916dada978eed323a9bb45870918f33d356874b4b4cbd"
+    },
+    {
+      "suite": "move-refusal",
+      "passed": [
+        "test_v2_move_cancellation_errors_and_invalid_destinations"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "96e52279aa084c7b9d7279da4e01afabcadb9d0357b9f0c5208cd025ad6ce4d6"
+    },
+    {
+      "suite": "move",
+      "passed": [
+        "test_move_log_records_and_location_survive_reopen",
+        "test_location_scoped_model_tools_permissions_survive_reopen_and_return",
+        "test_move_after_held_tool_span_routes_same_root_continuation_to_destination"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "946af8b3fe01bf3fdd867813e3c6c764c07eec9f9ba8fb2d1cdefbd94b41197e"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "21f9c08114cc938985b3483dc828a26371e467b065c0ab7aac9a6c764a7e9a4c"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cd014f94ee53ad7de2b9a747e3d9027227396271f19b3f2b0adf7f47d7afe168"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e1dfb75ef965d68135a3597e7b769d6634b95d4091bac77800d551bc9c548490"
+    },
+    {
+      "suite": "implicit",
+      "passed": [
+        "test_workspace_omitted_uses_implicit_local_location"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "bc4b6ca06116b3982922a98f7d7e3e3c35d7788f44cac11aff4439c28b4ee980"
+    },
+    {
+      "suite": "legacy-location",
+      "passed": [
+        "test_admit_only_rejects_changed_directory_then_resumes_at_original_location"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "25bb05fe279615295bb6828b4e6f1f3fa8c1ff13853883cb18b08d9d0cb85d68"
+    },
+    {
+      "suite": "selected-location",
+      "passed": [
+        "test_configured_locations_route_model_and_survive_reopen",
+        "test_location_permissions_are_applied_to_their_own_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4d3fee00dac30f6511dce89673c1032affae7220f8a3a6151179043056faaa65"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, WebSocket, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-041. В одной сессии проверены завершённая переписка, один отложенный пользовательский ввод, два отказа и последующее исполнение с delivery=steer в исходном каталоге. Версия 2.3.2, локальная синтетическая модель, без внешнего трафика.",
+    "original_profiles": 1,
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-041/reference.json.gz": "f47b6b983387782b6e9914688d3942e96ed6829a2be1f995dd0704ed18d2cb77",
+      "specs/evidence/rust-m5/6-041/observe-move.py": "c916d57a5c93998c35fead8fb0c7a80fcc063a260e56dc3f140d637af22859f2",
+      "specs/evidence/rust-m5/6-041/reference-scope.md": "d12bbe6382364e77b01afeb987551003051f263fad9b2139e73a876ea952f1a8",
+      "specs/evidence/rust-m5/6-019/attempt-02.json": "3053327ed15499a8c45d54538db0161ad941f791283abd7c85cbb3338359691d",
+      "specs/evidence/rust-m5/6-020/attempt-01.json": "edc60199f90251f6231724dde2d5a14e5319af2dc57c89f6de4b9dc58e0578bc",
+      "specs/evidence/rust-m5/6-021/attempt-01.json": "cde342efd061aa7eebe4a0e2a37382f83b936337f0fa821d66c257873fb25815"
+    },
+    "pinned_files": {
+      "packages/protocol/src/groups/session.ts": "cd1b7063c80b7c5085c275f4f1f264ac9f04b31d3d58325690d47f68833388fa",
+      "packages/server/src/handlers/session.ts": "325a94325a541c95166ee4ff35b127b05a7caa31af9010da0c26eca1536725c8",
+      "packages/core/src/session/move.ts": "a22d41bcd49d4dbd3c7325c95b1b183dd255f6ace11157743ef3ddfbb19abbcf",
+      "packages/core/src/session/session.ts": "7cbf3f3f6b31aa0999843d353aaa67a9dfb9af56dd7cd6b0c4ce57a43d971b3f",
+      "packages/core/src/session/inbox.ts": "98adf0f19cb049450b2ce6af15cee0f3e13b268d379a77a0431addbe0d30e98e",
+      "packages/core/test/session-move.test.ts": "210b24c133f917f6e4f44aea995f36be9cea88300686c0e3444c1074f445bd65"
+    },
+    "accepted_m3": [
+      {
+        "task": "M3.17.r01",
+        "path": "specs/evidence/rust-m3-session-move/act.json",
+        "sha256": "1510e928d62e2073f73991e3c49b0ffc0829837d1d6398abab5e3d414412537f",
+        "reference": {
+          "path": "specs/evidence/rust-m3-session-move/reference.json",
+          "sha256": "82892fb5e3e61d0c6e9fe60881a1fce06bf624586760b16c9ab734c24d777634"
+        }
+      },
+      {
+        "task": "M3.04.control-admission",
+        "path": "specs/evidence/rust-m3-control-admission/act.json",
+        "sha256": "5b63d004f727f55cf489f8cc5004f20b6094e2df0ee8856c908b8f5033fcbdfa",
+        "reference": {
+          "path": "specs/evidence/rust-m3-control-admission/reference.json",
+          "sha256": "dc1e025c1f76b12e6e689b7636686a22dff6b69e8f46e98a511a8add6e8e26a2"
+        }
+      },
+      {
+        "task": "M3.05.r04",
+        "path": "specs/evidence/rust-m3-session-location/act.json",
+        "sha256": "ae02fcbc3e6f417bf0b205635f958365bc66523a4db63b3bdc31ff656ff7d851",
+        "reference": {
+          "path": "specs/evidence/rust-m3-session-location/reference.json",
+          "sha256": "f583345716467c9ac6456447237b176ef04797f5a7925320d36f20e2f4dae2c0"
+        }
+      },
+      {
+        "task": "M3.11.location-host",
+        "path": "specs/evidence/rust-m3-location-host/act.json",
+        "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a",
+        "reference": {
+          "path": "specs/evidence/rust-m3-location-host/reference.json",
+          "sha256": "d14febffe4d77b0b0a4ab49b66e8b86f67f8fea9485295622c1548f23f7d427c"
+        }
+      },
+      {
+        "task": "M3.11.r01",
+        "path": "specs/evidence/rust-m3-location-scoped-runner/act.json",
+        "sha256": "89aa85d8bff872b475af472d110a08c004826eabe47baebea4ed67c559b61fd5",
+        "reference": {
+          "path": "specs/evidence/rust-m3-location-host/act.json",
+          "sha256": "998bf1fd63fa50bcd3f30c4da135907a23063cd618bed0b1c894f9624176125a"
+        }
+      }
+    ],
+    "model_context": "Н содержит пользовательские тексты и видимую историю. Для второго запроса Rust дополнительно проверен порядок user, assistant, user и точный текст по контракту продолжения."
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "fac08b9dc3fa163bf9d1908bc091d1aa8c5f353e2b1b6fbedc038a45ebbaaee0",
+  "briefs": {
+    "rust-m5-move-failure-implementation-v1.1.md": "f8d5b8f487e5869a983373c60fcff901b4ce4e2daab2daddc26868d7fb7ed2c9",
+    "rust-m5-move-failure-tester-v1.1.md": "a31f5e5565a875075e988eb5755f3dedc3248b206f25a385c3bf70b316e9b9e5"
+  },
+  "changes": [
+    "rust/cli/src/tui_api.rs",
+    "rust/e2e/tests/move-failure/test_move_failure.py"
+  ],
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/m3-move-control/test_move_control.py",
+      "m3_revision": "d81549ade7f437523de3d473c87eb4bf242ffcca",
+      "git_blob": "dd4032777a062053c88cf72e23e4c0349b8bc4b6",
+      "sha256": "c81008e9ba1ddda949d41975a7d4dcbe48e0603130aa051387eaef09b4c2b46d"
+    },
+    {
+      "path": "rust/e2e/tests/m3-location-host/test_location_host.py",
+      "m3_revision": "d81549ade7f437523de3d473c87eb4bf242ffcca",
+      "git_blob": "ac98fb27766a4f023b0bbe624d4a478c095cba81",
+      "sha256": "a20140ff91f2da0fc5cbce11932a4b4051513d9f4d95713897bdb465eaed683b"
+    },
+    {
+      "path": "rust/e2e/tests/m3-control-admission/test_control_admission.py",
+      "m3_revision": "d81549ade7f437523de3d473c87eb4bf242ffcca",
+      "git_blob": "0ff0c8aa98cdbf64481ccab4bc35241de9897f2f",
+      "sha256": "48df119e2190605b67928562bd5b9deca5422d4a02d70b534e627cae6e53761d"
+    }
+  ],
+  "requirements": "MF01–MF05",
+  "public_passed": 21,
+  "qualification": {
+    "errors": [
+      "Directory does not exist: ABS_MISSING",
+      "Not a directory: ABS_FILE"
+    ],
+    "rejections": "Два точных ответа 400 InvalidRequestError. Не созданы путь или операция move. Состояние сессии, история, единственный queued-ввод, активные сессии, число запросов и контрольные файлы в двух каталогах после каждого отказа прежние.",
+    "recovery": "Перевод принятого ввода в steer даёт пустой 204. Второй запрос использует первую переписку и один раз передаёт отложенный текст. Итоговая история и местоположение сохранены, inbox опустел. Проверены контрольные файлы после остановки.",
+    "regressions": "Прежние проверки M3 отказов и отмены, успешного перемещения и продолжения, TUI, клиента и плагинов."
+  },
+  "limits": "Исследованы отказы до постановки move в очередь в известной локальной сессии. В проверке Rust дополнительно задано собственное название сессии. Отдельно проверены прежние сценарии M3. Запуск при потере исходного каталога, сбой между операциями, иные workspaceID и кластеризация в новый сценарий не входят. Вспомогательные драйверы M3 допускают аварийную уборку.",
+  "m5_19": [
+    {
+      "step": "r01",
+      "story": "6-019",
+      "suites": [
+        "implicit",
+        "legacy-location"
+      ],
+      "passed": 2,
+      "previous_act": "specs/evidence/rust-m5/6-019/attempt-02.json",
+      "previous_sha256": "3053327ed15499a8c45d54538db0161ad941f791283abd7c85cbb3338359691d"
+    },
+    {
+      "step": "r02",
+      "story": "6-020",
+      "suites": [
+        "selected-location"
+      ],
+      "passed": 2,
+      "previous_act": "specs/evidence/rust-m5/6-020/attempt-01.json",
+      "previous_sha256": "edc60199f90251f6231724dde2d5a14e5319af2dc57c89f6de4b9dc58e0578bc"
+    },
+    {
+      "step": "r03",
+      "story": "6-021",
+      "suites": [
+        "move"
+      ],
+      "passed": 3,
+      "previous_act": "specs/evidence/rust-m5/6-021/attempt-01.json",
+      "previous_sha256": "cde342efd061aa7eebe4a0e2a37382f83b936337f0fa821d66c257873fb25815"
+    },
+    {
+      "step": "r04",
+      "story": "6-041",
+      "suites": [
+        "move-failure",
+        "move-admission",
+        "move-refusal"
+      ],
+      "passed": 3
+    }
+  ],
+  "isolated_fixture": {
+    "roots": {
+      "implicit": {
+        "temp": "/dev/shm",
+        "markers": [],
+        "tmp_has_git": true
+      },
+      "legacy-location": {
+        "temp": "/dev/shm",
+        "markers": [],
+        "tmp_has_git": true
+      },
+      "selected-location": {
+        "temp": "/dev/shm",
+        "markers": [],
+        "tmp_has_git": true
+      },
+      "move": {
+        "temp": "/dev/shm",
+        "markers": [],
+        "tmp_has_git": true
+      },
+      "move-failure": {
+        "temp": "/dev/shm",
+        "markers": [],
+        "tmp_has_git": true
+      },
+      "move-admission": {
+        "temp": "/dev/shm",
+        "markers": [],
+        "tmp_has_git": true
+      },
+      "move-refusal": {
+        "temp": "/dev/shm",
+        "markers": [],
+        "tmp_has_git": true
+      }
+    },
+    "reason": "В исходной среде обнаружен родительский /tmp/.git. Для каждого набора M5.19 смонтирован собственный tmpfs. Проверено отсутствие .git и .hg во всех предках временной папки. Прежние тесты не изменены."
+  },
+  "checks_reused": "На одной сборке проверки fmt, check, clippy, build, typecheck и bun run check из попытки 1, cargo test из попытки 2. Затем изменились только новый тест и проверочное окружение.",
+  "review_triage": "MF02 исправлен по наблюдению 2.3.2 для payload.text, MF04 дополнен проверкой порядка переписки. Во втором цикле Git-маркер над временной папкой нарушил предусловие прежней проверки M3. Исходная проверка прошла на том же бинарнике в отдельном tmpfs без маркеров. Независимое ревью MF01–MF05 не выявило дефектов или утечек реализации. Итог CLEAR."
+}
