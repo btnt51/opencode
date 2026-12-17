@@ -1,0 +1,261 @@
+{
+  "story": "6-037",
+  "task": "M5.17.r05",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Усилить проверки EP03 и EP05 в обоих профилях, повторить изменённый набор, сверить оставшиеся регрессии на том же бинарнике и провести повторное ревью затронутых утверждений.",
+  "result": "EP01–EP05. Политика применяется к итоговому каталогу. Проект не отменяет запрет. В одной сессии совпали шесть отказов без изменений состояния и два успешных вызова. Второй профиль подтверждает выбор по другим именам. После исправления двух замечаний к тестам ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "32433911ddc2f974a552c7159d0acb50cd93d7ee",
+  "product_branch": "epic-six",
+  "binary_sha256": "efb04f31f3cda0d69e7aeb4e5834071662cd66bd05407fd314ef0a225715b2a9",
+  "cli_tree": "873e5a93d7679e3825e588397d5ad84a9170e00c",
+  "bridge_tree": "c6c8d464e72f997c89a50572c10f3280bbeaac12",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "ed5a8d4c1faaf7640e631f0e42709931cf662d811be0607f4119f2e5886cd394",
+      "clippy": "bcdfd7a0a4d52a1c48d48894f766d529e4ac2f3b917bcada2ccf94cd1a7c7a1c",
+      "build": "39fcd77b2f22557536bbdf5af432110ecd76cd5d7dcdf8066f274588cfdc8f3e",
+      "cargo-tests": "0817c45b24d4597a970c842468df8804d8b1b5b7b6e43573491065f9bdef7ffe"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "fdf91f9ebb9b1fa5f241b9d880b3f28bc1551574bb2282e3c7afbd1825c446a0"
+  },
+  "public": [
+    {
+      "suite": "priority",
+      "passed": [
+        "test_independent_names",
+        "test_priority_fixture_and_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4c9e8aab34159c204d5e3dbdb19b9b3f38297eb33dbfca2d907d862596276702"
+    },
+    {
+      "suite": "params",
+      "passed": [
+        "test_public_payload_matrix_and_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "50fadfb38d1933d8ecf3efc2344ce1da955e8964570cb8e3965dbfc63d73444f"
+    },
+    {
+      "suite": "render",
+      "passed": [
+        "test_command_rendering_and_exact_history"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "952f7df7727e1e79b3966352e39dcda48f011eb576929cf9a062b46672f0bfbe"
+    },
+    {
+      "suite": "discovery",
+      "passed": [
+        "test_builtin_browser_can_be_disabled",
+        "test_builtin_browser_matches_public_fixture",
+        "test_config_directory_fallbacks",
+        "test_disable_options_keep_other_source_classes",
+        "test_document_skill_order_replacement_and_command_key_order",
+        "test_document_skill_paths_remote_cache_and_repeat_source",
+        "test_markdown_commands_and_yaml_descriptions",
+        "test_native_json_commands_are_replaced_without_moving_ids",
+        "test_skill_file_metadata_depth_and_exclusions",
+        "test_skill_source_order_and_duplicate_id_precedence",
+        "test_user_browser_replaces_builtin"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1a0f72a015a5a63479d2abc53b156e897af19bddc295116d9614028e09ef8630"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4f92380f2bbdd62408be54f2573f3ca0421b655a45e5813372a36f1c7a3ea5e2"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d5a037a000d2fc18f0885035e6d50506eca230a138260f22d0fd209e40f74aea"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "089ac24bd8fc580dd951d1d77822043faf18cb74e6ade5dc0349345c73cf214d"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "18994f926d28d259e61b34db5d151ed3137fd8d4dbb3652c856904810c41c050"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные JSONL, WebSocket, локальные HTTP, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-037. Один профиль 2.3.2, восемь вызовов в одной сессии, шесть снимков до и после отказов, один запрос к локальной модели и отложенное добавление навыка. Сопоставлены до исправления принятой зависимости r01. Повторный запуск не требовался.",
+    "original_profiles": 1,
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-037/observe-priority.py": "7db77939ac8328f7d2957d04849aa692fc77f527e2c38300e6d8eb08edb98f1f",
+      "specs/evidence/rust-m5/6-037/reference-scope.md": "bf02ffdb1f98ae31a9c382f2d0b4674ed4eb2f51d0baa9f426a86017130d797a",
+      "specs/evidence/rust-m5/6-037/reference.json.gz": "a1ed61101650dab532b1c49119240ad1037c4e93644890dd0421dbf40501db18",
+      "specs/evidence/rust-m5/6-037/public.json": "0602994d910ee661de8acb6dfbf91a237310aa1ffec9f90f137e5e6c38b56308",
+      "specs/evidence/rust-m5/6-037/attempt-01.json": "5d5b5b0170b96cc37d1690a64a587158cc74f6055a6907ec4eb9c6f01025ca6a",
+      "specs/evidence/rust-m5/6-017/attempt-09.json": "ad85197b11b2f6f3e28d2948ed1ec825027d99b6eb924f8feb5784100b27308d",
+      "specs/evidence/rust-m5/6-035/attempt-04.json": "643f4b3d2945de4eb25d5f1b994c316fb78f0174dee0623101e498003bce3168",
+      "specs/evidence/rust-m5/6-036/attempt-03.json": "670fda9a48b91df2c049ecd6816292422dd3c3b436ca74479cd13893c841ec04"
+    },
+    "pinned_files": {
+      "packages/core/src/command.ts": "2bcc84fb0d28480e9023223a67b3c197fc2abd2ef4acd63f410c0bd278c770fe",
+      "packages/core/src/config/plugin/command.ts": "733fe531af844e9c5e2072b85f08d4cf762dd8e160e04a7866d16b449407eeee",
+      "packages/core/src/config/plugin/policy.ts": "8f1c5fa4bc7b2b4458a5bacf45cda44e6253f78989131aa4dfb51d1f0313e693",
+      "packages/core/src/managed-policy.ts": "ca523aad4cbd12d7dc2d46ddf2f47a3fb0c2023e0790e41e895df0fbf3241715",
+      "packages/core/src/util/wildcard.ts": "8c38258732c7e569febf52a36468181e2c851f2dceea7112b618c0cf43ed3170",
+      "packages/core/src/session/prompt.ts": "c573616ea8f92e2566214198f70ec395cac9ed54ea2f73e1b15162c0e104b31b",
+      "packages/core/src/session/skill.ts": "ca11764c912afaad6817c5b84aac251b83b4688111a33d7e9e5e8c1c3624b461",
+      "packages/schema/src/config/policy.ts": "72586095738f791dc7cef2c3e134c19be9b85130d66fdaa0dbebb74e9530df52",
+      "packages/core/src/plugin/host.ts": "09e1543a66456b64d48f3be06f7860abc174c9931968fd1830c9750532458705",
+      "packages/protocol/src/errors.ts": "31f1049504d6983e342c4260d3ab5c8b9f9dd5b1bb5b00e08ce62bb2feba19ad",
+      "packages/server/src/handlers/session.ts": "325a94325a541c95166ee4ff35b127b05a7caa31af9010da0c26eca1536725c8"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "a54aeb12e823410622a93332f6804865c79ec23731769fc1e68e2d959837bdc2"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "934e91ba14196fa4ae48910e38ee88b77fb65b4b778b931316235d26f6f3c94d",
+  "briefs": {
+    "rust-m5-skill-priority-tester-v1.0.md": "727580df38ab4f76f924ae5a6f4ed93545ea2086cdb2d9fb4b9be4fb117202b9",
+    "rust-m5-skill-priority-implementation-v1.0.md": "fc311a1376f981a70eb0f2ac046ca1d83f21e00c13a09c20a9f6a00758883021"
+  },
+  "changes": [
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_discovery.rs",
+    "rust/cli/src/tui_invocation.rs",
+    "rust/e2e/tests/skill-priority/test_skill_priority.py"
+  ],
+  "requirements": "EP01–EP05",
+  "public_passed": 27,
+  "qualification": {
+    "catalog": [
+      {
+        "name": "collision",
+        "description": "Late command"
+      },
+      {
+        "name": "failure-fixture",
+        "description": "Agent failure"
+      },
+      {
+        "name": "after-command",
+        "description": "After command"
+      }
+    ],
+    "visible_skills": [
+      "opencode",
+      "report",
+      "browser",
+      "blocked-other",
+      "collision-skill",
+      "zz-end"
+    ],
+    "operations": [
+      [
+        "unknown-command",
+        404
+      ],
+      [
+        "unknown-skill",
+        404
+      ],
+      [
+        "policy-denied",
+        404
+      ],
+      [
+        "legacy-denied",
+        404
+      ],
+      [
+        "unknown-agent",
+        500
+      ],
+      [
+        "denied-attachment",
+        500
+      ],
+      [
+        "command-winner",
+        204
+      ],
+      [
+        "skill-winner",
+        204
+      ]
+    ],
+    "priority": "Поздние команды Markdown и навыки из внешнего каталога заменили ранние определения на той же позиции. Второй профиль с собственными именами проверяет выбор и ошибки отсутствия.",
+    "policy": "Документ вне проекта запрещает отдельно выбранный навык после правила allow для группы. Проект не может переопределить отказ. Старая форма integration.use с префиксом skill: также скрывает навык.",
+    "negative": "Каждый из шести отказов проверен через GET сессии, сообщений, входящих, активных сессий и счётчик локальной модели. Запрещённое вложение и прямой запрос того же навыка дают различные ошибки. При ошибке выполнения команды с запрещённым навыком строка message пустая.",
+    "positive": "В той же сессии ровно один запрос LATE_COMMAND и ответ PRIORITY_DONE. При resume:false добавлена одна запись Late skill с конечным LF без нового обращения к модели."
+  },
+  "limits": "Коллизии идентификаторов, отказы и положительный контроль со статическими шаблонами в Linux ARM64. Выполнение shell, положительные вложения, выбор другого агента и модели, дочерние сессии не проверялись. Полная операция r04 остаётся отдельной задачей.",
+  "review_triage": "На второй попытке оба профиля прошли, но ревью EP03 и EP05 выявило две возможности ложного успеха. Тест сравнивал отображаемое имя агента вместо ID и мог пропустить штатное закрытие при раннем завершении сервера. Исправлены только тесты. В обоих профилях на успешном пути теперь обязательны живой процесс перед закрытием, подтверждение, выход 0 и исчезновение каталогов моста в общем сроке 10 с. Повторный запуск и ревью изменений прошли."
+}
