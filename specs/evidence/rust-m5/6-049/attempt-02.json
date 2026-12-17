@@ -1,0 +1,517 @@
+{
+  "story": "6-049",
+  "task": "M5.16.r03",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Исправить подключение публичного драйвера SSE, проверку анонимного запроса и сохранности входов, проверить A → отдельная база → B → C и режимы открытых файлов. Повторить только изменённую проверку.",
+  "result": "ML01–ML05. Одна база сохранила обновлённую учётную запись после перезапуска, другая не получила доступ. Удаление активной записи и повторное удаление дали 204. После следующего запуска отправлен только анонимный initialize.",
+  "platform": "linux-arm64",
+  "product_revision": "c17688046c9ed77cd78c53d5bd8a9d1be2019adf",
+  "product_branch": "epic-six",
+  "binary_sha256": "d31897987b3a35be297b0e6b55eab6c04af16df173a9d33b96ba298a2d8dad55",
+  "cli_tree": "23600b0ff441b91a91ba7f003c1b5442e22d8d4f",
+  "bridge_tree": "8fb90c7fc52978f99d1704964fdc0452cd8370e1",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "783b18acd30e772c36fdbdc94fc8d547836cc9d6638edf2497c006e73ea3a3c4",
+      "clippy": "f8916836840c815aeecacdd518f388aeeb63aef6694fd3e28c38491602eb6b96",
+      "build": "792570d3ef52392a1fee0fd7b287498ab378492ff6f577690bf2b32ec0d4c840",
+      "cargo-tests": "fd4b6bfe43ca2d62c44b8291f9c76eeb9229cb8810ccd111de4b9549cffdead6"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "4f9d7d3882e1693b1c5e4ca801078676dbd9b21e4e180d542dcce1f744516e9a"
+  },
+  "public": [
+    {
+      "suite": "mcp-logout",
+      "passed": [
+        "test_oauth_persistence_logout_and_database_isolation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3b9284495cb4fa8b3011fe914f1cba44bb9d63c68cb818e02acea81dd4d57068"
+    },
+    {
+      "suite": "mcp-refresh",
+      "passed": [
+        "test_refresh_rotation_then_invalid_grant",
+        "test_refresh_temporary_failure_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7f7a8cbc6b4f576b140b4e5e2c51ce4a0cbda2bbe1480922e9d39d2578ae7a6d"
+    },
+    {
+      "suite": "mcp-auth",
+      "passed": [
+        "test_oauth_discovery_callback_and_protected_mcp"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c8324758bf90c831c4e87fc3f7ab6dc4fe5d3f87a49f4e938945401dfb73db91"
+    },
+    {
+      "suite": "mcp-policy",
+      "passed": [
+        "test_mcp_policy_allow_deny_and_invalid_config"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cf5ac93afd10056b048e1bf1aa2325be9a840cc9e1e2d83203247290cdc72729"
+    },
+    {
+      "suite": "mcp-call",
+      "passed": [
+        "test_positive_guidance_schema_call_result_and_history",
+        "test_tool_iserror_protocol_error_and_timeout_are_correlated_failures"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e4ddf2bc03a3455ee2e0e44e449f1a3bc9809b9e88688307cc29f79b0b311a6f"
+    },
+    {
+      "suite": "mcp-cancel",
+      "passed": [
+        "test_cancel_pending_mcp_call_and_continue_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5e245edea0d1d66811db5fcb1b4968fbfe100b5ea92c7e6ba3875b3458ae38b7"
+    },
+    {
+      "suite": "mcp-held",
+      "passed": [
+        "test_close_cancels_pending_remote_mcp_http_call"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cbf400083e25c6bf8a306a4edfe16f42ab227db39043c005d706f45dbb2c7adb"
+    },
+    {
+      "suite": "logout",
+      "passed": [
+        "test_logout_persists_and_revokes_between_restarts"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e54a28f080b9e45cd8c57b680b238d4e43e0cb38652deb8cafe049ae119a22eb"
+    },
+    {
+      "suite": "denial",
+      "passed": [
+        "test_denied_database_open_keeps_public_storage_available"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "61547139b705b3ad5e0e4e6f27939f536a9e7ca8f8c1e4563673da61b6abe2f4"
+    },
+    {
+      "suite": "ownership",
+      "passed": [
+        "test_prompt_byte_limit_and_database_isolation",
+        "test_directory_identity_is_persisted",
+        "test_exclusive_database_ownership_rejects_second_process"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "588e605c5e59d23bf87258a13803c96f5641b292a4eab2a994b66ed1c5b9a57b"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "32863856b6e0a1d2833cb85a6266946ad1f509a9e41d2e5352dc97e662578ac0"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2e30aa66ae0b00eb73febcddc937b847a5a020db50451c4ed068acf7a6510964"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f502e2e0fb4588b6deca306d6cf3034481c26111eacd663c727b71c1375d110b"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "df30808b73ea51e512b0ff614fcf1f1f1ba2338cb17cb7ea35d26919dda76c86"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Три процесса Original 2.3.2 с одной базой и одним контролируемым статическим клиентом. Восстановление с B после первого закрытия. Два DELETE одной записи. Первый закрыл сеанс без Authorization и вызвал единственную анонимную попытку. Повторный не вызвал запросов. При третьем старте восстановлена пустая интеграция.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-049/reference.json.gz": "bafa75deae3c982d42010dafed6ba4cc94e142d54303f2c64db654b6a35ac6ba",
+      "specs/evidence/rust-m5/6-049/public.json": "5ada21f667a064cc4a002c7f542e7a26cda19e99003cf128c4de26f75efdb0ba",
+      "specs/evidence/rust-m5/6-049/reference-scope.md": "7878f4bc9cefb58789c4c5d9ee9093319861505bd8ee56074d46cd60164ceeb5",
+      "specs/evidence/rust-m5/6-049/observe-mcp-logout.py": "7ec125f043d8b2fa671bd80f450d2513ca38cb4ad0e2e13a330a179b3dc08564",
+      "specs/evidence/rust-m5/6-049/project.py": "4c8b6b51f541e9e9cd54c1af8edcdcbc01d057800c13ae282216582649f39300",
+      "specs/evidence/rust-m5/6-034/attempt-03.json": "d8d8512abf57688795b0c8fdeff484dcee841ff74a59cea6d085ca7b25a56a15",
+      "specs/evidence/rust-m5/6-046/attempt-04.json": "ecbd601deac870f06b95a6c1f666a4d0515d84d04c11b4ffa9059d1b0c32165b",
+      "specs/evidence/rust-m5/6-048/attempt-07.json": "e161d0b084e99c35f089a2493e99b202b8b1631c6d127a2568991f126bdc7b31",
+      "specs/evidence/rust-m5/6-048/public.json": "5b4518baf648b0ca5af7ad35aa7c3bb97e605fab96cef16dc19650072c767a15",
+      "specs/evidence/rust-m5/6-048/observe-mcp-refresh.py": "7013f009d21c9487c4897fe707c5960edafcd35630866b37bc62e501103461b2",
+      "specs/rust-m0r1-mcp-logout-qualification.json": "29f206e0d823d59fc8c28f041c77336e2f818c0aa01e2a0d9b294c0de1715dd5",
+      "specs/evidence/rust-m0r1-mcp-auth/public-observations.tar.gz": "f108d775b92f3d1783d8b02e5329e0affb3e7d5aca54b04243d85a708b21a5e0"
+    },
+    "pinned_files": {
+      "packages/core/src/mcp/client.ts": "33a870792535d93aa13fbe75e8014f523349360e7701d682bcde984a7195a64b",
+      "packages/core/src/mcp/index.ts": "453d089cf3c89e1f3f1f18765f84295d117a756cb5d46836d57d58ec06508d26",
+      "packages/core/src/mcp/oauth.ts": "52acbd5a4bebdcd4bac31116fbcb21c2af86c483e3b673b6b60b7e681eff96d5",
+      "packages/core/src/credential.ts": "9e9236cef8c4e63b6fe34f6692cfc974435122accb1831ea4d4323c31726d887",
+      "packages/server/src/handlers/credential.ts": "74ef5e23f785311a9db8c8da3eca283e4637e58c8e2ebdc59f273ae45c5432b4",
+      "packages/protocol/src/groups/credential.ts": "159b45805856ef68475c309ea742c6cb549ac896eee30d57c3a9471553913256",
+      "packages/cli/src/commands/handlers/mcp/logout.ts": "e5eaeaefce9dfee77b34b0a8b33c80a7717b0ba32e48cab181d8292d15841cb0",
+      "packages/cli/src/commands/handlers/mcp/resolve.ts": "4b05d2c7d77685bbbe1a94f6c359af66637f5e1ff2674bff162df5dd16419b58"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "c01feac68858508e7f3af97902af3921088fbe63484b26b32e40a29be4b2fe00"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "c3a6830b6359126c4e25d760495c91ac74f481dd813edb44f9ff585dd65f2888",
+  "briefs": {
+    "rust-m5-mcp-logout-implementation-v1.0.md": "2aaf224697e0606e216f7fa36865e34607c6497558f93abd0bcfd4495b1b2e73",
+    "rust-m5-mcp-logout-tester-v1.0.md": "f5e398e867b1ba1571b2f9ee42b65866946396deba19593e4ed9d4ae4f4da5ec"
+  },
+  "changes": [
+    "rust/cli/src/agent/credential_storage.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/agent/mcp_auth.rs",
+    "rust/cli/src/mcp.rs",
+    "rust/e2e/tests/mcp-logout/test_mcp_logout.py"
+  ],
+  "public_passed": 27,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/mcp-auth",
+      "git_object": "ed3a50d47c7c244d002b61e1f5834d6b2516ad9a"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-refresh",
+      "git_object": "cfb739a406586846c676e5827a65ce8c565e3b11"
+    },
+    {
+      "path": "rust/e2e/tests/native-mcp-policy",
+      "git_object": "9bda6a22c410c64ea59fa0f8b75bb5dffd8b726b"
+    },
+    {
+      "path": "rust/e2e/tests/native-mcp-cancel",
+      "git_object": "bd270f9f95988cfdbd2426264b8a14062d5ce291"
+    },
+    {
+      "path": "rust/e2e/tests/mcp-http-cancel",
+      "git_object": "7010a065b5b2a8cd41496c862569e2537b29d191"
+    },
+    {
+      "path": "rust/e2e/tests/m3-mcp-guidance",
+      "git_object": "c4b7c47a46c113a03e5fbcfa3f1c8c4651f2c61c"
+    },
+    {
+      "path": "rust/e2e/tests/login-hook",
+      "git_object": "21529b53b5628b495855c92f9f5673c7bf5f3a03"
+    },
+    {
+      "path": "rust/e2e/tests/provider-logout",
+      "git_object": "ba1e046a247939032f3ae0deec9ed7b0f8ef57b1"
+    },
+    {
+      "path": "rust/e2e/tests/provider-refresh",
+      "git_object": "d7ecce3955867b545b0c772e64b60a03fa020e71"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-storage-denial",
+      "git_object": "d5130448dc7af9b4ff873800ae9fa76d6c0ed183"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    }
+  ],
+  "qualification": {
+    "profiles": [
+      "A",
+      "new-db",
+      "B",
+      "C"
+    ],
+    "rotation": "A/R1 to B/R2",
+    "restored": [
+      {
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "rpc": "initialize",
+        "phase": "restored",
+        "bearer": "B",
+        "session": false
+      },
+      {
+        "method": "POST",
+        "path": "/mcp",
+        "status": 202,
+        "rpc": "notifications/initialized",
+        "phase": "restored",
+        "bearer": "B",
+        "session": true
+      },
+      {
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "rpc": "tools/list",
+        "phase": "restored",
+        "bearer": "B",
+        "session": true
+      }
+    ],
+    "logout": [
+      {
+        "phase": "remove",
+        "http": 204,
+        "connections": "empty",
+        "status": {
+          "status": "needs_auth",
+          "error": "Unauthorized"
+        },
+        "requests": [
+          {
+            "method": "DELETE",
+            "path": "/mcp",
+            "status": 200,
+            "bearer": "absent",
+            "phase": "remove",
+            "session": true
+          },
+          {
+            "method": "POST",
+            "path": "/mcp",
+            "status": 401,
+            "rpc": "initialize",
+            "phase": "remove",
+            "bearer": "absent",
+            "session": false
+          }
+        ]
+      },
+      {
+        "phase": "repeat",
+        "http": 204,
+        "connections": "empty",
+        "status": {
+          "status": "needs_auth",
+          "error": "Unauthorized"
+        },
+        "requests": []
+      }
+    ],
+    "after_restart": [
+      {
+        "method": "POST",
+        "path": "/mcp",
+        "status": 401,
+        "rpc": "initialize",
+        "phase": "final",
+        "bearer": "absent",
+        "session": false
+      }
+    ],
+    "reference_first_delete_sample": "pending",
+    "control": "После закрытия A при прежних внешних условиях новая БД не имеет подключения. B затем использует исходную базу и восстановленный доступ без нового входа."
+  },
+  "limits": "MCP legacy HTTP, статический клиент в сети loopback на Linux ARM64. Одна учётная запись, тот же сервер и доверенная конфигурация. Выход через публичное удаление credential. Отзыв на внешнем сервере, одновременная смена пользователя, несколько учётных записей, остановка без штатного завершения и автоматическое восстановление потерянного соединения не проверялись. Учётные данные сохранены в SQLite без дополнительного шифрования. В Linux применяется используемое и для 6-046 ограничение прав через /proc/self/fd. На других платформах остаётся хранение в памяти. WAL и SHM не наблюдались.",
+  "requirements": "ML01–ML05",
+  "fixture_dependencies": {
+    "versions": {
+      "@modelcontextprotocol/server": "2.4.0",
+      "hono": "4.13.13",
+      "@hono/node-server": "2.1.5",
+      "zod": "4.6.7",
+      "@modelcontextprotocol/node": "2.1.2"
+    },
+    "node_sha256": "0f8949d1028f6d61506b2d5bc57e7e6fe893d7b1997509b7847294fc9c616584",
+    "node_package_integrity": "sha512-IIcIqBpr6NCQQs5DgJTgvbSOAw+3iaR/uquqg+e0nXCdudfjPg/80x0TseUnQx14AUAtE4fsJCEpJKPyb6WPVA==",
+    "manifests": {
+      "@modelcontextprotocol/server": "c82767fbf0247c56e39a2b757245d56109a538a12ea0b6162fd65a1d3c0a3c52",
+      "hono": "169a02072e32d85aacb089ad14b62b027d975479d811f741771fbd0f559fb5c9",
+      "@hono/node-server": "28b7c255c6c7ae6b994ceae9326211b6c6877c4746adb85b780b759ce1ceba41",
+      "zod": "c2d190d9ee4e0bdb60332aaa2130a6a98d65ddb903fe1d29248b15de57832c45",
+      "@modelcontextprotocol/node": "c87b0e296d424f3b4523d964da4778c9c49f6c5423778b20c4016c45dc0ee7c1"
+    },
+    "scope": "Неизменённый HTTP MCP-драйвер M3. После перезагрузки узел @modelcontextprotocol/node 2.1.2 восстановлен из npm с проверкой integrity и без install scripts. Остальные пакеты из рабочего дерева. Прежние версии прямых зависимостей подтверждены, идентичность полного временного npm lock не заявлена."
+  },
+  "audit": {
+    "observer_sha256": "446dd5ae6b72cf79f59bdf6804158363891cd9de2fbbe9dddbb7831aab9b86a7",
+    "interval_ms": 15,
+    "sample": {
+      "umask": "022",
+      "owners": [
+        {
+          "pid": "22",
+          "database": 1,
+          "modes": {
+            "main": [
+              "0o644",
+              "0o600"
+            ],
+            "-journal": [
+              "0o644",
+              "0o600"
+            ]
+          }
+        },
+        {
+          "pid": "51",
+          "database": 2,
+          "modes": {
+            "main": [
+              "0o644"
+            ],
+            "-journal": [
+              "0o644"
+            ]
+          }
+        },
+        {
+          "pid": "76",
+          "database": 1,
+          "modes": {
+            "main": [
+              "0o600"
+            ],
+            "-journal": [
+              "0o600"
+            ]
+          }
+        },
+        {
+          "pid": "103",
+          "database": 1,
+          "modes": {
+            "main": [
+              "0o600"
+            ],
+            "-journal": [
+              "0o600"
+            ]
+          }
+        }
+      ]
+    },
+    "provider_busy": {
+      "code": 1,
+      "empty_output": true,
+      "db_busy": true
+    },
+    "provider_modes_after_refresh": {
+      "logout.sqlite": [
+        "0o600"
+      ],
+      "logout.sqlite-journal": [
+        "0o600"
+      ],
+      "isolated.sqlite": [
+        "0o644"
+      ],
+      "isolated.sqlite-journal": [
+        "0o644"
+      ]
+    },
+    "scope": "Независимые выборочные наблюдения открытых файлов Rust в частном пространстве процессов. Без чтения содержимого БД. Проверялись только реально увиденные файлы и интервалы.",
+    "inputs": {
+      "specs/evidence/rust-m5/6-049/verification.md": "3ad3db437b17b498c486a7e05f2abc083c7d8c80b610790da99ad415c95bf055",
+      "specs/evidence/rust-m5/6-049/modes.json": "5d1e804b821262133ea36f8046615fad886431e6beea3fbf6ac1e52fd884f378"
+    }
+  },
+  "review_triage": "Сверка с 2.3.2 показала два способа закрыть транспорт. При остановке процесса с действующей записью используется обновлённый Bearer. При выходе пользовательская запись уже удалена и DELETE сохраняет ID сессии MCP без авторизации. До запуска устранены пробелы сквозного теста с подпиской SSE, неизменностью внешних входов и обязательным анонимным запросом с контрольной базы. Ревью ML01–05 прошло без замечаний."
+}

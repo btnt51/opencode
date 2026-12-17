@@ -1,0 +1,200 @@
+{
+  "version": "2.3.2",
+  "A": {
+    "operations": [
+      {
+        "phase": "detach-a",
+        "command": "disconnect",
+        "http": 204,
+        "status": {
+          "status": "disabled"
+        },
+        "connections": "same",
+        "requests": [
+          {
+            "method": "DELETE",
+            "path": "/mcp",
+            "status": 200,
+            "bearer": "A",
+            "phase": "detach-a",
+            "session": true
+          }
+        ]
+      },
+      {
+        "phase": "rotate",
+        "command": "connect",
+        "http": 204,
+        "status": {
+          "status": "connected"
+        },
+        "connections": "same",
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/mcp",
+            "status": 401,
+            "rpc": "initialize",
+            "phase": "rotate",
+            "bearer": "A",
+            "session": false
+          },
+          {
+            "method": "GET",
+            "path": "/metadata",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/token",
+            "status": 200,
+            "phase": "rotate",
+            "grant": "refresh_token",
+            "keys": [
+              "client_id",
+              "grant_type",
+              "refresh_token",
+              "resource"
+            ],
+            "client": true,
+            "resource": true,
+            "token": "R1",
+            "auth": false
+          },
+          {
+            "method": "POST",
+            "path": "/mcp",
+            "status": 200,
+            "rpc": "initialize",
+            "phase": "rotate",
+            "bearer": "B",
+            "session": false
+          },
+          {
+            "method": "POST",
+            "path": "/mcp",
+            "status": 202,
+            "rpc": "notifications/initialized",
+            "phase": "rotate",
+            "bearer": "B",
+            "session": true
+          },
+          {
+            "method": "POST",
+            "path": "/mcp",
+            "status": 200,
+            "rpc": "tools/list",
+            "phase": "rotate",
+            "bearer": "B",
+            "session": true
+          }
+        ]
+      }
+    ],
+    "close": [
+      {
+        "method": "DELETE",
+        "path": "/mcp",
+        "status": 200,
+        "bearer": "B",
+        "phase": "rotate",
+        "session": true
+      }
+    ]
+  },
+  "B": {
+    "connections": "same",
+    "status": {
+      "status": "connected"
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "rpc": "initialize",
+        "phase": "restored",
+        "bearer": "B",
+        "session": false
+      },
+      {
+        "method": "POST",
+        "path": "/mcp",
+        "status": 202,
+        "rpc": "notifications/initialized",
+        "phase": "restored",
+        "bearer": "B",
+        "session": true
+      },
+      {
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "rpc": "tools/list",
+        "phase": "restored",
+        "bearer": "B",
+        "session": true
+      }
+    ],
+    "operations": [
+      {
+        "phase": "remove",
+        "http": 204,
+        "connections": "empty",
+        "status": {
+          "status": "needs_auth",
+          "error": "Unauthorized"
+        },
+        "requests": [
+          {
+            "method": "DELETE",
+            "path": "/mcp",
+            "status": 200,
+            "bearer": "absent",
+            "phase": "remove",
+            "session": true
+          },
+          {
+            "method": "POST",
+            "path": "/mcp",
+            "status": 401,
+            "rpc": "initialize",
+            "phase": "remove",
+            "bearer": "absent",
+            "session": false
+          }
+        ]
+      },
+      {
+        "phase": "repeat",
+        "http": 204,
+        "connections": "empty",
+        "status": {
+          "status": "needs_auth",
+          "error": "Unauthorized"
+        },
+        "requests": []
+      }
+    ],
+    "close": []
+  },
+  "C": {
+    "connections": "empty",
+    "status": {
+      "status": "needs_auth",
+      "error": "Unauthorized"
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/mcp",
+        "status": 401,
+        "rpc": "initialize",
+        "phase": "final",
+        "bearer": "absent",
+        "session": false
+      }
+    ],
+    "close": []
+  }
+}
