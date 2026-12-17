@@ -1,0 +1,796 @@
+{
+  "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+  "platform": "linux-arm64-gnu",
+  "network": "loopback",
+  "net": "net:[4026532566]",
+  "observer_sha256": "613c19bea9e156efe6530afbd6fc2a0c062f308cf55c4f3f4ea7e3cbde3f2d8d",
+  "profiles": [
+    {
+      "trusted_allow": [],
+      "execute": "deny",
+      "forced_kill": false,
+      "workspace": "/tmp/mcp-ws-232-6arnkcp7/project",
+      "version": "2.3.2",
+      "scenarios": [
+        {
+          "message": "WS_SUCCESS",
+          "session_id": "ses_d7e177f5dffeiIdawLsr2AFbbE",
+          "call_id": "call-ws-success",
+          "catalog": [],
+          "started_ns": 556343894363999,
+          "prompt_http": 200,
+          "call": {
+            "method": "tools/call",
+            "params": {
+              "name": "open_terminal",
+              "arguments": {
+                "message": "WS_SUCCESS"
+              },
+              "_meta": {
+                "ai.opencode/sessionID": "ses_d7e177f5dffeiIdawLsr2AFbbE",
+                "progressToken": 2
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 2
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Opened: WS_SUCCESS"
+                }
+              ]
+            }
+          },
+          "history": [
+            {
+              "id": "msg_281e880f00019sVIK5282Mv76R",
+              "time": {
+                "created": 1797475828009
+              },
+              "text": "Check WS fixture WS_SUCCESS",
+              "type": "user"
+            },
+            {
+              "id": "msg_281e8815b001D64oNGKhJOTZAg",
+              "time": {
+                "created": 1797475828088,
+                "firstToken": 1797475828151,
+                "streamed": 1797475828222,
+                "completed": 1797475828268
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-ws-success",
+                  "name": "tui_open_terminal",
+                  "executed": false,
+                  "state": {
+                    "status": "completed",
+                    "input": {
+                      "message": "WS_SUCCESS"
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Opened: WS_SUCCESS"
+                      }
+                    ],
+                    "metadata": {
+                      "truncated": false
+                    }
+                  },
+                  "time": {
+                    "created": 1797475828165,
+                    "ran": 1797475828206,
+                    "completed": 1797475828256
+                  }
+                }
+              ],
+              "finish": "tool-calls",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_281e88263001y9SMkPDVlwdYZ1",
+              "time": {
+                "created": 1797475828347,
+                "firstToken": 1797475828425,
+                "streamed": 1797475828459,
+                "completed": 1797475828469
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_WS_SUCCESS"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_281e88311001dYkQVW3ungyxxB",
+              "time": {
+                "created": 1797475828497
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ],
+          "settled_ns": 556344491035377,
+          "requests": [
+            {
+              "case": "WS_SUCCESS",
+              "at_ns": 556344067763263,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [],
+              "tool_results": [],
+              "response_delta": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "call-ws-success",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\": \"WS_SUCCESS\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            },
+            {
+              "case": "WS_SUCCESS",
+              "at_ns": 556344312184518,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-ws-success",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\":\"WS_SUCCESS\"}"
+                    }
+                  }
+                ]
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-ws-success",
+                  "content": "Opened: WS_SUCCESS"
+                }
+              ],
+              "response_delta": {
+                "role": "assistant",
+                "content": "FINISHED_WS_SUCCESS"
+              },
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "message": "WS_ISERROR",
+          "session_id": "ses_d7e177cc1ffedin6VTP9VxVtvl",
+          "call_id": "call-ws-iserror",
+          "catalog": [],
+          "started_ns": 556344537484821,
+          "prompt_http": 200,
+          "call": {
+            "method": "tools/call",
+            "params": {
+              "name": "open_terminal",
+              "arguments": {
+                "message": "WS_ISERROR"
+              },
+              "_meta": {
+                "ai.opencode/sessionID": "ses_d7e177cc1ffedin6VTP9VxVtvl",
+                "progressToken": 3
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 3
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result": {
+              "isError": true,
+              "content": [
+                {
+                  "type": "text",
+                  "text": "fixture client failure"
+                }
+              ]
+            }
+          },
+          "history": [
+            {
+              "id": "msg_281e883720011E7xGMjT6CgWwV",
+              "time": {
+                "created": 1797475828638
+              },
+              "text": "Check WS fixture WS_ISERROR",
+              "type": "user"
+            },
+            {
+              "id": "msg_281e883b6001FVnyvXjGWI55kU",
+              "time": {
+                "created": 1797475828680,
+                "firstToken": 1797475828703,
+                "streamed": 1797475828740,
+                "completed": 1797475828765
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-ws-iserror",
+                  "name": "tui_open_terminal",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "WS_ISERROR"
+                    },
+                    "error": {
+                      "type": "tool.execution",
+                      "message": "fixture client failure"
+                    }
+                  },
+                  "time": {
+                    "created": 1797475828713,
+                    "ran": 1797475828732,
+                    "completed": 1797475828757
+                  }
+                }
+              ],
+              "finish": "tool-calls",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_281e88444001hQ0uO3nPR3EWoR",
+              "time": {
+                "created": 1797475828822,
+                "firstToken": 1797475828846,
+                "streamed": 1797475828872,
+                "completed": 1797475828878
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_WS_ISERROR"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_281e8849e001kgp6VFOcGA4Oyi",
+              "time": {
+                "created": 1797475828894
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ],
+          "settled_ns": 556344953527222,
+          "requests": [
+            {
+              "case": "WS_ISERROR",
+              "at_ns": 556344642345022,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [],
+              "tool_results": [],
+              "response_delta": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "call-ws-iserror",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\": \"WS_ISERROR\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            },
+            {
+              "case": "WS_ISERROR",
+              "at_ns": 556344784500226,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-ws-iserror",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\":\"WS_ISERROR\"}"
+                    }
+                  }
+                ]
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-ws-iserror",
+                  "content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"fixture client failure\"},\"content\":[]}"
+                }
+              ],
+              "response_delta": {
+                "role": "assistant",
+                "content": "FINISHED_WS_ISERROR"
+              },
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "message": "WS_PROTOCOL_ERROR",
+          "session_id": "ses_d7e177af2ffeksylQPXjfqr4IM",
+          "call_id": "call-ws-protocol-error",
+          "catalog": [],
+          "started_ns": 556344993989352,
+          "prompt_http": 200,
+          "call": {
+            "method": "tools/call",
+            "params": {
+              "name": "open_terminal",
+              "arguments": {
+                "message": "WS_PROTOCOL_ERROR"
+              },
+              "_meta": {
+                "ai.opencode/sessionID": "ses_d7e177af2ffeksylQPXjfqr4IM",
+                "progressToken": 4
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 4
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "error": {
+              "code": -32000,
+              "message": "fixture protocol failure"
+            }
+          },
+          "history": [
+            {
+              "id": "msg_281e8853a001FBFqPSPqWlMv6D",
+              "time": {
+                "created": 1797475829093
+              },
+              "text": "Check WS fixture WS_PROTOCOL_ERROR",
+              "type": "user"
+            },
+            {
+              "id": "msg_281e8857e001FR5krBrwfpV5Rw",
+              "time": {
+                "created": 1797475829141,
+                "firstToken": 1797475829163,
+                "streamed": 1797475829209,
+                "completed": 1797475829237
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "tool",
+                  "id": "call-ws-protocol-error",
+                  "name": "tui_open_terminal",
+                  "executed": false,
+                  "state": {
+                    "status": "error",
+                    "input": {
+                      "message": "WS_PROTOCOL_ERROR"
+                    },
+                    "error": {
+                      "type": "tool.execution",
+                      "message": "MCP tool \"open_terminal\" on client \"tui\" failed: fixture protocol failure"
+                    }
+                  },
+                  "time": {
+                    "created": 1797475829172,
+                    "ran": 1797475829200,
+                    "completed": 1797475829230
+                  }
+                }
+              ],
+              "finish": "tool-calls",
+              "rawFinish": "tool_calls",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_281e88615001V1IcLFzgLaUIx5",
+              "time": {
+                "created": 1797475829287,
+                "firstToken": 1797475829310,
+                "streamed": 1797475829336,
+                "completed": 1797475829341
+              },
+              "type": "assistant",
+              "agent": "native",
+              "model": {
+                "id": "policy-model",
+                "providerID": "native",
+                "variant": "default"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FINISHED_WS_PROTOCOL_ERROR"
+                }
+              ],
+              "finish": "stop",
+              "rawFinish": "stop",
+              "cost": 0,
+              "tokens": {
+                "input": 8,
+                "output": 4,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              }
+            },
+            {
+              "id": "msg_281e8866c001n7MHBK1GiqZoSD",
+              "time": {
+                "created": 1797475829356
+              },
+              "type": "idle",
+              "outcome": "succeeded"
+            }
+          ],
+          "settled_ns": 556345417957276,
+          "requests": [
+            {
+              "case": "WS_PROTOCOL_ERROR",
+              "at_ns": 556345104606683,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [],
+              "tool_results": [],
+              "response_delta": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "call-ws-protocol-error",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\": \"WS_PROTOCOL_ERROR\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            },
+            {
+              "case": "WS_PROTOCOL_ERROR",
+              "at_ns": 556345249671406,
+              "tools": [
+                {
+                  "name": "tui_open_terminal",
+                  "description": "Open a terminal",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  },
+                  "strict": false
+                }
+              ],
+              "assistant_calls": [
+                [
+                  {
+                    "id": "call-ws-protocol-error",
+                    "type": "function",
+                    "function": {
+                      "name": "tui_open_terminal",
+                      "arguments": "{\"message\":\"WS_PROTOCOL_ERROR\"}"
+                    }
+                  }
+                ]
+              ],
+              "tool_results": [
+                {
+                  "role": "tool",
+                  "tool_call_id": "call-ws-protocol-error",
+                  "content": "{\"error\":{\"type\":\"tool.execution\",\"message\":\"MCP tool \\\"open_terminal\\\" on client \\\"tui\\\" failed: fixture protocol failure\"},\"content\":[]}"
+                }
+              ],
+              "response_delta": {
+                "role": "assistant",
+                "content": "FINISHED_WS_PROTOCOL_ERROR"
+              },
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      ],
+      "status": 101,
+      "frames": [
+        {
+          "direction": "from_opencode",
+          "value": {
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "elicitation": {
+                  "form": {},
+                  "url": {}
+                },
+                "roots": {}
+              },
+              "clientInfo": {
+                "name": "opencode",
+                "version": "2.3.2"
+              }
+            },
+            "jsonrpc": "2.0",
+            "id": 0
+          }
+        },
+        {
+          "direction": "to_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "id": 0,
+            "result": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "tools": {}
+              },
+              "serverInfo": {
+                "name": "tui",
+                "version": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "direction": "from_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          }
+        },
+        {
+          "direction": "from_opencode",
+          "value": {
+            "method": "tools/list",
+            "jsonrpc": "2.0",
+            "id": 1
+          }
+        },
+        {
+          "direction": "to_opencode",
+          "value": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "tools": [
+                {
+                  "name": "open_terminal",
+                  "description": "Open a terminal",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "upgraded_ns": 556340539959595,
+      "listed_ns": 556342990448895,
+      "closed_ns": 556345419032658,
+      "peer_close": {
+        "close_code": 1000,
+        "reason": ""
+      },
+      "service_alive_at_check": true,
+      "service_stop_start_ns": 556345419241138,
+      "exit_code": 130,
+      "reaped": true,
+      "files_unchanged": true,
+      "provider_stopped": true,
+      "temporary_profile_removed": true
+    }
+  ]
+}

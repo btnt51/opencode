@@ -1,0 +1,43 @@
+{
+  "review": "changes_requested",
+  "items": [
+    "P2 WC04 Bun deny connection readiness/lifetime",
+    "P2 WC04 final denied state and continuation"
+  ],
+  "passed": [
+    "4 public tests",
+    "Rust 57, ignored 10",
+    "fmt/check/clippy/release"
+  ],
+  "inflight": "На момент ревью уже запущены регрессии в ws-call-04 на этом же неизменённом кандидате.",
+  "log_hashes": {
+    "stdio-cancel.log": "e64cd78b81090d02400b7dc8d03ded0fcf46ff53ae51bce612ac794b5839d8f7",
+    "stdio-cancel-bridge.log": "c8d3bcab8dd9750e5ceb417ee6f7a02a3313d2974b3131f705ef644b84f2081d",
+    "stdio-cancel-interfaces.json": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+    "stdio-cancel-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "ws-list-after.json": "2a39212e0d3b7a7edc4f9a1d6313ca76afa8a722c9f9c8470c6103b909ee3393",
+    "ws-list.log": "e9a16ca80d38eb83c097ca0dd8a5b4c6689192b8f08c96628c64039388a6a6d0",
+    "ws-list-bridge.log": "c8d3bcab8dd9750e5ceb417ee6f7a02a3313d2974b3131f705ef644b84f2081d",
+    "ws-list-interfaces.json": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+    "ws-list-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "cargo-tests.log": "02f2c313fb9fb69806b61c6043459042adf1147c4781b969ec87ed691da74572",
+    "cargo-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "ws-call-after.json": "2a39212e0d3b7a7edc4f9a1d6313ca76afa8a722c9f9c8470c6103b909ee3393",
+    "ws-call.log": "27c66ecd58ea5a06512f8ff0049f2dc83036c8f33221ba8a44bb8bc203721c63",
+    "ws-call-bridge.log": "c8d3bcab8dd9750e5ceb417ee6f7a02a3313d2974b3131f705ef644b84f2081d",
+    "ws-call-interfaces.json": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+    "ws-call-routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "build.log": "06bfe14c223848ed7e80148abbf1fe2564db22d826fae4b68afa88d26096d062",
+    "clippy.log": "54e8771336ba7379d541a0a319686df0a04799496288e1a3675d292fed238289",
+    "check.log": "69cf39d92e7431ef6a487d47aeb2ba0371fb3d0c2a7700608eddfaa99c60cd2c",
+    "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "story": "6-016.client-websocket.call",
+  "task": "M5.15.r.client-websocket.call",
+  "attempt": 4,
+  "status": "unsuccessful",
+  "scope": "Проверить с аналитиком первопричину и контракт после двух исправлений, устранить nonminimal_bool и расхождения в обработке отказа, провести сборку и открытые проверки WC01–WC05.",
+  "result": "Независимое ревью WC04 потребовало два исправления тестов. Неизменённый Bun-клиент при deny не доказывал успешный handshake/list, а проверка истории допускала промежуточный статус без ошибки.",
+  "inventory_story": "6-016",
+  "operation_ref": "/groups/0"
+}

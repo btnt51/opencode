@@ -1,0 +1,22 @@
+{
+  "retained": [
+    "fmt",
+    "cargo check --locked --offline --all-targets"
+  ],
+  "failed": "cargo clippy --locked --offline --all-targets -- -D warnings",
+  "diagnostic": "clippy::nonminimal_bool",
+  "exit_code": 101,
+  "log_hashes": {
+    "clippy.log": "e5250d22b004a981aa58de9dac66b5249b7717e1fe0aa66c901e3e2a22ce42fa",
+    "check.log": "d1443f51aebd1b9c5d98ca0b4f02174c08e038e1e67e823d298f3cd1ae4ab85d",
+    "fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "story": "6-016.client-websocket.call",
+  "task": "M5.15.r.client-websocket.call",
+  "attempt": 3,
+  "status": "unsuccessful",
+  "scope": "Исправить порядок создания Gate, взять фактическое время для HTTP проекции, закончить статическую проверку и форматирование, проверить публичные результаты и безопасность WC01–WC05.",
+  "result": "После успешных fmt и cargo check Clippy с -D warnings отклонил двойное отрицание в tui_api.rs:683, lint nonminimal_bool. Релизная сборка не начиналась.",
+  "inventory_story": "6-016",
+  "operation_ref": "/groups/0"
+}
