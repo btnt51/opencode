@@ -1189,6 +1189,13 @@ fn normalize_provider_messages(
         });
     }
     for message in &mut messages {
+        if message.get("type").is_some_and(|kind| kind.is("skill")) {
+            let text = message.get("text").cloned().ok_or("STORAGE_FAILED")?;
+            *message = Json::object();
+            message.set("role", Json::string("user"));
+            message.set("content", text);
+            continue;
+        }
         if message.get("role").is_some_and(|role| role.is("system"))
             && message
                 .get("seq")

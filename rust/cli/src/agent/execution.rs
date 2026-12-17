@@ -1479,6 +1479,34 @@ impl Engine {
             .map(Some);
         }
         let h = history(&self.adapter.db.lock().unwrap(), s)?;
+        if op == "session.skill.admit" {
+            if !adapter
+                || !c.tui_compat
+                || !r["skill"].is_string()
+                || !r["name"].is_string()
+                || !r["text"].is_string()
+                || !identifier(&r["messageID"])
+                || !r["resume"].is_boolean()
+            {
+                return Err("INVALID_REQUEST");
+            }
+            if self.coordinator.is_active(s).await {
+                return Err("BUSY");
+            }
+            append(
+                &self.adapter.db.lock().unwrap(),
+                s,
+                vec![
+                    json!({"id":r["messageID"],"type":"skill","skill":r["skill"],"name":r["name"],"text":r["text"],"time":{"created":retry::now()}}),
+                ],
+            )?;
+            if r["resume"] == true {
+                self.adapter.prepare(s, true, Some(Scope::Input));
+                self.coordinator.wake(s, Scope::Input).await;
+                self.adapter.persist(s)?;
+            }
+            return Ok(Some(Value::Null));
+        }
         if op == "session.history" {
             return Ok(Some(h));
         }

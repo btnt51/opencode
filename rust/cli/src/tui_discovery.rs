@@ -10,6 +10,7 @@ use std::time::Duration;
 pub(super) struct Catalog {
     pub(super) skills: Arc<Mutex<Vec<Value>>>,
     pub(super) commands: Vec<Value>,
+    pub(super) templates: Map<String, Value>,
 }
 
 impl Catalog {
@@ -24,6 +25,7 @@ impl Catalog {
         let project = absolute(directory);
         let mut skills = builtins(entries);
         let mut commands = Map::new();
+        let mut templates = Map::new();
         for (name, description) in [
             ("init", "guided AGENTS.md setup"),
             (
@@ -134,6 +136,7 @@ impl Catalog {
                     if let Some(description) = item.get("description").and_then(Value::as_str) {
                         command["description"] = json!(description);
                     }
+                    templates.insert(name.clone(), item["template"].clone());
                     commands.insert(name.clone(), command);
                 }
             }
@@ -149,7 +152,7 @@ impl Catalog {
             }
             files.sort_by(|left, right| left.as_os_str().cmp(right.as_os_str()));
             for file in files {
-                let Some((data, _)) = std::fs::read_to_string(&file)
+                let Some((data, content)) = std::fs::read_to_string(&file)
                     .ok()
                     .and_then(|text| markdown(&text))
                 else {
@@ -175,6 +178,7 @@ impl Catalog {
                 if let Some(description) = data.get("description") {
                     command["description"] = description.clone();
                 }
+                templates.insert(name.to_owned(), json!(content));
                 commands.insert(name.to_owned(), command);
             }
         }
@@ -203,6 +207,7 @@ impl Catalog {
         Self {
             skills,
             commands: commands.into_iter().map(|(_, command)| command).collect(),
+            templates,
         }
     }
 }

@@ -876,7 +876,21 @@ fn native_snapshot(c: &Config, db: &Connection, session: &str) -> Result<Value> 
         .into_iter()
         .map(|message| message.well_formed().value())
         .collect::<Result<Vec<_>>>()?;
-    let (created,updated): (u64,u64) = db.query_row("SELECT MIN(created),MAX(created) FROM (SELECT CAST(json_extract(event,'$.created') AS INTEGER) AS created FROM admission_events WHERE session=?1 UNION ALL SELECT CAST(json_extract(event,'$.created') AS INTEGER) FROM inbox_events WHERE session=?1)",[session],|row| Ok((row.get(0)?,row.get(1)?))).map_err(|_| "STORAGE_FAILED")?;
+    let (created,updated): (Option<u64>,Option<u64>) = db.query_row("SELECT MIN(created),MAX(created) FROM (SELECT CAST(json_extract(event,'$.created') AS INTEGER) AS created FROM admission_events WHERE session=?1 UNION ALL SELECT CAST(json_extract(event,'$.created') AS INTEGER) FROM inbox_events WHERE session=?1)",[session],|row| Ok((row.get(0)?,row.get(1)?))).map_err(|_| "STORAGE_FAILED")?;
+    // Activating a skill can start a Session without any inbox admission.
+    // Its authoritative history carries the actual activation time.
+    let skill_times = || {
+        messages
+            .iter()
+            .filter(|message| message["type"] == "skill")
+            .filter_map(|message| message["time"]["created"].as_u64())
+    };
+    let created = created
+        .or_else(|| skill_times().min())
+        .ok_or("STORAGE_FAILED")?;
+    let updated = updated
+        .or_else(|| skill_times().max())
+        .ok_or("STORAGE_FAILED")?;
     messages.extend(super::session_storage::compaction_usage(db, session)?.into_iter().map(|data| json!({"usage":{"nonCachedInputTokens":data["tokens"]["input"],"visibleOutputTokens":data["tokens"]["output"],"reasoningTokens":data["tokens"]["reasoning"],"cacheReadInputTokens":data["tokens"]["cache"]["read"],"cacheWriteInputTokens":data["tokens"]["cache"]["write"]},"cost":data["cost"]})));
     let usages = messages
         .iter()

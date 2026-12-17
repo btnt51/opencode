@@ -2,6 +2,8 @@ use super::*;
 
 #[path = "tui_integration.rs"]
 mod integration;
+#[path = "tui_invocation.rs"]
+mod invocation;
 #[path = "tui_worktree.rs"]
 mod worktree;
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -738,6 +740,12 @@ fn reconcile_history<'a>(
     let mut result = Vec::with_capacity(messages.len());
     for (position, message) in messages.iter().enumerate() {
         let value = match message["role"].as_str() {
+            None if message["type"] == "skill" => {
+                if !message["skill"].is_string() || !message["name"].is_string() || !message["text"].is_string() || preserved_time(&message["time"]["created"]).is_none() { return Err(()); }
+                let mut value = message.clone();
+                value.as_object_mut().ok_or(())?.remove("seq");
+                value
+            }
             None if message["type"] == "compaction" && matches!(message["status"].as_str(), Some("completed" | "failed")) => message.clone(),
             Some("assistant") if message["tool_calls"].as_array().is_some_and(|calls| !calls.is_empty()) => {
                 tool_assistant(message, &messages[position + 1..], session)?
@@ -957,7 +965,7 @@ async fn handle_request(state: Arc<State>, request: Request<Incoming>) -> Respon
                     json!({})
                 } else {
                     match serde_json::from_slice::<Value>(&bytes) {
-                        Ok(v) if v.is_object() => v,
+                        Ok(v) if v.is_object() || invocation::matches(&path) => v,
                         _ => return failure(400, "Invalid input"),
                     }
                 }
@@ -1520,6 +1528,9 @@ async fn session_route(
         }
         return failure(404, "Unknown session");
     };
+    if method == "POST" && invocation::matches(path) {
+        return invocation::route(state, api, sid, action, &body).await;
+    }
     if method == "PATCH" {
         if let Some(item) = action.strip_prefix("inbox/") {
             if !matches!(body["delivery"].as_str(), Some("queue" | "steer")) {
