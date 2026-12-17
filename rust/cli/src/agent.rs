@@ -11,6 +11,8 @@ mod client_mcp;
 mod instructions;
 #[path = "mcp.rs"]
 mod mcp;
+#[path = "agent/mcp_auth.rs"]
+mod mcp_auth;
 #[path = "agent/session_transitions.rs"]
 mod session_transitions;
 use super::retry::{self, Class, Failure};
@@ -63,6 +65,7 @@ pub(super) fn worktree_project(directory: &str) -> Result<Value> {
 struct Config {
     provider_disabled: bool,
     mcp_policy: Option<mcp::Policy>,
+    mcp_auth: Arc<mcp_auth::Registry>,
     model_route: Option<String>,
     model_transport_ws: bool,
     model_host: Arc<logical::ModelHost>,
@@ -561,9 +564,11 @@ fn config(args: &[OsString]) -> Result<Config> {
         Arc::get_mut(profile).unwrap().attached_mcp = attached_mcp.clone();
         Arc::get_mut(profile).unwrap().client_mcp = client_mcp.clone();
     }
+    let mcp_auth = mcp_auth::Registry::load(&directory, mcp_policy.as_ref());
     Ok(Config {
         provider_disabled,
         mcp_policy,
+        mcp_auth,
         model_route,
         model_transport_ws,
         model_host,

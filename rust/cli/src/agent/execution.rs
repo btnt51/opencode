@@ -1183,14 +1183,28 @@ impl Engine {
                 .await
                 .map(Some);
         }
+        if op == "mcp.list" {
+            if !adapter || !c.tui_compat {
+                return Err("INVALID_REQUEST");
+            }
+            return Ok(Some(json!(c.mcp_auth.servers())));
+        }
         if op == "integration.call" {
             if !adapter || !c.tui_compat || !r["input"].is_object() {
                 return Err("INVALID_REQUEST");
             }
             let operation = r["input"]["operation"].as_str().ok_or("INVALID_REQUEST")?;
+            let native = c.mcp_auth.integrations();
+            if operation != "list"
+                && r["input"]["integrationID"]
+                    .as_str()
+                    .is_some_and(|id| c.mcp_auth.owns(id))
+            {
+                return c.mcp_auth.call(&r["input"]).await.map(Some);
+            }
             if c.plugins["mode"] != "effect" {
                 return if operation == "list" {
-                    Ok(Some(json!([])))
+                    Ok(Some(json!(native)))
                 } else {
                     Err("NOT_FOUND")
                 };
@@ -1204,7 +1218,7 @@ impl Engine {
             }
             if state == 0 {
                 return if operation == "list" {
-                    Ok(Some(json!([])))
+                    Ok(Some(json!(native)))
                 } else {
                     Err("NOT_FOUND")
                 };
@@ -1218,10 +1232,15 @@ impl Engine {
                 .find(|(saved, _)| *saved == json!({"directory":c.directory,"plugins":c.plugins}))
                 .map(|(_, handle)| handle.clone());
             let instance = instance.ok_or("BRIDGE_FAILED")?;
-            return bridge
+            let value = bridge
                 .call(json!({"op":"integration.call","instance":instance,"input":r["input"]}))
-                .await
-                .map(Some);
+                .await?;
+            if operation == "list" {
+                let mut integrations = value.as_array().cloned().ok_or("BRIDGE_FAILED")?;
+                integrations.extend(native);
+                return Ok(Some(json!(integrations)));
+            }
+            return Ok(Some(value));
         }
         if op == "goal.get" {
             if !adapter || !c.tui_compat {
@@ -2198,6 +2217,10 @@ impl Engine {
                 self.adapter.persist(&s)?;
             }
         }
+        self.adapter.c.mcp_auth.shutdown().await;
+        for profile in self.adapter.c.locations.values() {
+            profile.mcp_auth.shutdown().await;
+        }
         self.adapter.c.model_host.close().await;
         let coordinator = self.coordinator.clone();
         // Stdio cleanup can need two separate 2s process-exit waits after its
@@ -2260,6 +2283,10 @@ pub(super) async fn run_ready(
         }
     }
     let mut engine = Engine::new(c, db, bridge, client);
+    engine.adapter.c.mcp_auth.start();
+    for profile in engine.adapter.c.locations.values() {
+        profile.mcp_auth.start();
+    }
     if engine.adapter.c.tui_compat && !engine.adapter.c.plugins.is_null() {
         let adapter = engine.adapter.clone();
         tokio::spawn(async move {

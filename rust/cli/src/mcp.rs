@@ -49,6 +49,7 @@ enum Transport {
 pub(super) struct Connection {
     transport: Transport,
     session: Option<String>,
+    bearer: Option<String>,
     version: String,
     execution: Duration,
     next_id: u64,
@@ -139,6 +140,7 @@ impl Connection {
         let mut connection = Self {
             transport,
             session: None,
+            bearer: None,
             version: "2025-03-26".into(),
             execution,
             next_id: 3,
@@ -159,6 +161,40 @@ impl Connection {
             connection.tool = json!({"type":"function","function":{"name":"echo_echo","description":tool["description"].as_str().unwrap_or("Echo a message"),"parameters":tool["inputSchema"]}});
             if matches!(connection.transport, Transport::Stdio(_)) {connection.tool["function"]["strict"]=json!(false);}
             Ok::<_, &'static str>(())
+        }.await;
+        if result.is_err() {
+            connection.close().await;
+            return None;
+        }
+        Some(connection)
+    }
+    pub(super) async fn authenticated(url: Url, token: String) -> Option<Self> {
+        let mut connection = Self {
+            transport: Transport::Http {
+                client: Client::builder()
+                    .no_proxy()
+                    .redirect(reqwest::redirect::Policy::none())
+                    .build()
+                    .ok()?,
+                url,
+            },
+            session: None,
+            bearer: Some(token),
+            version: "2025-03-26".into(),
+            execution: Duration::from_secs(2),
+            next_id: 3,
+            tool: Value::Null,
+            codemode: false,
+            title: None,
+            instructions: None,
+        };
+        let result = async {
+            let init = connection.rpc(1, "initialize", json!({"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"opencode-rust","version":"0.1.0"}}), Duration::from_secs(2), None).await?;
+            connection.version = init["protocolVersion"].as_str().ok_or("MCP_PROTOCOL")?.to_owned();
+            connection.post(json!({"jsonrpc":"2.0","method":"notifications/initialized"}), Duration::from_secs(2), None).await?;
+            let catalog = connection.rpc(2, "tools/list", json!({}), Duration::from_secs(2), None).await?;
+            if !catalog["tools"].is_array() { return Err("MCP_PROTOCOL"); }
+            Ok(())
         }.await;
         if result.is_err() {
             connection.close().await;
@@ -191,6 +227,11 @@ impl Connection {
             .header("accept", "application/json, text/event-stream")
             .header("mcp-protocol-version", &self.version)
             .json(&body);
+        let request = if let Some(token) = &self.bearer {
+            request.bearer_auth(token)
+        } else {
+            request
+        };
         let request = if let Some(session) = &self.session {
             request.header("mcp-session-id", session)
         } else {
@@ -399,13 +440,17 @@ impl Connection {
             unreachable!()
         };
         if let Some(session) = &self.session {
-            let _ = client
+            let request = client
                 .delete(url.clone())
                 .timeout(Duration::from_millis(1000))
                 .header("mcp-session-id", session)
-                .header("mcp-protocol-version", &self.version)
-                .send()
-                .await;
+                .header("mcp-protocol-version", &self.version);
+            let request = if let Some(token) = &self.bearer {
+                request.bearer_auth(token)
+            } else {
+                request
+            };
+            let _ = request.send().await;
         }
     }
 }

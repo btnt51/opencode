@@ -1,0 +1,410 @@
+//! Native OAuth state for explicitly trusted, loopback MCP servers.
+use super::{mcp, Result};
+use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
+use http_body_util::Full;
+use hyper::{
+    body::{Bytes, Incoming},
+    service::service_fn,
+    Request, Response,
+};
+use hyper_util::rt::TokioIo;
+use reqwest::{Client, Url};
+use ring::{
+    digest,
+    rand::{SecureRandom, SystemRandom},
+};
+use serde_json::{json, Value};
+use std::{
+    fmt::Write,
+    path::Path,
+    sync::{Arc, Mutex},
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
+use tokio::{net::TcpListener, sync::watch, task::JoinHandle};
+
+pub(super) struct Registry {
+    servers: Vec<Arc<Server>>,
+}
+struct Server {
+    name: String,
+    id: String,
+    url: Url,
+    client_id: String,
+    metadata_url: Url,
+    client: Client,
+    state: Mutex<State>,
+    connection: tokio::sync::Mutex<Option<mcp::Connection>>,
+    stop: watch::Sender<bool>,
+    callback: Mutex<Option<JoinHandle<()>>>,
+}
+#[derive(Default)]
+struct State {
+    challenged: bool,
+    credential: Option<Value>,
+    attempt: Option<Arc<Attempt>>,
+    connected: bool,
+}
+#[derive(Clone)]
+struct Metadata {
+    issuer: String,
+    authorize: Url,
+    token: Url,
+}
+struct Attempt {
+    id: String,
+    url: Url,
+    redirect: String,
+    state: String,
+    verifier: String,
+    label: String,
+    time: Value,
+    status: Mutex<&'static str>,
+}
+impl Registry {
+    pub(super) fn load(directory: &str, policy: Option<&mcp::Policy>) -> Arc<Self> {
+        let servers = (|| {
+            let policy = policy?;
+            let path = std::env::var_os("OPENCODE_CONFIG")?;
+            let path = Path::new(&path).canonicalize().ok()?;
+            if path.starts_with(Path::new(directory).canonicalize().ok()?) {
+                return None;
+            }
+            let config = crate::plugin_config::parse_jsonc(&std::fs::read_to_string(path).ok()?)?;
+            let configured = config["mcp"]["servers"].as_object()?;
+            Some(
+                configured
+                    .iter()
+                    .filter_map(|(name, server)| {
+                        if !policy.allow.contains(name)
+                            || server["type"] != "remote"
+                            || server["protocol"] != "legacy"
+                            || server["codemode"] != false
+                            || server["enabled"] == false
+                            || server["disabled"] == true
+                        {
+                            return None;
+                        }
+                        let raw_url = server["url"].as_str()?;
+                        let url = loopback(raw_url)?;
+                        let client_id = server["oauth"]["client_id"]
+                            .as_str()
+                            .filter(|value| !value.is_empty())?
+                            .to_owned();
+                        let metadata_url =
+                            loopback(server["oauth"]["auth_server_metadata_url"].as_str()?)?;
+                        if url.origin() != metadata_url.origin() {
+                            return None;
+                        }
+                        let hash = digest::digest(
+                            &digest::SHA1_FOR_LEGACY_USE_ONLY,
+                            format!("{name}\0{raw_url}").as_bytes(),
+                        );
+                        let mut id = String::from("mcp_");
+                        for byte in &hash.as_ref()[..8] {
+                            write!(id, "{byte:02x}").ok()?;
+                        }
+                        Some(Arc::new(Server {
+                            name: name.clone(),
+                            id,
+                            url,
+                            client_id,
+                            metadata_url,
+                            client: Client::builder()
+                                .no_proxy()
+                                .redirect(reqwest::redirect::Policy::none())
+                                .timeout(Duration::from_secs(5))
+                                .build()
+                                .ok()?,
+                            state: Mutex::new(State::default()),
+                            connection: tokio::sync::Mutex::new(None),
+                            stop: watch::channel(false).0,
+                            callback: Mutex::new(None),
+                        }))
+                    })
+                    .collect::<Vec<_>>(),
+            )
+        })()
+        .unwrap_or_default();
+        Arc::new(Self { servers })
+    }
+    pub(super) fn start(&self) {
+        for server in &self.servers {
+            let server = server.clone();
+            tokio::spawn(async move {
+                let _ = server.discover().await;
+            });
+        }
+    }
+    pub(super) fn integrations(&self) -> Vec<Value> {
+        self.servers
+            .iter()
+            .filter(|server| server.state.lock().unwrap().challenged)
+            .map(|server| server.integration())
+            .collect()
+    }
+    pub(super) fn servers(&self) -> Vec<Value> {
+        self.servers.iter().filter_map(|server| {
+            let state = server.state.lock().unwrap();
+            if !state.challenged { return None; }
+            Some(json!({"name":server.name,"status":if state.connected {json!({"status":"connected"})} else {json!({"status":"needs_auth","error":"Unauthorized"})},"integrationID":server.id}))
+        }).collect()
+    }
+    pub(super) fn owns(&self, id: &str) -> bool {
+        self.servers.iter().any(|server| server.id == id)
+    }
+    pub(super) async fn call(&self, input: &Value) -> Result<Value> {
+        let server = self
+            .servers
+            .iter()
+            .find(|server| input["integrationID"] == server.id)
+            .ok_or("NOT_FOUND")?;
+        match input["operation"].as_str() {
+            Some("get") => Ok(server.integration()),
+            Some("connect") if input["methodID"] == server.id => {
+                server
+                    .connect(input["label"].as_str().unwrap_or(&server.name))
+                    .await
+            }
+            Some("status") => {
+                let state = server.state.lock().unwrap();
+                let attempt = state
+                    .attempt
+                    .as_ref()
+                    .filter(|attempt| input["attemptID"] == attempt.id)
+                    .ok_or("NOT_FOUND")?;
+                let status = *attempt.status.lock().unwrap();
+                Ok(json!({"status":status,"time":attempt.time}))
+            }
+            _ => Err("INVALID_REQUEST"),
+        }
+    }
+    pub(super) async fn shutdown(&self) {
+        for server in &self.servers {
+            server.stop.send_replace(true);
+            let task = server.callback.lock().unwrap().take();
+            if let Some(task) = task {
+                let _ = task.await;
+            }
+            if let Some(mut connection) = server.connection.lock().await.take() {
+                connection.close().await;
+            }
+        }
+    }
+}
+impl Server {
+    async fn discover(&self) -> Option<()> {
+        let response = self.client.post(self.url.clone())
+            .header("accept", "application/json, text/event-stream")
+            .header("mcp-protocol-version", "2025-03-26")
+            .json(&json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"opencode-rust","version":"0.1.0"}}}))
+            .send().await.ok()?;
+        if response.status() != reqwest::StatusCode::UNAUTHORIZED {
+            return None;
+        }
+        self.state.lock().unwrap().challenged = true;
+        Some(())
+    }
+    async fn metadata(&self) -> Option<Metadata> {
+        let response = self
+            .client
+            .get(self.metadata_url.clone())
+            .send()
+            .await
+            .ok()?
+            .error_for_status()
+            .ok()?;
+        let value: Value = response.json().await.ok()?;
+        let endpoint = |key: &str| {
+            let url = loopback(value[key].as_str()?)?;
+            (url.origin() == self.url.origin()).then_some(url)
+        };
+        Some(Metadata {
+            issuer: endpoint("issuer")?.to_string(),
+            authorize: endpoint("authorization_endpoint")?,
+            token: endpoint("token_endpoint")?,
+        })
+    }
+    fn integration(&self) -> Value {
+        let state = self.state.lock().unwrap();
+        json!({"id":self.id,"name":self.name,"metadata":{"source":"mcp"},"methods":[{"id":self.id,"type":"oauth","label":self.name}],"connections":state.credential.iter().cloned().collect::<Vec<_>>()})
+    }
+    async fn connect(self: &Arc<Self>, label: &str) -> Result<Value> {
+        {
+            let state = self.state.lock().unwrap();
+            if state
+                .attempt
+                .as_ref()
+                .is_some_and(|attempt| *attempt.status.lock().unwrap() == "pending")
+            {
+                return Err("BUSY");
+            }
+            if !state.challenged {
+                return Err("NOT_FOUND");
+            }
+        }
+        let metadata = self.metadata().await.ok_or("MCP_AUTH_FAILED")?;
+        let listener = TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, 0))
+            .await
+            .map_err(|_| "MCP_AUTH_FAILED")?;
+        let redirect = format!(
+            "http://{}/callback",
+            listener.local_addr().map_err(|_| "MCP_AUTH_FAILED")?
+        );
+        let state = random()?;
+        let verifier = random()?;
+        let challenge =
+            URL_SAFE_NO_PAD.encode(digest::digest(&digest::SHA256, verifier.as_bytes()).as_ref());
+        let mut url = metadata.authorize.clone();
+        url.query_pairs_mut().extend_pairs([
+            ("client_id", self.client_id.as_str()),
+            ("response_type", "code"),
+            ("state", &state),
+            ("redirect_uri", &redirect),
+            ("resource", self.url.as_str()),
+            ("code_challenge", &challenge),
+            ("code_challenge_method", "S256"),
+        ]);
+        let created = now();
+        let attempt = Arc::new(Attempt {
+            id: format!("con_{}", random()?),
+            url,
+            redirect,
+            state,
+            verifier,
+            label: label.to_owned(),
+            time: json!({"created":created,"expires":created + 600_000}),
+            status: Mutex::new("pending"),
+        });
+        self.state.lock().unwrap().attempt = Some(attempt.clone());
+        let mut stop = self.stop.subscribe();
+        let server = self.clone();
+        let callback = attempt.clone();
+        let task = tokio::spawn(async move {
+            let accepted = tokio::select! {
+                socket = listener.accept() => socket.ok(),
+                _ = stop.changed() => None,
+                _ = tokio::time::sleep(Duration::from_secs(600)) => None,
+            };
+            drop(listener);
+            let Some((socket, _)) = accepted else { return };
+            let service = service_fn(move |request| {
+                let server = server.clone();
+                let callback = callback.clone();
+                let metadata = metadata.clone();
+                async move {
+                    Ok::<_, std::convert::Infallible>(
+                        server.callback(request, callback, metadata).await,
+                    )
+                }
+            });
+            let io = TokioIo::new(socket);
+            let mut http = hyper::server::conn::http1::Builder::new();
+            http.keep_alive(false);
+            tokio::select! {
+                _ = http.serve_connection(io, service) => {},
+                _ = stop.changed() => {},
+            }
+        });
+        *self.callback.lock().unwrap() = Some(task);
+        Ok(
+            json!({"attemptID":attempt.id,"url":attempt.url.as_str(),"mode":"auto","paste":true,"instructions":format!("Authorize {} in your browser. This window will close automatically.",self.name),"time":attempt.time}),
+        )
+    }
+    async fn callback(
+        &self,
+        request: Request<Incoming>,
+        attempt: Arc<Attempt>,
+        metadata: Metadata,
+    ) -> Response<Full<Bytes>> {
+        let query = Url::parse(&format!("http://127.0.0.1{}", request.uri()));
+        let valid = query.ok().and_then(|query| {
+            if request.method() != http::Method::GET || query.path() != "/callback" {
+                return None;
+            }
+            let pairs = query.query_pairs().collect::<Vec<_>>();
+            if pairs
+                .iter()
+                .filter(|(key, value)| key == "state" && value == &attempt.state)
+                .count()
+                != 1
+                || pairs.iter().filter(|(key, _)| key == "code").count() != 1
+            {
+                return None;
+            }
+            if pairs
+                .iter()
+                .any(|(key, value)| key == "iss" && value.as_ref() != metadata.issuer)
+            {
+                return None;
+            }
+            pairs
+                .iter()
+                .find(|(key, _)| key == "code")
+                .map(|(_, code)| code.to_string())
+        });
+        let success = if let Some(code) = valid {
+            self.exchange(&attempt, &metadata, code).await.is_some()
+        } else {
+            false
+        };
+        *attempt.status.lock().unwrap() = if success { "complete" } else { "failed" };
+        Response::builder().status(if success {200} else {400}).header("content-type", "text/html; charset=utf-8").header("cache-control", "no-store").body(Full::new(Bytes::from_static(if success {b"<!doctype html><title>Authorized</title>Authorization complete. You can close this window."} else {b"<!doctype html><title>Authorization failed</title>Authorization failed."}))).unwrap()
+    }
+    async fn exchange(&self, attempt: &Attempt, metadata: &Metadata, code: String) -> Option<()> {
+        let response = self
+            .client
+            .post(metadata.token.clone())
+            .form(&[
+                ("grant_type", "authorization_code"),
+                ("code", code.as_str()),
+                ("client_id", self.client_id.as_str()),
+                ("redirect_uri", attempt.redirect.as_str()),
+                ("code_verifier", attempt.verifier.as_str()),
+                ("resource", self.url.as_str()),
+            ])
+            .send()
+            .await
+            .ok()?
+            .error_for_status()
+            .ok()?;
+        let token: Value = response.json().await.ok()?;
+        if !token["token_type"].as_str()?.eq_ignore_ascii_case("bearer") {
+            return None;
+        }
+        let token = token["access_token"]
+            .as_str()
+            .filter(|token| !token.is_empty())?
+            .to_owned();
+        let connection = mcp::Connection::authenticated(self.url.clone(), token).await?;
+        let credential = json!({"type":"credential","id":format!("cred_{}",random().ok()?),"label":attempt.label,"method":"oauth"});
+        *self.connection.lock().await = Some(connection);
+        let mut state = self.state.lock().unwrap();
+        state.credential = Some(credential);
+        state.connected = true;
+        Some(())
+    }
+}
+fn loopback(value: &str) -> Option<Url> {
+    let url = Url::parse(value).ok()?;
+    (url.scheme() == "http"
+        && url.host_str() == Some("127.0.0.1")
+        && url.port().is_some()
+        && url.username().is_empty()
+        && url.password().is_none()
+        && url.query().is_none()
+        && url.fragment().is_none())
+    .then_some(url)
+}
+fn random() -> Result<String> {
+    let mut bytes = [0; 32];
+    SystemRandom::new()
+        .fill(&mut bytes)
+        .map_err(|_| "MCP_AUTH_FAILED")?;
+    Ok(URL_SAFE_NO_PAD.encode(bytes))
+}
+fn now() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis() as u64
+}

@@ -1347,7 +1347,14 @@ async fn route_api(
                 };
                 Some(json!({"location":{"directory":api.directory},"data":data}))
             }
-            "/api/fs/list" | "/api/mcp" | "/api/shell" | "/api/websearch/provider" => {
+            "/api/mcp" => {
+                let data = match rpc(state, json!({"op":"mcp.list"})).await {
+                    Ok(data) => data,
+                    Err(status) => return failure(status, "MCP state unavailable"),
+                };
+                Some(json!({"location":location,"data":data}))
+            }
+            "/api/fs/list" | "/api/shell" | "/api/websearch/provider" => {
                 Some(json!({"location":location,"data":[]}))
             }
             _ => None,
