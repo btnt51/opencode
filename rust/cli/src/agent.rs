@@ -1319,6 +1319,8 @@ struct Bridge {
     formatter_instances: std::collections::HashMap<String, String>,
     credential_scopes: std::collections::HashMap<String, String>,
     opening_credentials: Option<String>,
+    vcs_selection: Arc<Mutex<std::collections::HashMap<String, bool>>>,
+    opening_vcs: Option<(String, Option<String>)>,
 }
 impl Bridge {
     fn spawn(c: &Config, storage: Arc<Mutex<Connection>>) -> Result<Self> {
@@ -1359,6 +1361,8 @@ impl Bridge {
             formatter_instances: std::collections::HashMap::new(),
             credential_scopes: std::collections::HashMap::new(),
             opening_credentials: None,
+            vcs_selection: Arc::new(Mutex::new(std::collections::HashMap::new())),
+            opening_vcs: None,
         })
     }
     async fn instance(&mut self, c: &Config, selection: &Value) -> Result<Option<String>> {
@@ -1407,7 +1411,13 @@ impl Bridge {
             self.opening_credentials = Some(credential_scope.clone());
             request["credentialScope"] = json!(credential_scope);
         }
+        let vcs_binding = json!({"directory":c.directory,"plugins":selection}).to_string();
+        self.opening_vcs = Some((vcs_binding.clone(), None));
         let result = self.call(request).await;
+        self.opening_vcs = None;
+        if result.is_err() {
+            self.vcs_selection.lock().unwrap().remove(&vcs_binding);
+        }
         self.opening_credentials = None;
         let result = result.map_err(|_| "BRIDGE_FAILED")?;
         let handle = result["instance"]
@@ -1670,6 +1680,35 @@ impl Bridge {
         result.map_err(|_| "BRIDGE_FAILED")
     }
     fn reverse(&mut self, frame: &Value) -> Value {
+        if frame["method"] == "vcs.selection" {
+            let binding = frame["instance"]
+                .as_str()
+                .filter(|instance| self.state.stores.contains_key(*instance))
+                .and_then(|instance| {
+                    self.instances
+                        .iter()
+                        .find(|(_, handle)| handle == instance)
+                        .map(|(binding, _)| binding.to_string())
+                        .or_else(|| {
+                            self.opening_vcs
+                                .as_ref()
+                                .filter(|(_, handle)| handle.as_deref() == Some(instance))
+                                .map(|(binding, _)| binding.clone())
+                        })
+                });
+            let valid = match (binding, frame["input"]["selected"].as_bool()) {
+                (Some(binding), Some(selected)) => {
+                    self.vcs_selection.lock().unwrap().insert(binding, selected);
+                    true
+                }
+                _ => false,
+            };
+            return if valid {
+                json!({"bridge":"m1c","kind":"reply","callID":frame["callID"],"ok":true,"result":null})
+            } else {
+                json!({"bridge":"m1c","kind":"reply","callID":frame["callID"],"ok":false,"error":{"code":"INVALID_REQUEST","message":"INVALID_REQUEST"}})
+            };
+        }
         if frame["method"]
             .as_str()
             .is_some_and(|method| method.starts_with("credential."))
@@ -1699,7 +1738,13 @@ impl Bridge {
         ) {
             return plugin_storage::call(&self.storage.lock().unwrap(), frame);
         }
-        self.state.call(frame)
+        let reply = self.state.call(frame);
+        if frame["method"] == "instance.create" && reply["ok"] == true {
+            if let Some((_, handle)) = self.opening_vcs.as_mut() {
+                *handle = reply["result"]["instance"].as_str().map(str::to_owned);
+            }
+        }
+        reply
     }
     async fn call(&mut self, mut v: Value) -> Result<Value> {
         self.concurrent_request(&mut v);

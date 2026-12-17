@@ -1349,7 +1349,7 @@ async fn route_api(
         return response;
     }
     if matches!(path, "/api/vcs" | "/api/vcs/diff") && method == "GET" {
-        return vcs::route(api, path, query).await;
+        return vcs::route(state, api, path, query).await;
     }
     if path == "/api/worktree" {
         return worktree::route(api, method, query, &body).await;

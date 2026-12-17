@@ -1,3 +1,4 @@
+import type { VcsInput } from "./vcs"
 import type { StorageScanOptions, StorageScanResult } from "@opencode/plugin/storage"
 import { isAbsolute } from "node:path"
 import type { PreparedHttpInput, PreparedModelInput } from "../../packages/sdk/src/internal/host"
@@ -29,6 +30,7 @@ export type IntegrationInput =
   | { operation: "complete"; integrationID: string; attemptID: string; code: string }
 
 export type Active = {
+  vcs?: (operation: "info" | "diff", input: VcsInput, signal: AbortSignal) => Promise<unknown>
   pluginList?: () => Promise<unknown>
   integration?: (input: IntegrationInput, signal: AbortSignal) => Promise<unknown>
   close: () => Promise<void>
@@ -363,13 +365,17 @@ export async function createSDK(
   own(close)
   try {
     signal.throwIfAborted()
+    const { nativeVcs } = await import("./vcs")
+    const vcs = await nativeVcs(nativeStorage && instance && credentialScope
+      ? (selected) => reverse("vcs.selection", instance, { selected })
+      : undefined)
     const overrides = nativeStorage && instance && credentialScope
       ? [await (async () => {
           const { nativeCredentials } = await import("./credentials")
           return nativeCredentials(reverse, instance, credentialScope)
         })()]
       : []
-    const sdk = await Effect.runPromise(OpenCode.create(options, { nativeSessions: true, overrides }).pipe(Scope.provide(scope)), { signal })
+    const sdk = await Effect.runPromise(OpenCode.create(options, { nativeSessions: true, overrides: [...overrides, vcs.replacement] }).pipe(Scope.provide(scope)), { signal })
     signal.throwIfAborted()
     const errors = {
       INVALID_REQUEST: Schema.Unknown,
@@ -524,6 +530,7 @@ export async function createSDK(
         )
         return skillSummaries(await Effect.runPromise(sdk.skill.list({ location })))
       },
+      vcs: (operation, input, signal) => track(vcs.call(operation, input, signal)),
       modelPrepare: (input, signal) => track(Effect.runPromise(sdk.bridge.modelPrepare(input, { location }), { signal })),
       modelHttp: (input, signal) => track(Effect.runPromise(sdk.bridge.modelHttp(input, { location }), { signal })),
       modelExecute: (input, signal) => track(Effect.runPromise(sdk.bridge.modelExecute(input, { location }), { signal })),

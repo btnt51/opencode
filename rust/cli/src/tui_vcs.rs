@@ -1,10 +1,11 @@
 //! Read-only Git views for the source and worktrees registered by this server.
-use super::{failure, reply, Api, Body};
+use super::{failure, reply, rpc, Api, Body, State};
 use http::Response;
 use icu_collator::Collator;
 use icu_locale_core::locale;
 use rusqlite::OptionalExtension;
 use serde_json::{json, Value};
+use std::sync::Arc;
 use std::{
     collections::BTreeMap,
     path::{Path, PathBuf},
@@ -12,7 +13,12 @@ use std::{
     time::Duration,
 };
 
-pub(super) async fn route(api: &Api, path: &str, query: &str) -> Response<Body> {
+pub(super) async fn route(
+    state: &Arc<State>,
+    api: &Api,
+    path: &str,
+    query: &str,
+) -> Response<Body> {
     let query = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();
     let pairs = query.query_pairs().collect::<BTreeMap<_, _>>();
     let get = |key: &str| pairs.get(key).map(|value| value.as_ref());
@@ -21,6 +27,13 @@ pub(super) async fn route(api: &Api, path: &str, query: &str) -> Response<Body> 
         return failure(400, "Unsupported location");
     };
     if path == "/api/vcs" {
+        match callback(state, &directory, "info", json!({})).await {
+            Ok(Some(data)) => {
+                return reply(200, json!({"location":{"directory":directory},"data":data}))
+            }
+            Err(message) => return unavailable(&message),
+            Ok(None) => {}
+        }
         return match info(&directory).await {
             Ok(data) => reply(200, json!({"location":{"directory":directory},"data":data})),
             Err(message) => unavailable(&message),
@@ -57,10 +70,56 @@ pub(super) async fn route(api: &Api, path: &str, query: &str) -> Response<Body> 
     if !["files", "folders"].contains(&untracked) {
         return invalid("Expected Vcs.Untracked\n  at [\"untracked\"]");
     }
+    let mut input = json!({"mode":mode,"context":context,"maxOutputBytes":10000000});
+    if let Some(base) = get("base") {
+        input["base"] = json!(base);
+    }
+    if let Some(untracked) = get("untracked") {
+        input["untracked"] = json!(untracked);
+    }
+    match callback(state, &directory, "diff", input).await {
+        Ok(Some(data)) => {
+            return reply(200, json!({"location":{"directory":directory},"data":data}))
+        }
+        Err(message) => return unavailable(&message),
+        Ok(None) => {}
+    }
     match diff(api, &directory, mode, get("base"), context, untracked).await {
         Ok(data) => reply(200, json!({"location":{"directory":directory},"data":data})),
         Err(message) => unavailable(&message),
     }
+}
+
+async fn callback(
+    state: &Arc<State>,
+    directory: &Path,
+    operation: &str,
+    mut input: Value,
+) -> Result<Option<Value>, String> {
+    let (success, store) = git(
+        directory,
+        &["rev-parse", "--path-format=absolute", "--git-common-dir"],
+    )
+    .await?;
+    if !success.success() {
+        return Ok(None);
+    }
+    let store = Path::new(store.trim())
+        .canonicalize()
+        .map_err(|_| "Git unavailable")?;
+    let canonical = store.parent().ok_or("Git unavailable")?;
+    let worktree = text(directory, &["rev-parse", "--show-toplevel"]).await?;
+    input["directory"] = json!(directory);
+    input["worktree"] = json!(worktree.trim());
+    input["canonical"] = json!(canonical);
+    input["store"] = json!(store);
+    let result = rpc(
+        state,
+        json!({"op":"vcs.call","operation":operation,"input":input}),
+    )
+    .await
+    .map_err(|_| "VCS callback unavailable")?;
+    Ok((result["handled"] == true).then(|| result["value"].clone()))
 }
 
 fn selected(api: &Api, directory: &str) -> Option<PathBuf> {

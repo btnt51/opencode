@@ -42,6 +42,7 @@ struct Adapter {
     coordinator: OnceLock<Weak<Coordinator<&'static str>>>,
     failed: std::sync::atomic::AtomicBool,
     integration_state: AtomicU64,
+    vcs_selection: Arc<Mutex<std::collections::HashMap<String, bool>>>,
 }
 struct Wait {
     id: Value,
@@ -932,6 +933,7 @@ impl Engine {
         let adapter = Arc::new(Adapter {
             c,
             db,
+            vcs_selection: bridge.vcs_selection.clone(),
             bridge: Arc::new(tokio::sync::Mutex::new(bridge)),
             client,
             placement: Mutex::new(Placement {
@@ -1210,6 +1212,38 @@ impl Engine {
                 .call(json!({"op":"plugins.list","instance":instance}))
                 .await
                 .map(Some);
+        }
+        if op == "vcs.call" {
+            if !adapter || !c.tui_compat {
+                return Err("INVALID_REQUEST");
+            }
+            if c.plugins["mode"] != "effect"
+                || self.adapter.integration_state.load(Ordering::SeqCst) == 0
+            {
+                return Ok(Some(json!({"handled":false})));
+            }
+            let binding = json!({"directory":c.directory,"plugins":c.plugins}).to_string();
+            if !self
+                .adapter
+                .vcs_selection
+                .lock()
+                .unwrap()
+                .get(&binding)
+                .copied()
+                .unwrap_or(false)
+            {
+                return Ok(Some(json!({"handled":false})));
+            }
+            let mut bridge = self.adapter.bridge.try_lock().map_err(|_| "BUSY")?;
+            let instance = bridge
+                .instances
+                .iter()
+                .find(|(saved, _)| *saved == json!({"directory":c.directory,"plugins":c.plugins}))
+                .map(|(_, handle)| handle.clone());
+            let Some(instance) = instance else {
+                return Ok(Some(json!({"handled":false})));
+            };
+            return bridge.call(json!({"op":"vcs.call","instance":instance,"operation":r["operation"],"input":r["input"]})).await.map(Some);
         }
         if op == "mcp.control" {
             if !adapter || !c.tui_compat {

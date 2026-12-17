@@ -1,3 +1,4 @@
+import type { VcsInput } from "./vcs"
 import { mkdtemp, rm } from "node:fs/promises"
 import { statSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -358,6 +359,11 @@ async function dispatch(request: Envelope, job: Job) {
       await reply(selected.pluginList ? await selected.pluginList() : [])
       return
     }
+    if (request.op === "vcs.call") {
+      if (!selected.vcs || !["info", "diff"].includes(String(request.operation)) || !validVcsInput(request.input, request.operation)) throw new BridgeError("INVALID_REQUEST")
+      await reply(await invoke(selected.vcs(request.operation as "info" | "diff", request.input, job.abort.signal)))
+      return
+    }
     if (request.op === "integration.call") {
       const input = integrationInput(request.input)
       if (!input || !selected.integration) throw new BridgeError("INVALID_REQUEST")
@@ -455,7 +461,7 @@ async function control(request: Envelope, eof = false) {
   }
   const cancelled =
     ordinary &&
-    ["plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) &&
+    ["vcs.call", "plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) &&
     (typeof ordinary.request.instance === "string" || ordinary.request.op === "session.retry") &&
     (request.op === "close" || ordinary.request.instance === request.instance)
       ? ordinary
@@ -535,7 +541,7 @@ async function drain() {
   try {
     while (queue.length) {
       const entry = queue[0]
-      if (!entry.barrier || !ordinary || !["plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) ||
+      if (!entry.barrier || !ordinary || !["vcs.call", "plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) ||
         (ordinary.request.instance === undefined && ordinary.request.op !== "session.retry"))
         await ordinary?.done
       if (!entry.barrier) await Promise.all([...modelJobs.values()].map((job) => job.done))
@@ -550,7 +556,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "plugins.list", "agents.list", "skills.list", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
+    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
       request.op,
     ) &&
     !model
@@ -620,7 +626,7 @@ async function execute(request: Envelope, explicit: boolean) {
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }
-  if ((["plugins.list", "agents.list", "skills.list", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
+  if ((["plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
     await failure(request.id, "INVALID_STATE", "SDK is not open")
     return
   }
@@ -726,7 +732,7 @@ async function receive(line: string) {
   const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
   const explicit =
     request.op === "instance.open" || request.op === "session.retry" || request.op === "model.request" || request.op === "model.execute" || request.op === "model.prepare" || request.op === "model.http" ||
-    (["rpc.call", "plugins.list", "agents.list", "skills.list", "integration.call"].includes(request.op) && Object.hasOwn(request, "instance"))
+    (["rpc.call", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call"].includes(request.op) && Object.hasOwn(request, "instance"))
   if (controlOp) {
     const work = execute(request, false)
     controls.add(work)
@@ -802,4 +808,19 @@ function validNetworkPolicy(value: unknown) {
   const octets = entry.host.split(".").map(Number)
   return octets[0] === 10 || (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) ||
     (octets[0] === 192 && octets[1] === 168)
+}
+
+function validVcsInput(value: unknown, operation: unknown): value is VcsInput {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return false
+  const input = value as Record<string, unknown>
+  if (!["directory", "worktree", "canonical", "store"].every((key) => {
+    const path = input[key]
+    return typeof path === "string" && isAbsolute(path)
+  })) return false
+  if (operation === "info") return true
+  return ["working", "branch", "committed"].includes(String(input.mode)) &&
+    typeof input.context === "number" && Number.isInteger(input.context) && input.context >= 0 &&
+    typeof input.maxOutputBytes === "number" && Number.isInteger(input.maxOutputBytes) && input.maxOutputBytes > 0 &&
+    (input.base === undefined || typeof input.base === "string") &&
+    (input.untracked === undefined || input.untracked === "files" || input.untracked === "folders")
 }
