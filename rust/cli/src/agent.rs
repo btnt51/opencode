@@ -64,6 +64,7 @@ pub(super) fn worktree_project(directory: &str) -> Result<Value> {
 
 struct Config {
     catalog: crate::model_selection::Catalog,
+    base_catalog: crate::model_selection::Catalog,
     provider_disabled: bool,
     mcp_policy: Option<mcp::Policy>,
     mcp_auth: Arc<mcp_auth::Registry>,
@@ -570,6 +571,7 @@ fn config(args: &[OsString]) -> Result<Config> {
     Ok(Config {
         read_policy: read::Policy::load(&directory)?,
         catalog: crate::model_selection::Catalog::new(&[], &[]),
+        base_catalog: crate::model_selection::Catalog::new(&[], &[]),
         provider_disabled,
         mcp_policy,
         mcp_auth,
@@ -1816,6 +1818,7 @@ fn start(args: &[OsString], transport: bool, tui_compat: bool) -> ExitCode {
             c.tui_compat = tui_compat;
             if tui_compat {
                 c.catalog = crate::model_selection::Catalog::load(&c.directory);
+                c.base_catalog = crate::model_selection::Catalog::load_base(&c.directory);
             }
             for profile in c.locations.values_mut() {
                 Arc::get_mut(profile).unwrap().transport = transport;
@@ -1823,6 +1826,8 @@ fn start(args: &[OsString], transport: bool, tui_compat: bool) -> ExitCode {
                 if tui_compat {
                     let profile = Arc::get_mut(profile).unwrap();
                     profile.catalog = crate::model_selection::Catalog::load(&profile.directory);
+                    profile.base_catalog =
+                        crate::model_selection::Catalog::load_base(&profile.directory);
                 }
             }
             Arc::new(c)
@@ -1978,6 +1983,7 @@ mod shell;
 mod shell_network;
 mod shell_parse;
 mod snapshot;
+mod stateless;
 #[path = "agent/storage_guard.rs"]
 mod storage_guard;
 mod usage;

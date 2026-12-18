@@ -369,6 +369,7 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
         }
         value.remove("_goalReview");
         value.remove("_goalFailure");
+        value.remove("_modelUnavailable");
         // Committed User views are private to the adapter; preserve public native frames.
         value.remove("_users");
         if let Some(event) = value.get("event").and_then(Json::text).filter(|event| {

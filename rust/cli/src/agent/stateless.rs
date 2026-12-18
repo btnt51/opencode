@@ -1,0 +1,55 @@
+//! One-shot generation uses a transient read projection, never Session storage.
+use super::{prepared_compaction, Bridge, Config, Json, Result};
+use opencode_rust::session_execution::CancelSignal;
+use serde_json::{json, Value};
+use std::sync::Arc;
+
+pub(super) async fn text(
+    c: Arc<Config>,
+    bridge: Arc<tokio::sync::Mutex<Bridge>>,
+    request: Value,
+    identity: String,
+    cancel: CancelSignal,
+) -> Result<Value> {
+    if c.provider_disabled {
+        return Err("PROVIDER_DISABLED");
+    }
+    let model = c
+        .base_catalog
+        .select(c.base_catalog.default_agent(), Some(&request["model"]))?
+        .ok_or("NOT_FOUND")?;
+    if model.info.is_null() {
+        return Err("NOT_FOUND");
+    }
+    let prompt = request["prompt"].as_str().ok_or("INVALID_REQUEST")?;
+    let mut input = prepared_compaction::input(
+        &c,
+        &identity,
+        vec![Json::from_value(&json!({"role":"user","content":prompt}))],
+        &json!([]),
+        "primary",
+    )?;
+    crate::model_selection::prepare(&model, &mut input)?;
+    let now = crate::retry::now();
+    input["nativeSession"] = json!({"id":identity,"projectID":super::worktree_project(&c.directory)?["id"],"agent":model.agent,"model":model.public,"location":{"directory":c.directory},"time":{"created":now,"updated":now},"cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}}});
+    input["toolChoice"] = json!("none");
+    let mut bridge = tokio::select! { biased; _ = cancel.cancelled() => return Err("INTERRUPTED"), bridge = bridge.lock() => bridge };
+    let instance = bridge
+        .instance(&c, &json!({"mode":"effect","paths":[]}))
+        .await?
+        .ok_or("BRIDGE_FAILED")?;
+    let result = bridge
+        .cancellable_call(
+            json!({"op":"model.execute","instance":instance,"input":input,"timeoutMs":c.timeout}),
+            cancel.clone(),
+            "session.retry.cancel",
+        )
+        .await?;
+    if cancel.is_cancelled() {
+        return Err("INTERRUPTED");
+    }
+    if result["completed"] != true {
+        return Err("PROVIDER_FAILED");
+    }
+    Ok(json!({"text":result["content"].as_str().ok_or("PROVIDER_PROTOCOL")?}))
+}

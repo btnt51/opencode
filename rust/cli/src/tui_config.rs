@@ -15,6 +15,12 @@ pub(crate) struct Config {
 
 impl Config {
     pub(crate) fn load(directory: &str) -> Self {
+        Self::load_scope(directory, true)
+    }
+    pub(crate) fn load_base(directory: &str) -> Self {
+        Self::load_scope(directory, false)
+    }
+    fn load_scope(directory: &str, include_project: bool) -> Self {
         let mut config = Self {
             entries: Vec::new(),
             providers: Vec::new(),
@@ -39,7 +45,7 @@ impl Config {
         }
         let directory = absolute(directory);
         let ancestors: Vec<_> = directory.ancestors().collect();
-        let project = project_enabled();
+        let project = include_project && project_enabled();
         for path in ancestors.iter().rev().filter(|_| project) {
             for name in ["opencode.json", "opencode.jsonc"] {
                 let file = path.join(name);

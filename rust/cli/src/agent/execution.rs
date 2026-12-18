@@ -802,8 +802,14 @@ impl Adapter {
                     result.err().unwrap_or("").to_owned()
                 };
                 let mut execution = json!({"itemID":root,"status":if interrupted{"interrupted"}else if result.is_err(){"failed"}else{"completed"},"reason":if result.is_err(){Some(reason.as_str())}else{None},"steps":steps});
+                let unavailable = if result == Err("PROVIDER_DISABLED") {
+                    crate::model_selection::resolve(&db, &c.catalog, s)?
+                        .filter(|selected| selected.info.is_null())
+                } else {
+                    None
+                };
                 if result == Err("PROVIDER_DISABLED") {
-                    execution["error"] = json!({"type":"provider.no-route","message":format!("Model unavailable: native/{}",c.model)});
+                    execution["error"] = json!({"type":"provider.no-route","message":unavailable.as_ref().map_or_else(|| format!("Model unavailable: native/{}",c.model), |selected| format!("Model unavailable: {}/{}", selected.public["providerID"].as_str().unwrap_or(""), selected.public["id"].as_str().unwrap_or("")))});
                 }
                 if result == Err("PROVIDER_AUTH")
                     && state["providerError"]["type"] == "provider.auth"
@@ -844,14 +850,16 @@ impl Adapter {
                 } else {
                     json!({"event":"execution.completed","sessionID":s,"itemID":root,"steps":steps})
                 };
-                if let Some(error) = execution
-                    .get("error")
-                    .filter(|_| result == Err("PROVIDER_AUTH") || goal_failure)
-                {
+                if let Some(error) = execution.get("error").filter(|_| {
+                    result == Err("PROVIDER_AUTH") || goal_failure || unavailable.is_some()
+                }) {
                     event["error"] = error.clone();
                 }
                 if goal_failure {
                     event["_goalFailure"] = json!(true);
+                }
+                if unavailable.is_some() {
+                    event["_modelUnavailable"] = json!(true);
                 }
                 if state["physicalAttempts"].is_number() {
                     event["physicalAttempts"] = state["physicalAttempts"].clone();
@@ -1252,6 +1260,35 @@ impl Engine {
                 .call(json!({"op":"plugins.list","instance":instance}))
                 .await
                 .map(Some);
+        }
+        if op == "generate.text" {
+            if !adapter || !c.tui_compat || self.waits.len() >= 8 {
+                return Err("INVALID_REQUEST");
+            }
+            let (cancel, signal) = opencode_rust::session_execution::CancelSignal::channel();
+            let request = r.clone();
+            let bridge = self.adapter.bridge.clone();
+            let public = id.clone();
+            self.seq += 1;
+            let identity = format!("generation-{}-{}", std::process::id(), self.seq);
+            let task = tokio::spawn(async move {
+                reply(
+                    public,
+                    stateless::text(c, bridge, request, identity, signal).await,
+                );
+            });
+            let (detach, _) = watch::channel(false);
+            self.waits.insert(
+                self.seq,
+                Wait {
+                    id,
+                    detach,
+                    task,
+                    resume: false,
+                    cancel: Some(cancel),
+                },
+            );
+            return Ok(None);
         }
         if op == "vcs.call" {
             if !adapter || !c.tui_compat {

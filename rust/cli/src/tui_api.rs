@@ -23,6 +23,7 @@ pub(super) struct Api {
     worktree_access: Box<dyn Fn(&std::path::Path) -> bool + Send + Sync>,
     config: tui_config::Config,
     catalog: crate::model_selection::Catalog,
+    base_catalog: crate::model_selection::Catalog,
     discovery: tui_discovery::Catalog,
     pub(super) url: Mutex<String>,
     events: Events,
@@ -121,6 +122,7 @@ impl Api {
             project,
             worktree_access,
             catalog: crate::model_selection::Catalog::new(&config.entries, &config.models),
+            base_catalog: crate::model_selection::Catalog::load_base(get("--directory")?),
             config,
             discovery,
             url: Mutex::new(String::new()),
@@ -446,20 +448,24 @@ impl Api {
                     self.event("session.execution.interrupted",json!({"sessionID":sid,"reason":if event["reason"] == "shutdown" {"shutdown"} else {"user"}}));
                 } else {
                     let error = if (event["error"]["type"] == "provider.auth"
-                        || event["_goalFailure"] == true)
+                        || event["_goalFailure"] == true
+                        || event["_modelUnavailable"] == true)
                         && event["error"]["message"].is_string()
                     {
                         event["error"].clone()
                     } else {
                         json!({"type":"provider","message":"Native execution failed"})
                     };
-                    if self.execution_history && event["_goalFailure"] == true {
+                    if self.execution_history
+                        && event["_goalFailure"] == true
+                        && event["_modelUnavailable"] != true
+                    {
                         if let Some(span) = &span {
                             let (agent, model) = self.selected(sid);
                             if !self.save_message(sid, json!({"id":span["id"],"type":"assistant","agent":agent,"model":model,"time":{"created":span["started"],"completed":now()},"content":[],"finish":"error","error":error})) { return; }
                         }
                     }
-                    if self.execution_history && (error["type"] == "provider.auth" || event["_goalFailure"] == true) && !self.save_message(sid,json!({"id":self.id("msg"),"type":"idle","outcome":"failed","error":error,"time":{"created":now()}})) {
+                    if self.execution_history && (error["type"] == "provider.auth" || event["_goalFailure"] == true || event["_modelUnavailable"] == true) && !self.save_message(sid,json!({"id":self.id("msg"),"type":"idle","outcome":"failed","error":error,"time":{"created":now()}})) {
                         self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
                         return;
                     }
@@ -1517,10 +1523,50 @@ async fn route_api(
                 (api.config.providers.is_empty() && id == "rust").then(|| json!({"id":"rust","name":"Experimental native text-only","activation":"enabled","package":"rust"}))
             });
             return match provider {
-                Some(provider) => reply(200, json!({"location":location,"data":provider})),
-                None => failure(404, "Provider not found"),
+                Some(provider) => reply(
+                    200,
+                    json!({"location":{"directory":api.directory},"data":provider}),
+                ),
+                None => reply(
+                    404,
+                    json!({"_tag":"ProviderNotFoundError","providerID":id,"message":format!("Provider not found: {id}")}),
+                ),
             };
         }
+    }
+    if method == "POST"
+        && matches!(
+            path,
+            "/api/experimental/generate/text" | "/api/experimental/generate"
+        )
+    {
+        let model = body
+            .get("model")
+            .cloned()
+            .or_else(|| {
+                api.base_catalog
+                    .default_model()
+                    .map(|model| json!({"providerID":model["providerID"],"id":model["id"]}))
+            })
+            .unwrap_or(Value::Null);
+        if api.base_catalog.find(&model).is_none() {
+            return reply(
+                404,
+                json!({"_tag":"ModelNotFoundError","providerID":model["providerID"],"modelID":model["id"],"message":format!("Model not found: {}/{}",model["providerID"].as_str().unwrap_or(""),model["id"].as_str().unwrap_or(""))}),
+            );
+        }
+        let Some(prompt) = body["prompt"].as_str() else {
+            return failure(400, "Invalid prompt");
+        };
+        return match rpc(
+            state,
+            json!({"op":"generate.text","model":model,"prompt":prompt}),
+        )
+        .await
+        {
+            Ok(value) => reply(200, json!({"data":value})),
+            Err(status) => failure(status, "Generation unavailable"),
+        };
     }
     session_route(state, api, method, path, query, body).await
 }
@@ -1553,9 +1599,7 @@ async fn session_route(
                 .is_none_or(|agent| !api.catalog.valid_agent(agent))
         }) || body.get("model").is_some_and(|v| {
             if api.catalog.configured() {
-                crate::model_selection::explicit(v)
-                    .ok()
-                    .is_none_or(|model| api.catalog.find(&model).is_none())
+                crate::model_selection::explicit(v).is_err()
             } else {
                 v != &api.model()
             }

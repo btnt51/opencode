@@ -16,6 +16,10 @@ impl Catalog {
         let config = tui_config::Config::load(directory);
         Self::new(&config.entries, &config.models)
     }
+    pub(crate) fn load_base(directory: &str) -> Self {
+        let config = tui_config::Config::load_base(directory);
+        Self::new(&config.entries, &config.models)
+    }
     pub(crate) fn new(entries: &[Value], models: &[Value]) -> Self {
         let mut agents = serde_json::Map::new();
         let mut default_agent = None;
@@ -105,8 +109,17 @@ impl Catalog {
             .find(|entry| entry["id"] == agent)
             .and_then(|entry| entry.get("model"))
             .filter(|model| self.find(model).is_some());
+        if let Some(model) = model.filter(|model| self.find(model).is_none()) {
+            return Ok(Some(Selected {
+                public: model.clone(),
+                info: Value::Null,
+                agent: agent.to_owned(),
+                system: None,
+                key: None,
+            }));
+        }
         let info = match model {
-            Some(model) => self.find(model).ok_or("INVALID_REQUEST")?,
+            Some(model) => self.find(model).ok_or("PROVIDER_DISABLED")?,
             None => preferred
                 .and_then(|model| self.find(model))
                 .or_else(|| self.default_model())
@@ -256,6 +269,9 @@ pub(crate) fn switch(
     Ok((previous, model))
 }
 pub(crate) fn prepare(selected: &Selected, input: &mut Value) -> Result<()> {
+    if selected.info["enabled"] == false || selected.info["disabled"] == true {
+        return Err("PROVIDER_DISABLED");
+    }
     let url = selected.info["settings"]["baseURL"]
         .as_str()
         .ok_or("PROVIDER_DISABLED")?;
