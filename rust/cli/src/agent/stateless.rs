@@ -30,6 +30,28 @@ pub(super) async fn text(
         "primary",
     )?;
     crate::model_selection::prepare(&model, &mut input)?;
+    if model.info["package"] == "@opencode/ai/providers/openai/chat" {
+        let url = input["baseURL"].as_str().ok_or("PROVIDER_DISABLED")?;
+        let key = input["headers"]["authorization"]
+            .as_str()
+            .and_then(|value| value.strip_prefix("Bearer "));
+        let system = input["event"]["system"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|part| part["text"].as_str())
+            .collect::<Vec<_>>()
+            .join("\n");
+        let caller = json!({"model":{"id":input["event"]["model"]["id"],"compatibility":model.info["compatibility"]},"prompt":prompt,"system":system,"generation":input["event"]["options"],"headers":input["headers"]});
+        let result = tokio::select! { biased; _ = cancel.cancelled() => return Err("INTERRUPTED"), result = opencode_rust::openai_chat::generate(url,key,&caller,std::time::Duration::from_millis(c.timeout)) => result };
+        return result
+            .map(|value| json!({"text":value["text"]}))
+            .map_err(|error| match error.code.as_str() {
+                "LIMIT_EXCEEDED" => "LIMIT_EXCEEDED",
+                "PROVIDER_PROTOCOL" => "PROVIDER_PROTOCOL",
+                _ => "PROVIDER_FAILED",
+            });
+    }
     let now = crate::retry::now();
     input["nativeSession"] = json!({"id":identity,"projectID":super::worktree_project(&c.directory)?["id"],"agent":model.agent,"model":model.public,"location":{"directory":c.directory},"time":{"created":now,"updated":now},"cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}}});
     input["toolChoice"] = json!("none");

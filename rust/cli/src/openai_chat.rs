@@ -1,0 +1,329 @@
+//! Native OpenAI Chat text generation over HTTP and SSE.
+use futures_util::StreamExt;
+use serde_json::{json, Value};
+use std::{fmt, time::Duration};
+
+const EVENT_LIMIT: usize = 64 * 1024;
+const BODY_LIMIT: usize = 1024 * 1024;
+const TEXT_LIMIT: usize = 64 * 1024;
+
+#[derive(Debug)]
+pub struct Error {
+    pub code: String,
+    pub message: String,
+}
+impl fmt::Display for Error {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(&self.message)
+    }
+}
+impl std::error::Error for Error {}
+fn error(code: &str, message: &str) -> Error {
+    Error {
+        code: code.into(),
+        message: message.into(),
+    }
+}
+
+pub async fn generate(
+    base_url: &str,
+    api_key: Option<&str>,
+    caller: &Value,
+    timeout: Duration,
+) -> Result<Value, Error> {
+    let mut url =
+        reqwest::Url::parse(base_url).map_err(|_| error("INVALID_REQUEST", "Invalid base URL"))?;
+    if !matches!(url.scheme(), "http" | "https")
+        || !url.username().is_empty()
+        || url.password().is_some()
+    {
+        return Err(error("INVALID_REQUEST", "Invalid base URL"));
+    }
+    url.set_path(&format!(
+        "{}/chat/completions",
+        url.path().trim_end_matches('/')
+    ));
+    url.set_query(None);
+    url.set_fragment(None);
+    let model = caller["model"]["id"]
+        .as_str()
+        .ok_or_else(|| error("INVALID_REQUEST", "Missing model"))?;
+    let prompt = caller["prompt"]
+        .as_str()
+        .ok_or_else(|| error("INVALID_REQUEST", "Missing prompt"))?;
+    let mut messages = Vec::new();
+    if let Some(system) = caller["system"]
+        .as_str()
+        .filter(|system| !system.is_empty())
+    {
+        messages.push(json!({"role":"system","content":system}));
+    }
+    messages.push(json!({"role":"user","content":prompt}));
+    let mut body = json!({"model":model,"messages":messages,"stream":true,"stream_options":{"include_usage":true}});
+    if caller["model"]["compatibility"]["supportsUsageInStreaming"] == false {
+        body.as_object_mut().unwrap().remove("stream_options");
+    }
+    let tokens = if caller["model"]["compatibility"]["maxTokensField"] == "max_completion_tokens" {
+        "max_completion_tokens"
+    } else {
+        "max_tokens"
+    };
+    for (source, target) in [
+        ("maxTokens", tokens),
+        ("temperature", "temperature"),
+        ("topP", "top_p"),
+        ("frequencyPenalty", "frequency_penalty"),
+        ("presencePenalty", "presence_penalty"),
+        ("seed", "seed"),
+        ("stop", "stop"),
+    ] {
+        if let Some(value) = caller["generation"]
+            .get(source)
+            .filter(|value| !value.is_null())
+        {
+            body[target] = value.clone();
+        }
+    }
+    let mut headers = reqwest::header::HeaderMap::new();
+    if let Some(values) = caller.get("headers") {
+        let values = values
+            .as_object()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid headers"))?;
+        for (name, value) in values {
+            let name = reqwest::header::HeaderName::from_bytes(name.as_bytes())
+                .map_err(|_| error("INVALID_REQUEST", "Invalid headers"))?;
+            let value = reqwest::header::HeaderValue::from_str(
+                value
+                    .as_str()
+                    .ok_or_else(|| error("INVALID_REQUEST", "Invalid headers"))?,
+            )
+            .map_err(|_| error("INVALID_REQUEST", "Invalid headers"))?;
+            headers.insert(name, value);
+        }
+    }
+    if api_key.is_some() {
+        headers.remove(reqwest::header::AUTHORIZATION);
+    }
+    let client = reqwest::Client::builder()
+        .no_proxy()
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(timeout)
+        .build()
+        .map_err(|_| error("PROVIDER_FAILED", "Unable to create HTTP client"))?;
+    let request = client.post(url).headers(headers).json(&body);
+    let request = match api_key {
+        Some(key) => request.bearer_auth(key),
+        None => request,
+    };
+    let response = request
+        .send()
+        .await
+        .map_err(|_| error("PROVIDER_FAILED", "Provider request failed"))?;
+    if !response.status().is_success() {
+        return Err(error(
+            "PROVIDER_FAILED",
+            "Provider returned an unsuccessful status",
+        ));
+    }
+    if !response
+        .headers()
+        .get(reqwest::header::CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .is_some_and(|value| {
+            value
+                .split(';')
+                .next()
+                .is_some_and(|value| value.trim().eq_ignore_ascii_case("text/event-stream"))
+        })
+    {
+        return Err(error("PROVIDER_PROTOCOL", "Expected an event stream"));
+    }
+    let mut stream = response.bytes_stream();
+    let mut line = Vec::new();
+    let mut data = Vec::new();
+    let mut body_bytes = 0;
+    let mut event_bytes = 0;
+    let mut done = false;
+    let mut state = TextStream::default();
+    while let Some(chunk) = stream.next().await {
+        let chunk = chunk.map_err(|_| error("PROVIDER_FAILED", "Provider stream failed"))?;
+        if chunk.len() > BODY_LIMIT - body_bytes {
+            return Err(error(
+                "LIMIT_EXCEEDED",
+                "Provider response body exceeds the limit",
+            ));
+        }
+        body_bytes += chunk.len();
+        for byte in chunk {
+            if event_bytes == EVENT_LIMIT {
+                return Err(error(
+                    "LIMIT_EXCEEDED",
+                    "Provider SSE event exceeds the limit",
+                ));
+            }
+            event_bytes += 1;
+            if byte != b'\n' {
+                line.push(byte);
+                continue;
+            }
+            if line.last() == Some(&b'\r') {
+                line.pop();
+            }
+            if line.is_empty() {
+                if !done {
+                    done = state.frame(&data)?;
+                }
+                data.clear();
+                event_bytes = 0;
+            } else if let Some(value) = line.strip_prefix(b"data:").filter(|_| !done) {
+                if !data.is_empty() {
+                    data.push(b'\n');
+                }
+                data.extend_from_slice(value.strip_prefix(b" ").unwrap_or(value));
+            }
+            line.clear();
+        }
+    }
+    if !done {
+        if let Some(value) = line.strip_prefix(b"data:") {
+            if !data.is_empty() {
+                data.push(b'\n');
+            }
+            data.extend_from_slice(value.strip_prefix(b" ").unwrap_or(value));
+        }
+        state.frame(&data)?;
+    }
+    state.finish()
+}
+
+#[derive(Default)]
+struct TextStream {
+    text: String,
+    events: Vec<Value>,
+    started: bool,
+    reason: Option<Value>,
+    usage: Option<Value>,
+}
+impl TextStream {
+    fn frame(&mut self, data: &[u8]) -> Result<bool, Error> {
+        if data.is_empty() {
+            return Ok(false);
+        }
+        if data == b"[DONE]" {
+            return Ok(true);
+        }
+        let event: Value = serde_json::from_slice(data)
+            .map_err(|_| error("PROVIDER_PROTOCOL", "Invalid provider event"))?;
+        if event.get("error").is_some_and(|value| !value.is_null()) {
+            return Err(error("PROVIDER_FAILED", "Provider reported an error"));
+        }
+        if let Some(usage) = event.get("usage").filter(|value| value.is_object()) {
+            self.usage = Some(usage_value(usage));
+        }
+        let choice = &event["choices"][0];
+        if let Some(text) = choice["delta"]["content"]
+            .as_str()
+            .filter(|text| !text.is_empty())
+        {
+            if text.len() > TEXT_LIMIT - self.text.len() {
+                return Err(error("LIMIT_EXCEEDED", "Provider text exceeds the limit"));
+            }
+            if self.reason.is_some() {
+                return Err(error("PROVIDER_PROTOCOL", "Content after finish reason"));
+            }
+            if !self.started {
+                self.events.push(json!({"type":"step-start","index":0}));
+                self.events.push(json!({"type":"text-start","id":"text-0"}));
+                self.started = true;
+            }
+            self.text.push_str(text);
+            self.events
+                .push(json!({"type":"text-delta","id":"text-0","text":text}));
+        }
+        if let Some(reason) = choice["finish_reason"].as_str() {
+            let normalized = match reason {
+                "stop" | "end" => "stop",
+                "length" => "length",
+                "content_filter" => "content-filter",
+                "function_call" | "tool_calls" => "tool-calls",
+                _ => {
+                    return Err(error(
+                        "PROVIDER_PROTOCOL",
+                        "Unsupported provider finish reason",
+                    ))
+                }
+            };
+            self.reason = Some(
+                json!({"normalized":normalized,"raw":choice["native_finish_reason"].as_str().unwrap_or(reason)}),
+            );
+        }
+        Ok(false)
+    }
+    fn finish(mut self) -> Result<Value, Error> {
+        let reason = self.reason.ok_or_else(|| {
+            error(
+                "PROVIDER_PROTOCOL",
+                "Provider stream ended without finish reason",
+            )
+        })?;
+        if self.started {
+            self.events.push(json!({"type":"text-end","id":"text-0"}));
+        }
+        if !self.started {
+            self.events.push(json!({"type":"step-start","index":0}));
+        }
+        let mut step = json!({"type":"step-finish","index":0,"reason":reason});
+        let mut finish = json!({"type":"finish","reason":reason});
+        if let Some(usage) = &self.usage {
+            step["usage"] = usage.clone();
+            finish["usage"] = usage.clone();
+        }
+        self.events.extend([step, finish]);
+        let mut result = json!({"text":self.text,"events":self.events,"finishReason":reason});
+        if let Some(usage) = self.usage {
+            result["usage"] = usage;
+        }
+        Ok(result)
+    }
+}
+fn usage_value(raw: &Value) -> Value {
+    let mut usage = json!({"providerMetadata":{"openai":raw}});
+    for (key, value) in [
+        ("inputTokens", raw["prompt_tokens"].as_u64()),
+        ("outputTokens", raw["completion_tokens"].as_u64()),
+        (
+            "cacheReadInputTokens",
+            raw["prompt_tokens_details"]["cached_tokens"].as_u64(),
+        ),
+        (
+            "cacheWriteInputTokens",
+            raw["prompt_tokens_details"]["cache_write_tokens"].as_u64(),
+        ),
+        (
+            "reasoningTokens",
+            raw["completion_tokens_details"]["reasoning_tokens"].as_u64(),
+        ),
+    ] {
+        if let Some(value) = value {
+            usage[key] = json!(value);
+        }
+    }
+    if let Some(input) = usage["inputTokens"].as_u64() {
+        usage["nonCachedInputTokens"] = json!(input.saturating_sub(
+            usage["cacheReadInputTokens"]
+                .as_u64()
+                .unwrap_or(0)
+                .saturating_add(usage["cacheWriteInputTokens"].as_u64().unwrap_or(0))
+        ));
+    }
+    if let Some(total) = raw["total_tokens"].as_u64().or_else(|| {
+        Some(
+            usage["inputTokens"]
+                .as_u64()?
+                .saturating_add(usage["outputTokens"].as_u64()?),
+        )
+    }) {
+        usage["totalTokens"] = json!(total);
+    }
+    usage
+}
