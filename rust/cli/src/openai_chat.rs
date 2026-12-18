@@ -255,6 +255,9 @@ struct TextStream {
     metadata_key: String,
     reasoning_field: Option<String>,
     reasoning_started: bool,
+    reasoning_text_observed: bool,
+    details_observed: bool,
+    details: Vec<Value>,
 }
 #[derive(Default)]
 struct ToolInput {
@@ -269,6 +272,16 @@ impl TextStream {
             self.events.push(json!({"type":"step-start","index":0}));
             self.step_started = true;
         }
+    }
+    fn reasoning_metadata(&self, complete: bool) -> Value {
+        let mut metadata = json!({});
+        if let Some(field) = &self.reasoning_field {
+            metadata["reasoningField"] = json!(field);
+        }
+        if complete && self.details_observed {
+            metadata["reasoningDetails"] = json!(self.details);
+        }
+        json!({self.metadata_key.clone():metadata})
     }
     fn frame(&mut self, data: &[u8]) -> Result<bool, Error> {
         if data.is_empty() {
@@ -297,18 +310,54 @@ impl TextStream {
                     .filter(|text| !text.is_empty())
                     .map(|text| (field.to_owned(), text))
             });
-        if let Some((field, text)) = reasoning {
+        if let Some((field, _)) = &reasoning {
             if self.reasoning_field.is_none() {
-                self.reasoning_field = Some(field);
+                self.reasoning_field = Some(field.clone());
             }
-            let metadata =
-                json!({self.metadata_key.clone():{"reasoningField":self.reasoning_field}});
+            self.reasoning_text_observed = true;
+        }
+        let details = choice["delta"]["reasoning_details"]
+            .as_array()
+            .map(|details| details.iter().filter_map(known_detail).collect::<Vec<_>>());
+        if let Some(details) = &details {
+            self.details_observed = true;
+            for detail in details {
+                append_detail(&mut self.details, detail.clone());
+            }
+        }
+        let detail_text = details
+            .as_ref()
+            .map(|details| {
+                details
+                    .iter()
+                    .filter_map(|detail| match detail["type"].as_str() {
+                        Some("reasoning.text") => detail["text"].as_str(),
+                        Some("reasoning.summary") => detail["summary"].as_str(),
+                        Some("summary") if !self.reasoning_text_observed => {
+                            detail["summary"].as_str()
+                        }
+                        _ => None,
+                    })
+                    .collect::<String>()
+            })
+            .filter(|text| !text.is_empty());
+        let text = detail_text.or_else(|| reasoning.map(|(_, text)| text.to_owned()));
+        let has_content = choice["delta"]["content"]
+            .as_str()
+            .is_some_and(|text| !text.is_empty())
+            || choice["delta"]["tool_calls"]
+                .as_array()
+                .is_some_and(|tools| !tools.is_empty());
+        if text.is_some() || (self.details_observed && has_content && !self.reasoning_started) {
+            let metadata = self.reasoning_metadata(false);
             self.start_step();
             if !self.reasoning_started {
                 self.events.push(json!({"type":"reasoning-start","id":"reasoning-0","providerMetadata":metadata}));
                 self.reasoning_started = true;
             }
-            self.events.push(json!({"type":"reasoning-delta","id":"reasoning-0","text":text,"providerMetadata":metadata}));
+            if let Some(text) = text {
+                self.events.push(json!({"type":"reasoning-delta","id":"reasoning-0","text":text,"providerMetadata":metadata}));
+            }
         }
         if let Some(text) = choice["delta"]["content"]
             .as_str()
@@ -426,8 +475,13 @@ impl TextStream {
                 "Provider stream ended without finish reason",
             )
         })?;
+        if self.details_observed && !self.reasoning_started {
+            self.start_step();
+            self.events.push(json!({"type":"reasoning-start","id":"reasoning-0","providerMetadata":self.reasoning_metadata(false)}));
+            self.reasoning_started = true;
+        }
         if self.reasoning_started {
-            self.events.push(json!({"type":"reasoning-end","id":"reasoning-0","providerMetadata":{self.metadata_key.clone():{"reasoningField":self.reasoning_field}}}));
+            self.events.push(json!({"type":"reasoning-end","id":"reasoning-0","providerMetadata":self.reasoning_metadata(true)}));
         }
         if self.started {
             self.events.push(json!({"type":"text-end","id":"text-0"}));
@@ -464,6 +518,7 @@ impl TextStream {
         self.events.extend([step, finish]);
         let mut result = from_events(&self.events)?;
         result.as_object_mut().unwrap().remove("message");
+        result.as_object_mut().unwrap().remove("reasoning");
         if !calls.is_empty() {
             result["tool_calls"] = json!(calls);
         }
@@ -608,6 +663,13 @@ pub fn from_events(events: &[Value]) -> Result<Value, Error> {
     if let Some(usage) = usage {
         response["usage"] = usage;
     }
+    if content.iter().any(|part| part["type"] == "reasoning") {
+        response["reasoning"] = json!(content
+            .iter()
+            .filter(|part| part["type"] == "reasoning")
+            .filter_map(|part| part["text"].as_str())
+            .collect::<String>());
+    }
     Ok(response)
 }
 
@@ -637,21 +699,158 @@ fn replay_message(message: &Value, metadata_key: &str, model: &Value) -> Result<
         wire["tool_calls"] = json!(calls);
     }
     if !reasoning.is_empty() {
-        let field = model["compatibility"]["reasoningField"]
-            .as_str()
-            .or_else(|| {
-                reasoning.iter().find_map(|part| {
-                    part["providerMetadata"][metadata_key]["reasoningField"].as_str()
-                })
-            })
-            .unwrap_or("reasoning_content");
-        if matches!(field, "role" | "content" | "tool_calls") {
-            return Err(error("INVALID_REQUEST", "Invalid reasoning field"));
-        }
-        wire[field] = json!(reasoning
+        let configured = model["compatibility"]["reasoningField"].as_str();
+        let observed = reasoning
             .iter()
-            .filter_map(|part| part["text"].as_str())
-            .collect::<String>());
+            .find_map(|part| part["providerMetadata"][metadata_key]["reasoningField"].as_str());
+        let observed_details = reasoning
+            .iter()
+            .any(|part| part["providerMetadata"][metadata_key]["reasoningDetails"].is_array());
+        let details: Vec<_> = reasoning
+            .iter()
+            .flat_map(|part| {
+                part["providerMetadata"][metadata_key]["reasoningDetails"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+            })
+            .filter_map(known_detail)
+            .map(|detail| match detail["type"].as_str() {
+                Some("summary") => json!({"type":"summary","summary":detail["summary"]}),
+                Some("encrypted") => json!({"type":"encrypted","encrypted":detail["encrypted"]}),
+                _ => detail,
+            })
+            .collect();
+        let fully_structured = reasoning
+            .iter()
+            .all(|part| part["providerMetadata"][metadata_key]["reasoningDetails"].is_array());
+        let kimi = details
+            .iter()
+            .any(|detail| matches!(detail["type"].as_str(), Some("summary" | "encrypted")));
+        let field = configured
+            .or(observed)
+            .or_else(|| (!fully_structured || kimi).then_some("reasoning_content"));
+        if let Some(field) = field {
+            if matches!(field, "role" | "content" | "refusal" | "tool_calls") {
+                return Err(error("INVALID_REQUEST", "Invalid reasoning field"));
+            }
+            if field != "reasoning_details" {
+                wire[field] = json!(reasoning
+                    .iter()
+                    .filter_map(|part| part["text"].as_str())
+                    .collect::<String>());
+            }
+        }
+        if observed_details && configured.is_none_or(|field| field == "reasoning_details") {
+            wire["reasoning_details"] = json!(details);
+        }
     }
     Ok(wire)
+}
+
+// Decode the two supported detail dialects at their provider boundary. Unknown
+// kinds are observed as an empty list rather than replayed as opaque objects.
+fn known_detail(detail: &Value) -> Option<Value> {
+    let object = detail.as_object()?;
+    let kind = detail["type"].as_str()?;
+    if !object.get("index").is_none_or(Value::is_number) {
+        return None;
+    }
+    match kind {
+        "summary" | "encrypted" => {
+            let key = if kind == "summary" {
+                "summary"
+            } else {
+                "encrypted"
+            };
+            let text = detail[key].as_str()?;
+            let mut result = json!({"type":kind,key:text});
+            if let Some(index) = object.get("index") {
+                result["index"] = index.clone();
+            }
+            Some(result)
+        }
+        "reasoning.text" | "reasoning.summary" | "reasoning.encrypted" => {
+            for key in ["id", "signature"] {
+                if !object
+                    .get(key)
+                    .is_none_or(|value| value.is_null() || value.is_string())
+                {
+                    return None;
+                }
+            }
+            if !object.get("format").is_none_or(Value::is_string) {
+                return None;
+            }
+            let key = match kind {
+                "reasoning.text" => "text",
+                "reasoning.summary" => "summary",
+                _ => "data",
+            };
+            if kind == "reasoning.encrypted" {
+                detail[key].as_str()?;
+            }
+            if !object.get(key).is_none_or(Value::is_string) {
+                return None;
+            }
+            Some(detail.clone())
+        }
+        _ => None,
+    }
+}
+fn append_detail(details: &mut Vec<Value>, detail: Value) {
+    let Some(previous) = details.last_mut() else {
+        details.push(detail);
+        return;
+    };
+    let conflicting = ["id", "index", "format"].iter().any(|key| {
+        previous
+            .get(*key)
+            .filter(|value| !value.is_null())
+            .zip(detail.get(*key).filter(|value| !value.is_null()))
+            .is_some_and(|(previous, current)| previous != current)
+    }) || previous["signature"]
+        .as_str()
+        .is_some_and(|value| !value.is_empty())
+        && detail["signature"]
+            .as_str()
+            .is_some_and(|value| !value.is_empty())
+        && previous["signature"] != detail["signature"];
+    let kind = detail["type"].as_str().unwrap_or("");
+    if conflicting
+        || previous["type"] != kind
+        || !matches!(kind, "reasoning.text" | "reasoning.summary" | "summary")
+    {
+        details.push(detail);
+        return;
+    }
+    let key = if kind == "reasoning.text" {
+        "text"
+    } else {
+        "summary"
+    };
+    let text = format!(
+        "{}{}",
+        previous[key].as_str().unwrap_or(""),
+        detail[key].as_str().unwrap_or("")
+    );
+    let signature = previous
+        .get("signature")
+        .filter(|value| value.as_str().is_some_and(|value| !value.is_empty()))
+        .cloned();
+    let format = previous
+        .get("format")
+        .filter(|value| value.as_str().is_some_and(|value| !value.is_empty()))
+        .cloned();
+    previous
+        .as_object_mut()
+        .unwrap()
+        .extend(detail.as_object().unwrap().clone());
+    previous[key] = json!(text);
+    if let Some(signature) = signature {
+        previous["signature"] = signature;
+    }
+    if let Some(format) = format {
+        previous["format"] = format;
+    }
 }
