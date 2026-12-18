@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mini-errors-implementation-v1.0.md]
+context: [specs/rust-m5-moon-text-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -535,6 +535,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-mini-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mini-errors-tester-v1.0.md) проверить HTTP400 и закрытие потока MiniMax с повтором защитных проверок Groq.
 
+### 6-003.moonshot-chat.text. Текст Moonshot Chat
+
+По [заданию исполнителю](../../specs/rust-m5-moon-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-moon-text-tester-v1.0.md) подключить оба пакета и сопоставить девять потоков Kimi.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -930,6 +934,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью ME01–ME04 подтвердило сохранение утверждений Groq при выделении общей проверки отмены. Замечаний нет.
 
+### 6-003.moonshot-chat.text. Полнота группы 57 Moonshot Chat
+
+После P2 MS03 и предупреждения Clippy добавлены профили и именованный тип. После E0425 проверена подготовка SSE, исправлен повтор K3 без маркера конца. Независимое повторное ревью MS02–03 прошло без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1150,6 +1158,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 46 выполнить MR04, сверить шесть связей и повторить полный набор Rust.
 
 Для группы 45 выполнить ME04, подтвердить обе формы восстановления, повторить полный набор Rust и прерывание провайдера.
+
+Для группы 57 выполнить MS05, проверить исходные записи, M4, прежние пакеты и полный набор Rust.
 
 ## Контрольные точки
 
@@ -1541,3 +1551,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.minimax-chat.errors. Ошибки, отмена и восстановление MiniMax Chat
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.minimax-chat.errors/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `29ea70aa1e73e580a9001ae63115b9067332521f`. 20 целевых тестов из 127 успешных Rust, 10 пропущено. Два публичных сценария повторены, 29 подтверждены на прежнем SHA-256 бинарного файла. Облачный сервис не проверялся.
+
+### 6-003.moonshot-chat.text. Текстовый маршрут Moonshot Chat
+
+[Приёмка на попытке 4/14](../../specs/evidence/rust-m5/6-003.moonshot-chat.text/attempt-04.json). Осталось 10 попыток этого бюджета. Продуктовый коммит `f41008ed3c57e98f58bc6dd4fb746d9b927db2ab`. 25 целевых тестов из 129 успешных Rust, 10 пропущено. 32 публичные проверки на новой сборке и 35 кэшированных задач корневой проверки прошли. Привязки других API оставлены по коду.

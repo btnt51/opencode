@@ -31365,7 +31365,84 @@
           "product_revision": "29ea70aa1e73e580a9001ae63115b9067332521f"
         }
       ]
+    },
+    "M5.03.r.moonshot-chat.text": {
+      "budget_id": "M5.03.r.moonshot-chat.text",
+      "aliases": [
+        "6-003.moonshot-chat.text"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.moonshot-chat.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.moonshot-chat.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T16:19:13.644183+00:00",
+          "scope": "Группа 57 Moonshot Chat. Сопоставить прямой текстовый запрос, потоковый ответ и EOF с релизом.",
+          "ended_at": "2026-12-18T16:28:00.551169+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.moonshot-chat.text/attempt-01.json",
+              "sha256": "d6a5ef109ccc73547bab7639ee0365302ac7a69328375dc0aa91adfe04232640"
+            }
+          ],
+          "reason": "P2 MS03. Девять записей покрыты, но нет самостоятельных проверок настроек, произвольных строк, явного ключа и отказа до сети."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T16:28:01.074718+00:00",
+          "scope": "Дополнить только тесты MS03. Проверить обе формы пакета и полный набор.",
+          "ended_at": "2026-12-18T16:31:39.232800+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.moonshot-chat.text/attempt-02.json",
+              "sha256": "1fa16fc3d61d6e145ecf7cd504007d347f480e39654678f8c3db8207e8c423c5"
+            }
+          ],
+          "reason": "Новый контроль MS03 не компилируется. Отсутствует функция sse в moonshot_chat_text.rs:287."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T16:32:18.184773+00:00",
+          "scope": "После сверки аналитиком устранить E0425 и исправить контроль настоящего EOF на записи K3, сохранив исходный replay.",
+          "ended_at": "2026-12-18T16:50:57.218662+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.moonshot-chat.text/attempt-03.json",
+              "sha256": "fe203da2422b07e70eeb5d9ac5657b24959dd70a04bd79e64d28748cb32f7efc"
+            }
+          ],
+          "reason": "Проверки и ревью прошли. При подготовке акта локальный служебный кэш превысил ограничение длины аргумента команды записи."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-18T16:50:58.468901+00:00",
+          "scope": "Уменьшить локальный служебный кэш и подтвердить акт по неизменным входам и проверкам f41008ed3c.",
+          "ended_at": "2026-12-18T16:51:11.343584+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.moonshot-chat.text/attempt-04.json",
+              "sha256": "335d855a45dcb812516debdf92a2298b53e81969d0ae308fb994463013522dc7"
+            }
+          ],
+          "outcome": "Девять записей Kimi, отдельный EOF K3 и оба точных пакета Moonshot Chat подтверждены. Сохранены настройки reasoning, метаданные moonshot и токены кеша.",
+          "product_revision": "f41008ed3c57e98f58bc6dd4fb746d9b927db2ab"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T16:18:55.226083+00:00"
+  "updated_at": "2026-12-18T16:51:11.343584+00:00"
 }

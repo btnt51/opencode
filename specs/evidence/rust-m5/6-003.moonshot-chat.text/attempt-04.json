@@ -1,0 +1,738 @@
+{
+  "story": "6-003.moonshot-chat.text",
+  "task": "M5.03.r.moonshot-chat.text",
+  "attempt": 4,
+  "status": "accepted",
+  "scope": "Уменьшить локальный служебный кэш и подтвердить акт по неизменным входам и проверкам f41008ed3c.",
+  "result": "Девять записей Kimi, отдельный EOF K3 и оба точных пакета Moonshot Chat подтверждены. Сохранены настройки reasoning, метаданные moonshot и токены кеша.",
+  "platform": "linux-arm64",
+  "product_revision": "f41008ed3c57e98f58bc6dd4fb746d9b927db2ab",
+  "product_branch": "epic-six",
+  "binary_sha256": "7660c12ebb7bfeb3f9abbaf7659700d21523b8a191aaf5058b5e577eb67cc113",
+  "cli_tree": "41cd819e3c6c43674ebe8ba6e4c7a38b089dc812",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 129,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "00697a7305010a1d1925c559e8ef49032300afe6ab22d80bb0021783f542f063",
+      "clippy": "3fa831f75b32148a19bb197ab073d3c9ce71f1d4e1d45be336ee769963829a39",
+      "build": "802338ffbeb86143ebd68dfca793bdd6ab761da92285bcb9c5466df19a78e8dc",
+      "cargo-tests": "10aed7779baf06f2dc66699cc8eee125c36f1bab9408f6451c38c25f1b487068"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "a710fb2a777e76760b5e0d78fbd9d5df031f1652eb0041bda6d7a6abd4ee7d9b"
+  },
+  "public": [
+    {
+      "suite": "moon-text",
+      "passed": [
+        "test_both_moonshot_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b053a83ebd1248f30e5e9a42189d6421f04a4f0d0e0e50e9af717a06f72a26f6"
+    },
+    {
+      "suite": "mini-text",
+      "passed": [
+        "test_text_generation_uses_minimax_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0dcc86b7548b1d55e30e1f505967331c4c3d4970429c34f8d0c767e3eda3c7e7"
+    },
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ee7172b4651c10be9a5a6438cff8ae6582b2aedcccc1e9629ab5170de862b3fa"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "aa60b78fffedbd4e6ff1db7b468374157facf9c1122710f1293986d66d28e403"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e144992512d66a5fc05fe8545b5a8b3fc5cf4629614646a2544f192d18dfe344"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "44210abfb009505f0f57026b11698f9859e44ca518c5185124d60fa77aac4772"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e0a9b50c80878de972b58bc7dd778a4bb6842930d8e3483914d1b6be8b62b2a4"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5d3392bcccdd0da525ad7b557477f30674587c35111fa131b0ebc502f70df960"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e9e6affaac4f20c6acad4bc07901c200ac9c139461785c32e2ad6990d51caf6f"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4a138114dbce8844345c5f31dfa0aa8381d20586f7402b7beb85bda10ab76078"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f091e6524def8712daeb6e886249ce08940d41f9ce4d9f526124e968e24cfd47"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ecf2feeb90e4e932e22c65e66acf0d81705db61d48c969102fb0579aa40d1070"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "60787c44700dc13717865cb56e9167feefb068d5871ebac3301bce4a8f8e2dd8"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b6374dba36c24e59d81b7aa6d18286c8e6194b4e7e70edf67d4813b069a2b607"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Пять связанных случаев Moonshot, из них три содержат Chat, шесть сценариев Chat и четыре общих. Девять записей Kimi. Исходники и тесты проверены на обеих текущих ревизиях. Ранний исторический перечень не имеет выбранных примеров этих ячеек.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/k3-streams-text-with-default-effort.json": "563f01c88f5f02c1b7c18d5353515d64ff6f1ee8f369e8715ff8d7d41233d91e",
+      "specs/evidence/rust-m5/6-003.minimax-chat.errors/attempt-01.json": "7bcb09ad767a1154fd50bd1df50fd82977f692965beffbe6ad8f13881b3ae522",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/verification.md": "e835cf5115fa1fcd83a1aa6df99cb9e37e8d6ea13361e9f2564e48c847e95e5c",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/k3-streams-text-with-high-effort.json": "381124f41086912aaeda5adf5a0369ddc660fb10c5f166d300b693f8002f0695",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/k3-streams-text-with-low-effort.json": "06c34ebe29aa41ee95b3b1ab512768d3b3e0536276128c68fbe7d9bef617d341",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/k3-streams-text-with-max-effort.json": "1b32bedf5859d95b52d9a96621ba17f3912afb2c849c6d7c4bcc5a1ed1aaa5a7",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-6-streams-text-with-default-thinking.json": "19416777f8102da48123686dec36c55e41a771071f3d9ce9515bbfba932150c4",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-6-streams-text-with-disabled-thinking.json": "93a29ce99d8aaf4d83f95190d31d19331e53f865267e01118eadcef87d68255c",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-6-streams-text-with-enabled-thinking.json": "07723d946e1380564ce79f6976ee59f8d032416f5d8db81e96c9573c811654f2",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-7-code-highspeed-streams-text-with-default-thinking.json": "f63dfb3482c7a0fe895df5e8821479fd2b53a5c174a8b7b679e5061201429183",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-7-code-streams-text-with-default-thinking.json": "92d07bb547ce08913a424f0bbe785d85e8ab4f8e996a463db4dbdf9449338faf"
+    },
+    "pinned_files": {
+      "packages/ai/test/provider/openai-chat.test.ts": "7b8a2fd59e3341ce84e1149b0d9bd21fc3c344b8f3f296e65eb1ad8a9a5c8265",
+      "packages/ai/test/provider-error.test.ts": "6d765bcd89f91c082719f1672e334c005c6bf141290880f30d2cdd97d98e6ba2",
+      "packages/ai/test/raw-events.test.ts": "ac9c7c5ea896d6c96f4c485f1c14e20f51408479721ba661e4bbace38c5cd770",
+      "packages/ai/src/protocols/openai-chat.ts": "7844a969c3ccb9bf2542333c4ae463711ca2f6beeca2267271225f3ec633ce7b",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/src/providers/moonshot.ts": "e226cf816a1030e7ff286dd4a8ec3113595de2a1ed9c4e4a5d0b1c1bc7c05b98",
+      "packages/ai/src/providers/moonshot/chat.ts": "8d4d5ee06063521a15aa2a7d1e2842912aaa26207594d539c1c5ec7653e9206f",
+      "packages/ai/test/provider/moonshot.test.ts": "d1cd041e8080420988bfef1a1e64146f1aabf45b9bf7d219066c37fb40c9fa17",
+      "packages/ai/test/provider/moonshot.recorded.test.ts": "49e71a7a6766168bcbac119fa45d618bfab6455bae32e4ec7e4016cbf45646cf",
+      "packages/ai/test/fixtures/recordings/moonshot-chat/k3-streams-text-with-high-effort.json": "381124f41086912aaeda5adf5a0369ddc660fb10c5f166d300b693f8002f0695",
+      "packages/ai/test/fixtures/recordings/moonshot-chat/k3-streams-text-with-low-effort.json": "06c34ebe29aa41ee95b3b1ab512768d3b3e0536276128c68fbe7d9bef617d341",
+      "packages/ai/test/fixtures/recordings/moonshot-chat/k3-streams-text-with-max-effort.json": "1b32bedf5859d95b52d9a96621ba17f3912afb2c849c6d7c4bcc5a1ed1aaa5a7",
+      "packages/ai/test/fixtures/recordings/moonshot-chat/kimi-k2-6-streams-text-with-default-thinking.json": "19416777f8102da48123686dec36c55e41a771071f3d9ce9515bbfba932150c4",
+      "packages/ai/test/fixtures/recordings/moonshot-chat/kimi-k2-6-streams-text-with-disabled-thinking.json": "93a29ce99d8aaf4d83f95190d31d19331e53f865267e01118eadcef87d68255c",
+      "packages/ai/test/fixtures/recordings/moonshot-chat/kimi-k2-6-streams-text-with-enabled-thinking.json": "07723d946e1380564ce79f6976ee59f8d032416f5d8db81e96c9573c811654f2",
+      "packages/ai/test/fixtures/recordings/moonshot-chat/kimi-k2-7-code-highspeed-streams-text-with-default-thinking.json": "f63dfb3482c7a0fe895df5e8821479fd2b53a5c174a8b7b679e5061201429183",
+      "packages/ai/test/fixtures/recordings/moonshot-chat/kimi-k2-7-code-streams-text-with-default-thinking.json": "92d07bb547ce08913a424f0bbe785d85e8ab4f8e996a463db4dbdf9449338faf",
+      "packages/ai/test/fixtures/recordings/moonshot-chat/k3-streams-text-with-default-effort.json": "563f01c88f5f02c1b7c18d5353515d64ff6f1ee8f369e8715ff8d7d41233d91e"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "900759bb6c5022ca04bd41ab8b81795bd1af18147d06d0e48388139af91f58a3",
+  "briefs": {
+    "rust-m5-moon-text-implementation-v1.0.md": "5dc6b5586a31f6f344effbf599ba340ad28046528ab810c1c79884c8d8e33dba",
+    "rust-m5-moon-text-tester-v1.0.md": "a8ae12af2a8e58d9af437cf911cf2c2c279abcd5e6cdaa72df1d40e2f62e3222"
+  },
+  "changes": [
+    "rust/cli/src/agent/stateless.rs",
+    "rust/cli/src/model_selection.rs",
+    "rust/cli/src/openai_chat.rs",
+    "rust/cli/tests/fixtures/moonshot-chat/k3-streams-text-with-default-effort.json",
+    "rust/cli/tests/fixtures/moonshot-chat/k3-streams-text-with-high-effort.json",
+    "rust/cli/tests/fixtures/moonshot-chat/k3-streams-text-with-low-effort.json",
+    "rust/cli/tests/fixtures/moonshot-chat/k3-streams-text-with-max-effort.json",
+    "rust/cli/tests/fixtures/moonshot-chat/kimi-k2-6-streams-text-with-default-thinking.json",
+    "rust/cli/tests/fixtures/moonshot-chat/kimi-k2-6-streams-text-with-disabled-thinking.json",
+    "rust/cli/tests/fixtures/moonshot-chat/kimi-k2-6-streams-text-with-enabled-thinking.json",
+    "rust/cli/tests/fixtures/moonshot-chat/kimi-k2-7-code-highspeed-streams-text-with-default-thinking.json",
+    "rust/cli/tests/fixtures/moonshot-chat/kimi-k2-7-code-streams-text-with-default-thinking.json",
+    "rust/cli/tests/moonshot_chat_text.rs",
+    "rust/cli/tests/test_moonshot_chat_product.py"
+  ],
+  "public_passed": 32,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_text.rs",
+      "git_object": "59d2deb2d41509e769d721016677e3c5a2b53adb"
+    },
+    {
+      "path": "rust/cli/tests/test_alibaba_chat_product.py",
+      "git_object": "08535ca224c6b824a8cbbe972f08f9584002e7bd"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    },
+    {
+      "path": "rust/cli/tests/groq_chat_text.rs",
+      "git_object": "6153bc114700801e028e71d68441e1f61a8093b9"
+    },
+    {
+      "path": "rust/cli/tests/test_groq_chat_product.py",
+      "git_object": "e73e24ec3c0dcd1fc5a2d412325f8bd11002a350"
+    },
+    {
+      "path": "rust/cli/tests/minimax_chat_text.rs",
+      "git_object": "c4637ba0d915f873ba25351f2f722064779e3edd"
+    },
+    {
+      "path": "rust/cli/tests/test_minimax_chat_product.py",
+      "git_object": "b2e22ce803b3d9b064bef09a126ce9b54bbbbcca"
+    }
+  ],
+  "requirements": "MS01–MS05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:moonshot-chat#stream.eof",
+        "protocol:moonshot-chat#text.request",
+        "protocol:moonshot-chat#text.response"
+      ],
+      "id": "M5.03.r.moonshot-chat.text",
+      "protocol_id": "protocol:moonshot-chat"
+    },
+    "source_group": "/groups/57",
+    "associated_cases": {
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > assembles streamed tool call input": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1029",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > attaches signature-only details that arrive after content": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1024",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > displays Kimi summaries and replays reasoning_content when no scalar reasoning streams": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1017",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > does not finalize streamed tool calls when content is filtered": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1032",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies OpenRouter typed policy errors across its API skins": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1610",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.request"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/raw-events.test.ts#raw provider events > stream emits every frame before its own events only when requested": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1584",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.response"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/moonshot.test.ts#Moonshot composes shared protocols with explicit endpoints and bearer authentication": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/901",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false,
+        "applicability": "Chat only, explicit synthetic credentials. Other portions owned by AnthropicMessages and OpenResponses."
+      },
+      "packages/ai/test/provider/moonshot.test.ts#Moonshot lowers API-specific reasoning options without adding unrelated controls": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/904",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false,
+        "applicability": "Chat only, effort and thinking."
+      },
+      "packages/ai/test/provider/moonshot.test.ts#Moonshot preserves default reasoning across model IDs on custom endpoints": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/902",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false,
+        "applicability": "Chat with explicit x-api-key and five model IDs."
+      },
+      "packages/ai/test/provider/moonshot.test.ts#Moonshot retains unsigned and signed Messages reasoning and projects tool schemas": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/906",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false,
+        "applicability": "K only. AnthropicMessages."
+      },
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies provider token limit messages as context overflow": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1599",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/moonshot.test.ts#Moonshot honors fallback credentials and final HTTP body overlays": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/903",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": false,
+        "applicability": "K only. OpenResponses."
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > applies serializable HTTP overlays after payload lowering": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/978",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > does not replay reasoning details when the model declares another reasoning field": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1003",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/raw-events.test.ts#raw provider events > generate ignores raw events": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1585",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": true
+      }
+    },
+    "library_checks": {
+      "moonshot_chat_text": [
+        "nine_moonshot_streams_replay_usage_and_reasoning_without_reserialization",
+        "moonshot_model_defaults_options_auth_and_validation_are_public"
+      ],
+      "alibaba_chat_text": [
+        "http_overrides_preserve_query_metadata_and_authorization_priority",
+        "overflow_and_policy_classification_cover_public_fixtures",
+        "content_filter_keeps_partial_tool_input_without_executable_call",
+        "history_messages_match_public_transformation_cases",
+        "qwen_disabled_matches_reference_with_sentinel_and_eof",
+        "alibaba_provider_options_map_to_wire_fields",
+        "streamed_tool_input_deltas_are_incremental_and_complete",
+        "raw_frames_are_opt_in_and_generation_results_match",
+        "reasoning_and_usage_regressions_remain_supported"
+      ],
+      "openai_chat_usage_cache": [
+        "from_events_preserves_reasoning_order_and_finish_usage_precedence",
+        "copilot_cost_and_negative_provider_cost_are_normalized_safely",
+        "deepseek_reasoning_metadata_roundtrips_into_assistant_wire_message",
+        "prompt_cache_key_requires_capability_and_cache_enabled",
+        "xai_uses_grok_conversation_header_instead_of_prompt_cache_body",
+        "nested_and_top_level_cache_counters_are_mapped_without_synthetic_zeros",
+        "reasoning_usage_counts_preserve_total_tokens"
+      ],
+      "openai_chat_reasoning_continuation": [
+        "from_events_keeps_reasoning_order_and_multiple_parts",
+        "from_events_preserves_finish_usage_precedence_and_multiple_reasoning_parts",
+        "compatibility_reasoning_field_controls_wire_serialization",
+        "summary_and_encrypted_details_accumulate_independently",
+        "reasoning_and_details_roundtrip_as_reasoning_wire_fields",
+        "unknown_reasoning_details_are_dropped_but_reasoning_continues",
+        "reasoning_details_limits_are_safe_and_recover"
+      ]
+    },
+    "focus_sha256": "95064cd9a737c64eac1bd032fa0ae5063490e660ee45996914dd261f8d65933c",
+    "recordings": [
+      {
+        "file": "specs/evidence/rust-m5/6-003.moonshot-chat.text/k3-streams-text-with-default-effort.json",
+        "passingTitle": 878,
+        "title": "K3 streams text with default effort",
+        "frames": 153,
+        "usage": {
+          "prompt_tokens": 101,
+          "completion_tokens": 162,
+          "total_tokens": 263,
+          "completion_tokens_details": {
+            "reasoning_tokens": 147
+          },
+          "prompt_tokens_details": {}
+        }
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.moonshot-chat.text/k3-streams-text-with-high-effort.json",
+        "passingTitle": 880,
+        "title": "K3 streams text with high effort",
+        "frames": 65,
+        "usage": {
+          "prompt_tokens": 102,
+          "completion_tokens": 74,
+          "total_tokens": 176,
+          "completion_tokens_details": {
+            "reasoning_tokens": 59
+          },
+          "prompt_tokens_details": {}
+        }
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.moonshot-chat.text/k3-streams-text-with-low-effort.json",
+        "passingTitle": 879,
+        "title": "K3 streams text with low effort",
+        "frames": 62,
+        "usage": {
+          "prompt_tokens": 102,
+          "completion_tokens": 71,
+          "total_tokens": 173,
+          "completion_tokens_details": {
+            "reasoning_tokens": 56
+          },
+          "prompt_tokens_details": {}
+        }
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.moonshot-chat.text/k3-streams-text-with-max-effort.json",
+        "passingTitle": 881,
+        "title": "K3 streams text with max effort",
+        "frames": 174,
+        "usage": {
+          "prompt_tokens": 101,
+          "completion_tokens": 183,
+          "total_tokens": 284,
+          "cached_tokens": 101,
+          "completion_tokens_details": {
+            "reasoning_tokens": 168
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          }
+        }
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-6-streams-text-with-default-thinking.json",
+        "passingTitle": 890,
+        "title": "kimi-k2.6 streams text with default thinking",
+        "frames": 256,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 255,
+          "total_tokens": 278,
+          "completion_tokens_details": {
+            "reasoning_tokens": 251
+          }
+        }
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-6-streams-text-with-disabled-thinking.json",
+        "passingTitle": 891,
+        "title": "kimi-k2.6 streams text with disabled thinking",
+        "frames": 6,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 5,
+          "total_tokens": 28,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1
+          }
+        }
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-6-streams-text-with-enabled-thinking.json",
+        "passingTitle": 892,
+        "title": "kimi-k2.6 streams text with enabled thinking",
+        "frames": 278,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 277,
+          "total_tokens": 300,
+          "cached_tokens": 23,
+          "completion_tokens_details": {
+            "reasoning_tokens": 273
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 23
+          }
+        }
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-7-code-highspeed-streams-text-with-default-thinking.json",
+        "passingTitle": 894,
+        "title": "kimi-k2.7-code-highspeed streams text with default thinking",
+        "frames": 89,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 88,
+          "total_tokens": 111,
+          "completion_tokens_details": {
+            "reasoning_tokens": 84
+          }
+        }
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.moonshot-chat.text/kimi-k2-7-code-streams-text-with-default-thinking.json",
+        "passingTitle": 893,
+        "title": "kimi-k2.7-code streams text with default thinking",
+        "frames": 185,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 184,
+          "total_tokens": 207,
+          "completion_tokens_details": {
+            "reasoning_tokens": 180
+          }
+        }
+      }
+    ],
+    "text": "37887",
+    "additional_control": "K3 default, clean EOF without [DONE]"
+  },
+  "limits": "Только Chat через контролируемый HTTP/SSE с синтетическими ключами. Без облачного сервиса, автоматического чтения переменных окружения и исполнения других API.",
+  "review_triage": "После P2 MS03 и предупреждения Clippy добавлены профили и именованный тип. После E0425 проверена подготовка SSE, исправлен повтор K3 без маркера конца. Независимое повторное ревью MS02–03 прошло без замечаний."
+}
