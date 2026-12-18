@@ -116,6 +116,7 @@ where
         .then(|| crate::mistral_chat::request(caller))
         .transpose()?;
     let caller = prepared.as_ref().unwrap_or(caller);
+    let openrouter = caller["model"]["route"]["id"] == "openrouter";
     let alibaba = caller["model"]["route"]["id"] == "alibaba-chat";
     let groq = caller["model"]["route"]["id"] == "groq-chat";
     let minimax = caller["model"]["route"]["id"] == "minimax-chat";
@@ -124,7 +125,9 @@ where
         caller["model"]["route"]["id"].as_str(),
         Some("zai-chat" | "zai-coding-chat")
     );
-    let namespace = if zai {
+    let namespace = if openrouter {
+        "openrouter"
+    } else if zai {
         "zai"
     } else if moonshot {
         "moonshot"
@@ -135,7 +138,7 @@ where
     } else {
         "alibaba"
     };
-    let normalized = (alibaba || groq || minimax || moonshot || zai)
+    let normalized = (alibaba || groq || minimax || moonshot || zai || openrouter)
         .then(|| {
             let mut caller = caller.clone();
             if !caller["model"]["compatibility"].is_object() {
@@ -152,6 +155,7 @@ where
                 });
             }
             if !minimax
+                && !openrouter
                 && caller["model"]["compatibility"]
                     .get("reasoningField")
                     .is_none()
@@ -185,7 +189,7 @@ where
             {
                 caller["model"]["compatibility"]["requireReasoning"] = json!(false);
             }
-            if moonshot {
+            if moonshot || openrouter {
                 if !caller["model"]["capabilities"].is_object() {
                     caller["model"]["capabilities"] = json!({});
                 }
@@ -203,8 +207,11 @@ where
             {
                 caller["model"]["compatibility"]["zaiToolStream"] = json!(false);
             }
-            if groq || minimax || moonshot || zai {
+            if groq || minimax || moonshot || zai || openrouter {
                 merge_model_options(&mut caller)?;
+            }
+            if openrouter {
+                router_policy(&mut caller);
             }
             Ok::<_, Error>(caller)
         })
@@ -243,6 +250,20 @@ where
         .as_str()
         .or_else(|| caller["model"]["provider"].as_str())
         .unwrap_or("openai");
+    let mut cache_remaining = 4;
+    let mut tools = caller.get("tools").cloned();
+    if openrouter {
+        if let Some(tools) = tools.as_mut().and_then(Value::as_array_mut) {
+            for tool in tools {
+                if let Some(cache) = router_cache(tool, &mut cache_remaining) {
+                    tool["cache_control"] = cache;
+                }
+                if let Some(tool) = tool.as_object_mut() {
+                    tool.remove("cache");
+                }
+            }
+        }
+    }
     let messages = if let Some(messages) = caller.get("messages") {
         lower_messages(
             messages
@@ -251,6 +272,7 @@ where
             metadata_key,
             &caller["model"],
             alibaba,
+            &mut cache_remaining,
         )?
     } else {
         let prompt = caller["prompt"]
@@ -294,7 +316,7 @@ where
     if caller["model"]["compatibility"]["supportsStore"] == true {
         body["store"] = json!(caller["generation"]["store"].as_bool().unwrap_or(false));
     }
-    if let Some(tools) = caller.get("tools") {
+    if let Some(tools) = tools {
         if !tools.is_array() {
             return Err(error("INVALID_REQUEST", "Invalid tools"));
         }
@@ -357,6 +379,9 @@ where
     }
     if zai {
         zai_options(caller, &mut body)?;
+    }
+    if openrouter {
+        openrouter_options(caller, &mut body);
     }
     if let Some(extra) = caller["http"]["body"].as_object() {
         body.as_object_mut().unwrap().extend(extra.clone());
@@ -1133,6 +1158,24 @@ fn replay_message(message: &Value, metadata_key: &str, model: &Value) -> Result<
             wire[field] = json!("");
         }
     }
+    if model["route"]["id"] == "openrouter" {
+        let details = wire.get("reasoning_details").cloned();
+        wire.as_object_mut().unwrap().remove("reasoning_content");
+        wire.as_object_mut().unwrap().remove("reasoning_text");
+        wire.as_object_mut().unwrap().remove("reasoning");
+        let text = reasoning
+            .iter()
+            .filter_map(|part| part["text"].as_str())
+            .collect::<String>();
+        if !text.is_empty()
+            && details
+                .as_ref()
+                .and_then(Value::as_array)
+                .is_some_and(|details| !details.is_empty())
+        {
+            wire["reasoning"] = json!(text);
+        }
+    }
     Ok(wire)
 }
 
@@ -1634,10 +1677,12 @@ fn lower_messages(
     metadata_key: &str,
     model: &Value,
     alibaba: bool,
+    cache_remaining: &mut usize,
 ) -> Result<Vec<Value>, Error> {
     let mut messages: Vec<Value> = Vec::new();
     let mut attachments = Vec::new();
     let bridge = model["compatibility"]["requireAssistantAfterTool"] == true;
+    let openrouter = model["route"]["id"] == "openrouter";
     for message in input {
         if message["role"] == "system" && messages.iter().any(|message| message["role"] != "system")
         {
@@ -1715,7 +1760,12 @@ fn lower_messages(
                         .map(str::to_owned)
                         .unwrap_or_else(|| result["value"].to_string())
                 };
-                let content = if alibaba && part.get("cache").is_some() {
+                let router_cache = openrouter
+                    .then(|| router_cache(part, cache_remaining))
+                    .flatten();
+                let content = if let Some(cache) = router_cache {
+                    json!([{"type":"text","text":text,"cache_control":cache}])
+                } else if alibaba && part.get("cache").is_some() {
                     json!([{"type":"text","text":text,"cache_control":{"type":"ephemeral"}}])
                 } else {
                     json!(text)
@@ -1752,6 +1802,12 @@ fn lower_messages(
                     if let Some(cache_control) = part.get("cache_control") {
                         text["cache_control"] = cache_control.clone();
                     }
+                    if let Some(cache) = openrouter
+                        .then(|| router_cache(part, cache_remaining))
+                        .flatten()
+                    {
+                        text["cache_control"] = cache;
+                    }
                     if alibaba && part.get("cache").is_some() {
                         text["cache_control"] = json!({"type":"ephemeral"});
                     }
@@ -1773,7 +1829,29 @@ fn lower_messages(
             };
             messages.push(json!({"role":"user","content":content}));
         } else {
-            messages.push(replay_message(message, metadata_key, model)?);
+            let mut wire = replay_message(message, metadata_key, model)?;
+            if openrouter && matches!(message["role"].as_str(), Some("system" | "assistant")) {
+                if let Some(parts) = message["content"].as_array() {
+                    let content: Vec<_> = parts
+                        .iter()
+                        .filter(|part| part["type"] == "text")
+                        .map(|part| {
+                            let mut text = json!({"type":"text","text":part["text"]});
+                            if let Some(cache) = router_cache(part, cache_remaining) {
+                                text["cache_control"] = cache;
+                            }
+                            text
+                        })
+                        .collect();
+                    if content
+                        .iter()
+                        .any(|part| part.get("cache_control").is_some())
+                    {
+                        wire["content"] = json!(content);
+                    }
+                }
+            }
+            messages.push(wire);
         }
     }
     flush_attachments(&mut messages, &mut attachments, bridge);
@@ -2117,4 +2195,255 @@ fn quota_text(text: &str) -> bool {
         }
         true
     })
+}
+
+fn openrouter_options(caller: &Value, body: &mut Value) {
+    let options = caller.get("providerOptions").and_then(Value::as_object);
+    let mut extensions = serde_json::Map::new();
+    if let Some(options) = options {
+        for (key, value) in options {
+            let valid = match key.as_str() {
+                "models" => value
+                    .as_array()
+                    .is_some_and(|values| values.iter().all(Value::is_string)),
+                "plugins" => value
+                    .as_array()
+                    .is_some_and(|values| values.iter().all(Value::is_object)),
+                "provider" | "debug" | "web_search_options" | "reasoning" => value.is_object(),
+                "user" => value.is_string(),
+                "usage" | "promptCacheKey" => false,
+                _ => !body.as_object().unwrap().contains_key(key),
+            };
+            if valid {
+                extensions.insert(key.clone(), value.clone());
+            }
+        }
+    }
+    if let Some(mut reasoning) = extensions.remove("reasoning") {
+        if let (Some(budget), Some(max)) = (
+            reasoning["max_tokens"].as_f64(),
+            caller["generation"]["maxTokens"].as_f64(),
+        ) {
+            if budget > max / 2.0 {
+                reasoning["max_tokens"] = json!((max / 2.0).floor().max(1024.0) as u64);
+            }
+        }
+        extensions.insert("reasoning".into(), reasoning);
+    }
+    match options.and_then(|options| options.get("usage")) {
+        None | Some(Value::Bool(true)) => {
+            extensions.insert("usage".into(), json!({"include":true}));
+        }
+        Some(Value::Bool(false)) => {
+            extensions.insert("usage".into(), json!({"include":false}));
+        }
+        Some(value) if value.is_object() => {
+            extensions.insert("usage".into(), value.clone());
+        }
+        _ => {}
+    }
+    body.as_object_mut().unwrap().extend(extensions);
+}
+
+fn router_cache(part: &Value, remaining: &mut usize) -> Option<Value> {
+    let cache = part.get("cache")?;
+    if *remaining == 0 {
+        return None;
+    }
+    *remaining -= 1;
+    let mut value = json!({"type":"ephemeral"});
+    if let Some(ttl) = cache.get("ttl") {
+        value["ttl"] = ttl.clone();
+    }
+    Some(value)
+}
+
+// Match the gateway cache policy before lowering: manual hints reserve budget;
+// automatic hints depend on the upstream family, not the gateway hostname.
+fn router_policy(caller: &mut Value) {
+    // Leave malformed public inputs to the existing request validator.
+    if caller
+        .get("messages")
+        .is_some_and(|messages| !messages.is_array())
+        || (caller.get("messages").is_none() && !caller["prompt"].is_string())
+    {
+        return;
+    }
+    let policy = caller.get("cache").cloned().unwrap_or(Value::Null);
+    let auto = policy.is_null()
+        || policy == "auto"
+        || policy.as_object().is_some_and(|p| {
+            ["tools", "system", "messages"]
+                .iter()
+                .all(|key| !p.contains_key(*key))
+        });
+    let format = caller["model"]["compatibility"]["cacheFormat"].as_str();
+    let id = caller["model"]["id"]
+        .as_str()
+        .unwrap_or("")
+        .strip_prefix('~')
+        .unwrap_or(caller["model"]["id"].as_str().unwrap_or(""));
+    let qwen = format == Some("alibaba")
+        || (format != Some("anthropic")
+            && (id.starts_with("qwen/") || id.starts_with("alibaba/qwen")));
+    let enabled = format.is_some_and(|format| matches!(format, "alibaba" | "anthropic"))
+        || id.starts_with("anthropic/")
+        || qwen;
+    let tools = if auto {
+        enabled && !qwen
+    } else {
+        policy["tools"] == true && format != Some("alibaba")
+    };
+    let system = if auto {
+        enabled
+    } else {
+        policy["system"] == true
+    };
+    let strategy = if auto && enabled {
+        json!({"tail":1})
+    } else {
+        policy["messages"].clone()
+    };
+    let mut messages = caller
+        .get("messages")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_else(|| {
+            caller["prompt"]
+                .as_str()
+                .map(|text| vec![json!({"role":"user","content":text})])
+                .unwrap_or_default()
+        });
+    if let Some(system) = caller.get("system") {
+        let content = if let Some(text) = system.as_str() {
+            json!(text)
+        } else {
+            system.clone()
+        };
+        if content.as_str().is_some_and(|text| !text.is_empty()) || content.is_array() {
+            messages.insert(0, json!({"role":"system","content":content}));
+        }
+    }
+    let manual = caller["tools"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|tool| tool.get("cache").is_some())
+        .count()
+        + messages
+            .iter()
+            .flat_map(|message| message["content"].as_array().into_iter().flatten())
+            .filter(|part| part.get("cache").is_some())
+            .count();
+    let mut remaining = 4usize.saturating_sub(manual);
+    let mut hint = json!({"type":"ephemeral"});
+    if let Some(ttl) = policy.get("ttl") {
+        hint["ttl"] = ttl.clone();
+    }
+    if tools {
+        if let Some(tool) = caller
+            .get_mut("tools")
+            .and_then(Value::as_array_mut)
+            .and_then(|tools| tools.last_mut())
+        {
+            router_mark(tool, &hint, &mut remaining);
+        }
+    }
+    if system {
+        let positions: Vec<_> = messages
+            .iter()
+            .enumerate()
+            .filter(|(_, message)| message["role"] == "system")
+            .map(|(index, _)| index)
+            .collect();
+        let mut boundaries = Vec::new();
+        for index in positions {
+            if let Some(parts) = messages[index]["content"].as_array() {
+                for part in 0..parts.len() {
+                    boundaries.push((index, Some(part)));
+                }
+            } else {
+                boundaries.push((index, None));
+            }
+        }
+        if let Some(first) = boundaries.first().copied() {
+            router_mark_boundary(&mut messages, first, &hint, &mut remaining);
+        }
+        if boundaries.len() > 1 {
+            router_mark_boundary(
+                &mut messages,
+                *boundaries.last().unwrap(),
+                &hint,
+                &mut remaining,
+            );
+        }
+    }
+    let selected: Vec<_> = match strategy.as_str() {
+        Some("latest-user-message") => messages
+            .iter()
+            .rposition(|message| message["role"] == "user")
+            .into_iter()
+            .collect(),
+        Some("latest-assistant") => messages
+            .iter()
+            .rposition(|message| message["role"] == "assistant")
+            .into_iter()
+            .collect(),
+        _ => {
+            let count = strategy["tail"].as_u64().unwrap_or(0) as usize;
+            let positions: Vec<_> = messages
+                .iter()
+                .enumerate()
+                .filter(|(_, message)| message["role"] != "system")
+                .map(|(index, _)| index)
+                .collect();
+            positions
+                .into_iter()
+                .rev()
+                .take(count)
+                .collect::<Vec<_>>()
+                .into_iter()
+                .rev()
+                .collect()
+        }
+    };
+    for index in selected {
+        let part = messages[index]["content"].as_array().and_then(|parts| {
+            parts
+                .iter()
+                .rposition(|part| part["type"] == "text")
+                .or_else(|| {
+                    parts.iter().rposition(|part| {
+                        !matches!(part["type"].as_str(), Some("compaction" | "effort"))
+                    })
+                })
+        });
+        router_mark_boundary(&mut messages, (index, part), &hint, &mut remaining);
+    }
+    caller["messages"] = json!(messages);
+}
+
+fn router_mark(part: &mut Value, hint: &Value, remaining: &mut usize) {
+    if *remaining > 0 && part.is_object() && part.get("cache").is_none() {
+        part["cache"] = hint.clone();
+        *remaining -= 1;
+    }
+}
+
+fn router_mark_boundary(
+    messages: &mut [Value],
+    (index, part): (usize, Option<usize>),
+    hint: &Value,
+    remaining: &mut usize,
+) {
+    if let Some(part) = part {
+        router_mark(&mut messages[index]["content"][part], hint, remaining);
+        return;
+    }
+    if let Some(text) = messages[index]["content"].as_str() {
+        if *remaining > 0 {
+            messages[index]["content"] = json!([{"type":"text","text":text,"cache":hint}]);
+            *remaining -= 1;
+        }
+    }
 }

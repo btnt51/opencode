@@ -43,6 +43,7 @@ pub(super) async fn text(
                 | "@opencode/ai/providers/zai/chat"
                 | "@opencode/ai/providers/zai-coding-plan"
                 | "@opencode/ai/providers/zai-coding-plan/chat"
+                | "@opencode/ai/providers/openrouter"
                 | "@opencode/ai/providers/mistral"
         )
     ) {
@@ -101,6 +102,20 @@ pub(super) async fn text(
             caller["model"]["route"] =
                 json!({"id":if coding { "zai-coding-chat" } else { "zai-chat" }});
             caller["providerOptions"] = model.info["settings"].clone();
+        }
+        if model.info["package"] == "@opencode/ai/providers/openrouter" {
+            caller["model"]["provider"] = json!("openrouter");
+            caller["model"]["route"] = json!({"id":"openrouter"});
+            let mut options = model.info["settings"].clone();
+            if let Some(options) = options.as_object_mut() {
+                for key in ["apiKey", "baseURL", "headers", "body"] {
+                    options.remove(key);
+                }
+            }
+            if let Some(body) = model.info["settings"].get("body") {
+                caller["http"] = json!({"body":body});
+            }
+            caller["providerOptions"] = options;
         }
         if model.info["package"] == "@opencode/ai/providers/mistral" {
             caller["providerOptions"] = model.info["settings"].clone();

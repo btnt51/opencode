@@ -1,0 +1,1361 @@
+{
+  "cases": [
+    {
+      "profile": "shared-openai-chat",
+      "name": "aggregate",
+      "caller": {
+        "model": {
+          "id": "fixture"
+        },
+        "messages": [
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_1",
+                "name": "read",
+                "result": {
+                  "type": "content",
+                  "value": [
+                    {
+                      "type": "file",
+                      "uri": "data:image/png;base64,AAEC",
+                      "mime": "image/png"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_2",
+                "name": "read",
+                "result": {
+                  "type": "content",
+                  "value": [
+                    {
+                      "type": "file",
+                      "uri": "data:image/webp;base64,UklG",
+                      "mime": "image/webp"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": "Inspect both images."
+          }
+        ]
+      },
+      "expectedMessages": [
+        {
+          "role": "tool",
+          "tool_call_id": "call_1",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_2",
+          "content": ""
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/png;base64,AAEC"
+              }
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/webp;base64,UklG"
+              }
+            },
+            {
+              "type": "text",
+              "text": "<system-update>\nInspect both images.\n</system-update>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "shared-openai-chat",
+      "name": "multipart",
+      "caller": {
+        "model": {
+          "id": "fixture"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "media",
+                "media": {
+                  "source": {
+                    "type": "base64",
+                    "data": "AAEC",
+                    "mediaType": "image/png"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": "Keep the image."
+          }
+        ]
+      },
+      "expectedMessages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/png;base64,AAEC"
+              }
+            },
+            {
+              "type": "text",
+              "text": "<system-update>\nKeep the image.\n</system-update>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "shared-openai-chat",
+      "name": "bridge",
+      "caller": {
+        "model": {
+          "id": "fixture",
+          "compatibility": {
+            "requireAssistantAfterTool": true
+          }
+        },
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "call_image",
+                "name": "read",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_image",
+                "name": "read",
+                "result": {
+                  "type": "content",
+                  "value": [
+                    {
+                      "type": "file",
+                      "uri": "data:image/png;base64,AAECAw==",
+                      "mime": "image/png",
+                      "name": "pixel.png"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expectedMessages": [
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_image",
+              "type": "function",
+              "function": {
+                "name": "read",
+                "arguments": "{}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_image",
+          "content": ""
+        },
+        {
+          "role": "assistant",
+          "content": "Done."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/png;base64,AAECAw=="
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "overlay",
+      "profile": "shared-openai-chat",
+      "caller": {
+        "model": {
+          "id": "fixture",
+          "provider": "openai",
+          "options": {
+            "headers": {
+              "authorization": "Bearer stale"
+            }
+          }
+        },
+        "prompt": "Hello",
+        "headers": {
+          "authorization": "Bearer request",
+          "x-custom": "yes"
+        },
+        "http": {
+          "body": {
+            "metadata": {
+              "source": "test"
+            }
+          },
+          "query": {
+            "debug": "1"
+          }
+        }
+      },
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "apiKey": "fresh-key",
+        "query": "debug=1",
+        "headers": {
+          "authorization": "Bearer fresh-key",
+          "x-custom": "yes"
+        },
+        "bodySubset": {
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "metadata": {
+            "source": "test"
+          }
+        }
+      }
+    },
+    {
+      "name": "signature",
+      "profile": "shared-openai-chat",
+      "caller": {
+        "model": {
+          "id": "fixture",
+          "provider": "openai"
+        },
+        "prompt": "Hello"
+      },
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "reasoning": "thinking",
+                "reasoning_details": [
+                  {
+                    "type": "reasoning.text",
+                    "format": "anthropic-claude-v1",
+                    "index": 0,
+                    "text": "thinking"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "Hello"
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "reasoning_details": [
+                  {
+                    "type": "reasoning.text",
+                    "format": "anthropic-claude-v1",
+                    "index": 0,
+                    "signature": "signed"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "reasoning": "thinking",
+        "publishedEndMetadata": {
+          "openai": {
+            "reasoningField": "reasoning",
+            "reasoningDetails": [
+              {
+                "type": "reasoning.text",
+                "format": "anthropic-claude-v1",
+                "index": 0,
+                "text": "thinking",
+                "signature": "signed"
+              }
+            ]
+          }
+        },
+        "eventCounts": {
+          "reasoning-start": 1,
+          "reasoning-delta": 1,
+          "reasoning-end": 1
+        },
+        "order": [
+          "reasoning-start",
+          "text-start",
+          "reasoning-end"
+        ],
+        "replayMessages": [
+          {
+            "role": "assistant",
+            "content": "Hello",
+            "reasoning": "thinking",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "format": "anthropic-claude-v1",
+                "index": 0,
+                "text": "thinking",
+                "signature": "signed"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "kimi",
+      "profile": "shared-openai-chat",
+      "caller": {
+        "model": {
+          "id": "fixture",
+          "provider": "openai"
+        },
+        "prompt": "Hello"
+      },
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "reasoning_details": [
+                  {
+                    "index": 0,
+                    "type": "summary",
+                    "summary": "Plan"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "reasoning_details": [
+                  {
+                    "index": 0,
+                    "type": "summary",
+                    "summary": " tools"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "reasoning_details": [
+                  {
+                    "index": 1,
+                    "type": "encrypted",
+                    "encrypted": "opaque"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "Hello"
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "reasoning": "Plan tools",
+        "replayMessages": [
+          {
+            "role": "assistant",
+            "content": "Hello",
+            "reasoning_content": "Plan tools",
+            "reasoning_details": [
+              {
+                "type": "summary",
+                "summary": "Plan tools"
+              },
+              {
+                "type": "encrypted",
+                "encrypted": "opaque"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "override",
+      "profile": "shared-openai-chat",
+      "caller": {
+        "model": {
+          "id": "fixture",
+          "provider": "openai",
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          }
+        },
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "thinking",
+                "providerMetadata": {
+                  "openai": {
+                    "reasoningField": "reasoning",
+                    "reasoningDetails": [
+                      {
+                        "type": "reasoning.text",
+                        "format": "anthropic-claude-v1",
+                        "index": 0,
+                        "text": "thinking",
+                        "signature": "signed"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "text": "Hello"
+              }
+            ]
+          }
+        ]
+      },
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "Hello",
+            "reasoning_content": "thinking"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cost",
+      "profile": "shared-openai-chat",
+      "caller": {
+        "model": {
+          "id": "fixture",
+          "provider": "openai"
+        },
+        "prompt": "Hello"
+      },
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "Hello"
+              },
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        {
+          "choices": [],
+          "usage": {
+            "prompt_tokens": 5,
+            "completion_tokens": 2,
+            "cost": -1,
+            "opencode": {
+              "allowance": "lots"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "text": "Hello",
+        "usageSubset": {
+          "inputTokens": 5,
+          "outputTokens": 2
+        },
+        "usageAbsent": [
+          "cost"
+        ]
+      }
+    },
+    {
+      "name": "fragmented",
+      "profile": "shared-openai-chat",
+      "caller": {
+        "model": {
+          "id": "fixture",
+          "provider": "openai"
+        },
+        "prompt": "Hello",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Lookup data",
+              "parameters": {
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "call_1",
+                    "function": {
+                      "name": "lookup",
+                      "arguments": "{\"query\""
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "function": {
+                      "arguments": ":\"weather\"}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "events": [
+          {
+            "type": "step-start",
+            "index": 0
+          },
+          {
+            "type": "tool-input-start",
+            "id": "call_1",
+            "name": "lookup"
+          },
+          {
+            "type": "tool-input-delta",
+            "id": "call_1",
+            "name": "lookup",
+            "text": "{\"query\"",
+            "input": {}
+          },
+          {
+            "type": "tool-input-delta",
+            "id": "call_1",
+            "name": "lookup",
+            "text": ":\"weather\"}",
+            "input": {
+              "query": "weather"
+            }
+          },
+          {
+            "type": "tool-input-end",
+            "id": "call_1",
+            "name": "lookup"
+          },
+          {
+            "type": "tool-call",
+            "id": "call_1",
+            "name": "lookup",
+            "input": {
+              "query": "weather"
+            }
+          },
+          {
+            "type": "step-finish",
+            "index": 0,
+            "reason": {
+              "normalized": "tool-calls",
+              "raw": "tool_calls"
+            }
+          },
+          {
+            "type": "finish",
+            "reason": {
+              "normalized": "tool-calls",
+              "raw": "tool_calls"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "filtered",
+      "profile": "shared-openai-chat",
+      "caller": {
+        "model": {
+          "id": "fixture",
+          "provider": "openai"
+        },
+        "prompt": "Hello",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Lookup data",
+              "parameters": {
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "call_1",
+                    "function": {
+                      "name": "lookup",
+                      "arguments": "{\"query\":\"weather\""
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "content_filter"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "events": [
+          {
+            "type": "step-start",
+            "index": 0
+          },
+          {
+            "type": "tool-input-start",
+            "id": "call_1",
+            "name": "lookup"
+          },
+          {
+            "type": "tool-input-delta",
+            "id": "call_1",
+            "name": "lookup",
+            "text": "{\"query\":\"weather\"",
+            "input": {
+              "query": "weather"
+            }
+          },
+          {
+            "type": "step-finish",
+            "index": 0,
+            "reason": {
+              "normalized": "content-filter",
+              "raw": "content_filter"
+            }
+          },
+          {
+            "type": "finish",
+            "reason": {
+              "normalized": "content-filter",
+              "raw": "content_filter"
+            }
+          }
+        ],
+        "toolCallCount": 0,
+        "missingIdentity": {
+          "caller": {
+            "model": {
+              "id": "fixture",
+              "provider": "openai"
+            },
+            "prompt": "Hello"
+          },
+          "frames": [
+            {
+              "choices": [
+                {
+                  "delta": {
+                    "tool_calls": [
+                      {
+                        "index": 0,
+                        "id": "call_2",
+                        "function": {
+                          "arguments": "{}"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "choices": [
+                {
+                  "delta": {},
+                  "finish_reason": "content_filter"
+                }
+              ]
+            }
+          ],
+          "finishReason": {
+            "normalized": "content-filter",
+            "raw": "content_filter"
+          },
+          "toolCallCount": 0
+        }
+      }
+    }
+  ],
+  "native": [
+    {
+      "name": "usage-undefined",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "openai/gpt-4o-mini",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "prompt": "Say hello.",
+        "providerOptions": {}
+      },
+      "bodySubset": {
+        "usage": {
+          "include": true
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "absent": []
+    },
+    {
+      "name": "usage-true",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "openai/gpt-4o-mini",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "prompt": "Say hello.",
+        "providerOptions": {
+          "usage": true
+        }
+      },
+      "bodySubset": {
+        "usage": {
+          "include": true
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "absent": []
+    },
+    {
+      "name": "usage-false",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "openai/gpt-4o-mini",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "prompt": "Say hello.",
+        "providerOptions": {
+          "usage": false
+        }
+      },
+      "bodySubset": {
+        "usage": {
+          "include": false
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "absent": []
+    },
+    {
+      "name": "usage-{\"include\":false}",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "openai/gpt-4o-mini",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "prompt": "Say hello.",
+        "providerOptions": {
+          "usage": {
+            "include": false
+          }
+        }
+      },
+      "bodySubset": {
+        "usage": {
+          "include": false
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "absent": []
+    },
+    {
+      "name": "options",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "anthropic/claude-3.7-sonnet:thinking",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          },
+          "capabilities": {
+            "promptCacheKey": true
+          }
+        },
+        "prompt": "Think briefly.",
+        "promptCacheKey": "session_123",
+        "providerOptions": {
+          "reasoning": {
+            "effort": "high"
+          },
+          "models": [
+            "anthropic/claude-sonnet-4.6",
+            "google/gemini-3.1-pro"
+          ],
+          "provider": {
+            "order": [
+              "anthropic",
+              "google"
+            ],
+            "require_parameters": true
+          },
+          "plugins": [
+            {
+              "id": "response-healing"
+            }
+          ],
+          "web_search_options": {
+            "engine": "native",
+            "max_results": 3
+          },
+          "debug": {
+            "echo_upstream_body": true
+          },
+          "user": "user_123",
+          "future_option": {
+            "enabled": true
+          },
+          "usage": true
+        }
+      },
+      "bodySubset": {
+        "reasoning": {
+          "effort": "high"
+        },
+        "models": [
+          "anthropic/claude-sonnet-4.6",
+          "google/gemini-3.1-pro"
+        ],
+        "provider": {
+          "order": [
+            "anthropic",
+            "google"
+          ],
+          "require_parameters": true
+        },
+        "plugins": [
+          {
+            "id": "response-healing"
+          }
+        ],
+        "web_search_options": {
+          "engine": "native",
+          "max_results": 3
+        },
+        "debug": {
+          "echo_upstream_body": true
+        },
+        "user": "user_123",
+        "future_option": {
+          "enabled": true
+        },
+        "usage": {
+          "include": true
+        },
+        "prompt_cache_key": "session_123"
+      },
+      "absent": [
+        "promptCacheKey"
+      ]
+    },
+    {
+      "name": "invalid",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "openai/gpt-4o-mini",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "prompt": "Say hello.",
+        "providerOptions": {
+          "usage": "yes",
+          "models": "anthropic/claude-sonnet-4.6",
+          "provider": [],
+          "plugins": {},
+          "web_search_options": [],
+          "debug": [],
+          "user": 123,
+          "reasoning": [],
+          "promptCacheKey": 123,
+          "future_option": {
+            "enabled": true
+          }
+        }
+      },
+      "bodySubset": {
+        "future_option": {
+          "enabled": true
+        }
+      },
+      "absent": [
+        "usage",
+        "models",
+        "provider",
+        "plugins",
+        "web_search_options",
+        "debug",
+        "user",
+        "reasoning",
+        "prompt_cache_key",
+        "promptCacheKey"
+      ]
+    },
+    {
+      "name": "budget-32000",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "qwen/qwen3.8-flash",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "cache": "none",
+        "prompt": "Hello",
+        "generation": {
+          "maxTokens": 32000
+        },
+        "providerOptions": {
+          "reasoning": {
+            "max_tokens": 131071
+          }
+        }
+      },
+      "bodySubset": {
+        "reasoning": {
+          "max_tokens": 16000
+        }
+      },
+      "absent": []
+    },
+    {
+      "name": "budget-131072",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "qwen/qwen3.8-flash",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "cache": "none",
+        "prompt": "Hello",
+        "generation": {
+          "maxTokens": 131072
+        },
+        "providerOptions": {
+          "reasoning": {
+            "max_tokens": 65536
+          }
+        }
+      },
+      "bodySubset": {
+        "reasoning": {
+          "max_tokens": 65536
+        }
+      },
+      "absent": []
+    },
+    {
+      "name": "budget-1500",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "qwen/qwen3.8-flash",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "cache": "none",
+        "prompt": "Hello",
+        "generation": {
+          "maxTokens": 1500
+        },
+        "providerOptions": {
+          "reasoning": {
+            "max_tokens": 65536
+          }
+        }
+      },
+      "bodySubset": {
+        "reasoning": {
+          "max_tokens": 1024
+        }
+      },
+      "absent": []
+    },
+    {
+      "name": "budget-undefined",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "qwen/qwen3.8-flash",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "cache": "none",
+        "prompt": "Hello",
+        "generation": {},
+        "providerOptions": {
+          "reasoning": {
+            "max_tokens": 131071
+          }
+        }
+      },
+      "bodySubset": {
+        "reasoning": {
+          "max_tokens": 131071
+        }
+      },
+      "absent": []
+    },
+    {
+      "name": "signed",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "anthropic/claude-sonnet-4.6",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "Thinking",
+                "providerMetadata": {
+                  "openrouter": {
+                    "reasoningField": "reasoning",
+                    "reasoningDetails": [
+                      {
+                        "type": "reasoning.text",
+                        "format": "anthropic-claude-v1",
+                        "index": 0,
+                        "text": "Think"
+                      },
+                      {
+                        "type": "reasoning.text",
+                        "format": "anthropic-claude-v1",
+                        "index": 0,
+                        "text": "ing"
+                      },
+                      {
+                        "type": "reasoning.text",
+                        "format": "anthropic-claude-v1",
+                        "index": 0,
+                        "signature": "signed"
+                      },
+                      {
+                        "type": "reasoning.encrypted",
+                        "data": "opaque",
+                        "format": "openai-responses-v1",
+                        "index": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "bodySubset": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "Thinking",
+            "reasoning_details": [
+              {
+                "type": "reasoning.text",
+                "format": "anthropic-claude-v1",
+                "index": 0,
+                "text": "Think"
+              },
+              {
+                "type": "reasoning.text",
+                "format": "anthropic-claude-v1",
+                "index": 0,
+                "text": "ing"
+              },
+              {
+                "type": "reasoning.text",
+                "format": "anthropic-claude-v1",
+                "index": 0,
+                "signature": "signed"
+              },
+              {
+                "type": "reasoning.encrypted",
+                "data": "opaque",
+                "format": "openai-responses-v1",
+                "index": 1
+              }
+            ]
+          }
+        ]
+      },
+      "absent": []
+    },
+    {
+      "name": "scalar",
+      "profile": "native-openrouter",
+      "caller": {
+        "model": {
+          "id": "anthropic/claude-sonnet-4.6",
+          "provider": "openrouter",
+          "route": {
+            "id": "openrouter"
+          }
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "Thinking"
+              }
+            ]
+          }
+        ]
+      },
+      "bodySubset": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": ""
+          }
+        ]
+      },
+      "absent": []
+    }
+  ],
+  "record": {
+    "profile": "native-openrouter",
+    "caller": {
+      "model": {
+        "id": "anthropic/claude-sonnet-4.6",
+        "provider": "openrouter",
+        "route": {
+          "id": "openrouter"
+        }
+      },
+      "system": "Think through the arithmetic, then reply with only the final integer.",
+      "prompt": "What is 173 multiplied by 219?",
+      "generation": {
+        "maxTokens": 1536,
+        "temperature": 0
+      },
+      "providerOptions": {
+        "reasoning": {
+          "max_tokens": 1024
+        }
+      }
+    },
+    "expected": {
+      "text": "37887",
+      "finishReason": {
+        "normalized": "stop",
+        "raw": "end_turn"
+      },
+      "inputTokens": 61,
+      "outputTokens": 80,
+      "totalTokens": 141,
+      "reasoningTokens": 73,
+      "metadataKey": "openrouter",
+      "reasoningField": "reasoning",
+      "nonemptySignature": true
+    }
+  }
+}
