@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-zai-reason-implementation-v1.0.md]
+context: [specs/rust-m5-zai-errors-implementation-v1.1.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -571,6 +571,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-zai-reason-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-zai-reason-tester-v1.0.md) проверить полные строки рассуждения, пустое поле и продолжение из фактической истории GLM.
 
+### 6-003.zai-chat.errors. Классификация отказов Z.AI
+
+По [заданию исполнителю](../../specs/rust-m5-zai-errors-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-zai-errors-tester-v1.1.md) проверить записанный отказ и отмену, различить баланс, перегрузку, длину контекста и ограничения контента.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1002,6 +1006,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью ZR01–ZR04 прошло без замечаний. Назначения совпали с группой 66, дополнительно подтверждены 15 записей текста и диалог GLM 5.3.
 
+### 6-003.zai-chat.errors. Полнота группы Z.AI Chat errors
+
+По четырём дополнительным случаям релиза уточнён контракт ZE05. Устранено повторное сканирование при поиске исключений. Независимое ревью ZE01–ZE05 прошло без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1240,6 +1248,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 89 выполнить ZU04, сверить десять связей с группой 69 и повторить полный набор Rust.
 
 Для группы 86 выполнить ZR04, сверить шесть связей и повторить полный набор Rust.
+
+Для группы 85 выполнить ZE04 и ZE05, повторить полный набор Rust и публичные регрессии на одной сборке.
 
 ## Контрольные точки
 
@@ -1667,3 +1677,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.zai-chat.reasoning-continuation. Рассуждение и продолжение Z.AI Chat
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.zai-chat.reasoning-continuation/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `2e340bc7e3d14621ce312f55ccb011b820087247`. Семь общих тестов, три Z.AI text и один Z.AI tools прошли, публичный API повторён. Полный Rust 137 успешно и 10 пропущено. 32 проверки переиспользованы на том же бинарном файле.
+
+### 6-003.zai-chat.errors. Отказы и отмена Z.AI Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.zai-chat.errors/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `ae577aba4327c342fe5d3f40c762d87ecce2f44d`. 25 целевых тестов из 140 успешных Rust, 10 пропущено. 33 публичных проверки и 35 кэшированных задач корневой проверки прошли. Испытания на локальных адресах.
