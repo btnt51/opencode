@@ -1,0 +1,409 @@
+{
+  "story": "6-003.openai-chat.errors",
+  "task": "M5.03.r.openai-chat.errors",
+  "attempt": 4,
+  "status": "accepted",
+  "scope": "После повторной сверки аналитиком исправить владение временным каталогом и отдельно подтвердить очистку отражённого ключа без маркеров. Повторить все проверки ER01–05.",
+  "result": "Четыре сценария ошибок провайдера и две общие проверки пройдены. SC01.CANCEL подтвердил добровольное прекращение чтения и закрытие TCP до выхода дочернего процесса. Все пять групп OpenAI Chat повторены на одном кандидате.",
+  "platform": "linux-arm64",
+  "product_revision": "ea6faec70145135255ceec75d97df6cea00a9d0a",
+  "product_branch": "epic-six",
+  "binary_sha256": "2235b44ad0235f7335f9bb28f003e5cebfce093dd4edb407ee9bdb8c9155da49",
+  "cli_tree": "5cb5acde6446e6b675708fe1a9c8d9a0cca51e2d",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 91,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "bc486048350620b2fcb221613c41b52eef83feddccbdd295ecb19b865e3c0c69",
+      "clippy": "d46efcb8a41bb73d1f0a7243d7a5bb28495d3632a495914a8137b05e6604f1a8",
+      "build": "802338ffbeb86143ebd68dfca793bdd6ab761da92285bcb9c5466df19a78e8dc",
+      "cargo-tests": "e06ae9cbe8306175ba005bcd615eed2ada9efd8cf8ae8e42939ca5a99c00dc4d"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "64526a9ba2fd8e0bf14a933cdcce4b4e70b56ebc8341807d736c25f8a7c8b1bd"
+  },
+  "public": [
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1949f272abda511171394dc70a662e3456890e4105e0188e334e0c4b6296daae"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "47e07d05ce43a1e9a4588d668c1c11665cf08dbb7c4a89bd78f44be57ebb0337"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cb44dc216c745a34761bdf406915b4a4e389ff16f189492359b73cd1bb142ade"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ce50e01d8958fb01908392b0d53203ea3082898c9198d5a4b98283c962738b41"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4691063101af390dca5f4b61562f38c6bac7e9e6bbee059bc7cff82dac58ff89"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ac72a7adc9d3bb1cbc4d7b5770deb2961e30676f2a06cf5ec4d7f524ad4a08af"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fa53096d0ad8c595c44a9615da7a8d0531f8c02f7afe1681525934f3df594215"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f8a6b430439371d1b48fa60c2e31cd302e736ca19662aa7dcd2c5481640e3291"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Четыре назначенных сценариев и два общих. Исходники и тесты проверены на обеих текущих ревизиях. Историческое наблюдение SC01.CANCEL принято отдельно.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m0r3-openai-stream/cancel-expectation.json": "582efedd07f7d6dd4504f7a1eb4b8c675fafdfe97f70c274de5664a1c0c7b9f2",
+      "specs/evidence/rust-m0r3-openai-stream/cancel-observation.json": "badd23096e29d2cda648f72ed589e17450975fa6029468b81ad3ad8f3209edf3",
+      "specs/rust-m0r3-openai-stream-qualification.json": "580602a4317b031eb23e0618188c8d7546ef4a3173c4b01bba1d6ce6b3089f04",
+      "specs/evidence/rust-m5/6-003.openai-chat.errors/verification.md": "dc5092e844864a9e4f662d648f6487b73fc159e0d54d4213970c9e52958aec73"
+    },
+    "pinned_files": {
+      "packages/ai/test/provider/openai-chat.test.ts": "7b8a2fd59e3341ce84e1149b0d9bd21fc3c344b8f3f296e65eb1ad8a9a5c8265",
+      "packages/ai/test/provider-error.test.ts": "6d765bcd89f91c082719f1672e334c005c6bf141290880f30d2cdd97d98e6ba2",
+      "packages/ai/src/protocols/openai-chat.ts": "7844a969c3ccb9bf2542333c4ae463711ca2f6beeca2267271225f3ec633ce7b",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "05b2b7aba3c9253854e72606f231c4841e236b569131e1f2aea96057cc2a9ed5",
+  "briefs": {
+    "rust-m5-chat-errors-tester-v1.0.md": "dbeddcce9dd39868c9214cdab8dcccd18a446dc274c95fe485e7e96b885e0a60",
+    "rust-m5-chat-errors-implementation-v1.0.md": "8feaccabfa94461557fbe207e80c7d6f4031d328182484216bfb5203bb3a9632"
+  },
+  "changes": [
+    "rust/cli/src/openai_chat.rs",
+    "rust/cli/tests/fixtures/openai-chat/cancel-expectation.json",
+    "rust/cli/tests/openai_chat_errors.rs"
+  ],
+  "public_passed": 24,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-cancel",
+      "git_object": "2d07af91d898e0fe9d59e45e67ec87d4342c118b"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    }
+  ],
+  "requirements": "ER01–ER05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:openai-chat#provider.error",
+        "protocol:openai-chat#stream.cancel"
+      ],
+      "id": "M5.03.r.openai-chat.errors",
+      "protocol_id": "protocol:openai-chat"
+    },
+    "source_group": "/groups/65",
+    "cases": {
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > fails HTTP provider errors before stream parsing": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1042",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > fails on malformed stream events": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1039",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > fails when a buffered tool call never receives a function name": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1037",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > rejects non-image media that cannot be lowered": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/991",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": false
+      },
+      "packages/ai/test/provider-error.test.ts#AIError getters > code": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1642",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": true
+      },
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies 429 throttles as retryable rate limits, not context overflow": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1625",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": true
+      }
+    },
+    "library_checks": [
+      "classify_failure_preserves_public_provider_and_transport_codes",
+      "echoed_api_key_is_removed_from_http_error",
+      "http_400_maps_to_provider_error",
+      "incomplete_tool_delta_returns_safe_protocol_error",
+      "cancellation_child_is_reaped_and_owned_root_is_removed",
+      "invalid_sse_event_maps_to_protocol_error",
+      "provider_error_redacts_bearer_and_oauth_fields",
+      "stream_continues_through_terminal_events",
+      "unsupported_media_is_rejected_without_connecting",
+      "rate_limit_bodies_are_classified_without_retry_and_recover"
+    ],
+    "focus_sha256": "47a75806915a2ddff998678863e6ba3a7f806d3ac9bdab2043c53157b8acd72f",
+    "historical_cancellation": {
+      "caseID": "SC01.CANCEL",
+      "evidenceKind": "N",
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r3-openai-stream/cancel-expectation.json",
+          "pointer": "",
+          "sha256": "582efedd07f7d6dd4504f7a1eb4b8c675fafdfe97f70c274de5664a1c0c7b9f2"
+        },
+        {
+          "path": "specs/evidence/rust-m0r3-openai-stream/cancel-observation.json",
+          "pointer": "",
+          "sha256": "badd23096e29d2cda648f72ed589e17450975fa6029468b81ad3ad8f3209edf3"
+        }
+      ],
+      "runtimeAttempt": 3,
+      "status": "selected",
+      "task": "M0.33.r06"
+    },
+    "prefix": [
+      {
+        "type": "step-start",
+        "index": 0
+      }
+    ],
+    "expected_deadlines_ms": {
+      "cancel_after_completion": 3000,
+      "scope": 10000,
+      "refusal": 3000,
+      "overall": 40000
+    },
+    "provider_scenarios": 4,
+    "shared_scenarios": 2
+  },
+  "limits": "Ограниченные проверки контролируемых ошибок. Отмена проверена на реальном HTTP с завершением соединения. Обратные вызовы Bun наблюдались отдельно на исторической сборке. Поведение внешней сети не проверялось.",
+  "candidate_openai_chat": {
+    "candidate": "ea6faec70145135255ceec75d97df6cea00a9d0a",
+    "binary_sha256": "2235b44ad0235f7335f9bb28f003e5cebfce093dd4edb407ee9bdb8c9155da49",
+    "checks": {
+      "M5.03.r.openai-chat.errors": [
+        "classify_failure_preserves_public_provider_and_transport_codes",
+        "http_400_maps_to_provider_error",
+        "echoed_api_key_is_removed_from_http_error",
+        "incomplete_tool_delta_returns_safe_protocol_error",
+        "cancellation_child_is_reaped_and_owned_root_is_removed",
+        "invalid_sse_event_maps_to_protocol_error",
+        "provider_error_redacts_bearer_and_oauth_fields",
+        "stream_continues_through_terminal_events",
+        "unsupported_media_is_rejected_without_connecting",
+        "rate_limit_bodies_are_classified_without_retry_and_recover"
+      ],
+      "M5.03.r.openai-chat.reasoning-continuation": [
+        "from_events_keeps_reasoning_order_and_multiple_parts",
+        "from_events_preserves_finish_usage_precedence_and_multiple_reasoning_parts",
+        "compatibility_reasoning_field_controls_wire_serialization",
+        "summary_and_encrypted_details_accumulate_independently",
+        "reasoning_and_details_roundtrip_as_reasoning_wire_fields",
+        "unknown_reasoning_details_are_dropped_but_reasoning_continues",
+        "reasoning_details_limits_are_safe_and_recover"
+      ],
+      "M5.03.r.openai-chat.usage-cache": [
+        "from_events_preserves_reasoning_order_and_finish_usage_precedence",
+        "copilot_cost_and_negative_provider_cost_are_normalized_safely",
+        "deepseek_reasoning_metadata_roundtrips_into_assistant_wire_message",
+        "xai_uses_grok_conversation_header_instead_of_prompt_cache_body",
+        "prompt_cache_key_requires_capability_and_cache_enabled",
+        "nested_and_top_level_cache_counters_are_mapped_without_synthetic_zeros",
+        "reasoning_usage_counts_preserve_total_tokens"
+      ],
+      "M5.03.r.openai-chat.text": [
+        "normal_eof_finishes_text_without_usage_or_sentinel",
+        "oversized_assembled_text_with_small_events_is_rejected_and_recovers",
+        "oversized_sse_event_with_delimiter_is_rejected_and_recovers",
+        "tx01_sse_matches_public_reference",
+        "oversized_sse_line_without_lf_is_rejected_and_recovers",
+        "oversized_sse_body_with_small_events_is_rejected_and_recovers",
+        "caller_headers_are_sent_and_redirect_does_not_forward_them"
+      ],
+      "M5.03.r.openai-chat.tools": [
+        "fragmented_crlf_utf8_and_interleaved_tools_keep_call_identity",
+        "candidate_tools_transformation_matches_both_http_interactions",
+        "oversized_tool_events_and_body_fail_safely_then_recover"
+      ]
+    },
+    "total": 34,
+    "assigned_cells": 11
+  },
+  "review_triage": "Clippy выявил крупную структуру ошибки. Новые поля вынесены в отдельный объект с доступом через Deref. Устранено отражение отправленного ключа. После проверки аналитика два замечания P2 исправлены в тестах. Объект уборки создаётся после успешного создания каталога, простое эхо ключа проверяется независимо от Bearer/OAuth. Повторное ревью завершено без замечаний."
+}

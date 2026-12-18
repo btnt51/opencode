@@ -30623,7 +30623,84 @@
           "product_revision": "58577f86318870a303f326d65a1983f9c6f1b293"
         }
       ]
+    },
+    "M5.03.r.openai-chat.errors": {
+      "budget_id": "M5.03.r.openai-chat.errors",
+      "aliases": [
+        "6-003.openai-chat.errors"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.openai-chat.errors не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.openai-chat.errors не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T12:41:00.431956+00:00",
+          "scope": "Проверить provider.error и stream.cancel группы 65 для OpenAI Chat, включая фактический отказ и завершение HTTP-потока.",
+          "ended_at": "2026-12-18T12:47:10.343291+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-chat.errors/attempt-01.json",
+              "sha256": "c35ed4d97af7ac56197a403ee8bee87cb4769d958d4a7b962f5bc97b0d4e4448"
+            }
+          ],
+          "reason": "Clippy -D warnings обнаружил result_large_err у четырёх функций. Размер Error после добавления полей достиг 192 байт."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T12:47:10.742546+00:00",
+          "scope": "Сохранить публичные поля и сигнатуры с компактным Error, исключить отражение произвольного finish_reason и повторную сборку результата. Проверить ER01–05.",
+          "ended_at": "2026-12-18T12:48:36.102018+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-chat.errors/attempt-02.json",
+              "sha256": "a6a389c210c3ca8fd1e54279694f4590ae8d16fc8d48868d71bcd2c0d52ef8cb"
+            }
+          ],
+          "reason": "Статическая проверка ER02 выявила отражение ключа, когда провайдер возвращает переданный Bearer внутри обычного текста без префикса. Фильтр распознаёт только размеченные значения."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T12:48:36.520067+00:00",
+          "scope": "Удалить отражённое значение фактического ключа из публичной ошибки, сохранить точные безопасные сообщения и проверить ER01–05.",
+          "ended_at": "2026-12-18T12:53:55.813706+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-chat.errors/attempt-03.json",
+              "sha256": "7e1459cec643d8b7af9eb7f61f4909ef1bbc8b7eda60c4c615e26b0df59ee158"
+            }
+          ],
+          "reason": "Ревью потребовало исправить владение временным каталогом при неуспешном создании и отдельно проверить простое эхо ключа в error.message."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-18T12:55:19.481164+00:00",
+          "scope": "После повторной сверки аналитиком исправить владение временным каталогом и отдельно подтвердить очистку отражённого ключа без маркеров. Повторить все проверки ER01–05.",
+          "ended_at": "2026-12-18T13:09:03.866013+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-chat.errors/attempt-04.json",
+              "sha256": "f8620db8dfcea058edac693e1129af5423d3be8acb5a664dbc900ad3e289d9e7"
+            }
+          ],
+          "outcome": "Четыре сценария ошибок провайдера и две общие проверки пройдены. SC01.CANCEL подтвердил добровольное прекращение чтения и закрытие TCP до выхода дочернего процесса. Все пять групп OpenAI Chat повторены на одном кандидате.",
+          "product_revision": "ea6faec70145135255ceec75d97df6cea00a9d0a"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T12:40:41.911612+00:00"
+  "updated_at": "2026-12-18T13:09:03.866013+00:00"
 }

@@ -1,0 +1,17 @@
+{
+  "story": "6-003.openai-chat.errors",
+  "task": "M5.03.r.openai-chat.errors",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "scope": "Проверить provider.error и stream.cancel группы 65 для OpenAI Chat, включая фактический отказ и завершение HTTP-потока.",
+  "result": "Clippy -D warnings обнаружил result_large_err у четырёх функций. Размер Error после добавления полей достиг 192 байт.",
+  "check": "cargo clippy --locked --offline --lib -- -D warnings",
+  "error": "clippy::result_large_err",
+  "functions": [
+    "frame",
+    "finish",
+    "from_events",
+    "replay_message"
+  ],
+  "bytes": 192
+}
