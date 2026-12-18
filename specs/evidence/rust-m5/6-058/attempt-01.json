@@ -1,0 +1,332 @@
+{
+  "story": "6-058",
+  "task": "M5.11.r02",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Проверить и при необходимости реализовать замену активной регистрации плагина при reload, включая закрытие прежнего экземпляра.",
+  "result": "На Linux ARM64 подтверждена смена версии A на B по тому же пути. Прежняя регистрация закрыта, старый дескриптор недействителен, сохранены гарантии M1c. 48 публичных проверок прошли.",
+  "platform": "linux-arm64",
+  "product_revision": "8c1a0ecdf00c057cd3678f4ca087223b4f4621f0",
+  "product_branch": "epic-six",
+  "binary_sha256": "5580bd159431ebdd83bc715c93523e40198fbeb09a2de4453d7bb0a23a421c16",
+  "cli_tree": "f0c9297ff7ea061d4320995ceec1d04b8b76cf04",
+  "bridge_tree": "fea94750ebe98a4bdefc16a54912af5edb8ed117",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "572ea569157e333e3918d54ca8536733bdb1a6b45fb8668863e72e63411ef449",
+      "clippy": "0d5ebd1b14dedd5b9ca8af7f48dadf0b552bbf03f2488fa51cdfce0d9cbcc8d3",
+      "build": "42206c853aa36b81a0f90a5e048d19b2dcb1a4dffb102e97b976208ce5bc21d6",
+      "cargo-tests": "ac89220d28bd87a88c0e72656b3c4d699819385ecfab7ed7e1bae583f19a8cf8"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "5564b29c23089c369c512fb5a97ce038c71366c5de26e887961df82ed6cd3210"
+  },
+  "public": [
+    {
+      "suite": "reload",
+      "passed": [
+        "test_reload_replaces_plugin_and_retains_lifecycle_order"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f5aa8c08770e79781e792a104e6610704a48bd4587c1c3904bf9d42854efa934"
+    },
+    {
+      "suite": "rpc",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "03ae10d4f2d0409e7baa9f5adf5b34de88bb8d6ddb54351482056349e967e161"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "114938ecffac248db055cf2db5c47454d7cd7ee29d954fa2eab7c59c0343bccd"
+    },
+    {
+      "suite": "bridge-busy",
+      "passed": [
+        "test_active_model_release_and_competing_start_are_busy",
+        "test_cancel_is_cooperative_and_model_can_be_reused",
+        "test_close_waits_for_active_stream_cancellation",
+        "test_busy_handle_validation_precedence",
+        "test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+        "test_dispose_and_reload_cleanup_finish_before_close"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "56d8e3c442c7da7f878d30980ab3fe6a3cbc30685558dfa1cd38bcbe28dedf59"
+    },
+    {
+      "suite": "local",
+      "passed": [
+        "test_agent_exports_directory",
+        "test_agent_fallback_directory",
+        "test_agent_j_direct_file",
+        "test_agent_j_directory",
+        "test_bridge_exports_directory",
+        "test_bridge_fallback_directory",
+        "test_bridge_j_direct_file",
+        "test_bridge_j_directory"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "bdb612b2cadf527477f11f8c0b6f89a7e57856cbb52e73589568df0118fdd923"
+    },
+    {
+      "suite": "source-failure",
+      "passed": [
+        "test_broken_local_source",
+        "test_dependency_leaf_missing_source",
+        "test_missing_git_source",
+        "test_registry_missing_source"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "418ec3453f246871b357ea97929f16a4e4dd51da347e861ae9d580b57833260b"
+    },
+    {
+      "suite": "vcs-callback",
+      "passed": [
+        "test_native_git_reads_complete_while_primary_model_hook_is_held",
+        "test_public_callback_vcs_queries_are_exact_and_read_only"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "88e567128e132104051700e7db0d5a4ed003a0b2ca8a440b712c8b79c87fcc62"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8b729900153f72bd91e8dff4df300ba79c25c62fa2cbc90f758642ad40a644de"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "10b5615cf6053b074db4e14095112b9fb3e399aa5f277f92f2ec3a0e0a1c5a4c"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "eb96d706cb4c12568a78f5c9a014c370a4d434ee2634e4711f27ab63dafb4f8d"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-058 для фактической замены A на B в 2.3.2 по тому же пути. Отдельный публичный JSONL M1c для идентификаторов, ошибок RPC и завершения.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-058/reference.json.gz": "5e5df5612d2f51a27f49461eb88d4b07400b5ffbc3c5929fcffc40ef30344732",
+      "specs/evidence/rust-m5/6-058/reference-scope.md": "db2fcdfe189e94bf724fc512aa20676ceaf2ec451460d728cf73f3c55f416cd0",
+      "specs/evidence/rust-m5/6-058/observe-reload.py": "b8912ecdd0353e36a46a9cd2909a944125102363fef6a4cf6d464145dd3ac5d0",
+      "specs/evidence/rust-m5/6-058/A.js": "839eadaa6eb4fc7534b9f3352ddb32be83e84cb80c5eb25f71b191062b0962bc",
+      "specs/evidence/rust-m5/6-058/B.js": "f24a330de7025ead78a23d20cdd48fccb9bdfa2f50c015eb414073b2bb713ac6",
+      "specs/evidence/rust-m5/6-057/attempt-02.json": "dcd9556652de0366f8c009d89ae5787050958e65aee4f7ff3ce634b7f8f5d579",
+      "specs/rust-m1c-public-contract.md": "355844f8d49fb9b0a3dfcfa0ac27936b25167e0622b69ddb1115f00442c2489e",
+      "specs/rust-m1c-public-fixtures.md": "4d7bac18149e52bfd20693c17e1b331fc849914a0bbaa11f2a686d6e1a292ce7",
+      "specs/evidence/rust-m5/6-058/verification.md": "e7d37b8e99aad79605eb3de3e6cf277109ac9970a89bb6bbf614d4e50f5f9a0f"
+    },
+    "pinned_files": {
+      "packages/core/src/plugin/module.ts": "b86b6f84b06ba89796618ee36db1bcb7364200107fa80e0f31296645804a1bb2",
+      "packages/plugin/src/host.ts": "bed6c9ef56f82870c58a1af37608da6c3a04f0103c8d04d1b90115b7a0e79953",
+      "packages/plugin/src/source.ts": "e66e051e49e3144f3b13979b9651c88280b30a8bc59c365aca6dac72327ec198",
+      "packages/plugin/src/source.bun.ts": "9505b6522b623d233568f8813dca6f64f62d4e2b24f5fb3cd25f12f06c1db887",
+      "packages/server/src/handlers/location.ts": "40114f00a774189c79e0d18e47608cc8dfd4cb2931c2783d1b69aa15b3f73410",
+      "packages/server/src/handlers/rpc.ts": "d812442f494b689b219ceafff2ac4bc7d881d1da3e3dc8da1fcf5fe2147c7219",
+      "packages/protocol/src/groups/location.ts": "574f2502d1927d8884805bec252b11670803be9422c6ad40b533ec4492236119"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "54f2e1cd6d147e406d171d2fa36ffd6d7c44ba29ad2493304e537af2bbb711a0"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "4d94101556aae2e27489a46bae4f095d1e61115e9478f6f7d2e181d1b88aef23",
+  "briefs": {
+    "rust-m5-reload-tester-v1.0.md": "0ee05722c7c528a4120913a507e2816044ed4351cfcd33a51705890db85ed6f2",
+    "rust-m5-reload-implementation-v1.0.md": "98c8a502b407c684f3e8797889a9d54e70438fe8843c60438abec5120427efc4"
+  },
+  "changes": [
+    "rust/bridge-host/plugin-target.ts",
+    "rust/e2e/tests/plugin-reload/test_plugin_reload.py"
+  ],
+  "public_passed": 48,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m1c_bridge.py",
+      "git_object": "c766c22ddad85efed88af2153ea8c7c39ac137a9"
+    },
+    {
+      "path": "rust/e2e/fixtures/m1c",
+      "git_object": "8cebe48b198f178d8b144809a8e71a071a8157a6"
+    },
+    {
+      "path": "rust/e2e/tests/rpc-correlation",
+      "git_object": "5f3092a1e96685c83ba2284d328f6583adae9cc3"
+    },
+    {
+      "path": "rust/e2e/tests/vcs-callback",
+      "git_object": "6802956519b18fabfd48696e5e2ae535f504d750"
+    },
+    {
+      "path": "rust/e2e/tests/local-plugin",
+      "git_object": "96113bd386659e65b3877dba704a1ef3adfc0e76"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-source-failure",
+      "git_object": "8dd7c655fde421fe3c6983212ab7297f29954a63"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    }
+  ],
+  "requirements": "PR01–PR05",
+  "qualification": {
+    "inputs": {
+      "A": "839eadaa6eb4fc7534b9f3352ddb32be83e84cb80c5eb25f71b191062b0962bc",
+      "B": "f24a330de7025ead78a23d20cdd48fccb9bdfa2f50c015eb414073b2bb713ac6"
+    },
+    "same_target": true,
+    "same_entrypoint": "server.js",
+    "lifecycle": [
+      {
+        "event": "setup",
+        "revision": "A"
+      },
+      {
+        "event": "cleanup",
+        "revision": "A"
+      },
+      {
+        "event": "setup",
+        "revision": "B"
+      },
+      {
+        "event": "cleanup",
+        "revision": "B"
+      }
+    ],
+    "original_204": [
+      {
+        "event": "setup",
+        "revision": "A"
+      },
+      {
+        "event": "cleanup",
+        "revision": "A"
+      }
+    ],
+    "native_reload_ack": [
+      {
+        "event": "setup",
+        "revision": "A"
+      },
+      {
+        "event": "cleanup",
+        "revision": "A"
+      },
+      {
+        "event": "setup",
+        "revision": "B"
+      }
+    ],
+    "native_missing_method": "CALL_FAILED",
+    "native_old_handle": "INVALID_HANDLE",
+    "original_missing_method": "rpc.method_not_found"
+  },
+  "limits": "Одна явная локальная директория с заменой package.json и server.js, Promise RPC. Контракт HTTP Original и JSONL M1c различается. Нет доказательства произвольной перезагрузки дерева зависимостей, наблюдения файлов без явного reload и неудачного перехода на новую версию.",
+  "rust_build_from": "c3db9aa04ed698fbede880382b2dfe425dac266e",
+  "sdk_files": {
+    "source.ts": "e66e051e49e3144f3b13979b9651c88280b30a8bc59c365aca6dac72327ec198",
+    "source.bun.ts": "c3f8d9c5d9bbd46d16596dd507d3ac9c76f8e35c0ab18edee31fb3f5a797efa1"
+  },
+  "review_triage": "При повторном импорте одного URL bridge мог использовать старый модуль. Применён загрузчик локальных исходников SDK, учитывающий изменение файлов. Независимое ревью PR01–05 CLEAR."
+}
