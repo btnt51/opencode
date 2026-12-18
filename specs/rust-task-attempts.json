@@ -31799,7 +31799,84 @@
           "product_revision": "ae577aba4327c342fe5d3f40c762d87ecce2f44d"
         }
       ]
+    },
+    "M5.03.r.mistral-chat.text": {
+      "budget_id": "M5.03.r.mistral-chat.text",
+      "aliases": [
+        "6-003.mistral-chat.text"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.mistral-chat.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.mistral-chat.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T19:20:35.828148+00:00",
+          "scope": "Группа 52 Mistral Chat. Сопоставить текстовый запрос, потоковый ответ и EOF с релизом.",
+          "ended_at": "2026-12-18T19:36:34.697248+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.mistral-chat.text/attempt-01.json",
+              "sha256": "99410d1d09b7ab5b83887698bc15773d9d632570b40d7170f83f84b4846b99f8"
+            }
+          ],
+          "reason": "Координатор остановил раннюю сборку устаревшего кандидата после завершения изменений обоих парсеров. Результат сборки не принят."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T19:36:36.473149+00:00",
+          "scope": "Собрать окончательную реализацию MI01–05, проверить контракт и повторить регрессии.",
+          "ended_at": "2026-12-18T19:49:59.043333+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.mistral-chat.text/attempt-02.json",
+              "sha256": "aa732fd572e77208483c8732086f02dad8682ab09956ea55d5cafcc6bc2eff73"
+            }
+          ],
+          "reason": "Тест сравнил нормализованный reasoning с wire thinking до повторного запроса. Для HTTP также нужна проверка превышения лимита."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T19:50:34.146078+00:00",
+          "scope": "Аналитик подтвердил MI03–05. Сверить второй запрос на проводе и HTTP 200 с превышением размера SSE, затем весь набор.",
+          "ended_at": "2026-12-18T19:54:14.987368+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.mistral-chat.text/attempt-03.json",
+              "sha256": "986c43bd89bf8e956f97bfcd6dc18eff763da67a4088064f4af758d9d81b10f9"
+            }
+          ],
+          "reason": "Статический профиль с limit.output=40 дал max_tokens=256 при отсутствии явного maxTokens. Нужна проверка применимости ожидания 40 из записи."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-18T19:55:22.740297+00:00",
+          "scope": "Развести явный maxTokens=40 записи и технический бюджет 256 контрольного Native-профиля по подтверждению аналитика. Проверить MI01–05.",
+          "ended_at": "2026-12-18T20:13:59.103539+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.mistral-chat.text/attempt-04.json",
+              "sha256": "2b287fa7b2118d9e7c7dc04f82f146bc39e7b2b31c427c42090566f09b999c3f"
+            }
+          ],
+          "outcome": "Группа 52 принята. Mistral Chat воспроизводит запись Hi и 22 варианта. Прошли 144 Rust и 34 публичных проверки.",
+          "product_revision": "340c8b7b4b6f2790a4e29bfed4a4aac124cf0340"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T19:20:10.364436+00:00"
+  "updated_at": "2026-12-18T20:13:59.103539+00:00"
 }

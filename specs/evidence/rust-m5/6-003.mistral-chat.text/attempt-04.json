@@ -1,0 +1,572 @@
+{
+  "story": "6-003.mistral-chat.text",
+  "task": "M5.03.r.mistral-chat.text",
+  "attempt": 4,
+  "status": "accepted",
+  "scope": "Развести явный maxTokens=40 записи и технический бюджет 256 контрольного Native-профиля по подтверждению аналитика. Проверить MI01–05.",
+  "result": "Группа 52 принята. Mistral Chat воспроизводит запись Hi и 22 варианта. Прошли 144 Rust и 34 публичных проверки.",
+  "platform": "linux-arm64",
+  "product_revision": "340c8b7b4b6f2790a4e29bfed4a4aac124cf0340",
+  "product_branch": "epic-six",
+  "binary_sha256": "1f08b67a3870582018e88032f1c17b5497f0d09ea695025c18f6d78511e4df86",
+  "cli_tree": "51b1487205113998d3cf7002d4a7db138d2450f9",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 144,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "961817523da022f706cf74b117406c3ce448c2b60cc49cac003d336574875ebd",
+      "clippy": "a475ceb86020ead315ef640c70bf801fef596836d40c497ece09d0519eef0885",
+      "build": "4f15c2162ecaa4d4f707daf8625eb2a9ff9ea2080b69f8e96aab7d0c1e5c72fb",
+      "cargo-tests": "14ff0c7b261f9b318d11c6e20656d377ac239762c62e684362f86c5044b20c38"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "95faa490c044b7cd89bae4fdf057a78a80a60aaa4f712175e71113e2de6d8b5a"
+  },
+  "public": [
+    {
+      "suite": "mistral-text",
+      "passed": [
+        "test_stateless_mistral_error_recovers_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b697a68d4dd042f21b88061c2c9a9abf6526d4c8fc2bda106c1580d0ae4c2f2d"
+    },
+    {
+      "suite": "zai-text",
+      "passed": [
+        "test_four_zai_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "41c98e23a44e910307e642dd018739dcc1d7d1d32c6dc5e07fc48ce581bd50ec"
+    },
+    {
+      "suite": "moon-text",
+      "passed": [
+        "test_both_moonshot_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "53192c2944bc8b35867143c8a0b187a2a6051f6c753905a86bb1482fe43ab8d5"
+    },
+    {
+      "suite": "mini-text",
+      "passed": [
+        "test_text_generation_uses_minimax_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f20aee0181de8bebcf303489ba355fc0f64819a8f39b324cb4849694fb55b8ff"
+    },
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "91137d61f13d7c4d374d723883ea9d81650a1a6cdf137c40faa2b679361cf8db"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "15ea24b7bfa017c10720dd098b738868500c6e4e02b11531b6bfa540189bed17"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f42f5deb7f6126e112cd6fede8883b8bd2a5c9a7bdf808237747dacafdf4ddfa"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6380f8469804f44395dfc6ecf187167ed170bb011bacf0c2b7d5b4086e989f3f"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "979dab62e3c3292b05d586bc289702f380b8b30db9b9862395dbda4287e47b13"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9b49501d442f89315aa65e8676ad8edfb97dd02f4466b62f15fe3f3ec3e23c3e"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6cce7f047022db45ff6d77cc456fe08f75ae6a3b966aacc89951fa1856630a54"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4adc9d51353c8a9428819717160efa29ff47f5fe0f0619e76e5e7db0cded9c54"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "168c59d742710383f7d125170fec20d1dfea59303d9b4e0c4585260a9f22ab5e"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a34d938a6a896a2c89fa262e006b2e4cb74c66544b4ec32aa14bc1dfc054c3ee"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fc2965d91599b5ee60993d34dc1e34e131b4a75fd557cdf993e5a84299504e48"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "12f5e657fafd99edc807511693dfdf69193c0a1ee42ac333bf9e3e3416995298"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Девять сценариев Mistral в 22 вариантах и четыре общих проверки. Запись mistral-small-latest. Исходники и тесты проверены на обеих текущих ревизиях. Ранний исторический перечень не имеет выбранных примеров этих ячеек.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.mistral-chat.text/streams-text-with-usage.json": "857f60b454255774ec4aad11b22af47a4abd74548d8ff08ab3b5775ff0384407",
+      "specs/evidence/rust-m5/6-003.mistral-chat.text/cases.json": "cd387a77f5102d9cb2ae905a9655e61d540be05f693e48c1cc917ef180ec9a5c",
+      "specs/evidence/rust-m5/6-003.alibaba-chat.text/attempt-03.json": "892bc2aea0d453583171c9845ebc1f425092f116970cb2004b4d36f16c735d81",
+      "specs/evidence/rust-m5/6-003.mistral-chat.text/verification.md": "f6f1d0e5fd3433640812408aacf63fea1f3065ae7b19d10e7dd6f1e2ae90b44d"
+    },
+    "pinned_files": {
+      "packages/ai/src/protocols/utils/mistral-tool-id.ts": "6bef4781ee2b329a5adddd945829fa0bb25a48e1a7198acd48e628b05211dcdf",
+      "packages/ai/test/provider-error.test.ts": "6d765bcd89f91c082719f1672e334c005c6bf141290880f30d2cdd97d98e6ba2",
+      "packages/ai/test/raw-events.test.ts": "ac9c7c5ea896d6c96f4c485f1c14e20f51408479721ba661e4bbace38c5cd770",
+      "packages/ai/src/protocols/mistral-chat.ts": "e37f02916126ccc68f15494f408d6461311a6be2519ca941052e9c05544f2650",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/src/providers/mistral.ts": "3224f5599f9720d040b5c132dc2a2b76b11729485f87f4f2d78976f2c176043d",
+      "packages/ai/test/provider/mistral-chat.test.ts": "3b3ead25ab8dc2fb53649bf780b3a3d38310728461d182cf1c92d2082a6df3dc",
+      "packages/ai/test/provider/mistral.recorded.test.ts": "f3c2954465a6183eb76537019cf75becd4885478dae3b19d34aeb97d0394728e",
+      "packages/ai/test/fixtures/recordings/mistral-chat/streams-text-with-usage.json": "857f60b454255774ec4aad11b22af47a4abd74548d8ff08ab3b5775ff0384407"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "86c3861a0d72e5963a3f679cb0064c352d9e47dc414b4ac3a6b92076be4356b6",
+  "briefs": {
+    "rust-m5-mistral-text-tester-v1.0.md": "330cfe82a34b5227bfaf51ba20d9fc6a9b60b5593c9279a43af2232992828ddd",
+    "rust-m5-mistral-text-implementation-v1.0.md": "8753a62071355e7fad0ee634012519fa7bb68e76707df555029fce4856c81a4b"
+  },
+  "changes": [
+    "rust/cli/src/agent/stateless.rs",
+    "rust/cli/src/lib.rs",
+    "rust/cli/src/mistral_chat.rs",
+    "rust/cli/src/model_selection.rs",
+    "rust/cli/src/openai_chat.rs",
+    "rust/cli/tests/fixtures/mistral-chat/cases.json",
+    "rust/cli/tests/fixtures/mistral-chat/streams-text-with-usage.json",
+    "rust/cli/tests/mistral_chat_text.rs",
+    "rust/cli/tests/test_mistral_chat_product.py"
+  ],
+  "public_passed": 34,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_text.rs",
+      "git_object": "59d2deb2d41509e769d721016677e3c5a2b53adb"
+    },
+    {
+      "path": "rust/cli/tests/test_alibaba_chat_product.py",
+      "git_object": "08535ca224c6b824a8cbbe972f08f9584002e7bd"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    }
+  ],
+  "requirements": "MI01–MI05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:mistral-chat#stream.eof",
+        "protocol:mistral-chat#text.request",
+        "protocol:mistral-chat#text.response"
+      ],
+      "id": "M5.03.r.mistral-chat.text",
+      "protocol_id": "protocol:mistral-chat"
+    },
+    "source_group": "/groups/52",
+    "associated_cases": {
+      "packages/ai/test/provider/mistral-chat.test.ts#Mistral Chat > ignores non-text output parts and rejects invalid stream endings": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/860",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/mistral-chat.test.ts#Mistral Chat > maps finish reasons and does not finalize truncated tool calls": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/859",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/mistral-chat.test.ts#Mistral Chat > normalizes stop to tool calls when a hosted model emits indexed tool fragments": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/853",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies OpenRouter typed policy errors across its API skins": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1610",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.request"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/raw-events.test.ts#raw provider events > stream emits every frame before its own events only when requested": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1584",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.response"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/mistral-chat.test.ts#Mistral Chat > applies trailing prefix, cache, and reasoning options without changing earlier assistants": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/846",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/mistral-chat.test.ts#Mistral Chat > concatenates text-only user and tool content without separators": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/849",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/mistral-chat.test.ts#Mistral Chat > lowers native messages, media, tool choice, options, and replay IDs": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/844",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/mistral-chat.test.ts#Mistral Chat > omits empty assistant history unless it carries a tool call": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/847",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies provider token limit messages as context overflow": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1599",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/mistral-chat.test.ts#Mistral Chat > streams ordered thinking and text and replays native thinking metadata": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/850",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/mistral-chat.test.ts#Mistral Chat > uses environment bearer auth and custom package settings": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/861",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/raw-events.test.ts#raw provider events > generate ignores raw events": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1585",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": true
+      }
+    },
+    "library_checks": {
+      "mistral_chat_text": [
+        "mistral_small_text_replays_usage_and_clean_eof_without_reserialization",
+        "mistral_raw_stream_is_opt_in_and_generate_ignores_raw_events",
+        "mistral_event_body_and_text_limits_reject_safely_then_recover",
+        "mistral_cases_cover_request_mapping_streams_tools_and_public_errors"
+      ],
+      "alibaba_chat_text": [
+        "http_overrides_preserve_query_metadata_and_authorization_priority",
+        "overflow_and_policy_classification_cover_public_fixtures",
+        "content_filter_keeps_partial_tool_input_without_executable_call",
+        "history_messages_match_public_transformation_cases",
+        "qwen_disabled_matches_reference_with_sentinel_and_eof",
+        "alibaba_provider_options_map_to_wire_fields",
+        "streamed_tool_input_deltas_are_incremental_and_complete",
+        "raw_frames_are_opt_in_and_generation_results_match",
+        "reasoning_and_usage_regressions_remain_supported"
+      ],
+      "openai_chat_errors": [
+        "classify_failure_preserves_public_provider_and_transport_codes",
+        "echoed_api_key_is_removed_from_http_error",
+        "http_400_maps_to_provider_error",
+        "cancellation_child_is_reaped_and_owned_root_is_removed",
+        "incomplete_tool_delta_returns_safe_protocol_error",
+        "provider_error_redacts_bearer_and_oauth_fields",
+        "invalid_sse_event_maps_to_protocol_error",
+        "stream_continues_through_terminal_events",
+        "unsupported_media_is_rejected_without_connecting",
+        "rate_limit_bodies_are_classified_without_retry_and_recover"
+      ],
+      "openai_chat_reasoning_continuation": [
+        "from_events_keeps_reasoning_order_and_multiple_parts",
+        "from_events_preserves_finish_usage_precedence_and_multiple_reasoning_parts",
+        "compatibility_reasoning_field_controls_wire_serialization",
+        "reasoning_and_details_roundtrip_as_reasoning_wire_fields",
+        "summary_and_encrypted_details_accumulate_independently",
+        "unknown_reasoning_details_are_dropped_but_reasoning_continues",
+        "reasoning_details_limits_are_safe_and_recover"
+      ]
+    },
+    "focus_sha256": "9b2110aa8d3365011259d2117d80db505fda0e5c572868a60af24909e28b72f3",
+    "recording": "specs/evidence/rust-m5/6-003.mistral-chat.text/streams-text-with-usage.json",
+    "passingTitle": 862,
+    "text": "Hi",
+    "usage": [
+      22,
+      2,
+      24
+    ],
+    "cache_read": 0,
+    "variants": 22
+  },
+  "limits": "Контролируемый HTTP/SSE с записью Mistral. Связанные проверки общего протокола не дают зачёта внешнему провайдеру. Без автоматического исполнения Session или оценки живого облака.",
+  "review_triage": "Независимое ревью MI01–05 прошло без замечаний. После остановки устаревшей сборки исправлены два ожидания тестов. Передача reasoning проверяется на втором запросе как thinking. Явные 40 токенов в записи отделены от технических 256 в Native. Проверены и отказ провайдера, и локальное ограничение события."
+}
