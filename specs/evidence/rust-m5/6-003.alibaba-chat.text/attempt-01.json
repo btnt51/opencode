@@ -1,0 +1,10 @@
+{
+  "story": "6-003.alibaba-chat.text",
+  "task": "M5.03.r.alibaba-chat.text",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "scope": "Проверить text.request, text.response и stream.eof группы 2 Alibaba Chat, включая фактический HTTP/SSE на Rust и все прикреплённые сценарии.",
+  "result": "При статической сверке AT04 обнаружено изменение маршрута Session. Общий prepare теперь передаёт alibaba-chat в bridge, который отклоняет такое значение. Ранее Session останавливалась до bridge.",
+  "check": "Сопоставление model_selection::prepare, его вызова из agent/prepared_compaction.rs и списка допустимых маршрутов в bridge-host/main.ts. Для нового пути разрешена только stateless генерация.",
+  "clippy_lib": "PASS"
+}

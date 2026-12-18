@@ -30700,7 +30700,70 @@
           "product_revision": "ea6faec70145135255ceec75d97df6cea00a9d0a"
         }
       ]
+    },
+    "M5.03.r.alibaba-chat.text": {
+      "budget_id": "M5.03.r.alibaba-chat.text",
+      "aliases": [
+        "6-003.alibaba-chat.text"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.alibaba-chat.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.alibaba-chat.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T13:09:29.605518+00:00",
+          "scope": "Проверить text.request, text.response и stream.eof группы 2 Alibaba Chat, включая фактический HTTP/SSE на Rust и все прикреплённые сценарии.",
+          "ended_at": "2026-12-18T13:19:06.162080+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-chat.text/attempt-01.json",
+              "sha256": "6981192b0cc0684a54e183ed3291695190fc4f62ad5511c2aae9fc16f8f1ec57"
+            }
+          ],
+          "reason": "При статической сверке AT04 обнаружено изменение маршрута Session. Общий prepare теперь передаёт alibaba-chat в bridge, который отклоняет такое значение. Ранее Session останавливалась до bridge."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T13:19:07.999280+00:00",
+          "scope": "Ограничить новый маршрут точным stateless-вызовом и сохранить прежний отказ Session до передачи в bridge. Проверить AT01–05.",
+          "ended_at": "2026-12-18T13:31:55.008440+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-chat.text/attempt-02.json",
+              "sha256": "86930e937b33677de158c014b79c0052a54814bfccda10108b9aa2440528a3a7"
+            }
+          ],
+          "reason": "Семь из девяти целевых проверок прошли. В запрос Qwen добавилось лишнее tools:null. Дополнительная проверка Moonshot искала подпись в пространстве openai при выбранном provider moonshot."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-18T13:32:39.659653+00:00",
+          "scope": "Устранить tools:null при отсутствии инструментов. Проверить выбранное пространство Moonshot при неизменном provider. Повторить все сценарии AT01–05.",
+          "ended_at": "2026-12-18T13:52:43.605237+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-chat.text/attempt-03.json",
+              "sha256": "892bc2aea0d453583171c9845ebc1f425092f116970cb2004b4d36f16c735d81"
+            }
+          ],
+          "outcome": "Три ячейки Alibaba Chat прошли проверку на записи Qwen 3.7 Plus. Подтверждены нормальное завершение с [DONE] и без него, параметры и разовая генерация через Rust.",
+          "product_revision": "c093efd06b3f00398154540122eadcff36475fd5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T13:09:03.866013+00:00"
+  "updated_at": "2026-12-18T13:52:43.605237+00:00"
 }

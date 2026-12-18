@@ -1,0 +1,15 @@
+{
+  "story": "6-003.alibaba-chat.text",
+  "task": "M5.03.r.alibaba-chat.text",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "scope": "Ограничить новый маршрут точным stateless-вызовом и сохранить прежний отказ Session до передачи в bridge. Проверить AT01–05.",
+  "result": "Семь из девяти целевых проверок прошли. В запрос Qwen добавилось лишнее tools:null. Дополнительная проверка Moonshot искала подпись в пространстве openai при выбранном provider moonshot.",
+  "check": "cargo test --test alibaba_chat_text --release --locked --offline",
+  "passed": 7,
+  "failed": [
+    "qwen_disabled_matches_reference_with_sentinel_and_eof",
+    "reasoning_and_usage_regressions_remain_supported"
+  ],
+  "diff": "04a7e94e2c5e9d75a05b7beefd6bab408be966b35fbfc9c147d4dd833a76175b"
+}

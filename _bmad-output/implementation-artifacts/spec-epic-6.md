@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-chat-errors-implementation-v1.0.md]
+context: [specs/rust-m5-ali-text-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -475,6 +475,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-chat-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-chat-errors-tester-v1.0.md) проверить шесть сценариев ошибок и отдельно реальное прекращение чтения после первого события SC01.CANCEL.
 
+### 6-003.alibaba-chat.text. Запрос и завершение потока Alibaba Chat
+
+По [заданию исполнителю](../../specs/rust-m5-ali-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-ali-text-tester-v1.0.md) проверить запись Qwen, завершение без маркера, настройки маршрута и связанные проверки общего протокола.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -810,6 +814,10 @@ MF02 исправлен по наблюдению 2.3.2 для payload.text, MF0
 
 Clippy выявил крупную структуру ошибки. Новые поля вынесены в отдельный объект с доступом через Deref. Устранено отражение отправленного ключа. После проверки аналитика два замечания P2 исправлены в тестах. Объект уборки создаётся после успешного создания каталога, простое эхо ключа проверяется независимо от Bearer/OAuth. Повторное ревью завершено без замечаний.
 
+### 6-003.alibaba-chat.text. Полнота группы 2 Alibaba Chat
+
+Маршрут ограничен stateless-подготовкой, прежний Session bridge не получает нового значения. Полное сравнение с записью выявило tools:null, исправлено чтение отсутствующего поля. Аналитик подтвердил пространство moonshot для дополнительного теста. Независимое ревью завершено без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1000,6 +1008,8 @@ Clippy выявил крупную структуру ошибки. Новые �
 Для 6-003.openai-chat.reasoning-continuation выполнить cargo test --test openai_chat_reasoning_continuation, прежние text/tools/usage-cache и продуктовые регрессии.
 
 Для 6-003.openai-chat.errors выполнить cargo test --test openai_chat_errors, прежние четыре набора, продуктовые регрессии и native-provider-cancel.
+
+Для 6-003.alibaba-chat.text выполнить cargo test --test alibaba_chat_text, python3 tests/test_alibaba_chat_product.py -v без PYTHONPATH, пять наборов OpenAI Chat и продуктовые регрессии.
 
 ## Контрольные точки
 
@@ -1331,3 +1341,7 @@ Clippy выявил крупную структуру ошибки. Новые �
 ### 6-003.openai-chat.errors. Ошибки и отмена потока OpenAI Chat
 
 [Приёмка на попытке 4/14](../../specs/evidence/rust-m5/6-003.openai-chat.errors/attempt-04.json). Осталось 10 попыток этого бюджета. Продуктовый коммит `ea6faec70145135255ceec75d97df6cea00a9d0a`. Группа 65 проверена на синтетических ответах, включая прекращение чтения после первого step-start на удержанном HTTP-соединении. Все пять групп OpenAI Chat прошли вместе, 34 целевых теста и 11 ячеек перечня. Подтверждение ограничено этими случаями и локальными приёмниками.
+
+### 6-003.alibaba-chat.text. Текстовый запрос, ответ и EOF Alibaba Chat
+
+[Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.alibaba-chat.text/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `c093efd06b3f00398154540122eadcff36475fd5`. Группа 2 прошла проверку через HTTP/SSE на записи Qwen 3.7 Plus и на двух запросах через продукт. Одинаковый ответ 37887 и учёт 32/5/37 с маркером и без него. Общие проверки OpenAI Chat, классификации и raw-событий отделены от профильных данных Alibaba. Внешний провайдер не вызывался.
