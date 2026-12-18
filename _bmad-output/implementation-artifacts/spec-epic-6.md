@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mistral-tools-implementation-v1.0.md]
+context: [specs/rust-m5-mistral-usage-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -583,6 +583,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-mistral-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mistral-tools-tester-v1.0.md) проверить группу 53, устранить подтверждённые расхождения.
 
+### 6-003.mistral-chat.usage-cache. Токены и кеш Mistral Chat
+
+По [заданию исполнителю](../../specs/rust-m5-mistral-usage-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mistral-usage-tester-v1.0.md) проверить группу 54 на трёх формах исходной статистики.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1026,6 +1030,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью MK01–05 прошло без замечаний. После ошибок сборки теста и двух неверных ожиданий аналитик подтвердил, что null и строка null дают разные сгенерированные ID, а strict относится к объявлениям. Для случаев valid и media выбран отдельный набор данных.
 
+### 6-003.mistral-chat.usage-cache. Полнота группы Mistral Chat usage-cache
+
+Независимое ревью MU01–05 прошло без замечаний. Нормализация трёх форм счётчиков и полное исходное значение подтверждены через оба публичных API. Продуктовый код не менялся.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1270,6 +1278,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 52 проверить MI01–MI05, весь Cargo, продуктовый маршрут и сохранённые клиенты.
 
 Для группы 53 проверить MK01–05, оба запроса и сохранённые проверки Chat.
+
+Для группы 54 проверить MU01–05, повторный разбор событий и продуктовый сценарий.
 
 ## Контрольные точки
 
@@ -1709,3 +1719,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.mistral-chat.tools. Выбор инструмента Mistral Chat
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.mistral-chat.tools/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `acbe532d504377b29576040b96ec2a4b94e99d28`. Исправлены формирование ID для вызовов без идентификатора и передача файлов из tool-result. Оба полных запроса совпали с записью, второй использовал фактическое сообщение первого ответа. Результат инструмента задан тестом. Успешны 18 целевых, 148 Rust при 10 пропущенных, 34 публичных и 35 кэшированных корневых задач.
+
+### 6-003.mistral-chat.usage-cache. Учёт токенов Mistral Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.mistral-chat.usage-cache/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `74b593cf9d4a5617b225147e61966970dd4243d1`. Три варианта полей usage дают 5, 2 и 3 прочитанных из кеша токена из пяти входных. Успешны 16 целевых проверок, 149 Rust при 10 пропущенных, HTTP-профиль Mistral и 35 кэшированных корневых задач. Для остальных 33 публичных сценариев подтверждено совпадение бинарного файла с группой 53.
