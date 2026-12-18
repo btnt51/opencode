@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-chat-text-implementation-v1.1.md]
+context: [specs/rust-m5-chat-tools-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -459,6 +459,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-chat-text-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-chat-text-tester-v1.1.md) обеспечить границы размеров SSE, тела и текста, сохранение заголовков и запрет перехода на другой origin.
 
+### 6-003.openai-chat.tools. Вызов и результат инструмента
+
+По [заданию исполнителю](../../specs/rust-m5-chat-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-chat-tools-tester-v1.0.md) проверить два самостоятельных обращения TC01 и корреляцию идентификаторов.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -778,6 +782,10 @@ MF02 исправлен по наблюдению 2.3.2 для payload.text, MF0
 
 Оба замечания P2 исправлены. Размеры SSE, всего тела и текста ограничены до накопления, доступ к тестовому драйверу разрешается относительно теста. Проверен приоритет явного ключа при конкурирующем Authorization. Повторное ревью CT04–05 завершено без замечаний.
 
+### 6-003.openai-chat.tools. Полнота TC01
+
+Ревью TC01–05 завершено без замечаний. Оба взаимодействия проверены целиком. Инструмент выполняет вызывающая сторона. Регрессия прежней Session проверяется отдельно.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -960,6 +968,8 @@ MF02 исправлен по наблюдению 2.3.2 для payload.text, MF0
 Для M5.03.r.openai-chat.text выполнить публичные испытания библиотеки и настоящего serve, полный Rust, M2A request/history, fragmented UTF-8/usage и ошибки, прежние выбор модели, клиент, плагины и TUI.
 
 При проверке CT04–05 отдельно проверить превышения и следующий успешный запрос, заголовок и отказ при redirect, самостоятельный запуск Python.
+
+Для 6-003.openai-chat.tools выполнить cargo test --test openai_chat_tools и прежние проверки text, продуктовой генерации и M2A echo с двумя шагами.
 
 ## Контрольные точки
 
@@ -1275,3 +1285,7 @@ MF02 исправлен по наблюдению 2.3.2 для payload.text, MF0
 ### 6-003.openai-chat.text. Запрос, ответ и EOF OpenAI Chat
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.openai-chat.text/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `7aacfca9d5375dbd06ef39d5b260ff6c3e49a744`. Три ячейки группы 67 опираются на два исторических контракта К. Семь проверок Rust сравнили запрос, события и EOF и охватили защитные ограничения. В отдельном продуктовом сценарии выполнены 12 запросов без изменения Session, истории и inbox. Нового запуска Original не было. Остальные группы протокола остаются открытыми.
+
+### 6-003.openai-chat.tools. Вызов инструмента и передача результата OpenAI Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.openai-chat.tools/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `66ca8ee185640efa3d83398877946e02df196347`. Две ячейки группы 68 проверены через Rust API с настоящим HTTP/SSE. Сравнены оба запроса и результаты, включая 11 и 19 событий и связь по ID. Проверены чередование двух индексов, фрагменты UTF-8 и защита от слишком больших ответов. Эталон К исторической ревизии без нового Original.

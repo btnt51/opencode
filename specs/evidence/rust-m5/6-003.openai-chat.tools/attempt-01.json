@@ -1,0 +1,303 @@
+{
+  "story": "6-003.openai-chat.tools",
+  "task": "M5.03.r.openai-chat.tools",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Проверить назначенные группе 68 вызов инструмента и передачу результата OpenAI Chat на Rust по принятому перечню M0.33.",
+  "result": "Два вызова OpenAI Chat по TC01 совпали с эталоном. Проверены независимые индексы, фрагментация UTF-8 и восстановление после превышения лимитов.",
+  "platform": "linux-arm64",
+  "product_revision": "66ca8ee185640efa3d83398877946e02df196347",
+  "product_branch": "epic-six",
+  "binary_sha256": "3e0c72fe93d5116a089b5322ae0d2cd2e2ba2cfe910baa9eb61ca5392b6ae053",
+  "cli_tree": "3fbef6adb77002cac152476da2a592c02a957def",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 67,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "e7bc678800c821e5ec47c09280c30189b8582aec286fc674ee8bf13c48d15ea9",
+      "clippy": "9ba20762b68f8f9834001be505d187326a8783da08a5fb62f10a3489af5c3506",
+      "build": "cebd090f39d7d0ad52d904a53d0d49e73842a5b3d578ca8c73aac11604d9cdef",
+      "cargo-tests": "6825ad530e58dd83b5b0c50676ff84e5db3d762fabf1f7201a6fb5695c307ecc"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "aad3c62cb4b2dc010a3514aa57b8c8f2e84870a8314392247c4709178df92b76"
+  },
+  "public": [
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ce2c0a2382795882b592c4389dff16724fd0e1a17a246ad8b590150967c8d316"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3c82a51e1277f59ea65090e4cc0e75d87e8b2a5703bd2fba8c2b4799f33ece33"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2a416b6126c71eac28ffd5e57d32fc313cd2e5cbf1a3911cc006b4e5ed4154d8"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "eb20443eb9ff96764b0c7bc15f4e8c24132ed851a1be4a89b314b5014afde577"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fc6a2bd21dd64bb0aa3eaea2f740e70c83db94ac3ce8f22ba4bb4db74c1687b6"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fe91225782546b4ae5167f1eefd671156a799b8cf0128c263a28f8de7c7bdf7a"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "72bcd35ef7b2c3acc150b4f3b70c47821bc5e5a44b0ddb958601742b901212a4"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "TC01 по принятому контракту К M0.33.r03 для двух взаимодействий. Без нового наблюдения Original.",
+    "historical_revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/rust-m0r3-openai-chat-tools-qualification.json": "79970daa510f81e30330361b9f5be6ae15bea8cb4714fbd0766f9ee0805f946a",
+      "specs/evidence/rust-m0r3-openai-chat-tools/manifest.json": "cdd788e3e633811c1e2f92842b0aa3870cfc2c727ad9e7ccd1592cbda7be274e",
+      "specs/evidence/rust-m0r3-openai-chat-tools/candidate.json": "e353c7a01bc4e9374fe6eb059bff50d2a9d43ac110e6c559f555075b4d58af2d",
+      "specs/evidence/rust-m5/6-003.openai-chat.tools/verification.md": "3038f15c9c2145d5cf98edb2e7d0b9aa4d511cefb4cfc062fcccadf407d42e6c"
+    },
+    "pinned_files": {
+      "specs/evidence/rust-m0r3-openai-chat-tools/candidate.json": "e353c7a01bc4e9374fe6eb059bff50d2a9d43ac110e6c559f555075b4d58af2d"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "745ed8f0fec7fe6c0bebce9cc166cee7e6d096e90bc992979293dabc342437a3",
+  "briefs": {
+    "rust-m5-chat-tools-tester-v1.0.md": "0e059b9f90ad01a4d7d3c271892219ee3839d7a612de5de025406829b81e1e3e",
+    "rust-m5-chat-tools-implementation-v1.0.md": "4b928129d26ecaba8456539feebc4b5cba6e4d80645cc556dd3156469c459afc"
+  },
+  "changes": [
+    "rust/cli/src/openai_chat.rs",
+    "rust/cli/tests/fixtures/openai-chat/openai-chat-tools.json",
+    "rust/cli/tests/openai_chat_tools.rs"
+  ],
+  "public_passed": 23,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    }
+  ],
+  "requirements": "TC01–TC05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:openai-chat#tools.call",
+        "protocol:openai-chat#tools.result"
+      ],
+      "id": "M5.03.r.openai-chat.tools",
+      "protocol_id": "protocol:openai-chat"
+    },
+    "source_group": "/groups/68",
+    "cases": {
+      "TC01": {
+        "case_id": "TC01",
+        "path": "specs/evidence/rust-m0r3-openai-chat-tools/candidate.json",
+        "pointer": "/case",
+        "sha256": "e353c7a01bc4e9374fe6eb059bff50d2a9d43ac110e6c559f555075b4d58af2d"
+      }
+    },
+    "library_checks": [
+      "fragmented_crlf_utf8_and_interleaved_tools_keep_call_identity",
+      "candidate_tools_transformation_matches_both_http_interactions",
+      "oversized_tool_events_and_body_fail_safely_then_recover"
+    ],
+    "focus_sha256": "343ad30de56068ee7d397ba1fcbe2318b2e229fb22b0ae5a7e4339f7d3612a29",
+    "tool_call": {
+      "id": "call_tyZNHs2AudCbG4XJUEmX5Waw",
+      "name": "get_weather",
+      "input": {
+        "city": "Paris"
+      }
+    },
+    "tool_message": {
+      "role": "tool",
+      "tool_call_id": "call_tyZNHs2AudCbG4XJUEmX5Waw",
+      "content": "{\"temperature\":22,\"condition\":\"sunny\"}"
+    },
+    "events": [
+      11,
+      19
+    ],
+    "usage": [
+      {
+        "inputTokens": 64,
+        "outputTokens": 14,
+        "nonCachedInputTokens": 64,
+        "cacheReadInputTokens": 0,
+        "reasoningTokens": 0,
+        "totalTokens": 78,
+        "providerMetadata": {
+          "openai": {
+            "prompt_tokens": 64,
+            "completion_tokens": 14,
+            "total_tokens": 78,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      {
+        "inputTokens": 96,
+        "outputTokens": 15,
+        "nonCachedInputTokens": 96,
+        "cacheReadInputTokens": 0,
+        "reasoningTokens": 0,
+        "totalTokens": 111,
+        "providerMetadata": {
+          "openai": {
+            "prompt_tokens": 96,
+            "completion_tokens": 15,
+            "total_tokens": 111,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      }
+    ],
+    "answer": "The weather in Paris is sunny with a temperature of 22°C."
+  },
+  "limits": "TC01 проверяет обработку двух самостоятельных обращений через Rust API. Результат передаёт вызывающая сторона. Отдельная проверка M2A подтверждает уже существующий цикл echo, без переноса этого статуса на новые инструменты Session. Внешние провайдеры не использовались.",
+  "review_triage": "Ревью TC01–05 завершено без замечаний. Оба взаимодействия проверены целиком. Инструмент выполняет вызывающая сторона. Регрессия прежней Session проверяется отдельно."
+}
