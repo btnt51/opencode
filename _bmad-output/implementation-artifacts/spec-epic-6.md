@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-moon-tools-implementation-v1.0.md]
+context: [specs/rust-m5-moon-usage-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -543,6 +543,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-moon-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-moon-tools-tester-v1.0.md) проверить шесть записей с фактической историей и отдельными режимами выбора инструмента.
 
+### 6-003.moonshot-chat.usage-cache. Ключ кеша Moonshot
+
+По [заданию исполнителю](../../specs/rust-m5-moon-usage-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-moon-usage-tester-v1.0.md) проверить включённую по умолчанию поддержку ключа и три отрицательных контроля.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -946,6 +950,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Исправлены E0277 в сравнении исходных метаданных и неверный индекс запроса в проверке второго ответа. Независимое ревью MW01–MW04 прошло без замечаний.
 
+### 6-003.moonshot-chat.usage-cache. Полнота группы Moonshot Chat usage-cache
+
+Независимое ревью MU01–MU04 прошло без замечаний. Четыре прямые проверки ключа дополняют прежний общий набор и записи Kimi.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1170,6 +1178,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 57 выполнить MS05, проверить исходные записи, M4, прежние пакеты и полный набор Rust.
 
 Для группы 58 проверить все 14 POST, выполнить MW04 и полный набор Rust.
+
+Для группы 59 выполнить MU04, сверить десять связей с группой 69 и повторить полный набор Rust.
 
 ## Контрольные точки
 
@@ -1569,3 +1579,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.moonshot-chat.tools. Выбор инструментов и продолжение Moonshot Chat
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.moonshot-chat.tools/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `c36c66f846eca95d2ef3e828d2f4914c2852d8b4`. 19 целевых тестов из 130 успешных Rust, 10 пропущено. API Moonshot повторён, 31 предыдущая проверка подтверждена по тому же SHA-256. Результат get_weather предоставлен вызывающим кодом.
+
+### 6-003.moonshot-chat.usage-cache. Учёт токенов и кеш Moonshot Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.moonshot-chat.usage-cache/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `575524acd486903a621fd51fa1ca375f5668c181`. 11 целевых тестов из 131 успешного Rust, 10 пропущено. API Moonshot повторён, 31 предыдущая проверка подтверждена по тому же SHA-256. Облачные списания не измерялись.
