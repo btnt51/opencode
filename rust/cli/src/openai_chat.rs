@@ -5,7 +5,7 @@ use std::{collections::BTreeMap, fmt, ops::ControlFlow, time::Duration};
 
 const EVENT_LIMIT: usize = 64 * 1024;
 const BODY_LIMIT: usize = 1024 * 1024;
-const TEXT_LIMIT: usize = 64 * 1024;
+pub(crate) const TEXT_LIMIT: usize = 64 * 1024;
 
 #[derive(Debug)]
 pub struct Error {
@@ -40,7 +40,7 @@ impl fmt::Display for Error {
     }
 }
 impl std::error::Error for Error {}
-fn error(code: &str, message: &str) -> Error {
+pub(crate) fn error(code: &str, message: &str) -> Error {
     Error {
         code: code.into(),
         message: message.into(),
@@ -94,11 +94,28 @@ pub async fn stream<F>(
     api_key: Option<&str>,
     caller: &Value,
     timeout: Duration,
-    mut on_event: F,
+    on_event: F,
 ) -> Result<(), Error>
 where
     F: FnMut(&Value) -> ControlFlow<()> + Send,
 {
+    stream_mode(base_url, api_key, caller, timeout, on_event, false).await
+}
+pub(crate) async fn stream_mode<F>(
+    base_url: &str,
+    api_key: Option<&str>,
+    caller: &Value,
+    timeout: Duration,
+    mut on_event: F,
+    mistral: bool,
+) -> Result<(), Error>
+where
+    F: FnMut(&Value) -> ControlFlow<()> + Send,
+{
+    let prepared = mistral
+        .then(|| crate::mistral_chat::request(caller))
+        .transpose()?;
+    let caller = prepared.as_ref().unwrap_or(caller);
     let alibaba = caller["model"]["route"]["id"] == "alibaba-chat";
     let groq = caller["model"]["route"]["id"] == "groq-chat";
     let minimax = caller["model"]["route"]["id"] == "minimax-chat";
@@ -455,14 +472,19 @@ where
     let mut event_bytes = 0;
     let mut done = false;
     let mut emitted = 0;
-    let mut state = TextStream {
+    let mut state = SharedParser::OpenAI(Box::new(TextStream {
         include_raw: caller["includeRaw"] == true,
         metadata_key: metadata_key.to_owned(),
         reasoning_field: caller["model"]["compatibility"]["reasoningField"]
             .as_str()
             .map(str::to_owned),
         ..TextStream::default()
-    };
+    }));
+    if mistral {
+        state = SharedParser::Mistral(Box::new(crate::mistral_chat::Parser::new(
+            caller["includeRaw"] == true,
+        )));
+    }
     while let Some(chunk) = stream.next().await {
         let chunk = chunk.map_err(|_| error("PROVIDER_FAILED", "Provider stream failed"))?;
         if chunk.len() > BODY_LIMIT - body_bytes {
@@ -492,7 +514,7 @@ where
                     done = state
                         .frame(&data)
                         .map_err(|failure| guard_credential(failure, credential.as_deref()))?;
-                    if publish(&state.events, &mut emitted, &mut on_event) {
+                    if publish(state.events(), &mut emitted, &mut on_event) {
                         return Ok(());
                     }
                 }
@@ -536,6 +558,31 @@ fn publish<F: FnMut(&Value) -> ControlFlow<()>>(
         }
     }
     false
+}
+
+enum SharedParser {
+    OpenAI(Box<TextStream>),
+    Mistral(Box<crate::mistral_chat::Parser>),
+}
+impl SharedParser {
+    fn frame(&mut self, data: &[u8]) -> Result<bool, Error> {
+        match self {
+            Self::OpenAI(parser) => parser.frame(data),
+            Self::Mistral(parser) => parser.frame(data),
+        }
+    }
+    fn events(&self) -> &[Value] {
+        match self {
+            Self::OpenAI(parser) => &parser.events,
+            Self::Mistral(parser) => &parser.events,
+        }
+    }
+    fn finish(self) -> Result<Vec<Value>, Error> {
+        match self {
+            Self::OpenAI(parser) => parser.finish(),
+            Self::Mistral(parser) => parser.finish(),
+        }
+    }
 }
 
 #[derive(Default)]
@@ -1732,7 +1779,7 @@ fn lower_messages(
     flush_attachments(&mut messages, &mut attachments, bridge);
     Ok(messages)
 }
-fn partial_input(text: &str) -> Value {
+pub(crate) fn partial_input(text: &str) -> Value {
     if let Ok(value) = serde_json::from_str(text) {
         return value;
     }
@@ -1798,7 +1845,7 @@ fn wire_tool_id(id: &Value, model: &Value) -> Value {
     json!(id)
 }
 
-fn merge_model_options(caller: &mut Value) -> Result<(), Error> {
+pub(crate) fn merge_model_options(caller: &mut Value) -> Result<(), Error> {
     for key in ["providerOptions", "headers"] {
         let mut merged = serde_json::Map::new();
         for value in [caller["model"]["options"].get(key), caller.get(key)]

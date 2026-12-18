@@ -43,6 +43,7 @@ pub(super) async fn text(
                 | "@opencode/ai/providers/zai/chat"
                 | "@opencode/ai/providers/zai-coding-plan"
                 | "@opencode/ai/providers/zai-coding-plan/chat"
+                | "@opencode/ai/providers/mistral"
         )
     ) {
         let url = input["baseURL"].as_str().ok_or("PROVIDER_DISABLED")?;
@@ -101,7 +102,29 @@ pub(super) async fn text(
                 json!({"id":if coding { "zai-coding-chat" } else { "zai-chat" }});
             caller["providerOptions"] = model.info["settings"].clone();
         }
-        let result = tokio::select! { biased; _ = cancel.cancelled() => return Err("INTERRUPTED"), result = opencode_rust::openai_chat::generate(url,key,&caller,std::time::Duration::from_millis(c.timeout)) => result };
+        if model.info["package"] == "@opencode/ai/providers/mistral" {
+            caller["providerOptions"] = model.info["settings"].clone();
+        }
+        let generate = async {
+            if model.info["package"] == "@opencode/ai/providers/mistral" {
+                opencode_rust::mistral_chat::generate(
+                    url,
+                    key,
+                    &caller,
+                    std::time::Duration::from_millis(c.timeout),
+                )
+                .await
+            } else {
+                opencode_rust::openai_chat::generate(
+                    url,
+                    key,
+                    &caller,
+                    std::time::Duration::from_millis(c.timeout),
+                )
+                .await
+            }
+        };
+        let result = tokio::select! { biased; _ = cancel.cancelled() => return Err("INTERRUPTED"), result = generate => result };
         return result
             .map(|value| json!({"text":value["text"]}))
             .map_err(|error| match error.code.as_str() {

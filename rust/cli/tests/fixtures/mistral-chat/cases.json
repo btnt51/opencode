@@ -1,0 +1,1375 @@
+{
+  "cases": [
+    {
+      "id": "1-lowering",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "Initial\nKeep this newline."
+          },
+          {
+            "type": "text",
+            "text": "Second instructions."
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "Updated"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Inspect"
+              },
+              {
+                "type": "media",
+                "media": {
+                  "source": {
+                    "type": "base64",
+                    "data": "aW1hZ2U=",
+                    "mediaType": "image/png"
+                  }
+                }
+              },
+              {
+                "type": "media",
+                "media": {
+                  "source": {
+                    "type": "base64",
+                    "data": "cGRm",
+                    "mediaType": "application/pdf"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "Think"
+              },
+              {
+                "type": "text",
+                "text": "Calling"
+              },
+              {
+                "type": "tool-call",
+                "id": "call.same-prefix-1",
+                "name": "lookup",
+                "input": {
+                  "city": "Paris"
+                }
+              },
+              {
+                "type": "tool-call",
+                "id": "call.same-prefix-2",
+                "name": "other",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call.same-prefix-1",
+                "name": "lookup",
+                "result": {
+                  "type": "json",
+                  "value": {
+                    "ok": true
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look up a city",
+              "parameters": {
+                "type": "object"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "other",
+              "description": "Other operation",
+              "parameters": {}
+            }
+          }
+        ],
+        "toolChoice": {
+          "type": "tool",
+          "name": "lookup"
+        },
+        "promptCacheKey": "session-1",
+        "generation": {
+          "maxTokens": 64,
+          "seed": 7,
+          "temperature": 0.2,
+          "topP": 0.8,
+          "frequencyPenalty": 0.1,
+          "presencePenalty": 0.3,
+          "stop": [
+            "done"
+          ]
+        },
+        "providerOptions": {
+          "safePrompt": true,
+          "documentImageLimit": 3,
+          "documentPageLimit": 8,
+          "parallelToolCalls": false,
+          "reasoningEffort": "high"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "request_subset": {
+          "model": "mistral-large-latest",
+          "tools": [
+            {
+              "function": {
+                "name": "lookup",
+                "strict": false,
+                "parameters": {
+                  "type": "object"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "other",
+                "strict": false,
+                "parameters": {
+                  "type": "object"
+                }
+              }
+            }
+          ],
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "lookup"
+            }
+          },
+          "stream": true,
+          "max_tokens": 64,
+          "random_seed": 7,
+          "temperature": 0.2,
+          "top_p": 0.8,
+          "frequency_penalty": 0.1,
+          "presence_penalty": 0.3,
+          "stop": [
+            "done"
+          ],
+          "prompt_cache_key": "session-1",
+          "safe_prompt": true,
+          "document_image_limit": 3,
+          "document_page_limit": 8,
+          "parallel_tool_calls": false,
+          "reasoning_effort": "high",
+          "messages": [
+            {
+              "role": "system",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Initial\nKeep this newline."
+                },
+                {
+                  "type": "text",
+                  "text": "Second instructions."
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": "<system-update>\nUpdated\n</system-update>"
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Inspect"
+                },
+                {
+                  "type": "image_url",
+                  "image_url": "data:image/png;base64,aW1hZ2U="
+                },
+                {
+                  "type": "document_url",
+                  "document_url": "data:application/pdf;base64,cGRm"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Calling"
+            },
+            {
+              "role": "tool",
+              "name": "lookup"
+            }
+          ]
+        },
+        "ids": "Two different ^[A-Za-z0-9]{9}$, tool result matches first"
+      }
+    },
+    {
+      "id": "2-prefix",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "promptCacheKey": "common-key",
+        "providerOptions": {
+          "promptCacheKey": "native-key",
+          "promptMode": "reasoning"
+        },
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Earlier"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Prefix"
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "Earlier"
+          },
+          {
+            "role": "user",
+            "content": "Continue"
+          },
+          {
+            "role": "assistant",
+            "content": "Prefix",
+            "prefix": true
+          }
+        ],
+        "request_subset": {
+          "prompt_cache_key": "native-key",
+          "prompt_mode": "reasoning"
+        }
+      }
+    },
+    {
+      "id": "2-dropped",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Prefix"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "Dropped unsigned reasoning"
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Continue"
+          },
+          {
+            "role": "assistant",
+            "content": "Prefix",
+            "prefix": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "2-none",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello",
+        "promptCacheKey": "common-key",
+        "providerOptions": {
+          "promptCacheKey": "native-key"
+        },
+        "cache": "none"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "request_absent": [
+          "prompt_cache_key"
+        ]
+      }
+    },
+    {
+      "id": "2-unsupported",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest",
+          "capabilities": {
+            "promptCacheKey": false
+          }
+        },
+        "prompt": "Hello",
+        "promptCacheKey": "common-key",
+        "providerOptions": {
+          "promptCacheKey": "native-key"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "request_absent": [
+          "prompt_cache_key"
+        ]
+      }
+    },
+    {
+      "id": "2-long",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello",
+        "promptCacheKey": "cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "request_subset": {
+          "prompt_cache_key": "cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-cache-key-"
+        }
+      }
+    },
+    {
+      "id": "2-conflict",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello",
+        "providerOptions": {
+          "reasoningEffort": "high",
+          "promptMode": "reasoning"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": []
+      },
+      "expected": {
+        "error": {
+          "tag": "InvalidRequest",
+          "contains": "mutually exclusive"
+        },
+        "requests": 0
+      }
+    },
+    {
+      "id": "3-empty",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": " \n "
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "\t"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "Foreign reasoning without mistral metadata"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "Ab12Cd34E",
+                "name": "lookup",
+                "input": {}
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "Ab12Cd34E",
+                "type": "function",
+                "function": {
+                  "name": "lookup",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "4-concat",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "first"
+              },
+              {
+                "type": "text",
+                "text": "second"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "Ab12Cd34E",
+                "name": "lookup",
+                "result": {
+                  "type": "content",
+                  "value": [
+                    {
+                      "type": "text",
+                      "text": "third"
+                    },
+                    {
+                      "type": "text",
+                      "text": "fourth"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "firstsecond"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "Ab12Cd34E",
+            "name": "lookup",
+            "content": "thirdfourth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5-thinking",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": [],
+                      "marker": "empty"
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": [
+                        {
+                          "type": "text",
+                          "text": "Con"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": [
+                        {
+                          "type": "text",
+                          "text": "sider"
+                        }
+                      ],
+                      "closed": true
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Answer"
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_subset": {
+          "reasoning": "Consider",
+          "text": "Answer"
+        },
+        "message_content": [
+          {
+            "type": "reasoning",
+            "text": "Consider",
+            "providerMetadata": {
+              "mistral": {
+                "thinking": {
+                  "type": "thinking",
+                  "thinking": [
+                    {
+                      "type": "text",
+                      "text": "Con"
+                    },
+                    {
+                      "type": "text",
+                      "text": "sider"
+                    }
+                  ],
+                  "marker": "empty",
+                  "closed": true
+                }
+              }
+            }
+          },
+          {
+            "type": "text",
+            "text": "Answer"
+          }
+        ],
+        "replay_messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": [
+                  {
+                    "type": "text",
+                    "text": "Con"
+                  },
+                  {
+                    "type": "text",
+                    "text": "sider"
+                  }
+                ],
+                "marker": "empty",
+                "closed": true
+              },
+              {
+                "type": "text",
+                "text": "Answer"
+              }
+            ],
+            "prefix": true
+          }
+        ],
+        "event_assertions": "no metadata at reasoning-start or reasoning-delta; deltas Con and sider"
+      }
+    },
+    {
+      "id": "6-fragments",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "chatcmpl-tool-8cc4d8f9f07b298a",
+                      "function": {
+                        "name": "lookup",
+                        "arguments": "{\"city\":\""
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "name": "",
+                        "arguments": "Paris\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_subset": {
+          "finishReason": {
+            "normalized": "tool-calls",
+            "raw": "stop"
+          },
+          "toolCalls": [
+            {
+              "name": "lookup",
+              "input": {
+                "city": "Paris"
+              }
+            }
+          ]
+        },
+        "tool_call_count": 1
+      }
+    },
+    {
+      "id": "7-stop",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_subset": {
+          "finishReason": {
+            "normalized": "stop",
+            "raw": "stop"
+          }
+        }
+      }
+    },
+    {
+      "id": "7-model_length",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "model_length"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_subset": {
+          "finishReason": {
+            "normalized": "length",
+            "raw": "model_length"
+          }
+        }
+      }
+    },
+    {
+      "id": "7-tool_calls",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_subset": {
+          "finishReason": {
+            "normalized": "tool-calls",
+            "raw": "tool_calls"
+          }
+        }
+      }
+    },
+    {
+      "id": "7-future_reason",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "future_reason"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_subset": {
+          "finishReason": {
+            "normalized": "unknown",
+            "raw": "future_reason"
+          }
+        }
+      }
+    },
+    {
+      "id": "7-error",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "error"
+              }
+            ],
+            "diagnostics": {
+              "trace": "failure"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "error": {
+          "tag": "UnknownProvider",
+          "message": "Mistral Chat stopped with error",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "7-network_error",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "network_error"
+              }
+            ],
+            "diagnostics": {
+              "trace": "failure"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "error": {
+          "tag": "ProviderInternal",
+          "message": "Mistral Chat stopped with network_error",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "7-truncated",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "Ab12Cd34E",
+                      "function": {
+                        "name": "lookup",
+                        "arguments": "{\"city\":"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "length"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_subset": {
+          "finishReason": {
+            "normalized": "length",
+            "raw": "length"
+          }
+        },
+        "event_absent": [
+          "tool-call",
+          "tool-input-end"
+        ]
+      }
+    },
+    {
+      "id": "8-ignore",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": null
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": [
+                    {
+                      "type": "reference",
+                      "reference_ids": [
+                        1
+                      ]
+                    },
+                    {
+                      "type": "image_url",
+                      "image_url": "https://example.test/image.png"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Answer"
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "result_subset": {
+          "text": "Answer"
+        }
+      }
+    },
+    {
+      "id": "8-missing",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "partial"
+                },
+                "finish_reason": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "error": {
+          "contains": "without finish_reason"
+        }
+      }
+    },
+    {
+      "id": "8-late",
+      "caller": {
+        "model": {
+          "id": "mistral-large-latest"
+        },
+        "prompt": "Hello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "late"
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "error": {
+          "contains": "content after the finish reason"
+        }
+      }
+    },
+    {
+      "id": "9-settings",
+      "caller": {
+        "model": {
+          "id": "fixture-model"
+        },
+        "prompt": "Hello",
+        "headers": {
+          "x-app": "test"
+        },
+        "http": {
+          "body": {
+            "service_tier": "priority"
+          }
+        },
+        "providerOptions": {
+          "safePrompt": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "path": "/v1/chat/completions",
+        "headers": {
+          "authorization": "Bearer secret",
+          "x-app": "test"
+        },
+        "request_subset": {
+          "service_tier": "priority",
+          "safe_prompt": true
+        }
+      }
+    }
+  ]
+}
