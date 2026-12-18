@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-ali-reason-implementation-v1.0.md]
+context: [specs/rust-m5-ali-errors-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -491,6 +491,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-ali-reason-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-ali-reason-tester-v1.0.md) повторить проверки на неизменном продукте и проверить связь рассмотренных случаев с группой 1.
 
+### 6-003.alibaba-chat.errors. Ошибки и остановка потока
+
+По [заданию исполнителю](../../specs/rust-m5-ali-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-ali-errors-tester-v1.0.md) проверить HTTP400, восстановление и раннее прекращение чтения на маршруте Alibaba.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -842,6 +846,10 @@ Clippy выявил крупную структуру ошибки. Новые �
 
 Независимое ревью подтвердило достаточность прежних тестов и раздельный учёт прямой проверки Qwen и общих сценариев. Замечаний нет.
 
+### 6-003.alibaba-chat.errors. Полнота группы 0 Alibaba Chat
+
+Clippy выявил ненужное выделение Vec в новом тесте. После замены на массив и проверки общего срока все четыре набора прошли, независимое ревью завершено без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1040,6 +1048,8 @@ Clippy выявил крупную структуру ошибки. Новые �
 Для 6-003.alibaba-chat.usage-cache повторить три набора Cargo openai_chat_usage_cache, alibaba_chat_text и alibaba_chat_tools, продуктовый тест Alibaba и полный набор Rust.
 
 Для 6-003.alibaba-chat.reasoning-continuation повторить openai_chat_reasoning_continuation, alibaba_chat_tools, alibaba_chat_text и продуктовый сценарий Alibaba.
+
+Для 6-003.alibaba-chat.errors повторить четыре набора Cargo, продуктовую генерацию Alibaba и native-provider-cancel.
 
 ## Контрольные точки
 
@@ -1387,3 +1397,7 @@ Clippy выявил крупную структуру ошибки. Новые �
 ### 6-003.alibaba-chat.reasoning-continuation. Продолжение диалога Alibaba Chat
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.alibaba-chat.reasoning-continuation/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `2b84252070655faeeb4f33a2c0e6224aea25f0e8`. Группа 1 проверена на неизменённой сборке. Повторены 23 целевых теста и полный набор Rust из 107 успешных проверок, продуктовый сценарий и корневые проверки. Ещё 28 публичных результатов сохранены на прежнем бинарнике. Серверное состояние продолжения не заявлено.
+
+### 6-003.alibaba-chat.errors. Ошибки и отмена потока Alibaba Chat
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.alibaba-chat.errors/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `ac71d6b9709a358062077ec0ead0b6ea38f987aa`. Группа 0 и все пять групп Alibaba Chat проверены на одной сборке. Пройдено 28 целевых проверок, в полном наборе 109 успешных, 10 пропущено. Две продуктовые проверки выполнены заново, ещё 27 сохранены на том же бинарнике. Транспорт проверен на loopback.

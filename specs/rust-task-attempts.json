@@ -30882,7 +30882,56 @@
           "product_revision": "2b84252070655faeeb4f33a2c0e6224aea25f0e8"
         }
       ]
+    },
+    "M5.03.r.alibaba-chat.errors": {
+      "budget_id": "M5.03.r.alibaba-chat.errors",
+      "aliases": [
+        "6-003.alibaba-chat.errors"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.alibaba-chat.errors не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.alibaba-chat.errors не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T14:29:38.466382+00:00",
+          "scope": "Подтвердить provider.error и stream.cancel Alibaba Chat по группе 0, включая фактическое закрытие соединения на этом маршруте.",
+          "ended_at": "2026-12-18T14:34:29.774972+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-chat.errors/attempt-01.json",
+              "sha256": "5f8ba3053e9ebc00661ad07231af711a8077f77872dce5c5380e272a93b5858e"
+            }
+          ],
+          "reason": "Clippy -D warnings обнаружил лишнее выделение Vec в новом тесте восстановления."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-18T14:34:30.078706+00:00",
+          "scope": "Заменить фиксированную пару кадров на массив и проверить AE01–05, включая общий предел времени.",
+          "ended_at": "2026-12-18T14:38:36.137068+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-chat.errors/attempt-02.json",
+              "sha256": "fe6c6fdcb319a477952898ffe565e2acfea5141317b19ed2a3e8374029c64855"
+            }
+          ],
+          "outcome": "Две независимые проверки Alibaba подтвердили HTTP400 без повтора, восстановление и успешное завершение чтения после первого step-start. Закрытие TCP наблюдалось до выхода дочернего процесса.",
+          "product_revision": "ac71d6b9709a358062077ec0ead0b6ea38f987aa"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T14:29:21.164154+00:00"
+  "updated_at": "2026-12-18T14:38:36.137068+00:00"
 }
