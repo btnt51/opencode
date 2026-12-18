@@ -103,7 +103,13 @@ where
     let groq = caller["model"]["route"]["id"] == "groq-chat";
     let minimax = caller["model"]["route"]["id"] == "minimax-chat";
     let moonshot = caller["model"]["route"]["id"] == "moonshot-chat";
-    let namespace = if moonshot {
+    let zai = matches!(
+        caller["model"]["route"]["id"].as_str(),
+        Some("zai-chat" | "zai-coding-chat")
+    );
+    let namespace = if zai {
+        "zai"
+    } else if moonshot {
         "moonshot"
     } else if minimax {
         "minimax"
@@ -112,7 +118,7 @@ where
     } else {
         "alibaba"
     };
-    let normalized = (alibaba || groq || minimax || moonshot)
+    let normalized = (alibaba || groq || minimax || moonshot || zai)
         .then(|| {
             let mut caller = caller.clone();
             if !caller["model"]["compatibility"].is_object() {
@@ -122,7 +128,7 @@ where
                 .get("maxTokensField")
                 .is_none()
             {
-                caller["model"]["compatibility"]["maxTokensField"] = json!(if moonshot {
+                caller["model"]["compatibility"]["maxTokensField"] = json!(if moonshot || zai {
                     "max_tokens"
                 } else {
                     "max_completion_tokens"
@@ -147,7 +153,13 @@ where
             }
             if caller["model"].get("provider").is_none() {
                 caller["model"]["provider"] =
-                    json!(if moonshot { "moonshotai" } else { namespace });
+                    json!(if caller["model"]["route"]["id"] == "zai-coding-chat" {
+                        "zai-coding-plan"
+                    } else if moonshot {
+                        "moonshotai"
+                    } else {
+                        namespace
+                    });
             }
             if groq
                 && caller["model"]["compatibility"]
@@ -167,7 +179,14 @@ where
                     caller["model"]["capabilities"]["promptCacheKey"] = json!(true);
                 }
             }
-            if groq || minimax || moonshot {
+            if zai
+                && caller["model"]["compatibility"]
+                    .get("zaiToolStream")
+                    .is_none()
+            {
+                caller["model"]["compatibility"]["zaiToolStream"] = json!(false);
+            }
+            if groq || minimax || moonshot || zai {
                 merge_model_options(&mut caller)?;
             }
             Ok::<_, Error>(caller)
@@ -318,6 +337,9 @@ where
     }
     if moonshot {
         moonshot_options(caller, &mut body)?;
+    }
+    if zai {
+        zai_options(caller, &mut body)?;
     }
     if let Some(extra) = caller["http"]["body"].as_object() {
         body.as_object_mut().unwrap().extend(extra.clone());
@@ -1884,6 +1906,84 @@ fn moonshot_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
                 mapped["keep"] = keep.clone();
             }
             body["thinking"] = mapped;
+        }
+    }
+    Ok(())
+}
+
+fn zai_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
+    let invalid = || error("INVALID_REQUEST", "Invalid Z.AI Chat provider options");
+    let options = caller
+        .get("providerOptions")
+        .map(|value| value.as_object().ok_or_else(invalid))
+        .transpose()?;
+    if let Some(options) = options {
+        for (source, target) in [
+            ("reasoningEffort", "reasoning_effort"),
+            ("requestID", "request_id"),
+            ("userID", "user_id"),
+        ] {
+            if let Some(value) = options.get(source) {
+                if !value.is_string() {
+                    return Err(invalid());
+                }
+                body[target] = value.clone();
+            }
+        }
+        for (source, target) in [("toolStream", "tool_stream"), ("doSample", "do_sample")] {
+            if let Some(value) = options.get(source) {
+                if !value.is_boolean() {
+                    return Err(invalid());
+                }
+                body[target] = value.clone();
+            }
+        }
+        if let Some(thinking) = options.get("thinking") {
+            if !thinking.is_object() {
+                return Err(invalid());
+            }
+            let mut mapped = json!({});
+            if let Some(kind) = thinking.get("type") {
+                if !kind.is_string() {
+                    return Err(invalid());
+                }
+                mapped["type"] = kind.clone();
+            }
+            if let Some(clear) = thinking.get("clear_thinking") {
+                if !clear.is_boolean() {
+                    return Err(invalid());
+                }
+                mapped["clear_thinking"] = clear.clone();
+            }
+            body["thinking"] = mapped;
+        }
+        if let Some(format) = options.get("responseFormat") {
+            if !format.is_object() || !format["type"].is_string() {
+                return Err(invalid());
+            }
+            body["response_format"] = json!({"type":format["type"]});
+        }
+    }
+    if body.get("tool_stream").is_none()
+        && body
+            .get("tools")
+            .and_then(Value::as_array)
+            .is_some_and(|tools| !tools.is_empty())
+    {
+        static GLM: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+            regex::Regex::new(r"(?i)(?:^|/)glm-(\d+)(?:\.(\d+))?(?:-|$)").unwrap()
+        });
+        if let Some(version) = caller["model"]["id"]
+            .as_str()
+            .and_then(|id| GLM.captures(id))
+        {
+            let major = version[1].parse::<u64>().unwrap_or(u64::MAX);
+            let minor = version
+                .get(2)
+                .map_or(0, |minor| minor.as_str().parse::<u64>().unwrap_or(u64::MAX));
+            if major > 4 || (major == 4 && minor >= 6) {
+                body["tool_stream"] = json!(true);
+            }
         }
     }
     Ok(())

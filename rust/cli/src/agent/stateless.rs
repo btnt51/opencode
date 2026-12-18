@@ -39,6 +39,10 @@ pub(super) async fn text(
                 | "@opencode/ai/providers/minimax/chat"
                 | "@opencode/ai/providers/moonshot"
                 | "@opencode/ai/providers/moonshot/chat"
+                | "@opencode/ai/providers/zai"
+                | "@opencode/ai/providers/zai/chat"
+                | "@opencode/ai/providers/zai-coding-plan"
+                | "@opencode/ai/providers/zai-coding-plan/chat"
         )
     ) {
         let url = input["baseURL"].as_str().ok_or("PROVIDER_DISABLED")?;
@@ -74,6 +78,27 @@ pub(super) async fn text(
         ) {
             caller["model"]["provider"] = json!("moonshotai");
             caller["model"]["route"] = json!({"id":"moonshot-chat"});
+            caller["providerOptions"] = model.info["settings"].clone();
+        }
+        if matches!(
+            model.info["package"].as_str(),
+            Some(
+                "@opencode/ai/providers/zai"
+                    | "@opencode/ai/providers/zai/chat"
+                    | "@opencode/ai/providers/zai-coding-plan"
+                    | "@opencode/ai/providers/zai-coding-plan/chat"
+            )
+        ) {
+            let coding = matches!(
+                model.info["package"].as_str(),
+                Some(
+                    "@opencode/ai/providers/zai-coding-plan"
+                        | "@opencode/ai/providers/zai-coding-plan/chat"
+                )
+            );
+            caller["model"]["provider"] = json!(if coding { "zai-coding-plan" } else { "zai" });
+            caller["model"]["route"] =
+                json!({"id":if coding { "zai-coding-chat" } else { "zai-chat" }});
             caller["providerOptions"] = model.info["settings"].clone();
         }
         let result = tokio::select! { biased; _ = cancel.cancelled() => return Err("INTERRUPTED"), result = opencode_rust::openai_chat::generate(url,key,&caller,std::time::Duration::from_millis(c.timeout)) => result };
