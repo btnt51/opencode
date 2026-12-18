@@ -30931,7 +30931,42 @@
           "product_revision": "ac71d6b9709a358062077ec0ead0b6ea38f987aa"
         }
       ]
+    },
+    "M5.03.r.groq-chat.text": {
+      "budget_id": "M5.03.r.groq-chat.text",
+      "aliases": [
+        "6-003.groq-chat.text"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.groq-chat.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.groq-chat.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-18T14:39:00.063001+00:00",
+          "scope": "Проверить text.request, text.response и stream.eof Groq Chat группы 32 через общий Rust adapter с отдельной проверкой действующего профиля.",
+          "ended_at": "2026-12-18T15:04:26.950979+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.groq-chat.text/attempt-01.json",
+              "sha256": "1f8b3e29e53b51991a4ab1c6e1b7cc229ef46c94baef8967750883fb9c7540af"
+            }
+          ],
+          "outcome": "На Linux ARM64 проверены запрос Groq Chat, потоковый ответ и чистый EOF. GPT-OSS вернул hello с 78 входными, 20 выходными и 10 токенами рассуждения в составе выходных. Два независимых запроса через API сохранили контрольную сессию.",
+          "product_revision": "3b9e1977f734b331d53463a4be2db769cb208916"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T14:38:36.137068+00:00"
+  "updated_at": "2026-12-18T15:04:26.950979+00:00"
 }
