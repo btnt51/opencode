@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mini-reason-implementation-v1.0.md]
+context: [specs/rust-m5-mini-errors-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -531,6 +531,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-mini-reason-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mini-reason-tester-v1.0.md) проверить сохранность рассуждения при продолжении из фактической истории.
 
+### 6-003.minimax-chat.errors. Ошибки MiniMax
+
+По [заданию исполнителю](../../specs/rust-m5-mini-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mini-errors-tester-v1.0.md) проверить HTTP400 и закрытие потока MiniMax с повтором защитных проверок Groq.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -922,6 +926,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью MR01–MR04 прошло без замечаний. В смешанном примере учтена часть Chat, Messages и Responses оставлены у своих владельцев.
 
+### 6-003.minimax-chat.errors. Полнота группы MiniMax Chat errors
+
+Независимое ревью ME01–ME04 подтвердило сохранение утверждений Groq при выделении общей проверки отмены. Замечаний нет.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1140,6 +1148,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 49 выполнить MC04, сверить десять связей с группой 69 и повторить полный набор Rust.
 
 Для группы 46 выполнить MR04, сверить шесть связей и повторить полный набор Rust.
+
+Для группы 45 выполнить ME04, подтвердить обе формы восстановления, повторить полный набор Rust и прерывание провайдера.
 
 ## Контрольные точки
 
@@ -1527,3 +1537,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.minimax-chat.reasoning-continuation. Рассуждение и продолжение MiniMax Chat
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.minimax-chat.reasoning-continuation/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `ca0b4792a0a50fc75873e85e6aa13f0b67dff7e6`. Семь общих тестов, три MiniMax text и один MiniMax tools прошли, публичный API повторён. Полный Rust 125 успешно и 10 пропущено. 30 проверок переиспользованы на том же бинарном файле.
+
+### 6-003.minimax-chat.errors. Ошибки, отмена и восстановление MiniMax Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.minimax-chat.errors/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `29ea70aa1e73e580a9001ae63115b9067332521f`. 20 целевых тестов из 127 успешных Rust, 10 пропущено. Два публичных сценария повторены, 29 подтверждены на прежнем SHA-256 бинарного файла. Облачный сервис не проверялся.
