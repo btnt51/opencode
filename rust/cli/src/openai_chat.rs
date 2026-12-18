@@ -1876,7 +1876,10 @@ fn moonshot_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
             let mut mapped = json!({"type":thinking["type"]});
             if let Some(keep) = thinking.get("keep") {
                 if !keep.is_string() && !keep.is_null() {
-                    return Err(invalid());
+                    return Err(error(
+                        "INVALID_REQUEST",
+                        "Invalid Moonshot Chat thinking.keep: expected a string or null",
+                    ));
                 }
                 mapped["keep"] = keep.clone();
             }
