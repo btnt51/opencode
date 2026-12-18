@@ -1240,7 +1240,28 @@ pub fn classify_failure(
     if let Some(body) = &parsed {
         collect_codes(body, &mut codes);
     }
-    let overflow = status != Some(429) && context_overflow(body);
+    let explanation = details
+        .and_then(|value| value["message"].as_str())
+        .unwrap_or("");
+    let client_scoped = status.is_none_or(|status| (400..500).contains(&status));
+    let overflow = client_scoped
+        && (codes.iter().any(|code| {
+            matches!(
+                code.as_str(),
+                "context_length_exceeded" | "model_context_window_exceeded" | "request_too_large"
+            )
+        }) || (status != Some(429)
+            && !codes.iter().any(|code| code == "throttlingexception")
+            && context_overflow(body)));
+    static POLICY_TEXT: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"(?i)violating our usage policy|blocked by content filtering policy|content[-_\s]?policy|rejected (?:as a result of our|by the) safety system|detected potentially unsafe or sensitive content").unwrap()
+    });
+    static RATE_TEXT: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(
+            r"(?i)rate increased too quickly|rate[-_\s]?limit|too[_\s]?many[_\s]?requests",
+        )
+        .unwrap()
+    });
     let policy = codes.iter().any(|code| {
         matches!(
             code.as_str(),
@@ -1261,9 +1282,10 @@ pub fn classify_failure(
     });
     let reason = if overflow {
         "InvalidRequest"
-    } else if policy {
+    } else if policy || (client_scoped && POLICY_TEXT.is_match(explanation)) {
         "ContentPolicy"
     } else if status == Some(402)
+        || (status == Some(429) && quota_text(body))
         || codes.iter().any(|code| {
             matches!(
                 code.as_str(),
@@ -1289,6 +1311,7 @@ pub fn classify_failure(
     {
         "Authentication"
     } else if status == Some(429)
+        || RATE_TEXT.is_match(body)
         || codes.iter().any(|code| {
             code.contains("rate_limit")
                 || matches!(code.as_str(), "too_many_requests" | "throttlingexception")
@@ -1753,7 +1776,7 @@ fn partial_input(text: &str) -> Value {
 }
 fn context_overflow(message: &str) -> bool {
     static OVERFLOW: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
-        regex::Regex::new(r"(?i)prompt is too long|input is too long for (?:the )?(?:requested|selected) model|too large for (?:the )?model'?s configured input limit|exceed(?:ed|s)? (?:this |the |the model'?s )?(?:context window|maximum context length|maximum (?:allowed )?input length)|tokens in request more than max tokens allowed|input length.*exceeds.*context length|input(?: \([^)]*\))? is longer than (?:the )?model'?s context length|prompt has [\d,]+ tokens?, but the configured context size|range of input length should be|too many tokens|token limit exceeded|prompt exceeds max length|context window exceeded|`inputs` tokens \+ `max_new_tokens` must be <=|context[_ ]length[_ ]exceeded").unwrap()
+        regex::Regex::new(r"(?i)prompt is too long|input is too long for (?:the )?(?:requested|selected) model|too large for (?:the )?model'?s configured input limit|exceed(?:ed|s)? (?:this |the |the model'?s )?(?:context window|maximum context length|maximum (?:allowed )?input length)|tokens in request more than max tokens allowed|input length.*exceeds.*context length|input(?: \([^)]*\))? is longer than (?:the )?model'?s context length|prompt has [\d,]+ tokens?, but the configured context size|range of input length should be|too many tokens|token limit exceeded|prompt (?:too long|exceeds max length|超长)|context window exceeded|`inputs` tokens \+ `max_new_tokens` must be <=|context[_ ]length[_ ]exceeded").unwrap()
     });
     static EXCLUDED: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
         regex::Regex::new(r"(?i)^(throttling error|service unavailable):|rate limit|too many requests|max[_ ]tokens must be less than|too many tokens(?: per day)?, please wait").unwrap()
@@ -2006,4 +2029,45 @@ fn zai_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
         }
     }
     Ok(())
+}
+
+fn quota_text(text: &str) -> bool {
+    static QUOTA: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"(?i)insufficient[-_\s]?(?:quota|balance)|quota[-_\s]?exceeded|budget exceeded|usage limit|limit exhausted|package has expired|plan does not yet include").unwrap()
+    });
+    // Match the protocol's negative lookbehinds with bounded prefix checks;
+    // scanning the whole body for each quota match would be quadratic.
+    let ends = |prefix: &str, suffix: &[u8]| {
+        prefix
+            .as_bytes()
+            .get(prefix.len().saturating_sub(suffix.len())..)
+            .is_some_and(|tail| tail.eq_ignore_ascii_case(suffix))
+    };
+    QUOTA.find_iter(text).any(|quota| {
+        let prefix = &text[..quota.start()];
+        let matched = quota.as_str();
+        if matched
+            .get(..5)
+            .is_some_and(|start| start.eq_ignore_ascii_case("quota"))
+            && ends(prefix, b"token_")
+        {
+            return false;
+        }
+        if matched
+            .get(..5)
+            .is_some_and(|start| start.eq_ignore_ascii_case("limit"))
+        {
+            if ends(prefix, b"rate") {
+                return false;
+            }
+            if let Some(separator) = prefix.chars().next_back().filter(|character| {
+                *character == '-' || *character == '_' || character.is_whitespace()
+            }) {
+                if ends(&prefix[..prefix.len() - separator.len_utf8()], b"rate") {
+                    return false;
+                }
+            }
+        }
+        true
+    })
 }
