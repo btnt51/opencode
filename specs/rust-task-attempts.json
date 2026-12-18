@@ -31561,7 +31561,70 @@
           "product_revision": "575524acd486903a621fd51fa1ca375f5668c181"
         }
       ]
+    },
+    "M5.03.r.moonshot-chat.errors": {
+      "budget_id": "M5.03.r.moonshot-chat.errors",
+      "aliases": [
+        "6-003.moonshot-chat.errors"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.moonshot-chat.errors не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.moonshot-chat.errors не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T17:10:54.309133+00:00",
+          "scope": "Группа 55 Moonshot Chat. Проверить сообщение валидации keep, обработку отказов и закрытие потока.",
+          "ended_at": "2026-12-18T17:16:18.959575+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.moonshot-chat.errors/attempt-01.json",
+              "sha256": "569a5f79d6a12942d7129e94a2bec98600be9a49b6753b514d88efa133762c4e"
+            }
+          ],
+          "reason": "P2 ME03. В проверке отмены вместо базового пути /v1 передан путь с суффиксом, что дважды добавляет /chat/completions."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T17:16:19.402346+00:00",
+          "scope": "Исправить базовый путь при отмене и проверить фактический адрес, восстановление и отсутствие запросов при keep 42.",
+          "ended_at": "2026-12-18T17:29:45.880089+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.moonshot-chat.errors/attempt-02.json",
+              "sha256": "ad10d4cd68aa38b8fa97a87fb8c9906eee0bf7eea8e15751efd64e033c177092"
+            }
+          ],
+          "reason": "После 21 успешной целевой проверки полный Rust остановился на m3_background_job, process_local_job_waits_for_work_and_records_its_output получил Error вместо Completed."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-18T17:30:49.815140+00:00",
+          "scope": "После анализа M3 повторить один случай отдельно, затем параллельный набор фоновых задач с трассировкой временных каталогов и без неё, повторить полный Cargo с прежними условиями.",
+          "ended_at": "2026-12-18T17:39:44.587992+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.moonshot-chat.errors/attempt-03.json",
+              "sha256": "be5c23444620b47ec026f9e738ddf00d5f82f49010f3053671df85025165aadf"
+            }
+          ],
+          "outcome": "Все пять групп Moonshot Chat подтверждены на c93e58571e. Ошибка thinking.keep до сети указывает поле без значения. После HTTP400 и отмены удержанного потока следующий вызов успешен.",
+          "product_revision": "c93e58571eb61686663771be9af857baa443f8d7"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T17:10:38.767797+00:00"
+  "updated_at": "2026-12-18T17:39:44.587992+00:00"
 }
