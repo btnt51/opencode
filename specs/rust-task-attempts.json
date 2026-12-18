@@ -31442,7 +31442,56 @@
           "product_revision": "f41008ed3c57e98f58bc6dd4fb746d9b927db2ab"
         }
       ]
+    },
+    "M5.03.r.moonshot-chat.tools": {
+      "budget_id": "M5.03.r.moonshot-chat.tools",
+      "aliases": [
+        "6-003.moonshot-chat.tools"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.moonshot-chat.tools не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.moonshot-chat.tools не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T16:51:30.572203+00:00",
+          "scope": "Группа 58 Moonshot Chat. Проверить выбор инструментов и продолжение из фактической истории Kimi.",
+          "ended_at": "2026-12-18T17:00:10.455684+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.moonshot-chat.tools/attempt-01.json",
+              "sha256": "ed17f0c3824729c9623f189ba7d63b32ea1db0cc3a0d778740c22285694fedaf"
+            }
+          ],
+          "reason": "E0277 при сравнении Value и &Value в проверке метаданных. Также обнаружен неверный индекс истории второго ответа в тесте."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-18T17:00:10.717697+00:00",
+          "scope": "Исправить сравнение метаданных и ссылку на второй assistant в третьем запросе, затем повторить проверки.",
+          "ended_at": "2026-12-18T17:02:38.876145+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.moonshot-chat.tools/attempt-02.json",
+              "sha256": "ea948892ad4de0c6728ba5da94ace662fd284b489fa3e5c87ae62dd98f28af5b"
+            }
+          ],
+          "outcome": "Переданы 14 запросов Kimi по шести записям. Проверены обязательный и запрещённый вызов, четыре диалога с фактическим ответом, идентификатором и дополнительным вопросом.",
+          "product_revision": "c36c66f846eca95d2ef3e828d2f4914c2852d8b4"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T16:51:11.343584+00:00"
+  "updated_at": "2026-12-18T17:02:38.876145+00:00"
 }
