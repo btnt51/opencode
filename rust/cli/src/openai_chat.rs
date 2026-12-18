@@ -1,7 +1,7 @@
 //! Native OpenAI Chat text generation over HTTP and SSE.
 use futures_util::StreamExt;
 use serde_json::{json, Value};
-use std::{collections::BTreeMap, fmt, time::Duration};
+use std::{collections::BTreeMap, fmt, ops::ControlFlow, time::Duration};
 
 const EVENT_LIMIT: usize = 64 * 1024;
 const BODY_LIMIT: usize = 1024 * 1024;
@@ -11,6 +11,27 @@ const TEXT_LIMIT: usize = 64 * 1024;
 pub struct Error {
     pub code: String,
     pub message: String,
+    details: Box<ErrorDetails>,
+}
+#[derive(Debug)]
+pub struct ErrorDetails {
+    pub reason: String,
+    pub provider_code: Option<String>,
+    pub status: Option<u16>,
+    pub is_retryable: bool,
+    pub retry_after_ms: Option<u64>,
+    pub safe_body: Option<Value>,
+}
+impl std::ops::Deref for Error {
+    type Target = ErrorDetails;
+    fn deref(&self) -> &Self::Target {
+        &self.details
+    }
+}
+impl std::ops::DerefMut for Error {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.details
+    }
 }
 impl fmt::Display for Error {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -22,6 +43,19 @@ fn error(code: &str, message: &str) -> Error {
     Error {
         code: code.into(),
         message: message.into(),
+        details: Box::new(ErrorDetails {
+            reason: match code {
+                "INVALID_REQUEST" => "InvalidRequest",
+                "PROVIDER_PROTOCOL" => "InvalidProviderOutput",
+                _ => "UnknownProvider",
+            }
+            .into(),
+            provider_code: None,
+            status: None,
+            is_retryable: code == "PROVIDER_FAILED",
+            retry_after_ms: None,
+            safe_body: None,
+        }),
     }
 }
 
@@ -31,6 +65,36 @@ pub async fn generate(
     caller: &Value,
     timeout: Duration,
 ) -> Result<Value, Error> {
+    let mut events = Vec::new();
+    stream(base_url, api_key, caller, timeout, |event| {
+        events.push(event.clone());
+        ControlFlow::Continue(())
+    })
+    .await?;
+    let mut result = from_events(&events)?;
+    result.as_object_mut().unwrap().remove("message");
+    result.as_object_mut().unwrap().remove("reasoning");
+    let calls: Vec<_> = events
+        .iter()
+        .filter(|event| event["type"] == "tool-call")
+        .map(|event| json!({"id":event["id"],"name":event["name"],"input":event["input"]}))
+        .collect();
+    if !calls.is_empty() {
+        result["tool_calls"] = json!(calls);
+    }
+    Ok(result)
+}
+
+pub async fn stream<F>(
+    base_url: &str,
+    api_key: Option<&str>,
+    caller: &Value,
+    timeout: Duration,
+    mut on_event: F,
+) -> Result<(), Error>
+where
+    F: FnMut(&Value) -> ControlFlow<()> + Send,
+{
     let mut url =
         reqwest::Url::parse(base_url).map_err(|_| error("INVALID_REQUEST", "Invalid base URL"))?;
     if !matches!(url.scheme(), "http" | "https")
@@ -73,6 +137,22 @@ pub async fn generate(
         messages.push(json!({"role":"user","content":prompt}));
         messages
     };
+    for message in &messages {
+        for part in message["content"].as_array().into_iter().flatten() {
+            if let Some(media_type) = part["media"]["source"]["mediaType"]
+                .as_str()
+                .filter(|media_type| media_type.starts_with("audio/"))
+            {
+                // The caller supplies the MIME type; never include its data in diagnostics.
+                let message = if media_type == "audio/mpeg" {
+                    "OpenAI Chat does not support media type audio/mpeg"
+                } else {
+                    "OpenAI Chat does not support audio media"
+                };
+                return Err(error("INVALID_REQUEST", message));
+            }
+        }
+    }
     let mut body = json!({"model":model,"messages":messages,"stream":true,"stream_options":{"include_usage":true}});
     if caller["model"]["capabilities"]["promptCacheKey"] == true && caller["cache"] != "none" {
         if let Some(key) = caller["promptCacheKey"]
@@ -81,6 +161,9 @@ pub async fn generate(
         {
             body["prompt_cache_key"] = json!(key.chars().take(64).collect::<String>());
         }
+    }
+    if caller["model"]["compatibility"]["supportsStore"] == true {
+        body["store"] = json!(caller["generation"]["store"].as_bool().unwrap_or(false));
     }
     if let Some(tools) = caller.get("tools") {
         if !tools.is_array() {
@@ -144,6 +227,17 @@ pub async fn generate(
     if api_key.is_some() {
         headers.remove(reqwest::header::AUTHORIZATION);
     }
+    let credential = match api_key {
+        Some(key) => (!key.is_empty()).then(|| key.to_owned()),
+        None => headers
+            .get(reqwest::header::AUTHORIZATION)
+            .and_then(|value| value.to_str().ok())
+            .and_then(|value| {
+                let (scheme, key) = value.split_once(char::is_whitespace)?;
+                (scheme.eq_ignore_ascii_case("bearer") && !key.trim().is_empty())
+                    .then(|| key.trim().to_owned())
+            }),
+    };
     let client = reqwest::Client::builder()
         .no_proxy()
         .redirect(reqwest::redirect::Policy::none())
@@ -155,14 +249,40 @@ pub async fn generate(
         Some(key) => request.bearer_auth(key),
         None => request,
     };
-    let response = request
+    let mut response = request
         .send()
         .await
-        .map_err(|_| error("PROVIDER_FAILED", "Provider request failed"))?;
+        .map_err(|_| classify_failure(None, "", None, None))?;
     if !response.status().is_success() {
-        return Err(error(
-            "PROVIDER_FAILED",
-            "Provider returned an unsuccessful status",
+        let status = response.status().as_u16();
+        let retry = response
+            .headers()
+            .get(reqwest::header::RETRY_AFTER)
+            .and_then(|value| value.to_str().ok())
+            .and_then(|value| value.parse::<u64>().ok())
+            .map(|seconds| seconds.saturating_mul(1000));
+        let mut body = Vec::new();
+        while let Some(chunk) = response
+            .chunk()
+            .await
+            .map_err(|_| classify_failure(Some(status), "", retry, None))?
+        {
+            if chunk.len() > BODY_LIMIT - body.len() {
+                return Err(error(
+                    "LIMIT_EXCEEDED",
+                    "Provider response body exceeds the limit",
+                ));
+            }
+            body.extend_from_slice(&chunk);
+        }
+        return Err(guard_credential(
+            classify_failure(
+                Some(status),
+                std::str::from_utf8(&body).unwrap_or(""),
+                retry,
+                None,
+            ),
+            credential.as_deref(),
         ));
     }
     if !response
@@ -184,6 +304,7 @@ pub async fn generate(
     let mut body_bytes = 0;
     let mut event_bytes = 0;
     let mut done = false;
+    let mut emitted = 0;
     let mut state = TextStream {
         metadata_key: metadata_key.to_owned(),
         reasoning_field: caller["model"]["compatibility"]["reasoningField"]
@@ -217,7 +338,12 @@ pub async fn generate(
             }
             if line.is_empty() {
                 if !done {
-                    done = state.frame(&data)?;
+                    done = state
+                        .frame(&data)
+                        .map_err(|failure| guard_credential(failure, credential.as_deref()))?;
+                    if publish(&state.events, &mut emitted, &mut on_event) {
+                        return Ok(());
+                    }
                 }
                 data.clear();
                 event_bytes = 0;
@@ -237,9 +363,28 @@ pub async fn generate(
             }
             data.extend_from_slice(value.strip_prefix(b" ").unwrap_or(value));
         }
-        state.frame(&data)?;
+        state
+            .frame(&data)
+            .map_err(|failure| guard_credential(failure, credential.as_deref()))?;
     }
-    state.finish()
+    let events = state
+        .finish()
+        .map_err(|failure| guard_credential(failure, credential.as_deref()))?;
+    publish(&events, &mut emitted, &mut on_event);
+    Ok(())
+}
+fn publish<F: FnMut(&Value) -> ControlFlow<()>>(
+    events: &[Value],
+    emitted: &mut usize,
+    on_event: &mut F,
+) -> bool {
+    for event in &events[*emitted..] {
+        *emitted += 1;
+        if on_event(event).is_break() {
+            return true;
+        }
+    }
+    false
 }
 
 #[derive(Default)]
@@ -299,6 +444,15 @@ impl TextStream {
             self.usage = Some(usage_value(usage, &self.metadata_key, &event));
         }
         let choice = &event["choices"][0];
+        if choice["delta"]
+            .get("content")
+            .is_some_and(|content| !content.is_null() && !content.is_string())
+        {
+            return Err(error(
+                "PROVIDER_PROTOCOL",
+                "Invalid openai/openai-chat stream event",
+            ));
+        }
         let reasoning = self
             .reasoning_field
             .as_deref()
@@ -449,6 +603,22 @@ impl TextStream {
                 }
             }
         }
+        if choice["finish_reason"]
+            .as_str()
+            .is_some_and(|reason| matches!(reason, "stop" | "end" | "function_call" | "tool_calls"))
+            && self
+                .tools
+                .values()
+                .any(|tool| tool.id.is_none() || tool.name.is_none())
+        {
+            let mut failure = error(
+                "PROVIDER_PROTOCOL",
+                "OpenAI Chat tool call delta is missing id or name",
+            );
+            failure.safe_body =
+                Some(json!({"choices":[{"finish_reason":choice["finish_reason"]}]}));
+            return Err(failure);
+        }
         if let Some(reason) = choice["finish_reason"].as_str() {
             let normalized = match reason {
                 "stop" | "end" => "stop",
@@ -468,7 +638,7 @@ impl TextStream {
         }
         Ok(false)
     }
-    fn finish(mut self) -> Result<Value, Error> {
+    fn finish(mut self) -> Result<Vec<Value>, Error> {
         let mut reason = self.reason.take().ok_or_else(|| {
             error(
                 "PROVIDER_PROTOCOL",
@@ -487,7 +657,7 @@ impl TextStream {
             self.events.push(json!({"type":"text-end","id":"text-0"}));
         }
         self.start_step();
-        let mut calls = Vec::new();
+        let mut has_calls = false;
         if reason["normalized"] != "length" && reason["normalized"] != "content-filter" {
             for tool in self.tools.values() {
                 let (Some(id), Some(name)) = (&tool.id, &tool.name) else {
@@ -503,10 +673,10 @@ impl TextStream {
                     .push(json!({"type":"tool-input-end","id":id,"name":name}));
                 self.events
                     .push(json!({"type":"tool-call","id":id,"name":name,"input":input}));
-                calls.push(json!({"id":id,"name":name,"input":input}));
+                has_calls = true;
             }
         }
-        if !calls.is_empty() && reason["normalized"] == "stop" {
+        if has_calls && reason["normalized"] == "stop" {
             reason["normalized"] = json!("tool-calls");
         }
         let mut step = json!({"type":"step-finish","index":0,"reason":reason});
@@ -516,13 +686,7 @@ impl TextStream {
             finish["usage"] = usage.clone();
         }
         self.events.extend([step, finish]);
-        let mut result = from_events(&self.events)?;
-        result.as_object_mut().unwrap().remove("message");
-        result.as_object_mut().unwrap().remove("reasoning");
-        if !calls.is_empty() {
-            result["tool_calls"] = json!(calls);
-        }
-        Ok(result)
+        Ok(self.events)
     }
 }
 fn usage_value(raw: &Value, metadata_key: &str, frame: &Value) -> Value {
@@ -853,4 +1017,174 @@ fn append_detail(details: &mut Vec<Value>, detail: Value) {
     if let Some(format) = format {
         previous["format"] = format;
     }
+}
+
+/// Classify one failed exchange without retaining the raw response or secrets.
+pub fn classify_failure(
+    status: Option<u16>,
+    body: &str,
+    retry_after_ms: Option<u64>,
+    transport_code: Option<&str>,
+) -> Error {
+    let parsed = (body.len() <= BODY_LIMIT)
+        .then(|| serde_json::from_str::<Value>(body).ok())
+        .flatten();
+    let details = parsed.as_ref().map(|value| {
+        value
+            .get("error")
+            .filter(|error| error.is_object())
+            .unwrap_or(value)
+    });
+    let code = details.and_then(|value| value["code"].as_str());
+    let kind = details.and_then(|value| value["type"].as_str());
+    let codes: Vec<_> = [code, kind]
+        .into_iter()
+        .flatten()
+        .map(str::to_ascii_lowercase)
+        .collect();
+    let reason = if status == Some(402)
+        || codes.iter().any(|code| {
+            matches!(
+                code.as_str(),
+                "insufficient_quota"
+                    | "usage_not_included"
+                    | "billing_error"
+                    | "budgetlimiterror"
+                    | "creditlimitexceeded"
+            )
+        }) {
+        "QuotaExceeded"
+    } else if matches!(status, Some(401 | 403))
+        || codes.iter().any(|code| {
+            matches!(
+                code.as_str(),
+                "authentication_error"
+                    | "permission_error"
+                    | "permission_denied"
+                    | "api_key_invalid"
+            )
+        })
+    {
+        "Authentication"
+    } else if status == Some(429)
+        || codes.iter().any(|code| {
+            code.contains("rate_limit")
+                || matches!(code.as_str(), "too_many_requests" | "throttlingexception")
+        })
+    {
+        "RateLimit"
+    } else if status.is_some_and(|status| status >= 500 || matches!(status, 408 | 409)) {
+        "ProviderInternal"
+    } else if status.is_some_and(|status| (400..500).contains(&status))
+        || codes.iter().any(|code| {
+            matches!(
+                code.as_str(),
+                "model_not_found"
+                    | "invalid_prompt"
+                    | "invalid_request"
+                    | "invalid_request_error"
+                    | "validationexception"
+            )
+        })
+    {
+        "InvalidRequest"
+    } else {
+        "UnknownProvider"
+    };
+    let safe = parsed.as_ref().is_some_and(|value| !sensitive_value(value));
+    let message = details
+        .and_then(|value| value["message"].as_str())
+        .filter(|message| safe && message.len() <= 2048)
+        .unwrap_or("Provider request failed");
+    let identifier = |value: &str| {
+        !value.is_empty()
+            && value.len() <= 128
+            && value
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-' | b'.'))
+    };
+    let provider_code = code
+        .filter(|code| safe && identifier(code))
+        .or_else(|| transport_code.filter(|code| identifier(code)))
+        .map(str::to_owned);
+    let mut safe_body = serde_json::Map::new();
+    if safe {
+        if let Some(value) = details {
+            for field in ["message", "type", "code"] {
+                if let Some(text) = value[field].as_str().filter(|text| text.len() <= 2048) {
+                    safe_body.insert(field.into(), json!(text));
+                }
+            }
+        }
+    }
+    Error {
+        code: "PROVIDER_FAILED".into(),
+        message: message.into(),
+        details: Box::new(ErrorDetails {
+            reason: reason.into(),
+            provider_code,
+            status,
+            is_retryable: matches!(reason, "RateLimit" | "ProviderInternal" | "UnknownProvider"),
+            retry_after_ms,
+            safe_body: (!safe_body.is_empty()).then(|| json!({"error":safe_body})),
+        }),
+    }
+}
+fn sensitive_value(value: &Value) -> bool {
+    static SECRET: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r#"(?i)\bbearer\s+\S+|(?:access[_ -]?token|refresh[_ -]?token|api[_ -]?key|client[_ -]?secret|password|authorization)["']?\s*[:=]\s*\S"#).unwrap()
+    });
+    match value {
+        Value::String(value) => SECRET.is_match(value),
+        Value::Array(values) => values.iter().any(sensitive_value),
+        Value::Object(values) => values.iter().any(|(key, value)| {
+            let key = key.to_ascii_lowercase().replace(['_', '-'], "");
+            matches!(
+                key.as_str(),
+                "authorization"
+                    | "apikey"
+                    | "accesstoken"
+                    | "refreshtoken"
+                    | "clientsecret"
+                    | "password"
+                    | "oauth"
+            ) || key.starts_with("oauth")
+                || sensitive_value(value)
+        }),
+        _ => false,
+    }
+}
+
+// HTTP diagnostics are already decoded JSON here, so ordinary JSON escapes
+// cannot hide an echoed credential. Also cover an escaped value embedded in a
+// diagnostic string without retaining any part of that string in the error.
+fn guard_credential(mut failure: Error, credential: Option<&str>) -> Error {
+    let Some(credential) = credential.filter(|credential| !credential.is_empty()) else {
+        return failure;
+    };
+    let encoded = serde_json::to_string(credential).unwrap();
+    let escaped = &encoded[1..encoded.len() - 1];
+    let contains = |text: &str| text.contains(credential) || text.contains(escaped);
+    fn contains_value(value: &Value, contains: &impl Fn(&str) -> bool) -> bool {
+        match value {
+            Value::String(value) => contains(value),
+            Value::Array(values) => values.iter().any(|value| contains_value(value, contains)),
+            Value::Object(values) => values
+                .iter()
+                .any(|(key, value)| contains(key) || contains_value(value, contains)),
+            _ => false,
+        }
+    }
+    if contains(&failure.message)
+        || failure.provider_code.as_deref().is_some_and(contains)
+        || failure
+            .safe_body
+            .as_ref()
+            .is_some_and(|body| contains_value(body, &contains))
+    {
+        failure.message = "Provider request failed".into();
+        failure.provider_code = None;
+        failure.safe_body = None;
+    }
+    failure
 }
