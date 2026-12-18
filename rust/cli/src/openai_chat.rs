@@ -1,7 +1,7 @@
 //! Native OpenAI Chat text generation over HTTP and SSE.
 use futures_util::StreamExt;
 use serde_json::{json, Value};
-use std::{fmt, time::Duration};
+use std::{collections::BTreeMap, fmt, time::Duration};
 
 const EVENT_LIMIT: usize = 64 * 1024;
 const BODY_LIMIT: usize = 1024 * 1024;
@@ -48,18 +48,32 @@ pub async fn generate(
     let model = caller["model"]["id"]
         .as_str()
         .ok_or_else(|| error("INVALID_REQUEST", "Missing model"))?;
-    let prompt = caller["prompt"]
-        .as_str()
-        .ok_or_else(|| error("INVALID_REQUEST", "Missing prompt"))?;
-    let mut messages = Vec::new();
-    if let Some(system) = caller["system"]
-        .as_str()
-        .filter(|system| !system.is_empty())
-    {
-        messages.push(json!({"role":"system","content":system}));
-    }
-    messages.push(json!({"role":"user","content":prompt}));
+    let messages = if let Some(messages) = caller.get("messages") {
+        messages
+            .as_array()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid messages"))?
+            .clone()
+    } else {
+        let prompt = caller["prompt"]
+            .as_str()
+            .ok_or_else(|| error("INVALID_REQUEST", "Missing prompt"))?;
+        let mut messages = Vec::new();
+        if let Some(system) = caller["system"]
+            .as_str()
+            .filter(|system| !system.is_empty())
+        {
+            messages.push(json!({"role":"system","content":system}));
+        }
+        messages.push(json!({"role":"user","content":prompt}));
+        messages
+    };
     let mut body = json!({"model":model,"messages":messages,"stream":true,"stream_options":{"include_usage":true}});
+    if let Some(tools) = caller.get("tools") {
+        if !tools.is_array() {
+            return Err(error("INVALID_REQUEST", "Invalid tools"));
+        }
+        body["tools"] = tools.clone();
+    }
     if caller["model"]["compatibility"]["supportsUsageInStreaming"] == false {
         body.as_object_mut().unwrap().remove("stream_options");
     }
@@ -201,10 +215,26 @@ struct TextStream {
     text: String,
     events: Vec<Value>,
     started: bool,
+    step_started: bool,
+    tools: BTreeMap<u64, ToolInput>,
+    latest_tool: Option<u64>,
     reason: Option<Value>,
     usage: Option<Value>,
 }
+#[derive(Default)]
+struct ToolInput {
+    id: Option<String>,
+    name: Option<String>,
+    arguments: String,
+    started: bool,
+}
 impl TextStream {
+    fn start_step(&mut self) {
+        if !self.step_started {
+            self.events.push(json!({"type":"step-start","index":0}));
+            self.step_started = true;
+        }
+    }
     fn frame(&mut self, data: &[u8]) -> Result<bool, Error> {
         if data.is_empty() {
             return Ok(false);
@@ -232,13 +262,84 @@ impl TextStream {
                 return Err(error("PROVIDER_PROTOCOL", "Content after finish reason"));
             }
             if !self.started {
-                self.events.push(json!({"type":"step-start","index":0}));
+                self.start_step();
                 self.events.push(json!({"type":"text-start","id":"text-0"}));
                 self.started = true;
             }
             self.text.push_str(text);
             self.events
                 .push(json!({"type":"text-delta","id":"text-0","text":text}));
+        }
+        if let Some(deltas) = choice["delta"]["tool_calls"].as_array() {
+            if self.reason.is_some() && !deltas.is_empty() {
+                return Err(error(
+                    "PROVIDER_PROTOCOL",
+                    "Tool content after finish reason",
+                ));
+            }
+            for (position, delta) in deltas.iter().enumerate() {
+                let id = delta["id"].as_str().filter(|id| !id.is_empty());
+                let matched = id.and_then(|id| {
+                    self.tools
+                        .iter()
+                        .find(|(_, tool)| tool.id.as_deref() == Some(id))
+                        .map(|(index, _)| *index)
+                });
+                let fallback = if deltas.len() > 1 {
+                    position as u64
+                } else {
+                    self.latest_tool.unwrap_or(position as u64)
+                };
+                let next = self
+                    .tools
+                    .last_key_value()
+                    .map_or(0, |(index, _)| index.saturating_add(1));
+                let index = delta["index"].as_u64().or(matched).unwrap_or_else(|| {
+                    if id.is_some()
+                        && self.tools.get(&fallback).is_some_and(|tool| {
+                            tool.id.as_deref().is_some_and(|old| Some(old) != id)
+                        })
+                    {
+                        next
+                    } else {
+                        fallback
+                    }
+                });
+                self.latest_tool = Some(index);
+                let tool = self.tools.entry(index).or_default();
+                if tool.id.is_none() {
+                    tool.id = id.map(str::to_owned);
+                }
+                if tool.name.is_none() {
+                    tool.name = delta["function"]["name"]
+                        .as_str()
+                        .filter(|name| !name.is_empty())
+                        .map(str::to_owned);
+                }
+                let fragment = delta["function"]["arguments"].as_str().unwrap_or("");
+                tool.arguments.push_str(fragment);
+                let (Some(id), Some(name)) = (&tool.id, &tool.name) else {
+                    continue;
+                };
+                let first = !tool.started;
+                let text = if first {
+                    tool.arguments.as_str()
+                } else {
+                    fragment
+                };
+                let mut events = Vec::new();
+                if first {
+                    events.push(json!({"type":"tool-input-start","id":id,"name":name}));
+                }
+                if !text.is_empty() {
+                    events.push(json!({"type":"tool-input-delta","id":id,"name":name,"text":text}));
+                }
+                tool.started = true;
+                if !events.is_empty() {
+                    self.start_step();
+                    self.events.extend(events);
+                }
+            }
         }
         if let Some(reason) = choice["finish_reason"].as_str() {
             let normalized = match reason {
@@ -260,7 +361,7 @@ impl TextStream {
         Ok(false)
     }
     fn finish(mut self) -> Result<Value, Error> {
-        let reason = self.reason.ok_or_else(|| {
+        let mut reason = self.reason.take().ok_or_else(|| {
             error(
                 "PROVIDER_PROTOCOL",
                 "Provider stream ended without finish reason",
@@ -269,8 +370,28 @@ impl TextStream {
         if self.started {
             self.events.push(json!({"type":"text-end","id":"text-0"}));
         }
-        if !self.started {
-            self.events.push(json!({"type":"step-start","index":0}));
+        self.start_step();
+        let mut calls = Vec::new();
+        if reason["normalized"] != "length" && reason["normalized"] != "content-filter" {
+            for tool in self.tools.values() {
+                let (Some(id), Some(name)) = (&tool.id, &tool.name) else {
+                    return Err(error("PROVIDER_PROTOCOL", "Tool call is missing identity"));
+                };
+                let input: Value = if tool.arguments.is_empty() {
+                    json!({})
+                } else {
+                    serde_json::from_str(&tool.arguments)
+                        .map_err(|_| error("PROVIDER_PROTOCOL", "Invalid tool arguments"))?
+                };
+                self.events
+                    .push(json!({"type":"tool-input-end","id":id,"name":name}));
+                self.events
+                    .push(json!({"type":"tool-call","id":id,"name":name,"input":input}));
+                calls.push(json!({"id":id,"name":name,"input":input}));
+            }
+        }
+        if !calls.is_empty() && reason["normalized"] == "stop" {
+            reason["normalized"] = json!("tool-calls");
         }
         let mut step = json!({"type":"step-finish","index":0,"reason":reason});
         let mut finish = json!({"type":"finish","reason":reason});
@@ -282,6 +403,9 @@ impl TextStream {
         let mut result = json!({"text":self.text,"events":self.events,"finishReason":reason});
         if let Some(usage) = self.usage {
             result["usage"] = usage;
+        }
+        if !calls.is_empty() {
+            result["tool_calls"] = json!(calls);
         }
         Ok(result)
     }
