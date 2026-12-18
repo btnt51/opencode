@@ -292,6 +292,11 @@ fn prepare_context(selected: &Selected, input: &mut Value, stateless: bool) -> R
         Some("@opencode/ai/providers/alibaba/chat") if stateless => "alibaba-chat",
         Some("@opencode/ai/providers/groq") if stateless => "groq-chat",
         Some("@opencode/ai/providers/minimax/chat") if stateless => "minimax-chat",
+        Some("@opencode/ai/providers/moonshot" | "@opencode/ai/providers/moonshot/chat")
+            if stateless =>
+        {
+            "moonshot-chat"
+        }
         Some(
             "@opencode/ai/providers/openai-compatible"
             | "@opencode/ai/providers/openai/chat"

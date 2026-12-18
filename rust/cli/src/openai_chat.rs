@@ -102,14 +102,17 @@ where
     let alibaba = caller["model"]["route"]["id"] == "alibaba-chat";
     let groq = caller["model"]["route"]["id"] == "groq-chat";
     let minimax = caller["model"]["route"]["id"] == "minimax-chat";
-    let namespace = if minimax {
+    let moonshot = caller["model"]["route"]["id"] == "moonshot-chat";
+    let namespace = if moonshot {
+        "moonshot"
+    } else if minimax {
         "minimax"
     } else if groq {
         "groq"
     } else {
         "alibaba"
     };
-    let normalized = (alibaba || groq || minimax)
+    let normalized = (alibaba || groq || minimax || moonshot)
         .then(|| {
             let mut caller = caller.clone();
             if !caller["model"]["compatibility"].is_object() {
@@ -119,7 +122,11 @@ where
                 .get("maxTokensField")
                 .is_none()
             {
-                caller["model"]["compatibility"]["maxTokensField"] = json!("max_completion_tokens");
+                caller["model"]["compatibility"]["maxTokensField"] = json!(if moonshot {
+                    "max_tokens"
+                } else {
+                    "max_completion_tokens"
+                });
             }
             if !minimax
                 && caller["model"]["compatibility"]
@@ -139,7 +146,8 @@ where
                 caller["model"]["route"]["providerMetadataKey"] = json!(namespace);
             }
             if caller["model"].get("provider").is_none() {
-                caller["model"]["provider"] = json!(namespace);
+                caller["model"]["provider"] =
+                    json!(if moonshot { "moonshotai" } else { namespace });
             }
             if groq
                 && caller["model"]["compatibility"]
@@ -148,7 +156,18 @@ where
             {
                 caller["model"]["compatibility"]["requireReasoning"] = json!(false);
             }
-            if groq || minimax {
+            if moonshot {
+                if !caller["model"]["capabilities"].is_object() {
+                    caller["model"]["capabilities"] = json!({});
+                }
+                if caller["model"]["capabilities"]
+                    .get("promptCacheKey")
+                    .is_none()
+                {
+                    caller["model"]["capabilities"]["promptCacheKey"] = json!(true);
+                }
+            }
+            if groq || minimax || moonshot {
                 merge_model_options(&mut caller)?;
             }
             Ok::<_, Error>(caller)
@@ -296,6 +315,9 @@ where
     }
     if minimax {
         minimax_options(caller, &mut body)?;
+    }
+    if moonshot {
+        moonshot_options(caller, &mut body)?;
     }
     if let Some(extra) = caller["http"]["body"].as_object() {
         body.as_object_mut().unwrap().extend(extra.clone());
@@ -1829,6 +1851,36 @@ fn minimax_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
                 return Err(invalid());
             }
             body["thinking"] = json!({"type":thinking["type"]});
+        }
+    }
+    Ok(())
+}
+
+fn moonshot_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
+    let invalid = || error("INVALID_REQUEST", "Invalid Moonshot Chat provider options");
+    let options = caller
+        .get("providerOptions")
+        .map(|value| value.as_object().ok_or_else(invalid))
+        .transpose()?;
+    if let Some(options) = options {
+        if let Some(effort) = options.get("reasoningEffort") {
+            if !effort.is_string() {
+                return Err(invalid());
+            }
+            body["reasoning_effort"] = effort.clone();
+        }
+        if let Some(thinking) = options.get("thinking") {
+            if !thinking.is_object() || !thinking["type"].is_string() {
+                return Err(invalid());
+            }
+            let mut mapped = json!({"type":thinking["type"]});
+            if let Some(keep) = thinking.get("keep") {
+                if !keep.is_string() && !keep.is_null() {
+                    return Err(invalid());
+                }
+                mapped["keep"] = keep.clone();
+            }
+            body["thinking"] = mapped;
         }
     }
     Ok(())
