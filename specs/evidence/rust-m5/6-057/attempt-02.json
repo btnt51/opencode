@@ -1,0 +1,299 @@
+{
+  "story": "6-057",
+  "task": "M5.11.r01",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Сверить акты по явным путям, завершить уже запущенные регрессии, подтвердить хеши и отсутствие изменений продукта.",
+  "result": "На прежнем кандидате 6-056 фактически доступны обе RPC-регистрации и выбранный VCS-провайдер. 15 публичных проверок прошли, ревью CLEAR.",
+  "platform": "linux-arm64",
+  "product_revision": "c3db9aa04ed698fbede880382b2dfe425dac266e",
+  "product_branch": "epic-six",
+  "binary_sha256": "5580bd159431ebdd83bc715c93523e40198fbeb09a2de4453d7bb0a23a421c16",
+  "cli_tree": "f0c9297ff7ea061d4320995ceec1d04b8b76cf04",
+  "bridge_tree": "022c7bedf4ef3dc18cd32b9d61edd014eb16bb75",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "572ea569157e333e3918d54ca8536733bdb1a6b45fb8668863e72e63411ef449",
+      "clippy": "0d5ebd1b14dedd5b9ca8af7f48dadf0b552bbf03f2488fa51cdfce0d9cbcc8d3",
+      "build": "42206c853aa36b81a0f90a5e048d19b2dcb1a4dffb102e97b976208ce5bc21d6",
+      "cargo-tests": "ac89220d28bd87a88c0e72656b3c4d699819385ecfab7ed7e1bae583f19a8cf8"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "e38fb2b876aaaf7ea7f2418b7c599799182c94772f4f26ca8501554981fdf2da"
+  },
+  "public": [
+    {
+      "suite": "vcs-callback",
+      "passed": [
+        "test_native_git_reads_complete_while_primary_model_hook_is_held",
+        "test_public_callback_vcs_queries_are_exact_and_read_only"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c7ece891a6e03b6de27b1c89168b86ac931683e8ec1e608cefab61a17c1352e3"
+    },
+    {
+      "suite": "rpc",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f8e81aee792e434504b65f59908defeb9d210d2615e17e7407121c72aa66fe0a"
+    },
+    {
+      "suite": "options",
+      "passed": [
+        "test_explicit_config_plugin_options_are_typed_and_scoped"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1fdac399d7710dcb606b1112fbbecd62e246cbe89353e899741f7b1c58d25345"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "86160bd7fa7634e00ba37b125826eba72589fd2df1699071fa6a70a2df20470b"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8eb87c9e2c6608889b2cd091978a9a589e66c014cf3b3d13bb940ad236f379cc"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "480517291afbf2dd75a5ac02c4857595346fb34d48d4a3435d44407c8b834a15"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-053 для открытия Effect VCS в 2.3.2 и принятый M1c для двух RPC 6-014. Отдельно шесть источников и параметров M5.08. Новый Original не требовался.",
+    "inputs": {
+      "specs/evidence/rust-m5/6-014/attempt-01.json": "7d6134d4266a6568d6b88d927105a61fdbaab8355f6d28a96cdd92b7cd826dcd",
+      "specs/evidence/rust-m5/6-053/attempt-04.json": "f4f78c69125d3d3871190f6939055a7b4975e7c0a861c12c645ed5511a9ad2ff",
+      "specs/evidence/rust-m5/6-047/attempt-03.json": "7ca4ea861d70ebb3545f17a19832aef8faca2fde08c0aeedbe0866f1d2da63d1",
+      "specs/evidence/rust-m5/6-056/attempt-01.json": "dada461d576474cf96868dc829872227691b3d8feccdd97497758f041a18192e",
+      "specs/evidence/rust-m5/6-057/verification.md": "06ce4bf39144b8745847b6cb7e0285858dac79ffc5ffe29364559e18916fcbce",
+      "specs/evidence/rust-m5/6-053/public.json": "3872717290d3a07439c232d21221c4e9df300f406b61818a51fde4ba288ad63c",
+      "specs/evidence/rust-m5/6-053/provider.ts": "197baba10891f00c57e010200ea6e19325e4cfcd5d69e2d39d076056b4cc8c5d",
+      "specs/evidence/rust-m5/6-053/reference.json.gz": "0c7aa79146e3aca7bffd6f05ada93acec11cb00de6ae622b38dc9245c714d2d2"
+    },
+    "m1c": {
+      "rust-m1c-public-contract.md": "355844f8d49fb9b0a3dfcfa0ac27936b25167e0622b69ddb1115f00442c2489e",
+      "rust-m1c-public-fixtures.md": "4d7bac18149e52bfd20693c17e1b331fc849914a0bbaa11f2a686d6e1a292ce7",
+      "rust-m1c-admission.md": "caf4652378693d274957d4bde1f7a21d45a28e5a1821e4ef5af9fbcb2b3b57ad"
+    },
+    "pinned_files": {
+      "packages/core/src/plugin/supervisor.ts": "160341c6f193e6fb0d1b709200485fab6a6b30fe4f1eae6037d21acc732b4745",
+      "packages/core/src/plugin/module.ts": "b86b6f84b06ba89796618ee36db1bcb7364200107fa80e0f31296645804a1bb2",
+      "packages/plugin/src/effect/vcs.ts": "0c962c4e8db7664604decf49ccd94b67579e590961399129b369af9e139703fc",
+      "packages/server/src/handlers/vcs.ts": "15a1dbb83a8ea1ea0743783fa3f8d5b6ea2b0d000fc44a08e0f7c201246c3560"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "cc937237dc3fbfaeeb21840e95dba9478286bda87f62d7a9998047d0feeb0b88"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "briefs": {
+    "rust-m5-open-tester-v1.0.md": "7262e21bcdc0e17a64f7eb3cf2215262cbcf5afb5f14aefe5ac6ebff8be22b0c",
+    "rust-m5-open-implementation-v1.0.md": "ee3ff9317cd50549177b89da220a73a6fb37af89d2db4810136d7e51ad86281f"
+  },
+  "changes": [],
+  "public_passed": 15,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/vcs-callback",
+      "git_object": "6802956519b18fabfd48696e5e2ae535f504d750"
+    },
+    {
+      "path": "rust/e2e/tests/rpc-correlation",
+      "git_object": "5f3092a1e96685c83ba2284d328f6583adae9cc3"
+    }
+  ],
+  "requirements": "PO01–PO05",
+  "qualification": {
+    "plugin_sha256": "197baba10891f00c57e010200ea6e19325e4cfcd5d69e2d39d076056b4cc8c5d",
+    "vcs": [
+      {
+        "location": {
+          "directory": "SOURCE"
+        },
+        "data": {
+          "provider": "callback-vcs",
+          "branch": {
+            "current": "fixture",
+            "default": "trunk"
+          }
+        }
+      },
+      {
+        "location": {
+          "directory": "SELECTED"
+        },
+        "data": {
+          "provider": "callback-vcs",
+          "branch": {
+            "current": "fixture",
+            "default": "trunk"
+          }
+        }
+      }
+    ],
+    "callback_counts": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "rpc_fixtures": {
+      "rust/e2e/fixtures/m1c/promise.ts": "fd63e70801a1f4577cc87c14a2e74182d44e21488d9a27db080a4a3ded3b41ea",
+      "rust/e2e/fixtures/m1c/effect.ts": "a32ebc8bda25a72763191c4e4a777a7ac34a753d76cf3a1d58d6b914c3583110"
+    },
+    "rpc": [
+      {
+        "id": "promise-1",
+        "rpcID": "fixture.m1c",
+        "result": {
+          "revision": 1,
+          "value": {
+            "correlation": "P1"
+          }
+        }
+      },
+      {
+        "id": 101,
+        "rpcID": "fixture.m1c.effect",
+        "result": {
+          "revision": 1,
+          "value": {
+            "correlation": "E1"
+          }
+        }
+      },
+      {
+        "id": "promise-2",
+        "rpcID": "fixture.m1c",
+        "result": {
+          "revision": 2,
+          "value": {
+            "correlation": "P2"
+          }
+        }
+      }
+    ],
+    "source_acts": [
+      {
+        "step": "r01",
+        "story": "6-008",
+        "suites": [
+          "package"
+        ],
+        "passed": 2,
+        "previous_act": "specs/evidence/rust-m5/6-008/attempt-03.json",
+        "previous_sha256": "30d0396832e259f5d3cda627d2d4ca802dbedbe8995c9abaedbff6d8f99a8d70"
+      },
+      {
+        "step": "r02",
+        "story": "6-009",
+        "suites": [
+          "local"
+        ],
+        "passed": 8,
+        "previous_act": "specs/evidence/rust-m5/6-009/attempt-01.json",
+        "previous_sha256": "dde0f2d5f77e6d46046b6d369795ccbe5554c45795dcdd3a6f8ea66d708e2f8d"
+      },
+      {
+        "step": "r03",
+        "story": "6-010",
+        "suites": [
+          "git"
+        ],
+        "passed": 7,
+        "previous_act": "specs/evidence/rust-m5/6-010/attempt-01.json",
+        "previous_sha256": "5f9b44ab67006d147a774b2d5c43c118d367c937f9a7ad8b0e237b7ba02d30fd"
+      },
+      {
+        "step": "r04",
+        "story": "6-026",
+        "suites": [
+          "dependency"
+        ],
+        "passed": 1,
+        "previous_act": "specs/evidence/rust-m5/6-026/attempt-01.json",
+        "previous_sha256": "982d92f2ae763f8a0a8f77b7b90ba0635a4990ce0fc8efd4e01107272d512b68"
+      },
+      {
+        "step": "r05",
+        "story": "6-027",
+        "suites": [
+          "options"
+        ],
+        "passed": 1,
+        "previous_act": "specs/evidence/rust-m5/6-027/attempt-02.json",
+        "previous_sha256": "fcb2f6ca2a61fc5e43407698e308ad9e5464d310a089706d2be859cfcba126be"
+      },
+      {
+        "step": "r06",
+        "story": "6-047",
+        "suites": [
+          "source-failure"
+        ],
+        "passed": 4
+      }
+    ],
+    "new_original_runs": 0,
+    "build_proof_reused": "specs/evidence/rust-m5/6-056/attempt-01.json"
+  },
+  "limits": "Выбранные действующие регистрации после явного открытия. M1c подтверждает контракт bridge и не является новым наблюдением HTTP 2.3.2. Перезагрузка, явное освобождение и откат ошибочной регистрации отдельно.",
+  "review_triage": "Открытие проверяется результатами реальных вызовов VCS и RPC на неизменённых плагинах. Ревью CLEAR. При предварительной сверке актов исправлена ошибка пути вспомогательной команды. Продукт и входы не менялись."
+}
