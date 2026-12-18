@@ -1,0 +1,17 @@
+{
+  "story": "6-003.alibaba-chat.tools",
+  "task": "M5.03.r.alibaba-chat.tools",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "scope": "Проверить tools.call и tools.result Alibaba Chat группы 3 на Rust с контролируемой записью Qwen и связанными проверками общего протокола.",
+  "result": "cargo check --all-targets выявил четыре обращения к отсутствующей функции sse в alibaba_chat_tools.rs. В проверке длинного ID тест задаёт Alibaba route одновременно для всех провайдеров.",
+  "check": "cargo check --locked --offline --all-targets",
+  "error": "E0425",
+  "lines": [
+    351,
+    390,
+    433,
+    470
+  ],
+  "production_build": "PASS"
+}

@@ -1,0 +1,477 @@
+{
+  "story": "6-003.alibaba-chat.tools",
+  "task": "M5.03.r.alibaba-chat.tools",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Исправить тестовый отправитель SSE и разделить профили OpenAI, Azure и Alibaba при проверке ID. Повторить AK01–05.",
+  "result": "Выбор функции и диалог с результатом на Qwen 3.8 Max проверены четырьмя запросами Rust. Сохранены идентификаторы, ход диалога, разметка кеша и счётчики токенов.",
+  "platform": "linux-arm64",
+  "product_revision": "0d32136a39e3e1ff2ad517c4f68ae07a3421248a",
+  "product_branch": "epic-six",
+  "binary_sha256": "848910f5e90c929661de25b0ed6678b94afb8e906b9f37eff585cf9834f0bdb6",
+  "cli_tree": "ba92f25298b83a259a92260d2fadb23394003b08",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 107,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "235f330e33cbc190ff5e0595b0f1415b820da9aebe5ec5d6123990851b255213",
+      "clippy": "6d43fa487cd6e349c87aa2f80e3c84657ec8a8f6eab467e5a8fdb7714128ffa5",
+      "build": "90cf830373db453d84495a4e6fd37c6b76570bd6d22bfa550514a72b498c4898",
+      "cargo-tests": "9ce239a04dc11fe35afe32391e564b702e35395adf07b4c413f390de5fef18a2"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "81c4c99489096463fe20a373d807513b4ce7adbbfd97ff99bfc36e5b21f0ac00"
+  },
+  "public": [
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e615b382deea8b4bb9da5c79e4a53890e3cbc49c3cf126e994526b20345c1a64"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5b039231a44b28334ad7765b4b1496a913f164173bf0aeb7fc59d859819439dd"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "702da16ecace5c65ade5ff4d30225e3d2df2be42d1dfbcfa7fb3d6775ebeef60"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4afbf454a222ba1b6f9f16a072c95cc5af7a3978510da53021a660f31aa94791"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2f07c0314ae78ff28155ac331ebd2c5a8f140667719c9118a61278cf88324a63"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1b3663956326930652c910b54360bc0d7d509e58f866061e268105751a050dc4"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1093d9377da36bea65f05c449ab429974691f82f0d9df09f8ff7dfff88cbbf66"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6e4e8714e0c9af6e625c1f58923f644833d3d83686132a69bc22b255e96f9bbe"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d8204b45ee4e075a97c2202a0c9bdbff944cabcb8cbf2e52b6b7f3ea9d17e41f"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "97871de260dd9421ade5ce350afb6301eccf50b07464d4476a18f6ec75bb87ff"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a69db0aab9dc6532dff8c71ead6795673eb1258ca3014d3131bfedd9feaef6d6"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Семь связанных сценариев базового протокола и два общих. Отдельные записи Qwen 3.8 Max с инструментом. Исходники и тесты проверены на обеих текущих ревизиях. Ранний исторический перечень не имеет выбранных примеров этих ячеек.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.alibaba-chat.tools/qwen-named.json": "bbb623b8d54771167d4e3ac947969b1dcbad2d758e02431e189bf7676103e1f4",
+      "specs/evidence/rust-m5/6-003.alibaba-chat.tools/qwen-loop.json": "998da2c7b00d799fcaa1bfe8880b9fd04650f1752b33019ecdce38eefe39a5b8",
+      "specs/evidence/rust-m5/6-003.alibaba-chat.tools/verification.md": "261c7aedf8c0972f0261422482cae758020190f9b7098083c5e85fe3e3b3dcd6"
+    },
+    "pinned_files": {
+      "packages/ai/test/provider/openai-chat.test.ts": "7b8a2fd59e3341ce84e1149b0d9bd21fc3c344b8f3f296e65eb1ad8a9a5c8265",
+      "packages/ai/test/response.test.ts": "5c5a4e158321b7bce4a04f44a633a69540490a17506bfae8cb2d67040b4a7e07",
+      "packages/ai/test/tool-stream.test.ts": "76f4710dcf3e6c90011e39aa203d17ef739772de041d502a5bf62d973533ba4a",
+      "packages/ai/test/provider/alibaba.recorded.test.ts": "e10748487394d1f97379da58ea3d2698e8f549b5dfeda1081856e90358cd0f81",
+      "packages/ai/src/protocols/openai-chat.ts": "7844a969c3ccb9bf2542333c4ae463711ca2f6beeca2267271225f3ec633ce7b",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/src/providers/alibaba.ts": "5de7e3644dcb4c657c637490ba3e21a7f5a6a5d03141c8009d3cb5a037d836d3",
+      "packages/ai/src/protocols/alibaba-chat.ts": "08d9ff3b729348fa434aaa7781224b3c24dfb72e0e9b8954958a1eb6f3036632",
+      "packages/ai/test/provider/alibaba.test.ts": "4e25ba36310d131c911112fa8846e615f683a3cf1e4ab3ab829db3dea5189568",
+      "packages/ai/test/provider/alibaba-capabilities.recorded.test.ts": "325ed91b2d31b0d3a94b2ef40259c93c780dbfdbcf15c51d27cae1a16b87d173",
+      "packages/ai/test/fixtures/recordings/alibaba-chat/qwen-3-8-max-obeys-named-tool-choice.json": "bbb623b8d54771167d4e3ac947969b1dcbad2d758e02431e189bf7676103e1f4",
+      "packages/ai/test/fixtures/recordings/alibaba-chat/qwen-3-8-max-replays-reasoning-through-a-tool-loop-and-follow-up.json": "998da2c7b00d799fcaa1bfe8880b9fd04650f1752b33019ecdce38eefe39a5b8"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "415c86a655cb3569fd0fafa72b5c77b2e50621806e131227ef5b1cd74b829292",
+  "briefs": {
+    "rust-m5-ali-tools-tester-v1.0.md": "dfb0bcdf27df426cdb3761b4c217629ec6467c7257ea00264b02df9cfe3378e4",
+    "rust-m5-ali-tools-implementation-v1.0.md": "09f8074ad11354c7b5677c0c7fe9496867fc8a42db46af6331780dca0e3fa790"
+  },
+  "changes": [
+    "rust/cli/src/openai_chat.rs",
+    "rust/cli/tests/alibaba_chat_tools.rs",
+    "rust/cli/tests/fixtures/alibaba-chat/qwen-loop.json",
+    "rust/cli/tests/fixtures/alibaba-chat/qwen-named.json"
+  ],
+  "public_passed": 29,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_text.rs",
+      "git_object": "59d2deb2d41509e769d721016677e3c5a2b53adb"
+    },
+    {
+      "path": "rust/cli/tests/test_alibaba_chat_product.py",
+      "git_object": "08535ca224c6b824a8cbbe972f08f9584002e7bd"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    }
+  ],
+  "requirements": "AK01–AK05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:alibaba-chat#tools.call",
+        "protocol:alibaba-chat#tools.result"
+      ],
+      "id": "M5.03.r.alibaba-chat.tools",
+      "protocol_id": "protocol:alibaba-chat"
+    },
+    "source_group": "/groups/3",
+    "associated_cases": {
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > assembles streamed tool call input": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1029",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > buffers tool call deltas until the function name arrives": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1036",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > continues image tool results as vision input without base64 text": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/983",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call",
+          "tools.result"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > does not finalize streamed tool calls when content is filtered": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1032",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/response.test.ts#LLMResponse reducer > assembles tool-call content only after the completed tool call event": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1593",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/tool-stream.test.ts#ToolStream > keeps accumulated identity when later deltas contain empty strings": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1648",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > aggregates consecutive tool images with a following system update": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/986",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.result"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > bridges image tool results before their synthetic user message when required": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/984",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.result"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > limits OpenAI and Azure Chat tool call IDs to 40 characters": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/981",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.result"
+        ],
+        "shared": false
+      }
+    },
+    "library_checks": [
+      "from_events_requires_tool_call_completion_before_message_part",
+      "fragmented_tool_arguments_keep_delta_text_and_partial_input",
+      "image_tool_result_is_serialized_as_tool_text_and_user_image",
+      "empty_followup_id_and_name_keep_original_call_identity",
+      "qwen_named_choice_matches_recorded_wire_and_response",
+      "provider_specific_tool_call_ids_are_normalized",
+      "qwen_tool_dialogue_replays_actual_assistant_messages"
+    ],
+    "focus_sha256": "6e2f10520dc43d57d81c05691fe8d435e07e39b434ab923bad3727231da4aa26",
+    "qwen": {
+      "passingTitles": [
+        3,
+        33
+      ],
+      "recordings": [
+        "specs/evidence/rust-m5/6-003.alibaba-chat.tools/qwen-named.json",
+        "specs/evidence/rust-m5/6-003.alibaba-chat.tools/qwen-loop.json"
+      ],
+      "interactions": [
+        {
+          "model": "qwen3.8-max",
+          "usage": [
+            288,
+            19,
+            307
+          ],
+          "finish": [
+            "stop"
+          ]
+        },
+        {
+          "model": "qwen3.8-max",
+          "usage": [
+            350,
+            104,
+            454
+          ],
+          "finish": [
+            "tool_calls"
+          ]
+        },
+        {
+          "model": "qwen3.8-max",
+          "usage": [
+            482,
+            80,
+            562
+          ],
+          "finish": [
+            "stop"
+          ]
+        },
+        {
+          "model": "qwen3.8-max",
+          "usage": [
+            587,
+            14,
+            601
+          ],
+          "finish": [
+            "stop"
+          ]
+        }
+      ]
+    }
+  },
+  "limits": "Проверяется передача результата вызывающим кодом, без реального запроса погоды или автоматического выполнения инструмента в Session. Проверки общего протокола не дают зачёта внешнему провайдеру.",
+  "review_triage": "В первом варианте тестов отсутствовал отправитель SSE. После исправления компиляции разделены профили OpenAI, Azure и Alibaba для проверки длинных идентификаторов. Независимое ревью завершено без замечаний."
+}

@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-ali-text-implementation-v1.0.md]
+context: [specs/rust-m5-ali-tools-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -479,6 +479,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-ali-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-ali-text-tester-v1.0.md) проверить запись Qwen, завершение без маркера, настройки маршрута и связанные проверки общего протокола.
 
+### 6-003.alibaba-chat.tools. Выбор функции и передача её результата
+
+По [заданию исполнителю](../../specs/rust-m5-ali-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-ali-tools-tester-v1.0.md) проверить полные запросы из двух записей Qwen и общие правила переноса истории и идентификаторов.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -818,6 +822,10 @@ Clippy выявил крупную структуру ошибки. Новые �
 
 Маршрут ограничен stateless-подготовкой, прежний Session bridge не получает нового значения. Полное сравнение с записью выявило tools:null, исправлено чтение отсутствующего поля. Аналитик подтвердил пространство moonshot для дополнительного теста. Независимое ревью завершено без замечаний.
 
+### 6-003.alibaba-chat.tools. Полнота группы 3 Alibaba Chat
+
+В первом варианте тестов отсутствовал отправитель SSE. После исправления компиляции разделены профили OpenAI, Azure и Alibaba для проверки длинных идентификаторов. Независимое ревью завершено без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1010,6 +1018,8 @@ Clippy выявил крупную структуру ошибки. Новые �
 Для 6-003.openai-chat.errors выполнить cargo test --test openai_chat_errors, прежние четыре набора, продуктовые регрессии и native-provider-cancel.
 
 Для 6-003.alibaba-chat.text выполнить cargo test --test alibaba_chat_text, python3 tests/test_alibaba_chat_product.py -v без PYTHONPATH, пять наборов OpenAI Chat и продуктовые регрессии.
+
+Для 6-003.alibaba-chat.tools выполнить cargo test --test alibaba_chat_tools, прежние проверки адаптеров и продуктовые регрессии.
 
 ## Контрольные точки
 
@@ -1345,3 +1355,7 @@ Clippy выявил крупную структуру ошибки. Новые �
 ### 6-003.alibaba-chat.text. Текстовый запрос, ответ и EOF Alibaba Chat
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.alibaba-chat.text/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `c093efd06b3f00398154540122eadcff36475fd5`. Группа 2 прошла проверку через HTTP/SSE на записи Qwen 3.7 Plus и на двух запросах через продукт. Одинаковый ответ 37887 и учёт 32/5/37 с маркером и без него. Общие проверки OpenAI Chat, классификации и raw-событий отделены от профильных данных Alibaba. Внешний провайдер не вызывался.
+
+### 6-003.alibaba-chat.tools. Выбор инструмента и возврат результата Alibaba Chat
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.alibaba-chat.tools/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `0d32136a39e3e1ff2ad517c4f68ae07a3421248a`. Группа 3 прошла проверку на двух релизных записях. Три последовательных обращения передают фактические ответы и идентификатор. Результат погоды задаётся вызывающей стороной. Проверены общее поведение при отложенном имени, пустых идентификаторах и передаче изображения, а также отдельные правила длины ID.

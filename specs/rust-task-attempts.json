@@ -30763,7 +30763,56 @@
           "product_revision": "c093efd06b3f00398154540122eadcff36475fd5"
         }
       ]
+    },
+    "M5.03.r.alibaba-chat.tools": {
+      "budget_id": "M5.03.r.alibaba-chat.tools",
+      "aliases": [
+        "6-003.alibaba-chat.tools"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.alibaba-chat.tools не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.alibaba-chat.tools не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T13:53:03.740444+00:00",
+          "scope": "Проверить tools.call и tools.result Alibaba Chat группы 3 на Rust с контролируемой записью Qwen и связанными проверками общего протокола.",
+          "ended_at": "2026-12-18T14:06:34.081485+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-chat.tools/attempt-01.json",
+              "sha256": "2696f7447f54e99aff0fb2bd44b9d24bf72db26703d8b79a9a0f7082cd8c3f69"
+            }
+          ],
+          "reason": "cargo check --all-targets выявил четыре обращения к отсутствующей функции sse в alibaba_chat_tools.rs. В проверке длинного ID тест задаёт Alibaba route одновременно для всех провайдеров."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-18T14:06:34.373811+00:00",
+          "scope": "Исправить тестовый отправитель SSE и разделить профили OpenAI, Azure и Alibaba при проверке ID. Повторить AK01–05.",
+          "ended_at": "2026-12-18T14:20:57.598135+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-chat.tools/attempt-02.json",
+              "sha256": "07ce3a9490cdb5c40f6d04e07e79d86d788cade9de3d49e849d77722a0b9e281"
+            }
+          ],
+          "outcome": "Выбор функции и диалог с результатом на Qwen 3.8 Max проверены четырьмя запросами Rust. Сохранены идентификаторы, ход диалога, разметка кеша и счётчики токенов.",
+          "product_revision": "0d32136a39e3e1ff2ad517c4f68ae07a3421248a"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T13:52:43.605237+00:00"
+  "updated_at": "2026-12-18T14:20:57.598135+00:00"
 }
