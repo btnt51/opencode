@@ -77,6 +77,7 @@ struct Config {
     tui_compat: bool,
     db: String,
     directory: String,
+    read_policy: Option<read::Policy>,
     url: Url,
     model: String,
     bun: String,
@@ -567,6 +568,7 @@ fn config(args: &[OsString]) -> Result<Config> {
     }
     let mcp_auth = mcp_auth::Registry::load(&directory, mcp_policy.as_ref());
     Ok(Config {
+        read_policy: read::Policy::load(&directory)?,
         catalog: crate::model_selection::Catalog::new(&[], &[]),
         provider_disabled,
         mcp_policy,

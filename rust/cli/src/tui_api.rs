@@ -299,8 +299,8 @@ impl Api {
         };
         match event["event"].as_str().unwrap_or("") {
             "goal.review.settled" => {
-                if self.execution_history {
-                    self.succeeded_idle(sid);
+                if self.execution_history && self.succeeded_idle(sid) {
+                    self.event("session.execution.succeeded", json!({"sessionID":sid}));
                 }
             }
             "inbox.promoted" => {
@@ -425,7 +425,9 @@ impl Api {
                     {
                         return;
                     }
-                    self.event("session.execution.succeeded", json!({"sessionID":sid}));
+                    if event["_goalReview"] != true {
+                        self.event("session.execution.succeeded", json!({"sessionID":sid}));
+                    }
                 } else if event["event"] == "execution.interrupted" {
                     if event["reason"] != "shutdown" {
                         if let Some(span) = span {
@@ -443,14 +445,21 @@ impl Api {
                     }
                     self.event("session.execution.interrupted",json!({"sessionID":sid,"reason":if event["reason"] == "shutdown" {"shutdown"} else {"user"}}));
                 } else {
-                    let error = if event["error"]["type"] == "provider.auth"
+                    let error = if (event["error"]["type"] == "provider.auth"
+                        || event["_goalFailure"] == true)
                         && event["error"]["message"].is_string()
                     {
                         event["error"].clone()
                     } else {
                         json!({"type":"provider","message":"Native execution failed"})
                     };
-                    if self.execution_history && error["type"] == "provider.auth" && !self.save_message(sid,json!({"id":self.id("msg"),"type":"idle","outcome":"failed","error":error,"time":{"created":now()}})) {
+                    if self.execution_history && event["_goalFailure"] == true {
+                        if let Some(span) = &span {
+                            let (agent, model) = self.selected(sid);
+                            if !self.save_message(sid, json!({"id":span["id"],"type":"assistant","agent":agent,"model":model,"time":{"created":span["started"],"completed":now()},"content":[],"finish":"error","error":error})) { return; }
+                        }
+                    }
+                    if self.execution_history && (error["type"] == "provider.auth" || event["_goalFailure"] == true) && !self.save_message(sid,json!({"id":self.id("msg"),"type":"idle","outcome":"failed","error":error,"time":{"created":now()}})) {
                         self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
                         return;
                     }
@@ -792,12 +801,19 @@ fn reconcile_history<'a>(
     for (native, projected) in native_assistants.iter().zip(&assistants) {
         let text = native["content"].as_str().ok_or(())?;
         let content = projected["content"].as_array().ok_or(())?;
-        if content.len() != 1
-            || content[0]["type"] != "text"
-            || content[0]["text"] != text
+        let rejected = native["finish"] == "error"
+            && native["error"]["type"] == "provider.invalid-request"
+            && native["error"]["message"].is_string()
+            && native["error"]["status"]
+                .as_u64()
+                .is_some_and(|status| (400..500).contains(&status))
+            && text.is_empty()
+            && content.is_empty();
+        if !rejected
+            && (content.len() != 1 || content[0]["type"] != "text" || content[0]["text"] != text)
             || projected["finish"].as_str() != Some(native["finish"].as_str().unwrap_or("stop"))
             || native["finish"] == "error"
-                && (native["error"]["type"] != "provider.invalid-output"
+                && ((!rejected && native["error"]["type"] != "provider.invalid-output")
                     || projected["error"] != native["error"]
                     || projected.get("usage").is_some())
             || preserved_time(&projected["time"]["created"]).is_none()

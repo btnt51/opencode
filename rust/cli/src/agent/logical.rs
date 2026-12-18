@@ -413,6 +413,7 @@ fn restore(saved: &Value, c: &Config, s: &str, step: u64, physical: u64, resume:
 impl Native<'_> {
     fn model_error(&self, kind: &str, message: String) -> String {
         if self.c.permission.is_none()
+            && self.c.read_policy.is_none()
             && self.c.filesystem_policy.is_none()
             && self.c.shell_network_policy.is_none()
             && self.c.tool_policy != "question"
@@ -979,7 +980,9 @@ impl Native<'_> {
                     .as_str()
                     .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
                     .unwrap_or(Value::Null);
+                let started = retry::now();
                 let result = super::read::execute(&args, &self.c.directory, &gate).await;
+                let completed = retry::now();
                 let result = match result {
                     Ok(result) => result,
                     Err(code) => {
@@ -994,7 +997,11 @@ impl Native<'_> {
                 } else {
                     result.content
                 };
-                self.messages.push(json!({"role":"tool","content":content,"tool_call_id":call["id"],"name":"read","output":result.output,"isError":result.is_error}));
+                let mut result = json!({"role":"tool","content":content,"tool_call_id":call["id"],"name":"read","output":result.output,"isError":result.is_error});
+                if self.c.read_policy.is_some() {
+                    result["time"] = json!({"created":started,"completed":completed});
+                }
+                self.messages.push(result);
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
             }
@@ -1474,8 +1481,33 @@ impl Driver for Native<'_> {
                         .await?
                 };
                 if self.c.model_route.is_some() && result["completed"] == false {
+                    let mut result = result;
+                    let context_overflow = result["error"]["classification"] == "context-overflow";
+                    let goal_failure = self.c.tui_compat
+                        && self.c.instructions.is_some()
+                        && super::plugin_storage::goal(&self.db.lock().unwrap(), &self.session)?
+                            ["status"]
+                            == "active";
+                    if goal_failure {
+                        let raw = &result["error"];
+                        let mut error = json!({"type":match raw["type"].as_str() {
+                            Some("provider.InvalidRequest") => "provider.invalid-request",
+                            Some("provider.Authentication") => "provider.auth",
+                            Some("provider.RateLimit") => "provider.rate-limit",
+                            Some("provider.Transport") => "provider.transport",
+                            Some(kind) if kind.starts_with("provider.") => kind,
+                            _ => "provider.unknown",
+                        },"message":raw["message"].as_str().unwrap_or("Provider request failed")});
+                        if let Some(status) = raw.get("status").filter(|status| status.is_u64()) {
+                            error["status"] = status.clone();
+                        }
+                        if let Some(response) = raw.get("response") {
+                            error["response"] = response.clone();
+                        }
+                        result["error"] = error;
+                    }
                     let failure = decode_failure(
-                        &json!({"code":"PROVIDER_FAILED","error":result["error"],"kind":{"type":if result["error"]["classification"] == "context-overflow" {"overflow"} else {"terminal"}}}),
+                        &json!({"code":"PROVIDER_FAILED","error":result["error"],"kind":{"type":if context_overflow {"overflow"} else {"terminal"}}}),
                     );
                     let content = result["content"].as_str().unwrap_or("").to_owned();
                     let output_started = !content.is_empty() || result["toolActivity"] == true;
@@ -1496,7 +1528,9 @@ impl Driver for Native<'_> {
                         &cancel,
                     )
                     .await?;
-                    if let Some(assistant) = self.messages.first_mut() {
+                    if goal_failure && self.messages.is_empty() {
+                        self.messages.push(json!({"id":input.assistant_id,"role":"assistant","content":"","tool_calls":[],"finish":"error","error":result["error"]}));
+                    } else if let Some(assistant) = self.messages.first_mut() {
                         assistant["error"] = result["error"].clone();
                     }
                     return Ok(AttemptResult::Failed {

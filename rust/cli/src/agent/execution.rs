@@ -811,6 +811,31 @@ impl Adapter {
                 {
                     execution["error"] = state["providerError"].clone();
                 }
+                let goal_failure = c.tui_compat
+                    && c.logical
+                    && c.instructions.is_some()
+                    && result.is_err()
+                    && !interrupted
+                    && plugin_storage::goal(&db, s)?["status"] == "active";
+                if goal_failure {
+                    let mut error = execution
+                        .get("error")
+                        .cloned()
+                        .unwrap_or_else(|| json!({"type":"provider","message":reason}));
+                    if result == Err("PROVIDER_FAILED") {
+                        if let Some(message) =
+                            raw_messages(&db, s)?.into_iter().rev().find(|message| {
+                                message.get("role").is_some_and(|role| role.is("assistant"))
+                                    && message.get("error").is_some()
+                            })
+                        {
+                            let message = message.well_formed().value()?;
+                            error = message["error"].clone();
+                        }
+                    }
+                    goal::failed(&db, s, error["message"].as_str().unwrap_or(&reason))?;
+                    execution["error"] = error;
+                }
                 save_execution(&db, s, &execution)?;
                 let mut event = if interrupted {
                     json!({"event":"execution.interrupted","sessionID":s,"itemID":root,"reason":reason})
@@ -821,9 +846,12 @@ impl Adapter {
                 };
                 if let Some(error) = execution
                     .get("error")
-                    .filter(|_| result == Err("PROVIDER_AUTH"))
+                    .filter(|_| result == Err("PROVIDER_AUTH") || goal_failure)
                 {
                     event["error"] = error.clone();
+                }
+                if goal_failure {
+                    event["_goalFailure"] = json!(true);
                 }
                 if state["physicalAttempts"].is_number() {
                     event["physicalAttempts"] = state["physicalAttempts"].clone();

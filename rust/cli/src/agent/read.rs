@@ -5,6 +5,57 @@ use serde_json::{json, Value};
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 
+pub(super) struct Policy {
+    roots: Vec<PathBuf>,
+}
+impl Policy {
+    pub(super) fn load(directory: &str) -> super::Result<Option<Self>> {
+        let Some(path) = std::env::var_os("OPENCODE_CONFIG") else {
+            return Ok(None);
+        };
+        let root = fs::canonicalize(directory).map_err(|_| "INVALID_ARGUMENTS")?;
+        let Ok(path) = fs::canonicalize(path) else {
+            return Ok(None);
+        };
+        if path.starts_with(&root) {
+            return Ok(None);
+        }
+        let Ok(content) = fs::read_to_string(path) else {
+            return Ok(None);
+        };
+        let Some(document) = crate::plugin_config::parse_jsonc(&content) else {
+            return Ok(None);
+        };
+        let sandbox = &document["sandbox"];
+        if sandbox["enabled"] != true || sandbox.get("filesystem").is_none() {
+            return Ok(None);
+        }
+        let mut roots = vec![root];
+        for path in sandbox["filesystem"]["read"]
+            .as_array()
+            .ok_or("INVALID_ARGUMENTS")?
+        {
+            let path = Path::new(path.as_str().ok_or("INVALID_ARGUMENTS")?);
+            if !path.is_absolute() {
+                return Err("INVALID_ARGUMENTS");
+            }
+            let path = fs::canonicalize(path).map_err(|_| "INVALID_ARGUMENTS")?;
+            if !path.is_dir() {
+                return Err("INVALID_ARGUMENTS");
+            }
+            roots.push(path);
+        }
+        Ok(Some(Self { roots }))
+    }
+    fn resolve(&self, path: &Path) -> Option<PathBuf> {
+        let path = fs::canonicalize(path).ok()?;
+        self.roots
+            .iter()
+            .any(|root| path.starts_with(root))
+            .then_some(path)
+    }
+}
+
 pub(super) struct ReadResult {
     pub output: Value,
     pub content: String,
@@ -31,9 +82,19 @@ pub(super) async fn execute(
         return Ok(error("INVALID_ARGUMENTS", "Invalid read arguments".into()));
     }
     let path = normalize(&Path::new(directory).join(args["path"].as_str().unwrap()));
+    let mut resolved = args.clone();
+    if let Some(policy) = &gate.config.read_policy {
+        let Some(path) = policy.resolve(&path) else {
+            return Ok(error(
+                "READ_FAILED",
+                format!("Unable to read {}", args["path"].as_str().unwrap()),
+            ));
+        };
+        resolved["path"] = json!(path);
+    }
     gate.authorize("read", vec![gate.resource(&path)?], Value::Null)
         .await?;
-    Ok(read(args, directory))
+    Ok(read(&resolved, directory))
 }
 
 fn read(args: &Value, directory: &str) -> ReadResult {

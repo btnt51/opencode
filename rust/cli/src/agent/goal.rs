@@ -164,6 +164,27 @@ fn normalized_reason(text: &str) -> String {
         .join(" ")
         .to_lowercase()
 }
+pub(super) fn failed(db: &Connection, session: &str, message: &str) -> Result<()> {
+    let mut state = plugin_storage::goal(db, session)?;
+    if state["status"] == "active" {
+        state["status"] = json!("paused");
+        state["reason"] = json!(format!("The session failed: {message}"));
+        state["updatedAt"] = json!(retry::now());
+        save(db, session, &state)?;
+    }
+    Ok(())
+}
+fn verdict(text: &str) -> Option<Value> {
+    let start = text.find('{')?;
+    let end = text.rfind('}')?;
+    let value: Value = serde_json::from_str(text.get(start..=end)?).ok()?;
+    (matches!(
+        value["verdict"].as_str(),
+        Some("done" | "continue" | "blocked" | "paused")
+    ) && value["reason"].is_string()
+        && value.get("next_step").is_none_or(Value::is_string))
+    .then_some(value)
+}
 pub(super) async fn review(
     c: &Config,
     db: &Arc<Mutex<Connection>>,
@@ -196,19 +217,39 @@ pub(super) async fn review(
     messages.push(Json::from_value(&json!({"role":"user","content":render(JUDGE,&[("objective",&objective),("background","No background shells are running."),("wait","")])})));
     let mut input = prepared_compaction::input(c, session, messages, &json!([]), "primary")?;
     input["toolChoice"] = json!("none");
-    let result =
-        prepared_compaction::call(c, db, bridge, session, "model.execute", input, cancel).await?;
-    let text = result["content"].as_str().ok_or("PROVIDER_PROTOCOL")?;
-    let start = text.find('{').ok_or("PROVIDER_PROTOCOL")?;
-    let end = text.rfind('}').ok_or("PROVIDER_PROTOCOL")?;
-    let verdict: Value = serde_json::from_str(text.get(start..=end).ok_or("PROVIDER_PROTOCOL")?)
-        .map_err(|_| "PROVIDER_PROTOCOL")?;
-    let reason = verdict["reason"].as_str().ok_or("PROVIDER_PROTOCOL")?;
+    let mut parsed = None;
+    for _ in 0..2 {
+        let result = prepared_compaction::call(
+            c,
+            db,
+            bridge,
+            session,
+            "model.execute",
+            input.clone(),
+            cancel.clone(),
+        )
+        .await?;
+        if result["completed"] == false {
+            return Err("PROVIDER_PROTOCOL");
+        }
+        parsed = result["content"].as_str().and_then(verdict);
+        if parsed.is_some() {
+            break;
+        }
+    }
     let db = db.lock().unwrap();
     if plugin_storage::goal(&db, session)? != state {
         return Ok(false);
     }
     let mut next = state.clone();
+    let Some(verdict) = parsed else {
+        next["status"] = json!("paused");
+        next["reason"] = json!("The goal reviewer gave no usable verdict");
+        next["updatedAt"] = json!(retry::now());
+        save(&db, session, &next)?;
+        return Ok(false);
+    };
+    let reason = verdict["reason"].as_str().ok_or("PROVIDER_PROTOCOL")?;
     next["reason"] = json!(reason);
     next["updatedAt"] = json!(retry::now());
     if verdict["verdict"] == "done" {
@@ -217,6 +258,8 @@ pub(super) async fn review(
         return Ok(false);
     }
     if verdict["verdict"] != "continue" {
+        next["status"] = json!("paused");
+        save(&db, session, &next)?;
         return Ok(false);
     }
     let stalled = state["reason"]

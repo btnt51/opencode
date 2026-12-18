@@ -33,6 +33,12 @@ pub(super) async fn call(
     let (selected, model) = {
         let db = db.lock().unwrap();
         input["nativeSession"] = native_snapshot(c, &db, session)?;
+        input["captureError"] = json!(
+            c.tui_compat
+                && c.logical
+                && c.instructions.is_some()
+                && super::plugin_storage::goal(&db, session)?["status"] == "active"
+        );
         (
             selection(&db, session)?,
             crate::model_selection::resolve(&db, &c.catalog, session)?,

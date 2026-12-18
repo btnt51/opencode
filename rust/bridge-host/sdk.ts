@@ -391,12 +391,14 @@ export async function createSDK(
       },
       events: {},
     }
+    const failureBodies = new Map<string, { body?: string; message?: string }>()
+    const { safeErrorBody } = await import("./provider-error")
     if (instance)
       await Effect.runPromise(
         sdk.plugin({
           id: reserved,
-          effect: (ctx) =>
-            ctx.rpc
+          effect: (ctx) => Effect.gen(function* () {
+            yield* ctx.rpc
               .register(definition, {
                 get: (input, context) =>
                   Effect.tryPromise({
@@ -415,7 +417,14 @@ export async function createSDK(
                     },
                   }),
               })
-              .pipe(Effect.orDie, Effect.asVoid),
+              .pipe(Effect.orDie, Effect.asVoid)
+            yield* ctx.session.hook("http.response", (event) => Effect.gen(function* () {
+              const capture = failureBodies.get(event.sessionID)
+              if (!capture || event.response.ok) return
+              const safe = yield* Effect.tryPromise({ try: () => safeErrorBody(event.request, event.response), catch: () => undefined }).pipe(Effect.orElseSucceed(() => undefined))
+              if (safe) { capture.body = safe.body; capture.message = safe.message }
+            }))
+          }),
         }),
       )
     for (const value of plugins) {
@@ -533,7 +542,17 @@ export async function createSDK(
       vcs: (operation, input, signal) => track(vcs.call(operation, input, signal)),
       modelPrepare: (input, signal) => track(Effect.runPromise(sdk.bridge.modelPrepare(input, { location }), { signal })),
       modelHttp: (input, signal) => track(Effect.runPromise(sdk.bridge.modelHttp(input, { location }), { signal })),
-      modelExecute: (input, signal) => track(Effect.runPromise(sdk.bridge.modelExecute(input, { location }), { signal })),
+      modelExecute: (input, signal) => track((async () => {
+        const capture: { body?: string; message?: string } | undefined = Reflect.get(input, "captureError") === true ? {} : undefined
+        if (capture) failureBodies.set(input.event.sessionID, capture)
+        try {
+          const result = await Effect.runPromise(sdk.bridge.modelExecute(input, { location }), { signal })
+          if (result.completed || !capture) return result
+          return { ...result, error: { ...result.error, message: capture.message ?? "Provider request failed", ...(capture.body ? { response: { body: capture.body } } : {}) } }
+        } finally {
+          failureBodies.delete(input.event.sessionID)
+        }
+      })()),
       modelRequest: (event, signal) => {
         // Hook declarations exclude failures, but callbacks may resolve an integration's unknown error channel.
         const request: Effect.Effect<SessionModelRequest, unknown> = sdk.bridge.modelRequest(event, { location })
