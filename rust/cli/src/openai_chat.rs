@@ -48,11 +48,17 @@ pub async fn generate(
     let model = caller["model"]["id"]
         .as_str()
         .ok_or_else(|| error("INVALID_REQUEST", "Missing model"))?;
+    let metadata_key = caller["model"]["route"]["providerMetadataKey"]
+        .as_str()
+        .or_else(|| caller["model"]["provider"].as_str())
+        .unwrap_or("openai");
     let messages = if let Some(messages) = caller.get("messages") {
         messages
             .as_array()
             .ok_or_else(|| error("INVALID_REQUEST", "Invalid messages"))?
-            .clone()
+            .iter()
+            .map(|message| replay_message(message, metadata_key, &caller["model"]))
+            .collect::<Result<Vec<_>, _>>()?
     } else {
         let prompt = caller["prompt"]
             .as_str()
@@ -68,6 +74,14 @@ pub async fn generate(
         messages
     };
     let mut body = json!({"model":model,"messages":messages,"stream":true,"stream_options":{"include_usage":true}});
+    if caller["model"]["capabilities"]["promptCacheKey"] == true && caller["cache"] != "none" {
+        if let Some(key) = caller["promptCacheKey"]
+            .as_str()
+            .filter(|key| !key.is_empty())
+        {
+            body["prompt_cache_key"] = json!(key.chars().take(64).collect::<String>());
+        }
+    }
     if let Some(tools) = caller.get("tools") {
         if !tools.is_array() {
             return Err(error("INVALID_REQUEST", "Invalid tools"));
@@ -115,6 +129,18 @@ pub async fn generate(
             headers.insert(name, value);
         }
     }
+    if caller["model"]["provider"] == "xai" && caller["model"]["route"]["id"] == "xai-chat" {
+        if let Some(key) = caller["promptCacheKey"]
+            .as_str()
+            .filter(|key| !key.is_empty())
+        {
+            headers.insert(
+                "x-grok-conv-id",
+                reqwest::header::HeaderValue::from_str(key)
+                    .map_err(|_| error("INVALID_REQUEST", "Invalid cache key"))?,
+            );
+        }
+    }
     if api_key.is_some() {
         headers.remove(reqwest::header::AUTHORIZATION);
     }
@@ -158,7 +184,13 @@ pub async fn generate(
     let mut body_bytes = 0;
     let mut event_bytes = 0;
     let mut done = false;
-    let mut state = TextStream::default();
+    let mut state = TextStream {
+        metadata_key: metadata_key.to_owned(),
+        reasoning_field: caller["model"]["compatibility"]["reasoningField"]
+            .as_str()
+            .map(str::to_owned),
+        ..TextStream::default()
+    };
     while let Some(chunk) = stream.next().await {
         let chunk = chunk.map_err(|_| error("PROVIDER_FAILED", "Provider stream failed"))?;
         if chunk.len() > BODY_LIMIT - body_bytes {
@@ -220,6 +252,9 @@ struct TextStream {
     latest_tool: Option<u64>,
     reason: Option<Value>,
     usage: Option<Value>,
+    metadata_key: String,
+    reasoning_field: Option<String>,
+    reasoning_started: bool,
 }
 #[derive(Default)]
 struct ToolInput {
@@ -248,9 +283,33 @@ impl TextStream {
             return Err(error("PROVIDER_FAILED", "Provider reported an error"));
         }
         if let Some(usage) = event.get("usage").filter(|value| value.is_object()) {
-            self.usage = Some(usage_value(usage));
+            self.usage = Some(usage_value(usage, &self.metadata_key, &event));
         }
         let choice = &event["choices"][0];
+        let reasoning = self
+            .reasoning_field
+            .as_deref()
+            .into_iter()
+            .chain(["reasoning_content", "reasoning", "reasoning_text"])
+            .find_map(|field| {
+                choice["delta"][field]
+                    .as_str()
+                    .filter(|text| !text.is_empty())
+                    .map(|text| (field.to_owned(), text))
+            });
+        if let Some((field, text)) = reasoning {
+            if self.reasoning_field.is_none() {
+                self.reasoning_field = Some(field);
+            }
+            let metadata =
+                json!({self.metadata_key.clone():{"reasoningField":self.reasoning_field}});
+            self.start_step();
+            if !self.reasoning_started {
+                self.events.push(json!({"type":"reasoning-start","id":"reasoning-0","providerMetadata":metadata}));
+                self.reasoning_started = true;
+            }
+            self.events.push(json!({"type":"reasoning-delta","id":"reasoning-0","text":text,"providerMetadata":metadata}));
+        }
         if let Some(text) = choice["delta"]["content"]
             .as_str()
             .filter(|text| !text.is_empty())
@@ -367,6 +426,9 @@ impl TextStream {
                 "Provider stream ended without finish reason",
             )
         })?;
+        if self.reasoning_started {
+            self.events.push(json!({"type":"reasoning-end","id":"reasoning-0","providerMetadata":{self.metadata_key.clone():{"reasoningField":self.reasoning_field}}}));
+        }
         if self.started {
             self.events.push(json!({"type":"text-end","id":"text-0"}));
         }
@@ -400,54 +462,196 @@ impl TextStream {
             finish["usage"] = usage.clone();
         }
         self.events.extend([step, finish]);
-        let mut result = json!({"text":self.text,"events":self.events,"finishReason":reason});
-        if let Some(usage) = self.usage {
-            result["usage"] = usage;
-        }
+        let mut result = from_events(&self.events)?;
+        result.as_object_mut().unwrap().remove("message");
         if !calls.is_empty() {
             result["tool_calls"] = json!(calls);
         }
         Ok(result)
     }
 }
-fn usage_value(raw: &Value) -> Value {
-    let mut usage = json!({"providerMetadata":{"openai":raw}});
+fn usage_value(raw: &Value, metadata_key: &str, frame: &Value) -> Value {
+    let input = raw["prompt_tokens"].as_u64();
+    let completion = raw["completion_tokens"].as_u64();
+    let cached = raw["prompt_tokens_details"]["cached_tokens"]
+        .as_u64()
+        .or_else(|| raw["prompt_cache_hit_tokens"].as_u64())
+        .or_else(|| raw["cached_tokens"].as_u64())
+        .or_else(|| raw["cache_read_input_tokens"].as_u64());
+    let write = raw["prompt_tokens_details"]["cache_write_tokens"]
+        .as_u64()
+        .or_else(|| raw["cache_created_input_tokens"].as_u64());
+    let reasoning = raw["completion_tokens_details"]["reasoning_tokens"]
+        .as_u64()
+        .or_else(|| raw["reasoning_tokens"].as_u64());
+    let output = completion.map(|completion| match reasoning {
+        Some(reasoning)
+            if raw["total_tokens"].as_u64()
+                == Some(
+                    input
+                        .unwrap_or(0)
+                        .saturating_add(completion)
+                        .saturating_add(reasoning),
+                ) =>
+        {
+            completion.saturating_add(reasoning)
+        }
+        _ => completion,
+    });
+    let mut usage = json!({"providerMetadata":{metadata_key:raw}});
     for (key, value) in [
-        ("inputTokens", raw["prompt_tokens"].as_u64()),
-        ("outputTokens", raw["completion_tokens"].as_u64()),
+        ("inputTokens", input),
+        ("outputTokens", output),
+        ("cacheReadInputTokens", cached),
+        ("cacheWriteInputTokens", write),
+        ("reasoningTokens", reasoning),
         (
-            "cacheReadInputTokens",
-            raw["prompt_tokens_details"]["cached_tokens"].as_u64(),
+            "nonCachedInputTokens",
+            input.map(|input| {
+                input.saturating_sub(cached.unwrap_or(0).saturating_add(write.unwrap_or(0)))
+            }),
         ),
         (
-            "cacheWriteInputTokens",
-            raw["prompt_tokens_details"]["cache_write_tokens"].as_u64(),
-        ),
-        (
-            "reasoningTokens",
-            raw["completion_tokens_details"]["reasoning_tokens"].as_u64(),
+            "totalTokens",
+            raw["total_tokens"].as_u64().or_else(|| {
+                (input.is_some() || output.is_some())
+                    .then(|| input.unwrap_or(0).saturating_add(output.unwrap_or(0)))
+            }),
         ),
     ] {
         if let Some(value) = value {
             usage[key] = json!(value);
         }
     }
-    if let Some(input) = usage["inputTokens"].as_u64() {
-        usage["nonCachedInputTokens"] = json!(input.saturating_sub(
-            usage["cacheReadInputTokens"]
-                .as_u64()
-                .unwrap_or(0)
-                .saturating_add(usage["cacheWriteInputTokens"].as_u64().unwrap_or(0))
-        ));
-    }
-    if let Some(total) = raw["total_tokens"].as_u64().or_else(|| {
-        Some(
-            usage["inputTokens"]
-                .as_u64()?
-                .saturating_add(usage["outputTokens"].as_u64()?),
-        )
-    }) {
-        usage["totalTokens"] = json!(total);
+    let cost = raw["cost"]
+        .as_f64()
+        .filter(|cost| cost.is_finite() && *cost >= 0.0)
+        .or_else(|| {
+            frame["copilot_usage"]["total_nano_aiu"]
+                .as_f64()
+                .filter(|value| value.is_finite() && *value >= 0.0)
+                .map(|value| value / 100_000_000_000.0)
+        });
+    if let Some(cost) = cost {
+        usage["cost"] = json!(cost);
     }
     usage
+}
+
+/// Fold provider-neutral events into one response, preserving their order.
+pub fn from_events(events: &[Value]) -> Result<Value, Error> {
+    let mut content: Vec<Value> = Vec::new();
+    let mut parts = BTreeMap::new();
+    let mut usage = None;
+    let mut reason = None;
+    for event in events {
+        if let Some(value) = event.get("usage").filter(|value| !value.is_null()) {
+            usage = Some(value.clone());
+        }
+        let kind = event["type"]
+            .as_str()
+            .ok_or_else(|| error("PROVIDER_PROTOCOL", "Invalid response event"))?;
+        if kind == "finish" {
+            reason = event.get("reason").cloned();
+        }
+        let channel = match kind {
+            "text-start" | "text-delta" | "text-end" => Some("text"),
+            "reasoning-start" | "reasoning-delta" | "reasoning-end" => Some("reasoning"),
+            _ => None,
+        };
+        if let Some(channel) = channel {
+            let id = event["id"]
+                .as_str()
+                .ok_or_else(|| error("PROVIDER_PROTOCOL", "Missing response fragment ID"))?;
+            let key = (channel, id);
+            if !kind.ends_with("-end") {
+                parts.entry(key).or_insert_with(|| {
+                    let index = content.len();
+                    let mut part = json!({"type":channel,"text":""});
+                    if let Some(metadata) = event.get("providerMetadata") {
+                        part["providerMetadata"] = metadata.clone();
+                    }
+                    content.push(part);
+                    index
+                });
+            }
+            if let Some(index) = parts.get(&key).copied() {
+                if let Some(text) = event["text"].as_str() {
+                    content[index]["text"] = if kind.ends_with("-delta") {
+                        json!(format!(
+                            "{}{text}",
+                            content[index]["text"].as_str().unwrap_or("")
+                        ))
+                    } else {
+                        json!(text)
+                    };
+                }
+                if let Some(metadata) = event.get("providerMetadata") {
+                    content[index]["providerMetadata"] = metadata.clone();
+                }
+            }
+        }
+        if matches!(kind, "tool-call" | "tool-result") {
+            let mut part = event.clone();
+            part["type"] = json!(kind);
+            content.push(part);
+        }
+    }
+    let reason =
+        reason.ok_or_else(|| error("PROVIDER_PROTOCOL", "Response has no finish event"))?;
+    let text = content
+        .iter()
+        .filter(|part| part["type"] == "text")
+        .filter_map(|part| part["text"].as_str())
+        .collect::<String>();
+    let mut response = json!({"message":{"role":"assistant","content":content},"text":text,"events":events,"finishReason":reason});
+    if let Some(usage) = usage {
+        response["usage"] = usage;
+    }
+    Ok(response)
+}
+
+fn replay_message(message: &Value, metadata_key: &str, model: &Value) -> Result<Value, Error> {
+    if message["role"] != "assistant" || !message["content"].is_array() {
+        return Ok(message.clone());
+    }
+    let parts = message["content"].as_array().unwrap();
+    let text = parts
+        .iter()
+        .filter(|part| part["type"] == "text")
+        .filter_map(|part| part["text"].as_str())
+        .collect::<String>();
+    let reasoning: Vec<_> = parts
+        .iter()
+        .filter(|part| part["type"] == "reasoning")
+        .collect();
+    let mut calls = Vec::new();
+    for part in parts.iter().filter(|part| part["type"] == "tool-call") {
+        calls.push(json!({"id":part["id"],"type":"function","function":{"name":part["name"],"arguments":serde_json::to_string(&part["input"]).map_err(|_| error("INVALID_REQUEST", "Invalid tool input"))?}}));
+    }
+    let mut wire = json!({"role":"assistant","content":text});
+    if !calls.is_empty() {
+        if text.is_empty() {
+            wire["content"] = Value::Null;
+        }
+        wire["tool_calls"] = json!(calls);
+    }
+    if !reasoning.is_empty() {
+        let field = model["compatibility"]["reasoningField"]
+            .as_str()
+            .or_else(|| {
+                reasoning.iter().find_map(|part| {
+                    part["providerMetadata"][metadata_key]["reasoningField"].as_str()
+                })
+            })
+            .unwrap_or("reasoning_content");
+        if matches!(field, "role" | "content" | "tool_calls") {
+            return Err(error("INVALID_REQUEST", "Invalid reasoning field"));
+        }
+        wire[field] = json!(reasoning
+            .iter()
+            .filter_map(|part| part["text"].as_str())
+            .collect::<String>());
+    }
+    Ok(wire)
 }
