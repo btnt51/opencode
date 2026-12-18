@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-groq-tools-implementation-v1.0.md]
+context: [specs/rust-m5-groq-usage-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -503,6 +503,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-groq-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-groq-tools-tester-v1.0.md) проверить два диалога с фактической историей и отдельный контроль параметров по умолчанию.
 
+### 6-003.groq-chat.usage-cache. Учёт токенов Groq
+
+По [заданию исполнителю](../../specs/rust-m5-groq-usage-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-groq-usage-tester-v1.0.md) повторить общий набор и проверки Groq на d35e7ec454 без правок.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -866,6 +870,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью GK01–GK05 прошло без замечаний. Код продукта не менялся. Проверены два параллельных вызова, передача рассуждения, отдельные параметры Llama и общие сценарии.
 
+### 6-003.groq-chat.usage-cache. Полнота группы Groq Chat usage-cache
+
+Независимое ревью GC01–GC05 прошло без замечаний. Достаточность переиспользования подтверждена отдельно для десяти сценариев группы 69 и трёх записей Groq.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1070,6 +1078,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для 6-003.groq-chat.text выполнить четыре целевых набора Cargo, test_groq_chat_product.py и прежние регрессии.
 
 Для группы 33 проверить четыре тестовых набора из GK05, повторить публичный маршрут и полный набор Rust.
+
+Для группы 34 сверить 10 связей, три набора GC04, публичный API и полный набор Rust.
 
 ## Контрольные точки
 
@@ -1429,3 +1439,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.groq-chat.tools. Параллельные вызовы и продолжение Groq Chat
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.groq-chat.tools/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `d35e7ec45419d28683e1c6605e7b43d7bf51ae04`. 25 целевых из 118 успешных тестов Rust, 10 пропущено. Публичный сценарий Groq повторён, 29 прежних сохранены по идентичному хешу бинарного файла. 35 кэшированных задач корневой проверки. Внешняя функция не запускалась.
+
+### 6-003.groq-chat.usage-cache. Счётчики и кеш Groq Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.groq-chat.usage-cache/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `d35e7ec45419d28683e1c6605e7b43d7bf51ae04`. Семь общих тестов, шесть Groq text и три Groq tools прошли, публичный API повторён. Полный Rust 118 успешно и 10 пропущено. 29 проверок переиспользованы на том же бинарном файле. Внешнее кеширование и списания не проверялись.
