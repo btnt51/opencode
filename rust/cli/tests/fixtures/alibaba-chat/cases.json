@@ -1,0 +1,291 @@
+{
+  "overflow": [
+    "tokens in request more than max tokens allowed",
+    "Requested token count exceeds the model's maximum context length of 131072 tokens.",
+    "Requested input length 600010 exceeds maximum input length 131071",
+    "Input length (265330) exceeds model's maximum context length (262144).",
+    "Input length 131393 exceeds the maximum allowed input length of 131040 tokens.",
+    "The input (516368 tokens) is longer than the model's context length (262144 tokens).",
+    "The input is longer than the model's context length trace_id: 39d8c3a5c6c91dbc8dd9055f0b37e084",
+    "Prompt has 5,958,968 tokens, but the configured context size is 256,000 tokens",
+    "Range of input length should be [1, 129024]",
+    "Too many tokens",
+    "Input validation error: `inputs` tokens + `max_new_tokens` must be <= 131073. Given: 600035 `inputs` tokens and 16 `max_new_tokens`",
+    "Token limit exceeded",
+    "Prompt exceeds max length",
+    "The input is too long for the selected model.",
+    "This text request is too large for the model's configured input limit.",
+    "litellm.ContextWindowExceededError: litellm.BadRequestError: litellm._pre_call_checks: Context Window exceeded for given call. No models have context window large enough for this call."
+  ],
+  "policy": [
+    {
+      "status": 403,
+      "body": {
+        "id": "gen-abc123",
+        "object": "chat.completion.chunk",
+        "error": {
+          "code": 403,
+          "message": "Your input was flagged",
+          "metadata": {
+            "error_type": "content_policy_violation",
+            "reasons": [
+              "violence"
+            ],
+            "flagged_input": "..."
+          }
+        },
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": ""
+            },
+            "finish_reason": "error"
+          }
+        ]
+      }
+    },
+    {
+      "status": null,
+      "body": {
+        "type": "response.failed",
+        "response": {
+          "id": "resp_abc123",
+          "status": "failed",
+          "error": {
+            "code": "image_content_policy_violation",
+            "message": "Your input was flagged"
+          },
+          "error_type": "content_policy_violation"
+        }
+      }
+    },
+    {
+      "status": null,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "Claude refused to respond",
+          "error_type": "refusal"
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "name": "aggregate",
+      "caller": {
+        "model": {
+          "id": "fixture"
+        },
+        "messages": [
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_1",
+                "name": "read",
+                "result": {
+                  "type": "content",
+                  "value": [
+                    {
+                      "type": "file",
+                      "uri": "data:image/png;base64,AAEC",
+                      "mime": "image/png"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_2",
+                "name": "read",
+                "result": {
+                  "type": "content",
+                  "value": [
+                    {
+                      "type": "file",
+                      "uri": "data:image/webp;base64,UklG",
+                      "mime": "image/webp"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": "Inspect both images."
+          }
+        ]
+      },
+      "expectedMessages": [
+        {
+          "role": "tool",
+          "tool_call_id": "call_1",
+          "content": ""
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_2",
+          "content": ""
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/png;base64,AAEC"
+              }
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/webp;base64,UklG"
+              }
+            },
+            {
+              "type": "text",
+              "text": "<system-update>\nInspect both images.\n</system-update>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "multipart",
+      "caller": {
+        "model": {
+          "id": "fixture"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "media",
+                "media": {
+                  "source": {
+                    "type": "base64",
+                    "data": "AAEC",
+                    "mediaType": "image/png"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": "Keep the image."
+          }
+        ]
+      },
+      "expectedMessages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/png;base64,AAEC"
+              }
+            },
+            {
+              "type": "text",
+              "text": "<system-update>\nKeep the image.\n</system-update>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bridge",
+      "caller": {
+        "model": {
+          "id": "fixture",
+          "compatibility": {
+            "requireAssistantAfterTool": true
+          }
+        },
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "call_image",
+                "name": "read",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_image",
+                "name": "read",
+                "result": {
+                  "type": "content",
+                  "value": [
+                    {
+                      "type": "file",
+                      "uri": "data:image/png;base64,AAECAw==",
+                      "mime": "image/png",
+                      "name": "pixel.png"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expectedMessages": [
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_image",
+              "type": "function",
+              "function": {
+                "name": "read",
+                "arguments": "{}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_image",
+          "content": ""
+        },
+        {
+          "role": "assistant",
+          "content": "Done."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "data:image/png;base64,AAECAw=="
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

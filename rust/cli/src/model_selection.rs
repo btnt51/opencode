@@ -269,6 +269,12 @@ pub(crate) fn switch(
     Ok((previous, model))
 }
 pub(crate) fn prepare(selected: &Selected, input: &mut Value) -> Result<()> {
+    prepare_context(selected, input, false)
+}
+pub(crate) fn prepare_stateless(selected: &Selected, input: &mut Value) -> Result<()> {
+    prepare_context(selected, input, true)
+}
+fn prepare_context(selected: &Selected, input: &mut Value, stateless: bool) -> Result<()> {
     if selected.info["enabled"] == false || selected.info["disabled"] == true {
         return Err("PROVIDER_DISABLED");
     }
@@ -283,6 +289,7 @@ pub(crate) fn prepare(selected: &Selected, input: &mut Value) -> Result<()> {
         return Err("PROVIDER_DISABLED");
     }
     let route = match selected.info["package"].as_str() {
+        Some("@opencode/ai/providers/alibaba/chat") if stateless => "alibaba-chat",
         Some(
             "@opencode/ai/providers/openai-compatible"
             | "@opencode/ai/providers/openai/chat"

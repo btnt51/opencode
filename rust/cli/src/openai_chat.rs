@@ -16,6 +16,7 @@ pub struct Error {
 #[derive(Debug)]
 pub struct ErrorDetails {
     pub reason: String,
+    pub classification: Option<String>,
     pub provider_code: Option<String>,
     pub status: Option<u16>,
     pub is_retryable: bool,
@@ -50,6 +51,7 @@ fn error(code: &str, message: &str) -> Error {
                 _ => "UnknownProvider",
             }
             .into(),
+            classification: None,
             provider_code: None,
             status: None,
             is_retryable: code == "PROVIDER_FAILED",
@@ -67,7 +69,9 @@ pub async fn generate(
 ) -> Result<Value, Error> {
     let mut events = Vec::new();
     stream(base_url, api_key, caller, timeout, |event| {
-        events.push(event.clone());
+        if event["type"] != "raw" {
+            events.push(event.clone());
+        }
         ControlFlow::Continue(())
     })
     .await?;
@@ -95,6 +99,36 @@ pub async fn stream<F>(
 where
     F: FnMut(&Value) -> ControlFlow<()> + Send,
 {
+    let alibaba = caller["model"]["route"]["id"] == "alibaba-chat";
+    let normalized = alibaba.then(|| {
+        let mut caller = caller.clone();
+        if !caller["model"]["compatibility"].is_object() {
+            caller["model"]["compatibility"] = json!({});
+        }
+        if caller["model"]["compatibility"]
+            .get("maxTokensField")
+            .is_none()
+        {
+            caller["model"]["compatibility"]["maxTokensField"] = json!("max_completion_tokens");
+        }
+        if caller["model"]["compatibility"]
+            .get("reasoningField")
+            .is_none()
+        {
+            caller["model"]["compatibility"]["reasoningField"] = json!("reasoning_content");
+        }
+        if caller["model"]["route"]
+            .get("providerMetadataKey")
+            .is_none()
+        {
+            caller["model"]["route"]["providerMetadataKey"] = json!("alibaba");
+        }
+        if caller["model"].get("provider").is_none() {
+            caller["model"]["provider"] = json!("alibaba");
+        }
+        caller
+    });
+    let caller = normalized.as_ref().unwrap_or(caller);
     let mut url =
         reqwest::Url::parse(base_url).map_err(|_| error("INVALID_REQUEST", "Invalid base URL"))?;
     if !matches!(url.scheme(), "http" | "https")
@@ -108,6 +142,18 @@ where
         url.path().trim_end_matches('/')
     ));
     url.set_query(None);
+    if let Some(query) = caller["http"]["query"].as_object() {
+        for (key, value) in query {
+            url.query_pairs_mut().append_pair(
+                key,
+                value
+                    .as_str()
+                    .map(str::to_owned)
+                    .unwrap_or_else(|| value.to_string())
+                    .as_str(),
+            );
+        }
+    }
     url.set_fragment(None);
     let model = caller["model"]["id"]
         .as_str()
@@ -117,12 +163,14 @@ where
         .or_else(|| caller["model"]["provider"].as_str())
         .unwrap_or("openai");
     let messages = if let Some(messages) = caller.get("messages") {
-        messages
-            .as_array()
-            .ok_or_else(|| error("INVALID_REQUEST", "Invalid messages"))?
-            .iter()
-            .map(|message| replay_message(message, metadata_key, &caller["model"]))
-            .collect::<Result<Vec<_>, _>>()?
+        lower_messages(
+            messages
+                .as_array()
+                .ok_or_else(|| error("INVALID_REQUEST", "Invalid messages"))?,
+            metadata_key,
+            &caller["model"],
+            alibaba,
+        )?
     } else {
         let prompt = caller["prompt"]
             .as_str()
@@ -195,6 +243,13 @@ where
             body[target] = value.clone();
         }
     }
+    if alibaba {
+        alibaba_options(caller, &mut body)?;
+    }
+    if let Some(extra) = caller["http"]["body"].as_object() {
+        body.as_object_mut().unwrap().extend(extra.clone());
+    }
+    body["stream"] = json!(true);
     let mut headers = reqwest::header::HeaderMap::new();
     if let Some(values) = caller.get("headers") {
         let values = values
@@ -306,6 +361,7 @@ where
     let mut done = false;
     let mut emitted = 0;
     let mut state = TextStream {
+        include_raw: caller["includeRaw"] == true,
         metadata_key: metadata_key.to_owned(),
         reasoning_field: caller["model"]["compatibility"]["reasoningField"]
             .as_str()
@@ -403,6 +459,7 @@ struct TextStream {
     reasoning_text_observed: bool,
     details_observed: bool,
     details: Vec<Value>,
+    include_raw: bool,
 }
 #[derive(Default)]
 struct ToolInput {
@@ -437,6 +494,9 @@ impl TextStream {
         }
         let event: Value = serde_json::from_slice(data)
             .map_err(|_| error("PROVIDER_PROTOCOL", "Invalid provider event"))?;
+        if self.include_raw {
+            self.events.push(json!({"type":"raw","data":event}));
+        }
         if event.get("error").is_some_and(|value| !value.is_null()) {
             return Err(error("PROVIDER_FAILED", "Provider reported an error"));
         }
@@ -594,7 +654,7 @@ impl TextStream {
                     events.push(json!({"type":"tool-input-start","id":id,"name":name}));
                 }
                 if !text.is_empty() {
-                    events.push(json!({"type":"tool-input-delta","id":id,"name":name,"text":text}));
+                    events.push(json!({"type":"tool-input-delta","id":id,"name":name,"text":text,"input":partial_input(&tool.arguments)}));
                 }
                 tool.started = true;
                 if !events.is_empty() {
@@ -764,6 +824,9 @@ pub fn from_events(events: &[Value]) -> Result<Value, Error> {
     let mut usage = None;
     let mut reason = None;
     for event in events {
+        if event["type"] == "raw" {
+            continue;
+        }
         if let Some(value) = event.get("usage").filter(|value| !value.is_null()) {
             usage = Some(value.clone());
         }
@@ -823,7 +886,7 @@ pub fn from_events(events: &[Value]) -> Result<Value, Error> {
         .filter(|part| part["type"] == "text")
         .filter_map(|part| part["text"].as_str())
         .collect::<String>();
-    let mut response = json!({"message":{"role":"assistant","content":content},"text":text,"events":events,"finishReason":reason});
+    let mut response = json!({"message":{"role":"assistant","content":content},"text":text,"events":events.iter().filter(|event| event["type"] != "raw").collect::<Vec<_>>(),"finishReason":reason});
     if let Some(usage) = usage {
         response["usage"] = usage;
     }
@@ -1042,7 +1105,51 @@ pub fn classify_failure(
         .flatten()
         .map(str::to_ascii_lowercase)
         .collect();
-    let reason = if status == Some(402)
+    let mut codes = codes;
+    fn collect_codes(value: &Value, codes: &mut Vec<String>) {
+        if let Some(object) = value.as_object() {
+            for (key, value) in object {
+                if matches!(key.as_str(), "code" | "type" | "error_type") {
+                    if let Some(code) = value.as_str() {
+                        codes.push(code.to_ascii_lowercase());
+                    }
+                }
+                collect_codes(value, codes);
+            }
+        }
+        if let Some(values) = value.as_array() {
+            for value in values {
+                collect_codes(value, codes);
+            }
+        }
+    }
+    if let Some(body) = &parsed {
+        collect_codes(body, &mut codes);
+    }
+    let overflow = status != Some(429) && context_overflow(body);
+    let policy = codes.iter().any(|code| {
+        matches!(
+            code.as_str(),
+            "content_filter"
+                | "content_moderation"
+                | "responsibleaipolicyviolation"
+                | "content_policy_violation"
+                | "image_content_policy_violation"
+                | "refusal"
+                | "datainspectionfailed"
+                | "moderation_blocked"
+                | "safety"
+                | "prohibited_content"
+                | "blocklist"
+                | "image_safety"
+                | "content_blocked"
+        )
+    });
+    let reason = if overflow {
+        "InvalidRequest"
+    } else if policy {
+        "ContentPolicy"
+    } else if status == Some(402)
         || codes.iter().any(|code| {
             matches!(
                 code.as_str(),
@@ -1052,7 +1159,8 @@ pub fn classify_failure(
                     | "budgetlimiterror"
                     | "creditlimitexceeded"
             )
-        }) {
+        })
+    {
         "QuotaExceeded"
     } else if matches!(status, Some(401 | 403))
         || codes.iter().any(|code| {
@@ -1122,6 +1230,7 @@ pub fn classify_failure(
         message: message.into(),
         details: Box::new(ErrorDetails {
             reason: reason.into(),
+            classification: overflow.then(|| "context-overflow".into()),
             provider_code,
             status,
             is_retryable: matches!(reason, "RateLimit" | "ProviderInternal" | "UnknownProvider"),
@@ -1187,4 +1296,348 @@ fn guard_credential(mut failure: Error, credential: Option<&str>) -> Error {
         failure.safe_body = None;
     }
     failure
+}
+
+fn alibaba_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
+    let invalid = || error("INVALID_REQUEST", "Invalid Alibaba provider options");
+    if let Some(options) = caller.get("providerOptions") {
+        let options = options.as_object().ok_or_else(invalid)?;
+        for (source, target) in [
+            ("enableThinking", "enable_thinking"),
+            ("preserveThinking", "preserve_thinking"),
+            ("clearThinking", "clear_thinking"),
+            ("toolStream", "tool_stream"),
+            ("parallelToolCalls", "parallel_tool_calls"),
+            ("enableSearch", "enable_search"),
+        ] {
+            if let Some(value) = options.get(source) {
+                if !value.is_boolean() {
+                    return Err(invalid());
+                }
+                body[target] = value.clone();
+            }
+        }
+        for (source, target) in [
+            ("reasoningEffort", "reasoning_effort"),
+            ("repetitionPenalty", "repetition_penalty"),
+            ("thinkingBudget", "thinking_budget"),
+        ] {
+            if let Some(value) = options.get(source) {
+                let valid = match source {
+                    "reasoningEffort" => value.is_string(),
+                    "thinkingBudget" => value.as_i64().is_some(),
+                    _ => value.is_number(),
+                };
+                if !valid {
+                    return Err(invalid());
+                }
+                body[target] = value.clone();
+            }
+        }
+        if let Some(budget) = body["thinking_budget"].as_i64() {
+            if let Some(maximum) = caller["generation"]["maxTokens"].as_u64() {
+                let cap = (maximum / 2).max(1).min(i64::MAX as u64) as i64;
+                body["thinking_budget"] = json!(budget.min(cap));
+            }
+        }
+        for (source, target) in [
+            ("thinking", "thinking"),
+            ("responseFormat", "response_format"),
+        ] {
+            if let Some(value) = options.get(source) {
+                if !value.is_object() || !value["type"].is_string() {
+                    return Err(invalid());
+                }
+                let mut mapped = json!({"type":value["type"]});
+                if source == "responseFormat" {
+                    if let Some(schema) = value.get("json_schema") {
+                        if !schema.is_object() {
+                            return Err(invalid());
+                        }
+                        mapped["json_schema"] = schema.clone();
+                    }
+                }
+                body[target] = mapped;
+            }
+        }
+        if let Some(search) = options.get("searchOptions") {
+            let search = search.as_object().ok_or_else(invalid)?;
+            let mut mapped = json!({});
+            for field in [
+                "forced_search",
+                "search_strategy",
+                "enable_search_extension",
+            ] {
+                if let Some(value) = search.get(field) {
+                    if (field == "search_strategy" && !value.is_string())
+                        || (field != "search_strategy" && !value.is_boolean())
+                    {
+                        return Err(invalid());
+                    }
+                    mapped[field] = value.clone();
+                }
+            }
+            body["search_options"] = mapped;
+        }
+    }
+    if body.get("parallel_tool_calls").is_none() {
+        if let Some(disabled) = caller["toolChoice"]["disableParallelToolUse"].as_bool() {
+            body["parallel_tool_calls"] = json!(!disabled);
+        }
+    }
+    if let Some(top_k) = caller["generation"].get("topK") {
+        if top_k.as_i64().is_none() {
+            return Err(invalid());
+        }
+        body["top_k"] = top_k.clone();
+    }
+    if let Some(tools) = body.get_mut("tools").and_then(Value::as_array_mut) {
+        for tool in tools {
+            if let Some(function) = tool.get_mut("function").and_then(Value::as_object_mut) {
+                function.remove("strict");
+            }
+        }
+    }
+    Ok(())
+}
+fn lower_media(media: &Value) -> Result<Value, Error> {
+    let source = &media["source"];
+    let mime = source["mediaType"].as_str().unwrap_or("");
+    if !mime.starts_with("image/") && !mime.starts_with("video/") {
+        return Err(error(
+            "INVALID_REQUEST",
+            if mime == "audio/mpeg" {
+                "OpenAI Chat does not support media type audio/mpeg"
+            } else {
+                "OpenAI Chat does not support this media type"
+            },
+        ));
+    }
+    let url = match source["type"].as_str() {
+        Some("base64") => format!(
+            "data:{mime};base64,{}",
+            source["data"]
+                .as_str()
+                .ok_or_else(|| error("INVALID_REQUEST", "Invalid media data"))?
+        ),
+        Some("url") => source["url"]
+            .as_str()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid media URL"))?
+            .to_owned(),
+        _ => return Err(error("INVALID_REQUEST", "Invalid media source")),
+    };
+    Ok(if mime.starts_with("image/") {
+        json!({"type":"image_url","image_url":{"url":url}})
+    } else {
+        json!({"type":"video_url","video_url":{"url":url}})
+    })
+}
+fn flush_attachments(messages: &mut Vec<Value>, attachments: &mut Vec<Value>, bridge: bool) {
+    if attachments.is_empty() {
+        return;
+    }
+    if bridge
+        && messages
+            .last()
+            .is_some_and(|message| message["role"] == "tool")
+    {
+        messages.push(json!({"role":"assistant","content":"Done."}));
+    }
+    messages.push(json!({"role":"user","content":std::mem::take(attachments)}));
+}
+fn lower_messages(
+    input: &[Value],
+    metadata_key: &str,
+    model: &Value,
+    alibaba: bool,
+) -> Result<Vec<Value>, Error> {
+    let mut messages: Vec<Value> = Vec::new();
+    let mut attachments = Vec::new();
+    let bridge = model["compatibility"]["requireAssistantAfterTool"] == true;
+    for message in input {
+        if message["role"] == "system" && messages.iter().any(|message| message["role"] != "system")
+        {
+            let text = message["content"]
+                .as_str()
+                .map(str::to_owned)
+                .unwrap_or_else(|| {
+                    message["content"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|part| part["text"].as_str())
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                });
+            let text = format!(
+                "<system-update>\n{}\n</system-update>",
+                text.replace('&', "&amp;")
+                    .replace('<', "&lt;")
+                    .replace('>', "&gt;")
+            );
+            if !attachments.is_empty() {
+                attachments.push(json!({"type":"text","text":text}));
+                flush_attachments(&mut messages, &mut attachments, false);
+                continue;
+            }
+            if let Some(previous) = messages
+                .last_mut()
+                .filter(|message| message["role"] == "user")
+            {
+                if let Some(parts) = previous["content"].as_array_mut() {
+                    parts.push(json!({"type":"text","text":text}));
+                } else {
+                    previous["content"] = json!(format!(
+                        "{}\n{text}",
+                        previous["content"].as_str().unwrap_or("")
+                    ));
+                }
+            } else {
+                messages.push(json!({"role":"user","content":text}));
+            }
+            continue;
+        }
+        if message["role"] == "tool" && message["tool_call_id"].is_string() {
+            messages.push(message.clone());
+            continue;
+        }
+        if message["role"] == "tool" && message["content"].is_array() {
+            for part in message["content"].as_array().unwrap() {
+                if part["type"] != "tool-result" {
+                    return Err(error("INVALID_REQUEST", "Invalid tool result"));
+                }
+                let result = &part["result"];
+                let text = if result["type"] == "content" {
+                    let mut text = Vec::new();
+                    for value in result["value"].as_array().into_iter().flatten() {
+                        if value["type"] == "text" {
+                            if let Some(value) = value["text"].as_str() {
+                                text.push(value.to_owned());
+                            }
+                        }
+                        if value["type"] == "file" {
+                            let mime = value["mime"].as_str().unwrap_or("");
+                            let uri = value["uri"].as_str().unwrap_or("");
+                            if mime.starts_with("image/") {
+                                attachments
+                                    .push(json!({"type":"image_url","image_url":{"url":uri}}));
+                            }
+                        }
+                    }
+                    text.join("\n")
+                } else {
+                    result["value"]
+                        .as_str()
+                        .map(str::to_owned)
+                        .unwrap_or_else(|| result["value"].to_string())
+                };
+                messages.push(json!({"role":"tool","tool_call_id":part["id"],"content":text}));
+            }
+            continue;
+        }
+        flush_attachments(&mut messages, &mut attachments, bridge);
+        if message["role"] == "user"
+            && bridge
+            && messages
+                .last()
+                .is_some_and(|message| message["role"] == "tool")
+        {
+            messages.push(json!({"role":"assistant","content":"Done."}));
+        }
+        if message["role"] == "user" && message["content"].is_array() {
+            if message["content"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .all(|part| part["type"] != "media" && part.get("cache").is_none())
+            {
+                messages.push(message.clone());
+                continue;
+            }
+            let mut parts = Vec::new();
+            for part in message["content"].as_array().unwrap() {
+                if part["type"] == "media" {
+                    parts.push(lower_media(&part["media"])?);
+                } else if part["type"] == "text" {
+                    let mut text = json!({"type":"text","text":part["text"]});
+                    if let Some(cache_control) = part.get("cache_control") {
+                        text["cache_control"] = cache_control.clone();
+                    }
+                    if alibaba && part.get("cache").is_some() {
+                        text["cache_control"] = json!({"type":"ephemeral"});
+                    }
+                    parts.push(text);
+                } else {
+                    parts.push(part.clone());
+                }
+            }
+            let content = if parts
+                .iter()
+                .all(|part| part["type"] == "text" && part.get("cache_control").is_none())
+            {
+                json!(parts
+                    .iter()
+                    .filter_map(|part| part["text"].as_str())
+                    .collect::<String>())
+            } else {
+                json!(parts)
+            };
+            messages.push(json!({"role":"user","content":content}));
+        } else {
+            messages.push(replay_message(message, metadata_key, model)?);
+        }
+    }
+    flush_attachments(&mut messages, &mut attachments, bridge);
+    Ok(messages)
+}
+fn partial_input(text: &str) -> Value {
+    if let Ok(value) = serde_json::from_str(text) {
+        return value;
+    }
+    let mut repaired = text.to_owned();
+    let mut stack = Vec::new();
+    let mut quoted = false;
+    let mut escaped = false;
+    for character in text.chars() {
+        if escaped {
+            escaped = false;
+            continue;
+        }
+        if quoted && character == '\\' {
+            escaped = true;
+            continue;
+        }
+        if character == '"' {
+            quoted = !quoted;
+            continue;
+        }
+        if quoted {
+            continue;
+        }
+        match character {
+            '{' => stack.push('}'),
+            '[' => stack.push(']'),
+            '}' | ']' => {
+                stack.pop();
+            }
+            _ => {}
+        }
+    }
+    if quoted {
+        if escaped {
+            repaired.pop();
+        }
+        repaired.push('"');
+    }
+    repaired.extend(stack.iter().rev());
+    serde_json::from_str(&repaired).unwrap_or_else(|_| json!({}))
+}
+fn context_overflow(message: &str) -> bool {
+    static OVERFLOW: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"(?i)prompt is too long|input is too long for (?:the )?(?:requested|selected) model|too large for (?:the )?model'?s configured input limit|exceed(?:ed|s)? (?:this |the |the model'?s )?(?:context window|maximum context length|maximum (?:allowed )?input length)|tokens in request more than max tokens allowed|input length.*exceeds.*context length|input(?: \([^)]*\))? is longer than (?:the )?model'?s context length|prompt has [\d,]+ tokens?, but the configured context size|range of input length should be|too many tokens|token limit exceeded|prompt exceeds max length|context window exceeded|`inputs` tokens \+ `max_new_tokens` must be <=|context[_ ]length[_ ]exceeded").unwrap()
+    });
+    static EXCLUDED: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"(?i)^(throttling error|service unavailable):|rate limit|too many requests|max[_ ]tokens must be less than|too many tokens(?: per day)?, please wait").unwrap()
+    });
+    !EXCLUDED.is_match(message) && OVERFLOW.is_match(message)
 }

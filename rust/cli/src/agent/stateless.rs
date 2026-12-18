@@ -29,8 +29,11 @@ pub(super) async fn text(
         &json!([]),
         "primary",
     )?;
-    crate::model_selection::prepare(&model, &mut input)?;
-    if model.info["package"] == "@opencode/ai/providers/openai/chat" {
+    crate::model_selection::prepare_stateless(&model, &mut input)?;
+    if matches!(
+        model.info["package"].as_str(),
+        Some("@opencode/ai/providers/openai/chat" | "@opencode/ai/providers/alibaba/chat")
+    ) {
         let url = input["baseURL"].as_str().ok_or("PROVIDER_DISABLED")?;
         let key = input["headers"]["authorization"]
             .as_str()
@@ -42,7 +45,12 @@ pub(super) async fn text(
             .filter_map(|part| part["text"].as_str())
             .collect::<Vec<_>>()
             .join("\n");
-        let caller = json!({"model":{"id":input["event"]["model"]["id"],"compatibility":model.info["compatibility"]},"prompt":prompt,"system":system,"generation":input["event"]["options"],"headers":input["headers"]});
+        let mut caller = json!({"model":{"id":input["event"]["model"]["id"],"compatibility":model.info["compatibility"]},"prompt":prompt,"system":system,"generation":input["event"]["options"],"headers":input["headers"]});
+        if model.info["package"] == "@opencode/ai/providers/alibaba/chat" {
+            caller["model"]["provider"] = json!("alibaba");
+            caller["model"]["route"] = json!({"id":"alibaba-chat"});
+            caller["providerOptions"] = model.info["settings"].clone();
+        }
         let result = tokio::select! { biased; _ = cancel.cancelled() => return Err("INTERRUPTED"), result = opencode_rust::openai_chat::generate(url,key,&caller,std::time::Duration::from_millis(c.timeout)) => result };
         return result
             .map(|value| json!({"text":value["text"]}))
