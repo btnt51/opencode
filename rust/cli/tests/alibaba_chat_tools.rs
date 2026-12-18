@@ -203,6 +203,7 @@ async fn qwen_named_choice_matches_recorded_wire_and_response() {
     assert_eq!(result["usage"]["inputTokens"], 288);
     assert_eq!(result["usage"]["outputTokens"], 19);
     assert_eq!(result["usage"]["totalTokens"], 307);
+    assert!(result["usage"].get("reasoningTokens").is_none());
     let raw = &fixture["interactions"][0]["response"]["body"];
     let usage_frame: Value = raw
         .as_str()
