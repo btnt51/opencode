@@ -100,34 +100,52 @@ where
     F: FnMut(&Value) -> ControlFlow<()> + Send,
 {
     let alibaba = caller["model"]["route"]["id"] == "alibaba-chat";
-    let normalized = alibaba.then(|| {
-        let mut caller = caller.clone();
-        if !caller["model"]["compatibility"].is_object() {
-            caller["model"]["compatibility"] = json!({});
-        }
-        if caller["model"]["compatibility"]
-            .get("maxTokensField")
-            .is_none()
-        {
-            caller["model"]["compatibility"]["maxTokensField"] = json!("max_completion_tokens");
-        }
-        if caller["model"]["compatibility"]
-            .get("reasoningField")
-            .is_none()
-        {
-            caller["model"]["compatibility"]["reasoningField"] = json!("reasoning_content");
-        }
-        if caller["model"]["route"]
-            .get("providerMetadataKey")
-            .is_none()
-        {
-            caller["model"]["route"]["providerMetadataKey"] = json!("alibaba");
-        }
-        if caller["model"].get("provider").is_none() {
-            caller["model"]["provider"] = json!("alibaba");
-        }
-        caller
-    });
+    let groq = caller["model"]["route"]["id"] == "groq-chat";
+    let normalized = (alibaba || groq)
+        .then(|| {
+            let mut caller = caller.clone();
+            if !caller["model"]["compatibility"].is_object() {
+                caller["model"]["compatibility"] = json!({});
+            }
+            if caller["model"]["compatibility"]
+                .get("maxTokensField")
+                .is_none()
+            {
+                caller["model"]["compatibility"]["maxTokensField"] = json!("max_completion_tokens");
+            }
+            if caller["model"]["compatibility"]
+                .get("reasoningField")
+                .is_none()
+            {
+                caller["model"]["compatibility"]["reasoningField"] = json!(if groq {
+                    "reasoning"
+                } else {
+                    "reasoning_content"
+                });
+            }
+            if caller["model"]["route"]
+                .get("providerMetadataKey")
+                .is_none()
+            {
+                caller["model"]["route"]["providerMetadataKey"] =
+                    json!(if groq { "groq" } else { "alibaba" });
+            }
+            if caller["model"].get("provider").is_none() {
+                caller["model"]["provider"] = json!(if groq { "groq" } else { "alibaba" });
+            }
+            if groq
+                && caller["model"]["compatibility"]
+                    .get("requireReasoning")
+                    .is_none()
+            {
+                caller["model"]["compatibility"]["requireReasoning"] = json!(false);
+            }
+            if groq {
+                merge_model_options(&mut caller)?;
+            }
+            Ok::<_, Error>(caller)
+        })
+        .transpose()?;
     let caller = normalized.as_ref().unwrap_or(caller);
     let mut url =
         reqwest::Url::parse(base_url).map_err(|_| error("INVALID_REQUEST", "Invalid base URL"))?;
@@ -264,6 +282,9 @@ where
     }
     if alibaba {
         alibaba_options(caller, &mut body)?;
+    }
+    if groq {
+        groq_options(caller, &mut body)?;
     }
     if let Some(extra) = caller["http"]["body"].as_object() {
         body.as_object_mut().unwrap().extend(extra.clone());
@@ -1678,4 +1699,102 @@ fn wire_tool_id(id: &Value, model: &Value) -> Value {
         return json!(id.chars().take(40).collect::<String>());
     }
     json!(id)
+}
+
+fn merge_model_options(caller: &mut Value) -> Result<(), Error> {
+    for key in ["providerOptions", "headers"] {
+        let mut merged = serde_json::Map::new();
+        for value in [caller["model"]["options"].get(key), caller.get(key)]
+            .into_iter()
+            .flatten()
+        {
+            merged.extend(
+                value
+                    .as_object()
+                    .ok_or_else(|| error("INVALID_REQUEST", "Invalid model request options"))?
+                    .clone(),
+            );
+        }
+        if !merged.is_empty() {
+            caller[key] = json!(merged);
+        }
+    }
+    for key in ["body", "query"] {
+        let mut merged = serde_json::Map::new();
+        for value in [
+            caller["model"]["options"]["http"].get(key),
+            caller["http"].get(key),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            merged.extend(
+                value
+                    .as_object()
+                    .ok_or_else(|| error("INVALID_REQUEST", "Invalid HTTP options"))?
+                    .clone(),
+            );
+        }
+        if !merged.is_empty() {
+            if !caller["http"].is_object() {
+                caller["http"] = json!({});
+            }
+            caller["http"][key] = json!(merged);
+        }
+    }
+    Ok(())
+}
+fn groq_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
+    let invalid = || error("INVALID_REQUEST", "Invalid Groq provider options");
+    let options = caller
+        .get("providerOptions")
+        .map(|value| value.as_object().ok_or_else(invalid))
+        .transpose()?;
+    if let Some(options) = options {
+        if options
+            .get("includeReasoning")
+            .is_some_and(|value| !value.is_boolean())
+            || options.get("user").is_some_and(|value| !value.is_string())
+        {
+            return Err(invalid());
+        }
+        for (source, target) in [
+            ("reasoningEffort", "reasoning_effort"),
+            ("serviceTier", "service_tier"),
+            ("user", "user"),
+        ] {
+            if let Some(value) = options.get(source) {
+                if !value.is_string() {
+                    return Err(invalid());
+                }
+                body[target] = value.clone();
+            }
+        }
+    }
+    let gpt_oss = caller["model"]["id"]
+        .as_str()
+        .is_some_and(|id| id.starts_with("openai/gpt-oss-"));
+    if gpt_oss {
+        if let Some(include) = options.and_then(|options| options.get("includeReasoning")) {
+            body["include_reasoning"] = include.clone();
+        }
+    } else {
+        body["reasoning_format"] = json!("parsed");
+    }
+    if body
+        .get("tools")
+        .and_then(Value::as_array)
+        .is_some_and(|tools| !tools.is_empty())
+    {
+        let parallel = options.and_then(|options| options.get("parallelToolCalls"));
+        if let Some(parallel) = parallel {
+            if !parallel.is_boolean() {
+                return Err(invalid());
+            }
+            body["parallel_tool_calls"] = parallel.clone();
+        } else if let Some(disabled) = caller["toolChoice"]["disableParallelToolUse"].as_bool() {
+            body["parallel_tool_calls"] = json!(!disabled);
+        }
+    }
+    Ok(())
 }

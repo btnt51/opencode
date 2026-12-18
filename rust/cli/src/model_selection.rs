@@ -290,6 +290,7 @@ fn prepare_context(selected: &Selected, input: &mut Value, stateless: bool) -> R
     }
     let route = match selected.info["package"].as_str() {
         Some("@opencode/ai/providers/alibaba/chat") if stateless => "alibaba-chat",
+        Some("@opencode/ai/providers/groq") if stateless => "groq-chat",
         Some(
             "@opencode/ai/providers/openai-compatible"
             | "@opencode/ai/providers/openai/chat"
