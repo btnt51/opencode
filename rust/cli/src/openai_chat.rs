@@ -499,6 +499,7 @@ where
     let mut emitted = 0;
     let mut state = SharedParser::OpenAI(Box::new(TextStream {
         include_raw: caller["includeRaw"] == true,
+        openrouter,
         metadata_key: metadata_key.to_owned(),
         reasoning_field: caller["model"]["compatibility"]["reasoningField"]
             .as_str()
@@ -627,6 +628,7 @@ struct TextStream {
     details_observed: bool,
     details: Vec<Value>,
     include_raw: bool,
+    openrouter: bool,
 }
 #[derive(Default)]
 struct ToolInput {
@@ -665,6 +667,17 @@ impl TextStream {
             self.events.push(json!({"type":"raw","data":event}));
         }
         if event.get("error").is_some_and(|value| !value.is_null()) {
+            if self.openrouter {
+                // The embedded code classifies the failure; the transport itself
+                // succeeded, so retain its real status in the public diagnostic.
+                let status = event["error"]["code"]
+                    .as_u64()
+                    .filter(|status| (400..600).contains(status))
+                    .map(|status| status as u16);
+                let mut failure = classify_failure(status, &event.to_string(), None, None);
+                failure.status = Some(200);
+                return Err(failure);
+            }
             return Err(error("PROVIDER_FAILED", "Provider reported an error"));
         }
         if let Some(usage) = event.get("usage").filter(|value| value.is_object()) {
