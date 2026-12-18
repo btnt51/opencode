@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-router-usage-implementation-v1.0.md]
+context: [specs/rust-m5-router-reason-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -611,6 +611,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-router-usage-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-router-usage-tester-v1.0.md) проверить группу 79 и полную статистику OpenRouter.
 
+### 6-003.openrouter-chat.reasoning-continuation. Продолжение OpenRouter Chat
+
+По [заданию исполнителю](../../specs/rust-m5-router-reason-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-router-reason-tester-v1.0.md) проверить группу 76, включая повторяющиеся части.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1078,6 +1082,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью OU01–05 прошло без замечаний. Новый тест сверяет через оба API полную статистику исходного кадра, включая нули, стоимость и вложенные поля. Остальные назначения проверены исходными профилями.
 
+### 6-003.openrouter-chat.reasoning-continuation. Полнота группы OpenRouter Chat reasoning-continuation
+
+Независимое ревью OR01–05 прошло без замечаний. Через реальный приёмник подтверждено сохранение двух одинаковых деталей при удалении одной неизвестной.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1336,6 +1344,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для OK02 v1.1 сравнить ID на обеих сторонах вызова для четырёх профилей.
 
 Для группы 79 проверить OU01–05, повторный разбор статистики и HTTP-профиль.
+
+Для группы 76 проверить OR01–05, повторить обе записи и общий reducer.
 
 ## Контрольные точки
 
@@ -1799,3 +1809,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.openrouter-chat.usage-cache. Приёмка учёта токенов OpenRouter
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.openrouter-chat.usage-cache/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `0172d2a85bc7a23a0b97b1c0e9e3fbb35ff3a40e`. Сохранены счётчики и полные исходные метаданные. Продукт не менялся. Прошли 15 целевых, 162 Rust при 10 пропущенных, HTTP OpenRouter и 35 кэшированных корневых задач. Для остальных 34 публичных проверок подтверждено совпадение бинарного файла с группой 77.
+
+### 6-003.openrouter-chat.reasoning-continuation. Приёмка продолжения OpenRouter Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.openrouter-chat.reasoning-continuation/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `8eacf1fbae7c87814e226db203a8241c0f80e352`. Сохранены два одинаковых фрагмента reasoning.encrypted в исходном порядке. Продукт не менялся. Прошли 23 целевых, 163 Rust при 10 пропущенных, HTTP OpenRouter и 35 кэшированных корневых задач. Для остальных 34 публичных проверок подтверждено совпадение бинарного файла с группой 77.
