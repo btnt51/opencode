@@ -30441,7 +30441,70 @@
           "product_revision": "aaad71ebe84a36f97fac9ab424ff0179b149cea3"
         }
       ]
+    },
+    "M5.03.r.openai-chat.text": {
+      "budget_id": "M5.03.r.openai-chat.text",
+      "aliases": [
+        "6-003.openai-chat.text"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.openai-chat.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.openai-chat.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T10:48:48.464729+00:00",
+          "scope": "Проверить все назначенные M5.03.r.openai-chat.text cases на Rust против M0.33. Прежний акт 4d159e9d1a относится к M0, не к исполнению M5.03.",
+          "ended_at": "2026-12-18T11:03:48.014208+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-chat.text/attempt-01.json",
+              "sha256": "d8a8da30264e7b42245221fc21c3745c8b5ecaa895ca736b4bb8f4bd536f91b3"
+            }
+          ],
+          "reason": "Ревью CT04–05 потребовало ограничить объём буферов SSE и проверить превышение с последующим успешным запросом. Импорт прежнего публичного драйвера зависит от PYTHONPATH."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T11:05:04.362832+00:00",
+          "scope": "Проверить и ограничить размер SSE и текста, сохранить заголовки выбранной модели, проверить отказ перенаправления и восстановление, исправить запуск Python без PYTHONPATH.",
+          "ended_at": "2026-12-18T11:12:32.101806+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-chat.text/attempt-02.json",
+              "sha256": "7708f584a0435d1497f62f016b03d8aa65e3c7b937b6ff69a898165be8df2718"
+            }
+          ],
+          "reason": "При сверке CT05 с reqwest обнаружено, что bearer_auth добавляет второй Authorization при наличии заголовка в caller.headers."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-18T11:12:32.447806+00:00",
+          "scope": "Обеспечить единственный Authorization при явном api_key. Проверить CT01–05, предельные размеры SSE, безопасное восстановление и реальный stateless путь.",
+          "ended_at": "2026-12-18T11:30:36.883876+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-chat.text/attempt-03.json",
+              "sha256": "d9c826a44a191a836eb420fe191cb7c8b1360d5d362fbefaa6485ba7bc1dd15e"
+            }
+          ],
+          "outcome": "TX01 и SC01.EOF проверены через публичный API Rust на HTTP/SSE и через stateless генерацию. Проверены ограничения и восстановление процесса после отказов.",
+          "product_revision": "7aacfca9d5375dbd06ef39d5b260ff6c3e49a744"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T10:47:52.092543+00:00"
+  "updated_at": "2026-12-18T11:30:36.883876+00:00"
 }

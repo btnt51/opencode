@@ -1,0 +1,289 @@
+{
+  "story": "6-003.openai-chat.text",
+  "task": "M5.03.r.openai-chat.text",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Обеспечить единственный Authorization при явном api_key. Проверить CT01–05, предельные размеры SSE, безопасное восстановление и реальный stateless путь.",
+  "result": "TX01 и SC01.EOF проверены через публичный API Rust на HTTP/SSE и через stateless генерацию. Проверены ограничения и восстановление процесса после отказов.",
+  "platform": "linux-arm64",
+  "product_revision": "7aacfca9d5375dbd06ef39d5b260ff6c3e49a744",
+  "product_branch": "epic-six",
+  "binary_sha256": "a3f92bab3c479fd1cfb1e4da58f87cfc2fcdd6f56fc96b9d316bc974f03eefd8",
+  "cli_tree": "307c3bec842883be27f3ac82b0755feb0271fa0a",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 64,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "45469caf094154382092cd6dd98dde396f7499082d6314cc9fc7f10f5bac158e",
+      "clippy": "e3e5f5d6f4977bf733690cc89c6c103be2652db49e12b515fcf3ac980968aa08",
+      "build": "3ceece17ece9fa4d1a1487c75afc5a087112f7296c6bacd7d3dbdf384e9fca82",
+      "cargo-tests": "dc379d8aeae5a4b4443b172653d7cc3af54ae299239afdfa53c691af39f7eafd"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "c435e34d86c5d31bd44a43305eb19655a040f643ab342cf6ff52d26ef85373f2"
+  },
+  "public": [
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "edd6ccf41c6cff8e79a09aec344dc4e68e72c8e4f8aa93812684626fbe4d54fa"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "11243b34cf5874238bcb97d897062cfe0d22ed4ea2ccb7dfa085cdf0c9b1816f"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6476a71bc4e0c29f600d0a5fa7f16a5999c7e610e0830f4df0c273aa2d0c7543"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8a08ef65bb6bce4b29f56338b9773ff18ffc8b210ea95193b6a3c8a46f5ae2b9"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4e23abb6d985cb4170d9f8a13a1735fcb44ebe26835867efd39c899b4e620c20"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "54dcc418a9542cd56f226f856d83f81f82c71242374baa8267e59e35747d3dca"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "03a761978825b72e8e0a42d6677af879b9366be7bd92f7c58cafd9c2be94ab45"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "866ef96097b608c5028ba87411753333cce4c21f296bbfa62cbfd781a5065980"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Назначенные К исторической ревизии для TX01 и SC01.EOF. Контролируемый HTTP и фактические ответы Rust. Новый Original не требовался.",
+    "historical_revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/rust-m0r3-openai-chat-text-qualification.json": "2a820eeb1934570ad3a18cd72f13d3a3079c9e918590ff781cf77d0e8ec02a0c",
+      "specs/rust-m0r3-openai-stream-qualification.json": "580602a4317b031eb23e0618188c8d7546ef4a3173c4b01bba1d6ce6b3089f04",
+      "specs/evidence/rust-m2-operations/protocol-text.json": "ac162d8be6bebc43a39b7c1abd9517fde1e91d5515990f8d206c5e832867eb01",
+      "specs/evidence/rust-m0r3-openai-stream/eof-contract.json": "5192c4fd274195d5aa309692850129727e9f0521cd38ee4678e7f3071e8cc27e",
+      "specs/evidence/rust-m0r3-openai-chat-text/candidate.json": "a332b8a37eb63bded208c72004c91c014915b66e8fa6089c8cd7f984b8557935",
+      "specs/evidence/rust-m5/6-003.openai-chat.text/verification.md": "850e69a54463b818b8a26eef66c1ab617787bb64be4695480c104bb1be3266fc"
+    },
+    "pinned_files": {
+      "specs/evidence/rust-m0r3-openai-stream/eof-contract.json": "5192c4fd274195d5aa309692850129727e9f0521cd38ee4678e7f3071e8cc27e",
+      "specs/evidence/rust-m0r3-openai-chat-text/candidate.json": "a332b8a37eb63bded208c72004c91c014915b66e8fa6089c8cd7f984b8557935"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "481d182542cba4e4e4d3debdda6566329ad8607024d43b0ea25082f02a61e9c6",
+  "briefs": {
+    "rust-m5-chat-text-implementation-v1.1.md": "3b1cc1d8e00f0da37826e4e198265cad5d1de63ebc4075df76d313b0e403aa33",
+    "rust-m5-chat-text-tester-v1.1.md": "88eaf5db49253a5d9b019e5dd6cbc4c9810236e19fd94a69ffe7d6d57a41c934"
+  },
+  "changes": [
+    "rust/cli/src/agent/stateless.rs",
+    "rust/cli/src/lib.rs",
+    "rust/cli/src/openai_chat.rs",
+    "rust/cli/tests/fixtures/openai-chat/candidate.json",
+    "rust/cli/tests/fixtures/openai-chat/eof-contract.json",
+    "rust/cli/tests/openai_chat_text.rs",
+    "rust/cli/tests/test_openai_chat_product.py"
+  ],
+  "public_passed": 23,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    }
+  ],
+  "requirements": "CT01–CT05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:openai-chat#stream.eof",
+        "protocol:openai-chat#text.request",
+        "protocol:openai-chat#text.response"
+      ],
+      "id": "M5.03.r.openai-chat.text",
+      "protocol_id": "protocol:openai-chat"
+    },
+    "source_group": "/groups/67",
+    "cases": {
+      "SC01.EOF": {
+        "case_id": "SC01.EOF",
+        "path": "specs/evidence/rust-m0r3-openai-stream/eof-contract.json",
+        "pointer": "/case",
+        "sha256": "5192c4fd274195d5aa309692850129727e9f0521cd38ee4678e7f3071e8cc27e"
+      },
+      "TX01": {
+        "case_id": "TX01",
+        "path": "specs/evidence/rust-m0r3-openai-chat-text/candidate.json",
+        "pointer": "/case",
+        "sha256": "a332b8a37eb63bded208c72004c91c014915b66e8fa6089c8cd7f984b8557935"
+      }
+    },
+    "library_checks": [
+      "normal_eof_finishes_text_without_usage_or_sentinel",
+      "oversized_assembled_text_with_small_events_is_rejected_and_recovers",
+      "oversized_sse_event_with_delimiter_is_rejected_and_recovers",
+      "tx01_sse_matches_public_reference",
+      "oversized_sse_body_with_small_events_is_rejected_and_recovers",
+      "oversized_sse_line_without_lf_is_rejected_and_recovers",
+      "caller_headers_are_sent_and_redirect_does_not_forward_them"
+    ],
+    "focus_sha256": "5daf73334158726aa63396bb43a7ac690c55e72eb5099b7868987a6bcb65d80e",
+    "text": [
+      "Hello!",
+      "Hello world"
+    ],
+    "events": [
+      7,
+      7
+    ],
+    "tx01_usage": {
+      "inputTokens": 22,
+      "outputTokens": 2,
+      "nonCachedInputTokens": 22,
+      "cacheReadInputTokens": 0,
+      "reasoningTokens": 0,
+      "totalTokens": 24,
+      "providerMetadata": {
+        "openai": {
+          "prompt_tokens": 22,
+          "completion_tokens": 2,
+          "total_tokens": 24,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    "product": "POST /api/experimental/generate/text с явно настроенным @opencode/ai/providers/openai/chat, два самостоятельных ответа."
+  },
+  "limits": "Два текстовых примера исторического контракта, обычный EOF после stop без sentinel и с [DONE]. Не установлены остальные операции этого протокола, другие пакеты и поведение внешней сети. Старый M2 сохраняет собственную проверку [DONE].",
+  "review_triage": "Оба замечания P2 исправлены. Размеры SSE, всего тела и текста ограничены до накопления, доступ к тестовому драйверу разрешается относительно теста. Проверен приоритет явного ключа при конкурирующем Authorization. Повторное ревью CT04–05 завершено без замечаний."
+}
