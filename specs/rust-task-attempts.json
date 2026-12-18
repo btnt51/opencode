@@ -32009,7 +32009,56 @@
           "product_revision": "afa986dbaeeb48f29c18f7214692003b3818e0e6"
         }
       ]
+    },
+    "M5.03.r.mistral-chat.errors": {
+      "budget_id": "M5.03.r.mistral-chat.errors",
+      "aliases": [
+        "6-003.mistral-chat.errors"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.mistral-chat.errors не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.mistral-chat.errors не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T21:10:04.961431+00:00",
+          "scope": "Группа 50 Mistral Chat. Проверить ошибки, отмену и совместный результат пяти групп.",
+          "ended_at": "2026-12-18T21:22:11.532376+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.mistral-chat.errors/attempt-01.json",
+              "sha256": "7f389ada684bf452a5007633a86439d52fb402db6b16e37eec703ff74b2e46b6"
+            }
+          ],
+          "reason": "Все проверки и ревью прошли. При записи результата защита от повторного заголовка остановила обновление реестра до изменения статуса."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-18T21:22:11.855453+00:00",
+          "scope": "Уточнить заголовок приёмки, повторно сверить журналы той же сборки и записать результат.",
+          "ended_at": "2026-12-18T21:22:13.682527+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.mistral-chat.errors/attempt-02.json",
+              "sha256": "241594bf7645c726cab9803a0c07eb0b64836e92eec39361536d2342fc0d07f1"
+            }
+          ],
+          "outcome": "Все пять групп Mistral Chat подтверждены на d2f7d64dc0. Открытый поток прерван после первого события, HTTP 400 без автоматического повтора, явное восстановление успешно.",
+          "product_revision": "d2f7d64dc01ce8116e287ffd7ce416b496937d57"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T21:09:44.075435+00:00"
+  "updated_at": "2026-12-18T21:22:13.682527+00:00"
 }
