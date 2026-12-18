@@ -31197,7 +31197,70 @@
           "product_revision": "38d5fbc4cd0be667b8f1be20331cece39c4e0687"
         }
       ]
+    },
+    "M5.03.r.minimax-chat.tools": {
+      "budget_id": "M5.03.r.minimax-chat.tools",
+      "aliases": [
+        "6-003.minimax-chat.tools"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.minimax-chat.tools не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.minimax-chat.tools не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T15:54:59.755596+00:00",
+          "scope": "Группа 48 MiniMax Chat. Проверить поток вызовов и продолжение из фактической истории MiniMax M3.",
+          "ended_at": "2026-12-18T16:00:23.693633+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.minimax-chat.tools/attempt-01.json",
+              "sha256": "1206626aa403adeb88bcb04ae00ad9668c2c18589e6cd7476abb91fa07bdd9cf"
+            }
+          ],
+          "reason": "P2 MK03. Не проверено отсутствие нормализованного reasoningTokens у первого ответа."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T16:00:24.031038+00:00",
+          "scope": "Проверить отсутствие поля у обоих ответов, повторить затронутые проверки и ревью.",
+          "ended_at": "2026-12-18T16:02:19.501642+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.minimax-chat.tools/attempt-02.json",
+              "sha256": "409c8453588e90da98409bd374f2ef7487e81bbee01c05b47acadc605b95db5e"
+            }
+          ],
+          "reason": "Сборщик акта потребовал finish_reason у промежуточного фрагмента SSE без этого поля. Тесты кандидата успешны."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-18T16:02:47.988819+00:00",
+          "scope": "Проверить сборку акта на ca0b4792a0 с 15 и 13 промежуточными фрагментами без поля причины и ровно двумя терминальными значениями.",
+          "ended_at": "2026-12-18T16:02:50.285130+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.minimax-chat.tools/attempt-03.json",
+              "sha256": "38fa4ab6989413246b919b4b605319ffcc1a6f3f3638ff39906bdbf81949fe31"
+            }
+          ],
+          "outcome": "Две последовательные генерации M3 передают фактические ID и историю. Оба запроса совпали с записью целиком, текст рассуждения не удвоился.",
+          "product_revision": "ca0b4792a0a50fc75873e85e6aa13f0b67dff7e6"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T15:54:37.700813+00:00"
+  "updated_at": "2026-12-18T16:02:50.285130+00:00"
 }
