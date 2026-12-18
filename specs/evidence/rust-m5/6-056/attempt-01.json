@@ -1,0 +1,513 @@
+{
+  "story": "6-056",
+  "task": "M5.01.r04",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Сопоставить публичные ошибки неизвестной модели и провайдера с M0.32 и 2.3.2, проверить отсутствие побочных эффектов и исправить расхождения.",
+  "result": "На Linux ARM64 проверены все четыре операции M5.01. Точные ошибки прямых запросов и исполнения, отсутствие fallback, восстановление четырёх сессий без потери истории, контрольная генерация текста.",
+  "platform": "linux-arm64",
+  "product_revision": "c3db9aa04ed698fbede880382b2dfe425dac266e",
+  "product_branch": "epic-six",
+  "binary_sha256": "5580bd159431ebdd83bc715c93523e40198fbeb09a2de4453d7bb0a23a421c16",
+  "cli_tree": "f0c9297ff7ea061d4320995ceec1d04b8b76cf04",
+  "bridge_tree": "022c7bedf4ef3dc18cd32b9d61edd014eb16bb75",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "572ea569157e333e3918d54ca8536733bdb1a6b45fb8668863e72e63411ef449",
+      "clippy": "0d5ebd1b14dedd5b9ca8af7f48dadf0b552bbf03f2488fa51cdfce0d9cbcc8d3",
+      "build": "42206c853aa36b81a0f90a5e048d19b2dcb1a4dffb102e97b976208ce5bc21d6",
+      "cargo-tests": "ac89220d28bd87a88c0e72656b3c4d699819385ecfab7ed7e1bae583f19a8cf8"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "e38fb2b876aaaf7ea7f2418b7c599799182c94772f4f26ca8501554981fdf2da"
+  },
+  "public": [
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "55c3cdc256cc0e1d18b484422af6bca4bc93cc53b2151aee200a2efc8969c4d6"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "eb6892fe8bdbbf7526fbe99aa8891423d0e4515576a133b107b779ec9a707ee6"
+    },
+    {
+      "suite": "catalog",
+      "passed": [
+        "test_builtin_catalog_matches_complete_public_fixture",
+        "test_explicit_technical_model_without_provider_config",
+        "test_renamed_configured_provider_model_keeps_catalog_metadata"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3fff08d52d08a4d4dd6a2f766c21ed32358ed92e2ea8f14e57c7a87ce10568c0"
+    },
+    {
+      "suite": "config",
+      "passed": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "981aafdc24ecb927218775901a9ff823ee86153921b8a931941cb6e272dcc0bd"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b8ac66ebf8e44799f484d123fe2151fd3000ccab3c5c7e4b121948bbc67fb2b5"
+    },
+    {
+      "suite": "m2-events",
+      "passed": [
+        "test_sse_execution_history_and_echo_continuation",
+        "test_sse_disconnect_does_not_cancel_admitted_execution",
+        "test_close_with_open_nonreading_sse_stays_within_bound",
+        "test_signal_during_active_sse_cleans_up_promptly"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7faaa9339740eac7867f4b851fa5dd1da3a93a7b2f5992f6158d3d9b202990cd"
+    },
+    {
+      "suite": "token",
+      "passed": [
+        "test_oauth_credential_is_applied_only_to_matching_model_requests"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1cfc8c4aaf722771e4b4871223868dfb87704fb10863bf2947637be1b5f5c300"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "df593350ba56fa60725687f4bac988eeaf320ff1efd925af211c0f8c7092bac4"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2a442cbf04fb157b1d16d5d5924748da85559d7a05ea5f989f563891eb6c8747"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cded7e8b1ea1f18fe3d62df179f152ddfbd86d793e8ccfb04f01a19a6a37efe7"
+    },
+    {
+      "suite": "goal-instructions",
+      "passed": [
+        "test_goal_command_instructions_and_rpc",
+        "test_goal_compaction_and_queued_continuation",
+        "test_goal_pauses_after_three_nonprogress_rounds"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d44469f706aee956ec45f64d4039e65a621c485f80c18ddac9ac8d1c93e850a7"
+    },
+    {
+      "suite": "goal-blocked",
+      "passed": [
+        "test_goal_blocked_invalid_failure_and_sandbox_controls"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "48df4b82b74f038b2648ed92060601b16e5edf7c516e8fe8eb60b6f2d19305e8"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-056, две неизвестные пары, четыре сценария сессии, прямой GET и генерация текста, последующий успешный маршрут.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-056/reference.json.gz": "53a98cb19807474703a7d8235553741ecee367e4443045904ed68e7c86ded86e",
+      "specs/evidence/rust-m5/6-056/public.json": "a4073dbad023a5326614f22c867ddfbebaecf8cfd732e02773764deb4c8a47ee",
+      "specs/evidence/rust-m5/6-056/reference-scope.md": "7e5a92488db98beef2f147a4bc4b2711c44448ef6c243ac2a24bb61decfee197",
+      "specs/evidence/rust-m5/6-056/observe-unknown.py": "1ae04f6cac44cb799c4bfabf916f6cbef01a75378b5229fafb2eb72ffd9a7a11",
+      "specs/evidence/rust-m5/6-056/project.py": "60a10eb49e899f48b849da508261c1a774a2d44017653285ae8688cca6700b1d",
+      "specs/evidence/rust-m5/6-001/attempt-10.json": "102b49db8a57858b27f8c5a769402b179b6b1c662e2493b9303f095a9b740dd6",
+      "specs/evidence/rust-m5/6-024/attempt-03.json": "7f3bf923b36c00510a09ed3768a09ff250ad31c3a82426994c46390ddbd501f0",
+      "specs/evidence/rust-m5/6-043/attempt-04.json": "1f90ed2d1fc66ba0f4706b5f975daab1240edd869fa40f674a9a46bfa6c17045",
+      "specs/evidence/rust-m5/6-056/verification.md": "18caf37907518292a528b9e17fd592e4bac9f2bff3fd450014292c9c51f7780f"
+    },
+    "pinned_files": {
+      "packages/core/src/session/runner/model.ts": "d60af414540a66e52e0f918a2bed2809fe77d59f7b3b1b7ca7ae5afb48e790c8",
+      "packages/core/src/session/session.ts": "7cbf3f3f6b31aa0999843d353aaa67a9dfb9af56dd7cd6b0c4ce57a43d971b3f",
+      "packages/core/src/generate.ts": "b127da22897d1134bfffd5a450c055d17bdf94d6207512d8c8ff49fd8c975f61",
+      "packages/server/src/handlers/provider.ts": "df8356d9a1fe69e392a2a7f887fbc9c0e88b8adc53428d64528a6eb89c7f204d",
+      "packages/server/src/handlers/generate.ts": "ee0bdf6aea122b0518bc4ec8ec8b497dedcdab75e07892fbca2e1bb7342a6095",
+      "packages/server/src/handlers/session.ts": "325a94325a541c95166ee4ff35b127b05a7caa31af9010da0c26eca1536725c8",
+      "packages/protocol/src/groups/generate.ts": "dd540a8ce5310f3dc822b9be34bc9316876cf9e1b0dfa2afb5aa230f9b610880",
+      "packages/protocol/src/errors.ts": "31f1049504d6983e342c4260d3ab5c8b9f9dd5b1bb5b00e08ce62bb2feba19ad"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "cc937237dc3fbfaeeb21840e95dba9478286bda87f62d7a9998047d0feeb0b88"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "d055e4b91e25634ffec950aee3fdfd9730aa498019b5c05faecc81046f573b19",
+  "briefs": {
+    "rust-m5-unknown-implementation-v1.0.md": "d66571c5742ae7845cea5663b3f5c9994f711b2704b5aa4a43699515e76c9ca1",
+    "rust-m5-unknown-tester-v1.0.md": "3073398d3b9d29ce45c0fde9d7c1233185a8c3f002fc146094982c891c475bde"
+  },
+  "changes": [
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/agent/stateless.rs",
+    "rust/cli/src/model_selection.rs",
+    "rust/cli/src/serve.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_config.rs",
+    "rust/e2e/tests/model-unknown/test_model_unknown.py"
+  ],
+  "public_passed": 42,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/tests/model-catalog",
+      "git_object": "072bab167d25c98847af29d09add15e5e518aaea"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/provider-config",
+      "git_object": "9aef14acdb2db7d3dd7b604bc7a07a7f01d4d937"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/provider-token",
+      "git_object": "d3db761ea81690650b7b97170e3124c36e529a5f"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/e2e/test_m2b_http.py",
+      "git_object": "5883b260dec90cbea62fec2f322ffc150223a0a4"
+    }
+  ],
+  "requirements": "UM01–UM05",
+  "qualification": {
+    "direct_status": [
+      404,
+      200,
+      404,
+      404,
+      404,
+      404,
+      200
+    ],
+    "session_errors": [
+      {
+        "type": "provider.no-route",
+        "message": "Model unavailable: fixture-missing-provider/alias-a"
+      },
+      {
+        "type": "provider.no-route",
+        "message": "Model unavailable: fixture-missing-provider/alias-a"
+      },
+      {
+        "type": "provider.no-route",
+        "message": "Model unavailable: fixture-a/fixture-missing-model"
+      },
+      {
+        "type": "provider.no-route",
+        "message": "Model unavailable: fixture-a/fixture-missing-model"
+      }
+    ],
+    "session_recovery": 4,
+    "requests": [
+      {
+        "path": "/v1/chat/completions",
+        "model": "wire-a",
+        "stream": true,
+        "response": "RESULT_A_1",
+        "messages": [
+          {
+            "role": "user",
+            "content": "KNOWN_SELECTION"
+          }
+        ]
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "wire-a",
+        "stream": true,
+        "response": "RESULT_A_2",
+        "messages": [
+          {
+            "role": "user",
+            "content": "UNKNOWN_SELECTION"
+          },
+          {
+            "role": "user",
+            "content": "KNOWN_SELECTION"
+          }
+        ]
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "wire-a",
+        "stream": true,
+        "response": "RESULT_A_3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "FIRST_SELECTION"
+          }
+        ]
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "wire-a",
+        "stream": true,
+        "response": "RESULT_A_4",
+        "messages": [
+          {
+            "role": "user",
+            "content": "FIRST_SELECTION"
+          },
+          {
+            "role": "assistant",
+            "content": "RESULT_A_3"
+          },
+          {
+            "role": "user",
+            "content": "UNKNOWN_SELECTION"
+          },
+          {
+            "role": "user",
+            "content": "KNOWN_SELECTION"
+          }
+        ]
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "wire-a",
+        "stream": true,
+        "response": "RESULT_A_5",
+        "messages": [
+          {
+            "role": "user",
+            "content": "UNKNOWN_SELECTION"
+          },
+          {
+            "role": "user",
+            "content": "KNOWN_SELECTION"
+          }
+        ]
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "wire-a",
+        "stream": true,
+        "response": "RESULT_A_6",
+        "messages": [
+          {
+            "role": "user",
+            "content": "FIRST_SELECTION"
+          }
+        ]
+      },
+      {
+        "path": "/v1/chat/completions",
+        "model": "wire-a",
+        "stream": true,
+        "response": "RESULT_A_7",
+        "messages": [
+          {
+            "role": "user",
+            "content": "FIRST_SELECTION"
+          },
+          {
+            "role": "assistant",
+            "content": "RESULT_A_6"
+          },
+          {
+            "role": "user",
+            "content": "UNKNOWN_SELECTION"
+          },
+          {
+            "role": "user",
+            "content": "KNOWN_SELECTION"
+          }
+        ]
+      }
+    ],
+    "control_unchanged": true,
+    "additional_native_control": "Собственный дополнительный prompt и новый ответ при генерации текста без сессии."
+  },
+  "limits": "Базовая конфигурация из внешнего OPENCODE_CONFIG. Настроенные OpenAI-compatible локальные HTTP-приёмники, текст и два синтаксически корректных отсутствующих ref. Не установлено поведение других протоколов, произвольных вариантов, деактивированных или переименованных моделей, повреждённых запросов и прочих видов генерации.",
+  "candidate_m5_01": {
+    "binary_sha256": "5580bd159431ebdd83bc715c93523e40198fbeb09a2de4453d7bb0a23a421c16",
+    "product_revision": "c3db9aa04ed698fbede880382b2dfe425dac266e",
+    "platform": "linux-arm64",
+    "operations": [
+      {
+        "id": "M5.01.r01",
+        "suite": "config",
+        "passed": [
+          "test_bedrock_settings_and_reasoning_mappings",
+          "test_builtin_cohere_catalog_and_provider_override",
+          "test_builtin_cohere_provider_and_model_base_url_overrides",
+          "test_c08_alias_snapshot_with_c11_package_mapping",
+          "test_canonical_provider_alias_with_and_without_models",
+          "test_cohere_canonical_alias_preserves_source_model",
+          "test_model_header_and_body_overlay_precedence",
+          "test_package_normalization_and_legacy_settings_fields",
+          "test_priority_chain_and_public_overlay_results",
+          "test_provider_and_model_base_urls",
+          "test_provider_id_package_mapping_rules",
+          "test_sdk_package_names_for_ordinary_provider_ids",
+          "test_settings_filtering_for_provider_and_model",
+          "test_unknown_packages_and_openrouter_settings"
+        ]
+      },
+      {
+        "id": "M5.01.r02",
+        "suite": "catalog",
+        "passed": [
+          "test_builtin_catalog_matches_complete_public_fixture",
+          "test_explicit_technical_model_without_provider_config",
+          "test_renamed_configured_provider_model_keeps_catalog_metadata"
+        ]
+      },
+      {
+        "id": "M5.01.r03",
+        "suite": "selection",
+        "passed": [
+          "test_default_agent_explicit_and_switch",
+          "test_project_provider_override_cannot_send_key_to_decoy",
+          "test_provider_credentials_are_isolated"
+        ]
+      },
+      {
+        "id": "M5.01.r04",
+        "suite": "unknown",
+        "passed": [
+          "test_unknown_models_and_recovery"
+        ]
+      }
+    ]
+  },
+  "m4_agent": {
+    "disabled": {
+      "firstLifetime": {
+        "accepts": 0,
+        "requests": 0
+      },
+      "reopenLifetime": {
+        "accepts": 0,
+        "requests": 0
+      }
+    },
+    "evidence_sha256": "80116c8a5f8c93bee9f5111adec037abd125460306b9c9d732e81828a017bfb2",
+    "scope": "Самостоятельный Agent, configured, omitted и disabled. Прежняя проверка M4, перенос на другие режимы не заявлен."
+  },
+  "review_triage": "В 2.3.2 синтаксически корректный неизвестный выбор сохраняется. Исполнение завершается ошибкой до отправки провайдеру. В истории учтены предусмотренные записи выбора, запроса и отказа. Проверка различает прежний ответ ассистента и отсутствие нового. Независимое ревью CLEAR."
+}

@@ -1,0 +1,1245 @@
+{
+  "version": "2.3.2",
+  "config": {
+    "model": "fixture-a/alias-a",
+    "default_agent": "fixture-default",
+    "compaction": {
+      "auto": false
+    },
+    "agents": {
+      "title": {
+        "disabled": true
+      },
+      "fixture-default": {
+        "mode": "primary",
+        "system": "Return plain text.",
+        "steps": 4
+      },
+      "fixture-override": {
+        "mode": "primary",
+        "system": "Return plain text.",
+        "steps": 4,
+        "model": "fixture-b/alias-b"
+      }
+    },
+    "providers": {
+      "fixture-a": {
+        "package": "@opencode/ai/providers/openai-compatible",
+        "settings": {
+          "apiKey": "public",
+          "baseURL": "URL_A",
+          "transport": "http"
+        },
+        "models": {
+          "alias-a": {
+            "modelID": "wire-a",
+            "capabilities": {
+              "tools": false,
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "limit": {
+              "context": 65536,
+              "output": 256
+            }
+          }
+        }
+      },
+      "fixture-b": {
+        "package": "@opencode/ai/providers/openai-compatible",
+        "settings": {
+          "apiKey": "public",
+          "baseURL": "URL_B",
+          "transport": "http"
+        },
+        "models": {
+          "alias-b": {
+            "modelID": "wire-b",
+            "capabilities": {
+              "tools": false,
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "limit": {
+              "context": 65536,
+              "output": 256
+            }
+          }
+        }
+      }
+    }
+  },
+  "default": {
+    "id": "alias-a",
+    "modelID": "wire-a",
+    "providerID": "fixture-a",
+    "name": "alias-a",
+    "package": "@opencode/ai/providers/openai-compatible",
+    "settings": {
+      "apiKey": "public",
+      "baseURL": "URL_A"
+    },
+    "capabilities": {
+      "tools": false,
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "variants": [
+      {
+        "id": "low",
+        "settings": {
+          "reasoningEffort": "low"
+        }
+      },
+      {
+        "id": "medium",
+        "settings": {
+          "reasoningEffort": "medium"
+        }
+      },
+      {
+        "id": "high",
+        "settings": {
+          "reasoningEffort": "high"
+        }
+      }
+    ],
+    "time": {
+      "released": 0
+    },
+    "cost": [],
+    "status": "active",
+    "enabled": true,
+    "limit": {
+      "context": 65536,
+      "output": 256
+    }
+  },
+  "traffic": {
+    "a": {
+      "requests": 7,
+      "accepts": 7
+    },
+    "b": {
+      "requests": 0,
+      "accepts": 0
+    }
+  },
+  "direct": [
+    {
+      "method": "GET",
+      "input": null,
+      "status": 404,
+      "response": {
+        "_tag": "ProviderNotFoundError",
+        "providerID": "fixture-missing-provider",
+        "message": "Provider not found: fixture-missing-provider"
+      },
+      "path": "/api/provider/fixture-missing-provider"
+    },
+    {
+      "method": "GET",
+      "input": null,
+      "status": 200,
+      "response": {
+        "id": "fixture-a",
+        "name": "fixture-a",
+        "activation": "enabled",
+        "package": "@opencode/ai/providers/openai-compatible",
+        "settings": {
+          "transport": "http",
+          "apiKey": "public",
+          "baseURL": "URL_A"
+        }
+      },
+      "path": "/api/provider/fixture-a"
+    },
+    {
+      "method": "POST",
+      "input": {
+        "prompt": "UNKNOWN_SELECTION",
+        "model": {
+          "providerID": "fixture-missing-provider",
+          "id": "alias-a"
+        }
+      },
+      "status": 404,
+      "response": {
+        "_tag": "ModelNotFoundError",
+        "providerID": "fixture-missing-provider",
+        "modelID": "alias-a",
+        "message": "Model not found: fixture-missing-provider/alias-a"
+      },
+      "path": "/api/experimental/generate/text"
+    },
+    {
+      "method": "POST",
+      "input": {
+        "prompt": "UNKNOWN_SELECTION",
+        "model": {
+          "providerID": "fixture-a",
+          "id": "fixture-missing-model"
+        }
+      },
+      "status": 404,
+      "response": {
+        "_tag": "ModelNotFoundError",
+        "providerID": "fixture-a",
+        "modelID": "fixture-missing-model",
+        "message": "Model not found: fixture-a/fixture-missing-model"
+      },
+      "path": "/api/experimental/generate/text"
+    },
+    {
+      "method": "POST",
+      "input": {
+        "prompt": "UNKNOWN_SELECTION",
+        "model": {
+          "providerID": "fixture-missing-provider",
+          "id": "alias-a"
+        }
+      },
+      "status": 404,
+      "response": {
+        "_tag": "ModelNotFoundError",
+        "providerID": "fixture-missing-provider",
+        "modelID": "alias-a",
+        "message": "Model not found: fixture-missing-provider/alias-a"
+      },
+      "path": "/api/experimental/generate"
+    },
+    {
+      "method": "POST",
+      "input": {
+        "prompt": "UNKNOWN_SELECTION",
+        "model": {
+          "providerID": "fixture-a",
+          "id": "fixture-missing-model"
+        }
+      },
+      "status": 404,
+      "response": {
+        "_tag": "ModelNotFoundError",
+        "providerID": "fixture-a",
+        "modelID": "fixture-missing-model",
+        "message": "Model not found: fixture-a/fixture-missing-model"
+      },
+      "path": "/api/experimental/generate"
+    },
+    {
+      "method": "POST",
+      "input": {
+        "prompt": "KNOWN_SELECTION",
+        "model": {
+          "providerID": "fixture-a",
+          "id": "alias-a"
+        }
+      },
+      "status": 200,
+      "response": {
+        "text": "RESULT_A_1"
+      },
+      "path": "/api/experimental/generate/text"
+    }
+  ],
+  "cases": [
+    {
+      "name": "create-alias-a",
+      "model": {
+        "providerID": "fixture-missing-provider",
+        "id": "alias-a"
+      },
+      "mode": "create",
+      "status": 200,
+      "reset": [
+        204,
+        {}
+      ],
+      "selected": {
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "create-alias-a",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-missing-provider",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": []
+      },
+      "failure": {
+        "status": 200,
+        "text": "UNKNOWN_SELECTION",
+        "terminal": {
+          "type": "session.execution.failed",
+          "data": {
+            "sessionID": "SESSION_ID",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-missing-provider/alias-a"
+            }
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "create-alias-a",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-missing-provider",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "UNKNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "idle",
+            "outcome": "failed",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-missing-provider/alias-a"
+            }
+          }
+        ]
+      },
+      "recovered": {
+        "status": 200,
+        "text": "KNOWN_SELECTION",
+        "terminal": {
+          "type": "session.execution.succeeded",
+          "data": {
+            "sessionID": "SESSION_ID"
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "create-alias-a",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "UNKNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "idle",
+            "outcome": "failed",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-missing-provider/alias-a"
+            }
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a"
+            },
+            "previous": {
+              "id": "alias-a",
+              "providerID": "fixture-missing-provider",
+              "variant": "default"
+            }
+          },
+          {
+            "text": "KNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_2"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "name": "switch-alias-a",
+      "model": {
+        "providerID": "fixture-missing-provider",
+        "id": "alias-a"
+      },
+      "mode": "switch",
+      "status": 200,
+      "switch": [
+        204,
+        {}
+      ],
+      "reset": [
+        204,
+        {}
+      ],
+      "initial": {
+        "status": 200,
+        "text": "FIRST_SELECTION",
+        "terminal": {
+          "type": "session.execution.succeeded",
+          "data": {
+            "sessionID": "SESSION_ID"
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "switch-alias-a",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "FIRST_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_3"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          }
+        ]
+      },
+      "selected": {
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "switch-alias-a",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-missing-provider",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "FIRST_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_3"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-missing-provider"
+            },
+            "previous": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            }
+          }
+        ]
+      },
+      "failure": {
+        "status": 200,
+        "text": "UNKNOWN_SELECTION",
+        "terminal": {
+          "type": "session.execution.failed",
+          "data": {
+            "sessionID": "SESSION_ID",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-missing-provider/alias-a"
+            }
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "switch-alias-a",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-missing-provider",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "FIRST_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_3"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-missing-provider"
+            },
+            "previous": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            }
+          },
+          {
+            "text": "UNKNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "idle",
+            "outcome": "failed",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-missing-provider/alias-a"
+            }
+          }
+        ]
+      },
+      "recovered": {
+        "status": 200,
+        "text": "KNOWN_SELECTION",
+        "terminal": {
+          "type": "session.execution.succeeded",
+          "data": {
+            "sessionID": "SESSION_ID"
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "switch-alias-a",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "FIRST_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_3"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-missing-provider"
+            },
+            "previous": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            }
+          },
+          {
+            "text": "UNKNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "idle",
+            "outcome": "failed",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-missing-provider/alias-a"
+            }
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a"
+            },
+            "previous": {
+              "id": "alias-a",
+              "providerID": "fixture-missing-provider",
+              "variant": "default"
+            }
+          },
+          {
+            "text": "KNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_4"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "name": "create-fixture-missing-model",
+      "model": {
+        "providerID": "fixture-a",
+        "id": "fixture-missing-model"
+      },
+      "mode": "create",
+      "status": 200,
+      "reset": [
+        204,
+        {}
+      ],
+      "selected": {
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "create-fixture-missing-model",
+          "model": {
+            "id": "fixture-missing-model",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": []
+      },
+      "failure": {
+        "status": 200,
+        "text": "UNKNOWN_SELECTION",
+        "terminal": {
+          "type": "session.execution.failed",
+          "data": {
+            "sessionID": "SESSION_ID",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-a/fixture-missing-model"
+            }
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "create-fixture-missing-model",
+          "model": {
+            "id": "fixture-missing-model",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "UNKNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "idle",
+            "outcome": "failed",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-a/fixture-missing-model"
+            }
+          }
+        ]
+      },
+      "recovered": {
+        "status": 200,
+        "text": "KNOWN_SELECTION",
+        "terminal": {
+          "type": "session.execution.succeeded",
+          "data": {
+            "sessionID": "SESSION_ID"
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "create-fixture-missing-model",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "UNKNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "idle",
+            "outcome": "failed",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-a/fixture-missing-model"
+            }
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a"
+            },
+            "previous": {
+              "id": "fixture-missing-model",
+              "providerID": "fixture-a",
+              "variant": "default"
+            }
+          },
+          {
+            "text": "KNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_5"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "name": "switch-fixture-missing-model",
+      "model": {
+        "providerID": "fixture-a",
+        "id": "fixture-missing-model"
+      },
+      "mode": "switch",
+      "status": 200,
+      "switch": [
+        204,
+        {}
+      ],
+      "reset": [
+        204,
+        {}
+      ],
+      "initial": {
+        "status": 200,
+        "text": "FIRST_SELECTION",
+        "terminal": {
+          "type": "session.execution.succeeded",
+          "data": {
+            "sessionID": "SESSION_ID"
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "switch-fixture-missing-model",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "FIRST_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_6"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          }
+        ]
+      },
+      "selected": {
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "switch-fixture-missing-model",
+          "model": {
+            "id": "fixture-missing-model",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "FIRST_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_6"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "fixture-missing-model",
+              "providerID": "fixture-a"
+            },
+            "previous": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            }
+          }
+        ]
+      },
+      "failure": {
+        "status": 200,
+        "text": "UNKNOWN_SELECTION",
+        "terminal": {
+          "type": "session.execution.failed",
+          "data": {
+            "sessionID": "SESSION_ID",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-a/fixture-missing-model"
+            }
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "switch-fixture-missing-model",
+          "model": {
+            "id": "fixture-missing-model",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "FIRST_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_6"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "fixture-missing-model",
+              "providerID": "fixture-a"
+            },
+            "previous": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            }
+          },
+          {
+            "text": "UNKNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "idle",
+            "outcome": "failed",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-a/fixture-missing-model"
+            }
+          }
+        ]
+      },
+      "recovered": {
+        "status": 200,
+        "text": "KNOWN_SELECTION",
+        "terminal": {
+          "type": "session.execution.succeeded",
+          "data": {
+            "sessionID": "SESSION_ID"
+          }
+        },
+        "inbox": [],
+        "active": {},
+        "session": {
+          "title": "switch-fixture-missing-model",
+          "model": {
+            "id": "alias-a",
+            "providerID": "fixture-a",
+            "variant": "default"
+          },
+          "agent": "fixture-default"
+        },
+        "messages": [
+          {
+            "text": "FIRST_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_6"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "fixture-missing-model",
+              "providerID": "fixture-a"
+            },
+            "previous": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            }
+          },
+          {
+            "text": "UNKNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "idle",
+            "outcome": "failed",
+            "error": {
+              "type": "provider.no-route",
+              "message": "Model unavailable: fixture-a/fixture-missing-model"
+            }
+          },
+          {
+            "type": "model-switched",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a"
+            },
+            "previous": {
+              "id": "fixture-missing-model",
+              "providerID": "fixture-a",
+              "variant": "default"
+            }
+          },
+          {
+            "text": "KNOWN_SELECTION",
+            "type": "user"
+          },
+          {
+            "type": "assistant",
+            "agent": "fixture-default",
+            "model": {
+              "id": "alias-a",
+              "providerID": "fixture-a",
+              "variant": "default"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "RESULT_A_7"
+              }
+            ],
+            "finish": "stop"
+          },
+          {
+            "type": "idle",
+            "outcome": "succeeded"
+          }
+        ]
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/v1/chat/completions",
+      "model": "wire-a",
+      "stream": true,
+      "response": "RESULT_A_1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "KNOWN_SELECTION"
+        }
+      ]
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "wire-a",
+      "stream": true,
+      "response": "RESULT_A_2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "UNKNOWN_SELECTION"
+        },
+        {
+          "role": "user",
+          "content": "KNOWN_SELECTION"
+        }
+      ]
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "wire-a",
+      "stream": true,
+      "response": "RESULT_A_3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "FIRST_SELECTION"
+        }
+      ]
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "wire-a",
+      "stream": true,
+      "response": "RESULT_A_4",
+      "messages": [
+        {
+          "role": "user",
+          "content": "FIRST_SELECTION"
+        },
+        {
+          "role": "assistant",
+          "content": "RESULT_A_3"
+        },
+        {
+          "role": "user",
+          "content": "UNKNOWN_SELECTION"
+        },
+        {
+          "role": "user",
+          "content": "KNOWN_SELECTION"
+        }
+      ]
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "wire-a",
+      "stream": true,
+      "response": "RESULT_A_5",
+      "messages": [
+        {
+          "role": "user",
+          "content": "UNKNOWN_SELECTION"
+        },
+        {
+          "role": "user",
+          "content": "KNOWN_SELECTION"
+        }
+      ]
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "wire-a",
+      "stream": true,
+      "response": "RESULT_A_6",
+      "messages": [
+        {
+          "role": "user",
+          "content": "FIRST_SELECTION"
+        }
+      ]
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "wire-a",
+      "stream": true,
+      "response": "RESULT_A_7",
+      "messages": [
+        {
+          "role": "user",
+          "content": "FIRST_SELECTION"
+        },
+        {
+          "role": "assistant",
+          "content": "RESULT_A_6"
+        },
+        {
+          "role": "user",
+          "content": "UNKNOWN_SELECTION"
+        },
+        {
+          "role": "user",
+          "content": "KNOWN_SELECTION"
+        }
+      ]
+    }
+  ]
+}
