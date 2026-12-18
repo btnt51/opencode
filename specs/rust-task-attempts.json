@@ -31876,7 +31876,70 @@
           "product_revision": "340c8b7b4b6f2790a4e29bfed4a4aac124cf0340"
         }
       ]
+    },
+    "M5.03.r.mistral-chat.tools": {
+      "budget_id": "M5.03.r.mistral-chat.tools",
+      "aliases": [
+        "6-003.mistral-chat.tools"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.mistral-chat.tools не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.mistral-chat.tools не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T20:14:21.948810+00:00",
+          "scope": "Группа 53 Mistral Chat. Проверить потоковые вызовы и повтор результатов по закреплённому контракту.",
+          "ended_at": "2026-12-18T20:28:33.424514+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.mistral-chat.tools/attempt-01.json",
+              "sha256": "b7b826fb00b9eb905bb89d2bc4fd3ad5555fe7cb31ccaa17a7bbcf8aab55e7ef"
+            }
+          ],
+          "reason": "Сборка продукта успешна. cargo check теста выявил две пропущенные запятые и две несовместимые сигнатуры тестового приёмника."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T20:28:33.767851+00:00",
+          "scope": "Исправить сборку теста MK и проверить разделение system и messages при replay, строгий пустой content.",
+          "ended_at": "2026-12-18T20:32:57.267301+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.mistral-chat.tools/attempt-02.json",
+              "sha256": "266b56e73dda432a0cfcc0fc5fc3f663e9b1107fd36e1e1660f088a07a119dd0"
+            }
+          ],
+          "reason": "Тест ошибочно потребовал буквальный null как ID, а также получил null при проверке strict. Двухшаговая запись и reducer успешны."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-18T20:33:37.566002+00:00",
+          "scope": "Аналитик подтвердил два генерируемых ID, strict в объявлении и независимые данные для MI и MK. Исправить проверки и повторить приёмку.",
+          "ended_at": "2026-12-18T20:53:56.498636+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.mistral-chat.tools/attempt-03.json",
+              "sha256": "0e7c0656923b541d7ba18f47a46fca8d8b290cdfb562b0d0a8459b305c60acb8"
+            }
+          ],
+          "outcome": "Группа 53 принята. Два реальных запроса по записи Mistral, сохранение ID, независимые фрагменты и PDF в результате. 148 Rust и 34 публичных проверки.",
+          "product_revision": "acbe532d504377b29576040b96ec2a4b94e99d28"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T20:13:59.103539+00:00"
+  "updated_at": "2026-12-18T20:53:56.498636+00:00"
 }
