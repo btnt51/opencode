@@ -219,6 +219,25 @@ where
         }
         body["tools"] = tools.clone();
     }
+    if body["tools"]
+        .as_array()
+        .is_some_and(|tools| !tools.is_empty())
+    {
+        if let Some(choice) = caller.get("toolChoice") {
+            match choice["type"].as_str() {
+                Some("tool") => {
+                    let name = choice["name"]
+                        .as_str()
+                        .ok_or_else(|| error("INVALID_REQUEST", "Invalid tool choice"))?;
+                    body["tool_choice"] = json!({"type":"function","function":{"name":name}});
+                }
+                Some(kind @ ("auto" | "none" | "required")) => {
+                    body["tool_choice"] = json!(kind);
+                }
+                _ => {}
+            }
+        }
+    }
     if caller["model"]["compatibility"]["supportsUsageInStreaming"] == false {
         body.as_object_mut().unwrap().remove("stream_options");
     }
@@ -916,7 +935,7 @@ fn replay_message(message: &Value, metadata_key: &str, model: &Value) -> Result<
         .collect();
     let mut calls = Vec::new();
     for part in parts.iter().filter(|part| part["type"] == "tool-call") {
-        calls.push(json!({"id":part["id"],"type":"function","function":{"name":part["name"],"arguments":serde_json::to_string(&part["input"]).map_err(|_| error("INVALID_REQUEST", "Invalid tool input"))?}}));
+        calls.push(json!({"id":wire_tool_id(&part["id"], model),"type":"function","function":{"name":part["name"],"arguments":serde_json::to_string(&part["input"]).map_err(|_| error("INVALID_REQUEST", "Invalid tool input"))?}}));
     }
     let mut wire = json!({"role":"assistant","content":text});
     if !calls.is_empty() {
@@ -1531,7 +1550,12 @@ fn lower_messages(
                         .map(str::to_owned)
                         .unwrap_or_else(|| result["value"].to_string())
                 };
-                messages.push(json!({"role":"tool","tool_call_id":part["id"],"content":text}));
+                let content = if alibaba && part.get("cache").is_some() {
+                    json!([{"type":"text","text":text,"cache_control":{"type":"ephemeral"}}])
+                } else {
+                    json!(text)
+                };
+                messages.push(json!({"role":"tool","tool_call_id":wire_tool_id(&part["id"], model),"content":content}));
             }
             continue;
         }
@@ -1640,4 +1664,18 @@ fn context_overflow(message: &str) -> bool {
         regex::Regex::new(r"(?i)^(throttling error|service unavailable):|rate limit|too many requests|max[_ ]tokens must be less than|too many tokens(?: per day)?, please wait").unwrap()
     });
     !EXCLUDED.is_match(message) && OVERFLOW.is_match(message)
+}
+
+fn wire_tool_id(id: &Value, model: &Value) -> Value {
+    let Some(id) = id.as_str() else {
+        return id.clone();
+    };
+    if matches!(model["provider"].as_str(), Some("openai" | "azure"))
+        || model["id"]
+            .as_str()
+            .is_some_and(|id| id.starts_with("openai/"))
+    {
+        return json!(id.chars().take(40).collect::<String>());
+    }
+    json!(id)
 }
