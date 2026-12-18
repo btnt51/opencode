@@ -32282,7 +32282,56 @@
           "product_revision": "8eacf1fbae7c87814e226db203a8241c0f80e352"
         }
       ]
+    },
+    "M5.03.r.openrouter-chat.errors": {
+      "budget_id": "M5.03.r.openrouter-chat.errors",
+      "aliases": [
+        "6-003.openrouter-chat.errors"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.openrouter-chat.errors не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.openrouter-chat.errors не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T23:01:22.487591+00:00",
+          "scope": "Группа 75 OpenRouter Chat. Проверить ошибки, отмену и все пять групп на одном кандидате.",
+          "ended_at": "2026-12-18T23:11:45.874004+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openrouter-chat.errors/attempt-01.json",
+              "sha256": "4040c7ad137379cf0060fbeff3c29fccf199c7b30d99b0f472ec805000a38d4b"
+            }
+          ],
+          "reason": "Сверка OE05 выявила отсутствие code 502 в защитном SSE кадре, где должна меняться только строка message. После восстановления не проверялся stop."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-18T23:11:46.660015+00:00",
+          "scope": "Оставить код 502 неизменным при отражении ключа, добавить строгую проверку завершения восстановления.",
+          "ended_at": "2026-12-18T23:37:48.142757+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openrouter-chat.errors/attempt-02.json",
+              "sha256": "b1a0a94966c7f7d04f7773ca04fe0f925acbff40b97c2ead8519528149682636"
+            }
+          ],
+          "outcome": "Все пять групп OpenRouter Chat подтверждены на 75e9ab8e95. Ошибка 502 внутри HTTP 200 распознаётся, безопасный текст сохранён, отражённый ключ удалён. 167 Rust и 35 публичных проверок.",
+          "product_revision": "75e9ab8e95a50f7826afd7a8600bb3b4fe5d3b22"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T23:00:52.749463+00:00"
+  "updated_at": "2026-12-18T23:37:48.142757+00:00"
 }
