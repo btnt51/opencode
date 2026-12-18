@@ -129,6 +129,23 @@ fn media(source: &Value) -> Result<Value, Error> {
     };
     Ok(json!({"type":kind,kind:url}))
 }
+fn file_media(item: &Value) -> Result<Value, Error> {
+    let uri = item["uri"]
+        .as_str()
+        .ok_or_else(|| error("INVALID_REQUEST", "Invalid tool file URI"))?;
+    let inline = uri
+        .strip_prefix("data:")
+        .and_then(|value| value.split_once(','))
+        .filter(|(metadata, _)| metadata.ends_with(";base64"));
+    let source = if let Some((_, data)) = inline {
+        json!({"type":"base64","data":data,"mediaType":item["mime"]})
+    } else if uri.contains("://") || uri.starts_with("data:") {
+        json!({"type":"url","url":uri,"mediaType":item["mime"]})
+    } else {
+        json!({"type":"base64","data":uri,"mediaType":item["mime"]})
+    };
+    media(&source)
+}
 fn native_thinking(value: &Value) -> bool {
     value["type"] == "thinking"
         && value["thinking"].as_array().is_some_and(|units| {
@@ -271,12 +288,7 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
                         if item["type"] == "text" {
                             content.push(json!({"type":"text","text":item["text"]}));
                         } else if item["type"] == "file" {
-                            let uri = item["uri"].as_str().unwrap_or("");
-                            content.push(if item["mime"] == "application/pdf" {
-                                json!({"type":"document_url","document_url":uri})
-                            } else {
-                                json!({"type":"image_url","image_url":uri})
-                            });
+                            content.push(file_media(item)?);
                         }
                     }
                 } else {
@@ -661,7 +673,7 @@ impl Parser {
                     .map(str::trim)
                     .filter(|id| !id.is_empty() && *id != "null");
                 let key = if let Some(index) = delta["index"].as_u64() {
-                    format!("index:{index}")
+                    index.to_string()
                 } else if let Some(id) = source {
                     format!("id:{id}")
                 } else if deltas.len() > 1 {
@@ -672,6 +684,7 @@ impl Parser {
                         .unwrap_or_else(|| format!("missing:{}", self.generated))
                 };
                 if !self.tools.contains_key(&key) {
+                    let generated = source.is_none();
                     let source = source
                         .map(str::to_owned)
                         .unwrap_or_else(|| format!("generated:{key}"));
@@ -684,7 +697,7 @@ impl Parser {
                         },
                     );
                     self.order.push(key.clone());
-                    self.generated += 1;
+                    self.generated += u64::from(generated);
                 }
                 self.latest = Some(key.clone());
                 let tool = self.tools.get_mut(&key).unwrap();
@@ -756,11 +769,7 @@ impl Parser {
             };
             if !matches!(normalized, "length" | "content-filter") {
                 let mut keys = self.order.clone();
-                keys.sort_by_key(|key| {
-                    key.strip_prefix("index:")
-                        .and_then(|index| index.parse::<u64>().ok())
-                        .map_or((1, 0), |index| (0, index))
-                });
+                keys.sort_by_key(|key| key.parse::<u64>().ok().map_or((1, 0), |index| (0, index)));
                 for key in &keys {
                     let tool = &self.tools[key];
                     let name = tool.name.as_ref().ok_or_else(|| {

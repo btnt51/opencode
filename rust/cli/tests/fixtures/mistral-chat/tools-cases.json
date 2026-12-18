@@ -1,0 +1,493 @@
+{
+  "model": {
+    "id": "mistral-large-latest"
+  },
+  "prompt": "Hello",
+  "cases": [
+    {
+      "id": "null",
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": null,
+                    "function": {
+                      "name": "lookup",
+                      "arguments": {
+                        "city": "Paris"
+                      }
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "type": "tool-call",
+          "name": "lookup",
+          "input": {
+            "city": "Paris"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": null,
+                    "function": {
+                      "name": "first",
+                      "arguments": {}
+                    }
+                  },
+                  {
+                    "index": 1,
+                    "id": "null",
+                    "function": {
+                      "name": "second",
+                      "arguments": {}
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "type": "tool-call",
+          "name": "first",
+          "input": {}
+        },
+        {
+          "type": "tool-call",
+          "name": "second",
+          "input": {}
+        }
+      ]
+    },
+    {
+      "id": "indexed",
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "Ab12Cd34E",
+                    "function": {
+                      "name": "first",
+                      "arguments": "{\"n\":"
+                    }
+                  },
+                  {
+                    "index": 1,
+                    "id": "Fg56Hi78J",
+                    "function": {
+                      "name": "second",
+                      "arguments": "{\"n\":"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "function": {
+                      "arguments": "1}"
+                    }
+                  },
+                  {
+                    "index": 1,
+                    "function": {
+                      "arguments": "2}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "type": "tool-call",
+          "name": "first",
+          "input": {
+            "n": 1
+          },
+          "id": "Ab12Cd34E"
+        },
+        {
+          "type": "tool-call",
+          "name": "second",
+          "input": {
+            "n": 2
+          },
+          "id": "Fg56Hi78J"
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "function": {
+                      "name": "first",
+                      "arguments": "{\"n\":"
+                    }
+                  },
+                  {
+                    "function": {
+                      "name": "second",
+                      "arguments": "{\"n\":"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "1}"
+                    }
+                  },
+                  {
+                    "function": {
+                      "arguments": "2}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "type": "tool-call",
+          "name": "first",
+          "input": {
+            "n": 1
+          }
+        },
+        {
+          "type": "tool-call",
+          "name": "second",
+          "input": {
+            "n": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "frames": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "Ab12Cd34E",
+                    "function": {
+                      "name": "lookup",
+                      "arguments": "{\"query\""
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "id": "",
+                    "function": {
+                      "name": "",
+                      "arguments": ":\"weather\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "type": "tool-call",
+          "name": "lookup",
+          "input": {
+            "query": "weather"
+          },
+          "id": "Ab12Cd34E"
+        }
+      ]
+    }
+  ],
+  "reducer": {
+    "pending": [
+      {
+        "type": "tool-input-start",
+        "id": "call_1",
+        "name": "lookup"
+      },
+      {
+        "type": "tool-input-delta",
+        "id": "call_1",
+        "name": "lookup",
+        "text": "{\"query\""
+      }
+    ],
+    "append": [
+      {
+        "type": "tool-input-delta",
+        "id": "call_1",
+        "name": "lookup",
+        "text": ":\"weather\"}"
+      },
+      {
+        "type": "tool-input-end",
+        "id": "call_1",
+        "name": "lookup"
+      },
+      {
+        "type": "tool-call",
+        "name": "lookup",
+        "input": {
+          "query": "weather"
+        },
+        "id": "call_1"
+      }
+    ],
+    "finish": {
+      "type": "finish",
+      "reason": {
+        "normalized": "tool-calls"
+      }
+    }
+  },
+  "requests": [
+    {
+      "id": "valid",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool-call",
+              "name": "lookup",
+              "input": {},
+              "id": "Ab12Cd34E"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": [
+            {
+              "type": "tool-result",
+              "id": "Ab12Cd34E",
+              "name": "lookup",
+              "result": {
+                "type": "text",
+                "value": "ok"
+              }
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "Ab12Cd34E",
+              "type": "function",
+              "function": {
+                "name": "lookup",
+                "arguments": "{}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "Ab12Cd34E",
+          "name": "lookup",
+          "content": "ok"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "media",
+              "media": {
+                "source": {
+                  "type": "url",
+                  "mediaType": "image/png",
+                  "url": "https://assets.example.test/input.png"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": [
+            {
+              "type": "tool-result",
+              "id": "Ab12Cd34E",
+              "name": "inspect",
+              "result": {
+                "type": "content",
+                "value": [
+                  {
+                    "type": "text",
+                    "text": "Result"
+                  },
+                  {
+                    "type": "file",
+                    "mime": "image/jpeg",
+                    "uri": "https://assets.example.test/output.jpg"
+                  },
+                  {
+                    "type": "file",
+                    "mime": "application/pdf",
+                    "uri": "cGRm"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image_url",
+              "image_url": "https://assets.example.test/input.png"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "Ab12Cd34E",
+          "name": "inspect",
+          "content": [
+            {
+              "type": "text",
+              "text": "Result"
+            },
+            {
+              "type": "image_url",
+              "image_url": "https://assets.example.test/output.jpg"
+            },
+            {
+              "type": "document_url",
+              "document_url": "data:application/pdf;base64,cGRm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
