@@ -355,6 +355,17 @@ async function dispatch(request: Envelope, job: Job) {
         throw error
       }
     }
+    if (request.op === "application.call") {
+      if (!request.input || typeof request.input !== "object" || Array.isArray(request.input)) throw new BridgeError("INVALID_REQUEST")
+      const input = request.input as Record<string, unknown>
+      if (input.operation === "commands") {
+        await reply(selected.commands ? await selected.commands() : [])
+        return
+      }
+      if (input.operation !== "rpc" || typeof input.rpcID !== "string" || typeof input.method !== "string") throw new BridgeError("INVALID_REQUEST")
+      await reply(selected.publicCall ? await invoke(selected.publicCall(input.rpcID, input.method, input.input, job.abort.signal)) : { ok: false, type: "rpc.unavailable", message: `RPC is unavailable: ${input.rpcID}` })
+      return
+    }
     if (request.op === "plugins.list") {
       await reply(selected.pluginList ? await selected.pluginList() : [])
       return
@@ -461,7 +472,7 @@ async function control(request: Envelope, eof = false) {
   }
   const cancelled =
     ordinary &&
-    ["vcs.call", "plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) &&
+    ["vcs.call", "application.call", "plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) &&
     (typeof ordinary.request.instance === "string" || ordinary.request.op === "session.retry") &&
     (request.op === "close" || ordinary.request.instance === request.instance)
       ? ordinary
@@ -541,7 +552,7 @@ async function drain() {
   try {
     while (queue.length) {
       const entry = queue[0]
-      if (!entry.barrier || !ordinary || !["vcs.call", "plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) ||
+      if (!entry.barrier || !ordinary || !["vcs.call", "application.call", "plugins.list", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(ordinary.request.op) ||
         (ordinary.request.instance === undefined && ordinary.request.op !== "session.retry"))
         await ordinary?.done
       if (!entry.barrier) await Promise.all([...modelJobs.values()].map((job) => job.done))
@@ -556,7 +567,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
+    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "application.call", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
       request.op,
     ) &&
     !model
@@ -626,7 +637,7 @@ async function execute(request: Envelope, explicit: boolean) {
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }
-  if ((["plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
+  if ((["application.call", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
     await failure(request.id, "INVALID_STATE", "SDK is not open")
     return
   }
@@ -732,7 +743,7 @@ async function receive(line: string) {
   const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
   const explicit =
     request.op === "instance.open" || request.op === "session.retry" || request.op === "model.request" || request.op === "model.execute" || request.op === "model.prepare" || request.op === "model.http" ||
-    (["rpc.call", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call"].includes(request.op) && Object.hasOwn(request, "instance"))
+    (["rpc.call", "application.call", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call"].includes(request.op) && Object.hasOwn(request, "instance"))
   if (controlOp) {
     const work = execute(request, false)
     controls.add(work)

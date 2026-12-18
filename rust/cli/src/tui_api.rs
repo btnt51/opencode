@@ -1422,6 +1422,26 @@ async fn route_api(
             };
         }
     }
+    if method == "POST" {
+        if let Some((id, method)) = path
+            .strip_prefix("/api/rpc/")
+            .and_then(|path| path.split_once('/'))
+            .filter(|(id, method)| !id.is_empty() && !method.is_empty() && !method.contains('/'))
+        {
+            let value = match rpc(state, json!({"op":"application.call","input":{"operation":"rpc","rpcID":id,"method":method,"input":body["input"]}})).await {
+                Ok(value) => value,
+                Err(status) => return failure(status, "RPC unavailable"),
+            };
+            return if value["ok"] == true {
+                reply(200, json!({"output":value["output"]}))
+            } else {
+                reply(
+                    400,
+                    json!({"_tag":"RpcError","type":value["type"],"message":value["message"]}),
+                )
+            };
+        }
+    }
     let location = if matches!(path, "/api/provider" | "/api/model") {
         json!({"directory":api.directory})
     } else {
@@ -1456,9 +1476,23 @@ async fn route_api(
                 let data = if path == "/api/skill" {
                     api.discovery.skills.lock().unwrap().clone()
                 } else {
-                    api.discovery.commands.clone()
+                    let mut commands = api.discovery.commands.clone();
+                    let registered = match rpc(
+                        state,
+                        json!({"op":"application.call","input":{"operation":"commands"}}),
+                    )
+                    .await
+                    {
+                        Ok(value) => value,
+                        Err(status) => return failure(status, "Command registry unavailable"),
+                    };
+                    for command in registered.as_array().into_iter().flatten() {
+                        commands.retain(|entry| entry["name"] != command["name"]);
+                        commands.push(command.clone());
+                    }
+                    commands
                 };
-                Some(json!({"location":location,"data":data}))
+                Some(json!({"location":{"directory":api.directory},"data":data}))
             }
             "/api/model" => {
                 let requested = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();

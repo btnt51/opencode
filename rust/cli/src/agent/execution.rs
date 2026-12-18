@@ -1238,6 +1238,44 @@ impl Engine {
         } else {
             c
         };
+        if op == "application.call" {
+            if !adapter || !c.tui_compat || !r["input"].is_object() {
+                return Err("INVALID_REQUEST");
+            }
+            let commands = r["input"]["operation"] == "commands";
+            if !commands
+                && (r["input"]["operation"] != "rpc"
+                    || !r["input"]["rpcID"].is_string()
+                    || !r["input"]["method"].is_string())
+            {
+                return Err("INVALID_REQUEST");
+            }
+            let absent = || {
+                if commands {
+                    json!([])
+                } else {
+                    json!({"ok":false,"type":"rpc.unavailable","message":format!("RPC is unavailable: {}", r["input"]["rpcID"].as_str().unwrap_or(""))})
+                }
+            };
+            if c.plugins.is_null() || self.adapter.integration_state.load(Ordering::SeqCst) != 1 {
+                return Ok(Some(absent()));
+            }
+            let Ok(mut bridge) = self.adapter.bridge.try_lock() else {
+                return Ok(Some(absent()));
+            };
+            let instance = bridge
+                .instances
+                .iter()
+                .find(|(saved, _)| *saved == json!({"directory":c.directory,"plugins":c.plugins}))
+                .map(|(_, handle)| handle.clone());
+            let Some(instance) = instance else {
+                return Ok(Some(absent()));
+            };
+            return bridge
+                .call(json!({"op":"application.call","instance":instance,"input":r["input"]}))
+                .await
+                .map(Some);
+        }
         if op == "plugin.list" {
             if !adapter || !c.tui_compat {
                 return Err("INVALID_REQUEST");

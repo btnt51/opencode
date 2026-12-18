@@ -31,6 +31,8 @@ export type IntegrationInput =
 
 export type Active = {
   vcs?: (operation: "info" | "diff", input: VcsInput, signal: AbortSignal) => Promise<unknown>
+  commands?: () => Promise<unknown>
+  publicCall?: (rpcID: string, method: string, input: unknown, signal: AbortSignal) => Promise<unknown>
   pluginList?: () => Promise<unknown>
   integration?: (input: IntegrationInput, signal: AbortSignal) => Promise<unknown>
   close: () => Promise<void>
@@ -83,12 +85,13 @@ async function ready(
   list: () => Promise<{ data: readonly { id?: string; state: { status: string; error?: string } }[] }>,
   ids: string[],
   signal: AbortSignal,
+  partial = false,
 ) {
   while (true) {
     signal.throwIfAborted()
     const state = await list()
-    if (state.data.some((plugin) => plugin.state.status === "failed")) throw new Error("Plugin activation failed")
-    if (ids.every((id) => state.data.some((plugin) => plugin.id === id && plugin.state.status === "active"))) return
+    if (!partial && state.data.some((plugin) => plugin.state.status === "failed")) throw new Error("Plugin activation failed")
+    if (ids.every((id) => state.data.some((plugin) => plugin.id === id && (plugin.state.status === "active" || (partial && plugin.state.status === "failed"))))) return
     await Bun.sleep(10)
   }
 }
@@ -355,6 +358,8 @@ export async function createSDK(
   const { OpenCode } = await import("@opencode/sdk/effect")
   const scope = await Effect.runPromise(Scope.make())
   const pluginScopes: Scope.Closeable[] = []
+  const commandNames = new Set<Set<string>>()
+  const publicRpcs = new Set<{ id: string; call: (method: string, input: unknown) => Effect.Effect<unknown, unknown> }>()
   let closing: Promise<void> | undefined
   const close = () =>
     (closing ??= (async () => {
@@ -438,7 +443,8 @@ export async function createSDK(
                 effect: (ctx) =>
                   Effect.gen(function* () {
                     if (signal.aborted) return yield* Effect.die(signal.reason)
-                    const pluginScope = yield* Scope.make()
+                    const parent = yield* Scope.Scope
+                    const pluginScope = yield* Scope.fork(parent)
                     pluginScopes.push(pluginScope)
                     const rpc: typeof ctx.rpc = Object.assign(
                       (...args: Parameters<typeof ctx.rpc>) => ctx.rpc(...args),
@@ -446,10 +452,38 @@ export async function createSDK(
                       {
                         register: ((definition, handlers) => {
                           if (definition.id === reserved) return Effect.die(new Error("Reserved RPC"))
-                          return ctx.rpc.register(definition, handlers)
+                          return ctx.rpc.register(definition, handlers).pipe(Effect.tap(() => {
+                            if (!nativeStorage || !sources.has(plugin.id) || definition.id.startsWith("opencode.bridge.")) return Effect.void
+                            const entry = {
+                              id: definition.id,
+                              call: (method: string, input: unknown) => Object.hasOwn(definition.methods, method)
+                                ? ctx.rpc({ id: definition.id, methods: { [method]: { input: Schema.Unknown, output: Schema.Unknown } }, events: {} })[method](input)
+                                : Effect.fail({ type: "rpc.method_not_found" }),
+                            }
+                            return Effect.acquireRelease(Effect.sync(() => { publicRpcs.add(entry) }), () => Effect.sync(() => { publicRpcs.delete(entry) }))
+                          }))
                         }) as typeof ctx.rpc.register,
                       },
                     )
+                    const command: typeof ctx.command = !nativeStorage || !sources.has(plugin.id) ? ctx.command : {
+                      ...ctx.command,
+                      transform: (change) => Effect.gen(function* () {
+                        const names = yield* Effect.acquireRelease(
+                          Effect.sync(() => { const names = new Set<string>(); commandNames.add(names); return names }),
+                          (names) => Effect.sync(() => { commandNames.delete(names) }),
+                        )
+                        const registration = yield* ctx.command.transform((editor) => {
+                          names.clear()
+                          try {
+                            change({ add: (definition) => { editor.add(definition); names.add(definition.name) } })
+                          } catch (error) {
+                            names.clear()
+                            throw error
+                          }
+                        })
+                        return { ...registration, dispose: registration.dispose.pipe(Effect.ensuring(Effect.sync(() => { commandNames.delete(names) }))) }
+                      }),
+                    }
                     const remote = nativeStorage ? storageCalls(plugin.id, instance, reverse) : undefined
                     const storage: typeof ctx.storage = remote
                       ? {
@@ -461,7 +495,7 @@ export async function createSDK(
                         }
                       : ctx.storage
                     return yield* plugin
-                      .effect({ ...ctx, rpc, storage, options: configured.get(plugin.id) ?? ctx.options })
+                      .effect({ ...ctx, rpc, command, storage, options: configured.get(plugin.id) ?? ctx.options })
                       .pipe(Scope.provide(pluginScope))
                   }),
               },
@@ -472,11 +506,30 @@ export async function createSDK(
       () => Effect.runPromise(sdk.plugin.list({ location })),
       [...(instance ? [reserved] : []), ...plugins.map((plugin) => (plugin as EffectPlugin).id)],
       signal,
+      !!instance && nativeStorage,
     )
     return {
       close,
       list: () => Effect.runPromise(sdk.agent.list({ location })),
       pluginList: async () => inventory((await Effect.runPromise(sdk.plugin.list({ location }))).data),
+      commands: async () => {
+        const commands = (await Effect.runPromise(sdk.command.list({ location }))).data
+        const names = new Set([...commandNames].flatMap((names) => [...names]))
+        return commands.filter((command) => names.has(command.name))
+      },
+      publicCall: async (rpcID, method, input, signal) => {
+        const entry = [...publicRpcs].findLast((entry) => entry.id === rpcID)
+        const unavailable = { ok: false, type: "rpc.unavailable", message: `RPC is unavailable: ${rpcID}` }
+        if (!entry || rpcID.startsWith("opencode.bridge.")) return unavailable
+        return Effect.runPromise(entry.call(method, input).pipe(Effect.match({
+          onSuccess: (output) => ({ ok: true, output }),
+          onFailure: (error: unknown) => {
+            const type = object(error) && typeof error.type === "string" ? error.type : "rpc.internal"
+            if (type === "rpc.unavailable") return unavailable
+            return { ok: false, type: type === "rpc.method_not_found" ? type : "rpc.internal", message: type === "rpc.method_not_found" ? `Unknown RPC method: ${rpcID}.${method}` : "RPC call failed" }
+          },
+        })), { signal })
+      },
       integration: (input, signal) =>
         track(
           (async () => {
