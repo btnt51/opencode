@@ -1,0 +1,494 @@
+{
+  "story": "6-003.groq-chat.errors",
+  "task": "M5.03.r.groq-chat.errors",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "После независимой сверки аналитиком проверять общие назначения только у provider.error. Для отмены использовать собственный транспортный сценарий группы 30.",
+  "result": "Все пять групп Groq Chat подтверждены на 1d168455f5. HTTP400 не вызвал повтор. При прерывании после step-start приёмник наблюдал закрытие TCP до следующего успешного запроса того же процесса.",
+  "platform": "linux-arm64",
+  "product_revision": "1d168455f50f3595fcfab175b2e69acbc803bb20",
+  "product_branch": "epic-six",
+  "binary_sha256": "2cabfc8d51a71d844c1aa2a21821793f116775c2a18fbbe2b54326569b4f12e7",
+  "cli_tree": "146c12f586b4923529b100f9b8dbe9b6d2f1729b",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 121,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "bc486048350620b2fcb221613c41b52eef83feddccbdd295ecb19b865e3c0c69",
+      "clippy": "401610a76211ffae76ac0241688aa657aa05aa310657f57e12cdba64841dca8a",
+      "build": "8a816c956856af392dd5e6771f1fce2ccdfc04f2719a843fa82511eef2d20ec6",
+      "cargo-tests": "d0e0b5b970e93e535c1da7187c521fc38e1775fabdeed723cc6b91f17fe1ce2e"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "de60123b6a86fd573f0eab7e59f29c60d3394850061f0a12d89ada887e011ab5"
+  },
+  "public": [
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d46325d4568821e9891f3c6bed53074ee34a2df668e6ee8a910dd11446f7855b"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "17749b8e1e70b0b1670d61cea2602fc54f52c74b6678b905da6c9c2833237a74"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "422058eb78cf878fa10d582452e45c7580d2f287d427392b3abda16f767dcbd1"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "010fa53368b1d978e059016b68cf3bd73fdd82d414c73905d319fa6cfde12bfa"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3ae312ad9f8aaf0547a41be1c04dcecf6ee25a5e2c0a670f45e9d28a0acc7aca"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "716635a4fae807c08a79de6ed20a0224169120eeaaff6ee3a1449a4e2a01118b"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e553823cf0abe4a85920648e603b316981dbb9f347f8a8a7ce8b9cede0ae59d0"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "31261506f741ef060a459177c362dbe185327c66ea65d8a46525847d1dfb3194"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d9189ad7977141737a06aad3ff235c9f3f7c7417f8f2e4a848ffdb579abcc41f"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8438b91dfe941bbb32bc28ede45189963f51aa13732d3919af4570c46041fb69"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b42d0ffb1f113b9ac1cbfd43f64a902e041bdebc6b59c5c365611433bc6145eb"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "dd00019fa0be068892e5a9982d97b7566a298e96711fe942d51f6fa01e06caa5"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Пять назначенных сценариев и два общих. Исходники и тесты проверены на обеих текущих ревизиях. Ранний исторический перечень не имеет выбранных примеров этих ячеек.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.openai-chat.errors/attempt-04.json": "f8620db8dfcea058edac693e1129af5423d3be8acb5a664dbc900ad3e289d9e7",
+      "specs/evidence/rust-m5/6-003.groq-chat.text/attempt-01.json": "1f8b3e29e53b51991a4ab1c6e1b7cc229ef46c94baef8967750883fb9c7540af",
+      "specs/evidence/rust-m5/6-003.groq-chat.tools/attempt-01.json": "5c5066a5af6257b709ef761eb9300823474737f094a2cc189b412ce252da218d",
+      "specs/evidence/rust-m5/6-003.groq-chat.errors/verification.md": "99672c4d1d8e68bba05984ea2e9cde89d6326867bd12ac84752981c34e0df86d"
+    },
+    "pinned_files": {
+      "packages/ai/test/provider/openai-chat.test.ts": "7b8a2fd59e3341ce84e1149b0d9bd21fc3c344b8f3f296e65eb1ad8a9a5c8265",
+      "packages/ai/test/provider-error.test.ts": "6d765bcd89f91c082719f1672e334c005c6bf141290880f30d2cdd97d98e6ba2",
+      "packages/ai/src/protocols/openai-chat.ts": "7844a969c3ccb9bf2542333c4ae463711ca2f6beeca2267271225f3ec633ce7b",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/test/provider/groq.test.ts": "c30d4c23f4dbb4b106a7db817a0b1169cadbb2251d8538188dacc9c6caedc7cb",
+      "packages/ai/src/providers/groq.ts": "4aebf56c2806467ac43de3886ebd0a6acdd0e394ebbbca081d66e2791b33cd8d"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "3a35e25857855f695986477adc5c5df75419170d967799af20514c45d1b3f9c6",
+  "briefs": {
+    "rust-m5-groq-errors-tester-v1.0.md": "17dbbc7b7d7d7dfaa9d1fa07e034703c341df1ff7441e49869c1de9761bb2914",
+    "rust-m5-groq-errors-implementation-v1.0.md": "6b9c37ef61c09b27b85d47b2096091826ac0c19ff50ec28314663c803126f4a3"
+  },
+  "changes": [
+    "rust/cli/tests/groq_chat_errors.rs"
+  ],
+  "public_passed": 30,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    },
+    {
+      "path": "rust/cli/tests/groq_chat_text.rs",
+      "git_object": "6153bc114700801e028e71d68441e1f61a8093b9"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/groq_chat_tools.rs",
+      "git_object": "c9d8997f19304f03021d30dbc884fca27047530b"
+    },
+    {
+      "path": "rust/cli/tests/test_groq_chat_product.py",
+      "git_object": "e73e24ec3c0dcd1fc5a2d412325f8bd11002a350"
+    },
+    {
+      "path": "rust/cli/tests/fixtures/groq-chat",
+      "git_object": "de9e01071373e292f5943e76395d1b58423a8865"
+    }
+  ],
+  "requirements": "GE01–GE04",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:groq-chat#provider.error",
+        "protocol:groq-chat#stream.cancel"
+      ],
+      "id": "M5.03.r.groq-chat.errors",
+      "protocol_id": "protocol:groq-chat"
+    },
+    "source_group": "/groups/30",
+    "shared_error_subset": "/groups/65",
+    "cases": {
+      "packages/ai/test/provider/groq.test.ts#Groq validates option types": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/729",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > fails HTTP provider errors before stream parsing": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1042",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > fails on malformed stream events": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1039",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > fails when a buffered tool call never receives a function name": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1037",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": false
+      },
+      "packages/ai/test/provider-error.test.ts#AIError getters > code": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1642",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": true
+      },
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies 429 throttles as retryable rate limits, not context overflow": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1625",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "provider.error",
+        "shared": true
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > short-circuits the upstream stream when the consumer takes a prefix": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1043",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "stream.cancel",
+        "shared": false
+      }
+    },
+    "library_checks": {
+      "groq_chat_errors": [
+        "groq_stream_cancel_closes_socket_then_same_process_recovers",
+        "groq_http_400_does_not_retry_and_explicit_call_recovers"
+      ],
+      "openai_chat_errors": [
+        "classify_failure_preserves_public_provider_and_transport_codes",
+        "echoed_api_key_is_removed_from_http_error",
+        "http_400_maps_to_provider_error",
+        "cancellation_child_is_reaped_and_owned_root_is_removed",
+        "incomplete_tool_delta_returns_safe_protocol_error",
+        "invalid_sse_event_maps_to_protocol_error",
+        "provider_error_redacts_bearer_and_oauth_fields",
+        "stream_continues_through_terminal_events",
+        "unsupported_media_is_rejected_without_connecting",
+        "rate_limit_bodies_are_classified_without_retry_and_recover"
+      ],
+      "groq_chat_text": [
+        "groq_gpt_oss_history_uses_reasoning_without_reasoning_content",
+        "groq_options_use_route_wrapper_and_caller_precedence",
+        "groq_recorded_stream_replays_with_sentinel_and_eof",
+        "groq_tool_choice_and_absent_tools_control_parallel_calls",
+        "groq_gpt_oss_models_do_not_synthesize_reasoning_defaults",
+        "invalid_groq_options_fail_before_network"
+      ],
+      "groq_chat_tools": [
+        "llama_defaults_to_parsed_reasoning_and_omits_unspecified_fields",
+        "qwen_tool_choice_replays_two_parallel_calls_with_actual_results",
+        "gpt_oss_reasoning_and_tool_loop_uses_actual_assistant_message"
+      ],
+      "alibaba_chat_errors": [
+        "alibaba_stream_cancel_is_observed_by_parent_before_child_exit",
+        "alibaba_http_error_does_not_retry_and_next_call_recovers"
+      ]
+    },
+    "focus_sha256": "6a125fcba5c3f8b4f1a02717d1a317ae9d09a5e96d19b04983b4b23a1ee799c4",
+    "new_public": [
+      "groq-text",
+      "provider-cancel"
+    ],
+    "unchanged_public_reused": [
+      "ali-text",
+      "chat-text",
+      "m2-tools",
+      "m2-chat",
+      "provider-policy",
+      "client",
+      "plugin",
+      "tui",
+      "selection",
+      "unknown"
+    ]
+  },
+  "candidate_groq_chat": {
+    "candidate": "1d168455f50f3595fcfab175b2e69acbc803bb20",
+    "binary_sha256": "2cabfc8d51a71d844c1aa2a21821793f116775c2a18fbbe2b54326569b4f12e7",
+    "checks": {
+      "M5.03.r.groq-chat.errors": {
+        "target": "groq_chat_errors",
+        "passed": [
+          "groq_stream_cancel_closes_socket_then_same_process_recovers",
+          "groq_http_400_does_not_retry_and_explicit_call_recovers"
+        ]
+      },
+      "M5.03.r.groq-chat.text": {
+        "target": "groq_chat_text",
+        "passed": [
+          "groq_options_use_route_wrapper_and_caller_precedence",
+          "groq_gpt_oss_history_uses_reasoning_without_reasoning_content",
+          "groq_recorded_stream_replays_with_sentinel_and_eof",
+          "groq_tool_choice_and_absent_tools_control_parallel_calls",
+          "groq_gpt_oss_models_do_not_synthesize_reasoning_defaults",
+          "invalid_groq_options_fail_before_network"
+        ]
+      },
+      "M5.03.r.groq-chat.tools": {
+        "target": "groq_chat_tools",
+        "passed": [
+          "llama_defaults_to_parsed_reasoning_and_omits_unspecified_fields",
+          "qwen_tool_choice_replays_two_parallel_calls_with_actual_results",
+          "gpt_oss_reasoning_and_tool_loop_uses_actual_assistant_message"
+        ]
+      },
+      "M5.03.r.groq-chat.reasoning-continuation": {
+        "target": "groq_chat_reasoning_continuation",
+        "passed": [
+          "qwen_reasoning_matches_recorded_stream_and_usage"
+        ]
+      },
+      "M5.03.r.groq-chat.usage-cache": {
+        "target": "openai_chat_usage_cache",
+        "passed": [
+          "from_events_preserves_reasoning_order_and_finish_usage_precedence",
+          "copilot_cost_and_negative_provider_cost_are_normalized_safely",
+          "deepseek_reasoning_metadata_roundtrips_into_assistant_wire_message",
+          "xai_uses_grok_conversation_header_instead_of_prompt_cache_body",
+          "prompt_cache_key_requires_capability_and_cache_enabled",
+          "reasoning_usage_counts_preserve_total_tokens",
+          "nested_and_top_level_cache_counters_are_mapped_without_synthetic_zeros"
+        ]
+      }
+    },
+    "shared_error_checks": [
+      "classify_failure_preserves_public_provider_and_transport_codes",
+      "echoed_api_key_is_removed_from_http_error",
+      "http_400_maps_to_provider_error",
+      "cancellation_child_is_reaped_and_owned_root_is_removed",
+      "incomplete_tool_delta_returns_safe_protocol_error",
+      "invalid_sse_event_maps_to_protocol_error",
+      "provider_error_redacts_bearer_and_oauth_fields",
+      "stream_continues_through_terminal_events",
+      "unsupported_media_is_rejected_without_connecting",
+      "rate_limit_bodies_are_classified_without_retry_and_recover"
+    ],
+    "assigned_cells": 11
+  },
+  "limits": "Проверки на loopback с синтетическими ошибками и удержанным потоком. Завершение TCP и уборка относятся к Rust. Облачный сервис Groq и его Session не проверялись.",
+  "review_triage": "Два сбоя подготовки акта исправлены после сверки с аналитиком. Для Groq выделены проверка типов и транспортный сценарий вместо приравнивания к OpenAI. Независимое ревью GE01–GE04 прошло без замечаний."
+}

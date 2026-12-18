@@ -31071,7 +31071,70 @@
           "product_revision": "b18a12ebacd17d9623abdccd244adf29f6dadd67"
         }
       ]
+    },
+    "M5.03.r.groq-chat.errors": {
+      "budget_id": "M5.03.r.groq-chat.errors",
+      "aliases": [
+        "6-003.groq-chat.errors"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.groq-chat.errors не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.groq-chat.errors не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T15:19:25.281155+00:00",
+          "scope": "Группа 30 Groq. Проверить отказ, отмену и последующий успешный вызов на одном кандидате.",
+          "ended_at": "2026-12-18T15:19:58.638735+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.groq-chat.errors/attempt-01.json",
+              "sha256": "fb6a30d9f7b68076da06a3968e90f2745aadfe0df528e3ef0ccf15c1f5160197"
+            }
+          ],
+          "reason": "При сверке назначений проверка равенства provider.error с группой 65 остановилась. В группе 30 отдельно назначена валидация параметров Groq."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T15:19:59.793525+00:00",
+          "scope": "Сверить точное множество связей с учётом проверки параметров Groq, затем проверить ошибки и отмену.",
+          "ended_at": "2026-12-18T15:20:30.068083+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.groq-chat.errors/attempt-02.json",
+              "sha256": "2228691b82cb3f46e452e4a756573ea9d3f8e80baf827c6dafab1fcfd69b2352"
+            }
+          ],
+          "reason": "Вспомогательная выгрузка состава группы 65 после вывода provider.error остановилась на пустом current у исторической ячейки отмены."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-18T15:20:30.596363+00:00",
+          "scope": "После независимой сверки аналитиком проверять общие назначения только у provider.error. Для отмены использовать собственный транспортный сценарий группы 30.",
+          "ended_at": "2026-12-18T15:26:26.783858+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.groq-chat.errors/attempt-03.json",
+              "sha256": "bf63c623f2fad661a4574d6f2f8ad4375a96a2a9cc1df5379d522c4b94142f29"
+            }
+          ],
+          "outcome": "Все пять групп Groq Chat подтверждены на 1d168455f5. HTTP400 не вызвал повтор. При прерывании после step-start приёмник наблюдал закрытие TCP до следующего успешного запроса того же процесса.",
+          "product_revision": "1d168455f50f3595fcfab175b2e69acbc803bb20"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T15:19:07.198627+00:00"
+  "updated_at": "2026-12-18T15:26:26.783858+00:00"
 }
