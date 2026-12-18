@@ -1067,6 +1067,25 @@ fn replay_message(message: &Value, metadata_key: &str, model: &Value) -> Result<
             wire["reasoning_details"] = json!(details);
         }
     }
+    if reasoning.is_empty()
+        && matches!(
+            model["route"]["id"].as_str(),
+            Some("zai-chat" | "zai-coding-chat")
+        )
+        && model["compatibility"]["requireReasoning"]
+            .as_bool()
+            .unwrap_or(model["compatibility"]["reasoningField"].is_string())
+    {
+        let field = model["compatibility"]["reasoningField"]
+            .as_str()
+            .unwrap_or("reasoning_content");
+        if matches!(field, "role" | "content" | "refusal" | "tool_calls") {
+            return Err(error("INVALID_REQUEST", "Invalid reasoning field"));
+        }
+        if field != "reasoning_details" {
+            wire[field] = json!("");
+        }
+    }
     Ok(wire)
 }
 
