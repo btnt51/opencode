@@ -101,7 +101,15 @@ where
 {
     let alibaba = caller["model"]["route"]["id"] == "alibaba-chat";
     let groq = caller["model"]["route"]["id"] == "groq-chat";
-    let normalized = (alibaba || groq)
+    let minimax = caller["model"]["route"]["id"] == "minimax-chat";
+    let namespace = if minimax {
+        "minimax"
+    } else if groq {
+        "groq"
+    } else {
+        "alibaba"
+    };
+    let normalized = (alibaba || groq || minimax)
         .then(|| {
             let mut caller = caller.clone();
             if !caller["model"]["compatibility"].is_object() {
@@ -113,9 +121,10 @@ where
             {
                 caller["model"]["compatibility"]["maxTokensField"] = json!("max_completion_tokens");
             }
-            if caller["model"]["compatibility"]
-                .get("reasoningField")
-                .is_none()
+            if !minimax
+                && caller["model"]["compatibility"]
+                    .get("reasoningField")
+                    .is_none()
             {
                 caller["model"]["compatibility"]["reasoningField"] = json!(if groq {
                     "reasoning"
@@ -127,11 +136,10 @@ where
                 .get("providerMetadataKey")
                 .is_none()
             {
-                caller["model"]["route"]["providerMetadataKey"] =
-                    json!(if groq { "groq" } else { "alibaba" });
+                caller["model"]["route"]["providerMetadataKey"] = json!(namespace);
             }
             if caller["model"].get("provider").is_none() {
-                caller["model"]["provider"] = json!(if groq { "groq" } else { "alibaba" });
+                caller["model"]["provider"] = json!(namespace);
             }
             if groq
                 && caller["model"]["compatibility"]
@@ -140,7 +148,7 @@ where
             {
                 caller["model"]["compatibility"]["requireReasoning"] = json!(false);
             }
-            if groq {
+            if groq || minimax {
                 merge_model_options(&mut caller)?;
             }
             Ok::<_, Error>(caller)
@@ -285,6 +293,9 @@ where
     }
     if groq {
         groq_options(caller, &mut body)?;
+    }
+    if minimax {
+        minimax_options(caller, &mut body)?;
     }
     if let Some(extra) = caller["http"]["body"].as_object() {
         body.as_object_mut().unwrap().extend(extra.clone());
@@ -1794,6 +1805,30 @@ fn groq_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
             body["parallel_tool_calls"] = parallel.clone();
         } else if let Some(disabled) = caller["toolChoice"]["disableParallelToolUse"].as_bool() {
             body["parallel_tool_calls"] = json!(!disabled);
+        }
+    }
+    Ok(())
+}
+
+fn minimax_options(caller: &Value, body: &mut Value) -> Result<(), Error> {
+    let invalid = || error("INVALID_REQUEST", "Invalid MiniMax Chat provider options");
+    let options = caller
+        .get("providerOptions")
+        .map(|value| value.as_object().ok_or_else(invalid))
+        .transpose()?;
+    body["reasoning_split"] = json!(true);
+    if let Some(options) = options {
+        if let Some(split) = options.get("reasoningSplit") {
+            if !split.is_boolean() {
+                return Err(invalid());
+            }
+            body["reasoning_split"] = split.clone();
+        }
+        if let Some(thinking) = options.get("thinking") {
+            if !thinking.is_object() || !thinking["type"].is_string() {
+                return Err(invalid());
+            }
+            body["thinking"] = json!({"type":thinking["type"]});
         }
     }
     Ok(())

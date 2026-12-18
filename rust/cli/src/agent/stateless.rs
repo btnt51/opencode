@@ -36,6 +36,7 @@ pub(super) async fn text(
             "@opencode/ai/providers/openai/chat"
                 | "@opencode/ai/providers/alibaba/chat"
                 | "@opencode/ai/providers/groq"
+                | "@opencode/ai/providers/minimax/chat"
         )
     ) {
         let url = input["baseURL"].as_str().ok_or("PROVIDER_DISABLED")?;
@@ -58,6 +59,11 @@ pub(super) async fn text(
         if model.info["package"] == "@opencode/ai/providers/groq" {
             caller["model"]["provider"] = json!("groq");
             caller["model"]["route"] = json!({"id":"groq-chat"});
+            caller["providerOptions"] = model.info["settings"].clone();
+        }
+        if model.info["package"] == "@opencode/ai/providers/minimax/chat" {
+            caller["model"]["provider"] = json!("minimax");
+            caller["model"]["route"] = json!({"id":"minimax-chat"});
             caller["providerOptions"] = model.info["settings"].clone();
         }
         let result = tokio::select! { biased; _ = cancel.cancelled() => return Err("INTERRUPTED"), result = opencode_rust::openai_chat::generate(url,key,&caller,std::time::Duration::from_millis(c.timeout)) => result };
