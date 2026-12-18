@@ -36,7 +36,10 @@ export async function loadPlugin(
     const { stat } = await import("node:fs/promises")
     if ((await stat(target)).isFile()) {
       const { pathToFileURL } = await import("node:url")
-      return (await import(pathToFileURL(target).href)).default
+      const loaded = await loadLocal(pathToFileURL(target).href)
+      if (!loaded || typeof loaded !== "object" || !("default" in loaded))
+        throw new Error("Plugin default export not found")
+      return loaded.default
     }
     const manifest: unknown = await Bun.file(join(target, "package.json"))
       .json()
@@ -53,7 +56,7 @@ export async function loadPlugin(
       typeof manifest.name === "string"
         ? manifest.name
         : undefined
-    return loadServer({ directory: target, ...(name === undefined ? {} : { name }) })
+    return loadServer({ directory: target, ...(name === undefined ? {} : { name }) }, true)
   }
   if (!target.startsWith("git+") && registry !== undefined) {
     const url = new URL(registry)
@@ -80,12 +83,30 @@ export async function loadPlugin(
   return loadServer(installed)
 }
 
-async function loadServer(target: { readonly directory: string; readonly name?: string }): Promise<unknown> {
+async function loadServer(
+  target: { readonly directory: string; readonly name?: string },
+  local = false,
+): Promise<unknown> {
   const { Host } = await import("@opencode/plugin/host")
   const entrypoint = Host.resolve(target).server
   if (!entrypoint) throw new Error("Plugin server entrypoint not found")
-  const loaded = await Host.load(entrypoint)
+  const loaded = local ? await loadLocal(entrypoint) : await Host.load(entrypoint)
   if (!loaded || typeof loaded !== "object" || !("default" in loaded))
     throw new Error("Plugin default export not found")
   return loaded.default
+}
+
+// Keep the SDK's fingerprinting and Bun local-graph invalidation together.
+// A no-op watcher is enough for explicit reload; read checks tracked digests.
+let localSources: ReturnType<typeof createLocalSources> | undefined
+
+async function createLocalSources() {
+  const { createPluginSources } = await import("@opencode/plugin/source")
+  return createPluginSources(async () => {})
+}
+
+async function loadLocal(entrypoint: string): Promise<unknown> {
+  const { pathToFileURL } = await import("node:url")
+  const sources = await (localSources ??= createLocalSources())
+  return (await sources.read(entrypoint.startsWith("file:") ? entrypoint : pathToFileURL(entrypoint).href)).module
 }
