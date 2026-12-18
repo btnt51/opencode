@@ -1,0 +1,877 @@
+{
+  "story": "6-003.zai-chat.text",
+  "task": "M5.03.r.zai-chat.text",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Группа 87 Z.AI Chat. Сопоставить текстовый запрос, потоковый ответ и EOF с релизом.",
+  "result": "Две конфигурации стандартного Z.AI и две Coding Plan работают через Rust stateless. Проверены 15 потоков GLM и чистый EOF GLM 5.3, явные false, типы и автоматическая передача tool_stream с GLM 4.6.",
+  "platform": "linux-arm64",
+  "product_revision": "c35c07556eb853d4e167623aa57543735a218d58",
+  "product_branch": "epic-six",
+  "binary_sha256": "f0ca9c92030ba8118956db6d73bfaa6805f0284b4688e1155815e6aed685c907",
+  "cli_tree": "d8bc2b54951b6c6c9f34df3b1e2d71c25d262022",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 136,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "706255a9046f8ebcc5fe069c0d35885970637c2d670090635fe5aa0dc4778968",
+      "clippy": "df27e66f43ef9f3572ed0307779b989bc50ea869e5653c4b6d4fa61c60b68073",
+      "build": "9e7d94934fda12da48eec9a4e4a010a7174f13f64cf370cdbb02f0ccf36c9964",
+      "cargo-tests": "1fea94e4dc9fdad649f97cc8e30a4be5aeca7a12c7e399386acec3f1a0d4fd99"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "a2d73ddfc85d4eebb991035a491bc41f3078f91d668181547146d2d955cab789"
+  },
+  "public": [
+    {
+      "suite": "zai-text",
+      "passed": [
+        "test_four_zai_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "71759bbdc533d79f20398f4b54b46757ff865b502182e0a079f191b3597645ab"
+    },
+    {
+      "suite": "moon-text",
+      "passed": [
+        "test_both_moonshot_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a1d0999cd074574ed932c5727ea7404a37f222c8a205a1b4e6fdafa16bce7cf7"
+    },
+    {
+      "suite": "mini-text",
+      "passed": [
+        "test_text_generation_uses_minimax_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ffcbe2666f1ad3b3cdf10989531f8ae72f8b26d3da3833fddbd7f3f0eae16a51"
+    },
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9cad8af2828d99af4e7f3fa5cfef9db2ed65e89a08b0fb0877bb3d4081f27fc0"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "94d93f634a716727ecd53b5e93c9befe2318076b1046ad837db666920bebe653"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9df56661bc99340c2abc85231fef234be43c2844f4129b25240571d28125fd73"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "702da16ecace5c65ade5ff4d30225e3d2df2be42d1dfbcfa7fb3d6775ebeef60"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5fbb4c8aa9ab05a59afe64d03d256520c158330fadbb62ebe7fa75a000ca0c92"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1b8a4891d1dfdc25c8c392279857dd4df8b547a2dcd293daa9619489e858f079"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e61f49567c198ee534d1c2354dc26ab4b07104316cacda3b7d6349768d2e0423"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "db13f11cfeb55859a3ce2c11386c7a0d380d09fb5049a99a93f5e44e14928978"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "780b2d6267bc60807aaf6c638b76ce9935c08e6ed9410c0cf1c050ad83bd5c3b"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "59c470a275c5d88420b508ba571b25b3fc30a7f7640254bdf85847284f9dc6c6"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8ef52375a346657c3604607e75d385df7dcaed7b7d7e4b555be17ede09999db1"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "67a0722675b5634c95443dedaf4f906c40b589d2d62bf047d02a68969a735861"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Десять сценариев Chat и четыре общих. Пятнадцать записей GLM. Исходники и тесты проверены на обеих текущих ревизиях. Ранний исторический перечень не имеет выбранных примеров этих ячеек.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-3-streams-default-effort.json": "aa60239b3e1c5b3570847e1cd882453cc9e2f212427d4d2c020c36f9f2b89025",
+      "specs/evidence/rust-m5/6-003.moonshot-chat.errors/attempt-03.json": "be5c23444620b47ec026f9e738ddf00d5f82f49010f3053671df85025165aadf",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/verification.md": "b023d0c9b1ece7d27a39eed5aa8c422b77b4a1f02c270f223da0f32c6031624c",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-4-7-streams-thinking-disabled.json": "16327317bb4dc570ef8e1fa5aab317e27648fe72eb902107ceaaf223eed43f05",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-4-7-streams-thinking-enabled.json": "c64c68cf40df1c8e955935f115709e1d13dc268d293aeef7ee0114f3635e6922",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-high-effort.json": "f6bb67838eeb98cd594c3c6220079b9ceff6883d8273118f340e8874fc1b5f37",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-low-effort.json": "1dd07ef3d61370d89b0fd795e9d6e47912f274160c315681f71e9602049ebad0",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-max-effort.json": "f8ada29c05e0f8f9c529456a839c71af3289f0ab924c98951ba3511536752957",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-medium-effort.json": "f2b42ec43e1961be4b8d8e06c1e1304ea44445939a6225f14a32c547272a9edc",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-minimal-effort.json": "e294226fa0489d5c71e40c64c09ad53015248e16cc9e151486a66da976a4d0dc",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-none-effort.json": "b646c6de4bf4b69e43981a08c40f1e323d2a39a06d15abad68c5199bacdc9cbe",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-thinking-disabled.json": "95fd12ff564f62ea915bed1790fc92718e571ebd6d9c48903130b511282bb41a",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-thinking-enabled.json": "8329fc85ae10e6fb0cc383798136ae0bd467613e3fa348128d1f3e37a553f00a",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-xhigh-effort.json": "080d834164590e5e5051bbb0b41c07c88e12625f2c7837ce419a2702d9c28d47",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-3-streams-high-effort.json": "0c7060643f885ff3ef470e483eb8d8eb782835d7fa21318b559f7a201b9ff3bf",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-3-streams-low-effort.json": "4a000f634853b7d0b01b8597e2bef5ad0ddcd7811007670ed30d3939b9214be3",
+      "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-3-streams-max-effort.json": "04f69e46c176066159547bcebe0e8222dee81aa1feeb16af7cb710a243fd1cb0"
+    },
+    "pinned_files": {
+      "packages/ai/test/provider/openai-chat.test.ts": "7b8a2fd59e3341ce84e1149b0d9bd21fc3c344b8f3f296e65eb1ad8a9a5c8265",
+      "packages/ai/test/provider-error.test.ts": "6d765bcd89f91c082719f1672e334c005c6bf141290880f30d2cdd97d98e6ba2",
+      "packages/ai/test/raw-events.test.ts": "ac9c7c5ea896d6c96f4c485f1c14e20f51408479721ba661e4bbace38c5cd770",
+      "packages/ai/src/protocols/openai-chat.ts": "7844a969c3ccb9bf2542333c4ae463711ca2f6beeca2267271225f3ec633ce7b",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/src/protocols/zai-chat.ts": "e1cd03e9bf64cfbd480965f6f6a077d804a669e3e65ae520cdf4ceea71320b2e",
+      "packages/ai/src/providers/zai-coding-plan.ts": "70b72df41f2a4102d7f92ca8e2f2ac5b14efb1909e7d845cd1ce669832c11604",
+      "packages/ai/src/providers/zai-coding-plan/chat.ts": "100058ee3b7f19d0e4f45cdcd6f3541f7b3df217f2181aa30be53e0924a3d98f",
+      "packages/ai/src/providers/zai.ts": "c11da4a6389ae04d44f813d355143f59236ab0e002e3343d50796f1d477308c2",
+      "packages/ai/src/providers/zai/chat.ts": "b02ea5833ff11ae72a855f74891812a9ac572b0dd03a4823024a1f94003dc7d3",
+      "packages/ai/test/provider/zai.test.ts": "5060d19b3662b7c59cbbc88db6d0ef359cadb3e5dea5e160b2ad0530e3e4472b",
+      "packages/ai/test/provider/zai.recorded.test.ts": "1ccf78dfb9e8eca97e3630e2eb4b63890e9556dd071522db73dee958f9574cab",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-4-7-streams-thinking-disabled.json": "16327317bb4dc570ef8e1fa5aab317e27648fe72eb902107ceaaf223eed43f05",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-4-7-streams-thinking-enabled.json": "c64c68cf40df1c8e955935f115709e1d13dc268d293aeef7ee0114f3635e6922",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-2-streams-high-effort.json": "f6bb67838eeb98cd594c3c6220079b9ceff6883d8273118f340e8874fc1b5f37",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-2-streams-low-effort.json": "1dd07ef3d61370d89b0fd795e9d6e47912f274160c315681f71e9602049ebad0",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-2-streams-max-effort.json": "f8ada29c05e0f8f9c529456a839c71af3289f0ab924c98951ba3511536752957",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-2-streams-medium-effort.json": "f2b42ec43e1961be4b8d8e06c1e1304ea44445939a6225f14a32c547272a9edc",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-2-streams-minimal-effort.json": "e294226fa0489d5c71e40c64c09ad53015248e16cc9e151486a66da976a4d0dc",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-2-streams-none-effort.json": "b646c6de4bf4b69e43981a08c40f1e323d2a39a06d15abad68c5199bacdc9cbe",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-2-streams-thinking-disabled.json": "95fd12ff564f62ea915bed1790fc92718e571ebd6d9c48903130b511282bb41a",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-2-streams-thinking-enabled.json": "8329fc85ae10e6fb0cc383798136ae0bd467613e3fa348128d1f3e37a553f00a",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-2-streams-xhigh-effort.json": "080d834164590e5e5051bbb0b41c07c88e12625f2c7837ce419a2702d9c28d47",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-3-streams-high-effort.json": "0c7060643f885ff3ef470e483eb8d8eb782835d7fa21318b559f7a201b9ff3bf",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-3-streams-low-effort.json": "4a000f634853b7d0b01b8597e2bef5ad0ddcd7811007670ed30d3939b9214be3",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-3-streams-max-effort.json": "04f69e46c176066159547bcebe0e8222dee81aa1feeb16af7cb710a243fd1cb0",
+      "packages/ai/test/fixtures/recordings/zai-chat/glm-5-3-streams-default-effort.json": "aa60239b3e1c5b3570847e1cd882453cc9e2f212427d4d2c020c36f9f2b89025"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "6cc635bbdf95c7e52c0e5a4c73f041587f941fd6d1930809d8ac21dcf24a275f",
+  "briefs": {
+    "rust-m5-zai-text-tester-v1.0.md": "5ed1026a30f4a8522cd63ecd7441cf1f6c3e097a52a1730b3b34116ac6fc0935",
+    "rust-m5-zai-text-implementation-v1.0.md": "c0aed27bd5ef3a8686652d7e4e7b409a90c54491feff78fb16d6524359078896"
+  },
+  "changes": [
+    "rust/cli/src/agent/stateless.rs",
+    "rust/cli/src/model_selection.rs",
+    "rust/cli/src/openai_chat.rs",
+    "rust/cli/tests/fixtures/zai-chat/glm-4-7-streams-thinking-disabled.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-4-7-streams-thinking-enabled.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-2-streams-high-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-2-streams-low-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-2-streams-max-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-2-streams-medium-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-2-streams-minimal-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-2-streams-none-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-2-streams-thinking-disabled.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-2-streams-thinking-enabled.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-2-streams-xhigh-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-3-streams-default-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-3-streams-high-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-3-streams-low-effort.json",
+    "rust/cli/tests/fixtures/zai-chat/glm-5-3-streams-max-effort.json",
+    "rust/cli/tests/test_zai_chat_product.py",
+    "rust/cli/tests/zai_chat_text.rs"
+  ],
+  "public_passed": 33,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_text.rs",
+      "git_object": "59d2deb2d41509e769d721016677e3c5a2b53adb"
+    },
+    {
+      "path": "rust/cli/tests/test_alibaba_chat_product.py",
+      "git_object": "08535ca224c6b824a8cbbe972f08f9584002e7bd"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    },
+    {
+      "path": "rust/cli/tests/groq_chat_text.rs",
+      "git_object": "6153bc114700801e028e71d68441e1f61a8093b9"
+    },
+    {
+      "path": "rust/cli/tests/test_groq_chat_product.py",
+      "git_object": "e73e24ec3c0dcd1fc5a2d412325f8bd11002a350"
+    },
+    {
+      "path": "rust/cli/tests/minimax_chat_text.rs",
+      "git_object": "c4637ba0d915f873ba25351f2f722064779e3edd"
+    },
+    {
+      "path": "rust/cli/tests/test_minimax_chat_product.py",
+      "git_object": "b2e22ce803b3d9b064bef09a126ce9b54bbbbcca"
+    },
+    {
+      "path": "rust/cli/tests/moonshot_chat_text.rs",
+      "git_object": "a7451d10c4fd8e30d1e47483191aed0c19b84020"
+    },
+    {
+      "path": "rust/cli/tests/test_moonshot_chat_product.py",
+      "git_object": "42f6dd2f063abc561d95db67f97682d96935a441"
+    }
+  ],
+  "requirements": "ZT01–ZT05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:zai-chat#stream.eof",
+        "protocol:zai-chat#text.request",
+        "protocol:zai-chat#text.response"
+      ],
+      "id": "M5.03.r.zai-chat.text",
+      "protocol_id": "protocol:zai-chat"
+    },
+    "source_group": "/groups/87",
+    "associated_cases": {
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > assembles streamed tool call input": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1029",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > attaches signature-only details that arrive after content": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1024",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.request",
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > displays Kimi summaries and replays reasoning_content when no scalar reasoning streams": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1017",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > does not finalize streamed tool calls when content is filtered": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1032",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies OpenRouter typed policy errors across its API skins": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1610",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.request"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/raw-events.test.ts#raw provider events > stream emits every frame before its own events only when requested": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1584",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.response"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > aggregates consecutive tool images with a following system update": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/986",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > appends system updates without replacing multipart user content": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/987",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > bridges image tool results before their synthetic user message when required": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/984",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies provider token limit messages as context overflow": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1599",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > applies serializable HTTP overlays after payload lowering": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/978",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > does not replay reasoning details when the model declares another reasoning field": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1003",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > drops a malformed billed cost without failing the stream": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1009",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/raw-events.test.ts#raw provider events > generate ignores raw events": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1585",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": true
+      }
+    },
+    "library_checks": {
+      "zai_chat_text": [
+        "invalid_zai_option_types_are_rejected_before_network_access",
+        "zai_provider_options_map_false_unknown_strings_and_tool_stream_defaults",
+        "replay_all_zai_chat_text_records_and_default_glm_53_eof_repeat"
+      ],
+      "alibaba_chat_text": [
+        "http_overrides_preserve_query_metadata_and_authorization_priority",
+        "overflow_and_policy_classification_cover_public_fixtures",
+        "content_filter_keeps_partial_tool_input_without_executable_call",
+        "history_messages_match_public_transformation_cases",
+        "qwen_disabled_matches_reference_with_sentinel_and_eof",
+        "alibaba_provider_options_map_to_wire_fields",
+        "streamed_tool_input_deltas_are_incremental_and_complete",
+        "raw_frames_are_opt_in_and_generation_results_match",
+        "reasoning_and_usage_regressions_remain_supported"
+      ],
+      "openai_chat_usage_cache": [
+        "from_events_preserves_reasoning_order_and_finish_usage_precedence",
+        "copilot_cost_and_negative_provider_cost_are_normalized_safely",
+        "deepseek_reasoning_metadata_roundtrips_into_assistant_wire_message",
+        "prompt_cache_key_requires_capability_and_cache_enabled",
+        "xai_uses_grok_conversation_header_instead_of_prompt_cache_body",
+        "reasoning_usage_counts_preserve_total_tokens",
+        "nested_and_top_level_cache_counters_are_mapped_without_synthetic_zeros"
+      ],
+      "openai_chat_reasoning_continuation": [
+        "from_events_keeps_reasoning_order_and_multiple_parts",
+        "from_events_preserves_finish_usage_precedence_and_multiple_reasoning_parts",
+        "compatibility_reasoning_field_controls_wire_serialization",
+        "reasoning_and_details_roundtrip_as_reasoning_wire_fields",
+        "summary_and_encrypted_details_accumulate_independently",
+        "unknown_reasoning_details_are_dropped_but_reasoning_continues",
+        "reasoning_details_limits_are_safe_and_recover"
+      ]
+    },
+    "focus_sha256": "82e1914de77ebb08726599d059b6dc95de6946271a94d2121040b335509656b7",
+    "recordings": [
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-4-7-streams-thinking-disabled.json",
+        "passingTitle": null,
+        "frames": 4,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 3,
+          "total_tokens": 25,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "reasoning_length": 0
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-4-7-streams-thinking-enabled.json",
+        "passingTitle": null,
+        "frames": 304,
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 305,
+          "total_tokens": 327,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 300
+          }
+        },
+        "reasoning_length": 813
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-high-effort.json",
+        "passingTitle": null,
+        "frames": 33,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 189,
+          "total_tokens": 218,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 185
+          }
+        },
+        "reasoning_length": 428
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-low-effort.json",
+        "passingTitle": null,
+        "frames": 37,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 228,
+          "total_tokens": 257,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 224
+          }
+        },
+        "reasoning_length": 452
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-max-effort.json",
+        "passingTitle": null,
+        "frames": 49,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 302,
+          "total_tokens": 331,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 298
+          }
+        },
+        "reasoning_length": 661
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-medium-effort.json",
+        "passingTitle": null,
+        "frames": 181,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 180,
+          "total_tokens": 209,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 177
+          }
+        },
+        "reasoning_length": 392
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-minimal-effort.json",
+        "passingTitle": null,
+        "frames": 191,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 190,
+          "total_tokens": 219,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 187
+          }
+        },
+        "reasoning_length": 435
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-none-effort.json",
+        "passingTitle": null,
+        "frames": 224,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 223,
+          "total_tokens": 252,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 220
+          }
+        },
+        "reasoning_length": 470
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-thinking-disabled.json",
+        "passingTitle": null,
+        "frames": 4,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 3,
+          "total_tokens": 26,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "reasoning_length": 0
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-thinking-enabled.json",
+        "passingTitle": null,
+        "frames": 37,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 220,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 216
+          }
+        },
+        "reasoning_length": 444
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-2-streams-xhigh-effort.json",
+        "passingTitle": null,
+        "frames": 184,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 183,
+          "total_tokens": 212,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 180
+          }
+        },
+        "reasoning_length": 385
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-3-streams-default-effort.json",
+        "passingTitle": 1440,
+        "frames": 152,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 154,
+          "total_tokens": 183,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 149
+          }
+        },
+        "reasoning_length": 289
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-3-streams-high-effort.json",
+        "passingTitle": 1442,
+        "frames": 36,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 38,
+          "total_tokens": 67,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 33
+          }
+        },
+        "reasoning_length": 56
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-3-streams-low-effort.json",
+        "passingTitle": 1441,
+        "frames": 32,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 34,
+          "total_tokens": 63,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 29
+          }
+        },
+        "reasoning_length": 49
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.zai-chat.text/glm-5-3-streams-max-effort.json",
+        "passingTitle": 1443,
+        "frames": 153,
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 155,
+          "total_tokens": 184,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 150
+          }
+        },
+        "reasoning_length": 285
+      }
+    ],
+    "text": "37887",
+    "additional_control": "GLM 5.3 default, clean EOF without [DONE]"
+  },
+  "limits": "Только Chat через контролируемый HTTP/SSE с синтетическими ключами. Без облачного сервиса, автоматического чтения переменных окружения и исполнения других API.",
+  "review_triage": "Независимое ревью ZT01–ZT05 подтвердило предикат модели, опции, отказы до сети и точные записи. Замечаний нет."
+}

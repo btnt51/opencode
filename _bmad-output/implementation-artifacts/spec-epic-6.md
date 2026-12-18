@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-moon-errors-implementation-v1.0.md]
+context: [specs/rust-m5-zai-text-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -555,6 +555,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-moon-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-moon-errors-tester-v1.0.md) исправить диагностику поля keep и проверить закрытие потока с восстановлением.
 
+### 6-003.zai-chat.text. Текст Z.AI Chat
+
+По [заданию исполнителю](../../specs/rust-m5-zai-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-zai-text-tester-v1.0.md) подключить стандартный и Coding Plan Chat и сопоставить пятнадцать потоков GLM.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -970,6 +974,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Исправлен P2 в адресе теста отмены. Повторное ревью ME03 прошло без замечаний. После сбоя M3 тест прошёл отдельно, в 25 параллельных прогонах, под strace и в полном Cargo. Сохранены исходные ожидания и параллельность.
 
+### 6-003.zai-chat.text. Полнота группы 87 Z.AI Chat
+
+Независимое ревью ZT01–ZT05 подтвердило предикат модели, опции, отказы до сети и точные записи. Замечаний нет.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1200,6 +1208,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 56 выполнить MN04, сверить границы API и повторить полный набор Rust.
 
 Для группы 55 выполнить ME04, подтвердить семь назначений, полный Rust и публичные регрессии на одной сборке.
+
+Для группы 87 выполнить ZT05, проверить исходные записи, M4, прежние пакеты и полный набор Rust.
 
 ## Контрольные точки
 
@@ -1611,3 +1621,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.moonshot-chat.errors. Отказы и отмена Moonshot Chat
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.moonshot-chat.errors/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `c93e58571eb61686663771be9af857baa443f8d7`. 21 целевой тест, в повторном полном наборе 133 успешных Rust и 10 пропущено. 32 публичные проверки и 35 кэшированных задач корневой проверки прошли. Первый сбой M3 не воспроизведён, причина неизвестна.
+
+### 6-003.zai-chat.text. Текстовый маршрут Z.AI Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.zai-chat.text/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `c35c07556eb853d4e167623aa57543735a218d58`. 26 целевых тестов из 136 успешных Rust, 10 пропущено. 33 публичные проверки на одной сборке и 35 кэшированных задач корневой проверки прошли. Без облака и других API.
