@@ -1,0 +1,453 @@
+{
+  "story": "6-003.minimax-chat.usage-cache",
+  "task": "M5.03.r.minimax-chat.usage-cache",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Группа 49 MiniMax Chat. Учёт токенов, исходных метаданных и кеша.",
+  "result": "Две унаследованные ячейки MiniMax Chat подтверждены на ca0b4792a0. Проверены 128 кешированных токенов, 51 вне кеша, отсутствие reasoningTokens и исходные метаданные.",
+  "platform": "linux-arm64",
+  "product_revision": "ca0b4792a0a50fc75873e85e6aa13f0b67dff7e6",
+  "product_branch": "epic-six",
+  "binary_sha256": "a85c563b020ac7791c6ffaff5fa1bcc8b299ed38f4c7045b66586c8bb50a2dc0",
+  "cli_tree": "55770e3c7904a902cea70e7ded9654c677661fe7",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 125,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "a178c7902ac24dda0e2c0cd4cf0e47a2a6976ef30481cb4015f2f71620380d8b",
+      "clippy": "7ea9ff7442106040f95bc079f85de985b086e1fed897d88dec87dd8425c35ee1",
+      "build": "802338ffbeb86143ebd68dfca793bdd6ab761da92285bcb9c5466df19a78e8dc",
+      "cargo-tests": "82f367f33eddb23afe42df90070d9d8e9944655079b1c7aa327a03650dca572a"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "3aeac81cd5c91fc7e1a07a0c720b0840440426eaaea86529155a5e41ea5303dc"
+  },
+  "public": [
+    {
+      "suite": "mini-text",
+      "passed": [
+        "test_text_generation_uses_minimax_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2709427c661af4638d139484978315f6a47a8cb9622a2f9506d2615042eb641b"
+    },
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2dca62da9dc4d30ed200607ac078cdf3214df4421b50a25509edc594dbb8c2ea"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "24f95c35ced1c527dfd6340735d8dfebc77fd19abd0a90be268a0e2d52a53592"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "746e26934e89bd967156ffa7750874890fc5b9cf43222da18b21fc59c1a899b7"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "702da16ecace5c65ade5ff4d30225e3d2df2be42d1dfbcfa7fb3d6775ebeef60"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "60e1795b50ab9543c36b1c34637279e8f61c3d62bbabe094d9b1888f741e3cd8"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0022223ecfc606e7aabab40a3db9cfad11e2dcdfd8e390fec89736c58e1ce1a6"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "346b3078e7d043e5411bf16e56d5c64640f137ba57663d1993f422e9b416ac82"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "da8f96ff9f77820a5cec91e9bf47fb64c3320372316ef13ab5218ad5b3751021"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e466533065f22f55b011d5890661dfe5515bb8bd6074511f7c20bcc324ec220c"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1566716994fbc3dc423cd4cef8d9162d203c34178d094add30242859b7f6e8ba"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "116568736bcaf494045e71003ae29edd9210623df3446f7d50103199f34309da"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "15c69aff588fc8b9df1fe913545a68210bc23439008be9992541d768380f22b2"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Восемь назначенных сценариев и два общих. Исходники и тесты проверены на обеих текущих ревизиях. Ранний исторический перечень не имеет выбранных примеров этих ячеек.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.openai-chat.usage-cache/attempt-02.json": "6791bb2ef7a2583a06866c13edcc813a7dc01698369df9ce5db4666ff8b75d9c",
+      "specs/evidence/rust-m5/6-003.minimax-chat.text/attempt-03.json": "22ed80cd3e38d7b485d3088b78cd3688f1aa8f8c9efbfbc9a82de2ea62c7c4bb",
+      "specs/evidence/rust-m5/6-003.minimax-chat.tools/attempt-03.json": "38fa4ab6989413246b919b4b605319ffcc1a6f3f3638ff39906bdbf81949fe31",
+      "specs/evidence/rust-m5/6-003.minimax-chat.usage-cache/verification.md": "2eb7b714c421e171aaf8b78177ff57de4f051c19bd32948b2ed9e32c62e61a7b"
+    },
+    "pinned_files": {
+      "packages/ai/test/provider/openai-chat.test.ts": "7b8a2fd59e3341ce84e1149b0d9bd21fc3c344b8f3f296e65eb1ad8a9a5c8265",
+      "packages/ai/test/response.test.ts": "5c5a4e158321b7bce4a04f44a633a69540490a17506bfae8cb2d67040b4a7e07",
+      "packages/ai/src/protocols/openai-chat.ts": "7844a969c3ccb9bf2542333c4ae463711ca2f6beeca2267271225f3ec633ce7b",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/providers/xai.ts": "153a21ee51a0cac0e226c28bd2036d19cd8952581d4b70698e1a0c2dc9e9b402",
+      "packages/ai/src/providers/minimax.ts": "e69d5036c3afc6abd3ac1f884ac2d7b76b00d0375d9718404c65eee6a8e29bcb",
+      "packages/ai/test/provider/minimax.recorded.test.ts": "dd781e28e00285df016bd333f195a21a5ffc451b0428662cee75fd04c4be60ee"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "briefs": {
+    "rust-m5-mini-usage-implementation-v1.0.md": "b9b03fee9b6cf8541b22e0e52886a0b27bac27f45b150bf40a294de8daba563d",
+    "rust-m5-mini-usage-tester-v1.0.md": "299274ec1e0cc8261aebf24f5e948ff8402d5d1382063441534d928fd2134ee8"
+  },
+  "changes": [],
+  "public_passed": 31,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    },
+    {
+      "path": "rust/cli/tests/minimax_chat_text.rs",
+      "git_object": "c4637ba0d915f873ba25351f2f722064779e3edd"
+    },
+    {
+      "path": "rust/cli/tests/minimax_chat_tools.rs",
+      "git_object": "ba5bbd092b27686200ffb566ba1b07901659ed1a"
+    },
+    {
+      "path": "rust/cli/tests/test_minimax_chat_product.py",
+      "git_object": "b2e22ce803b3d9b064bef09a126ce9b54bbbbcca"
+    },
+    {
+      "path": "rust/cli/tests/fixtures/minimax-chat",
+      "git_object": "e29ba344b057646be1973d241dac70036c398916"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    }
+  ],
+  "requirements": "MC01–MC04",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:minimax-chat#cache",
+        "protocol:minimax-chat#usage"
+      ],
+      "id": "M5.03.r.minimax-chat.usage-cache",
+      "protocol_id": "protocol:minimax-chat"
+    },
+    "source_group": "/groups/49",
+    "inherited_from": "/groups/69",
+    "cases": {
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > maps the request prompt cache key when the compatibility flag is set": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/970",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "cache",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > maps the xAI Chat prompt cache key to conversation affinity header only": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/974",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "cache",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > omits the prompt cache key when caching is disabled": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/973",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "cache",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > omits the prompt cache key without the compatibility flag": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/972",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "cache",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > converts the GitHub Copilot billing beside usage to USD": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1008",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "usage",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > drops a malformed billed cost without failing the stream": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1009",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "usage",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > falls back to the selected provider for the metadata namespace": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1011",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "usage",
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > reads top-level reasoning tokens whether or not completion tokens include them": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1007",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "usage",
+        "shared": false
+      },
+      "packages/ai/test/response.test.ts#LLMResponse reducer > assembles interleaved reasoning and text with end metadata": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1586",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "usage",
+        "shared": true
+      },
+      "packages/ai/test/response.test.ts#LLMResponse reducer > uses terminal usage when present and keeps prior usage when finish omits it": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1591",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facet": "usage",
+        "shared": true
+      }
+    },
+    "library_checks": {
+      "openai_chat_usage_cache": [
+        "from_events_preserves_reasoning_order_and_finish_usage_precedence",
+        "copilot_cost_and_negative_provider_cost_are_normalized_safely",
+        "deepseek_reasoning_metadata_roundtrips_into_assistant_wire_message",
+        "prompt_cache_key_requires_capability_and_cache_enabled",
+        "xai_uses_grok_conversation_header_instead_of_prompt_cache_body",
+        "reasoning_usage_counts_preserve_total_tokens",
+        "nested_and_top_level_cache_counters_are_mapped_without_synthetic_zeros"
+      ],
+      "minimax_chat_text": [
+        "minimax_recorded_sse_matches_with_clean_eof_and_done",
+        "invalid_minimax_option_types_fail_before_network",
+        "minimax_provider_options_and_authentication_are_normalized"
+      ],
+      "minimax_chat_tools": [
+        "minimax_m3_tool_loop_uses_actual_assistant_message_and_id"
+      ]
+    },
+    "focus_sha256": "33ca83284ad17d1b896b2ae41f6cfa57b2e1b94ac46a269fb37c8d4a8a3eb013",
+    "new_public": [
+      "mini-text"
+    ],
+    "unchanged_public_reused": [
+      "groq-text",
+      "ali-text",
+      "provider-cancel",
+      "chat-text",
+      "m2-tools",
+      "m2-chat",
+      "provider-policy",
+      "client",
+      "plugin",
+      "tui",
+      "selection",
+      "unknown"
+    ]
+  },
+  "limits": "Исходные профили общих проверок сохранены. Реальные кеш и списания облачного провайдера не проверялись.",
+  "review_triage": "Независимое ревью MC01–MC04 прошло без замечаний. Назначения полностью совпали с группой 69, дополнительно подтверждены две записи MiniMax."
+}

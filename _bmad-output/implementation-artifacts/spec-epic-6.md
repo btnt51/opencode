@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mini-tools-implementation-v1.0.md]
+context: [specs/rust-m5-mini-usage-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -523,6 +523,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-mini-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mini-tools-tester-v1.0.md) проверить два последовательных запроса с фактическим ответом и объединённой деталью.
 
+### 6-003.minimax-chat.usage-cache. Статистика MiniMax
+
+По [заданию исполнителю](../../specs/rust-m5-mini-usage-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mini-usage-tester-v1.0.md) повторить прежние проверки учёта токенов на ca0b4792a0.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -906,6 +910,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Ревью выявило P2 MK03. Добавлена проверка отсутствия reasoningTokens также в первом ответе. Целевые и полные проверки прошли, повторное ревью без замечаний. Сборщик акта теперь учитывает отсутствие finish_reason в промежуточных дельтах и строго проверяет по одной терминальной причине на ответ.
 
+### 6-003.minimax-chat.usage-cache. Полнота группы MiniMax Chat usage-cache
+
+Независимое ревью MC01–MC04 прошло без замечаний. Назначения полностью совпали с группой 69, дополнительно подтверждены две записи MiniMax.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1120,6 +1128,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 47 выполнить MT05, повторить M4, проверки других пакетов и полный набор Rust.
 
 Для группы 48 выполнить MK04, сверить девять связанных случаев и полный Rust.
+
+Для группы 49 выполнить MC04, сверить десять связей с группой 69 и повторить полный набор Rust.
 
 ## Контрольные точки
 
@@ -1499,3 +1509,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.minimax-chat.tools. Потоковый вызов и результат MiniMax Chat
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.minimax-chat.tools/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `ca0b4792a0a50fc75873e85e6aa13f0b67dff7e6`. 20 целевых тестов из 125 успешных Rust, 10 пропущено. API MiniMax повторён, 30 предыдущих публичных проверок подтверждены по тому же SHA-256. Результат get_weather предоставлен вызывающим кодом.
+
+### 6-003.minimax-chat.usage-cache. Учёт токенов MiniMax Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.minimax-chat.usage-cache/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `ca0b4792a0a50fc75873e85e6aa13f0b67dff7e6`. Семь общих тестов, три MiniMax text и один MiniMax tools прошли, публичный API повторён. Полный Rust 125 успешно и 10 пропущено. 30 проверок переиспользованы на том же бинарном файле. Внешнее кеширование и списания не проверялись.
