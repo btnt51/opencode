@@ -1,0 +1,632 @@
+{
+  "story": "6-003.openrouter-chat.tools",
+  "task": "M5.03.r.openrouter-chat.tools",
+  "attempt": 4,
+  "status": "accepted",
+  "scope": "Проверить text у части reasoning в массиве message.content, затем полное тело реального повторного запроса.",
+  "result": "Группа 78 принята. Два запроса по записи OpenRouter с подписанными данными и фактическим assistant, четыре профиля ID. 161 Rust и HTTP OpenRouter.",
+  "platform": "linux-arm64",
+  "product_revision": "7f82c8a37b2bdd8b373ad1a572c3db4fd18069d3",
+  "product_branch": "epic-six",
+  "binary_sha256": "50eea3770ed866deedbdd135bb7c05eed1f7b694b261a89d787b64e1de02fee2",
+  "cli_tree": "9797fa42aa30ea6c3e97b8210c406e6082aa3a59",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 161,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "b56aab6cec63a8094fefd361f5bd4bda04563b26e9c6b4680decb682af99745a",
+      "clippy": "199ca1f763a61ada652e35eb0e87e0ac80fd151b47ff20269382880f47e52584",
+      "build": "06d2bc9aebcd418c7a378a02c173411092d5454065b2ae4d2d9549c58179075f",
+      "cargo-tests": "614eba78d12593d83de85856800cd5634d2b57c215e7c4e0a4361987784f6fb8"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "52dcfd461d2244ef3a6040c90567000816ffcd0ccfc62f378a834a82041a37b9"
+  },
+  "public": [
+    {
+      "suite": "router-text",
+      "passed": [
+        "test_stateless_text_uses_openrouter_and_recovers_from_all_stream_limits"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "76c62e819d432384add4ac2591d547042f01391c4566c3fd096eb1119ff86804"
+    },
+    {
+      "suite": "mistral-text",
+      "passed": [
+        "test_stateless_mistral_error_recovers_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6d63c703826fbda76a82fbcce069bcdd0ccda48382d8bddeafaa5e91db64ce85"
+    },
+    {
+      "suite": "zai-text",
+      "passed": [
+        "test_four_zai_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "55c96f82f015da8bfcb76ec4324f7848d7038ec13aeaa86b0bb09d3bf7b2066c"
+    },
+    {
+      "suite": "moon-text",
+      "passed": [
+        "test_both_moonshot_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a1d34c968ddde2e1d032d279f615e3360979036f0327b1a7d3b2e6201dc78564"
+    },
+    {
+      "suite": "mini-text",
+      "passed": [
+        "test_text_generation_uses_minimax_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "649a21e65a20d3defa87ef8b2602a5e3377fcc16881a9fcd3c41950f066b02ff"
+    },
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2d78bd97f50d12b85f01fbbd8dddf84640c66a3def969aa189ca8b1044140041"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8a7335a2a968888eb860753196789782efe7f513db908ca68f3b9b8f174740a3"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c49568020e84017a04af70e61e61c6d8f9c68b83ba24f000437b7e650c20b7a2"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "43f96b2fc16e20b1d4098f3a4d39ff6a3354df3c82083d49f4e900623c27a2a8"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "dd320954f1746078427488d770723e3c8482648d39586c27809a42bb281152c1"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2e8457746a8a2dd5ac8e468957ae3c79ba77a79711a1a1838d612e11a06e6f39"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fcc1a67bf59982978a290b8e47f4eef6adb8c0e3b744ce79a3182c3c135a6417"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "96c0c37a3e4c4a7a855c031cef8a9216f90fd97d1d01047280b2e79580ecf37b"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "061d9fef22b6d79d8070f8f37e9068a8a2702b94bbd2321e5c7e2b800617cb5d"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0292392fd521463f0cf9600142246cc25b9eddd6b8d8137bc6b44e3c46aa4792"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "79f4ed1e1a929f96d4bfd91710cf45245cb1045731d3f6cf80ab1b78c619c444"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e55a965b1830d6f0eb7485a38551859fcd3a5c3a63f75994583d1c568c6ab02a"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Семь связанных сценариев базового протокола и два общих. Два запроса OpenRouter с подписанными данными и вызовом инструмента. Исходники и тесты проверены на обеих текущих ревизиях. Ранний исторический перечень не имеет выбранных примеров этих ячеек.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.openrouter-chat.tools/openrouter-reasoning-tool-loop.json": "315bf5f3b0cc9e1ce547c7c0fd3414175bad85ac2ad11a280e7ba2fc896e16b3",
+      "specs/evidence/rust-m5/6-003.openrouter-chat.text/attempt-04.json": "2330274739c29eb9fb5670ced8c0b279bb0c2f50d1c809eaabeb64b5ffdca66e",
+      "specs/evidence/rust-m5/6-003.openrouter-chat.tools/verification.md": "9bb8b0bbcde45306088a6b1f07a7ee08e6ea519e97fcd6e156aee96df6ffd045",
+      "specs/evidence/rust-m5/6-003.openrouter-chat.tools/cases.json": "4ead2a3cfe3853315e340fc8ea1acdf715ef87ede44aa43b2e6e7298f2aa687d"
+    },
+    "pinned_files": {
+      "packages/ai/test/provider/openai-chat.test.ts": "7b8a2fd59e3341ce84e1149b0d9bd21fc3c344b8f3f296e65eb1ad8a9a5c8265",
+      "packages/ai/test/response.test.ts": "5c5a4e158321b7bce4a04f44a633a69540490a17506bfae8cb2d67040b4a7e07",
+      "packages/ai/test/tool-stream.test.ts": "76f4710dcf3e6c90011e39aa203d17ef739772de041d502a5bf62d973533ba4a",
+      "packages/ai/test/provider/openai-chat-reasoning.recorded.test.ts": "43aaf33cc07462fa991b5124ff307679d1f483c2cd25947f072afd1765e4879b",
+      "packages/ai/test/recorded-scenarios.ts": "209d5f3b085dc498a86202ef99a295ccb3e58aecc036f934b948e9b0771c5f0d",
+      "packages/ai/src/protocols/openai-chat.ts": "7844a969c3ccb9bf2542333c4ae463711ca2f6beeca2267271225f3ec633ce7b",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/src/providers/openrouter.ts": "ba76ad03a7d6499a4c5c4df0b1404a6fdcea89e4540651e690f08fe76813be05",
+      "packages/ai/test/provider/openrouter.test.ts": "904abc37133ba987a880b82105fe335d3bd05c1726e68e993f4ae6147f9a3ea3",
+      "packages/ai/src/cache-policy.ts": "0ea6e50b296f22348496d4718626d6d02031755ce563023a848e124a707de80c",
+      "packages/ai/test/fixtures/recordings/openrouter-reasoning-tool-loop.json": "315bf5f3b0cc9e1ce547c7c0fd3414175bad85ac2ad11a280e7ba2fc896e16b3"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "41e09a9b97204cc1ee37483121213995827137696cf311b13296c82e077183af",
+  "briefs": {
+    "rust-m5-router-tools-implementation-v1.1.md": "8ba5f6488f59ad9ea6dd20bfa0e9265bc84e302c9d0eaf17c3542bb928ff63ec",
+    "rust-m5-router-tools-tester-v1.1.md": "a7982b8642ec36206eae79c10001d713f574d378419785bc07d5169ac469f987"
+  },
+  "changes": [
+    "rust/cli/tests/fixtures/openrouter-chat/openrouter-reasoning-tool-loop.json",
+    "rust/cli/tests/fixtures/openrouter-chat/tools-cases.json",
+    "rust/cli/tests/openrouter_chat_tools.rs"
+  ],
+  "public_passed": 35,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_text.rs",
+      "git_object": "59d2deb2d41509e769d721016677e3c5a2b53adb"
+    },
+    {
+      "path": "rust/cli/tests/test_alibaba_chat_product.py",
+      "git_object": "08535ca224c6b824a8cbbe972f08f9584002e7bd"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    },
+    {
+      "path": "rust/cli/tests/openrouter_chat_text.rs",
+      "git_object": "bd8f03ab70571b5ff745f8195d8a1205777f014e"
+    },
+    {
+      "path": "rust/cli/tests/test_openrouter_chat_product.py",
+      "git_object": "8886ffd9fe511f0ede8d28db93768ff32e6e6237"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_tools.rs",
+      "git_object": "87152452297e6c2e48b0fe9a3b12afad1772a340"
+    },
+    {
+      "path": "rust/cli/tests/groq_chat_text.rs",
+      "git_object": "6153bc114700801e028e71d68441e1f61a8093b9"
+    },
+    {
+      "path": "rust/cli/tests/test_groq_chat_product.py",
+      "git_object": "e73e24ec3c0dcd1fc5a2d412325f8bd11002a350"
+    },
+    {
+      "path": "rust/cli/tests/test_minimax_chat_product.py",
+      "git_object": "b2e22ce803b3d9b064bef09a126ce9b54bbbbcca"
+    },
+    {
+      "path": "rust/cli/tests/test_moonshot_chat_product.py",
+      "git_object": "42f6dd2f063abc561d95db67f97682d96935a441"
+    }
+  ],
+  "requirements": "OK01–OK05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:openrouter-chat#tools.call",
+        "protocol:openrouter-chat#tools.result"
+      ],
+      "id": "M5.03.r.openrouter-chat.tools",
+      "protocol_id": "protocol:openrouter-chat"
+    },
+    "source_group": "/groups/78",
+    "associated_cases": {
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > assembles streamed tool call input": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1029",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > buffers tool call deltas until the function name arrives": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1036",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > continues image tool results as vision input without base64 text": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/983",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call",
+          "tools.result"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > does not finalize streamed tool calls when content is filtered": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1032",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/response.test.ts#LLMResponse reducer > assembles tool-call content only after the completed tool call event": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1593",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/tool-stream.test.ts#ToolStream > keeps accumulated identity when later deltas contain empty strings": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1648",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > aggregates consecutive tool images with a following system update": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/986",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.result"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > bridges image tool results before their synthetic user message when required": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/984",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.result"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-chat.test.ts#OpenAI Chat route > limits OpenAI and Azure Chat tool call IDs to 40 characters": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/981",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.result"
+        ],
+        "shared": false
+      }
+    },
+    "library_checks": {
+      "openrouter_chat_tools": [
+        "delayed_tool_name_preserves_identity_and_completes_exactly_once",
+        "vision_tool_result_is_replayed_as_image_url_message",
+        "recorded_openrouter_tool_loop_uses_the_actual_assembled_assistant_message",
+        "tool_call_id_length_is_profile_specific"
+      ],
+      "openrouter_chat_text": [
+        "callback_stream_and_generate_keep_the_public_result_shape",
+        "recorded_openrouter_reasoning_replays_with_and_without_done",
+        "shared_openai_chat_cases_and_native_openrouter_options"
+      ],
+      "openai_chat_tools": [
+        "fragmented_crlf_utf8_and_interleaved_tools_keep_call_identity",
+        "candidate_tools_transformation_matches_both_http_interactions",
+        "oversized_tool_events_and_body_fail_safely_then_recover"
+      ],
+      "alibaba_chat_tools": [
+        "from_events_requires_tool_call_completion_before_message_part",
+        "fragmented_tool_arguments_keep_delta_text_and_partial_input",
+        "image_tool_result_is_serialized_as_tool_text_and_user_image",
+        "empty_followup_id_and_name_keep_original_call_identity",
+        "qwen_named_choice_matches_recorded_wire_and_response",
+        "provider_specific_tool_call_ids_are_normalized",
+        "qwen_tool_dialogue_replays_actual_assistant_messages"
+      ]
+    },
+    "focus_sha256": "02b3489968783ce0ea5f246a40f141afee86b40c76aed23a6b3377cea3c6a299",
+    "passingTitle": 952,
+    "interactions": [
+      {
+        "file": "specs/evidence/rust-m5/6-003.openrouter-chat.tools/openrouter-reasoning-tool-loop.json",
+        "index": 0,
+        "model": "anthropic/claude-sonnet-4.6",
+        "usage": {
+          "prompt_tokens": 623,
+          "completion_tokens": 95,
+          "total_tokens": 718,
+          "cost": 0.003294,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003294,
+            "upstream_inference_prompt_cost": 0.001869,
+            "upstream_inference_completions_cost": 0.001425
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 19,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "finish": [
+          "tool_calls"
+        ]
+      },
+      {
+        "file": "specs/evidence/rust-m5/6-003.openrouter-chat.tools/openrouter-reasoning-tool-loop.json",
+        "index": 1,
+        "model": "anthropic/claude-sonnet-4.6",
+        "usage": {
+          "prompt_tokens": 739,
+          "completion_tokens": 7,
+          "total_tokens": 746,
+          "cost": 0.002322,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002322,
+            "upstream_inference_prompt_cost": 0.002217,
+            "upstream_inference_completions_cost": 0.000105
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "finish": [
+          "stop"
+        ]
+      }
+    ],
+    "new_public": [
+      "router-text"
+    ],
+    "unchanged_public_reused": [
+      "mistral-text",
+      "zai-text",
+      "moon-text",
+      "mini-text",
+      "groq-text",
+      "ali-text",
+      "provider-cancel",
+      "chat-text",
+      "m2-tools",
+      "m2-chat",
+      "provider-policy",
+      "client",
+      "plugin",
+      "tui",
+      "selection",
+      "unknown"
+    ]
+  },
+  "limits": "Результат вводит вызывающий код. Без выполнения внешнего инструмента и автоматического цикла в сессии. Записи относятся к стандартному OpenRouter Chat.",
+  "review_triage": "Независимое ревью OK01–05 прошло без замечаний. Уточнение v1.1 различает префикс openai/ и vendor/plain-model через OpenRouter. Временное исключение по шлюзу снято до коммита. Тест сверяет native_finish_reason и текст части reasoning в нормализованном сообщении."
+}

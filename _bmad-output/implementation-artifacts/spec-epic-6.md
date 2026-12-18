@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-router-text-implementation-v1.0.md]
+context: [specs/rust-m5-router-tools-implementation-v1.1.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -599,6 +599,14 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-router-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-router-text-tester-v1.0.md) подключить OpenRouter Chat и подтвердить группу 77.
 
+### 6-003.openrouter-chat.tools. Инструменты OpenRouter Chat
+
+По [заданию исполнителю](../../specs/rust-m5-router-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-router-tools-tester-v1.0.md) проверить группу 78 и оба запроса по записи.
+
+### 6-003.openrouter-chat.tools. Уточнение OK02 v1.1
+
+По [заданию исполнителю](../../specs/rust-m5-router-tools-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-router-tools-tester-v1.1.md) сверить четыре профиля длины ID, включая два разных upstream на одном шлюзе.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1058,6 +1066,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью OT01–05 прошло без замечаний. Статическая сверка до приёмки выявила лишние автоматические метки кеша у GPT. Выбор зависит от модели и настроек совместимости. Исправлены два сбоя сравнения типов в новых тестах.
 
+### 6-003.openrouter-chat.tools. Полнота группы OpenRouter Chat tools
+
+Независимое ревью OK01–05 прошло без замечаний. Уточнение v1.1 различает префикс openai/ и vendor/plain-model через OpenRouter. Временное исключение по шлюзу снято до коммита. Тест сверяет native_finish_reason и текст части reasoning в нормализованном сообщении.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1310,6 +1322,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 50 проверить ME01–04 и все группы Mistral на одном кандидате.
 
 Для группы 77 проверить OT01–05, запись, профиль Native и общую регрессию.
+
+Для группы 78 проверить OK01–05, повторить OT и общие сценарии инструментов.
+
+Для OK02 v1.1 сравнить ID на обеих сторонах вызова для четырёх профилей.
 
 ## Контрольные точки
 
@@ -1765,3 +1781,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.openrouter-chat.text. Приёмка текста OpenRouter Chat
 
 [Приёмка на попытке 4/14](../../specs/evidence/rust-m5/6-003.openrouter-chat.text/attempt-04.json). Осталось 10 попыток этого бюджета. Продуктовый коммит `7d6e2e01f782d81beb73b05a0a0b40c97b4d02a9`. Подключён точный пакет OpenRouter для stateless Chat. Подтверждены полный запрос с Claude, 37887, end_turn, подпись, 61/80/141 и четыре превышения лимита с последующими успехами. Прошли 46 целевых, 157 Rust при 10 пропущенных, 35 публичных и 35 кэшированных корневых задач. Без живого облака и Responses.
+
+### 6-003.openrouter-chat.tools. Приёмка инструментов OpenRouter Chat
+
+[Приёмка на попытке 4/14](../../specs/evidence/rust-m5/6-003.openrouter-chat.tools/attempt-04.json). Осталось 10 попыток этого бюджета. Продуктовый коммит `7f82c8a37b2bdd8b373ad1a572c3db4fd18069d3`. Полные тела двух запросов совпали с записью, включая подписанные данные. Вызов get_weather получил заданный тестом результат. Продукт не менялся. Прошли 17 целевых, 161 Rust при 10 пропущенных, HTTP OpenRouter и 35 кэшированных корневых задач. Для остальных 34 публичных проверок подтверждено совпадение бинарного файла с группой 77.
