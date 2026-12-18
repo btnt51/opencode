@@ -1,0 +1,340 @@
+{
+  "failure": {
+    "version": "2.3.2",
+    "fixtures": {
+      "healthy": "63c48bb1a9c6a5ed29a617de5dccaee42c03aaa0945ffa3aad7d16603b55274b",
+      "broken": "1a51a9b69cb89a1b69202f73eef4daf69f41cb9395c6905162daab5bef338abf"
+    },
+    "control": false,
+    "cases": [
+      {
+        "plugins": [
+          {
+            "id": "fixture.healthy",
+            "source": {
+              "type": "local",
+              "path": "healthy"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          },
+          {
+            "id": "fixture.broken",
+            "source": {
+              "type": "local",
+              "path": "broken"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "failed",
+              "error": "Plugin disabled after command.transform failed. Check server logs for details.",
+              "ref": "<ref>"
+            }
+          }
+        ],
+        "commands": [
+          {
+            "name": "fixture-shared",
+            "description": "HEALTHY"
+          }
+        ],
+        "integrations": [],
+        "rpc": {
+          "healthy": [
+            200,
+            {
+              "output": {
+                "owner": "healthy",
+                "input": {
+                  "probe": 0
+                }
+              }
+            }
+          ],
+          "broken": [
+            400,
+            {
+              "_tag": "RpcError",
+              "type": "rpc.unavailable",
+              "message": "RPC is unavailable: fixture.broken"
+            }
+          ]
+        },
+        "markers": {
+          "healthy": [
+            "registered"
+          ],
+          "broken": [
+            "registered",
+            "cleanup"
+          ]
+        }
+      },
+      {
+        "plugins": [
+          {
+            "id": "fixture.healthy",
+            "source": {
+              "type": "local",
+              "path": "healthy"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          },
+          {
+            "id": "fixture.broken",
+            "source": {
+              "type": "local",
+              "path": "broken"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "failed",
+              "error": "Plugin disabled after command.transform failed. Check server logs for details.",
+              "ref": "<ref>"
+            }
+          }
+        ],
+        "commands": [
+          {
+            "name": "fixture-shared",
+            "description": "HEALTHY"
+          }
+        ],
+        "integrations": [],
+        "rpc": {
+          "healthy": [
+            200,
+            {
+              "output": {
+                "owner": "healthy",
+                "input": {
+                  "probe": 1
+                }
+              }
+            }
+          ],
+          "broken": [
+            400,
+            {
+              "_tag": "RpcError",
+              "type": "rpc.unavailable",
+              "message": "RPC is unavailable: fixture.broken"
+            }
+          ]
+        },
+        "markers": {
+          "healthy": [
+            "registered"
+          ],
+          "broken": [
+            "registered",
+            "cleanup"
+          ]
+        }
+      }
+    ],
+    "final_markers": {
+      "healthy": [
+        "registered",
+        "cleanup"
+      ],
+      "broken": [
+        "registered",
+        "cleanup"
+      ]
+    }
+  },
+  "control": {
+    "version": "2.3.2",
+    "fixtures": {
+      "healthy": "63c48bb1a9c6a5ed29a617de5dccaee42c03aaa0945ffa3aad7d16603b55274b",
+      "broken": "1a51a9b69cb89a1b69202f73eef4daf69f41cb9395c6905162daab5bef338abf"
+    },
+    "control": true,
+    "cases": [
+      {
+        "plugins": [
+          {
+            "id": "fixture.healthy",
+            "source": {
+              "type": "local",
+              "path": "healthy"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          },
+          {
+            "id": "fixture.broken",
+            "source": {
+              "type": "local",
+              "path": "broken"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          }
+        ],
+        "commands": [
+          {
+            "name": "fixture-shared",
+            "description": "REPLACEMENT"
+          },
+          {
+            "name": "fixture-partial",
+            "description": "PARTIAL"
+          }
+        ],
+        "integrations": [
+          {
+            "id": "fixture-partial",
+            "name": "Fixture Partial",
+            "methods": [],
+            "connections": []
+          }
+        ],
+        "rpc": {
+          "healthy": [
+            200,
+            {
+              "output": {
+                "owner": "healthy",
+                "input": {
+                  "probe": 0
+                }
+              }
+            }
+          ],
+          "broken": [
+            200,
+            {
+              "output": {
+                "owner": "broken",
+                "input": {
+                  "probe": 0
+                }
+              }
+            }
+          ]
+        },
+        "markers": {
+          "healthy": [
+            "registered"
+          ],
+          "broken": [
+            "registered"
+          ]
+        }
+      },
+      {
+        "plugins": [
+          {
+            "id": "fixture.healthy",
+            "source": {
+              "type": "local",
+              "path": "healthy"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          },
+          {
+            "id": "fixture.broken",
+            "source": {
+              "type": "local",
+              "path": "broken"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          }
+        ],
+        "commands": [
+          {
+            "name": "fixture-shared",
+            "description": "REPLACEMENT"
+          },
+          {
+            "name": "fixture-partial",
+            "description": "PARTIAL"
+          }
+        ],
+        "integrations": [
+          {
+            "id": "fixture-partial",
+            "name": "Fixture Partial",
+            "methods": [],
+            "connections": []
+          }
+        ],
+        "rpc": {
+          "healthy": [
+            200,
+            {
+              "output": {
+                "owner": "healthy",
+                "input": {
+                  "probe": 1
+                }
+              }
+            }
+          ],
+          "broken": [
+            200,
+            {
+              "output": {
+                "owner": "broken",
+                "input": {
+                  "probe": 1
+                }
+              }
+            }
+          ]
+        },
+        "markers": {
+          "healthy": [
+            "registered"
+          ],
+          "broken": [
+            "registered"
+          ]
+        }
+      }
+    ],
+    "final_markers": {
+      "healthy": [
+        "registered",
+        "cleanup"
+      ],
+      "broken": [
+        "registered",
+        "cleanup"
+      ]
+    }
+  }
+}

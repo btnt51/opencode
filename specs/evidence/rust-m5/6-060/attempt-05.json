@@ -1,0 +1,861 @@
+{
+  "story": "6-060",
+  "task": "M5.11.r04",
+  "attempt": 5,
+  "status": "accepted",
+  "scope": "Исправить ключ словаря ожиданий без изменения условий. Проверить обе серии наблюдений и пересмотреть коррекции.",
+  "result": "На Linux ARM64 проверены все четыре операции M5.11. При ошибке трансформации отозваны регистрации отказавшего плагина, сосед работает. В положительном контроле доступны обе регистрации. 72 публичные проверки.",
+  "platform": "linux-arm64",
+  "product_revision": "aaad71ebe84a36f97fac9ab424ff0179b149cea3",
+  "product_branch": "epic-six",
+  "binary_sha256": "29b9cb9d5c2d122c4c7bca54124778206cf28219882d580ecf33804b557cffb7",
+  "cli_tree": "589d610d267b47a51e303f4f748084b70a64901d",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 57,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "036542fa3b3a3f99d73240fa118408091400e3592ecd098cc53112825f28f9d3",
+      "clippy": "122ae912a4bbae35fd6309dd1f36fb342021ed9bb0121a1716dc5bbaa47d1647",
+      "build": "58777e184ea19809a9d9f3dc0128c990230fa67a0ad52e56938f931d3091f5e3",
+      "cargo-tests": "cb2de9a8b04502ac64c02ee56dd36268d9908f3a0e299ddb226c34a43c16f963"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "f65ae1754d7271c91288cdd1b39d4ab455967d258c5bfcb508db03eb73cdec65"
+  },
+  "public": [
+    {
+      "suite": "rollback",
+      "passed": [
+        "test_failed_registration_rolls_back_partial_entries",
+        "test_static_goal_command_survives_plugin_failure",
+        "test_successful_registration_keeps_both_plugins"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4999099aa5692dda6995dc4ba56377ff9f9b47a9dc45b4c9ca0186ce8a88a2ce"
+    },
+    {
+      "suite": "bridge-failure",
+      "passed": [
+        "test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_failed_reload_invalidates_only_its_instance"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "73dc7921d8382ee105aa0fb603eac06b687623fa8add3a26ee2d08ed90f2b4bc"
+    },
+    {
+      "suite": "rpc",
+      "passed": [
+        "test_promise_and_effect_rpc_responses_remain_correlated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "98a5261f7bf64fc2938a710b61b79ceee73731a7285e2143ce56ddba1574d043"
+    },
+    {
+      "suite": "vcs-callback",
+      "passed": [
+        "test_native_git_reads_complete_while_primary_model_hook_is_held",
+        "test_public_callback_vcs_queries_are_exact_and_read_only"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b106894a9a790d127986a3b1d20e5374c636c0057df96176d0cbac6f87034066"
+    },
+    {
+      "suite": "reload",
+      "passed": [
+        "test_reload_replaces_plugin_and_retains_lifecycle_order"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b5190114d0368ea95b90e928ff52c7ac1a047d1ce16af40714ab7c6774b8896b"
+    },
+    {
+      "suite": "dispose",
+      "passed": [
+        "test_dispose_is_instance_scoped_and_reopen_starts_fresh",
+        "test_dispose_waits_for_child_cleanup_and_preserves_b"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e38d53b7ff4cf563aba690e59fbcab7340571c29d8ee48f2b0aac141e324af49"
+    },
+    {
+      "suite": "dispose-audit",
+      "passed": [
+        "test_dispose_is_instance_scoped_and_reopen_starts_fresh",
+        "test_dispose_waits_for_child_cleanup_and_preserves_b"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c512aa2bf578f00c557f71c58f18334096887394b4f5f50ee8d96b466ee73723"
+    },
+    {
+      "suite": "bridge",
+      "passed": [
+        "test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_open_failure_cleans_up_and_exits_nonzero",
+        "test_open_rpc_close_and_async_promise_cleanup",
+        "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_rpc_validation_state_and_missing_handler",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c2685125e62d1a06f1f8af636040a7e192651ad2097aa37ac831ee2e19a73b61"
+    },
+    {
+      "suite": "bridge-busy",
+      "passed": [
+        "test_active_model_release_and_competing_start_are_busy",
+        "test_cancel_is_cooperative_and_model_can_be_reused",
+        "test_close_waits_for_active_stream_cancellation",
+        "test_busy_handle_validation_precedence",
+        "test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+        "test_dispose_and_reload_cleanup_finish_before_close"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e9e5e30c301fca34900921944e9c46d0e682ea1cb4f3e697ba2c557dc6e8b6d8"
+    },
+    {
+      "suite": "rpc-cancel",
+      "passed": [
+        "test_dispose_cancels_pending_rpc_without_breaking_control_instance"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "526dda902abedd52527de927e0b9fe1b0014bd7218923be9a81b5d5a75e4f49d"
+    },
+    {
+      "suite": "source-failure",
+      "passed": [
+        "test_broken_local_source",
+        "test_dependency_leaf_missing_source",
+        "test_missing_git_source",
+        "test_registry_missing_source"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a91578831ad149a3d73bada4580760a73c8d4aedcd77a93417501aac4b99dabb"
+    },
+    {
+      "suite": "options",
+      "passed": [
+        "test_explicit_config_plugin_options_are_typed_and_scoped"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "01037894fd1914bf2b687499c6d40b6fba4f6cea4f14faa42aad5867242dbf26"
+    },
+    {
+      "suite": "login",
+      "passed": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3b12e8711463c384d69371dba4ba16554aa6257214d3ee4fd44f5ef43a856277"
+    },
+    {
+      "suite": "discovery",
+      "passed": [
+        "test_builtin_browser_can_be_disabled",
+        "test_builtin_browser_matches_public_fixture",
+        "test_config_directory_fallbacks",
+        "test_disable_options_keep_other_source_classes",
+        "test_document_skill_order_replacement_and_command_key_order",
+        "test_document_skill_paths_remote_cache_and_repeat_source",
+        "test_markdown_commands_and_yaml_descriptions",
+        "test_native_json_commands_are_replaced_without_moving_ids",
+        "test_skill_file_metadata_depth_and_exclusions",
+        "test_skill_source_order_and_duplicate_id_precedence",
+        "test_user_browser_replaces_builtin"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5e9fd2d3a0e8577f5d6dca4f5eb00b9de3af88f0712498f103b7bb0a3c8ea94a"
+    },
+    {
+      "suite": "priority",
+      "passed": [
+        "test_independent_names",
+        "test_priority_fixture_and_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "56024ae11c7a0915cd0ae8d05b7d1fc96c280b347f98bd4ce6c2faccaa00485c"
+    },
+    {
+      "suite": "invocation",
+      "passed": [
+        "test_allowed_invocation_creates_only_expected_marker_and_history",
+        "test_invocation_with_explicit_shell_deny_is_rejected",
+        "test_invocation_without_shell_allow_is_rejected",
+        "test_project_command_and_self_assigned_policy_are_not_authority",
+        "test_shell_syntax_in_user_input_is_not_executed"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a4a2f98eff8a690c9adcd2379a044e1c5ffbff4740b362b72530698c0b4ac523"
+    },
+    {
+      "suite": "goal",
+      "passed": [
+        "test_goal_command_and_rpc_follow_plugin_configuration"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1700a5d523cbce250ace3b1e75b3eb56cbb414220fba19a7161971f1b847b736"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4de05b4dfe6517c4a4de0b9be2a90284612a090c1a56098563cf955d82d21a0d"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3cbb055e06d4dbdbc2492834de67ab74a96cdda7c71a51777c287c1d1c4854fb"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "55352674481202f4f45c4d9e547a4de11079282858229fa1bc4dea368e3a111c"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Н 6-060. Два изолированных профиля 2.3.2. Одни Effect-плагины, ошибка в command.transform и отдельный контроль без ошибки. По два чтения и вызова каждого RPC.",
+    "original_binary_sha256": "8dc3e064962c7c5cedfcbd2c80a550c6c5523fd692f2383a51fb41f1e8d5452f",
+    "inputs": {
+      "specs/evidence/rust-m5/6-060/reference.json.gz": "4226c9fc44602a08a06b7c811f8fd947b360a701ace00b5d211fb0110a9ec3e1",
+      "specs/evidence/rust-m5/6-060/control.json.gz": "c35303010c5ae3ec13e8c804208ae91a3a6adb032675ba1da370e72e9d29eeb3",
+      "specs/evidence/rust-m5/6-060/reference-scope.md": "43b96970cce09040181980ec83031cfcdf23d41e9806c498a7d76f799814bfe9",
+      "specs/evidence/rust-m5/6-060/observe-rollback.py": "2eb1a7da11344471b31e20ce70b8b092c482a6a7ecf2ae2f205f1ac87ac59bc6",
+      "specs/evidence/rust-m5/6-060/public.json": "fd5727cfbe21b03d9954365ef8d079dfc99801e519756cf2cf9ec40c8db1e9ce",
+      "specs/evidence/rust-m5/6-060/project.py": "692362fe12be3a778c270e867956c9e5eff46f610b884e3ddbb90a1a38a600eb",
+      "specs/evidence/rust-m5/6-060/healthy.js": "63c48bb1a9c6a5ed29a617de5dccaee42c03aaa0945ffa3aad7d16603b55274b",
+      "specs/evidence/rust-m5/6-060/broken.js": "1a51a9b69cb89a1b69202f73eef4daf69f41cb9395c6905162daab5bef338abf",
+      "specs/evidence/rust-m5/6-057/attempt-02.json": "dcd9556652de0366f8c009d89ae5787050958e65aee4f7ff3ce634b7f8f5d579",
+      "specs/evidence/rust-m5/6-058/attempt-01.json": "71230e58b791603ec3808c891790b54586e27b17d993cdfabca435a508797764",
+      "specs/evidence/rust-m5/6-059/attempt-02.json": "12a0cae607fbcf35c0c61c0c762ab077e0feb7049a1fe023b29b1f29d06f6757",
+      "specs/evidence/rust-m5/6-047/attempt-03.json": "7ca4ea861d70ebb3545f17a19832aef8faca2fde08c0aeedbe0866f1d2da63d1",
+      "specs/rust-m1c-public-contract.md": "355844f8d49fb9b0a3dfcfa0ac27936b25167e0622b69ddb1115f00442c2489e",
+      "specs/evidence/rust-m5/6-060/verification.md": "a44451c51d5933f3a43318a155f76ce12307fe0a479322f31abc5271309ca26f"
+    },
+    "pinned_files": {
+      "packages/core/src/plugin/module.ts": "b86b6f84b06ba89796618ee36db1bcb7364200107fa80e0f31296645804a1bb2",
+      "packages/core/src/plugin/supervisor.ts": "160341c6f193e6fb0d1b709200485fab6a6b30fe4f1eae6037d21acc732b4745",
+      "packages/core/test/plugin-failure.test.ts": "f7c1dd4b6d4722f3bc97d7b663fbbd9de7992ed464573b43cd8e8430ebd642e6",
+      "packages/core/src/command.ts": "2bcc84fb0d28480e9023223a67b3c197fc2abd2ef4acd63f410c0bd278c770fe",
+      "packages/core/src/integration.ts": "0f1f3db2541b39d558682825572e626cbf299800c8744718d2681ad4d5109a22",
+      "packages/server/src/handlers/rpc.ts": "d812442f494b689b219ceafff2ac4bc7d881d1da3e3dc8da1fcf5fe2147c7219",
+      "packages/plugin/src/effect/command.ts": "cb849fa43bce77e711982f4213f0de688a6a76f0bd862e784fe9c52b166cf529",
+      "packages/plugin/src/effect/integration.ts": "745f79056569ec4131b6858f136a466366b459081888607609293a2ab6e47b65"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "f524c42c79ee462c1181b5de4966ecf3dba87965972d80928cbb8e97d5ff5be9",
+  "briefs": {
+    "rust-m5-rollback-tester-v1.0.md": "b083bfeb5b1dcd2c60770e59d67ea86472041b425fb2bf4d4237b1e47de82316",
+    "rust-m5-rollback-implementation-v1.0.md": "d93ecc3833a75fcc032bbda46a14ab70ea578f910d09591e8daa40fdddc9853b"
+  },
+  "changes": [
+    "rust/bridge-host/main.ts",
+    "rust/bridge-host/sdk.ts",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/e2e/tests/plugin-rollback/test_plugin_rollback.py"
+  ],
+  "public_passed": 72,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m1c_bridge.py",
+      "git_object": "c766c22ddad85efed88af2153ea8c7c39ac137a9"
+    },
+    {
+      "path": "rust/e2e/fixtures/m1c",
+      "git_object": "8cebe48b198f178d8b144809a8e71a071a8157a6"
+    },
+    {
+      "path": "rust/e2e/tests/rpc-correlation",
+      "git_object": "5f3092a1e96685c83ba2284d328f6583adae9cc3"
+    },
+    {
+      "path": "rust/e2e/tests/rpc-cancellation",
+      "git_object": "617d17b5dfc9b88929528397216a8a234a7e259b"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-reload",
+      "git_object": "81747ad95da2313bbfda5f4d4892c5eea200e2a6"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-dispose",
+      "git_object": "b255e63d1b06ba6c9b6683844252f633879092f0"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-source-failure",
+      "git_object": "8dd7c655fde421fe3c6983212ab7297f29954a63"
+    },
+    {
+      "path": "rust/e2e/tests/plugin-options",
+      "git_object": "7e4868b98a0d6546ad3261c0c5bf5a0ea74cfbf0"
+    },
+    {
+      "path": "rust/e2e/tests/vcs-callback",
+      "git_object": "6802956519b18fabfd48696e5e2ae535f504d750"
+    },
+    {
+      "path": "rust/e2e/tests/login-hook",
+      "git_object": "21529b53b5628b495855c92f9f5673c7bf5f3a03"
+    },
+    {
+      "path": "rust/e2e/tests/skill-discovery",
+      "git_object": "01abe70c66d1fe635e0e2cd8018a8b99404dddd1"
+    },
+    {
+      "path": "rust/e2e/tests/skill-priority",
+      "git_object": "5910d247e099fa6a9a66953a4cb0734dfffe729e"
+    },
+    {
+      "path": "rust/e2e/tests/goal-discovery",
+      "git_object": "99a8da73cce9a824146d47a39d8d966520396ec4"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    }
+  ],
+  "requirements": "RB01–RB05",
+  "qualification": {
+    "profiles": {
+      "failure": {
+        "version": "2.3.2",
+        "fixtures": {
+          "healthy": "63c48bb1a9c6a5ed29a617de5dccaee42c03aaa0945ffa3aad7d16603b55274b",
+          "broken": "1a51a9b69cb89a1b69202f73eef4daf69f41cb9395c6905162daab5bef338abf"
+        },
+        "control": false,
+        "cases": [
+          {
+            "plugins": [
+              {
+                "id": "fixture.healthy",
+                "source": {
+                  "type": "local",
+                  "path": "healthy"
+                },
+                "features": {
+                  "server": true
+                },
+                "state": {
+                  "status": "active"
+                }
+              },
+              {
+                "id": "fixture.broken",
+                "source": {
+                  "type": "local",
+                  "path": "broken"
+                },
+                "features": {
+                  "server": true
+                },
+                "state": {
+                  "status": "failed",
+                  "error": "Plugin disabled after command.transform failed. Check server logs for details.",
+                  "ref": "<ref>"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "name": "fixture-shared",
+                "description": "HEALTHY"
+              }
+            ],
+            "integrations": [],
+            "rpc": {
+              "healthy": [
+                200,
+                {
+                  "output": {
+                    "owner": "healthy",
+                    "input": {
+                      "probe": 0
+                    }
+                  }
+                }
+              ],
+              "broken": [
+                400,
+                {
+                  "_tag": "RpcError",
+                  "type": "rpc.unavailable",
+                  "message": "RPC is unavailable: fixture.broken"
+                }
+              ]
+            },
+            "markers": {
+              "healthy": [
+                "registered"
+              ],
+              "broken": [
+                "registered",
+                "cleanup"
+              ]
+            }
+          },
+          {
+            "plugins": [
+              {
+                "id": "fixture.healthy",
+                "source": {
+                  "type": "local",
+                  "path": "healthy"
+                },
+                "features": {
+                  "server": true
+                },
+                "state": {
+                  "status": "active"
+                }
+              },
+              {
+                "id": "fixture.broken",
+                "source": {
+                  "type": "local",
+                  "path": "broken"
+                },
+                "features": {
+                  "server": true
+                },
+                "state": {
+                  "status": "failed",
+                  "error": "Plugin disabled after command.transform failed. Check server logs for details.",
+                  "ref": "<ref>"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "name": "fixture-shared",
+                "description": "HEALTHY"
+              }
+            ],
+            "integrations": [],
+            "rpc": {
+              "healthy": [
+                200,
+                {
+                  "output": {
+                    "owner": "healthy",
+                    "input": {
+                      "probe": 1
+                    }
+                  }
+                }
+              ],
+              "broken": [
+                400,
+                {
+                  "_tag": "RpcError",
+                  "type": "rpc.unavailable",
+                  "message": "RPC is unavailable: fixture.broken"
+                }
+              ]
+            },
+            "markers": {
+              "healthy": [
+                "registered"
+              ],
+              "broken": [
+                "registered",
+                "cleanup"
+              ]
+            }
+          }
+        ],
+        "final_markers": {
+          "healthy": [
+            "registered",
+            "cleanup"
+          ],
+          "broken": [
+            "registered",
+            "cleanup"
+          ]
+        }
+      },
+      "control": {
+        "version": "2.3.2",
+        "fixtures": {
+          "healthy": "63c48bb1a9c6a5ed29a617de5dccaee42c03aaa0945ffa3aad7d16603b55274b",
+          "broken": "1a51a9b69cb89a1b69202f73eef4daf69f41cb9395c6905162daab5bef338abf"
+        },
+        "control": true,
+        "cases": [
+          {
+            "plugins": [
+              {
+                "id": "fixture.healthy",
+                "source": {
+                  "type": "local",
+                  "path": "healthy"
+                },
+                "features": {
+                  "server": true
+                },
+                "state": {
+                  "status": "active"
+                }
+              },
+              {
+                "id": "fixture.broken",
+                "source": {
+                  "type": "local",
+                  "path": "broken"
+                },
+                "features": {
+                  "server": true
+                },
+                "state": {
+                  "status": "active"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "name": "fixture-shared",
+                "description": "REPLACEMENT"
+              },
+              {
+                "name": "fixture-partial",
+                "description": "PARTIAL"
+              }
+            ],
+            "integrations": [
+              {
+                "id": "fixture-partial",
+                "name": "Fixture Partial",
+                "methods": [],
+                "connections": []
+              }
+            ],
+            "rpc": {
+              "healthy": [
+                200,
+                {
+                  "output": {
+                    "owner": "healthy",
+                    "input": {
+                      "probe": 0
+                    }
+                  }
+                }
+              ],
+              "broken": [
+                200,
+                {
+                  "output": {
+                    "owner": "broken",
+                    "input": {
+                      "probe": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "markers": {
+              "healthy": [
+                "registered"
+              ],
+              "broken": [
+                "registered"
+              ]
+            }
+          },
+          {
+            "plugins": [
+              {
+                "id": "fixture.healthy",
+                "source": {
+                  "type": "local",
+                  "path": "healthy"
+                },
+                "features": {
+                  "server": true
+                },
+                "state": {
+                  "status": "active"
+                }
+              },
+              {
+                "id": "fixture.broken",
+                "source": {
+                  "type": "local",
+                  "path": "broken"
+                },
+                "features": {
+                  "server": true
+                },
+                "state": {
+                  "status": "active"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "name": "fixture-shared",
+                "description": "REPLACEMENT"
+              },
+              {
+                "name": "fixture-partial",
+                "description": "PARTIAL"
+              }
+            ],
+            "integrations": [
+              {
+                "id": "fixture-partial",
+                "name": "Fixture Partial",
+                "methods": [],
+                "connections": []
+              }
+            ],
+            "rpc": {
+              "healthy": [
+                200,
+                {
+                  "output": {
+                    "owner": "healthy",
+                    "input": {
+                      "probe": 1
+                    }
+                  }
+                }
+              ],
+              "broken": [
+                200,
+                {
+                  "output": {
+                    "owner": "broken",
+                    "input": {
+                      "probe": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "markers": {
+              "healthy": [
+                "registered"
+              ],
+              "broken": [
+                "registered"
+              ]
+            }
+          }
+        ],
+        "final_markers": {
+          "healthy": [
+            "registered",
+            "cleanup"
+          ],
+          "broken": [
+            "registered",
+            "cleanup"
+          ]
+        }
+      }
+    },
+    "process_audit": {
+      "binary_sha256": "29b9cb9d5c2d122c4c7bca54124778206cf28219882d580ecf33804b557cffb7",
+      "bridge": 37,
+      "host": 38,
+      "child": 56,
+      "ready": [
+        1797589673.339558
+      ],
+      "reaped": [
+        1797589675.038858
+      ],
+      "replies": {
+        "resource-dispose-a": [
+          1797589675.310684
+        ],
+        "resource-b-after": [
+          1797589675.324014
+        ]
+      }
+    },
+    "additional_native_controls": [
+      "ordinary-check",
+      "opencode.bridge.state"
+    ]
+  },
+  "candidate_m5_11": {
+    "binary_sha256": "29b9cb9d5c2d122c4c7bca54124778206cf28219882d580ecf33804b557cffb7",
+    "product_revision": "aaad71ebe84a36f97fac9ab424ff0179b149cea3",
+    "platform": "linux-arm64",
+    "operations": [
+      {
+        "id": "M5.11.r01",
+        "checks": {
+          "vcs-callback": [
+            "test_native_git_reads_complete_while_primary_model_hook_is_held",
+            "test_public_callback_vcs_queries_are_exact_and_read_only"
+          ],
+          "rpc": [
+            "test_promise_and_effect_rpc_responses_remain_correlated"
+          ]
+        }
+      },
+      {
+        "id": "M5.11.r02",
+        "checks": {
+          "reload": [
+            "test_reload_replaces_plugin_and_retains_lifecycle_order"
+          ]
+        }
+      },
+      {
+        "id": "M5.11.r03",
+        "checks": {
+          "dispose": [
+            "test_dispose_is_instance_scoped_and_reopen_starts_fresh",
+            "test_dispose_waits_for_child_cleanup_and_preserves_b"
+          ],
+          "dispose-audit": [
+            "test_dispose_is_instance_scoped_and_reopen_starts_fresh",
+            "test_dispose_waits_for_child_cleanup_and_preserves_b"
+          ]
+        }
+      },
+      {
+        "id": "M5.11.r04",
+        "checks": {
+          "rollback": [
+            "test_failed_registration_rolls_back_partial_entries",
+            "test_static_goal_command_survives_plugin_failure",
+            "test_successful_registration_keeps_both_plugins"
+          ]
+        }
+      }
+    ]
+  },
+  "limits": "Явно выбранные локальные плагины Effect, команда, интеграция и RPC после отказа при первоначальной активации. Не проверены восстановление версии с ошибкой, сохранение ошибки при перезапуске и произвольные трансформации.",
+  "review_triage": "Первый typecheck выявил несоответствие типа входа RPC. После исправления ревью RB04 потребовало отделить команды явно выбранных источников от встроенных команд SDK. Добавлены проверки встроенной, отключённой и статической goal. По Н уточнена готовность после чтения команд и исправлен ключ словаря теста. Сохранены 35 секунд и обе серии RPC. Повторное ревью CLEAR."
+}
