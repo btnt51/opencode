@@ -32058,7 +32058,84 @@
           "product_revision": "d2f7d64dc01ce8116e287ffd7ce416b496937d57"
         }
       ]
+    },
+    "M5.03.r.openrouter-chat.text": {
+      "budget_id": "M5.03.r.openrouter-chat.text",
+      "aliases": [
+        "6-003.openrouter-chat.text"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.openrouter-chat.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.openrouter-chat.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T21:22:37.077181+00:00",
+          "scope": "Группа 77 OpenRouter Chat. Установить контракт запроса, потока и EOF, сравнить с релизом и проверить Rust.",
+          "ended_at": "2026-12-18T21:31:02.852269+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openrouter-chat.text/attempt-01.json",
+              "sha256": "7a593a434d03b77acaf50c8fad77b2396999f6f70aa0b8fe855aeb49dae08eea"
+            }
+          ],
+          "reason": "Статическая сверка OT01 с pin показала лишние cache_control у обычного openai/gpt-4o-mini. Ранняя сборка не принята."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T21:31:03.803622+00:00",
+          "scope": "Исправить выбор автоматических меток по cache-policy.ts и сохранить целые значения бюджета reasoning в JSON. Повторить проверку.",
+          "ended_at": "2026-12-18T21:41:17.567018+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openrouter-chat.text/attempt-02.json",
+              "sha256": "36ddf5c28347c8d92baa098fb96170f54293f9d8221bbce49d16916c9ecc3e4d"
+            }
+          ],
+          "reason": "Тест OT02 не компилируется при сравнении Value с &String. В проверке Claude ожидается строка вместо массива с меткой кеша."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T21:42:11.087603+00:00",
+          "scope": "Аналитик подтвердил профили GPT и Claude. Исправить проверки public API, ожидание агента, сверить все OT на сборке второго цикла.",
+          "ended_at": "2026-12-18T21:49:42.353800+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openrouter-chat.text/attempt-03.json",
+              "sha256": "a2f4bbbd0bac17dc2af749e1a43627e3b78ef0416d0e7913cb5de959f7c6a3b3"
+            }
+          ],
+          "reason": "E0599 в тесте сверки eventCounts. После String.as_str() уже получен &str."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-18T21:49:43.668210+00:00",
+          "scope": "Исправить сравнение, тип текста и независимые запросы, проверить OT01–05.",
+          "ended_at": "2026-12-18T22:16:25.512216+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openrouter-chat.text/attempt-04.json",
+              "sha256": "2330274739c29eb9fb5670ced8c0b279bb0c2f50d1c809eaabeb64b5ffdca66e"
+            }
+          ],
+          "outcome": "Группа 77 принята. Десять общих и двенадцать собственных сценариев OpenRouter, запись Claude с чистым EOF и четыре отказа по лимитам с восстановлением. 157 Rust и 35 публичных проверок.",
+          "product_revision": "7d6e2e01f782d81beb73b05a0a0b40c97b4d02a9"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T21:22:13.682527+00:00"
+  "updated_at": "2026-12-18T22:16:25.512216+00:00"
 }

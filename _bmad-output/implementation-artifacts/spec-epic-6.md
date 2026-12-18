@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-mistral-errors-implementation-v1.0.md]
+context: [specs/rust-m5-router-text-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -595,6 +595,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-mistral-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-mistral-errors-tester-v1.0.md) проверить группу 50 и итог всех пяти групп.
 
+### 6-003.openrouter-chat.text. Текст OpenRouter Chat
+
+По [заданию исполнителю](../../specs/rust-m5-router-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-router-text-tester-v1.0.md) подключить OpenRouter Chat и подтвердить группу 77.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1050,6 +1054,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью ME01–04 прошло без замечаний. Дополнительная трассировка подтвердила wait4 с кодом выхода 0, ECONNREFUSED и удаление собственного каталога после завершения дочернего потребителя.
 
+### 6-003.openrouter-chat.text. Полнота группы 77 OpenRouter Chat
+
+Независимое ревью OT01–05 прошло без замечаний. Статическая сверка до приёмки выявила лишние автоматические метки кеша у GPT. Выбор зависит от модели и настроек совместимости. Исправлены два сбоя сравнения типов в новых тестах.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1300,6 +1308,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 51 проверить MR01–05 и прежние проверки общего формирования ответа.
 
 Для группы 50 проверить ME01–04 и все группы Mistral на одном кандидате.
+
+Для группы 77 проверить OT01–05, запись, профиль Native и общую регрессию.
 
 ## Контрольные точки
 
@@ -1751,3 +1761,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.mistral-chat.errors. Приёмка пяти групп Mistral Chat
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.mistral-chat.errors/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `d2f7d64dc01ce8116e287ffd7ce416b496937d57`. На одном кандидате проверены 11 ячеек Mistral Chat. Прошли 47 целевых, 154 Rust при 10 пропущенных, HTTP Mistral, прерывание провайдера и 35 кэшированных корневых задач. Для остальных 32 публичных проверок подтверждено совпадение бинарного файла с группой 53. Поведение отмены наблюдалось только на Rust.
+
+### 6-003.openrouter-chat.text. Приёмка текста OpenRouter Chat
+
+[Приёмка на попытке 4/14](../../specs/evidence/rust-m5/6-003.openrouter-chat.text/attempt-04.json). Осталось 10 попыток этого бюджета. Продуктовый коммит `7d6e2e01f782d81beb73b05a0a0b40c97b4d02a9`. Подключён точный пакет OpenRouter для stateless Chat. Подтверждены полный запрос с Claude, 37887, end_turn, подпись, 61/80/141 и четыре превышения лимита с последующими успехами. Прошли 46 целевых, 157 Rust при 10 пропущенных, 35 публичных и 35 кэшированных корневых задач. Без живого облака и Responses.
