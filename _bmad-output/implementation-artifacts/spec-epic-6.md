@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-groq-errors-implementation-v1.0.md]
+context: [specs/rust-m5-mini-text-implementation-v1.1.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -515,6 +515,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-groq-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-groq-errors-tester-v1.0.md) проверить два восстановления и закрытие соединения до завершения клиента.
 
+### 6-003.minimax-chat.text. Текст MiniMax Chat
+
+По [заданию исполнителю](../../specs/rust-m5-mini-text-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-mini-text-tester-v1.1.md) подключить MiniMax Chat, разделить профили Messages и Responses и сверить исходный EOF.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -890,6 +894,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Два сбоя подготовки акта исправлены после сверки с аналитиком. Для Groq выделены проверка типов и транспортный сценарий вместо приравнивания к OpenAI. Независимое ревью GE01–GE04 прошло без замечаний.
 
+### 6-003.minimax-chat.text. Полнота группы 47 MiniMax Chat
+
+В v1.1 уточнён исходный EOF. После ошибки подготовки брифов и E0618 в новом тесте аналитик подтвердил контракт, исправлено затенение локальным именем. Независимое ревью MT01–MT05 без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1100,6 +1108,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 31 сравнить полный HTTP-запрос и SSE с записью, выполнить GR04 и полный набор Rust.
 
 Для группы 30 сверить семь назначений, выполнить GE04 и полный набор Rust на одном кандидате.
+
+Для группы 47 выполнить MT05, повторить M4, проверки других пакетов и полный набор Rust.
 
 ## Контрольные точки
 
@@ -1471,3 +1481,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.groq-chat.errors. Ошибки, отмена и восстановление Groq Chat
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.groq-chat.errors/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `1d168455f50f3595fcfab175b2e69acbc803bb20`. 23 целевых теста из 121 успешного Rust, 10 пропущено. Два публичных сценария повторены, 28 сохранены по идентичному хешу бинарного файла. Облачный сервис не проверялся.
+
+### 6-003.minimax-chat.text. Текстовый маршрут MiniMax Chat
+
+[Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.minimax-chat.text/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `38d5fbc4cd0be667b8f1be20331cece39c4e0687`. 26 целевых тестов из 124 успешных Rust, 10 пропущено. 31 публичная проверка на новой сборке и 35 кэшированных задач корневой проверки прошли. Две привязки других API оставлены как анализ кода.

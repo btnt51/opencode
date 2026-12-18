@@ -31134,7 +31134,70 @@
           "product_revision": "1d168455f50f3595fcfab175b2e69acbc803bb20"
         }
       ]
+    },
+    "M5.03.r.minimax-chat.text": {
+      "budget_id": "M5.03.r.minimax-chat.text",
+      "aliases": [
+        "6-003.minimax-chat.text"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.minimax-chat.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.minimax-chat.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T15:26:46.746871+00:00",
+          "scope": "MiniMax Chat, группа 47. Сопоставить прямой текстовый запрос, потоковый ответ и EOF с релизом.",
+          "ended_at": "2026-12-18T15:30:10.511040+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.minimax-chat.text/attempt-01.json",
+              "sha256": "23ac496cb78b35609ac028719e1d9b92e178bfb130eee8011deab87a6304de68"
+            }
+          ],
+          "reason": "Подготовка брифов прервалась на синтаксической ошибке команды записи до изменения файлов."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-18T15:30:10.858011+00:00",
+          "scope": "Записать уточнённые брифы MT01–MT05 v1.1 и проверить реализацию MiniMax Chat.",
+          "ended_at": "2026-12-18T15:35:13.025647+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.minimax-chat.text/attempt-02.json",
+              "sha256": "3f31e157859b11b7e5b01b1860ec9f0a496bf104c2cf1f99116d4e8c5e7affd0"
+            }
+          ],
+          "reason": "Новый тест не компилируется. Локальное значение caller перекрывает функцию в minimax_chat_text.rs:247."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-18T15:35:46.159460+00:00",
+          "scope": "Исправить E0618 только в новом тесте. Повторить все проверки MT01–MT05 v1.1 после повторного анализа контракта.",
+          "ended_at": "2026-12-18T15:54:37.700813+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.minimax-chat.text/attempt-03.json",
+              "sha256": "22ed80cd3e38d7b485d3088b78cd3688f1aa8f8c9efbfbc9a82de2ea62c7c4bb"
+            }
+          ],
+          "outcome": "MiniMax Chat доступен через точный пакет для stateless генерации. Запись M3 и синтетический [DONE] дали равные результаты. Сохранены 179 входных токенов, включая 128 из кеша, 3 выходных и отсутствие рассуждения.",
+          "product_revision": "38d5fbc4cd0be667b8f1be20331cece39c4e0687"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-18T15:26:26.783858+00:00"
+  "updated_at": "2026-12-18T15:54:37.700813+00:00"
 }
