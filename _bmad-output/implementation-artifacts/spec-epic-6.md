@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-chat-usage-implementation-v1.0.md]
+context: [specs/rust-m5-chat-reason-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -467,6 +467,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-chat-usage-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-chat-usage-tester-v1.0.md) проверить восемь сценариев провайдера и две общие проверки обработки событий.
 
+### 6-003.openai-chat.reasoning-continuation. Метаданные рассуждений
+
+По [заданию исполнителю](../../specs/rust-m5-chat-reason-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-chat-reason-tester-v1.0.md) проверить четыре сценария провайдера и две общие проверки, включая явное продолжение.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -794,6 +798,10 @@ MF02 исправлен по наблюдению 2.3.2 для payload.text, MF0
 
 При первой сверке добавлены отсутствующие примеры верхнеуровневых reasoning_tokens и полное сравнение пространства метаданных DeepSeek. Для известного входа без разбивки nonCachedInputTokens равен числу входных токенов. Семь целевых тестов прошли. Независимое ревью UC01–05 завершено без замечаний.
 
+### 6-003.openai-chat.reasoning-continuation. Полнота группы 66
+
+Независимое ревью RN01–05 завершено без замечаний. Условное продолжение проверено через явную передачу сообщения. У него нет отдельного наблюдения Original, и результат не распространяется на серверное хранение состояния.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -980,6 +988,8 @@ MF02 исправлен по наблюдению 2.3.2 для payload.text, MF0
 Для 6-003.openai-chat.tools выполнить cargo test --test openai_chat_tools и прежние проверки text, продуктовой генерации и M2A echo с двумя шагами.
 
 Для 6-003.openai-chat.usage-cache запустить cargo test --test openai_chat_usage_cache, прежние text/tools и продуктовые регрессии.
+
+Для 6-003.openai-chat.reasoning-continuation выполнить cargo test --test openai_chat_reasoning_continuation, прежние text/tools/usage-cache и продуктовые регрессии.
 
 ## Контрольные точки
 
@@ -1303,3 +1313,7 @@ MF02 исправлен по наблюдению 2.3.2 для payload.text, MF0
 ### 6-003.openai-chat.usage-cache. Кеш и учёт токенов OpenAI Chat
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.openai-chat.usage-cache/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `b907ce02bb54c371dd230fa13e8a7328efc78b03`. Группа 69 охватывает восемь именованных сценариев провайдера и два общих. Проверены HTTP/SSE, выбор ключа кеша, учёт reasoning, стоимость Copilot, сохранение исходного usage, метаданные и повторная передача DeepSeek, порядок событий и выбор итогового usage. Реальные облачные списания и исторические пропуски не квалифицированы.
+
+### 6-003.openai-chat.reasoning-continuation. Метаданные рассуждений и продолжение OpenAI Chat
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.openai-chat.reasoning-continuation/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `58577f86318870a303f326d65a1983f9c6f1b293`. Группа 66 проверена через HTTP/SSE и from_events. Поздняя подпись, сводка Kimi, смена поля и неизвестный тип проверены в фактическом следующем запросе. Проверены порядок событий и замена текста по ID. Прежние проекции generate сохранены.
