@@ -1,0 +1,10 @@
+# Реализация M5.03.r.meta-messages.usage-cache v1.0
+Группа 39, база 516e271808, семь inherited и два shared. MU01–05. Только тесты. Подтвердить статически существующее поведение usage и cache без правок. Сохранить M4, ограничения и очистку. Не менять файлы. Нового Original не требуется. Запуски выполняет координатор.
+
+## Публичный контракт M5.03.r.meta-messages.usage-cache v1.0
+Точечно дополнить принятый rust/cli/tests/meta_messages_tools.rs. Прежние inputs, HTTP-приёмник, полные body comparisons и остальные assertions сохранить.
+MU01. Повторить без изменений перечисленные ниже общие проверки и прежние проверки Messages.
+MU02. В существующей цепочке из двух запросов Meta проверить inputTokens и nonCachedInputTokens по 564, outputTokens 97, totalTokens 661, reasoningTokens 29 в первом ответе. Во втором inputTokens и nonCachedInputTokens по 152, outputTokens 55, totalTokens 207, reasoningTokens 38. Значения должны совпадать в generate_result.usage, from_events(result.events).usage и usage событий step-finish/finish. Начальные 0/0 заменяются итоговыми значениями.
+MU03. Полная usage.providerMetadata соответственно {"meta":{"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"input_tokens":564,"output_tokens":97,"output_tokens_details":{"thinking_tokens":29}}} и {"meta":{"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"input_tokens":152,"output_tokens":55,"output_tokens_details":{"thinking_tokens":38}}}. Cost отсутствует, cacheReadInputTokens и cacheWriteInputTokens явно 0. Не прибавлять thinking повторно.
+MU04. Сохранить ровно два настоящих POST и все прежние body/cache/replay сравнения. Повторить MT с прежними adaptive/enabled счётчиками.
+MU05. Только указанный файл, без нового target, fixture, env или внешнего запроса. Прежние публичные API и loopback. Координатор запускает из rust/cli cargo test --release --locked --offline --test meta_messages_tools --test meta_messages_text --test anthropic_messages_text --test anthropic_messages_tools --test anthropic_messages_usage_cache --test openai_chat_usage_cache и python3 tests/test_meta_messages_product.py -v.
