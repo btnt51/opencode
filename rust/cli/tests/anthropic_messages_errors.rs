@@ -30,6 +30,7 @@ struct Profile {
     base_path: &'static str,
     request_target: &'static str,
     auth_header: AuthHeader,
+    has_anthropic_version: bool,
 }
 
 const ANTHROPIC: Profile = Profile {
@@ -40,6 +41,7 @@ const ANTHROPIC: Profile = Profile {
     base_path: "/v1",
     request_target: "/v1/messages?beta=true",
     auth_header: AuthHeader::XApiKey,
+    has_anthropic_version: true,
 };
 
 const ALIBABA: Profile = Profile {
@@ -50,6 +52,7 @@ const ALIBABA: Profile = Profile {
     base_path: "/apps/anthropic/v1",
     request_target: "/apps/anthropic/v1/messages",
     auth_header: AuthHeader::Bearer,
+    has_anthropic_version: true,
 };
 
 const ZAI: Profile = Profile {
@@ -60,9 +63,21 @@ const ZAI: Profile = Profile {
     base_path: "/api/anthropic/v1",
     request_target: "/api/anthropic/v1/messages",
     auth_header: AuthHeader::Bearer,
+    has_anthropic_version: true,
 };
 
-const PROFILES: [Profile; 3] = [ANTHROPIC, ALIBABA, ZAI];
+const META: Profile = Profile {
+    name: "meta",
+    model: "muse-spark-1.3",
+    provider: "meta",
+    route: "meta-messages",
+    base_path: "/v1",
+    request_target: "/v1/messages",
+    auth_header: AuthHeader::Bearer,
+    has_anthropic_version: false,
+};
+
+const PROFILES: [Profile; 4] = [ANTHROPIC, ALIBABA, ZAI, META];
 
 fn profile_named(name: &str) -> Profile {
     PROFILES
@@ -257,15 +272,34 @@ fn serve_sequence(
 fn validate_request(request: &Request, profile: Profile, key: &str) {
     assert_eq!(request.method, "POST");
     assert_eq!(request.target, profile.request_target);
-    assert_eq!(
-        request
-            .headers
-            .iter()
-            .filter(|(name, value)| name == "anthropic-version" && value == "2023-06-01")
-            .count(),
-        1,
-        "Anthropic version header"
-    );
+    let version_headers = request
+        .headers
+        .iter()
+        .filter(|(name, _)| name == "anthropic-version")
+        .count();
+    if profile.has_anthropic_version {
+        assert_eq!(
+            request
+                .headers
+                .iter()
+                .filter(|(name, value)| name == "anthropic-version" && value == "2023-06-01")
+                .count(),
+            1,
+            "Anthropic version header"
+        );
+    } else {
+        assert_eq!(
+            version_headers, 0,
+            "Meta profile must omit anthropic-version"
+        );
+    }
+    if profile.name == "meta" {
+        assert_eq!(
+            request.body["thinking"],
+            json!({"type":"adaptive","display":"omitted"}),
+            "Meta default thinking configuration"
+        );
+    }
     match profile.auth_header {
         AuthHeader::XApiKey => {
             let keys: Vec<&str> = request
