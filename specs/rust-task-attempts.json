@@ -32576,7 +32576,70 @@
           "product_revision": "a624d6cb09e2f45767b0e4a6717b5d7ea07f7fc6"
         }
       ]
+    },
+    "M5.03.r.alibaba-messages.text": {
+      "budget_id": "M5.03.r.alibaba-messages.text",
+      "aliases": [
+        "6-003.alibaba-messages.text"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.alibaba-messages.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.alibaba-messages.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T04:23:31.603593+00:00",
+          "scope": "Группа 7. Проверить статический маршрут Alibaba Messages и текст на 2.3.2.",
+          "ended_at": "2026-12-19T04:37:37.903708+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-messages.text/attempt-01.json",
+              "sha256": "9e87f46c8b7ac3ee1711d8dea9d5d2cae6f17fd247d60d6ff16eaee677767c98"
+            }
+          ],
+          "reason": "Clippy format_collect в новом тесте. Вход unsigned проверялся в ответе, а не в теле запроса. Для disabled нужен namespace на usage, даже при отсутствии reasoning."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T04:37:39.322965+00:00",
+          "scope": "Исправить тесты BM03/04 и проверить прямые вызовы и CLI.",
+          "ended_at": "2026-12-19T04:42:51.300533+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-messages.text/attempt-02.json",
+              "sha256": "d6bb4a4ea70c9d84ebe7dc4aee1a43e85f90097dd3019da4deda4d9dcaf99735"
+            }
+          ],
+          "reason": "Восемь записей совпали. В дополнительном BM04 ожидалась строка Hello вместо массива с одним текстовым блоком Messages."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-19T04:43:17.325713+00:00",
+          "scope": "Аналитик подтвердил массив блоков Messages для user Hello. Исправить контроль и повторить BM01–05.",
+          "ended_at": "2026-12-19T05:06:58.783374+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-messages.text/attempt-03.json",
+              "sha256": "7274684baf13d2fbce1b81e376c5b939b9df4cf9aeee87dddbab56e2a0f5b37f"
+            }
+          ],
+          "outcome": "Точный пакет Alibaba Messages подключён к stateless API. Совпали полные тела восьми запросов Qwen, ответы и метаданные alibaba. Проверены авторизация Bearer, версия, бюджет, effort и приоритет HTTP body. Состояние Session после отказов и восстановления не изменилось.",
+          "product_revision": "b28613268bf4ff66b727d7e39410aa88c2e8dc14"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T04:23:04.694316+00:00"
+  "updated_at": "2026-12-19T05:06:58.783374+00:00"
 }
