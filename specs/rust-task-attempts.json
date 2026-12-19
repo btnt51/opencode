@@ -32478,7 +32478,56 @@
           "product_revision": "fa67db57f5fd58eb27659aaf2d6b28b6c8687db9"
         }
       ]
+    },
+    "M5.03.r.anthropic-messages.reasoning-continuation": {
+      "budget_id": "M5.03.r.anthropic-messages.reasoning-continuation",
+      "aliases": [
+        "6-003.anthropic-messages.reasoning-continuation"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.anthropic-messages.reasoning-continuation не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.anthropic-messages.reasoning-continuation не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T03:09:00.939857+00:00",
+          "scope": "Группа 16. Проверить перенос блоков рассуждения и метаданных между сообщениями Anthropic Messages.",
+          "ended_at": "2026-12-19T03:21:32.461460+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.anthropic-messages.reasoning-continuation/attempt-01.json",
+              "sha256": "bcc911bef310c186cb556b84a8848ec06e460e1a439f6f1493b8cde719967036"
+            }
+          ],
+          "reason": "Clippy отклонил неиспользуемый импорт json в новом тесте."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-19T03:21:32.771107+00:00",
+          "scope": "Убрать лишний импорт и провести все проверки AR01–05.",
+          "ended_at": "2026-12-19T03:46:12.421098+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.anthropic-messages.reasoning-continuation/attempt-02.json",
+              "sha256": "67417e7663917a37d03207984d9f960b85fadb31d41356c38eb09f8580b33485"
+            }
+          ],
+          "outcome": "Messages переводит budgetTokens в budget_tokens. При лимитах 64000, 20000 и 1500 получены 31999, 10000 и 1024. В двух продолжениях сохранены пустой блок с подписью и непрозрачный блок перед инструментом.",
+          "product_revision": "024fbc13f11fe1bef4dbfab5f891c542b998a0e5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T03:08:36.513883+00:00"
+  "updated_at": "2026-12-19T03:46:12.421098+00:00"
 }
