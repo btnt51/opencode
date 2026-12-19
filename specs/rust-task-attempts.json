@@ -32401,7 +32401,84 @@
           "product_revision": "34cb2769a9a4c629073c2368df16e66eeb316a4f"
         }
       ]
+    },
+    "M5.03.r.anthropic-messages.usage-cache": {
+      "budget_id": "M5.03.r.anthropic-messages.usage-cache",
+      "aliases": [
+        "6-003.anthropic-messages.usage-cache"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.anthropic-messages.usage-cache не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.anthropic-messages.usage-cache не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T02:10:51.976492+00:00",
+          "scope": "Группа 19. Проверить учёт токенов и кеша Anthropic Messages по прямым и общим случаям релиза 2.3.2.",
+          "ended_at": "2026-12-19T02:13:15.812276+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.anthropic-messages.usage-cache/attempt-01.json",
+              "sha256": "549cefb0dafd88475c2ef42f369b704da07c1d620ce65fdbbb18093025f533c2"
+            }
+          ],
+          "reason": "При подготовке проверки эталона оставил владельца группы инструментов M0.33.r03. Группа 19 относится к M0.33.r04."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T02:13:16.121247+00:00",
+          "scope": "Исправить сверку обеих ячеек и проверить поведение Messages на данных релиза.",
+          "ended_at": "2026-12-19T03:02:02.481816+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.anthropic-messages.usage-cache/attempt-02.json",
+              "sha256": "938dca34d2ef5062cc7aa98aacba8d469f7cc1b6527352917cae965a62f0c6e8"
+            }
+          ],
+          "reason": "В новом тесте число 4473525000 не помещается в i32. Компиляция остановилась до запуска сценариев."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T03:02:02.796180+00:00",
+          "scope": "Исправить тип литерала без изменения значения, повторить Cargo и ревью. Сохранить проверки неизменённого бинарника.",
+          "ended_at": "2026-12-19T03:05:27.148315+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.anthropic-messages.usage-cache/attempt-03.json",
+              "sha256": "ae4e1cd81871f28e48f3f01083a7d9d4b4f9273df5f601af3fac6ba713806889"
+            }
+          ],
+          "reason": "Ревью P2. Тест приоритета четырёх меток не передал конкурирующие ручные метки system и user. Требуется исправление теста."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-19T03:05:55.777288+00:00",
+          "scope": "После повторной сверки AU01 аналитиком подать шесть явных cache hints при лимите четыре, повторить Cargo и ревью.",
+          "ended_at": "2026-12-19T03:08:36.513883+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.anthropic-messages.usage-cache/attempt-04.json",
+              "sha256": "25f43636eb8712e58b77264f2b79974e20b00acf08a01ea5477c86abac0374e9"
+            }
+          ],
+          "outcome": "Messages сохраняет известные счётчики при null и вложенные поля в исходных данных. При сжатии различаются сумма токенов и размер последнего контекста. Проверены TTL, лимит меток, стоимость и stopSequence.",
+          "product_revision": "fa67db57f5fd58eb27659aaf2d6b28b6c8687db9"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T02:10:29.395400+00:00"
+  "updated_at": "2026-12-19T03:08:36.513883+00:00"
 }
