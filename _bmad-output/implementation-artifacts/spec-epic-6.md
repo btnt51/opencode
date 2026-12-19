@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-ali-msg-text-implementation-v1.0.md]
+context: [specs/rust-m5-ali-msg-tools-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -643,6 +643,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-ali-msg-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-ali-msg-text-tester-v1.0.md) для группы 7 добавить маршрут Alibaba Messages с восемью записями и реальным HTTP-вызовом.
 
+### 6-003.alibaba-messages.tools. Вызовы Qwen
+
+По [заданию исполнителю](../../specs/rust-m5-ali-msg-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-ali-msg-tools-tester-v1.0.md) для группы 8 сверить четыре полных тела запроса и два продолжения с собранными сообщениями.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1142,6 +1146,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Ревью BM01–05 прошло без замечаний. В контроле unsigned сохранён исходный строковый ввод Hello, на проводе проверен массив с одним блоком и отдельный thinking с пустой подписью.
 
+### 6-003.alibaba-messages.tools. Полнота группы Alibaba Messages tools
+
+Ревью BT01–05 прошло без замечаний. В двух продолжениях использованы настоящие сообщения из from_events. Профиль Alibaba Chat сохранён.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1416,6 +1424,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 15 проверить AE01–05 и все пять групп Anthropic на одном кандидате.
 
 Для группы 7 проверить BM01–05, повторить общие проверки Messages и прежние регрессии.
+
+Для группы 8 проверить BT01–05, повторить общие проверки Messages и прежние регрессии.
 
 ## Контрольные точки
 
@@ -1911,3 +1921,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.alibaba-messages.text. Приёмка текста Alibaba Messages
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.alibaba-messages.text/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `b28613268bf4ff66b727d7e39410aa88c2e8dc14`. 42 целевых, 183 Rust, 10 пропущено, 37 публичных и 35 корневых задач из кеша. Локальные ответы HTTP/SSE.
+
+### 6-003.alibaba-messages.tools. Приёмка инструментов Alibaba Messages
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.alibaba-messages.tools/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `657216719936f86cd0d4fab08526cde09394f163`. 18 целевых, 185 Rust, 10 пропущено, 37 публичных и 35 корневых задач из кеша. Локальные ответы HTTP/SSE.
