@@ -192,8 +192,7 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
     if !caller["model"]["compatibility"].is_object() {
         caller["model"]["compatibility"] = json!({});
     }
-    caller["model"]["compatibility"]["cacheFormat"] =
-        json!(if alibaba { "alibaba" } else { "anthropic" });
+    caller["model"]["compatibility"]["cacheFormat"] = json!("anthropic");
     crate::openai_chat::router_policy(&mut caller);
     caller["model"] = original_model;
     if root_system {
