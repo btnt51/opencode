@@ -320,7 +320,14 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
                 }
                 _ => return Err(error("INVALID_REQUEST", "Unsupported Messages content")),
             };
-            content.push(marked(block, &part, &mut budget));
+            if matches!(
+                block["type"].as_str(),
+                Some("thinking" | "redacted_thinking" | "tool_use" | "server_tool_use")
+            ) {
+                content.push(block);
+            } else {
+                content.push(marked(block, &part, &mut budget));
+            }
         }
         if content.is_empty() {
             continue;
