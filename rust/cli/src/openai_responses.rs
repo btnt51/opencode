@@ -411,6 +411,7 @@ pub(crate) struct Parser {
     started: bool,
     terminal: bool,
     active: Option<String>,
+    message_phases: BTreeMap<String, Value>,
     open_text: BTreeSet<String>,
     closed_text: BTreeSet<String>,
     tools: BTreeMap<String, Tool>,
@@ -433,6 +434,7 @@ impl Parser {
             started: false,
             terminal: false,
             active: None,
+            message_phases: BTreeMap::new(),
             open_text: BTreeSet::new(),
             closed_text: BTreeSet::new(),
             tools: BTreeMap::new(),
@@ -448,7 +450,11 @@ impl Parser {
         }
     }
     fn metadata(&self, id: &str) -> Value {
-        json!({self.namespace.clone():{"itemId":id}})
+        let mut metadata = json!({"itemId":id});
+        if let Some(phase) = self.message_phases.get(id) {
+            metadata["phase"] = phase.clone();
+        }
+        json!({self.namespace.clone():metadata})
     }
     fn reasoning_metadata(&self, item: &Value) -> Value {
         json!({self.namespace.clone():{"itemId":item["id"],"reasoningEncryptedContent":item.get("encrypted_content").cloned().unwrap_or(Value::Null)}})
@@ -639,12 +645,16 @@ impl Parser {
             } else {
                 event.clone()
             };
-            return Err(crate::openai_chat::classify_failure(
-                None,
-                &failure.to_string(),
-                None,
-                None,
-            ));
+            let status = event["status"]
+                .as_u64()
+                .filter(|status| (100..600).contains(status))
+                .map(|status| status as u16);
+            let mut failure =
+                crate::openai_chat::classify_failure(status, &failure.to_string(), None, None);
+            if let Some(code) = &failure.provider_code {
+                failure.message = format!("{code}: {}", failure.message);
+            }
+            return Err(failure);
         }
         match kind {
             "response.output_item.added" => {
@@ -654,6 +664,9 @@ impl Parser {
                 };
                 match item["type"].as_str() {
                     Some("message") => {
+                        if let Some(phase) = item.get("phase").filter(|phase| phase.is_string()) {
+                            self.message_phases.insert(id.into(), phase.clone());
+                        }
                         if let Some(previous) =
                             self.active.clone().filter(|previous| previous != id)
                         {
@@ -726,6 +739,7 @@ impl Parser {
                     .push(json!({"type":"text-delta","id":id,"text":text}));
             }
             "response.reasoning_summary_part.added"
+            | "response.reasoning_text.delta"
             | "response.reasoning_summary_text.delta"
             | "response.reasoning_summary_text.done"
             | "response.reasoning_summary_part.done" => {
@@ -741,7 +755,9 @@ impl Parser {
                     return Ok(false);
                 }
                 let text = match kind {
-                    "response.reasoning_summary_text.delta" => event["delta"].as_str(),
+                    "response.reasoning_summary_text.delta" | "response.reasoning_text.delta" => {
+                        event["delta"].as_str()
+                    }
                     "response.reasoning_summary_text.done"
                         if !self.reasoning_delta.contains(&fragment) =>
                     {
@@ -804,6 +820,9 @@ impl Parser {
                     Some("reasoning") => self.reasoning_finish(item)?,
                     Some("function_call") => self.complete_tool(id, Some(item))?,
                     Some("message") => {
+                        if let Some(phase) = item.get("phase").filter(|phase| phase.is_string()) {
+                            self.message_phases.insert(id.into(), phase.clone());
+                        }
                         let text = item["content"]
                             .as_array()
                             .map(|parts| {
@@ -1073,19 +1092,18 @@ where
     };
     let prepared = prepare_request(base_url, api_key, caller)?;
     let ws = &prepared["webSocket"];
-    let message = if let Some(continuation) = caller.get("continuation") {
+    let create = if let Some(continuation) = caller.get("continuation") {
         let frames = continuation["previous_frames"]
             .as_array()
             .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses continuation frames"))?;
         let next: Value = serde_json::from_str(ws["message"].as_str().unwrap())
             .map_err(|_| error("INVALID_REQUEST", "Invalid Responses create"))?;
-        prepare_continuation(&continuation["previous_create"], frames, &next)?["message"]
-            .as_str()
-            .unwrap()
-            .to_owned()
+        prepare_continuation(&continuation["previous_create"], frames, &next)?
     } else {
-        ws["message"].as_str().unwrap().to_owned()
+        json!({"mode":"full","message":ws["message"]})
     };
+    let incremental = create["mode"] == "incremental";
+    let message = create["message"].as_str().unwrap().to_owned();
     let url = reqwest::Url::parse(ws["url"].as_str().unwrap())
         .map_err(|_| error("INVALID_REQUEST", "Invalid WebSocket URL"))?;
     // The existing dependency exposes a plain handshake only. Reject wss before
@@ -1152,9 +1170,23 @@ where
                 ));
             }
             body_bytes += bytes.len();
-            parser.frame(bytes).map_err(|failure| {
-                crate::openai_chat::guard_credential(failure, credential.as_deref())
-            })?;
+            if let Err(mut failure) = parser.frame(bytes) {
+                if incremental
+                    && failure.provider_code.as_deref() == Some("previous_response_not_found")
+                {
+                    failure.reason = "Transport".into();
+                    failure.transport = Some("websocket".into());
+                    failure.operation = Some("read".into());
+                    failure.phase = Some("receive".into());
+                    failure.delivery = Some("rejected".into());
+                    failure.recovery = Some("retry-full".into());
+                }
+                let _ = socket.send(Message::Close(None)).await;
+                return Err(crate::openai_chat::guard_credential(
+                    failure,
+                    credential.as_deref(),
+                ));
+            }
             if crate::openai_chat::publish(&parser.events, &mut emitted, &mut on_event) {
                 let _ = socket.send(Message::Close(None)).await;
                 return Ok(());

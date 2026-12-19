@@ -22,6 +22,11 @@ pub struct ErrorDetails {
     pub is_retryable: bool,
     pub retry_after_ms: Option<u64>,
     pub safe_body: Option<Value>,
+    pub transport: Option<String>,
+    pub operation: Option<String>,
+    pub phase: Option<String>,
+    pub delivery: Option<String>,
+    pub recovery: Option<String>,
 }
 impl std::ops::Deref for Error {
     type Target = ErrorDetails;
@@ -57,6 +62,11 @@ pub(crate) fn error(code: &str, message: &str) -> Error {
             is_retryable: code == "PROVIDER_FAILED",
             retry_after_ms: None,
             safe_body: None,
+            transport: None,
+            operation: None,
+            phase: None,
+            delivery: None,
+            recovery: None,
         }),
     }
 }
@@ -1556,6 +1566,11 @@ pub fn classify_failure(
             is_retryable: matches!(reason, "RateLimit" | "ProviderInternal" | "UnknownProvider"),
             retry_after_ms,
             safe_body: (!safe_body.is_empty()).then(|| json!({"error":safe_body})),
+            transport: None,
+            operation: None,
+            phase: None,
+            delivery: None,
+            recovery: None,
         }),
     }
 }
