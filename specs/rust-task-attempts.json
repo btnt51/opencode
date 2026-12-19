@@ -33066,7 +33066,56 @@
           "product_revision": "37dfd4732ee9cd8d824424ff8ee55644fafeb7a2"
         }
       ]
+    },
+    "M5.03.r.meta-messages.text": {
+      "budget_id": "M5.03.r.meta-messages.text",
+      "aliases": [
+        "6-003.meta-messages.text"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.meta-messages.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.meta-messages.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T07:59:21.299888+00:00",
+          "scope": "Группа 37. Проверить статический маршрут Meta Messages и текст на 2.3.2.",
+          "ended_at": "2026-12-19T08:13:12.274564+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.meta-messages.text/attempt-01.json",
+              "sha256": "8a527c7c513478caded943a4b6e1a7ccc9f50e51129ff08c3f36251609250f01"
+            }
+          ],
+          "reason": "Clippy отклонил unnecessary_map_or в новом тесте. В ожидаемой providerMetadata был повторный уровень meta."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-19T08:13:13.684904+00:00",
+          "scope": "Исправить тест и сверить метаданные, полный порядок raw и исходные записи.",
+          "ended_at": "2026-12-19T08:43:29.593063+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.meta-messages.text/attempt-02.json",
+              "sha256": "765fbf16596bb6d2895516d7c76553b2f86cd2e434e1b0947df5437298755f7d"
+            }
+          ],
+          "outcome": "Включён точный пакет Meta Messages через stateless API с Bearer без beta query и дополнительных заголовков Anthropic. В двух записях Muse совпали полные тела, ответ и непрозрачный блок. Счётчики рассуждения 149 и 186.",
+          "product_revision": "f9aa038e54d7961dfb7c417a44359d9344c3e8ed"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T07:58:29.220756+00:00"
+  "updated_at": "2026-12-19T08:43:29.593063+00:00"
 }
