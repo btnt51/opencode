@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-oai-res-usage-implementation-v1.0.md]
+context: [specs/rust-m5-oai-res-reason-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -715,6 +715,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-oai-res-usage-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-oai-res-usage-tester-v1.0.md) обеспечить учёт чтения и записи кеша Responses и передачу настроек провайдера.
 
+### 6-003.openai-responses.reasoning-continuation. Отказ и повтор
+
+По [заданию исполнителю](../../specs/rust-m5-oai-res-reason-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-oai-res-reason-tester-v1.0.md) проверить EC01, текущий WS, GPT-5.5 HTTP и границы reasoning.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1282,6 +1286,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Первый прогон выявил отсутствие reasoningEffort low и лишнее temperature null при подготовке GPT-6.2-sol в тесте. После исправления все четыре тела совпали с записями целиком. Ревью OU01–05 прошло без замечаний.
 
+### 6-003.openai-responses.reasoning-continuation. Полнота группы OpenAI Responses reasoning-continuation
+
+После сверки аналитиком проверена полная проекция from_events, три раздельные части и общая строка FirstSecondThird. Независимое ревью OR01–05 прошло без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1592,6 +1600,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Группа 73 требует RK01–05, двух полных HTTP тел, фактического сообщения WebSocket и повторения текущих Chat/Responses проверок.
 
 Проверить OU01–05, четыре запроса двух моделей, метаданные и точные итоговые счётчики.
+
+Группа 71 требует OR01–05, двух отдельных цепочек WS, полного запроса с фактическим assistant, точного отказа и явного повтора.
 
 ## Контрольные точки
 
@@ -2155,3 +2165,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.openai-responses.usage-cache. Приёмка учёта токенов OpenAI Responses
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.openai-responses.usage-cache/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `fa2839120dda3bfec95d7f0db9789d658a6873ea`. Прошли 75 целевых проверок, 222 теста Rust при 10 пропущенных, 40 публичных сценариев и 35 корневых задач из кеша.
+
+### 6-003.openai-responses.reasoning-continuation. Приёмка продолжения OpenAI Responses
+
+[Приёмка на попытке 4/14](../../specs/evidence/rust-m5/6-003.openai-responses.reasoning-continuation/attempt-04.json). Осталось 10 попыток этого бюджета. Продуктовый коммит `897c19c3a0f3354f8329d9150d718a5a8750990c`. Прошли 81 целевая проверка, 228 тестов Rust при 10 пропущенных, 40 публичных сценариев и 35 корневых задач из кеша.

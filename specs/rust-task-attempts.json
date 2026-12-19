@@ -33500,7 +33500,84 @@
           "product_revision": "fa2839120dda3bfec95d7f0db9789d658a6873ea"
         }
       ]
+    },
+    "M5.03.r.openai-responses.reasoning-continuation": {
+      "budget_id": "M5.03.r.openai-responses.reasoning-continuation",
+      "aliases": [
+        "6-003.openai-responses.reasoning-continuation"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.openai-responses.reasoning-continuation не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.openai-responses.reasoning-continuation не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T13:06:46.490531+00:00",
+          "scope": "Группа 71. Перенос рассуждений и продолжение OpenAI Responses.",
+          "ended_at": "2026-12-19T13:27:17.120180+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.reasoning-continuation/attempt-01.json",
+              "sha256": "ea07b3f7c3487c053ed8a7f7b38fa0d8629cc9f8091eb42a198515199e34543f"
+            }
+          ],
+          "reason": "Clippy с запретом предупреждений выявил ненужные mut и заимствование в новом тесте."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T13:27:17.413080+00:00",
+          "scope": "Исправить два замечания Clippy, проверить OR01–05.",
+          "ended_at": "2026-12-19T13:30:40.926896+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.reasoning-continuation/attempt-02.json",
+              "sha256": "f3462b6bf7d26c58df444b3b63647c3b94026d3d353c638957a8200c938fd0ea"
+            }
+          ],
+          "reason": "OR02 тесты ожидают reasoning в корне generate, поле отсутствует. Остальные четыре проверки прошли."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T13:31:18.432344+00:00",
+          "scope": "После повторной сверки OR02 проверить полную проекцию через from_events согласно контракту группы 72.",
+          "ended_at": "2026-12-19T13:33:36.019138+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.reasoning-continuation/attempt-03.json",
+              "sha256": "93565cbb207310401cb4c6c9f7fa59eaa2a87f86d1688d6f13d9d5259359a007"
+            }
+          ],
+          "reason": "OR02.B отдельное дополнительное сравнение ожидало один объединённый элемент вместо трёх раздельных фрагментов при корректной общей строке."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-19T13:34:15.809021+00:00",
+          "scope": "После сверки с аналитиком различить отдельные три части и общую строку reasoning.",
+          "ended_at": "2026-12-19T14:07:17.637541+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.reasoning-continuation/attempt-04.json",
+              "sha256": "480c26aedd8cb8b2a4566db708067432c4cf48a76b9f98d1972cfa680dd05cf8"
+            }
+          ],
+          "outcome": "На локальном WS подтверждены обе последовательности Ready., отказ previous_response_not_found, явный повтор и Recovered. Всего шесть отдельных соединений. По HTTP проверены перенос непрозрачного блока из фактического ответа GPT-5.5, пустой item ID и девять событий трёх фрагментов.",
+          "product_revision": "897c19c3a0f3354f8329d9150d718a5a8750990c"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T13:06:16.697474+00:00"
+  "updated_at": "2026-12-19T14:07:17.637541+00:00"
 }
