@@ -126,6 +126,7 @@ where
         caller["model"]["route"]["id"].as_str(),
         Some("openai-responses" | "xai-responses")
     );
+    let xai_responses = caller["model"]["route"]["id"] == "xai-responses";
     let response_request = responses
         .then(|| crate::openai_responses::prepare_request(base_url, api_key, caller))
         .transpose()?;
@@ -572,6 +573,7 @@ where
         state = SharedParser::Responses(Box::new(crate::openai_responses::Parser::new(
             caller["includeRaw"] == true,
             metadata_key,
+            xai_responses,
         )));
     }
     if anthropic {

@@ -74,6 +74,7 @@ pub fn prepare_request(
                 input.push(json!({"type":"message","role":"user","content":content}));
             }
         } else if role == "assistant" {
+            let mut hosted_items = BTreeSet::new();
             for part in parts {
                 let metadata = &part["providerMetadata"][namespace];
                 match part["type"].as_str() {
@@ -99,11 +100,37 @@ pub fn prepare_request(
                         input.push(item);
                     }
                     Some("tool-call") => {
+                        if xai && part["providerExecuted"] == true {
+                            continue;
+                        }
                         let mut item = json!({"type":"function_call","call_id":part["id"],"name":part["name"],"arguments":part.get("input").cloned().unwrap_or(json!({})).to_string()});
                         if let Some(id) = metadata.get("itemId") {
                             item["id"] = id.clone();
                         }
                         input.push(item);
+                    }
+                    Some("tool-result") if xai && part["providerExecuted"] == true => {
+                        let item = &part["result"]["value"];
+                        let id = metadata["itemId"].as_str().filter(|id| {
+                            id.split_once('_').is_some_and(|(prefix, suffix)| {
+                                !prefix.is_empty() && !suffix.is_empty()
+                            })
+                        });
+                        if let Some(id) = id.filter(|id| {
+                            part["result"]["type"] == "json"
+                                && item["id"].as_str() == Some(*id)
+                                && xai_replay_item(item)
+                        }) {
+                            if hosted_items.insert(id.to_owned()) {
+                                input.push(item.clone());
+                            }
+                        } else {
+                            let text = item
+                                .as_str()
+                                .map(str::to_owned)
+                                .unwrap_or_else(|| item.to_string());
+                            input.push(json!({"type":"message","role":"user","content":[{"type":"input_text","text":text}]}));
+                        }
                     }
                     Some("text") => {
                         let mut item = json!({"type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":part["text"]}]});
@@ -352,6 +379,35 @@ pub fn prepare_request(
         json!({"http":{"url":http_url,"headers":headers,"body":body},"webSocket":{"url":url.as_str(),"headers":ws_headers,"message":message.to_string(),"rotateAfterMs":if xai {1440000} else {3300000}}}),
     )
 }
+fn xai_replay_item(item: &Value) -> bool {
+    if !matches!(
+        item["type"].as_str(),
+        Some(
+            "x_search_call" | "web_search_call" | "image_generation_call" | "code_interpreter_call"
+        )
+    ) || !item["id"].is_string()
+    {
+        return false;
+    }
+    if !item.get("status").is_none_or(Value::is_string) {
+        return false;
+    }
+    if matches!(
+        item["type"].as_str(),
+        Some("x_search_call" | "web_search_call")
+    ) {
+        return item
+            .get("action")
+            .is_none_or(|action| action.is_null() || action.is_object());
+    }
+    if item["type"] == "code_interpreter_call" {
+        return ["code", "container_id"]
+            .iter()
+            .all(|key| item.get(*key).is_none_or(Value::is_string));
+    }
+    true
+}
+
 fn namespace(caller: &Value) -> &str {
     caller["model"]["route"]["providerMetadataKey"]
         .as_str()
@@ -426,6 +482,7 @@ struct Tool {
 pub(crate) struct Parser {
     pub(crate) events: Vec<Value>,
     namespace: String,
+    xai: bool,
     raw: bool,
     started: bool,
     terminal: bool,
@@ -445,10 +502,11 @@ pub(crate) struct Parser {
     has_calls: bool,
 }
 impl Parser {
-    pub(crate) fn new(raw: bool, namespace: &str) -> Self {
+    pub(crate) fn new(raw: bool, namespace: &str, xai: bool) -> Self {
         Self {
             events: Vec::new(),
             namespace: namespace.into(),
+            xai,
             raw,
             started: false,
             terminal: false,
@@ -579,6 +637,14 @@ impl Parser {
         }
         let (name, input) = match item["type"].as_str() {
             Some("web_search_call") => ("web_search", item["action"].clone()),
+            Some("x_search_call") if self.xai => (
+                "x_search",
+                item.get("action")
+                    .filter(|value| !value.is_null())
+                    .cloned()
+                    .unwrap_or(json!({})),
+            ),
+            Some("image_generation_call") if self.xai => ("image_generation", json!({})),
             Some("computer_call") => ("computer_use", item["action"].clone()),
             Some("code_interpreter_call") => {
                 let mut input = json!({});
@@ -658,8 +724,7 @@ impl Parser {
             return Ok(false);
         }
         let kind = event["type"].as_str().unwrap_or("");
-        let untyped_xai_error =
-            self.namespace == "xai" && kind.is_empty() && event["error"].is_object();
+        let untyped_xai_error = self.xai && kind.is_empty() && event["error"].is_object();
         if matches!(kind, "error" | "response.failed") || untyped_xai_error {
             let failure = if event["response"]["error"].is_object() {
                 json!({"error":event["response"]["error"]})
@@ -840,6 +905,9 @@ impl Parser {
                 };
                 match item["type"].as_str() {
                     Some("web_search_call" | "computer_call" | "code_interpreter_call") => {
+                        self.hosted_tool(item)
+                    }
+                    Some("x_search_call" | "image_generation_call") if self.xai => {
                         self.hosted_tool(item)
                     }
                     Some("reasoning") => self.reasoning_finish(item)?,
@@ -1176,7 +1244,11 @@ where
             .send(Message::Text(message.into()))
             .await
             .map_err(|_| error("PROVIDER_FAILED", "WebSocket send failed"))?;
-        let mut parser = Parser::new(caller["includeRaw"] == true, namespace(caller));
+        let mut parser = Parser::new(
+            caller["includeRaw"] == true,
+            namespace(caller),
+            caller["model"]["route"]["id"] == "xai-responses",
+        );
         let mut emitted = 0;
         let mut body_bytes = 0usize;
         while let Some(frame) = socket.next().await {
