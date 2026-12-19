@@ -33388,7 +33388,56 @@
           "product_revision": "925403fa5a1f8b680f415c3b40b4632794fae9d6"
         }
       ]
+    },
+    "M5.03.r.openai-responses.tools": {
+      "budget_id": "M5.03.r.openai-responses.tools",
+      "aliases": [
+        "6-003.openai-responses.tools"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.openai-responses.tools не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.openai-responses.tools не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T11:21:06.274180+00:00",
+          "scope": "Группа 73. Инструменты и повторная отправка результатов OpenAI Responses.",
+          "ended_at": "2026-12-19T11:43:42.453789+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.tools/attempt-01.json",
+              "sha256": "678b41adfdd7c36317c4b85399a4096959d5517016cb6ba4dd5449466c725d89"
+            }
+          ],
+          "reason": "RK04 ожидал повтор уже переданного function_call при incremental. Эталон требует только новый function_call_output."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-19T11:43:42.725724+00:00",
+          "scope": "Исправить ожидаемое сообщение и сверить независимые проверки HTTP и WS.",
+          "ended_at": "2026-12-19T12:17:04.381428+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.tools/attempt-02.json",
+              "sha256": "20a87570b4365b56ca9ed6e094852d96f33c231aebe219e4b18f53eecfdb2282"
+            }
+          ],
+          "outcome": "В двух запросах HTTP по записи GPT-5.5 проверены полные тела, фактическое продолжение с результатом get_weather, сохранение непрозрачного блока и итоговый текст Paris is sunny. Подтверждена отправка по ws одного function_call_output с previous_response_id. При изменении истории подготовлен полный запрос.",
+          "product_revision": "f9bcc836d4ec58f61687d0ce8c67c5dbd7ea4aa4"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T11:20:03.766649+00:00"
+  "updated_at": "2026-12-19T12:17:04.381428+00:00"
 }

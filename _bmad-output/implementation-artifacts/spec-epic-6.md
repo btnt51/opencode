@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-oai-res-text-implementation-v1.1.md]
+context: [specs/rust-m5-oai-res-tools-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -707,6 +707,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-oai-res-text-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-oai-res-text-tester-v1.1.md) v1.1 проверить все поля сообщения assistant и исполнение реального WebSocket.
 
+### 6-003.openai-responses.tools. Вызовы и результаты
+
+По [заданию исполнителю](../../specs/rust-m5-oai-res-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-oai-res-tools-tester-v1.0.md) проверить преобразование инструментов и продолжение по HTTP и WebSocket.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1266,6 +1270,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Ревью выявило примесь messages, отсутствие отдельной проверки raw Responses и неверную длину строки без LF. Полные сравнения запросов и событий прошли, повторное ревью закрыло все три замечания.
 
+### 6-003.openai-responses.tools. Полнота группы OpenAI Responses tools
+
+В первом прогоне ожидаемый input ошибочно повторял function_call. После исправления эталона фактическое сообщение WS сверено независимо от prepare_continuation. Ревью RK01–05 прошло без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1572,6 +1580,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 72 проверить RT01–05, публичные вызовы и ограничение ресурсов, повторить прежние тесты Chat и Messages.
 
 Для RT03 сравнить весь массив input, включая type и status третьего элемента, для RT05 проверить оба пакета и реальное соединение.
+
+Группа 73 требует RK01–05, двух полных HTTP тел, фактического сообщения WebSocket и повторения текущих Chat/Responses проверок.
 
 ## Контрольные точки
 
@@ -2127,3 +2137,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.openai-responses.text. Приёмка текста OpenAI Responses
 
 [Приёмка на попытке 6/14](../../specs/evidence/rust-m5/6-003.openai-responses.text/attempt-06.json). Осталось 8 попыток этого бюджета. Продуктовый коммит `925403fa5a1f8b680f415c3b40b4632794fae9d6`. Прошли 62 целевые проверки, 209 тестов Rust при 10 пропущенных, 40 публичных сценариев и 35 корневых задач из кеша.
+
+### 6-003.openai-responses.tools. Приёмка инструментов OpenAI Responses
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.openai-responses.tools/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `f9bcc836d4ec58f61687d0ce8c67c5dbd7ea4aa4`. Прошли 69 целевых проверок, 216 тестов Rust при 10 пропущенных, 40 публичных сценариев и 35 корневых задач из кеша.
