@@ -295,6 +295,11 @@ fn prepare_context(selected: &Selected, input: &mut Value, stateless: bool) -> R
         ) if stateless => "openai-compatible-responses",
         Some("@opencode/ai/providers/xai") if stateless => "xai-responses",
         Some("@opencode/ai/providers/meta/messages") if stateless => "meta-messages",
+        Some("@opencode/ai/providers/meta" | "@opencode/ai/providers/meta/responses")
+            if stateless =>
+        {
+            "meta-responses"
+        }
         Some("@opencode/ai/providers/zai-coding-plan/messages") if stateless => {
             "zai-coding-messages"
         }

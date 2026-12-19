@@ -46,6 +46,8 @@ pub(super) async fn text(
                 | "@opencode/ai/providers/openai/responses"
                 | "@opencode/ai/providers/openai-compatible/responses"
                 | "@opencode/ai/providers/openai-compatible-responses"
+                | "@opencode/ai/providers/meta"
+                | "@opencode/ai/providers/meta/responses"
                 | "@opencode/ai/providers/xai"
         )
     );
@@ -128,6 +130,9 @@ pub(super) async fn text(
         if responses {
             let (provider, route) = match model.info["package"].as_str() {
                 Some("@opencode/ai/providers/xai") => ("xai", "xai-responses"),
+                Some("@opencode/ai/providers/meta" | "@opencode/ai/providers/meta/responses") => {
+                    ("meta", "meta-responses")
+                }
                 Some(
                     "@opencode/ai/providers/openai-compatible/responses"
                     | "@opencode/ai/providers/openai-compatible-responses",

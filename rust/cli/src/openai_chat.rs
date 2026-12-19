@@ -124,8 +124,11 @@ where
 {
     let responses = matches!(
         caller["model"]["route"]["id"].as_str(),
-        Some("openai-responses" | "xai-responses" | "openai-compatible-responses")
+        Some(
+            "openai-responses" | "xai-responses" | "openai-compatible-responses" | "meta-responses"
+        )
     );
+    let meta_responses = caller["model"]["route"]["id"] == "meta-responses";
     let xai_responses = caller["model"]["route"]["id"] == "xai-responses";
     let hosted_responses = caller["model"]["route"]["id"] != "openai-compatible-responses";
     let response_request = responses
@@ -576,6 +579,7 @@ where
             metadata_key,
             xai_responses,
             hosted_responses,
+            meta_responses,
         )));
     }
     if anthropic {

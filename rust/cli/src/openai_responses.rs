@@ -460,6 +460,13 @@ pub async fn stream<F>(
 where
     F: FnMut(&Value) -> ControlFlow<()> + Send,
 {
+    if caller["model"]["route"]["id"] == "meta-responses"
+        && caller
+            .get("transport")
+            .is_some_and(|transport| transport != "http")
+    {
+        return Err(error("INVALID_REQUEST", "Unsupported Responses transport"));
+    }
     if caller["transport"] == "websocket" {
         return websocket(base_url, api_key, caller, timeout, on_event).await;
     }
@@ -475,7 +482,9 @@ where
     }
     if !matches!(
         caller["model"]["route"]["id"].as_str(),
-        Some("openai-responses" | "xai-responses" | "openai-compatible-responses")
+        Some(
+            "openai-responses" | "xai-responses" | "openai-compatible-responses" | "meta-responses"
+        )
     ) {
         caller["model"]["route"] = json!({"id":"openai-responses"});
     }
@@ -493,6 +502,9 @@ pub(crate) struct Parser {
     namespace: String,
     xai: bool,
     hosted: bool,
+    meta: bool,
+    output_items: BTreeMap<u64, String>,
+    completed_items: BTreeSet<String>,
     raw: bool,
     started: bool,
     terminal: bool,
@@ -512,12 +524,15 @@ pub(crate) struct Parser {
     has_calls: bool,
 }
 impl Parser {
-    pub(crate) fn new(raw: bool, namespace: &str, xai: bool, hosted: bool) -> Self {
+    pub(crate) fn new(raw: bool, namespace: &str, xai: bool, hosted: bool, meta: bool) -> Self {
         Self {
             events: Vec::new(),
             namespace: namespace.into(),
             xai,
             hosted,
+            meta,
+            output_items: BTreeMap::new(),
+            completed_items: BTreeSet::new(),
             raw,
             started: false,
             terminal: false,
@@ -734,6 +749,9 @@ impl Parser {
         if self.raw {
             self.events.push(json!({"type":"raw","data":event}));
         }
+        self.event(event)
+    }
+    fn event(&mut self, event: Value) -> Result<bool, Error> {
         if self.terminal {
             return Ok(false);
         }
@@ -759,6 +777,21 @@ impl Parser {
                 failure.message = format!("{code}: {}", failure.message);
             }
             return Err(failure);
+        }
+        if self.meta
+            && matches!(
+                kind,
+                "response.output_item.added" | "response.output_item.done"
+            )
+        {
+            if let Some(id) = event["item"]["id"].as_str() {
+                if let Some(index) = event["output_index"].as_u64() {
+                    self.output_items.insert(index, id.into());
+                }
+                if kind == "response.output_item.done" && !self.completed_items.insert(id.into()) {
+                    return Ok(false);
+                }
+            }
         }
         match kind {
             "response.output_item.added" => {
@@ -951,12 +984,57 @@ impl Parser {
                             self.events.push(json!({"type":"text-start","id":id,"providerMetadata":self.metadata(id)}));
                         }
                         self.close_text(id, text);
+                        if self.meta {
+                            let annotations: Vec<_> = item["content"]
+                                .as_array()
+                                .into_iter()
+                                .flatten()
+                                .flat_map(|part| {
+                                    part["annotations"]
+                                        .as_array()
+                                        .into_iter()
+                                        .flatten()
+                                        .cloned()
+                                })
+                                .collect();
+                            if !annotations.is_empty() {
+                                if let Some(end) = self
+                                    .events
+                                    .last_mut()
+                                    .filter(|end| end["type"] == "text-end" && end["id"] == id)
+                                {
+                                    end["providerMetadata"][&self.namespace]["annotations"] =
+                                        json!(annotations);
+                                }
+                            }
+                        }
                     }
                     _ => {}
                 }
             }
             "response.completed" | "response.incomplete" => {
                 if kind == "response.completed" {
+                    if self.meta {
+                        for (index, item) in event["response"]["output"]
+                            .as_array()
+                            .into_iter()
+                            .flatten()
+                            .enumerate()
+                        {
+                            let Some(id) = item["id"].as_str() else {
+                                continue;
+                            };
+                            if self.completed_items.contains(id)
+                                || self
+                                    .output_items
+                                    .get(&(index as u64))
+                                    .is_some_and(|id| self.completed_items.contains(id))
+                            {
+                                continue;
+                            }
+                            self.event(json!({"type":"response.output_item.done","item":item,"output_index":index}))?;
+                        }
+                    }
                     for item in event["response"]["output"]
                         .as_array()
                         .into_iter()
@@ -1274,6 +1352,7 @@ where
             namespace(caller),
             caller["model"]["route"]["id"] == "xai-responses",
             caller["model"]["route"]["id"] != "openai-compatible-responses",
+            caller["model"]["route"]["id"] == "meta-responses",
         );
         let mut emitted = 0;
         let mut body_bytes = 0usize;
