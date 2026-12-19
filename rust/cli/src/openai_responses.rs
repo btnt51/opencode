@@ -1,5 +1,6 @@
 //! Stateless Responses requests using the shared bounded transport and reducer.
 use crate::openai_chat::{error, from_events, Error, TEXT_LIMIT};
+use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Value};
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -19,6 +20,7 @@ pub fn prepare_request(
         .ok_or_else(|| error("INVALID_REQUEST", "Missing model"))?;
     let namespace = namespace(&caller);
     let xai = caller["model"]["route"]["id"] == "xai-responses";
+    let meta = caller["model"]["route"]["id"] == "meta-responses";
     let mut input = Vec::new();
     if let Some(system) = caller.get("system") {
         let text = if let Some(text) = system.as_str() {
@@ -100,7 +102,7 @@ pub fn prepare_request(
                         input.push(item);
                     }
                     Some("tool-call") => {
-                        if xai && part["providerExecuted"] == true {
+                        if (xai || meta) && part["providerExecuted"] == true {
                             continue;
                         }
                         let mut item = json!({"type":"function_call","call_id":part["id"],"name":part["name"],"arguments":part.get("input").cloned().unwrap_or(json!({})).to_string()});
@@ -108,6 +110,44 @@ pub fn prepare_request(
                             item["id"] = id.clone();
                         }
                         input.push(item);
+                    }
+                    Some("tool-result") if meta && part["providerExecuted"] == true => {
+                        if part["id"] == metadata["itemId"]
+                            && part["id"].as_str().is_some_and(|id| {
+                                id.split_once('_').is_some_and(|(prefix, suffix)| {
+                                    !prefix.is_empty() && !suffix.is_empty()
+                                })
+                            })
+                        {
+                            let id = part["id"].as_str().unwrap();
+                            if part["name"] == "image_generation"
+                                && part["result"]["type"] == "content"
+                            {
+                                if hosted_items.insert(id.to_owned()) {
+                                    input.push(json!({"type":"image_generation_call","id":id,"status":"completed","result":null}));
+                                }
+                                continue;
+                            }
+                            let item = &part["result"]["value"];
+                            if part["result"]["type"] == "json"
+                                && item["id"] == part["id"]
+                                && (matches!(item["type"].as_str(), Some("web_search_call"))
+                                    || meta_image_item(item))
+                            {
+                                if hosted_items.insert(id.to_owned()) {
+                                    input.push(item.clone());
+                                }
+                                continue;
+                            }
+                        }
+                        if part["result"]["type"] == "content" {
+                            let content = part["result"]["value"].as_array().ok_or_else(|| {
+                                error("INVALID_REQUEST", "Invalid Responses result content")
+                            })?;
+                            input.push(json!({"type":"message","role":"user","content":content.iter().map(meta_result_content).collect::<Result<Vec<_>, _>>()?}));
+                            continue;
+                        }
+                        input.push(json!({"type":"message","role":"user","content":[{"type":"input_text","text":part["result"]["value"].as_str().map(str::to_owned).unwrap_or_else(|| part["result"]["value"].to_string())}]}));
                     }
                     Some("tool-result") if xai && part["providerExecuted"] == true => {
                         let item = &part["result"]["value"];
@@ -155,11 +195,63 @@ pub fn prepare_request(
                     return Err(error("INVALID_REQUEST", "Invalid Responses tool result"));
                 }
                 let result = &part["result"]["value"];
-                input.push(json!({"type":"function_call_output","call_id":part["id"],"output":result.as_str().map(str::to_owned).unwrap_or_else(|| result.to_string())}));
+                let output = if meta && part["result"]["type"] == "content" {
+                    let content = result.as_array().ok_or_else(|| {
+                        error("INVALID_REQUEST", "Invalid Responses result content")
+                    })?;
+                    json!(content
+                        .iter()
+                        .map(meta_result_content)
+                        .collect::<Result<Vec<_>, _>>()?)
+                } else {
+                    json!(result
+                        .as_str()
+                        .map(str::to_owned)
+                        .unwrap_or_else(|| result.to_string()))
+                };
+                input.push(
+                    json!({"type":"function_call_output","call_id":part["id"],"output":output}),
+                );
             }
         } else {
             return Err(error("INVALID_REQUEST", "Invalid Responses role"));
         }
+    }
+    if meta {
+        let mut reordered = Vec::new();
+        let mut videos = Vec::new();
+        for mut item in input {
+            if item["type"] != "function_call_output" && !videos.is_empty() {
+                reordered.push(
+                    json!({"type":"message","role":"user","content":std::mem::take(&mut videos)}),
+                );
+            }
+            if item["type"] == "function_call_output" {
+                if let Some(output) = item["output"].as_array() {
+                    let content: Vec<_> = output
+                        .iter()
+                        .filter(|part| part["type"] != "input_video")
+                        .cloned()
+                        .collect();
+                    videos.extend(
+                        output
+                            .iter()
+                            .filter(|part| part["type"] == "input_video")
+                            .cloned(),
+                    );
+                    item["output"] = if content.is_empty() && !output.is_empty() {
+                        json!("Video attached in the following user message.")
+                    } else {
+                        json!(content)
+                    };
+                }
+            }
+            reordered.push(item);
+        }
+        if !videos.is_empty() {
+            reordered.push(json!({"type":"message","role":"user","content":videos}));
+        }
+        input = reordered;
     }
     let mut body = json!({"model":model,"input":input,"stream":true,"store":false,"include":["reasoning.encrypted_content"]});
     if caller["cache"] != "none" && caller["model"]["capabilities"]["promptCacheKey"] != false {
@@ -240,6 +332,10 @@ pub fn prepare_request(
             .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses tools"))?;
         let mut output = Vec::new();
         for tool in tools {
+            if meta && tool.get("native").is_some() {
+                output.push(meta_native_tool(&tool["native"]["meta"])?);
+                continue;
+            }
             let function = tool.get("function").unwrap_or(tool);
             let mut value = json!({"type":"function","name":function["name"],"parameters":function.get("parameters").or_else(|| function.get("inputSchema")).cloned().unwrap_or(json!({"type":"object"}))});
             for key in ["description", "strict"] {
@@ -255,6 +351,11 @@ pub fn prepare_request(
                 body["tool_choice"] = match choice.as_str() {
                     Some("auto" | "none" | "required") => choice.clone(),
                     Some(name) => json!({"type":"function","name":name}),
+                    None if meta => match choice["type"].as_str() {
+                        Some("auto" | "none" | "required") => choice["type"].clone(),
+                        Some("tool") => json!({"type":"function","name":choice["toolName"]}),
+                        _ => return Err(error("INVALID_REQUEST", "Invalid Responses tool choice")),
+                    },
                     None => choice.clone(),
                 };
             }
@@ -379,6 +480,196 @@ pub fn prepare_request(
         json!({"http":{"url":http_url,"headers":headers,"body":body},"webSocket":{"url":url.as_str(),"headers":ws_headers,"message":message.to_string(),"rotateAfterMs":if xai {1440000} else {3300000}}}),
     )
 }
+fn meta_native_tool(value: &Value) -> Result<Value, Error> {
+    let invalid = || error("INVALID_REQUEST", "Invalid Meta native tool");
+    let object = value.as_object().ok_or_else(invalid)?;
+    let (strings, booleans): (&[&str], &[&str]) = match value["type"].as_str() {
+        Some("web_search") => (&["search_context_size"], &[]),
+        Some("image_generation") => (
+            &["size", "output_format", "reasoning_strength"],
+            &["enable_image_search", "enable_web_search", "enable_shell"],
+        ),
+        _ => return Err(invalid()),
+    };
+    let mut output = json!({"type":value["type"]});
+    for key in strings {
+        if let Some(value) = object.get(*key) {
+            if !value.is_string() {
+                return Err(invalid());
+            }
+            output[*key] = value.clone();
+        }
+    }
+    for key in booleans {
+        if let Some(value) = object.get(*key) {
+            if !value.is_boolean() {
+                return Err(invalid());
+            }
+            output[*key] = value.clone();
+        }
+    }
+    if value["type"] == "web_search" {
+        if let Some(location) = object.get("user_location") {
+            if !location.is_object() || location["type"] != "approximate" {
+                return Err(invalid());
+            }
+            let mut mapped = json!({"type":"approximate"});
+            for key in ["city", "region", "country", "timezone"] {
+                if let Some(value) = location.get(key) {
+                    if !value.is_string() {
+                        return Err(invalid());
+                    }
+                    mapped[key] = value.clone();
+                }
+            }
+            output["user_location"] = mapped;
+        }
+    }
+    Ok(output)
+}
+
+fn meta_result_content(part: &Value) -> Result<Value, Error> {
+    match part["type"].as_str() {
+        Some("text") => Ok(json!({"type":"input_text","text":part["text"]})),
+        Some("file")
+            if part["mime"]
+                .as_str()
+                .is_some_and(|mime| mime.starts_with("image/")) =>
+        {
+            Ok(json!({"type":"input_image","image_url":part["uri"]}))
+        }
+        Some("file")
+            if part["mime"]
+                .as_str()
+                .is_some_and(|mime| mime.starts_with("video/")) =>
+        {
+            Ok(json!({"type":"input_video","video_url":part["uri"]}))
+        }
+        _ => Err(error(
+            "INVALID_REQUEST",
+            "Unsupported Responses result content",
+        )),
+    }
+}
+fn meta_image_item(item: &Value) -> bool {
+    item["type"] == "image_generation_call"
+        && item["id"].is_string()
+        && item.get("status").is_none_or(Value::is_string)
+        && item
+            .get("result")
+            .is_none_or(|value| value.is_null() || value.is_string())
+        && item.get("output_format").is_none_or(Value::is_string)
+}
+
+fn meta_hosted_result(item: &Value) -> Result<Value, Error> {
+    if item["type"] == "image_generation_call" && !meta_image_item(item) {
+        return Err(error(
+            "PROVIDER_PROTOCOL",
+            "Meta returned an invalid image item",
+        ));
+    }
+    if let Some(failure) = item.get("error").filter(|value| !value.is_null()) {
+        return Ok(json!({"type":"error","value":failure}));
+    }
+    if item["type"] != "image_generation_call" {
+        return Ok(json!({"type":"json","value":item}));
+    }
+    let data = item["result"]
+        .as_str()
+        .filter(|data| !data.is_empty())
+        .ok_or_else(|| error("PROVIDER_PROTOCOL", "Meta returned an image without data"))?;
+    let bytes = STANDARD
+        .decode(data)
+        .map_err(|_| error("PROVIDER_PROTOCOL", "Meta returned invalid image base64"))?;
+    let mime = match item.get("output_format") {
+        Some(format) => format!(
+            "image/{}",
+            format
+                .as_str()
+                .ok_or_else(|| error("PROVIDER_PROTOCOL", "Invalid Meta image format"))?
+        ),
+        None => detect_media_type(&bytes)
+            .unwrap_or("application/octet-stream")
+            .to_owned(),
+    };
+    Ok(
+        json!({"type":"content","value":[{"type":"file","uri":format!("data:{mime};base64,{data}"),"mime":mime}]}),
+    )
+}
+
+fn detect_media_type(bytes: &[u8]) -> Option<&'static str> {
+    if bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
+        return Some("image/png");
+    }
+    if bytes.starts_with(&[0xff, 0xd8, 0xff]) {
+        return Some("image/jpeg");
+    }
+    if bytes.starts_with(b"GIF8") {
+        return Some("image/gif");
+    }
+    if bytes.len() >= 12 && bytes.starts_with(b"RIFF") {
+        if &bytes[8..12] == b"WEBP" {
+            return Some("image/webp");
+        }
+        if &bytes[8..12] == b"WAVE" {
+            return Some("audio/wav");
+        }
+    }
+    if bytes.starts_with(b"%PDF") {
+        return Some("application/pdf");
+    }
+    if bytes.len() >= 12 && &bytes[4..8] == b"ftyp" {
+        let brand = &bytes[8..12];
+        let box_end = (u32::from_be_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]) as usize)
+            .min(bytes.len());
+        let compatible = bytes.get(16..box_end).unwrap_or_default();
+        let generic = brand == b"mif1" || brand == b"msf1";
+        if brand == b"avif"
+            || brand == b"avis"
+            || (generic
+                && compatible
+                    .chunks_exact(4)
+                    .any(|brand| brand == b"avif" || brand == b"avis"))
+        {
+            return Some("image/avif");
+        }
+        if generic
+            || [b"heic", b"heix", b"hevc", b"hevx"]
+                .iter()
+                .any(|value| brand == *value)
+        {
+            return Some("image/heic");
+        }
+        if brand == b"qt  " {
+            return Some("video/quicktime");
+        }
+        if brand == b"M4A " {
+            return Some("audio/mp4");
+        }
+        return Some("video/mp4");
+    }
+    if bytes.starts_with(&[0x1a, 0x45, 0xdf, 0xa3]) {
+        return Some("video/webm");
+    }
+    if bytes.starts_with(b"ID3") {
+        return Some("audio/mpeg");
+    }
+    if bytes.len() >= 2 && bytes[0] == 0xff && bytes[1] & 0xe0 == 0xe0 {
+        return Some(if bytes[1] & 0x06 == 0 {
+            "audio/aac"
+        } else {
+            "audio/mpeg"
+        });
+    }
+    if bytes.starts_with(b"OggS") {
+        return Some("audio/ogg");
+    }
+    if bytes.starts_with(b"fLaC") {
+        return Some("audio/flac");
+    }
+    None
+}
+
 fn xai_replay_item(item: &Value) -> bool {
     if !matches!(
         item["type"].as_str(),
@@ -654,18 +945,36 @@ impl Parser {
         self.reasoning_done.insert(id.into());
         Ok(())
     }
-    fn hosted_tool(&mut self, item: &Value) {
+    fn hosted_tool(&mut self, item: &Value) -> Result<(), Error> {
         if !self.hosted {
-            return;
+            return Ok(());
+        }
+        if self.meta
+            && !matches!(
+                item["type"].as_str(),
+                Some("web_search_call" | "image_generation_call")
+            )
+        {
+            return Ok(());
         }
         let Some(id) = item["id"].as_str() else {
-            return;
+            return Ok(());
         };
         if !self.hosted_done.insert(id.into()) {
-            return;
+            return Ok(());
         }
         let (name, input) = match item["type"].as_str() {
-            Some("web_search_call") => ("web_search", item["action"].clone()),
+            Some("web_search_call") => (
+                "web_search",
+                if self.meta {
+                    item.get("action")
+                        .filter(|value| !value.is_null())
+                        .cloned()
+                        .unwrap_or(json!({}))
+                } else {
+                    item["action"].clone()
+                },
+            ),
             Some("x_search_call") if self.xai => (
                 "x_search",
                 item.get("action")
@@ -673,7 +982,9 @@ impl Parser {
                     .cloned()
                     .unwrap_or(json!({})),
             ),
-            Some("image_generation_call") if self.xai => ("image_generation", json!({})),
+            Some("image_generation_call") if self.xai || self.meta => {
+                ("image_generation", json!({}))
+            }
             Some("computer_call") => ("computer_use", item["action"].clone()),
             Some("code_interpreter_call") => {
                 let mut input = json!({});
@@ -684,11 +995,17 @@ impl Parser {
                 }
                 ("code_interpreter", input)
             }
-            _ => return,
+            _ => return Ok(()),
+        };
+        let result = if self.meta {
+            meta_hosted_result(item)?
+        } else {
+            json!({"type":"json","value":item})
         };
         self.start();
         self.events.push(json!({"type":"tool-call","id":id,"name":name,"input":input,"providerExecuted":true,"providerMetadata":self.metadata(id)}));
-        self.events.push(json!({"type":"tool-result","id":id,"name":name,"result":{"type":"json","value":item},"providerExecuted":true,"providerMetadata":self.metadata(id)}));
+        self.events.push(json!({"type":"tool-result","id":id,"name":name,"result":result,"providerExecuted":true,"providerMetadata":self.metadata(id)}));
+        Ok(())
     }
     fn start(&mut self) {
         if !self.started {
@@ -952,10 +1269,10 @@ impl Parser {
                 };
                 match item["type"].as_str() {
                     Some("web_search_call" | "computer_call" | "code_interpreter_call") => {
-                        self.hosted_tool(item)
+                        self.hosted_tool(item)?
                     }
-                    Some("x_search_call" | "image_generation_call") if self.xai => {
-                        self.hosted_tool(item)
+                    Some("x_search_call" | "image_generation_call") if self.xai || self.meta => {
+                        self.hosted_tool(item)?
                     }
                     Some("reasoning") => self.reasoning_finish(item)?,
                     Some("function_call") => self.complete_tool(id, Some(item))?,
