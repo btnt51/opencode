@@ -124,7 +124,7 @@ where
 {
     let responses = matches!(
         caller["model"]["route"]["id"].as_str(),
-        Some("openai-responses" | "xai-responses")
+        Some("openai-responses" | "xai-responses" | "openai-compatible-responses")
     );
     let xai_responses = caller["model"]["route"]["id"] == "xai-responses";
     let response_request = responses

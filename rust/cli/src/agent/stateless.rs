@@ -44,6 +44,8 @@ pub(super) async fn text(
         Some(
             "@opencode/ai/providers/openai"
                 | "@opencode/ai/providers/openai/responses"
+                | "@opencode/ai/providers/openai-compatible/responses"
+                | "@opencode/ai/providers/openai-compatible-responses"
                 | "@opencode/ai/providers/xai"
         )
     );
@@ -124,10 +126,24 @@ pub(super) async fn text(
             caller["providerOptions"] = model.info["settings"].clone();
         }
         if responses {
-            let xai = model.info["package"] == "@opencode/ai/providers/xai";
-            caller["model"]["provider"] = json!(if xai { "xai" } else { "openai" });
-            caller["model"]["route"] =
-                json!({"id":if xai { "xai-responses" } else { "openai-responses" }});
+            let (provider, route) = match model.info["package"].as_str() {
+                Some("@opencode/ai/providers/xai") => ("xai", "xai-responses"),
+                Some(
+                    "@opencode/ai/providers/openai-compatible/responses"
+                    | "@opencode/ai/providers/openai-compatible-responses",
+                ) => (
+                    model.info["settings"]["provider"]
+                        .as_str()
+                        .unwrap_or("openai-compatible"),
+                    "openai-compatible-responses",
+                ),
+                _ => ("openai", "openai-responses"),
+            };
+            caller["model"]["provider"] = json!(provider);
+            caller["model"]["route"] = json!({"id":route});
+            if route == "openai-compatible-responses" {
+                caller["model"]["route"]["providerMetadataKey"] = json!("openresponses");
+            }
             let mut options = model.info["settings"].clone();
             if let Some(options) = options.as_object_mut() {
                 for key in ["apiKey", "baseURL", "headers", "body"] {

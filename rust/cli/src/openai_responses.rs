@@ -361,7 +361,7 @@ pub fn prepare_request(
     }
     let mut ws_headers = headers.clone();
     ws_headers.remove("content-length");
-    if !xai {
+    if !xai && caller["model"]["route"]["id"] != "openai-compatible-responses" {
         ws_headers.insert(
             "openai-beta".into(),
             json!("responses_websockets=2026-02-06"),
@@ -411,7 +411,13 @@ fn xai_replay_item(item: &Value) -> bool {
 fn namespace(caller: &Value) -> &str {
     caller["model"]["route"]["providerMetadataKey"]
         .as_str()
-        .or_else(|| caller["model"]["provider"].as_str())
+        .or_else(|| {
+            if caller["model"]["route"]["id"] == "openai-compatible-responses" {
+                Some("openresponses")
+            } else {
+                caller["model"]["provider"].as_str()
+            }
+        })
         .unwrap_or("openai")
 }
 pub(crate) fn transport_caller(prepared: &Value, caller: &Value) -> Value {
@@ -467,7 +473,10 @@ where
     if !caller["model"].is_object() {
         return Err(error("INVALID_REQUEST", "Missing model"));
     }
-    if caller["model"]["route"]["id"] != "xai-responses" {
+    if !matches!(
+        caller["model"]["route"]["id"].as_str(),
+        Some("openai-responses" | "xai-responses" | "openai-compatible-responses")
+    ) {
         caller["model"]["route"] = json!({"id":"openai-responses"});
     }
     crate::openai_chat::stream_mode(base_url, api_key, &caller, timeout, on_event, false).await
