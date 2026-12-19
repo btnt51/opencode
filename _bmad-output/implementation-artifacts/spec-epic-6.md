@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-anthropic-reason-implementation-v1.0.md]
+context: [specs/rust-m5-anthropic-errors-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -635,6 +635,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-anthropic-reason-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-anthropic-reason-tester-v1.0.md) для группы 16 передать ответ в новый запрос с исходными метаданными, сверить параметры рассуждения.
 
+### 6-003.anthropic-messages.errors. Ошибки и отмена
+
+По [заданию исполнителю](../../specs/rust-m5-anthropic-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-anthropic-errors-tester-v1.0.md) для группы 15 сверить четыре ошибки, защиту ключа, остановку и восстановление.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1126,6 +1130,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Ревью AR01–05 завершено без замечаний. Девять случаев и два продолжения сверены с публичными данными.
 
+### 6-003.anthropic-messages.errors. Полнота группы Anthropic Messages errors
+
+Ревью AE01–05 завершено без замечаний. Подтверждены защита синтетического ключа в HTTP и SSE, восстановление, завершение дочернего процесса и уборка.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1396,6 +1404,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 19 проверить AU01–05, повторить общие и публичные регрессии, сверить исходники с журналом релиза.
 
 Для группы 16 проверить AR01–05, два настоящих повторных запроса и прежние регрессии.
+
+Для группы 15 проверить AE01–05 и все пять групп Anthropic на одном кандидате.
 
 ## Контрольные точки
 
@@ -1883,3 +1893,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.anthropic-messages.reasoning-continuation. Приёмка продолжения диалога Anthropic Messages
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.anthropic-messages.reasoning-continuation/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `024fbc13f11fe1bef4dbfab5f891c542b998a0e5`. 18 целевых, 178 Rust, 10 пропущено, 36 публичных и 35 корневых задач из кеша. Локальные ответы HTTP/SSE.
+
+### 6-003.anthropic-messages.errors. Приёмка ошибок Anthropic Messages
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.anthropic-messages.errors/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `a624d6cb09e2f45767b0e4a6717b5d7ea07f7fc6`. 24 целевых, 181 Rust, 10 пропущено, 36 публичных на том же SHA-256 и 35 корневых задач из кеша. Локальные ответы HTTP/SSE.

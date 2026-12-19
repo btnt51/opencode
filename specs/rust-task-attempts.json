@@ -32527,7 +32527,56 @@
           "product_revision": "024fbc13f11fe1bef4dbfab5f891c542b998a0e5"
         }
       ]
+    },
+    "M5.03.r.anthropic-messages.errors": {
+      "budget_id": "M5.03.r.anthropic-messages.errors",
+      "aliases": [
+        "6-003.anthropic-messages.errors"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.anthropic-messages.errors не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.anthropic-messages.errors не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T03:46:37.785551+00:00",
+          "scope": "Группа 15. Проверить ошибки, остановку и восстановление Anthropic Messages.",
+          "ended_at": "2026-12-19T04:02:14.917000+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.anthropic-messages.errors/attempt-01.json",
+              "sha256": "d94775cf00f4a9fddb390d0c9093dcb2cea83f4ff757dda0917b855f89c3601d"
+            }
+          ],
+          "reason": "При сверке нового теста AE03 обнаружены противоречивые требования отсутствия ключа и равенства ему в Error.message. Вызовы двух макросов записаны как вызовы функций."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-19T04:02:16.462656+00:00",
+          "scope": "Исправить тест AE03 по публичному контракту и синтаксис вызовов. Повторить все проверки Cargo.",
+          "ended_at": "2026-12-19T04:23:04.694316+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.anthropic-messages.errors/attempt-02.json",
+              "sha256": "199575a7f70bdbd4ee106ce8279e837b87f9c106b49100f0f112d1f5fdcaf5ee"
+            }
+          ],
+          "outcome": "Событие type error без payload даёт UnknownProvider с согласованным сообщением. При отмене зафиксированы EOF или reset до разрешения повторного запроса. В том же процессе получен Recovered. Все пять групп Anthropic Messages проверены на одном кандидате.",
+          "product_revision": "a624d6cb09e2f45767b0e4a6717b5d7ea07f7fc6"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T03:46:12.421098+00:00"
+  "updated_at": "2026-12-19T04:23:04.694316+00:00"
 }
