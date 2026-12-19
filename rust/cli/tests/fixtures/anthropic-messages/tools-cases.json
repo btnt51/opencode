@@ -1,0 +1,263 @@
+{
+  "cases": [
+    {
+      "id": "server-error",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "description": "Web search",
+              "parameters": {
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "server_tool_use",
+            "id": "srvtoolu_x",
+            "name": "web_search"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "input_json_delta",
+            "partial_json": "{\"query\":\"q\"}"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "content_block_start",
+          "index": 1,
+          "content_block": {
+            "type": "web_search_tool_result",
+            "tool_use_id": "srvtoolu_x",
+            "content": {
+              "type": "web_search_tool_result_error",
+              "error_code": "max_uses_exceeded"
+            }
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 1
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "toolResultSubset": {
+          "type": "tool-result",
+          "id": "srvtoolu_x",
+          "name": "web_search",
+          "result": {
+            "type": "error"
+          },
+          "providerExecuted": true
+        }
+      }
+    },
+    {
+      "id": "tool-cache",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "lookup tool",
+              "parameters": {
+                "type": "object",
+                "properties": {}
+              }
+            },
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "What's the weather?"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "call_1",
+                "name": "lookup",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_1",
+                "name": "lookup",
+                "result": {
+                  "type": "json",
+                  "value": {
+                    "temp": 72
+                  }
+                },
+                "cache": {
+                  "type": "ephemeral"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "bodySubset": {
+          "tools": [
+            {
+              "name": "lookup",
+              "cache_control": {
+                "type": "ephemeral"
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "What's the weather?"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "tool_use",
+                  "id": "call_1",
+                  "name": "lookup"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_1",
+                  "cache_control": {
+                    "type": "ephemeral"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

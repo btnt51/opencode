@@ -101,6 +101,57 @@ fn media(part: &Value) -> Result<Value, Error> {
     };
     Ok(json!({"type":kind,"source":source}))
 }
+fn tool_result_content(result: &Value) -> Result<Value, Error> {
+    if result["type"] != "content" {
+        return Ok(json!(result["value"]
+            .as_str()
+            .map(str::to_owned)
+            .unwrap_or_else(|| result["value"].to_string())));
+    }
+    let content = result["value"]
+        .as_array()
+        .ok_or_else(|| error("INVALID_REQUEST", "Invalid Messages tool content"))?;
+    content
+        .iter()
+        .map(|item| {
+            if item["type"] == "text" {
+                let text = item["text"]
+                    .as_str()
+                    .ok_or_else(|| error("INVALID_REQUEST", "Invalid Messages tool text"))?;
+                return Ok(json!({"type":"text","text":text}));
+            }
+            if item["type"] != "file" {
+                return Err(error(
+                    "INVALID_REQUEST",
+                    "Unsupported Messages tool content",
+                ));
+            }
+            let uri = item["uri"]
+                .as_str()
+                .ok_or_else(|| error("INVALID_REQUEST", "Invalid Messages tool file"))?;
+            let mime = item["mime"].as_str().unwrap_or("application/octet-stream");
+            let source = if let Some(data) = uri.strip_prefix("data:") {
+                let (header, data) = data
+                    .split_once(',')
+                    .filter(|(header, _)| header.ends_with(";base64"))
+                    .ok_or_else(|| {
+                        error("INVALID_REQUEST", "Unsupported Messages tool data URL")
+                    })?;
+                let mime = item["mime"]
+                    .as_str()
+                    .unwrap_or_else(|| header.trim_end_matches(";base64"));
+                json!({"type":"base64","mediaType":mime,"data":data})
+            } else if uri.starts_with("http://") || uri.starts_with("https://") {
+                json!({"type":"url","mediaType":mime,"url":uri})
+            } else {
+                json!({"type":"base64","mediaType":mime,"data":uri})
+            };
+            media(&json!({"media":{"source":source}}))
+        })
+        .collect::<Result<Vec<_>, _>>()
+        .map(Value::Array)
+}
+
 fn scrub(id: &Value) -> String {
     id.as_str()
         .unwrap_or("")
@@ -245,10 +296,7 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
                 }
                 ("tool", Some("tool-result")) => {
                     let result = &part["result"];
-                    let value = result["value"]
-                        .as_str()
-                        .map(str::to_owned)
-                        .unwrap_or_else(|| result["value"].to_string());
+                    let value = tool_result_content(result)?;
                     let mut block = json!({"type":"tool_result","tool_use_id":scrub(&part["id"]),"content":value});
                     if result["type"] == "error" {
                         block["is_error"] = json!(true);
