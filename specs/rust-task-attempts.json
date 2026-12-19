@@ -32835,7 +32835,70 @@
           "product_revision": "9ead684b06aca322c6eb8166ee1f6ad47769a9ea"
         }
       ]
+    },
+    "M5.03.r.zai-messages.text": {
+      "budget_id": "M5.03.r.zai-messages.text",
+      "aliases": [
+        "6-003.zai-messages.text"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.zai-messages.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.zai-messages.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T06:43:15.345847+00:00",
+          "scope": "Группа 92. Проверить статический маршрут Z.AI Messages и текст на 2.3.2.",
+          "ended_at": "2026-12-19T06:47:16.096379+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.zai-messages.text/attempt-01.json",
+              "sha256": "5c88824845f36ebab1188287cf2244164e22e9266eebe7755f7d04280c473ad4"
+            }
+          ],
+          "reason": "При сверке статического маршрута второе условие вызова generate не включало пакет Coding Plan Messages. Изменилось прежнее сообщение ошибки Alibaba."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T06:47:16.368624+00:00",
+          "scope": "Устранить расхождение в выборе обработчика при исполнении, сохранить прежние ошибки Alibaba и проверить ZM01–05.",
+          "ended_at": "2026-12-19T06:57:20.386756+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.zai-messages.text/attempt-02.json",
+              "sha256": "69766edc90d9f62864aa58e7f84e76cd9e54c5ca41f725f67e447354f256298f"
+            }
+          ],
+          "reason": "Clippy отклонил неиспользуемую fixture_frames. В черновике теста также оказался лишний input_tokens в terminal usage и неверное место step-start/finish."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-19T06:57:53.725031+00:00",
+          "scope": "Аналитик подтвердил порядок raw, отсутствие input_tokens в terminal usage. Исправить проверки без изменения контракта, проверить ZM01–05.",
+          "ended_at": "2026-12-19T07:26:25.630871+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.zai-messages.text/attempt-03.json",
+              "sha256": "39ec4746d5c88d5922a2577783021481021a69caeef2a1a42f5dda292d8538e3"
+            }
+          ],
+          "outcome": "Z.AI Coding Plan Messages подключён к stateless API через точный пакет. Проверены восемь вариантов effort, три режима thinking, подписи, usage под zai, порядок исходных кадров и обрыв до message_stop.",
+          "product_revision": "345ab7abcfefd44af37dd36b4c7ed6f8f10b6239"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T06:42:05.606833+00:00"
+  "updated_at": "2026-12-19T07:26:25.630871+00:00"
 }
