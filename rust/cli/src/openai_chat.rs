@@ -112,9 +112,14 @@ pub(crate) async fn stream_mode<F>(
 where
     F: FnMut(&Value) -> ControlFlow<()> + Send,
 {
-    let prepared = mistral
-        .then(|| crate::mistral_chat::request(caller))
-        .transpose()?;
+    let anthropic = caller["model"]["route"]["id"] == "anthropic-messages";
+    let prepared = if anthropic {
+        Some(crate::anthropic_messages::request(caller)?)
+    } else {
+        mistral
+            .then(|| crate::mistral_chat::request(caller))
+            .transpose()?
+    };
     let caller = prepared.as_ref().unwrap_or(caller);
     let openrouter = caller["model"]["route"]["id"] == "openrouter";
     let alibaba = caller["model"]["route"]["id"] == "alibaba-chat";
@@ -226,8 +231,13 @@ where
         return Err(error("INVALID_REQUEST", "Invalid base URL"));
     }
     url.set_path(&format!(
-        "{}/chat/completions",
-        url.path().trim_end_matches('/')
+        "{}/{}",
+        url.path().trim_end_matches('/'),
+        if anthropic {
+            "messages"
+        } else {
+            "chat/completions"
+        }
     ));
     url.set_query(None);
     if let Some(query) = caller["http"]["query"].as_object() {
@@ -241,6 +251,9 @@ where
                     .as_str(),
             );
         }
+    }
+    if anthropic {
+        url.query_pairs_mut().append_pair("beta", "true");
     }
     url.set_fragment(None);
     let model = caller["model"]["id"]
@@ -418,9 +431,22 @@ where
     }
     if api_key.is_some() {
         headers.remove(reqwest::header::AUTHORIZATION);
+        if anthropic {
+            headers.remove("x-api-key");
+        }
+    }
+    if anthropic {
+        headers
+            .entry("anthropic-version")
+            .or_insert(reqwest::header::HeaderValue::from_static("2023-06-01"));
     }
     let credential = match api_key {
         Some(key) => (!key.is_empty()).then(|| key.to_owned()),
+        None if anthropic => headers
+            .get("x-api-key")
+            .and_then(|value| value.to_str().ok())
+            .filter(|key| !key.is_empty())
+            .map(str::to_owned),
         None => headers
             .get(reqwest::header::AUTHORIZATION)
             .and_then(|value| value.to_str().ok())
@@ -438,6 +464,7 @@ where
         .map_err(|_| error("PROVIDER_FAILED", "Unable to create HTTP client"))?;
     let request = client.post(url).headers(headers).json(&body);
     let request = match api_key {
+        Some(key) if anthropic => request.header("x-api-key", key),
         Some(key) => request.bearer_auth(key),
         None => request,
     };
@@ -506,6 +533,11 @@ where
             .map(str::to_owned),
         ..TextStream::default()
     }));
+    if anthropic {
+        state = SharedParser::Anthropic(Box::new(crate::anthropic_messages::Parser::new(
+            caller["includeRaw"] == true,
+        )));
+    }
     if mistral {
         state = SharedParser::Mistral(Box::new(crate::mistral_chat::Parser::new(
             caller["includeRaw"] == true,
@@ -589,24 +621,28 @@ fn publish<F: FnMut(&Value) -> ControlFlow<()>>(
 enum SharedParser {
     OpenAI(Box<TextStream>),
     Mistral(Box<crate::mistral_chat::Parser>),
+    Anthropic(Box<crate::anthropic_messages::Parser>),
 }
 impl SharedParser {
     fn frame(&mut self, data: &[u8]) -> Result<bool, Error> {
         match self {
             Self::OpenAI(parser) => parser.frame(data),
             Self::Mistral(parser) => parser.frame(data),
+            Self::Anthropic(parser) => parser.frame(data),
         }
     }
     fn events(&self) -> &[Value] {
         match self {
             Self::OpenAI(parser) => &parser.events,
             Self::Mistral(parser) => &parser.events,
+            Self::Anthropic(parser) => &parser.events,
         }
     }
     fn finish(self) -> Result<Vec<Value>, Error> {
         match self {
             Self::OpenAI(parser) => parser.finish(),
             Self::Mistral(parser) => parser.finish(),
+            Self::Anthropic(parser) => parser.finish(),
         }
     }
 }
@@ -2273,7 +2309,7 @@ fn router_cache(part: &Value, remaining: &mut usize) -> Option<Value> {
 
 // Match the gateway cache policy before lowering: manual hints reserve budget;
 // automatic hints depend on the upstream family, not the gateway hostname.
-fn router_policy(caller: &mut Value) {
+pub(crate) fn router_policy(caller: &mut Value) {
     // Leave malformed public inputs to the existing request validator.
     if caller
         .get("messages")

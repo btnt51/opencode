@@ -43,6 +43,7 @@ pub(super) async fn text(
                 | "@opencode/ai/providers/zai/chat"
                 | "@opencode/ai/providers/zai-coding-plan"
                 | "@opencode/ai/providers/zai-coding-plan/chat"
+                | "@opencode/ai/providers/anthropic"
                 | "@opencode/ai/providers/openrouter"
                 | "@opencode/ai/providers/mistral"
         )
@@ -103,6 +104,20 @@ pub(super) async fn text(
                 json!({"id":if coding { "zai-coding-chat" } else { "zai-chat" }});
             caller["providerOptions"] = model.info["settings"].clone();
         }
+        if model.info["package"] == "@opencode/ai/providers/anthropic" {
+            caller["model"]["provider"] = json!("anthropic");
+            caller["model"]["route"] = json!({"id":"anthropic-messages"});
+            let mut options = model.info["settings"].clone();
+            if let Some(options) = options.as_object_mut() {
+                for key in ["apiKey", "baseURL", "headers", "body"] {
+                    options.remove(key);
+                }
+            }
+            caller["providerOptions"] = options;
+            if let Some(body) = model.info["settings"].get("body") {
+                caller["http"] = json!({"body":body});
+            }
+        }
         if model.info["package"] == "@opencode/ai/providers/openrouter" {
             caller["model"]["provider"] = json!("openrouter");
             caller["model"]["route"] = json!({"id":"openrouter"});
@@ -121,7 +136,15 @@ pub(super) async fn text(
             caller["providerOptions"] = model.info["settings"].clone();
         }
         let generate = async {
-            if model.info["package"] == "@opencode/ai/providers/mistral" {
+            if model.info["package"] == "@opencode/ai/providers/anthropic" {
+                opencode_rust::anthropic_messages::generate(
+                    url,
+                    key,
+                    &caller,
+                    std::time::Duration::from_millis(c.timeout),
+                )
+                .await
+            } else if model.info["package"] == "@opencode/ai/providers/mistral" {
                 opencode_rust::mistral_chat::generate(
                     url,
                     key,

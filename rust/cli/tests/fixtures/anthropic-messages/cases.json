@@ -1,0 +1,1850 @@
+{
+  "cases": [
+    {
+      "id": "text",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        }
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "body": {
+          "model": "claude-sonnet-4-5",
+          "system": [
+            {
+              "type": "text",
+              "text": "You are concise.",
+              "cache_control": {
+                "type": "ephemeral"
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Say hello."
+                }
+              ]
+            }
+          ],
+          "stream": true,
+          "max_tokens": 20,
+          "temperature": 0
+        },
+        "text": "Hello",
+        "finishReason": {
+          "normalized": "stop",
+          "raw": "end_turn"
+        },
+        "usage": {
+          "inputTokens": 5,
+          "outputTokens": 1,
+          "nonCachedInputTokens": 5,
+          "totalTokens": 6,
+          "providerMetadata": {
+            "anthropic": {
+              "input_tokens": 5,
+              "output_tokens": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "incomplete",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        }
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        }
+      ],
+      "expected": {
+        "error": {
+          "reason": "InvalidProviderOutput",
+          "classification": "incomplete-stream",
+          "message": "The provider response ended unexpectedly."
+        }
+      }
+    },
+    {
+      "id": "raw",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "prompt": "Hi"
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "future_event",
+          "detail": "unknown to the protocol"
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        },
+        {
+          "type": "ping"
+        }
+      ],
+      "expected": {
+        "text": "Hello",
+        "order": [
+          "raw:message_start",
+          "raw:content_block_start",
+          "step-start",
+          "text-start",
+          "raw:future_event",
+          "raw:content_block_delta",
+          "text-delta",
+          "raw:content_block_stop",
+          "text-end",
+          "raw:message_delta",
+          "raw:message_stop",
+          "step-finish",
+          "finish",
+          "raw:ping"
+        ]
+      }
+    },
+    {
+      "id": "orphan",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        }
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 1,
+          "delta": {
+            "type": "input_json_delta",
+            "partial_json": "{\"query\":\"orphaned\"}"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "text": "Hello",
+        "calls": [],
+        "finishReason": {
+          "normalized": "stop",
+          "raw": "end_turn"
+        }
+      }
+    },
+    {
+      "id": "untyped",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        }
+      },
+      "frames": [
+        {},
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "gateway": "keep-alive"
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "OK"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "text": "OK"
+      }
+    },
+    {
+      "id": "untyped-error",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        }
+      },
+      "frames": [
+        {
+          "error": {
+            "type": "overloaded_error",
+            "message": "Overloaded"
+          }
+        }
+      ],
+      "expected": {
+        "error": {
+          "reason": "ProviderInternal",
+          "message": "overloaded_error: Overloaded"
+        }
+      }
+    },
+    {
+      "id": "refusal",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        }
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "refusal",
+            "stop_details": {
+              "type": "refusal",
+              "category": "cyber",
+              "explanation": "This request was declined because it could enable cyber harm."
+            }
+          },
+          "usage": {
+            "output_tokens": 0
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "finishReason": {
+          "normalized": "content-filter",
+          "raw": "refusal",
+          "category": "cyber",
+          "explanation": "This request was declined because it could enable cyber harm."
+        }
+      }
+    },
+    {
+      "id": "null-refusal",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        }
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "refusal",
+            "stop_details": {
+              "type": "refusal",
+              "category": null,
+              "explanation": null
+            }
+          },
+          "usage": {
+            "output_tokens": 0
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "finishReason": {
+          "normalized": "content-filter",
+          "raw": "refusal"
+        }
+      }
+    },
+    {
+      "id": "fragmented",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Lookup data",
+              "parameters": {
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "tool_use",
+            "id": "call_1",
+            "name": "lookup"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "input_json_delta",
+            "partial_json": "{\"query\""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "input_json_delta",
+            "partial_json": ":\"weather\"}"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "tool_use"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "events": [
+          {
+            "type": "step-start",
+            "index": 0
+          },
+          {
+            "type": "tool-input-start",
+            "id": "call_1",
+            "name": "lookup"
+          },
+          {
+            "type": "tool-input-delta",
+            "id": "call_1",
+            "name": "lookup",
+            "text": "{\"query\"",
+            "input": {}
+          },
+          {
+            "type": "tool-input-delta",
+            "id": "call_1",
+            "name": "lookup",
+            "text": ":\"weather\"}",
+            "input": {
+              "query": "weather"
+            }
+          },
+          {
+            "type": "tool-input-end",
+            "id": "call_1",
+            "name": "lookup"
+          },
+          {
+            "type": "tool-call",
+            "id": "call_1",
+            "name": "lookup",
+            "input": {
+              "query": "weather"
+            }
+          },
+          {
+            "type": "step-finish",
+            "index": 0,
+            "reason": {
+              "normalized": "tool-calls",
+              "raw": "tool_use"
+            },
+            "usage": {
+              "inputTokens": 5,
+              "outputTokens": 1,
+              "nonCachedInputTokens": 5,
+              "totalTokens": 6,
+              "providerMetadata": {
+                "anthropic": {
+                  "input_tokens": 5,
+                  "output_tokens": 1
+                }
+              }
+            }
+          },
+          {
+            "type": "finish",
+            "reason": {
+              "normalized": "tool-calls",
+              "raw": "tool_use"
+            },
+            "usage": {
+              "inputTokens": 5,
+              "outputTokens": 1,
+              "nonCachedInputTokens": 5,
+              "totalTokens": 6,
+              "providerMetadata": {
+                "anthropic": {
+                  "input_tokens": 5,
+                  "output_tokens": 1
+                }
+              }
+            }
+          }
+        ],
+        "calls": [
+          {
+            "type": "tool-call",
+            "id": "call_1",
+            "name": "lookup",
+            "input": {
+              "query": "weather"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "parallel",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        }
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "tool_use",
+            "id": "call_paris",
+            "name": "weather",
+            "input": {}
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "input_json_delta",
+            "partial_json": "{\"city\":\"Paris\"}"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "content_block_start",
+          "index": 1,
+          "content_block": {
+            "type": "tool_use",
+            "id": "call_london",
+            "name": "weather",
+            "input": {}
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 1,
+          "delta": {
+            "type": "input_json_delta",
+            "partial_json": "{\"city\":\"London\"}"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 1
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "tool_use"
+          },
+          "usage": {
+            "output_tokens": 2
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "calls": [
+          {
+            "type": "tool-call",
+            "id": "call_paris",
+            "name": "weather",
+            "input": {
+              "city": "Paris"
+            }
+          },
+          {
+            "type": "tool-call",
+            "id": "call_london",
+            "name": "weather",
+            "input": {
+              "city": "London"
+            }
+          }
+        ],
+        "messageContent": [
+          {
+            "type": "tool-call",
+            "id": "call_paris",
+            "name": "weather",
+            "input": {
+              "city": "Paris"
+            }
+          },
+          {
+            "type": "tool-call",
+            "id": "call_london",
+            "name": "weather",
+            "input": {
+              "city": "London"
+            }
+          }
+        ],
+        "finishReason": {
+          "normalized": "tool-calls",
+          "raw": "tool_use"
+        }
+      }
+    },
+    {
+      "id": "server",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "Say hello.",
+        "cache": "none",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "description": "Web search",
+              "parameters": {
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "server_tool_use",
+            "id": "srvtoolu_abc",
+            "name": "web_search"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "input_json_delta",
+            "partial_json": "{\"query\":\"effect 4\"}"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "content_block_start",
+          "index": 1,
+          "content_block": {
+            "type": "web_search_tool_result",
+            "tool_use_id": "srvtoolu_abc",
+            "content": [
+              {
+                "type": "web_search_result",
+                "url": "https://example.com",
+                "title": "Example"
+              }
+            ]
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 1
+        },
+        {
+          "type": "content_block_start",
+          "index": 2,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 2,
+          "delta": {
+            "type": "text_delta",
+            "text": "Found it."
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 2
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 8
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "text": "Found it.",
+        "finishReason": {
+          "normalized": "stop",
+          "raw": "end_turn"
+        },
+        "providerEvents": [
+          {
+            "type": "tool-call",
+            "id": "srvtoolu_abc",
+            "name": "web_search",
+            "input": {
+              "query": "effect 4"
+            },
+            "providerExecuted": true
+          },
+          {
+            "type": "tool-result",
+            "id": "srvtoolu_abc",
+            "name": "web_search",
+            "result": {
+              "type": "json",
+              "value": [
+                {
+                  "type": "web_search_result",
+                  "url": "https://example.com",
+                  "title": "Example"
+                }
+              ]
+            },
+            "providerExecuted": true,
+            "providerMetadata": {
+              "anthropic": {
+                "blockType": "web_search_tool_result",
+                "result": [
+                  {
+                    "type": "web_search_result",
+                    "url": "https://example.com",
+                    "title": "Example"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "batch",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Check both cities."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "I'll check both."
+              },
+              {
+                "type": "tool-call",
+                "id": "call_paris",
+                "name": "weather",
+                "input": {
+                  "city": "Paris"
+                }
+              },
+              {
+                "type": "tool-call",
+                "id": "call_london",
+                "name": "weather",
+                "input": {
+                  "city": "London"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_paris",
+                "name": "weather",
+                "result": {
+                  "type": "json",
+                  "value": {
+                    "temperature": 22
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_london",
+                "name": "weather",
+                "result": {
+                  "type": "json",
+                  "value": {
+                    "temperature": 18
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "messagesSubset": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Check both cities."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "I'll check both."
+              },
+              {
+                "type": "tool_use",
+                "id": "call_paris",
+                "name": "weather",
+                "input": {
+                  "city": "Paris"
+                }
+              },
+              {
+                "type": "tool_use",
+                "id": "call_london",
+                "name": "weather",
+                "input": {
+                  "city": "London"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "call_paris",
+                "content": "{\"temperature\":22}"
+              },
+              {
+                "type": "tool_result",
+                "tool_use_id": "call_london",
+                "content": "{\"temperature\":18}"
+              }
+            ]
+          }
+        ],
+        "messageCount": 3
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    {
+      "id": "legacy-claude-opus-4-7",
+      "caller": {
+        "model": {
+          "id": "claude-opus-4-7",
+          "provider": "anthropic"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Before."
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "Update."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "After."
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "absentRole": "system"
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    {
+      "id": "legacy-claude-opus-4-20250514",
+      "caller": {
+        "model": {
+          "id": "claude-opus-4-20250514",
+          "provider": "anthropic"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Before."
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "Update."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "After."
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "absentRole": "system"
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    {
+      "id": "legacy-claude-sonnet-4-9",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-9",
+          "provider": "anthropic"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Before."
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "Update."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "After."
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "absentRole": "system"
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    {
+      "id": "legacy-claude-haiku-4-9",
+      "caller": {
+        "model": {
+          "id": "claude-haiku-4-9",
+          "provider": "anthropic"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Before."
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "Update."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "After."
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "absentRole": "system"
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    {
+      "id": "legacy-custom-model-7",
+      "caller": {
+        "model": {
+          "id": "custom-model-7",
+          "provider": "anthropic"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Before."
+              }
+            ]
+          },
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "Update."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "After."
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "absentRole": "system"
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    {
+      "id": "cap",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "system": [
+          {
+            "type": "text",
+            "text": "a",
+            "cache": {
+              "type": "ephemeral"
+            }
+          },
+          {
+            "type": "text",
+            "text": "b",
+            "cache": {
+              "type": "ephemeral"
+            }
+          },
+          {
+            "type": "text",
+            "text": "c",
+            "cache": {
+              "type": "ephemeral"
+            }
+          },
+          {
+            "type": "text",
+            "text": "d",
+            "cache": {
+              "type": "ephemeral"
+            }
+          },
+          {
+            "type": "text",
+            "text": "e",
+            "cache": {
+              "type": "ephemeral"
+            }
+          },
+          {
+            "type": "text",
+            "text": "f",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "prompt": "hi"
+      },
+      "expected": {
+        "markedSystemIndices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "systemLength": 6
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "Hello"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "What is in this image?"
+              },
+              {
+                "type": "media",
+                "media": {
+                  "source": {
+                    "type": "base64",
+                    "mediaType": "image/png",
+                    "data": "AAECAw=="
+                  }
+                }
+              },
+              {
+                "type": "media",
+                "media": {
+                  "source": {
+                    "type": "base64",
+                    "mediaType": "application/pdf",
+                    "data": "JVBERi0xLjQ="
+                  }
+                },
+                "filename": "report.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "messagesSubset": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "What is in this image?"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "AAECAw=="
+                }
+              },
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "JVBERi0xLjQ="
+                }
+              }
+            ]
+          }
+        ],
+        "text": "An image."
+      },
+      "frames": [
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "text",
+            "text": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "text_delta",
+            "text": "An image."
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 3
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ]
+    }
+  ]
+}
