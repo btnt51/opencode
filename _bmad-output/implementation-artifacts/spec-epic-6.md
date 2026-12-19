@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-zai-msg-usage-implementation-v1.0.md]
+context: [specs/rust-m5-zai-msg-reason-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -671,6 +671,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-zai-msg-usage-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-zai-msg-usage-tester-v1.0.md) для группы 94 проверить нули и четыре автоматические метки.
 
+### 6-003.zai-messages.reasoning-continuation. Подпись в продолжении Z.AI
+
+По [заданию исполнителю](../../specs/rust-m5-zai-msg-reason-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-zai-msg-reason-tester-v1.0.md) для группы 91 проверить сохранение подписи при повторной отправке.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1198,6 +1202,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Ревью ZU01–05 прошло без замечаний. Полные тела запросов подтверждают четыре метки и их отсутствие при явном отключении.
 
+### 6-003.zai-messages.reasoning-continuation. Полнота группы Z.AI Messages reasoning-continuation
+
+Ревью ZR01–05 прошло без замечаний. Подпись проверена непосредственно на событии reasoning-end, в собранном сообщении и в теле следующего запроса.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1486,6 +1494,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 93 проверить ZK01–05, повторить общие проверки и сверить хеш бинарника.
 
 Для группы 94 проверить ZU01–05, повторить общие проверки и сверить хеш бинарника.
+
+Для группы 91 проверить ZR01–05, повторить общие проверки и сверить хеш бинарника.
 
 ## Контрольные точки
 
@@ -2009,3 +2019,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.zai-messages.usage-cache. Приёмка подсчёта токенов Z.AI Messages
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.zai-messages.usage-cache/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `6df1954f2e028ae6c1e4a19801a8d4ea228f593a`. 22 целевых, 192 Rust, 10 пропущено, повторно один публичный тест Z.AI и 37 прежних по тому же SHA-256, 35 корневых задач из кеша.
+
+### 6-003.zai-messages.reasoning-continuation. Приёмка продолжения Z.AI Messages
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.zai-messages.reasoning-continuation/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `1cca5237f93157de2f8a1bee8908c5bbb26665d6`. 14 целевых, 193 Rust, 10 пропущено, повторно один публичный тест Z.AI и 37 прежних по тому же SHA-256, 35 корневых задач из кеша.

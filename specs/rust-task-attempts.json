@@ -32982,7 +32982,56 @@
           "product_revision": "6df1954f2e028ae6c1e4a19801a8d4ea228f593a"
         }
       ]
+    },
+    "M5.03.r.zai-messages.reasoning-continuation": {
+      "budget_id": "M5.03.r.zai-messages.reasoning-continuation",
+      "aliases": [
+        "6-003.zai-messages.reasoning-continuation"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.zai-messages.reasoning-continuation не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.zai-messages.reasoning-continuation не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T07:45:07.794102+00:00",
+          "scope": "Группа 91. Проверить перенос подписанных и неподписанных блоков Z.AI Messages при фактическом продолжении.",
+          "ended_at": "2026-12-19T07:49:18.690707+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.zai-messages.reasoning-continuation/attempt-01.json",
+              "sha256": "1b3269c7d18f324d7e0b2780f94e7097aaeef5489bec8d358a6789a3988eea7b"
+            }
+          ],
+          "reason": "ZR02 проверяет итоговое сообщение, но не подпись непосредственно на событии reasoning-end."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-19T07:49:19.052129+00:00",
+          "scope": "Добавить прямую проверку reasoning-end и повторить ZR01–05.",
+          "ended_at": "2026-12-19T07:52:03.972962+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.zai-messages.reasoning-continuation/attempt-02.json",
+              "sha256": "b5fcc67fc6dd9a2fab4d859d95efe4991456ac683208b88660ad65f27e51dfa0"
+            }
+          ],
+          "outcome": "В Z.AI Messages отдельное событие signature_delta передало opaque в следующий запрос. Получен Done без вызова инструмента, зафиксированы ровно два POST.",
+          "product_revision": "1cca5237f93157de2f8a1bee8908c5bbb26665d6"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T07:44:19.517892+00:00"
+  "updated_at": "2026-12-19T07:52:03.972962+00:00"
 }
