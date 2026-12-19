@@ -89,6 +89,8 @@ fn media(part: &Value) -> Result<Value, Error> {
         .unwrap_or("");
     let kind = if mime.starts_with("image/") {
         "image"
+    } else if mime.starts_with("video/") {
+        "video"
     } else if mime == "application/pdf" {
         "document"
     } else {
@@ -234,7 +236,12 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
             if let Some(description) = function.get("description") {
                 value["description"] = description.clone();
             }
-            tools.push(marked(value, tool, &mut budget));
+            let value = marked(value, tool, &mut budget);
+            tools.push(if meta && tool.get("native").is_some() {
+                meta_search_tool(&tool["native"])?
+            } else {
+                value
+            });
         }
     }
     let mut system = Vec::new();
@@ -364,6 +371,30 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
             messages.push(json!({"role":role,"content":content}));
         }
     }
+    if meta {
+        for message in messages
+            .iter_mut()
+            .filter(|message| message["role"] == "user")
+        {
+            let mut videos = Vec::new();
+            let content = message["content"].as_array_mut().unwrap();
+            for block in content
+                .iter_mut()
+                .filter(|block| block["type"] == "tool_result")
+            {
+                if let Some(items) = block.get_mut("content").and_then(Value::as_array_mut) {
+                    items.retain(|item| {
+                        if item["type"] == "video" {
+                            videos.push(item.clone());
+                            return false;
+                        }
+                        true
+                    });
+                }
+            }
+            content.extend(videos);
+        }
+    }
     let mut body = json!({"model":model,"messages":messages,"stream":true,"max_tokens":caller["generation"].get("maxTokens").cloned().unwrap_or(json!(32000))});
     if !system.is_empty() {
         body["system"] = json!(system);
@@ -456,6 +487,40 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
         encoded["http"]["query"] = query.clone();
     }
     Ok(encoded)
+}
+
+fn meta_search_tool(native: &Value) -> Result<Value, Error> {
+    let invalid = || error("INVALID_REQUEST", "Invalid Meta Messages native tool");
+    let search = &native["meta"];
+    if search["type"] != "web_search" {
+        return Err(invalid());
+    }
+    if let Some(size) = search.get("search_context_size") {
+        if !size.is_string() {
+            return Err(invalid());
+        }
+        return Err(error(
+            "INVALID_REQUEST",
+            "Meta Messages does not support searchContextSize",
+        ));
+    }
+    let mut tool = json!({"type":"web_search","name":"web_search"});
+    if let Some(location) = search.get("user_location") {
+        if location["type"] != "approximate" {
+            return Err(invalid());
+        }
+        let mut mapped = json!({"type":"approximate"});
+        for key in ["city", "region", "country", "timezone"] {
+            if let Some(value) = location.get(key) {
+                if !value.is_string() {
+                    return Err(invalid());
+                }
+                mapped[key] = value.clone();
+            }
+        }
+        tool["user_location"] = mapped;
+    }
+    Ok(tool)
 }
 
 fn alibaba_thinking(input: &Value, max_tokens: &Value) -> Result<Value, Error> {
