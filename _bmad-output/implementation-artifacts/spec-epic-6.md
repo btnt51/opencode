@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-meta-msg-errors-implementation-v1.0.md]
+context: [specs/rust-m5-oai-res-text-implementation-v1.1.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -699,6 +699,14 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-meta-msg-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-meta-msg-errors-tester-v1.0.md) проверить профиль Meta в общей матрице Messages, защиту ключа и завершение потока.
 
+### 6-003.openai-responses.text. Текст и поток OpenAI Responses
+
+По [заданию исполнителю](../../specs/rust-m5-oai-res-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-oai-res-text-tester-v1.0.md) обеспечить подготовку и исполнение HTTP и WebSocket, упорядоченные события, показанные варианты продолжения и два маршрута stateless.
+
+### 6-003.openai-responses.text. Уточнение полного массива
+
+По [заданию исполнителю](../../specs/rust-m5-oai-res-text-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-oai-res-text-tester-v1.1.md) v1.1 проверить все поля сообщения assistant и исполнение реального WebSocket.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1254,6 +1262,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью ME01–05 прошло без замечаний. Утечек реализации в тестах не обнаружено.
 
+### 6-003.openai-responses.text. Полнота группы OpenAI Responses text
+
+Ревью выявило примесь messages, отсутствие отдельной проверки raw Responses и неверную длину строки без LF. Полные сравнения запросов и событий прошли, повторное ревью закрыло все три замечания.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1556,6 +1568,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 36 проверить MR01–05, повторить общие проверки и сверить хеш бинарника.
 
 Для группы 35 выполнить ME01–05, повторить все пять групп Meta Messages на одном кандидате и сверить сохранённые результаты по хешам.
+
+Для группы 72 проверить RT01–05, публичные вызовы и ограничение ресурсов, повторить прежние тесты Chat и Messages.
+
+Для RT03 сравнить весь массив input, включая type и status третьего элемента, для RT05 проверить оба пакета и реальное соединение.
 
 ## Контрольные точки
 
@@ -2107,3 +2123,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.meta-messages.errors. Приёмка ошибок Meta Messages
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.meta-messages.errors/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `fec24282cc6dbb0198b963e349ae0558d0750a8e`. Прошли 28 целевых проверок и 200 тестов Rust, 10 пропущено. Повторно выполнен публичный тест Meta, для 38 остальных сверены результаты по хешам. Все 35 корневых задач прошли из кеша.
+
+### 6-003.openai-responses.text. Приёмка текста OpenAI Responses
+
+[Приёмка на попытке 6/14](../../specs/evidence/rust-m5/6-003.openai-responses.text/attempt-06.json). Осталось 8 попыток этого бюджета. Продуктовый коммит `925403fa5a1f8b680f415c3b40b4632794fae9d6`. Прошли 62 целевые проверки, 209 тестов Rust при 10 пропущенных, 40 публичных сценариев и 35 корневых задач из кеша.

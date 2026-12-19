@@ -33283,7 +33283,112 @@
           "product_revision": "fec24282cc6dbb0198b963e349ae0558d0750a8e"
         }
       ]
+    },
+    "M5.03.r.openai-responses.text": {
+      "budget_id": "M5.03.r.openai-responses.text",
+      "aliases": [
+        "6-003.openai-responses.text"
+      ],
+      "limit": 14,
+      "attempts_used": 6,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.openai-responses.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.openai-responses.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T09:49:49.186902+00:00",
+          "scope": "Группа 72. Текстовая генерация OpenAI Responses, публичный маршрут и поток событий.",
+          "ended_at": "2026-12-19T09:51:27.819320+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.text/attempt-01.json",
+              "sha256": "705180461c4a9715a1ef72b4bdea8573004f891a29ffe315a7a22ed003b23841"
+            }
+          ],
+          "reason": "Проверка ссылок искала ещё не выполненную группу errors вместо принятого предшественника Meta Messages."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T09:51:28.122475+00:00",
+          "scope": "Исправить ссылку и проверить группу 72 по закреплённым исходникам.",
+          "ended_at": "2026-12-19T09:58:16.838666+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.text/attempt-02.json",
+              "sha256": "0163d1927eab2e6480e6826202ca1df090d4e95f48048c182ca9653fac245c32"
+            }
+          ],
+          "reason": "Сверка публичного примера RT03 с исходником выявила неполный объект assistant при строгом сравнении массива."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T09:58:18.176550+00:00",
+          "scope": "Сверить уточнённый контракт v1.1 и реализовать группу 72.",
+          "ended_at": "2026-12-19T10:24:04.704098+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.text/attempt-03.json",
+              "sha256": "5c79857fa86ea8db75ebb9ff572459f1ef5b21ed813acd02bcdfa8bda49ceed9"
+            }
+          ],
+          "reason": "cargo fmt --all -- --check выявил несоответствие формата нового теста после отдельного rustfmt 2024."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T10:24:05.047087+00:00",
+          "scope": "Исправить формат теста по версии проекта, проверить сборку и поведение.",
+          "ended_at": "2026-12-19T10:25:41.332477+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.text/attempt-04.json",
+              "sha256": "f7a73803e6d58f5893d7e7ef377dd42d4672718b34d4fea9c731c41526a74e32"
+            }
+          ],
+          "reason": "cargo check --all-targets выявил пять ошибок компиляции теста, связанных с временем жизни guard и сравнением типов JSON."
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T10:26:12.409557+00:00",
+          "scope": "После повторной сверки аналитиком v1.1 исправить компиляцию теста и проверить RT01–05.",
+          "ended_at": "2026-12-19T10:34:43.612459+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.text/attempt-05.json",
+              "sha256": "b00b56e45f1c0e72497204fa14d178974c501762ec73166053e0c43c640fadcb"
+            }
+          ],
+          "reason": "Ревью RT02/04/05 требует исправить возможное смешение body Chat и Responses, превышение лимита строки и проверку raw для Responses."
+        },
+        {
+          "number": 6,
+          "status": "accepted",
+          "started_at": "2026-12-19T10:36:19.852150+00:00",
+          "scope": "Исправить примесь Chat в HTTP и проверки RT01–04 после повторной сверки контракта.",
+          "ended_at": "2026-12-19T11:20:03.766649+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.text/attempt-06.json",
+              "sha256": "5b0a3607072049bb58bcd98428bb5d2c5dada6d498a358c4b5167b1ac38d1fcb"
+            }
+          ],
+          "outcome": "Встроен OpenAI Responses для разовой генерации через оба пакета OpenAI с отдельным сохранением маршрута Chat. Проверены HTTP, прямой локальный WS с остановкой чтения, один профиль xAI WS, replay и обрывы. Прямой вызов wss отклоняется до соединения.",
+          "product_revision": "925403fa5a1f8b680f415c3b40b4632794fae9d6"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T09:49:26.826263+00:00"
+  "updated_at": "2026-12-19T11:20:03.766649+00:00"
 }

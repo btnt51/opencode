@@ -1,0 +1,921 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "openai": {
+      "baseURL": "$HTTP_BASE/v1",
+      "apiKey": "test",
+      "caller": {
+        "model": {
+          "id": "gpt-4.1-mini",
+          "provider": "openai",
+          "route": {
+            "id": "openai-responses"
+          }
+        },
+        "prompt": "Say hello."
+      }
+    },
+    "xai": {
+      "baseURL": "$HTTP_BASE/v1",
+      "apiKey": "test",
+      "caller": {
+        "model": {
+          "id": "grok-4.5",
+          "provider": "xai",
+          "route": {
+            "id": "xai-responses"
+          }
+        },
+        "prompt": "Say hello.",
+        "transport": "websocket"
+      }
+    },
+    "shared-raw": {
+      "baseURL": "$HTTP_BASE/v1",
+      "apiKey": "test",
+      "caller": {
+        "model": {
+          "id": "claude-sonnet-4-5",
+          "provider": "anthropic",
+          "route": {
+            "id": "anthropic-messages"
+          }
+        },
+        "prompt": "Hi"
+      },
+      "api": "anthropic_messages"
+    }
+  },
+  "responses": {
+    "terminal": {
+      "status": 200,
+      "contentType": "text/event-stream",
+      "frames": [
+        {
+          "type": "response.completed",
+          "response": {}
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "include",
+      "profile": "openai",
+      "operation": "http",
+      "callerPatch": {
+        "prompt": "hi",
+        "providerOptions": {
+          "include": [
+            "reasoning.encrypted_content",
+            "code_interpreter_call.outputs",
+            "web_search_call.results"
+          ]
+        }
+      },
+      "responseRef": "terminal",
+      "expected": {
+        "bodySubset": {
+          "include": [
+            "reasoning.encrypted_content",
+            "code_interpreter_call.outputs",
+            "web_search_call.results"
+          ]
+        }
+      }
+    },
+    {
+      "id": "same-final-http-and-websocket-request",
+      "profile": "openai",
+      "operation": "prepare-and-http",
+      "callerPatch": {
+        "headers": {
+          "x-request": "request"
+        },
+        "http": {
+          "body": {
+            "model": "overlaid-model",
+            "metadata": {
+              "source": "overlay"
+            },
+            "stream_options": {
+              "include_usage": true
+            },
+            "background": true
+          },
+          "query": {
+            "mode": "test"
+          }
+        }
+      },
+      "responseRef": "terminal",
+      "expected": {
+        "http": {
+          "url": "$HTTP_BASE/v1/responses?mode=test",
+          "headersSubset": {
+            "authorization": "Bearer test",
+            "x-request": "request"
+          },
+          "bodySubset": {
+            "model": "overlaid-model",
+            "metadata": {
+              "source": "overlay"
+            },
+            "stream_options": {
+              "include_usage": true
+            },
+            "background": true,
+            "stream": true
+          }
+        },
+        "webSocket": {
+          "url": "$WS_BASE/v1/responses?mode=test",
+          "headersSubset": {
+            "authorization": "Bearer test",
+            "x-request": "request",
+            "openai-beta": "responses_websockets=2026-02-06"
+          },
+          "absentHeaders": [
+            "content-length"
+          ],
+          "rotateAfterMs": 3300000,
+          "messageFromFinalHttpBody": {
+            "remove": [
+              "stream",
+              "stream_options",
+              "background"
+            ],
+            "set": {
+              "type": "response.create"
+            }
+          }
+        },
+        "httpRequestCount": 1,
+        "finishReason": {
+          "normalized": "stop"
+        }
+      }
+    },
+    {
+      "id": "xai-websocket-request",
+      "profile": "xai",
+      "operation": "prepare-and-websocket",
+      "response": {
+        "frames": [
+          {
+            "type": "response.created",
+            "response": {
+              "id": "resp_xai"
+            }
+          },
+          {
+            "type": "response.completed",
+            "response": {
+              "id": "resp_xai"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "webSocket": {
+          "url": "$WS_BASE/v1/responses",
+          "headersSubset": {
+            "authorization": "Bearer test"
+          },
+          "absentHeaders": [
+            "openai-beta"
+          ],
+          "rotateAfterMs": 1440000,
+          "messageSubset": {
+            "type": "response.create",
+            "model": "grok-4.5",
+            "store": false
+          }
+        },
+        "httpRequestCount": 0,
+        "finishReason": {
+          "normalized": "stop"
+        }
+      }
+    },
+    {
+      "id": "direct-websocket-partial-consumption",
+      "profile": "openai",
+      "operation": "websocket-stream-prefix",
+      "callerPatch": {
+        "transport": "websocket"
+      },
+      "response": {
+        "framesBeforeHold": [
+          {
+            "type": "response.created",
+            "response": {
+              "id": "resp_ws"
+            }
+          },
+          {
+            "type": "response.output_text.delta",
+            "item_id": "msg_1",
+            "delta": "Hi"
+          }
+        ],
+        "holdWithoutTerminal": true
+      },
+      "consumer": {
+        "breakOnFirstEvent": true
+      },
+      "guards": {
+        "peerCloseMs": 3000,
+        "childExitMs": 10000,
+        "overallMs": 40000
+      },
+      "expected": {
+        "callbackEvents": [
+          {
+            "type": "step-start",
+            "index": 0
+          }
+        ],
+        "streamResult": "ok",
+        "peerObservesCloseWithoutRelease": true,
+        "httpRequestCount": 0
+      }
+    },
+    {
+      "id": "sequential-output-messages",
+      "profile": "openai",
+      "operation": "http",
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "frames": [
+          {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "msg_1"
+            }
+          },
+          {
+            "type": "response.output_text.delta",
+            "item_id": "msg_1",
+            "delta": "First"
+          },
+          {
+            "type": "response.output_item.done",
+            "item": {
+              "type": "message",
+              "id": "msg_1"
+            }
+          },
+          {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "msg_2"
+            }
+          },
+          {
+            "type": "response.output_text.delta",
+            "item_id": "msg_2",
+            "delta": "Second"
+          },
+          {
+            "type": "response.output_item.done",
+            "item": {
+              "type": "message",
+              "id": "msg_2"
+            }
+          },
+          {
+            "type": "response.completed",
+            "response": {
+              "id": "resp_1"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "text": "FirstSecond",
+        "textEvents": [
+          {
+            "type": "text-start",
+            "id": "msg_1",
+            "providerMetadata": {
+              "openai": {
+                "itemId": "msg_1"
+              }
+            }
+          },
+          {
+            "type": "text-delta",
+            "id": "msg_1",
+            "text": "First"
+          },
+          {
+            "type": "text-end",
+            "id": "msg_1",
+            "providerMetadata": {
+              "openai": {
+                "itemId": "msg_1"
+              }
+            }
+          },
+          {
+            "type": "text-start",
+            "id": "msg_2",
+            "providerMetadata": {
+              "openai": {
+                "itemId": "msg_2"
+              }
+            }
+          },
+          {
+            "type": "text-delta",
+            "id": "msg_2",
+            "text": "Second"
+          },
+          {
+            "type": "text-end",
+            "id": "msg_2",
+            "providerMetadata": {
+              "openai": {
+                "itemId": "msg_2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "implicit-message-boundaries",
+      "profile": "openai",
+      "operation": "http",
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "frames": [
+          {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "msg_0"
+            }
+          },
+          {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "msg_1"
+            }
+          },
+          {
+            "type": "response.output_text.delta",
+            "item_id": "msg_1",
+            "delta": "First"
+          },
+          {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "msg_2"
+            }
+          },
+          {
+            "type": "response.output_text.delta",
+            "item_id": "msg_1",
+            "delta": " late"
+          },
+          {
+            "type": "response.output_text.delta",
+            "item_id": "msg_0",
+            "delta": " stale"
+          },
+          {
+            "type": "response.output_text.delta",
+            "item_id": "msg_2",
+            "delta": "Second"
+          },
+          {
+            "type": "response.output_item.done",
+            "item": {
+              "type": "message",
+              "id": "msg_2"
+            }
+          },
+          {
+            "type": "response.completed",
+            "response": {
+              "id": "resp_1"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "text": "FirstSecond",
+        "textEventProjectionFields": [
+          "type",
+          "id",
+          "text"
+        ],
+        "textEvents": [
+          {
+            "type": "text-start",
+            "id": "msg_1"
+          },
+          {
+            "type": "text-delta",
+            "id": "msg_1",
+            "text": "First"
+          },
+          {
+            "type": "text-end",
+            "id": "msg_1"
+          },
+          {
+            "type": "text-start",
+            "id": "msg_2"
+          },
+          {
+            "type": "text-delta",
+            "id": "msg_2",
+            "text": "Second"
+          },
+          {
+            "type": "text-end",
+            "id": "msg_2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stateless-reasoning-input",
+      "profile": "openai",
+      "operation": "http",
+      "removeCallerKeys": [
+        "prompt"
+      ],
+      "callerPatch": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "What changed?"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "Checked the previous diff.",
+                "providerMetadata": {
+                  "openai": {
+                    "itemId": "rs_1",
+                    "reasoningEncryptedContent": "encrypted-state"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "text": "The parser changed."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": "Summarize it."
+          }
+        ],
+        "providerOptions": {
+          "store": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "frames": [
+          {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "msg_1"
+            }
+          },
+          {
+            "type": "response.output_text.delta",
+            "item_id": "msg_1",
+            "delta": "Parser now round-trips reasoning."
+          },
+          {
+            "type": "response.completed",
+            "response": {
+              "id": "resp_1"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "bodySubset": {
+          "store": false,
+          "input": [
+            {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "What changed?"
+                }
+              ]
+            },
+            {
+              "type": "reasoning",
+              "id": "rs_1",
+              "encrypted_content": "encrypted-state",
+              "summary": [
+                {
+                  "type": "summary_text",
+                  "text": "Checked the previous diff."
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "The parser changed."
+                }
+              ],
+              "type": "message",
+              "status": "completed"
+            },
+            {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "Summarize it."
+                }
+              ]
+            }
+          ]
+        },
+        "text": "Parser now round-trips reasoning."
+      }
+    },
+    {
+      "id": "fragmented-function-input",
+      "profile": "openai",
+      "operation": "http-and-replay",
+      "callerPatch": {
+        "system": "You are concise.",
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Lookup data",
+              "parameters": {
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "frames": [
+          {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "function_call",
+              "id": "fc_item_1",
+              "call_id": "call_1",
+              "name": "lookup",
+              "arguments": ""
+            }
+          },
+          {
+            "type": "response.function_call_arguments.delta",
+            "item_id": "fc_item_1",
+            "delta": "{\"query\""
+          },
+          {
+            "type": "response.function_call_arguments.delta",
+            "item_id": "fc_item_1",
+            "delta": ":\"weather\"}"
+          },
+          {
+            "type": "response.output_item.done",
+            "item": {
+              "type": "function_call",
+              "id": "fc_item_1",
+              "call_id": "call_1",
+              "name": "lookup",
+              "arguments": "{\"query\":\"weather\"}"
+            }
+          },
+          {
+            "type": "response.completed",
+            "response": {
+              "usage": {
+                "input_tokens": 5,
+                "output_tokens": 1
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "usage": {
+          "inputTokens": 5,
+          "outputTokens": 1,
+          "nonCachedInputTokens": 5,
+          "totalTokens": 6,
+          "providerMetadata": {
+            "openai": {
+              "input_tokens": 5,
+              "output_tokens": 1
+            }
+          }
+        },
+        "absentUsageFields": [
+          "cacheReadInputTokens",
+          "reasoningTokens"
+        ],
+        "events": [
+          {
+            "type": "step-start",
+            "index": 0
+          },
+          {
+            "type": "tool-input-start",
+            "id": "call_1",
+            "name": "lookup",
+            "providerMetadata": {
+              "openai": {
+                "itemId": "fc_item_1"
+              }
+            }
+          },
+          {
+            "type": "tool-input-delta",
+            "id": "call_1",
+            "name": "lookup",
+            "text": "{\"query\"",
+            "input": {}
+          },
+          {
+            "type": "tool-input-delta",
+            "id": "call_1",
+            "name": "lookup",
+            "text": ":\"weather\"}",
+            "input": {
+              "query": "weather"
+            }
+          },
+          {
+            "type": "tool-input-end",
+            "id": "call_1",
+            "name": "lookup",
+            "providerMetadata": {
+              "openai": {
+                "itemId": "fc_item_1"
+              }
+            }
+          },
+          {
+            "type": "tool-call",
+            "id": "call_1",
+            "name": "lookup",
+            "providerMetadata": {
+              "openai": {
+                "itemId": "fc_item_1"
+              }
+            },
+            "input": {
+              "query": "weather"
+            }
+          },
+          {
+            "type": "step-finish",
+            "index": 0,
+            "reason": {
+              "normalized": "tool-calls"
+            },
+            "usageRef": "expected.usage"
+          },
+          {
+            "type": "finish",
+            "reason": {
+              "normalized": "tool-calls"
+            },
+            "usageRef": "expected.usage"
+          }
+        ],
+        "replay": {
+          "useActualAssembledMessage": true,
+          "input": [
+            {
+              "type": "function_call",
+              "id": "fc_item_1",
+              "call_id": "call_1",
+              "name": "lookup",
+              "arguments": "{\"query\":\"weather\"}"
+            }
+          ],
+          "responseRef": "terminal"
+        }
+      }
+    },
+    {
+      "id": "incomplete-function-output",
+      "profile": "openai",
+      "operation": "http",
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "frames": [
+          {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "function_call",
+              "id": "fc_item_1",
+              "call_id": "call_1",
+              "name": "lookup",
+              "arguments": ""
+            }
+          },
+          {
+            "type": "response.function_call_arguments.delta",
+            "item_id": "fc_item_1",
+            "delta": "{\"query\":\"partial"
+          },
+          {
+            "type": "response.incomplete",
+            "response": {
+              "incomplete_details": {
+                "reason": "max_output_tokens"
+              },
+              "output": [
+                {
+                  "type": "function_call",
+                  "id": "fc_item_1",
+                  "call_id": "call_1",
+                  "name": "lookup",
+                  "arguments": "{\"query\":\"partial"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "eventCounts": {
+          "tool-call": 0
+        },
+        "finishReasonSubset": {
+          "normalized": "length"
+        }
+      }
+    },
+    {
+      "id": "shared-raw-events",
+      "profile": "shared-raw",
+      "operation": "stream-raw-and-plain-and-generate",
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "frames": [
+          {
+            "type": "message_start",
+            "message": {
+              "usage": {
+                "input_tokens": 5
+              }
+            }
+          },
+          {
+            "type": "content_block_start",
+            "index": 0,
+            "content_block": {
+              "type": "text",
+              "text": ""
+            }
+          },
+          {
+            "type": "future_event",
+            "detail": "unknown to the protocol"
+          },
+          {
+            "type": "content_block_delta",
+            "index": 0,
+            "delta": {
+              "type": "text_delta",
+              "text": "Hello"
+            }
+          },
+          {
+            "type": "content_block_stop",
+            "index": 0
+          },
+          {
+            "type": "message_delta",
+            "delta": {
+              "stop_reason": "end_turn"
+            },
+            "usage": {
+              "output_tokens": 1
+            }
+          },
+          {
+            "type": "message_stop"
+          },
+          {
+            "type": "ping"
+          }
+        ]
+      },
+      "expected": {
+        "text": "Hello",
+        "rawFramesEqualInputFrames": true,
+        "plainStreamEqualsRawStreamWithoutRawEvents": true,
+        "generateWithIncludeRawEqualsPlainGenerate": true,
+        "plainHasRawEvents": false,
+        "order": [
+          "raw:message_start",
+          "raw:content_block_start",
+          "step-start",
+          "text-start",
+          "raw:future_event",
+          "raw:content_block_delta",
+          "text-delta",
+          "raw:content_block_stop",
+          "text-end",
+          "raw:message_delta",
+          "raw:message_stop",
+          "step-finish",
+          "finish",
+          "raw:ping"
+        ]
+      }
+    },
+    {
+      "id": "simple-terminal-text",
+      "profile": "openai",
+      "operation": "http",
+      "response": {
+        "status": 200,
+        "contentType": "text/event-stream",
+        "frames": [
+          {
+            "type": "response.output_item.added",
+            "item": {
+              "type": "message",
+              "id": "msg_simple"
+            }
+          },
+          {
+            "type": "response.output_text.delta",
+            "item_id": "msg_simple",
+            "delta": "Hello"
+          },
+          {
+            "type": "response.output_item.done",
+            "item": {
+              "type": "message",
+              "id": "msg_simple"
+            }
+          },
+          {
+            "type": "response.completed",
+            "response": {
+              "id": "resp_simple"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "text": "Hello",
+        "finishReason": {
+          "normalized": "stop"
+        },
+        "eventCounts": {
+          "finish": 1
+        },
+        "withIncludeRaw": {
+          "generateEqualsPlainGenerate": true,
+          "rawFramesEqualInputFrames": true,
+          "plainHasRawEvents": false,
+          "filteredStreamEqualsPlainStream": true
+        }
+      }
+    }
+  ]
+}
