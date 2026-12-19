@@ -170,7 +170,11 @@ pub fn prepare_request(
                 return Err(error("INVALID_REQUEST", "Invalid Responses include"));
             }
         }
-        let mut reasoning = json!({});
+        let mut reasoning = options
+            .get("reasoning")
+            .filter(|value| value.is_object())
+            .cloned()
+            .unwrap_or(json!({}));
         for (source, target) in [
             ("reasoningEffort", "effort"),
             ("reasoningSummary", "summary"),
@@ -371,6 +375,12 @@ pub(crate) struct Parser {
     closed_text: BTreeSet<String>,
     tools: BTreeMap<String, Tool>,
     completed_tools: BTreeSet<String>,
+    hosted_done: BTreeSet<String>,
+    reasoning_items: BTreeMap<String, Value>,
+    reasoning_open: BTreeSet<String>,
+    reasoning_closed: BTreeSet<String>,
+    reasoning_delta: BTreeSet<String>,
+    reasoning_done: BTreeSet<String>,
     text_bytes: usize,
     has_calls: bool,
 }
@@ -387,12 +397,138 @@ impl Parser {
             closed_text: BTreeSet::new(),
             tools: BTreeMap::new(),
             completed_tools: BTreeSet::new(),
+            hosted_done: BTreeSet::new(),
+            reasoning_items: BTreeMap::new(),
+            reasoning_open: BTreeSet::new(),
+            reasoning_closed: BTreeSet::new(),
+            reasoning_delta: BTreeSet::new(),
+            reasoning_done: BTreeSet::new(),
             text_bytes: 0,
             has_calls: false,
         }
     }
     fn metadata(&self, id: &str) -> Value {
         json!({self.namespace.clone():{"itemId":id}})
+    }
+    fn reasoning_metadata(&self, item: &Value) -> Value {
+        json!({self.namespace.clone():{"itemId":item["id"],"reasoningEncryptedContent":item.get("encrypted_content").cloned().unwrap_or(Value::Null)}})
+    }
+    fn reasoning_start(&mut self, item_id: &str, index: u64) -> bool {
+        let fragment = format!("{item_id}:{index}");
+        if self.reasoning_closed.contains(&fragment) || !self.reasoning_items.contains_key(item_id)
+        {
+            return false;
+        }
+        if self.reasoning_open.contains(&fragment) {
+            return true;
+        }
+        let prefix = format!("{item_id}:");
+        let prior: Vec<_> = self
+            .reasoning_open
+            .iter()
+            .filter(|id| id.starts_with(&prefix))
+            .cloned()
+            .collect();
+        for id in prior {
+            self.reasoning_open.remove(&id);
+            self.reasoning_closed.insert(id.clone());
+            self.events.push(
+                json!({"type":"reasoning-end","id":id,"providerMetadata":self.metadata(item_id)}),
+            );
+        }
+        self.start();
+        self.events.push(json!({"type":"reasoning-start","id":fragment,"providerMetadata":self.reasoning_metadata(&self.reasoning_items[item_id])}));
+        self.reasoning_open.insert(fragment);
+        true
+    }
+    fn reasoning_finish(&mut self, item: &Value) -> Result<(), Error> {
+        let Some(id) = item["id"].as_str() else {
+            return Ok(());
+        };
+        if self.reasoning_done.contains(id) {
+            return Ok(());
+        }
+        let summary: Vec<_> = item["summary"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|part| part["text"].as_str())
+            .collect();
+        let joined = summary.iter().filter_map(|text| *text).collect::<String>();
+        if joined.len() > TEXT_LIMIT {
+            return Err(error("LIMIT_EXCEEDED", "Provider text exceeds the limit"));
+        }
+        let metadata = self.reasoning_metadata(item);
+        if self.reasoning_items.remove(id).is_some() {
+            let prefix = format!("{id}:");
+            let fragments: Vec<_> = self
+                .reasoning_open
+                .iter()
+                .filter(|fragment| fragment.starts_with(&prefix))
+                .cloned()
+                .collect();
+            let count = self
+                .reasoning_open
+                .iter()
+                .chain(self.reasoning_closed.iter())
+                .filter(|fragment| fragment.starts_with(&prefix))
+                .count();
+            for fragment in fragments {
+                let index = fragment
+                    .strip_prefix(&prefix)
+                    .and_then(|index| index.parse::<usize>().ok())
+                    .unwrap_or(0);
+                let text = if count == 1 {
+                    Some(joined.as_str())
+                } else {
+                    summary.get(index).copied().flatten()
+                };
+                let mut end =
+                    json!({"type":"reasoning-end","id":fragment,"providerMetadata":metadata});
+                if let Some(text) = text.filter(|text| !text.is_empty()) {
+                    end["text"] = json!(text);
+                }
+                self.events.push(end);
+                self.reasoning_open.remove(&fragment);
+                self.reasoning_closed.insert(fragment);
+            }
+        } else {
+            self.start();
+            self.events
+                .push(json!({"type":"reasoning-start","id":id,"providerMetadata":metadata}));
+            let mut end = json!({"type":"reasoning-end","id":id,"providerMetadata":metadata});
+            if !joined.is_empty() {
+                end["text"] = json!(joined);
+            }
+            self.events.push(end);
+        }
+        self.reasoning_done.insert(id.into());
+        Ok(())
+    }
+    fn hosted_tool(&mut self, item: &Value) {
+        let Some(id) = item["id"].as_str() else {
+            return;
+        };
+        if !self.hosted_done.insert(id.into()) {
+            return;
+        }
+        let (name, input) = match item["type"].as_str() {
+            Some("web_search_call") => ("web_search", item["action"].clone()),
+            Some("computer_call") => ("computer_use", item["action"].clone()),
+            Some("code_interpreter_call") => {
+                let mut input = json!({});
+                for key in ["code", "container_id"] {
+                    if let Some(value) = item.get(key) {
+                        input[key] = value.clone();
+                    }
+                }
+                ("code_interpreter", input)
+            }
+            _ => return,
+        };
+        self.start();
+        self.events.push(json!({"type":"tool-call","id":id,"name":name,"input":input,"providerExecuted":true,"providerMetadata":self.metadata(id)}));
+        self.events.push(json!({"type":"tool-result","id":id,"name":name,"result":{"type":"json","value":item},"providerExecuted":true,"providerMetadata":self.metadata(id)}));
     }
     fn start(&mut self) {
         if !self.started {
@@ -487,6 +623,14 @@ impl Parser {
                             self.active = Some(id.into());
                         }
                     }
+                    Some("reasoning") => {
+                        if !self.reasoning_items.contains_key(id)
+                            && !self.reasoning_done.contains(id)
+                        {
+                            self.reasoning_items.insert(id.into(), item.clone());
+                            self.reasoning_start(id, 0);
+                        }
+                    }
                     Some("function_call") => {
                         if self.tools.contains_key(id) || self.completed_tools.contains(id) {
                             return Ok(false);
@@ -541,6 +685,49 @@ impl Parser {
                 self.events
                     .push(json!({"type":"text-delta","id":id,"text":text}));
             }
+            "response.reasoning_summary_part.added"
+            | "response.reasoning_summary_text.delta"
+            | "response.reasoning_summary_text.done"
+            | "response.reasoning_summary_part.done" => {
+                if kind == "response.reasoning_summary_part.done" {
+                    return Ok(false);
+                }
+                let Some(id) = event["item_id"].as_str() else {
+                    return Ok(false);
+                };
+                let index = event["summary_index"].as_u64().unwrap_or(0);
+                let fragment = format!("{id}:{index}");
+                if !self.reasoning_start(id, index) {
+                    return Ok(false);
+                }
+                let text = match kind {
+                    "response.reasoning_summary_text.delta" => event["delta"].as_str(),
+                    "response.reasoning_summary_text.done"
+                        if !self.reasoning_delta.contains(&fragment) =>
+                    {
+                        event["text"].as_str()
+                    }
+                    _ => None,
+                };
+                if let Some(text) = text.filter(|text| !text.is_empty()) {
+                    if text.len() > TEXT_LIMIT.saturating_sub(self.text_bytes) {
+                        return Err(error("LIMIT_EXCEEDED", "Provider text exceeds the limit"));
+                    }
+                    self.text_bytes += text.len();
+                    self.reasoning_delta.insert(fragment.clone());
+                    self.events
+                        .push(json!({"type":"reasoning-delta","id":fragment,"text":text}));
+                }
+                if kind == "response.reasoning_summary_part.done" {
+                    self.reasoning_open.remove(&fragment);
+                    self.reasoning_closed.insert(fragment.clone());
+                    let mut end = json!({"type":"reasoning-end","id":fragment,"providerMetadata":self.metadata(id)});
+                    if let Some(text) = event["part"]["text"].as_str() {
+                        end["text"] = json!(text);
+                    }
+                    self.events.push(end);
+                }
+            }
             "response.function_call_arguments.delta" | "response.function_call_arguments.done" => {
                 let Some(item_id) = event["item_id"].as_str() else {
                     return Ok(false);
@@ -571,6 +758,10 @@ impl Parser {
                     return Ok(false);
                 };
                 match item["type"].as_str() {
+                    Some("web_search_call" | "computer_call" | "code_interpreter_call") => {
+                        self.hosted_tool(item)
+                    }
+                    Some("reasoning") => self.reasoning_finish(item)?,
                     Some("function_call") => self.complete_tool(id, Some(item))?,
                     Some("message") => {
                         let text = item["content"]
@@ -614,6 +805,10 @@ impl Parser {
                     for id in pending {
                         self.complete_tool(&id, None)?;
                     }
+                }
+                let pending_reasoning: Vec<_> = self.reasoning_items.values().cloned().collect();
+                for item in pending_reasoning {
+                    self.reasoning_finish(&item)?;
                 }
                 let open: Vec<_> = self.open_text.iter().cloned().collect();
                 for id in open {
@@ -688,6 +883,127 @@ impl Parser {
     }
 }
 
+/// Prepare a stateless channel continuation from the previous exchange facts.
+pub fn prepare_continuation(
+    previous_create: &Value,
+    previous_frames: &[Value],
+    next_create: &Value,
+) -> Result<Value, Error> {
+    let mut next = next_create
+        .as_object()
+        .cloned()
+        .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses continuation request"))?;
+    next.remove("previous_response_id");
+    let full = || json!({"mode":"full","message":Value::Object(next.clone()).to_string()});
+    let Some(previous) = previous_create.as_object() else {
+        return Ok(full());
+    };
+    let mut done = Vec::new();
+    let mut response = None;
+    for frame in previous_frames {
+        if frame["type"] == "response.output_item.done" && frame["item"].is_object() {
+            done.push(frame["item"].clone());
+        }
+        if frame["type"] == "response.completed" {
+            response = Some(&frame["response"]);
+        }
+    }
+    let Some(response) = response else {
+        return Ok(full());
+    };
+    let Some(response_id) = response["id"].as_str().filter(|id| !id.trim().is_empty()) else {
+        return Ok(full());
+    };
+    let Some(old_input) = previous.get("input").and_then(Value::as_array) else {
+        return Ok(full());
+    };
+    let Some(new_input) = next.get("input").and_then(Value::as_array) else {
+        return Ok(full());
+    };
+    let invariant = |object: &serde_json::Map<String, Value>| {
+        object
+            .iter()
+            .filter(|(key, _)| !matches!(key.as_str(), "type" | "input" | "previous_response_id"))
+            .map(|(key, value)| (key.clone(), value.clone()))
+            .collect::<serde_json::Map<_, _>>()
+    };
+    if invariant(previous) != invariant(&next) {
+        return Ok(full());
+    }
+    let output = response["output"]
+        .as_array()
+        .filter(|output| !output.is_empty())
+        .map(|output| {
+            output
+                .iter()
+                .map(|item| {
+                    if item["type"] == "reasoning" && item["id"].is_string() {
+                        return done
+                            .iter()
+                            .find(|done| done["type"] == "reasoning" && done["id"] == item["id"])
+                            .unwrap_or(item)
+                            .clone();
+                    }
+                    item.clone()
+                })
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or(done);
+    let baseline: Vec<_> = old_input.iter().chain(output.iter()).collect();
+    if new_input.len() <= baseline.len()
+        || !baseline
+            .iter()
+            .zip(new_input)
+            .all(|(old, new)| comparable(old) == comparable(new))
+    {
+        return Ok(full());
+    }
+    let delta = new_input[baseline.len()..].to_vec();
+    next.insert("input".into(), json!(delta));
+    next.insert("previous_response_id".into(), json!(response_id));
+    Ok(json!({"mode":"incremental","message":Value::Object(next).to_string()}))
+}
+fn comparable(value: &Value) -> Value {
+    match value["type"].as_str() {
+        Some("function_call") => {
+            let arguments = value["arguments"]
+                .as_str()
+                .and_then(|arguments| serde_json::from_str::<Value>(arguments).ok())
+                .unwrap_or_else(|| value["arguments"].clone());
+            json!({"type":"function_call","call_id":value["call_id"],"name":value["name"],"arguments":arguments})
+        }
+        Some("reasoning") => {
+            let mut item = json!({"type":"reasoning"});
+            for key in ["summary", "encrypted_content"] {
+                if let Some(value) = value.get(key) {
+                    item[key] = value.clone();
+                }
+            }
+            item
+        }
+        Some("message") if value["role"] == "assistant" => {
+            let content = value["content"].as_array().map(|parts| {
+                parts
+                    .iter()
+                    .map(|part| {
+                        if part["type"] == "output_text" {
+                            json!({"type":"output_text","text":part["text"]})
+                        } else {
+                            part.clone()
+                        }
+                    })
+                    .collect::<Vec<_>>()
+            });
+            let mut item = json!({"role":"assistant","content":content.map(Value::Array).unwrap_or_else(|| value["content"].clone())});
+            if let Some(phase) = value.get("phase") {
+                item["phase"] = phase.clone();
+            }
+            item
+        }
+        _ => value.clone(),
+    }
+}
+
 async fn websocket<F>(
     base_url: &str,
     api_key: Option<&str>,
@@ -705,6 +1021,19 @@ where
     };
     let prepared = prepare_request(base_url, api_key, caller)?;
     let ws = &prepared["webSocket"];
+    let message = if let Some(continuation) = caller.get("continuation") {
+        let frames = continuation["previous_frames"]
+            .as_array()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses continuation frames"))?;
+        let next: Value = serde_json::from_str(ws["message"].as_str().unwrap())
+            .map_err(|_| error("INVALID_REQUEST", "Invalid Responses create"))?;
+        prepare_continuation(&continuation["previous_create"], frames, &next)?["message"]
+            .as_str()
+            .unwrap()
+            .to_owned()
+    } else {
+        ws["message"].as_str().unwrap().to_owned()
+    };
     let url = reqwest::Url::parse(ws["url"].as_str().unwrap())
         .map_err(|_| error("INVALID_REQUEST", "Invalid WebSocket URL"))?;
     // The existing dependency exposes a plain handshake only. Reject wss before
@@ -749,7 +1078,7 @@ where
                 .await
                 .map_err(|_| error("PROVIDER_FAILED", "WebSocket handshake failed"))?;
         socket
-            .send(Message::Text(ws["message"].as_str().unwrap().into()))
+            .send(Message::Text(message.into()))
             .await
             .map_err(|_| error("PROVIDER_FAILED", "WebSocket send failed"))?;
         let mut parser = Parser::new(caller["includeRaw"] == true, namespace(caller));
