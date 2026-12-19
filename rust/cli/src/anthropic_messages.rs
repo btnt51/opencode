@@ -399,6 +399,8 @@ pub(crate) struct Parser {
     pub(crate) events: Vec<Value>,
     blocks: BTreeMap<u64, Block>,
     raw_usage: serde_json::Map<String, Value>,
+    usage_values: serde_json::Map<String, Value>,
+    usage_seen: bool,
     reason: Option<Value>,
     finish_metadata: Option<Value>,
     raw: bool,
@@ -465,49 +467,115 @@ impl Parser {
         }
         Ok(())
     }
-    fn usage(&self) -> Option<Value> {
-        if self.raw_usage.is_empty() {
-            return None;
-        }
-        let raw = Value::Object(self.raw_usage.clone());
-        let non_cached = raw["input_tokens"].as_u64();
-        let read = raw["cache_read_input_tokens"].as_u64();
-        let write = raw["cache_creation_input_tokens"].as_u64();
-        let input = (non_cached.is_some() || read.is_some() || write.is_some()).then(|| {
-            non_cached
-                .unwrap_or(0)
-                .saturating_add(read.unwrap_or(0))
-                .saturating_add(write.unwrap_or(0))
-        });
-        let output = raw["output_tokens"].as_u64();
-        let mut usage = json!({"providerMetadata":{"anthropic":raw}});
+    fn merge_usage(&mut self, raw: &Value, frame: Option<&Value>) {
+        let Some(object) = raw.as_object() else {
+            return;
+        };
+        self.usage_seen = true;
+        merge_usage_metadata(&mut self.raw_usage, object);
+        let iterations = raw["iterations"]
+            .as_array()
+            .filter(|iterations| !iterations.is_empty());
+        let rows: Vec<_> = iterations
+            .map(|iterations| iterations.iter().collect())
+            .unwrap_or_else(|| vec![raw]);
+        let sum = |field: &str, nested: Option<&str>| {
+            rows.iter()
+                .filter_map(|row| {
+                    let value = nested.map_or(&row[field], |nested| &row[field][nested]);
+                    value.as_u64()
+                })
+                .fold(None, |sum: Option<u64>, value| {
+                    Some(sum.unwrap_or(0).saturating_add(value))
+                })
+        };
         for (key, value) in [
-            ("inputTokens", input),
-            ("outputTokens", output),
-            ("nonCachedInputTokens", non_cached),
-            ("cacheReadInputTokens", read),
-            ("cacheWriteInputTokens", write),
+            ("nonCachedInputTokens", sum("input_tokens", None)),
+            ("cacheReadInputTokens", sum("cache_read_input_tokens", None)),
+            (
+                "cacheWriteInputTokens",
+                sum("cache_creation_input_tokens", None),
+            ),
+            ("outputTokens", sum("output_tokens", None)),
             (
                 "reasoningTokens",
-                raw["output_tokens_details"]["thinking_tokens"].as_u64(),
-            ),
-            (
-                "totalTokens",
-                (input.is_some() || output.is_some())
-                    .then(|| input.unwrap_or(0).saturating_add(output.unwrap_or(0))),
+                sum("output_tokens_details", Some("thinking_tokens")),
             ),
         ] {
             if let Some(value) = value {
-                usage[key] = json!(value);
+                self.usage_values.insert(key.into(), json!(value));
             }
         }
-        if let Some(cost) = raw["cost"]
-            .as_f64()
-            .filter(|cost| cost.is_finite() && *cost >= 0.0)
+        if let Some(last) = iterations
+            .and_then(|iterations| iterations.last())
+            .filter(|last| last["type"] == "message")
         {
-            usage["cost"] = json!(cost);
+            let context = [
+                "input_tokens",
+                "cache_read_input_tokens",
+                "cache_creation_input_tokens",
+            ]
+            .into_iter()
+            .filter_map(|key| last[key].as_u64())
+            .fold(None, |sum: Option<u64>, value| {
+                Some(sum.unwrap_or(0).saturating_add(value))
+            });
+            if let Some(context) = context {
+                self.usage_values
+                    .insert("contextTokens".into(), json!(context));
+            }
         }
-        Some(usage)
+        let input = [
+            "nonCachedInputTokens",
+            "cacheReadInputTokens",
+            "cacheWriteInputTokens",
+        ]
+        .into_iter()
+        .filter_map(|key| self.usage_values.get(key).and_then(Value::as_u64))
+        .fold(None, |sum: Option<u64>, value| {
+            Some(sum.unwrap_or(0).saturating_add(value))
+        });
+        if let Some(input) = input {
+            self.usage_values.insert("inputTokens".into(), json!(input));
+        }
+        let output = self
+            .usage_values
+            .get("outputTokens")
+            .and_then(Value::as_u64);
+        if input.is_some() || output.is_some() {
+            self.usage_values.insert(
+                "totalTokens".into(),
+                json!(input.unwrap_or(0).saturating_add(output.unwrap_or(0))),
+            );
+        }
+        let cost = raw
+            .get("cost")
+            .filter(|value| {
+                value
+                    .as_f64()
+                    .is_some_and(|value| value.is_finite() && value >= 0.0)
+            })
+            .cloned()
+            .or_else(|| {
+                frame
+                    .and_then(|frame| frame["copilot_usage"]["total_nano_aiu"].as_f64())
+                    .filter(|value| value.is_finite() && *value >= 0.0)
+                    .map(|value| json!(value / 100_000_000_000.0))
+            });
+        if let Some(cost) = cost {
+            self.usage_values.insert("cost".into(), cost);
+        }
+    }
+    fn usage(&self) -> Option<Value> {
+        if !self.usage_seen {
+            return None;
+        }
+        let mut usage = self.usage_values.clone();
+        usage.insert(
+            "providerMetadata".into(),
+            json!({"anthropic":self.raw_usage}),
+        );
+        Some(Value::Object(usage))
     }
     pub(crate) fn frame(&mut self, data: &[u8]) -> Result<bool, Error> {
         if data.is_empty() {
@@ -558,14 +626,10 @@ impl Parser {
         }
         match frame["type"].as_str() {
             Some("message_start") => {
-                if let Some(usage) = frame["message"]["usage"].as_object() {
-                    self.raw_usage.extend(usage.clone());
-                }
+                self.merge_usage(&frame["message"]["usage"], None);
             }
             Some("message_delta") => {
-                if let Some(usage) = frame["usage"].as_object() {
-                    self.raw_usage.extend(usage.clone());
-                }
+                self.merge_usage(&frame["usage"], Some(&frame));
                 if let Some(raw) = frame["delta"]["stop_reason"].as_str() {
                     let normalized = match raw {
                         "end_turn" | "stop_sequence" | "pause_turn" => "stop",
@@ -744,5 +808,24 @@ impl Parser {
             return Err(failure);
         }
         Ok(self.events)
+    }
+}
+
+// Raw provider state is right-biased, including null; normalized values above
+// merge only known counts. Object metadata is recursive, while arrays remain
+// indivisible provider facts.
+fn merge_usage_metadata(
+    target: &mut serde_json::Map<String, Value>,
+    source: &serde_json::Map<String, Value>,
+) {
+    for (key, value) in source {
+        if let (Some(target), Some(source)) = (
+            target.get_mut(key).and_then(Value::as_object_mut),
+            value.as_object(),
+        ) {
+            merge_usage_metadata(target, source);
+        } else {
+            target.insert(key.clone(), value.clone());
+        }
     }
 }
