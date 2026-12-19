@@ -13,6 +13,54 @@ const API_KEY: &str = "anthropic-errors-synthetic-key";
 const CHILD_ENV: &str = "ANTHROPIC_MESSAGES_ERRORS_CANCEL_CHILD";
 const CHILD_URL_ENV: &str = "ANTHROPIC_MESSAGES_ERRORS_CANCEL_URL";
 const CHILD_ROOT_ENV: &str = "ANTHROPIC_MESSAGES_ERRORS_CANCEL_ROOT";
+const CHILD_PROFILE_ENV: &str = "ANTHROPIC_MESSAGES_ERRORS_CANCEL_PROFILE";
+
+#[derive(Clone, Copy)]
+enum AuthHeader {
+    XApiKey,
+    Bearer,
+}
+
+#[derive(Clone, Copy)]
+struct Profile {
+    name: &'static str,
+    model: &'static str,
+    provider: &'static str,
+    route: &'static str,
+    base_path: &'static str,
+    request_target: &'static str,
+    auth_header: AuthHeader,
+}
+
+const ANTHROPIC: Profile = Profile {
+    name: "anthropic",
+    model: "claude-sonnet-4-5",
+    provider: "anthropic",
+    route: "anthropic-messages",
+    base_path: "/v1",
+    request_target: "/v1/messages?beta=true",
+    auth_header: AuthHeader::XApiKey,
+};
+
+const ALIBABA: Profile = Profile {
+    name: "alibaba",
+    model: "qwen3.8-max",
+    provider: "alibaba",
+    route: "alibaba-messages",
+    base_path: "/apps/anthropic/v1",
+    request_target: "/apps/anthropic/v1/messages",
+    auth_header: AuthHeader::Bearer,
+};
+
+const PROFILES: [Profile; 2] = [ANTHROPIC, ALIBABA];
+
+fn profile_named(name: &str) -> Profile {
+    PROFILES
+        .iter()
+        .copied()
+        .find(|profile| profile.name == name)
+        .expect("known public API profile")
+}
 
 struct Request {
     method: String,
@@ -62,9 +110,9 @@ impl Drop for OwnedTempRoot {
     }
 }
 
-fn caller(prompt: &str) -> Value {
+fn caller(profile: Profile, prompt: &str) -> Value {
     json!({
-        "model":{"id":"claude-sonnet-4-5","provider":"anthropic"},
+        "model":{"id":profile.model,"provider":profile.provider,"route":{"id":profile.route}},
         "prompt":prompt,
         "cache":"none",
         "generation":{"maxTokens":20}
@@ -160,7 +208,10 @@ fn write_response(stream: &mut TcpStream, plan: &ResponsePlan) {
     stream.shutdown(std::net::Shutdown::Both).unwrap();
 }
 
-fn serve_sequence(plans: Vec<ResponsePlan>) -> (String, thread::JoinHandle<(Vec<Request>, bool)>) {
+fn serve_sequence(
+    profile: Profile,
+    plans: Vec<ResponsePlan>,
+) -> (String, thread::JoinHandle<(Vec<Request>, bool)>) {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let address = listener.local_addr().unwrap();
     let join = thread::spawn(move || {
@@ -190,12 +241,12 @@ fn serve_sequence(plans: Vec<ResponsePlan>) -> (String, thread::JoinHandle<(Vec<
         }
         (requests, extra)
     });
-    (format!("http://{address}/v1"), join)
+    (format!("http://{address}{}", profile.base_path), join)
 }
 
-fn validate_request(request: &Request, key: Option<&str>) {
+fn validate_request(request: &Request, profile: Profile, key: &str) {
     assert_eq!(request.method, "POST");
-    assert_eq!(request.target, "/v1/messages?beta=true");
+    assert_eq!(request.target, profile.request_target);
     assert_eq!(
         request
             .headers
@@ -205,18 +256,43 @@ fn validate_request(request: &Request, key: Option<&str>) {
         1,
         "Anthropic version header"
     );
-    let keys: Vec<&str> = request
-        .headers
-        .iter()
-        .filter(|(name, _)| name == "x-api-key")
-        .map(|(_, value)| value.as_str())
-        .collect();
-    match key {
-        Some(key) => assert!(
-            keys.len() == 1 && keys[0] == key,
-            "x-api-key header mismatch"
-        ),
-        None => assert!(keys.is_empty(), "unexpected x-api-key header"),
+    match profile.auth_header {
+        AuthHeader::XApiKey => {
+            let keys: Vec<&str> = request
+                .headers
+                .iter()
+                .filter(|(name, _)| name == "x-api-key")
+                .map(|(_, value)| value.as_str())
+                .collect();
+            assert!(
+                keys.len() == 1 && keys[0] == key,
+                "x-api-key header mismatch"
+            );
+            assert!(
+                request
+                    .headers
+                    .iter()
+                    .all(|(name, _)| name != "authorization"),
+                "Anthropic profile must not use Authorization"
+            );
+        }
+        AuthHeader::Bearer => {
+            let values: Vec<&str> = request
+                .headers
+                .iter()
+                .filter(|(name, _)| name == "authorization")
+                .map(|(_, value)| value.as_str())
+                .collect();
+            let expected = format!("Bearer {key}");
+            assert!(
+                values.len() == 1 && values[0] == expected,
+                "Bearer header mismatch"
+            );
+            assert!(
+                request.headers.iter().all(|(name, _)| name != "x-api-key"),
+                "Alibaba profile must not use x-api-key"
+            );
+        }
     }
 }
 
@@ -270,158 +346,178 @@ fn error_plan(status: u16, content_type: &'static str, body: Vec<u8>) -> Respons
 
 #[tokio::test(flavor = "current_thread")]
 async fn anthropic_sse_and_http_errors_map_to_public_codes_without_retry() {
-    let cases = [
-        (
-            "provider-internal",
-            json!({"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}),
-            "ProviderInternal",
-            None,
-            "overloaded_error: Overloaded",
-        ),
-        (
-            "context-overflow",
-            json!({"type":"error","error":{"type":"invalid_request_error","message":"prompt is too long: 210000 tokens"}}),
-            "InvalidRequest",
-            Some("context-overflow"),
-            "invalid_request_error: prompt is too long: 210000 tokens",
-        ),
-        (
-            "unknown-provider",
-            json!({"type":"error"}),
-            "UnknownProvider",
-            None,
-            "Anthropic Messages stream error",
-        ),
-    ];
-    for (name, frame, reason, classification, message) in cases {
-        let (base, server) =
-            serve_sequence(vec![error_plan(200, "text/event-stream", sse_data(&frame))]);
+    for profile in PROFILES {
+        let cases = [
+            (
+                "provider-internal",
+                json!({"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}),
+                "ProviderInternal",
+                None,
+                "overloaded_error: Overloaded",
+            ),
+            (
+                "context-overflow",
+                json!({"type":"error","error":{"type":"invalid_request_error","message":"prompt is too long: 210000 tokens"}}),
+                "InvalidRequest",
+                Some("context-overflow"),
+                "invalid_request_error: prompt is too long: 210000 tokens",
+            ),
+            (
+                "unknown-provider",
+                json!({"type":"error"}),
+                "UnknownProvider",
+                None,
+                "Anthropic Messages stream error",
+            ),
+        ];
+        for (name, frame, reason, classification, message) in cases {
+            let (base, server) = serve_sequence(
+                profile,
+                vec![error_plan(200, "text/event-stream", sse_data(&frame))],
+            );
+            let error = anthropic_messages::generate(
+                &base,
+                Some(API_KEY),
+                &caller(profile, "Hello"),
+                Duration::from_secs(5),
+            )
+            .await
+            .unwrap_err();
+            assert_error!(&error, reason, message);
+            if let Some(classification) = classification {
+                assert_eq!(
+                    error.classification.as_deref(),
+                    Some(classification),
+                    "{name} classification"
+                );
+            }
+            let (requests, extra) = server.join().unwrap();
+            assert_eq!(requests.len(), 1, "{} {name} request count", profile.name);
+            validate_request(&requests[0], profile, API_KEY);
+            assert!(!extra, "{} {name} response was retried", profile.name);
+        }
+
+        let (base, server) = serve_sequence(
+            profile,
+            vec![error_plan(
+                400,
+                "application/json",
+                br#"{"type":"error","error":{"type":"invalid_request_error","message":"Bad request"}}"#
+                    .to_vec(),
+            )],
+        );
         let error = anthropic_messages::generate(
             &base,
             Some(API_KEY),
-            &caller("Hello"),
+            &caller(profile, "Hello"),
             Duration::from_secs(5),
         )
         .await
         .unwrap_err();
-        assert_error!(&error, reason, message);
-        if let Some(classification) = classification {
-            assert_eq!(
-                error.classification.as_deref(),
-                Some(classification),
-                "{name} classification"
-            );
-        }
+        assert_error!(&error, "InvalidRequest", "Bad request");
+        assert_eq!(error.status, Some(400));
         let (requests, extra) = server.join().unwrap();
-        assert_eq!(requests.len(), 1, "{name} request count");
-        validate_request(&requests[0], Some(API_KEY));
-        assert!(!extra, "{name} response was retried");
+        assert_eq!(requests.len(), 1, "{} HTTP 400 request count", profile.name);
+        validate_request(&requests[0], profile, API_KEY);
+        assert!(!extra, "{} HTTP 400 was retried", profile.name);
     }
-
-    let (base, server) = serve_sequence(vec![error_plan(
-        400,
-        "application/json",
-        br#"{"type":"error","error":{"type":"invalid_request_error","message":"Bad request"}}"#
-            .to_vec(),
-    )]);
-    let error = anthropic_messages::generate(
-        &base,
-        Some(API_KEY),
-        &caller("Hello"),
-        Duration::from_secs(5),
-    )
-    .await
-    .unwrap_err();
-    assert_error!(&error, "InvalidRequest", "Bad request");
-    assert_eq!(error.status, Some(400));
-    let (requests, extra) = server.join().unwrap();
-    assert_eq!(requests.len(), 1, "HTTP 400 request count");
-    validate_request(&requests[0], Some(API_KEY));
-    assert!(!extra, "HTTP 400 was retried");
 }
 
 #[tokio::test(flavor = "current_thread")]
 async fn echoed_key_is_redacted_and_explicit_recovery_succeeds() {
-    let secret = format!(
-        "ANTHROPIC_ECHO_{}",
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
-            .as_nanos()
-    );
-    let plans = vec![
-        error_plan(
-            400,
-            "application/json",
-            serde_json::to_vec(&json!({"type":"error","error":{"type":"invalid_request_error","message":secret.clone()}})).unwrap(),
-        ),
-        error_plan(
-            200,
-            "text/event-stream",
-            sse_data(
-                &json!({"type":"error","error":{"type":"invalid_request_error","message":secret.clone()}}),
-            ),
-        ),
-        error_plan(
-            200,
-            "text/event-stream",
-            anthropic_sse(&successful_frames("Recovered")),
-        ),
-    ];
-    let (base, server) = serve_sequence(plans);
-    let first = anthropic_messages::generate(
-        &base,
-        Some(&secret),
-        &caller("Hello"),
-        Duration::from_secs(5),
-    )
-    .await
-    .unwrap_err();
-    assert_key_redacted!(&first, &secret);
-    assert_eq!(first.status, Some(400));
-
-    let echoed = anthropic_messages::generate(
-        &base,
-        Some(&secret),
-        &caller("Echo key"),
-        Duration::from_secs(5),
-    )
-    .await
-    .unwrap_err();
-    assert_key_redacted!(&echoed, &secret);
-
-    let recovered = anthropic_messages::generate(
-        &base,
-        Some(API_KEY),
-        &caller("Recover"),
-        Duration::from_secs(5),
-    )
-    .await
-    .unwrap();
-    assert_eq!(recovered["text"], "Recovered");
-    assert_eq!(recovered["finishReason"]["normalized"], "stop");
-    assert_eq!(recovered["finishReason"]["raw"], "end_turn");
-    let (requests, extra) = server.join().unwrap();
-    assert_eq!(requests.len(), 3, "error/recovery request count");
-    validate_request(&requests[0], Some(&secret));
-    validate_request(&requests[1], Some(&secret));
-    validate_request(&requests[2], Some(API_KEY));
-    for request in &requests {
-        assert!(
-            !request.body.to_string().contains(&secret),
-            "synthetic key appeared in request body"
+    for profile in PROFILES {
+        let secret = format!(
+            "{}_ECHO_{}",
+            profile.name.to_ascii_uppercase(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
         );
+        let plans = vec![
+            error_plan(
+                400,
+                "application/json",
+                serde_json::to_vec(&json!({"type":"error","error":{"type":"invalid_request_error","message":secret.clone()}})).unwrap(),
+            ),
+            error_plan(
+                200,
+                "text/event-stream",
+                sse_data(
+                    &json!({"type":"error","error":{"type":"invalid_request_error","message":secret.clone()}}),
+                ),
+            ),
+            error_plan(
+                200,
+                "text/event-stream",
+                anthropic_sse(&successful_frames("Recovered")),
+            ),
+        ];
+        let (base, server) = serve_sequence(profile, plans);
+        let first = anthropic_messages::generate(
+            &base,
+            Some(&secret),
+            &caller(profile, "Hello"),
+            Duration::from_secs(5),
+        )
+        .await
+        .unwrap_err();
+        assert_key_redacted!(&first, &secret);
+        assert_eq!(first.status, Some(400));
+
+        let echoed = anthropic_messages::generate(
+            &base,
+            Some(&secret),
+            &caller(profile, "Echo key"),
+            Duration::from_secs(5),
+        )
+        .await
+        .unwrap_err();
+        assert_key_redacted!(&echoed, &secret);
+
+        let recovered = anthropic_messages::generate(
+            &base,
+            Some(&secret),
+            &caller(profile, "Recover"),
+            Duration::from_secs(5),
+        )
+        .await
+        .unwrap();
+        assert_eq!(recovered["text"], "Recovered");
+        assert_eq!(recovered["finishReason"]["normalized"], "stop");
+        assert_eq!(recovered["finishReason"]["raw"], "end_turn");
+        let (requests, extra) = server.join().unwrap();
+        assert_eq!(
+            requests.len(),
+            3,
+            "{} error/recovery request count",
+            profile.name
+        );
+        for request in &requests {
+            validate_request(request, profile, &secret);
+            assert!(
+                !request.body.to_string().contains(&secret),
+                "synthetic key appeared in request body"
+            );
+        }
+        assert!(!extra, "{} recovery emitted an extra request", profile.name);
     }
-    assert!(!extra, "recovery emitted an extra request");
 }
 
 #[tokio::test(flavor = "current_thread")]
 async fn anthropic_stream_cancellation_child_is_reaped_and_recovers_after_eof() {
     if std::env::var_os(CHILD_ENV).is_some() {
-        cancellation_child().await;
+        let name = std::env::var(CHILD_PROFILE_ENV).expect("parent-provided profile name");
+        cancellation_child(profile_named(&name)).await;
         return;
     }
 
+    for profile in PROFILES {
+        cancellation_parent(profile).await;
+    }
+}
+
+async fn cancellation_parent(profile: Profile) {
     let started = Instant::now();
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let address = listener.local_addr().unwrap();
@@ -523,7 +619,7 @@ async fn anthropic_stream_cancellation_child_is_reaped_and_recovers_after_eof() 
         (first_request, Some(recovery_request), true, extra, address)
     });
 
-    let url = format!("http://{address}/v1");
+    let url = format!("http://{address}{}", profile.base_path);
     let executable = std::env::current_exe().unwrap();
     let mut child = Command::new(executable)
         .arg("--exact")
@@ -531,6 +627,7 @@ async fn anthropic_stream_cancellation_child_is_reaped_and_recovers_after_eof() 
         .arg("--nocapture")
         .env(CHILD_ENV, "1")
         .env(CHILD_URL_ENV, &url)
+        .env(CHILD_PROFILE_ENV, profile.name)
         .env(CHILD_ROOT_ENV, root.path())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
@@ -564,9 +661,9 @@ async fn anthropic_stream_cancellation_child_is_reaped_and_recovers_after_eof() 
         "receiver did not observe EOF/reset within three seconds"
     );
     assert!(!extra, "unexpected request after recovery");
-    assert_request(&first, "Hello");
+    assert_request(&first, profile, "Hello");
     let recovery = recovery.expect("same child did not issue explicit recovery request");
-    assert_request(&recovery, "Recover");
+    assert_request(&recovery, profile, "Recover");
     let refused = tokio::time::timeout(Duration::from_secs(3), async {
         loop {
             match tokio::net::TcpStream::connect(address).await {
@@ -588,23 +685,23 @@ async fn anthropic_stream_cancellation_child_is_reaped_and_recovers_after_eof() 
     );
 }
 
-fn assert_request(request: &Request, prompt: &str) {
+fn assert_request(request: &Request, profile: Profile, prompt: &str) {
     assert_eq!(request.method, "POST");
-    assert_eq!(request.target, "/v1/messages?beta=true");
-    assert_eq!(request.body["model"], "claude-sonnet-4-5");
+    assert_eq!(request.target, profile.request_target);
+    assert_eq!(request.body["model"], profile.model);
     assert_eq!(request.body["max_tokens"], 20);
     assert_eq!(request.body["stream"], true);
     let messages = request.body["messages"].as_array().unwrap();
     assert_eq!(messages.len(), 1);
     assert_eq!(messages[0]["role"], "user");
     assert_eq!(messages[0]["content"][0]["text"], prompt);
-    validate_request(request, Some(API_KEY));
+    validate_request(request, profile, API_KEY);
 }
 
-async fn cancellation_child() {
+async fn cancellation_child(profile: Profile) {
     let url = std::env::var(CHILD_URL_ENV).expect("parent-provided loopback URL");
     let root = PathBuf::from(std::env::var(CHILD_ROOT_ENV).expect("parent-owned temporary root"));
-    let input = caller("Hello");
+    let input = caller(profile, "Hello");
     let mut events = Vec::new();
     anthropic_messages::stream(
         &url,
@@ -633,7 +730,7 @@ async fn cancellation_child() {
     let recovered = anthropic_messages::generate(
         &url,
         Some(API_KEY),
-        &caller("Recover"),
+        &caller(profile, "Recover"),
         Duration::from_secs(3),
     )
     .await
