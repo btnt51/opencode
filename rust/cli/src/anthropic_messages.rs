@@ -45,7 +45,9 @@ where
     if !caller["model"].is_object() {
         return Err(error("INVALID_REQUEST", "Missing model"));
     }
-    caller["model"]["route"] = json!({"id":"anthropic-messages"});
+    if caller["model"]["route"]["id"] != "alibaba-messages" {
+        caller["model"]["route"] = json!({"id":"anthropic-messages"});
+    }
     crate::openai_chat::stream_mode(base_url, api_key, &caller, timeout, on_event, false).await
 }
 
@@ -178,6 +180,8 @@ fn append_user(messages: &mut Vec<Value>, content: Vec<Value>) {
 
 pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
     let mut caller = caller.clone();
+    let alibaba = caller["model"]["route"]["id"] == "alibaba-messages";
+    let namespace = if alibaba { "alibaba" } else { "anthropic" };
     crate::openai_chat::merge_model_options(&mut caller)?;
     // The marker placement policy is shared; Messages lowers the root system
     // separately rather than treating it as a conversation update.
@@ -188,7 +192,8 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
     if !caller["model"]["compatibility"].is_object() {
         caller["model"]["compatibility"] = json!({});
     }
-    caller["model"]["compatibility"]["cacheFormat"] = json!("anthropic");
+    caller["model"]["compatibility"]["cacheFormat"] =
+        json!(if alibaba { "alibaba" } else { "anthropic" });
     crate::openai_chat::router_policy(&mut caller);
     caller["model"] = original_model;
     if root_system {
@@ -282,14 +287,25 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
                 ("assistant", Some("reasoning")) => {
                     if let Some(signature) = part["encrypted"]
                         .as_str()
-                        .or_else(|| part["providerMetadata"]["anthropic"]["signature"].as_str())
+                        .or_else(|| part["providerMetadata"][namespace]["signature"].as_str())
                         .filter(|s| !s.trim().is_empty())
                     {
                         json!({"type":"thinking","thinking":part["text"],"signature":signature})
                     } else if let Some(data) =
-                        part["providerMetadata"]["anthropic"]["redactedData"].as_str()
+                        part["providerMetadata"][namespace]["redactedData"].as_str()
                     {
                         json!({"type":"redacted_thinking","data":data})
+                    } else if (alibaba
+                        && caller["model"]["compatibility"]["requireSignature"] != true)
+                        || caller["model"]["compatibility"]["requireSignature"] == false
+                    {
+                        if part["text"]
+                            .as_str()
+                            .is_none_or(|text| text.trim().is_empty())
+                        {
+                            continue;
+                        }
+                        json!({"type":"thinking","thinking":part["text"],"signature":""})
                     } else {
                         continue;
                     }
@@ -369,7 +385,27 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
         }
     }
     if let Some(input) = caller["providerOptions"].get("thinking") {
-        body["thinking"] = thinking_options(input, &body["max_tokens"])?;
+        body["thinking"] = if alibaba {
+            alibaba_thinking(input, &body["max_tokens"])?
+        } else {
+            thinking_options(input, &body["max_tokens"])?
+        };
+    }
+    if alibaba {
+        if let Some(effort) = caller["providerOptions"].get("effort") {
+            if !effort.is_string() {
+                return Err(error("INVALID_REQUEST", "Invalid Alibaba Messages effort"));
+            }
+            if !body["output_config"].is_object() {
+                body["output_config"] = json!({});
+            }
+            body["output_config"]["effort"] = effort.clone();
+        }
+        if body.get("output_config").is_none() {
+            if let Some(config) = caller["providerOptions"].get("outputConfig") {
+                body["output_config"] = config.clone();
+            }
+        }
     }
     if let Some(extra) = caller["http"]["body"].as_object() {
         body.as_object_mut().unwrap().extend(extra.clone());
@@ -384,6 +420,38 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
         encoded["http"]["query"] = query.clone();
     }
     Ok(encoded)
+}
+
+fn alibaba_thinking(input: &Value, max_tokens: &Value) -> Result<Value, Error> {
+    let invalid = || {
+        error(
+            "INVALID_REQUEST",
+            "Invalid Alibaba Messages thinking options",
+        )
+    };
+    let kind = input["type"].as_str().ok_or_else(invalid)?;
+    let mut thinking = json!({"type":kind});
+    for key in ["budgetTokens", "budget_tokens"] {
+        if input
+            .get(key)
+            .is_some_and(|budget| budget.as_i64().is_none())
+        {
+            return Err(invalid());
+        }
+    }
+    if let Some(budget) = input
+        .get("budgetTokens")
+        .or_else(|| input.get("budget_tokens"))
+    {
+        let amount = budget.as_i64().ok_or_else(invalid)?;
+        let max = max_tokens.as_f64().ok_or_else(invalid)?;
+        thinking["budget_tokens"] = if amount as f64 > max / 2.0 {
+            json!((max / 2.0).floor().max(1.0) as u64)
+        } else {
+            budget.clone()
+        };
+    }
+    Ok(thinking)
 }
 
 fn thinking_options(input: &Value, max_tokens: &Value) -> Result<Value, Error> {
@@ -454,6 +522,7 @@ pub(crate) struct Parser {
     raw_usage: serde_json::Map<String, Value>,
     usage_values: serde_json::Map<String, Value>,
     usage_seen: bool,
+    namespace: &'static str,
     reason: Option<Value>,
     finish_metadata: Option<Value>,
     raw: bool,
@@ -462,9 +531,10 @@ pub(crate) struct Parser {
     text_bytes: usize,
 }
 impl Parser {
-    pub(crate) fn new(raw: bool) -> Self {
+    pub(crate) fn new(raw: bool, namespace: &'static str) -> Self {
         Self {
             raw,
+            namespace,
             ..Self::default()
         }
     }
@@ -514,7 +584,7 @@ impl Parser {
         ) {
             let mut event = json!({"type":if block.kind == "text" { "text-end" } else { "reasoning-end" },"id":block.id});
             if let Some(metadata) = block.metadata {
-                event["providerMetadata"] = json!({"anthropic":metadata});
+                event["providerMetadata"] = json!({self.namespace:metadata});
             }
             self.events.push(event);
         }
@@ -626,7 +696,7 @@ impl Parser {
         let mut usage = self.usage_values.clone();
         usage.insert(
             "providerMetadata".into(),
-            json!({"anthropic":self.raw_usage}),
+            json!({self.namespace:self.raw_usage}),
         );
         Some(Value::Object(usage))
     }
@@ -703,7 +773,7 @@ impl Parser {
                     self.reason = Some(reason);
                 }
                 if let Some(sequence) = frame["delta"]["stop_sequence"].as_str() {
-                    self.finish_metadata = Some(json!({"anthropic":{"stopSequence":sequence}}));
+                    self.finish_metadata = Some(json!({self.namespace:{"stopSequence":sequence}}));
                 }
             }
             Some("content_block_start") => {
@@ -717,7 +787,7 @@ impl Parser {
                     _ => None,
                 } {
                     self.start();
-                    self.events.push(json!({"type":"tool-result","id":source["tool_use_id"],"name":name,"result":{"type":if source["content"]["type"].as_str().is_some_and(|kind| kind.ends_with("_tool_result_error")) { "error" } else { "json" },"value":source["content"]},"providerExecuted":true,"providerMetadata":{"anthropic":{"blockType":kind,"result":source["content"]}}}));
+                    self.events.push(json!({"type":"tool-result","id":source["tool_use_id"],"name":name,"result":{"type":if source["content"]["type"].as_str().is_some_and(|kind| kind.ends_with("_tool_result_error")) { "error" } else { "json" },"value":source["content"]},"providerExecuted":true,"providerMetadata":{self.namespace:{"blockType":kind,"result":source["content"]}}}));
                 } else if matches!(kind, "tool_use" | "server_tool_use") {
                     let Some(id) = source["id"].as_str().filter(|id| !id.is_empty()) else {
                         return Ok(false);
@@ -765,7 +835,7 @@ impl Parser {
                         block.metadata = Some(json!({"redactedData":source["data"]}));
                     }
                     if let Some(metadata) = &block.metadata {
-                        event["providerMetadata"] = json!({"anthropic":metadata});
+                        event["providerMetadata"] = json!({self.namespace:metadata});
                     }
                     self.events.push(event);
                     self.blocks.insert(index, block);

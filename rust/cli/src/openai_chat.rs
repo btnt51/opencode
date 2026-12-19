@@ -112,7 +112,8 @@ pub(crate) async fn stream_mode<F>(
 where
     F: FnMut(&Value) -> ControlFlow<()> + Send,
 {
-    let anthropic = caller["model"]["route"]["id"] == "anthropic-messages";
+    let alibaba_messages = caller["model"]["route"]["id"] == "alibaba-messages";
+    let anthropic = alibaba_messages || caller["model"]["route"]["id"] == "anthropic-messages";
     let prepared = if anthropic {
         Some(crate::anthropic_messages::request(caller)?)
     } else {
@@ -252,7 +253,7 @@ where
             );
         }
     }
-    if anthropic {
+    if anthropic && !alibaba_messages {
         url.query_pairs_mut().append_pair("beta", "true");
     }
     url.set_fragment(None);
@@ -442,7 +443,7 @@ where
     }
     let credential = match api_key {
         Some(key) => (!key.is_empty()).then(|| key.to_owned()),
-        None if anthropic => headers
+        None if anthropic && !alibaba_messages => headers
             .get("x-api-key")
             .and_then(|value| value.to_str().ok())
             .filter(|key| !key.is_empty())
@@ -464,7 +465,7 @@ where
         .map_err(|_| error("PROVIDER_FAILED", "Unable to create HTTP client"))?;
     let request = client.post(url).headers(headers).json(&body);
     let request = match api_key {
-        Some(key) if anthropic => request.header("x-api-key", key),
+        Some(key) if anthropic && !alibaba_messages => request.header("x-api-key", key),
         Some(key) => request.bearer_auth(key),
         None => request,
     };
@@ -536,6 +537,11 @@ where
     if anthropic {
         state = SharedParser::Anthropic(Box::new(crate::anthropic_messages::Parser::new(
             caller["includeRaw"] == true,
+            if alibaba_messages {
+                "alibaba"
+            } else {
+                "anthropic"
+            },
         )));
     }
     if mistral {

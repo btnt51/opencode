@@ -35,6 +35,7 @@ pub(super) async fn text(
         Some(
             "@opencode/ai/providers/openai/chat"
                 | "@opencode/ai/providers/alibaba/chat"
+                | "@opencode/ai/providers/alibaba/messages"
                 | "@opencode/ai/providers/groq"
                 | "@opencode/ai/providers/minimax/chat"
                 | "@opencode/ai/providers/moonshot"
@@ -104,9 +105,14 @@ pub(super) async fn text(
                 json!({"id":if coding { "zai-coding-chat" } else { "zai-chat" }});
             caller["providerOptions"] = model.info["settings"].clone();
         }
-        if model.info["package"] == "@opencode/ai/providers/anthropic" {
-            caller["model"]["provider"] = json!("anthropic");
-            caller["model"]["route"] = json!({"id":"anthropic-messages"});
+        if matches!(
+            model.info["package"].as_str(),
+            Some("@opencode/ai/providers/anthropic" | "@opencode/ai/providers/alibaba/messages")
+        ) {
+            let alibaba = model.info["package"] == "@opencode/ai/providers/alibaba/messages";
+            caller["model"]["provider"] = json!(if alibaba { "alibaba" } else { "anthropic" });
+            caller["model"]["route"] =
+                json!({"id":if alibaba { "alibaba-messages" } else { "anthropic-messages" }});
             let mut options = model.info["settings"].clone();
             if let Some(options) = options.as_object_mut() {
                 for key in ["apiKey", "baseURL", "headers", "body"] {
@@ -136,7 +142,12 @@ pub(super) async fn text(
             caller["providerOptions"] = model.info["settings"].clone();
         }
         let generate = async {
-            if model.info["package"] == "@opencode/ai/providers/anthropic" {
+            if matches!(
+                model.info["package"].as_str(),
+                Some(
+                    "@opencode/ai/providers/anthropic" | "@opencode/ai/providers/alibaba/messages"
+                )
+            ) {
                 opencode_rust::anthropic_messages::generate(
                     url,
                     key,
