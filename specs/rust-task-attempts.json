@@ -33794,7 +33794,56 @@
           "product_revision": "b19c3911ce1548668e6d9dcd69b82be6a2ec369b"
         }
       ]
+    },
+    "M5.03.r.xai-responses.errors": {
+      "budget_id": "M5.03.r.xai-responses.errors",
+      "aliases": [
+        "6-003.xai-responses.errors"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.xai-responses.errors не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.xai-responses.errors не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T17:00:10.035058+00:00",
+          "scope": "Группа 80. Ошибки и остановка xAI Responses.",
+          "ended_at": "2026-12-19T17:04:41.661815+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.xai-responses.errors/attempt-01.json",
+              "sha256": "34a962766737de5822c9bccbdaeb2d2e23b1578cc6a378fd2fe3cf1ceb3352ea"
+            }
+          ],
+          "reason": "Новый тест не компилируется из-за времени жизни MutexGuard полей target и headers."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-19T17:04:42.014811+00:00",
+          "scope": "Исправить захват полей и строгое наблюдение Close/EOF, повторить XE01–05.",
+          "ended_at": "2026-12-19T17:08:39.674960+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.xai-responses.errors/attempt-02.json",
+              "sha256": "6be5a88a745c53d4637c75d074e0008e34bbcc9af707f3ce05fbe3352c9ed309"
+            }
+          ],
+          "outcome": "Все пять групп xAI Responses прошли на одной сборке. После единственного step-start потребитель вернул Break, на стороне локального сервера получено закрытие до terminal. Следующий явный запрос вернул Recovered и соединение закрылось. Повторены отказ с защитой ключа, коды ошибок и три варианта 429.",
+          "product_revision": "8ce24bee80e0a4b9921a15c69babfbbff614cc02"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T16:59:39.341968+00:00"
+  "updated_at": "2026-12-19T17:08:39.674960+00:00"
 }
