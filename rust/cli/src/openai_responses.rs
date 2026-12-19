@@ -1185,7 +1185,11 @@ where
     };
     let prepared = prepare_request(base_url, api_key, caller)?;
     let ws = &prepared["webSocket"];
-    let create = if let Some(continuation) = caller.get("continuation") {
+    let xai = caller["model"]["route"]["id"] == "xai-responses";
+    let create = if let Some(continuation) = caller
+        .get("continuation")
+        .filter(|_| !xai || prepared["http"]["body"]["store"] != false)
+    {
         let frames = continuation["previous_frames"]
             .as_array()
             .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses continuation frames"))?;
@@ -1196,7 +1200,14 @@ where
         json!({"mode":"full","message":ws["message"]})
     };
     let incremental = create["mode"] == "incremental";
-    let message = create["message"].as_str().unwrap().to_owned();
+    let message = if xai && incremental {
+        let mut message: Value = serde_json::from_str(create["message"].as_str().unwrap())
+            .map_err(|_| error("INVALID_REQUEST", "Invalid Responses create"))?;
+        message.as_object_mut().unwrap().remove("instructions");
+        message.to_string()
+    } else {
+        create["message"].as_str().unwrap().to_owned()
+    };
     let url = reqwest::Url::parse(ws["url"].as_str().unwrap())
         .map_err(|_| error("INVALID_REQUEST", "Invalid WebSocket URL"))?;
     // The existing dependency exposes a plain handshake only. Reject wss before
