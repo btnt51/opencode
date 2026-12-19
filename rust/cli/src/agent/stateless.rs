@@ -30,25 +30,33 @@ pub(super) async fn text(
         "primary",
     )?;
     crate::model_selection::prepare_stateless(&model, &mut input)?;
-    if matches!(
-        model.info["package"].as_str(),
-        Some(
-            "@opencode/ai/providers/openai/chat"
-                | "@opencode/ai/providers/alibaba/chat"
-                | "@opencode/ai/providers/alibaba/messages"
-                | "@opencode/ai/providers/groq"
-                | "@opencode/ai/providers/minimax/chat"
-                | "@opencode/ai/providers/moonshot"
-                | "@opencode/ai/providers/moonshot/chat"
-                | "@opencode/ai/providers/zai"
-                | "@opencode/ai/providers/zai/chat"
-                | "@opencode/ai/providers/zai-coding-plan"
-                | "@opencode/ai/providers/zai-coding-plan/chat"
-                | "@opencode/ai/providers/anthropic"
-                | "@opencode/ai/providers/openrouter"
-                | "@opencode/ai/providers/mistral"
+    let messages = match model.info["package"].as_str() {
+        Some("@opencode/ai/providers/anthropic") => Some(("anthropic", "anthropic-messages")),
+        Some("@opencode/ai/providers/alibaba/messages") => Some(("alibaba", "alibaba-messages")),
+        Some("@opencode/ai/providers/zai-coding-plan/messages") => {
+            Some(("zai-coding-plan", "zai-coding-messages"))
+        }
+        _ => None,
+    };
+    if messages.is_some()
+        || matches!(
+            model.info["package"].as_str(),
+            Some(
+                "@opencode/ai/providers/openai/chat"
+                    | "@opencode/ai/providers/alibaba/chat"
+                    | "@opencode/ai/providers/groq"
+                    | "@opencode/ai/providers/minimax/chat"
+                    | "@opencode/ai/providers/moonshot"
+                    | "@opencode/ai/providers/moonshot/chat"
+                    | "@opencode/ai/providers/zai"
+                    | "@opencode/ai/providers/zai/chat"
+                    | "@opencode/ai/providers/zai-coding-plan"
+                    | "@opencode/ai/providers/zai-coding-plan/chat"
+                    | "@opencode/ai/providers/openrouter"
+                    | "@opencode/ai/providers/mistral"
+            )
         )
-    ) {
+    {
         let url = input["baseURL"].as_str().ok_or("PROVIDER_DISABLED")?;
         let key = input["headers"]["authorization"]
             .as_str()
@@ -105,14 +113,9 @@ pub(super) async fn text(
                 json!({"id":if coding { "zai-coding-chat" } else { "zai-chat" }});
             caller["providerOptions"] = model.info["settings"].clone();
         }
-        if matches!(
-            model.info["package"].as_str(),
-            Some("@opencode/ai/providers/anthropic" | "@opencode/ai/providers/alibaba/messages")
-        ) {
-            let alibaba = model.info["package"] == "@opencode/ai/providers/alibaba/messages";
-            caller["model"]["provider"] = json!(if alibaba { "alibaba" } else { "anthropic" });
-            caller["model"]["route"] =
-                json!({"id":if alibaba { "alibaba-messages" } else { "anthropic-messages" }});
+        if let Some((provider, route)) = messages {
+            caller["model"]["provider"] = json!(provider);
+            caller["model"]["route"] = json!({"id":route});
             let mut options = model.info["settings"].clone();
             if let Some(options) = options.as_object_mut() {
                 for key in ["apiKey", "baseURL", "headers", "body"] {
@@ -142,12 +145,7 @@ pub(super) async fn text(
             caller["providerOptions"] = model.info["settings"].clone();
         }
         let generate = async {
-            if matches!(
-                model.info["package"].as_str(),
-                Some(
-                    "@opencode/ai/providers/anthropic" | "@opencode/ai/providers/alibaba/messages"
-                )
-            ) {
+            if messages.is_some() {
                 opencode_rust::anthropic_messages::generate(
                     url,
                     key,

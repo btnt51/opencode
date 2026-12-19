@@ -113,7 +113,9 @@ where
     F: FnMut(&Value) -> ControlFlow<()> + Send,
 {
     let alibaba_messages = caller["model"]["route"]["id"] == "alibaba-messages";
-    let anthropic = alibaba_messages || caller["model"]["route"]["id"] == "anthropic-messages";
+    let zai_messages = caller["model"]["route"]["id"] == "zai-coding-messages";
+    let bearer_messages = alibaba_messages || zai_messages;
+    let anthropic = bearer_messages || caller["model"]["route"]["id"] == "anthropic-messages";
     let prepared = if anthropic {
         Some(crate::anthropic_messages::request(caller)?)
     } else {
@@ -253,7 +255,7 @@ where
             );
         }
     }
-    if anthropic && !alibaba_messages {
+    if anthropic && !bearer_messages {
         url.query_pairs_mut().append_pair("beta", "true");
     }
     url.set_fragment(None);
@@ -443,7 +445,7 @@ where
     }
     let credential = match api_key {
         Some(key) => (!key.is_empty()).then(|| key.to_owned()),
-        None if anthropic && !alibaba_messages => headers
+        None if anthropic && !bearer_messages => headers
             .get("x-api-key")
             .and_then(|value| value.to_str().ok())
             .filter(|key| !key.is_empty())
@@ -465,7 +467,7 @@ where
         .map_err(|_| error("PROVIDER_FAILED", "Unable to create HTTP client"))?;
     let request = client.post(url).headers(headers).json(&body);
     let request = match api_key {
-        Some(key) if anthropic && !alibaba_messages => request.header("x-api-key", key),
+        Some(key) if anthropic && !bearer_messages => request.header("x-api-key", key),
         Some(key) => request.bearer_auth(key),
         None => request,
     };
@@ -539,6 +541,8 @@ where
             caller["includeRaw"] == true,
             if alibaba_messages {
                 "alibaba"
+            } else if zai_messages {
+                "zai"
             } else {
                 "anthropic"
             },

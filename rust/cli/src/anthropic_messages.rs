@@ -45,7 +45,10 @@ where
     if !caller["model"].is_object() {
         return Err(error("INVALID_REQUEST", "Missing model"));
     }
-    if caller["model"]["route"]["id"] != "alibaba-messages" {
+    if !matches!(
+        caller["model"]["route"]["id"].as_str(),
+        Some("alibaba-messages" | "zai-coding-messages")
+    ) {
         caller["model"]["route"] = json!({"id":"anthropic-messages"});
     }
     crate::openai_chat::stream_mode(base_url, api_key, &caller, timeout, on_event, false).await
@@ -181,7 +184,14 @@ fn append_user(messages: &mut Vec<Value>, content: Vec<Value>) {
 pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
     let mut caller = caller.clone();
     let alibaba = caller["model"]["route"]["id"] == "alibaba-messages";
-    let namespace = if alibaba { "alibaba" } else { "anthropic" };
+    let zai = caller["model"]["route"]["id"] == "zai-coding-messages";
+    let namespace = if alibaba {
+        "alibaba"
+    } else if zai {
+        "zai"
+    } else {
+        "anthropic"
+    };
     crate::openai_chat::merge_model_options(&mut caller)?;
     // The marker placement policy is shared; Messages lowers the root system
     // separately rather than treating it as a conversation update.
@@ -294,7 +304,7 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
                         part["providerMetadata"][namespace]["redactedData"].as_str()
                     {
                         json!({"type":"redacted_thinking","data":data})
-                    } else if (alibaba
+                    } else if ((alibaba || zai)
                         && caller["model"]["compatibility"]["requireSignature"] != true)
                         || caller["model"]["compatibility"]["requireSignature"] == false
                     {
@@ -393,14 +403,26 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
     if let Some(input) = caller["providerOptions"].get("thinking") {
         body["thinking"] = if alibaba {
             alibaba_thinking(input, &body["max_tokens"])?
+        } else if zai {
+            let kind = input["type"].as_str().ok_or_else(|| {
+                error("INVALID_REQUEST", "Invalid Z.AI Messages thinking options")
+            })?;
+            json!({"type":kind})
         } else {
             thinking_options(input, &body["max_tokens"])?
         };
     }
-    if alibaba {
+    if alibaba || zai {
         if let Some(effort) = caller["providerOptions"].get("effort") {
             if !effort.is_string() {
-                return Err(error("INVALID_REQUEST", "Invalid Alibaba Messages effort"));
+                return Err(error(
+                    "INVALID_REQUEST",
+                    if alibaba {
+                        "Invalid Alibaba Messages effort"
+                    } else {
+                        "Invalid Z.AI Messages effort"
+                    },
+                ));
             }
             if !body["output_config"].is_object() {
                 body["output_config"] = json!({});

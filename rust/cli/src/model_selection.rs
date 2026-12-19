@@ -289,6 +289,9 @@ fn prepare_context(selected: &Selected, input: &mut Value, stateless: bool) -> R
         return Err("PROVIDER_DISABLED");
     }
     let route = match selected.info["package"].as_str() {
+        Some("@opencode/ai/providers/zai-coding-plan/messages") if stateless => {
+            "zai-coding-messages"
+        }
         Some("@opencode/ai/providers/alibaba/messages") if stateless => "alibaba-messages",
         Some("@opencode/ai/providers/anthropic") if stateless => "anthropic-messages",
         Some("@opencode/ai/providers/openrouter") if stateless => "openrouter",
