@@ -18,6 +18,7 @@ pub fn prepare_request(
         .as_str()
         .ok_or_else(|| error("INVALID_REQUEST", "Missing model"))?;
     let namespace = namespace(&caller);
+    let xai = caller["model"]["route"]["id"] == "xai-responses";
     let mut input = Vec::new();
     if let Some(system) = caller.get("system") {
         let text = if let Some(text) = system.as_str() {
@@ -232,6 +233,25 @@ pub fn prepare_request(
             }
         }
     }
+    if xai {
+        body.as_object_mut().unwrap().remove("presence_penalty");
+        body.as_object_mut().unwrap().remove("frequency_penalty");
+        if body["include"]
+            .as_array()
+            .is_some_and(|include| include.is_empty())
+        {
+            body.as_object_mut().unwrap().remove("include");
+        }
+        if let Some(top_k) = caller["generation"].get("topK") {
+            body["top_k"] = top_k.clone();
+        }
+        if let Some(min_p) = caller["providerOptions"].get("minP") {
+            if !min_p.is_number() {
+                return Err(error("INVALID_REQUEST", "Invalid xAI Responses minP"));
+            }
+            body["min_p"] = min_p.clone();
+        }
+    }
     if body["tools"]
         .as_array()
         .is_some_and(|tools| !tools.is_empty())
@@ -314,7 +334,6 @@ pub fn prepare_request(
     }
     let mut ws_headers = headers.clone();
     ws_headers.remove("content-length");
-    let xai = caller["model"]["route"]["id"] == "xai-responses";
     if !xai {
         ws_headers.insert(
             "openai-beta".into(),
@@ -639,7 +658,9 @@ impl Parser {
             return Ok(false);
         }
         let kind = event["type"].as_str().unwrap_or("");
-        if matches!(kind, "error" | "response.failed") {
+        let untyped_xai_error =
+            self.namespace == "xai" && kind.is_empty() && event["error"].is_object();
+        if matches!(kind, "error" | "response.failed") || untyped_xai_error {
             let failure = if event["response"]["error"].is_object() {
                 json!({"error":event["response"]["error"]})
             } else {
@@ -651,6 +672,10 @@ impl Parser {
                 .map(|status| status as u16);
             let mut failure =
                 crate::openai_chat::classify_failure(status, &failure.to_string(), None, None);
+            if untyped_xai_error && event["error"]["type"] == "api_error" {
+                failure.reason = "ProviderInternal".into();
+                failure.is_retryable = true;
+            }
             if let Some(code) = &failure.provider_code {
                 failure.message = format!("{code}: {}", failure.message);
             }

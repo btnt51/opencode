@@ -41,7 +41,11 @@ pub(super) async fn text(
     };
     let responses = matches!(
         model.info["package"].as_str(),
-        Some("@opencode/ai/providers/openai" | "@opencode/ai/providers/openai/responses")
+        Some(
+            "@opencode/ai/providers/openai"
+                | "@opencode/ai/providers/openai/responses"
+                | "@opencode/ai/providers/xai"
+        )
     );
     if messages.is_some()
         || responses
@@ -120,8 +124,10 @@ pub(super) async fn text(
             caller["providerOptions"] = model.info["settings"].clone();
         }
         if responses {
-            caller["model"]["provider"] = json!("openai");
-            caller["model"]["route"] = json!({"id":"openai-responses"});
+            let xai = model.info["package"] == "@opencode/ai/providers/xai";
+            caller["model"]["provider"] = json!(if xai { "xai" } else { "openai" });
+            caller["model"]["route"] =
+                json!({"id":if xai { "xai-responses" } else { "openai-responses" }});
             let mut options = model.info["settings"].clone();
             if let Some(options) = options.as_object_mut() {
                 for key in ["apiKey", "baseURL", "headers", "body"] {
