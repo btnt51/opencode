@@ -1,0 +1,866 @@
+{
+  "cases": [
+    {
+      "id": "composed",
+      "caller": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "generation": {
+          "temperature": 0,
+          "maxTokens": 80
+        },
+        "cache": "none",
+        "system": "You are concise. Continue from the provided history.",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get current weather for a city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "What is shown here?"
+              },
+              {
+                "type": "media",
+                "media": {
+                  "source": {
+                    "type": "base64",
+                    "mediaType": "image/png",
+                    "data": "AAECAw=="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "I inspected the previous turn.",
+                "providerMetadata": {
+                  "anthropic": {
+                    "signature": "sig_continuation_1"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "text": "It shows a small test image."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Check the weather in Paris before continuing."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "name": "get_weather",
+                "id": "call_weather_1",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": [
+              {
+                "type": "tool-result",
+                "id": "call_weather_1",
+                "name": "get_weather",
+                "result": {
+                  "type": "json",
+                  "value": {
+                    "temperature": 22
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Paris is 22 degrees."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue from this conversation in one short sentence."
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise. Continue from the provided history."
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "What is shown here?"
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "AAECAw=="
+                }
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "I inspected the previous turn.",
+                "signature": "sig_continuation_1"
+              },
+              {
+                "type": "text",
+                "text": "It shows a small test image."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Check the weather in Paris before continuing."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "call_weather_1",
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "call_weather_1",
+                "content": "{\"temperature\":22}"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Paris is 22 degrees."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue from this conversation in one short sentence."
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_weather"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unsigned",
+      "caller": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": "unsigned reasoning"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "messages": []
+      }
+    },
+    {
+      "id": "spacing",
+      "caller": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": " \n\t"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": []
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": ""
+              },
+              {
+                "type": "text",
+                "text": "  Keep this spacing.  "
+              },
+              {
+                "type": "text",
+                "text": " \n\t"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": " \n\t"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": []
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "reasoning",
+                "text": ""
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": ""
+              },
+              {
+                "type": "reasoning",
+                "text": "",
+                "providerMetadata": {
+                  "anthropic": {
+                    "signature": "sig_1"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "  Keep this spacing.  "
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "sig_1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "budget-64000",
+      "caller": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Say hello."
+              }
+            ]
+          }
+        ],
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "generation": {
+          "maxTokens": 64000,
+          "temperature": 0
+        },
+        "providerOptions": {
+          "thinking": {
+            "type": "enabled",
+            "budgetTokens": 31999
+          }
+        }
+      },
+      "expected": {
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 31999
+        }
+      }
+    },
+    {
+      "id": "budget-20000",
+      "caller": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Say hello."
+              }
+            ]
+          }
+        ],
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "generation": {
+          "maxTokens": 20000,
+          "temperature": 0
+        },
+        "providerOptions": {
+          "thinking": {
+            "type": "enabled",
+            "budgetTokens": 31999
+          }
+        }
+      },
+      "expected": {
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 10000
+        }
+      }
+    },
+    {
+      "id": "budget-1500",
+      "caller": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Say hello."
+              }
+            ]
+          }
+        ],
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "generation": {
+          "maxTokens": 1500,
+          "temperature": 0
+        },
+        "providerOptions": {
+          "thinking": {
+            "type": "enabled",
+            "budgetTokens": 31999
+          }
+        }
+      },
+      "expected": {
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 1024
+        }
+      }
+    },
+    {
+      "id": "future",
+      "caller": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Say hello."
+              }
+            ]
+          }
+        ],
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        },
+        "providerOptions": {
+          "service_tier": "future-tier",
+          "thinking": {
+            "type": "adaptive",
+            "display": "future-display"
+          }
+        }
+      },
+      "expected": {
+        "service_tier": "future-tier",
+        "thinking": {
+          "type": "adaptive",
+          "display": "future-display"
+        }
+      }
+    },
+    {
+      "id": "redacted",
+      "caller": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Say hello."
+              }
+            ]
+          }
+        ],
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Lookup data",
+              "parameters": {
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Say hello."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "redacted_thinking",
+                "data": "cmVkYWN0ZWQtdGhpbmtpbmc="
+              },
+              {
+                "id": "call_1",
+                "name": "lookup",
+                "type": "tool_use",
+                "input": {
+                  "query": "weather"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "call_1",
+                "content": "sunny"
+              }
+            ]
+          }
+        ]
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "redacted_thinking",
+            "data": "cmVkYWN0ZWQtdGhpbmtpbmc="
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "content_block_start",
+          "index": 1,
+          "content_block": {
+            "id": "call_1",
+            "name": "lookup",
+            "type": "tool_use"
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 1,
+          "delta": {
+            "type": "input_json_delta",
+            "partial_json": "{\"query\":\"weather\"}"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 1
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "tool_use"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "replay": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Say hello."
+              }
+            ]
+          },
+          null,
+          {
+            "role": "tool",
+            "content": [
+              {
+                "id": "call_1",
+                "name": "lookup",
+                "type": "tool-result",
+                "result": {
+                  "type": "text",
+                  "value": "sunny"
+                }
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Lookup data",
+              "parameters": {
+                "type": "object"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "signature",
+      "caller": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Say hello."
+              }
+            ]
+          }
+        ],
+        "system": [
+          {
+            "type": "text",
+            "text": "You are concise.",
+            "cache": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "generation": {
+          "maxTokens": 20,
+          "temperature": 0
+        }
+      },
+      "expected": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "",
+                "signature": "sig_1"
+              }
+            ]
+          }
+        ]
+      },
+      "frames": [
+        {
+          "type": "message_start",
+          "message": {
+            "usage": {
+              "input_tokens": 5
+            }
+          }
+        },
+        {
+          "type": "content_block_start",
+          "index": 0,
+          "content_block": {
+            "type": "thinking",
+            "thinking": "",
+            "signature": ""
+          }
+        },
+        {
+          "type": "content_block_delta",
+          "index": 0,
+          "delta": {
+            "type": "signature_delta",
+            "signature": "sig_1"
+          }
+        },
+        {
+          "type": "content_block_stop",
+          "index": 0
+        },
+        {
+          "type": "message_delta",
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "usage": {
+            "output_tokens": 1
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "normalized": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "providerMetadata": {
+            "anthropic": {
+              "signature": "sig_1"
+            }
+          }
+        }
+      ],
+      "replay": {
+        "model": {
+          "provider": "anthropic",
+          "id": "claude-sonnet-4-5"
+        },
+        "cache": "none",
+        "messages": [
+          null
+        ]
+      }
+    }
+  ],
+  "reply": [
+    {
+      "type": "message_start",
+      "message": {
+        "usage": {
+          "input_tokens": 5
+        }
+      }
+    },
+    {
+      "type": "message_delta",
+      "delta": {
+        "stop_reason": "end_turn"
+      },
+      "usage": {
+        "output_tokens": 1
+      }
+    },
+    {
+      "type": "message_stop"
+    }
+  ]
+}

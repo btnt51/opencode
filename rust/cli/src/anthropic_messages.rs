@@ -356,7 +356,6 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
     }
     if let Some(options) = caller.get("providerOptions").and_then(Value::as_object) {
         for key in [
-            "thinking",
             "metadata",
             "service_tier",
             "output_config",
@@ -368,6 +367,9 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
                 body[key] = value.clone();
             }
         }
+    }
+    if let Some(input) = caller["providerOptions"].get("thinking") {
+        body["thinking"] = thinking_options(input, &body["max_tokens"])?;
     }
     if let Some(extra) = caller["http"]["body"].as_object() {
         body.as_object_mut().unwrap().extend(extra.clone());
@@ -382,6 +384,57 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
         encoded["http"]["query"] = query.clone();
     }
     Ok(encoded)
+}
+
+fn thinking_options(input: &Value, max_tokens: &Value) -> Result<Value, Error> {
+    let invalid = || {
+        error(
+            "INVALID_REQUEST",
+            "Invalid Anthropic Messages thinking options",
+        )
+    };
+    let kind = input["type"].as_str().ok_or_else(invalid)?;
+    if !matches!(kind, "enabled" | "adaptive" | "disabled" | "between_tools") {
+        return Err(invalid());
+    }
+    let mut thinking = json!({"type":kind});
+    if matches!(kind, "disabled" | "between_tools") {
+        return Ok(thinking);
+    }
+    if kind == "enabled" {
+        let budget = input
+            .get("budgetTokens")
+            .or_else(|| input.get("budget_tokens"))
+            .ok_or_else(invalid)?;
+        let amount = budget
+            .as_f64()
+            .filter(|budget| budget.is_finite())
+            .ok_or_else(invalid)?;
+        let max = max_tokens.as_f64().ok_or_else(invalid)?;
+        thinking["budget_tokens"] = if amount > max / 2.0 {
+            json!((max / 2.0).floor().max(1024.0) as u64)
+        } else {
+            budget.clone()
+        };
+    }
+    if let Some(display) = input.get("display") {
+        if !display.is_string() {
+            return Err(invalid());
+        }
+        thinking["display"] = display.clone();
+    }
+    if let Some(binding) = input.get("block_binding") {
+        let binding = binding.as_object().ok_or_else(invalid)?;
+        let mut mapped = json!({});
+        if let Some(behavior) = binding.get("prefix_mismatch_behavior") {
+            if !behavior.is_string() {
+                return Err(invalid());
+            }
+            mapped["prefix_mismatch_behavior"] = behavior.clone();
+        }
+        thinking["block_binding"] = mapped;
+    }
+    Ok(thinking)
 }
 
 #[derive(Default)]
