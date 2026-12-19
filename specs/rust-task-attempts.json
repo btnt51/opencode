@@ -32688,7 +32688,84 @@
           "product_revision": "657216719936f86cd0d4fab08526cde09394f163"
         }
       ]
+    },
+    "M5.03.r.alibaba-messages.usage-cache": {
+      "budget_id": "M5.03.r.alibaba-messages.usage-cache",
+      "aliases": [
+        "6-003.alibaba-messages.usage-cache"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.alibaba-messages.usage-cache не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.alibaba-messages.usage-cache не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T05:46:20.991814+00:00",
+          "scope": "Группа 9. Проверить расчёт usage и метки Alibaba Messages по принятым примерам.",
+          "ended_at": "2026-12-19T05:46:35.947285+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-messages.usage-cache/attempt-01.json",
+              "sha256": "9e7b10b2e12636932e9e64d85067fc568fb365447e73745c4ed1e0141f4a62aa"
+            }
+          ],
+          "reason": "Подготовка извлечения полей из записей предполагала message_start в нулевой позиции. Первый кадр ping."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T05:46:36.254512+00:00",
+          "scope": "Сверять по типу кадра и проверить нормализованные значения, нули и пространство имён.",
+          "ended_at": "2026-12-19T05:47:20.974428+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-messages.usage-cache/attempt-02.json",
+              "sha256": "7464ae9448fbf3a53da670417a91ee3541e08cc5d4077f01b7d55a214aa3a3e8"
+            }
+          ],
+          "reason": "Проверка ссылок искала ранее принятые записи в каталоге новой задачи. Файлы находятся в каталогах text и tools."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T05:47:59.921154+00:00",
+          "scope": "Аналитик подтвердил исходные записи в text, ping перед message_start и terminal 32/5 и 69/90. Сверить ранее принятые папки text и tools.",
+          "ended_at": "2026-12-19T05:51:56.696330+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-messages.usage-cache/attempt-03.json",
+              "sha256": "d65e4b44c4f1e9c90e73e81614a584ea11beff5adec19378a9b2832fc4d1447b"
+            }
+          ],
+          "reason": "Сборка теста остановилась из-за несовместимых типов результата потока-приёмника и его распаковки."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-19T05:52:26.543136+00:00",
+          "scope": "После повторной сверки аналитиком согласовать типы тестового приёмника и наблюдать лишние подключения. Повторить все проверки Cargo.",
+          "ended_at": "2026-12-19T05:54:58.662116+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.alibaba-messages.usage-cache/attempt-04.json",
+              "sha256": "b95ef8c1d3b57bff6d4469ec68794ab4bcc5d129f6fecc745977d247eda79c7a"
+            }
+          ],
+          "outcome": "В двух дополнительных проверках Qwen итоговые значения 37 и 159 токенов заменили промежуточные. Сохранены нулевые значения чтения и записи кеша, включая вложенные поля alibaba.",
+          "product_revision": "1f6bd041f132492a86d85c2b3e75605a857af1ed"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T05:46:01.225519+00:00"
+  "updated_at": "2026-12-19T05:54:58.662116+00:00"
 }
