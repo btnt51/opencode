@@ -1,0 +1,733 @@
+{
+  "story": "6-003.xai-responses.text",
+  "task": "M5.03.r.xai-responses.text",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Сверить XT02 с профилем без service_tier и точным порядком raw-first по закреплённому контракту.",
+  "result": "На пакете @opencode/ai/providers/xai проверены реальная разовая генерация Responses, opt-out include, top_k, min_p и исключение penalties. По WS проверены отказ без type, защита при возврате ключа и восстановление. В отдельном вызове xai-chat проверены /chat/completions, заголовок x-grok-conv-id и метаданные xai.",
+  "platform": "linux-arm64",
+  "product_revision": "03b78f4f5bdefbcae968b400ae0c3d80ab05697d",
+  "product_branch": "epic-six",
+  "binary_sha256": "a57e2323dce79cb848c83cac63a6090560e4209b9c661a68d153507ec167ac34",
+  "cli_tree": "b242a81688627cc3f07a39b5835a46b8263eec0a",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 233,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "d32ae0e58a043d5b20851d65fa1fb2aac8f7efbea499333774925f9f5ae64db5",
+      "clippy": "dc5c2d3913cb965f63f39bec01cf4cc9c07fd23f1bed53a1b41abc771266d928",
+      "build": "3c8dd69f735e8fcd2a80d08eb26a643cf14ffdd19030a8c3697df112fa3a4732",
+      "cargo-tests": "f180f3dc4e615b5b70a068bec79ee167af09fcd8fe7d5f8fa9e4f7fb02d39028"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "a149e826af77226a2cb6196cbed83d28e8b9fd194e1d338eb99d3cddf270be58"
+  },
+  "public": [
+    {
+      "suite": "xai-res-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "912b9132c5da5947b35fb3177cb30fe6107796cad4fb4ba4980f1bc1e56c6db3"
+    },
+    {
+      "suite": "oai-res-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "203be7106b0efd21d6b34ce9161cd60089fd35a9cbc01cf4102b194857d1b4ce"
+    },
+    {
+      "suite": "meta-msg-text",
+      "passed": [
+        "test_external_provider_generates_text_limits_recover_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d100709a9b9e8038a59ca6b8519d448b8ee7f9ecc1a26f6cdd39eaa6562171b5"
+    },
+    {
+      "suite": "zai-msg-text",
+      "passed": [
+        "test_external_provider_generates_text_limits_recover_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2038486eecb8bfebebb54b705e6475e922bf20ed7ddf635442e3161a70bf77cb"
+    },
+    {
+      "suite": "ali-msg-text",
+      "passed": [
+        "test_external_provider_two_generations_limits_recover_and_preserve_session_state"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4f250039f35094fd0a085ef8804cf7f65014fb6dfd3a13f56fd5c8e94bddfba1"
+    },
+    {
+      "suite": "anthropic-text",
+      "passed": [
+        "test_stateless_anthropic_text_limits_recover_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e07447b4a69ab21257100e713c43e7b29c6271b170d1756fb70eacc54862db8a"
+    },
+    {
+      "suite": "router-text",
+      "passed": [
+        "test_stateless_text_uses_openrouter_and_recovers_from_all_stream_limits"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e42a9b5f8ea0a864c547c92285e18a318c91e734ba4c4af968916fa66ff10d34"
+    },
+    {
+      "suite": "mistral-text",
+      "passed": [
+        "test_stateless_mistral_error_recovers_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0ee2c7bf7805be98486cba0ce1b0f1202648277640ac64eb75e253161ef71fe1"
+    },
+    {
+      "suite": "zai-text",
+      "passed": [
+        "test_four_zai_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8ec16591f275c16425d4730973ef1c3aee3d6beedcfd45b62064432530bd11a9"
+    },
+    {
+      "suite": "moon-text",
+      "passed": [
+        "test_both_moonshot_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7f15cb54c08351a6d618a0a955d5aa4a62712c5c760c43d5f166d1850fb53c53"
+    },
+    {
+      "suite": "mini-text",
+      "passed": [
+        "test_text_generation_uses_minimax_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "50fa1605ad46ff74eed7da4174fa81ce2a9d84bae54b43f96c90e8a5f74245ff"
+    },
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "68ab526e27c0c57d92dab5b33329968e077666b03b90bb3da8b4898d5f034e07"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "191ec083a54547f762ed1811005ca6b0164a1b9d5380a97ceb742ea60ee211fb"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2d9e7c26ecaa8a46243e6a6c38554155c0fb1c7e1ccbbf4c1f21489dd1f27291"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "14a8c0a4a6b24a11c240b3194c83ee4df22bc95329ffa0f921f39d4511ac3383"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "06f7bad567797ec712361366588bf0c90d74f529730ef091aca628a0f5d4052a"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "6e27151ff7ba150b70967df6f427c6b1364ad64abf4f64f36660e3d8b672051a"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "34c973801dbe135a4ca14fae5eb650b5d66febf86cb8029ccc22286db8bfb79f"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "751bedb029fe59996df8a36ad26217aac9d1337b0b299ac0204ef2f04bac694b"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "82918a2227c08b4681bd55fd0012022400a0361f0bde8bf4ec8a29d80fd851d0"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "eac13f8024bf5101fd64e7b1a5a4b576c0553b983df34fddbfaaaceb200c5263"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "07821bc634d7e7144f17330e02ea5fd0cdb028f99a8b01e85c50d8b10e795c12"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "625ecf26cb2a934469ada431fef3f21c70eb2bf4c228021e73dffd7b52578429"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Четыре проверки xAI Responses и четыре общих. В прежней матрице для этих ячеек нет выбранных наблюдений.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.openai-responses.errors/attempt-01.json": "6020c0e56b56b42e96202029813e99570b6e37ac63caa46d701938812ae04827",
+      "specs/evidence/rust-m5/6-003.openai-chat.errors/attempt-04.json": "f8620db8dfcea058edac693e1129af5423d3be8acb5a664dbc900ad3e289d9e7",
+      "specs/evidence/rust-m5/6-003.xai-responses.text/verification.md": "5b01c20b94e6a7557259e5782b9e120466e6d921673687b8872fc8b502761cce"
+    },
+    "pinned_files": {
+      "packages/ai/src/cache-policy.ts": "0ea6e50b296f22348496d4718626d6d02031755ce563023a848e124a707de80c",
+      "packages/ai/test/provider-error.test.ts": "6d765bcd89f91c082719f1672e334c005c6bf141290880f30d2cdd97d98e6ba2",
+      "packages/ai/test/raw-events.test.ts": "ac9c7c5ea896d6c96f4c485f1c14e20f51408479721ba661e4bbace38c5cd770",
+      "packages/ai/src/protocols/openai-responses.ts": "497e79437c138fa94dbf2b0227268ed6073a22287762a666913a22d3da37f2ce",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/src/providers/openai.ts": "a711b273927b4907edb861ebe756567669f8831f2ded8898553ff8b7c94bcfea",
+      "packages/ai/test/provider/openai-responses.test.ts": "8f455ce94a6569c030d0a63ca1f30e2d26c739f2de70e1a3c039d100761305aa",
+      "packages/ai/src/providers/openai/responses.ts": "5b1484442086e4c29277457d4f9c0f5b47c9588d2a1e24a8f1e0af72c64219b8",
+      "packages/ai/src/protocols/utils/cache.ts": "0abdec32c60073da44469c19933e098d88593ff6bd6f00eba42633e52997a9ba",
+      "packages/ai/src/protocols/xai-responses.ts": "f333969ee2d342db4d0815334ce2908360e57f2ed4594d53e4b53a3ea7e9481d",
+      "packages/ai/src/providers/xai.ts": "153a21ee51a0cac0e226c28bd2036d19cd8952581d4b70698e1a0c2dc9e9b402",
+      "packages/ai/src/protocols/open-responses-channel.ts": "1ca5020345261f93b8a51ef4bc995e7b7b1ebaa295882244cef903669d43acc4",
+      "packages/ai/src/protocols/open-responses.ts": "6d6df76f837211569d8f2928b96ff45a0fd24f6bb1c297f332dfc8abaed4d26f",
+      "packages/ai/src/protocols/open-responses-continuation.ts": "26dd066a2ee354e73590403948c4d27e90268ce0f85f1d8373a94f2e9afd8d45",
+      "packages/ai/src/route/transport/websocket.ts": "39546706611c0ec9da1e1ab07b22927ba9c16667796aa9ede6eff0dfad415f87",
+      "packages/ai/src/route/transport/websocket-channel.ts": "e6a7d6d0515f209aaa1747e8735502c04c55f4f9a8a772e3c133361dd976fc39",
+      "packages/ai/src/protocols/utils/open-responses-options.ts": "53cd453dff0b6176ed3177eddbe2b6925f814aa93450cd6d7131175bbeb61aa3",
+      "packages/ai/src/providers/settings.ts": "6d02569c7898bdec5a861c71d88053984c9dc33bdd47e2dd3992a447a6e0d2c8",
+      "packages/ai/test/provider/xai-responses.test.ts": "48095e2013acdf6286de492080949e532c64b419c2e60df704f9680b43d9d9cb",
+      "packages/ai/src/protocols/openai-chat.ts": "7844a969c3ccb9bf2542333c4ae463711ca2f6beeca2267271225f3ec633ce7b"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "13b6f8f5e0984d1770880eaaeb6cdb1ed326ea6e9960179afef5d1e62621985f",
+  "briefs": {
+    "rust-m5-xai-res-text-implementation-v1.0.md": "9efabdc5dff2f00a08d2ee60747c2a6dd6fe94e85a6b861ac6ec2bd7dbd0347e",
+    "rust-m5-xai-res-text-tester-v1.0.md": "d6a5c28752f158c29272821ec9aa361d374b642adc223a8a51271fc637fc3253"
+  },
+  "changes": [
+    "rust/cli/src/agent/stateless.rs",
+    "rust/cli/src/model_selection.rs",
+    "rust/cli/src/openai_responses.rs",
+    "rust/cli/tests/test_xai_responses_product.py",
+    "rust/cli/tests/xai_responses_text.rs"
+  ],
+  "public_passed": 41,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_text.rs",
+      "git_object": "59d2deb2d41509e769d721016677e3c5a2b53adb"
+    },
+    {
+      "path": "rust/cli/tests/test_alibaba_chat_product.py",
+      "git_object": "08535ca224c6b824a8cbbe972f08f9584002e7bd"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    },
+    {
+      "path": "rust/cli/tests/anthropic_messages_text.rs",
+      "git_object": "c2dbc2adb3998b54951989a4b2b9a1552714de0f"
+    },
+    {
+      "path": "rust/cli/tests/anthropic_messages_errors.rs",
+      "git_object": "e56e12af413882a61c7cffee3bd459eb5254bfa2"
+    },
+    {
+      "path": "rust/cli/tests/test_anthropic_messages_product.py",
+      "git_object": "3f89f9445e01aa0605786f7cd365934240b15638"
+    },
+    {
+      "path": "rust/cli/tests/fixtures/anthropic-messages",
+      "git_object": "b2bbd5de6eec73bca2a16ed1464a8bb385492f07"
+    },
+    {
+      "path": "rust/cli/tests/openrouter_chat_text.rs",
+      "git_object": "bd8f03ab70571b5ff745f8195d8a1205777f014e"
+    }
+  ],
+  "requirements": "XT01–XT05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:xai-responses#stream.eof",
+        "protocol:xai-responses#text.request",
+        "protocol:xai-responses#text.response"
+      ],
+      "id": "M5.03.r.xai-responses.text",
+      "protocol_id": "protocol:xai-responses"
+    },
+    "source_group": "/groups/82",
+    "associated_cases": {
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies OpenRouter typed policy errors across its API skins": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1610",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.request"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/raw-events.test.ts#raw provider events > stream emits every frame before its own events only when requested": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1584",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "stream.eof",
+          "text.response"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/xai-responses.test.ts#names the xAI Chat route separately from its OpenAI Chat protocol": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1418",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/xai-responses.test.ts#xAI Responses route > allows callers to opt out of encrypted reasoning": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1408",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/xai-responses.test.ts#xAI Responses route > classifies xAI's untyped WebSocket error envelope": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1415",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/xai-responses.test.ts#xAI Responses route > composes the Open Responses baseline with xAI extensions": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1407",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider-error.test.ts#provider error classification > classifies provider token limit messages as context overflow": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1599",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.request"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/raw-events.test.ts#raw provider events > generate ignores raw events": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1585",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "text.response"
+        ],
+        "shared": true
+      }
+    },
+    "library_checks": {
+      "alibaba_chat_text": [
+        "http_overrides_preserve_query_metadata_and_authorization_priority",
+        "overflow_and_policy_classification_cover_public_fixtures",
+        "content_filter_keeps_partial_tool_input_without_executable_call",
+        "history_messages_match_public_transformation_cases",
+        "qwen_disabled_matches_reference_with_sentinel_and_eof",
+        "alibaba_provider_options_map_to_wire_fields",
+        "streamed_tool_input_deltas_are_incremental_and_complete",
+        "raw_frames_are_opt_in_and_generation_results_match",
+        "reasoning_and_usage_regressions_remain_supported"
+      ],
+      "xai_responses_text": [
+        "xai_chat_route_remains_distinct_from_xai_responses",
+        "xai_responses_accepts_terminal_without_lf_and_rejects_missing_terminal",
+        "xai_responses_request_defaults_and_provider_specific_options_are_prepared_and_sent",
+        "xai_responses_websocket_error_is_safe_redacted_and_recoverable",
+        "xai_responses_usage_text_and_raw_frames_are_preserved"
+      ],
+      "openai_responses_reasoning_continuation": [
+        "empty_reasoning_item_id_and_encrypted_content_roundtrip_through_reducer",
+        "gpt_55_reasoning_http_fixture_replays_actual_assistant_message",
+        "reasoning_fixture_hashes_are_pinned",
+        "summary_parts_keep_indices_text_metadata_and_authoritative_end",
+        "ec01_websocket_continuation_rejection_requires_explicit_full_retry",
+        "current_websocket_continuation_rejection_requires_explicit_full_retry"
+      ],
+      "openai_responses_usage_cache": [
+        "recorded_usage_fixture_sha256_is_pinned",
+        "responses_cache_usage_flows_through_result_finish_reducer_and_terminal_metadata",
+        "responses_provider_options_map_into_prepared_and_sent_body_without_text",
+        "zero_cost_usage_retains_full_raw_openai_metadata_without_synthetic_counters",
+        "recorded_responses_cache_calls_reuse_the_same_system_and_user_input",
+        "prompt_cache_key_is_sent_unless_cache_or_model_capability_disables_it"
+      ],
+      "openai_responses_tools": [
+        "response_continuation_selects_incremental_or_full_prefix",
+        "response_reducer_omits_partial_tool_input_and_keeps_completed_call",
+        "gpt_55_tool_loop_fixture_hash_and_request_bodies_are_pinned",
+        "response_generate_sends_incremental_continuation_over_websocket",
+        "response_tool_results_serialize_as_openai_function_outputs",
+        "gpt_55_tool_loop_preserves_history_reasoning_and_usage",
+        "responses_native_tools_emit_complete_normalized_call_and_result_events"
+      ],
+      "openai_responses_text": [
+        "openai_responses_fragmented_function_input_replays_actual_assembled_message",
+        "openai_responses_partial_websocket_stream_closes_after_consumer_break",
+        "openai_responses_accepts_terminal_at_eof_without_lf_and_rejects_missing_terminal",
+        "openai_responses_prepare_matches_final_http_and_websocket_forms",
+        "openai_responses_native_raw_events_preserve_frames_and_generate_result",
+        "openai_responses_xai_websocket_request_uses_public_prepared_shape",
+        "openai_responses_shared_raw_event_policy_preserves_frames_and_order",
+        "openai_responses_parser_cases_cover_messages_reasoning_and_incomplete_calls",
+        "openai_responses_stream_limits_fail_safely_and_next_request_recovers"
+      ],
+      "openai_chat_tools": [
+        "fragmented_crlf_utf8_and_interleaved_tools_keep_call_identity",
+        "candidate_tools_transformation_matches_both_http_interactions",
+        "oversized_tool_events_and_body_fail_safely_then_recover"
+      ],
+      "openai_chat_usage_cache": [
+        "from_events_preserves_reasoning_order_and_finish_usage_precedence",
+        "copilot_cost_and_negative_provider_cost_are_normalized_safely",
+        "deepseek_reasoning_metadata_roundtrips_into_assistant_wire_message",
+        "prompt_cache_key_requires_capability_and_cache_enabled",
+        "xai_uses_grok_conversation_header_instead_of_prompt_cache_body",
+        "reasoning_usage_counts_preserve_total_tokens",
+        "nested_and_top_level_cache_counters_are_mapped_without_synthetic_zeros"
+      ],
+      "meta_messages_text": [
+        "meta_messages_baseline_defaults_and_bearer_headers",
+        "meta_messages_replays_redacted_thinking_and_normalizes_usage",
+        "meta_messages_raw_stream_and_incomplete_response_contract"
+      ],
+      "zai_messages_text": [
+        "zai_messages_baseline_body_auth_and_usage",
+        "zai_messages_incomplete_stream_and_raw_opt_in",
+        "zai_messages_effort_thinking_and_signed_reasoning_mapping"
+      ],
+      "anthropic_messages_text": [
+        "anthropic_messages_text_cases"
+      ],
+      "anthropic_messages_errors": [
+        "zai_provider_code_1261_maps_to_context_overflow_without_retry",
+        "anthropic_stream_cancellation_child_is_reaped_and_recovers_after_eof",
+        "echoed_key_is_redacted_and_explicit_recovery_succeeds",
+        "anthropic_sse_and_http_errors_map_to_public_codes_without_retry"
+      ],
+      "alibaba_messages_text": [
+        "alibaba_messages_thinking_budget_cache_and_effort_mapping",
+        "alibaba_messages_replays_all_eight_public_streams"
+      ],
+      "openai_chat_text": [
+        "normal_eof_finishes_text_without_usage_or_sentinel",
+        "oversized_assembled_text_with_small_events_is_rejected_and_recovers",
+        "oversized_sse_event_with_delimiter_is_rejected_and_recovers",
+        "tx01_sse_matches_public_reference",
+        "oversized_sse_line_without_lf_is_rejected_and_recovers",
+        "oversized_sse_body_with_small_events_is_rejected_and_recovers",
+        "caller_headers_are_sent_and_redirect_does_not_forward_them"
+      ],
+      "openrouter_chat_text": [
+        "callback_stream_and_generate_keep_the_public_result_shape",
+        "recorded_openrouter_reasoning_replays_with_and_without_done",
+        "shared_openai_chat_cases_and_native_openrouter_options"
+      ],
+      "openai_chat_errors": [
+        "classify_failure_preserves_public_provider_and_transport_codes",
+        "http_400_maps_to_provider_error",
+        "echoed_api_key_is_removed_from_http_error",
+        "cancellation_child_is_reaped_and_owned_root_is_removed",
+        "incomplete_tool_delta_returns_safe_protocol_error",
+        "invalid_sse_event_maps_to_protocol_error",
+        "provider_error_redacts_bearer_and_oauth_fields",
+        "stream_continues_through_terminal_events",
+        "unsupported_media_is_rejected_without_connecting",
+        "rate_limit_bodies_are_classified_without_retry_and_recover"
+      ],
+      "openai_chat_reasoning_continuation": [
+        "from_events_keeps_reasoning_order_and_multiple_parts",
+        "from_events_preserves_finish_usage_precedence_and_multiple_reasoning_parts",
+        "compatibility_reasoning_field_controls_wire_serialization",
+        "summary_and_encrypted_details_accumulate_independently",
+        "reasoning_and_details_roundtrip_as_reasoning_wire_fields",
+        "unknown_reasoning_details_are_dropped_but_reasoning_continues",
+        "reasoning_details_limits_are_safe_and_recover"
+      ],
+      "zai_chat_text": [
+        "invalid_zai_option_types_are_rejected_before_network_access",
+        "zai_provider_options_map_false_unknown_strings_and_tool_stream_defaults",
+        "replay_all_zai_chat_text_records_and_default_glm_53_eof_repeat"
+      ]
+    },
+    "focus_sha256": "ff0d8296deda5150bfc26a2ccfa4483d2aabb5de0ac12e306d78808d25cc688e",
+    "new_public": [
+      "oai-res-text",
+      "meta-msg-text",
+      "zai-msg-text",
+      "ali-msg-text",
+      "anthropic-text",
+      "router-text",
+      "mistral-text",
+      "zai-text",
+      "moon-text",
+      "mini-text",
+      "groq-text",
+      "ali-text",
+      "provider-cancel",
+      "chat-text",
+      "m2-tools",
+      "m2-chat",
+      "provider-policy",
+      "client",
+      "plugin",
+      "tui",
+      "selection",
+      "unknown"
+    ]
+  },
+  "limits": "Синтетические проверки локальных HTTP/SSE и WebSocket. Облако, TLS и длительные соединения не проверялись.",
+  "review_triage": "Первый прогон выявил пропущенный импорт теста, второй — ошибку ожидания serviceTier при явном service_tier. Проверены обе формы, порядок raw и шесть производных событий. Независимое ревью XT01–05 прошло без замечаний."
+}

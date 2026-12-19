@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-oai-res-errors-implementation-v1.0.md]
+context: [specs/rust-m5-xai-res-text-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -723,6 +723,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-oai-res-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-oai-res-errors-tester-v1.0.md) повторить два отказа и частичное чтение без изменений кода.
 
+### 6-003.xai-responses.text. Текст xAI Responses
+
+По [заданию исполнителю](../../specs/rust-m5-xai-res-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-xai-res-text-tester-v1.0.md) подключить корневой пакет xAI и проверить поток, отказ WebSocket и отличие от Chat.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1298,6 +1302,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью RE01–05 подтвердило полноту повторных проверок без изменений кода и тестов.
 
+### 6-003.xai-responses.text. Полнота группы xAI Responses text
+
+Первый прогон выявил пропущенный импорт теста, второй — ошибку ожидания serviceTier при явном service_tier. Проверены обе формы, порядок raw и шесть производных событий. Независимое ревью XT01–05 прошло без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1612,6 +1620,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Группа 71 требует OR01–05, двух отдельных цепочек WS, полного запроса с фактическим assistant, точного отказа и явного повтора.
 
 Выполнить RE01–05, проверить все пять групп на одном кандидате и сверить сохранённые доказательства по хешам.
+
+Группа 82 требует XT01–05, реального HTTP и WS, отказа без type, защиты синтетического ключа и повторения прежних публичных проверок.
 
 ## Контрольные точки
 
@@ -2183,3 +2193,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.openai-responses.errors. Приёмка ошибок OpenAI Responses
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.openai-responses.errors/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `897c19c3a0f3354f8329d9150d718a5a8750990c`. Прошли 81 целевая проверка и 228 тестов Rust при 10 пропущенных. Повторно выполнен публичный тест Responses, ещё 39 результатов подтверждены по тому же SHA-256. Все 35 корневых задач прошли из кеша.
+
+### 6-003.xai-responses.text. Приёмка текста xAI Responses
+
+[Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.xai-responses.text/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `03b78f4f5bdefbcae968b400ae0c3d80ab05697d`. Прошли 95 целевых проверок, 233 теста Rust при 10 пропущенных, 41 публичный сценарий и 35 корневых задач из кеша.

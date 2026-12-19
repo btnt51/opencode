@@ -1,0 +1,25 @@
+# Реализация M5.03.r.xai-responses.text v1.0
+
+6-003.xai-responses.text, группа 82. Четыре прямых и четыре общих назначения. Pin 0cb1d0f04e, packages/ai/src/providers/xai.ts, protocols/xai-responses.ts и test/provider/xai-responses.test.ts. Только rust/cli/src/** в rust/target/seq-refactor-worktree. Тесты пишет отдельный исполнитель, проверяет координатор.
+
+XT01–02. Расширить существующий bounded Responses профиль группы 72 отдельно для xAI. Сохранить default store:false, зашифрованный include, opt-out, topK/minP, убрать неподдерживаемые penalties. Проверить raw, EOF, namespace xai. XT03. Поддержать untyped WS envelope с безопасным сохранением тела и защитой ключа. XT04. Для 1418 только контроль существующего xai-chat / openai-chat, не добавлять новый Chat API или package. XT05. Подключить root package @opencode/ai/providers/xai к реальному stateless Responses. Pin не экспортирует /xai/responses. Не менять generic CLI route технического Agent, не читать XAI_API_KEY автоматически. Сохранить M4, прежние протоколы, auth, limits и diagnostics. Новый Original не нужен.
+
+## Публичный контракт M5.03.r.xai-responses.text v1.0
+
+6-003.xai-responses.text, группа 82.
+
+XT01. Прежние публичные opencode_rust::openai_responses::{prepare_request,generate,stream}, reducer openai_chat::from_events. Caller {"model":{"id":"grok-4.6","provider":"xai","route":{"id":"xai-responses"}},"prompt":"Hello"}. Реальный POST /v1/responses, Bearer test. Тело содержит model, user input_text Hello, stream:true, store:false, include:["reasoning.encrypted_content"], без messages. Для providerOptions:{include:[]} поле include отсутствует. Отдельно generation:{topK:20,presencePenalty:0.5,frequencyPenalty:0.5} и providerOptions:{minP:0.1} дают top_k:20, min_p:0.1 без обоих penalties.
+
+XT02. SSE added message msg_1, text delta Hello, done message msg_1, completed {id:"resp_1",usage:{input_tokens:5,output_tokens:2,total_tokens:7}}. События step-start(0), text-start(msg_1), text-delta(msg_1,"Hello"), text-end(msg_1), step-finish(0), finish. Start/end metadata providerMetadata.xai.itemId msg_1. Terminal reason {normalized:"stop"}, metadata {xai:{responseId:"resp_1"}}, usage input/nonCached/output/total 5/5/2/7, полный raw в providerMetadata.xai. Итоговый текст Hello. При includeRaw:true полные frames перед своими событиями, после удаления raw результат совпадает с обычным потоком. Полные generate с флагом и без него равны. Полный terminal без LF успешен, EOF без terminal даёт PROVIDER_PROTOCOL, InvalidProviderOutput, incomplete-stream, "The provider response ended unexpectedly.".
+
+XT03. Настоящий WS получает response.create без OpenAI beta header и отвечает без type
+{"error":{"message":"Request validation error: {\"code\":\"400\",\"error\":\"Argument not supported: instructions and previous_response_id together\"}","type":"api_error"}}
+Ошибка reason ProviderInternal, сообщение содержит "Argument not supported: instructions and previous_response_id together". safe_body равен этому безопасному JSON-объекту. Отдельно заменить message фактическим синтетическим ключом, проверить его отсутствие в message, Display, Debug и safe_body. Следующий вызов успешен. Без HTTP fallback и автоматического повтора.
+
+XT04. Назначение 1418. Отдельно вызвать openai_chat::generate с route xai-chat, provider xai, prompt Hello, promptCacheKey:"identity-check". Проверить /v1/chat/completions, Chat messages, x-grok-conv-id:"identity-check", Chat SSE и namespace xai. Это один контроль отличия от XT01.
+
+XT05. Внешний CONFIG {"providers":{"fixture-xai":{"package":"@opencode/ai/providers/xai","settings":{"apiKey":"SYNTHETIC","baseURL":"LOOPBACK/v1","transport":"http"},"models":{"alias":{"modelID":"grok-4.6","headers":{"x-native-check":"XAI_NATIVE"}}}}}}. POST /api/experimental/generate/text с {"prompt":"UNIQUE_TEXT","model":{"providerID":"fixture-xai","id":"alias"}} даёт 200 {"data":{"text":"UNIQUE_ANSWER"}}. Два уникальных запроса и ответа, фактические POST и headers, неизменные Session/history/inbox, limits/recovery и запрет передачи ключа другому origin при redirect. Прежний профиль RT05 с Basic auth, max-steps 4, instructions v2 и пустым каталогом instruction-config, cleanup и EOF. Только loopback.
+
+Новые rust/cli/tests/xai_responses_text.rs и rust/cli/tests/test_xai_responses_product.py. Разрешены публичные тестовые драйверы rust/cli/tests/ и rust/e2e/tests/, включая test_openai_responses_product.py и model-selection без правок. Координатор повторяет прежние shared classifiers/raw tests и из rust/cli запускает cargo test --release --locked --offline --test xai_responses_text --test openai_responses_text --test openai_chat_usage_cache --test alibaba_chat_text и python3 tests/test_xai_responses_product.py -v, python3 tests/test_openai_responses_product.py -v.
+
+XT02. Исходный terminal без service_tier даёт у step-finish и finish providerMetadata {"xai":{"responseId":"resp_1"}}. При явном service_tier default требуется также serviceTier default. Для includeRaw:true порядок raw(added), raw(delta), step-start, text-start, text-delta, raw(done), text-end, raw(completed), step-finish, finish.

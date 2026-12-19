@@ -33612,7 +33612,70 @@
           "product_revision": "897c19c3a0f3354f8329d9150d718a5a8750990c"
         }
       ]
+    },
+    "M5.03.r.xai-responses.text": {
+      "budget_id": "M5.03.r.xai-responses.text",
+      "aliases": [
+        "6-003.xai-responses.text"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.xai-responses.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.xai-responses.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T14:13:50.540703+00:00",
+          "scope": "Группа 82. Генерация текста и поток xAI Responses.",
+          "ended_at": "2026-12-19T14:31:04.100061+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.xai-responses.text/attempt-01.json",
+              "sha256": "1e02c48cdef31c033fcd8ac15aa1c48b06cccfca1301ef07274bbe18e931af49"
+            }
+          ],
+          "reason": "Новый тест xAI Chat не компилируется из-за отсутствующего AsyncWriteExt."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T14:31:04.551695+00:00",
+          "scope": "Исправить импорт в тесте и проверить XT01–05.",
+          "ended_at": "2026-12-19T14:34:11.679823+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.xai-responses.text/attempt-02.json",
+              "sha256": "7d57c59bdc38907637e0187210979f7350c1ffc92255aaf77e66ea489ded11cf"
+            }
+          ],
+          "reason": "В XT02 вход дополнительно содержит service_tier default, ожидаемая проекция его не учитывает."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-19T14:34:53.077061+00:00",
+          "scope": "Сверить XT02 с профилем без service_tier и точным порядком raw-first по закреплённому контракту.",
+          "ended_at": "2026-12-19T15:11:03.150740+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.xai-responses.text/attempt-03.json",
+              "sha256": "bd141cb0552cf8d3a89ddfa66acfa623710713aba0efea79d6df42d08513ca2d"
+            }
+          ],
+          "outcome": "На пакете @opencode/ai/providers/xai проверены реальная разовая генерация Responses, opt-out include, top_k, min_p и исключение penalties. По WS проверены отказ без type, защита при возврате ключа и восстановление. В отдельном вызове xai-chat проверены /chat/completions, заголовок x-grok-conv-id и метаданные xai.",
+          "product_revision": "03b78f4f5bdefbcae968b400ae0c3d80ab05697d"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T14:13:01.440126+00:00"
+  "updated_at": "2026-12-19T15:11:03.150740+00:00"
 }
