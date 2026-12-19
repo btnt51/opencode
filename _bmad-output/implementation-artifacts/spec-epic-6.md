@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-open-res-text-implementation-v1.0.md]
+context: [specs/rust-m5-open-res-tools-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -747,6 +747,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-open-res-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-open-res-text-tester-v1.0.md) подключить оба совместимых пакета и проверить HTTP/SSE без изменения корневого Chat.
 
+### 6-003.open-responses.tools. Вызов функции и возврат результата
+
+По [заданию исполнителю](../../specs/rust-m5-open-res-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-open-res-tools-tester-v1.0.md) для группы 63 отделить расширения провайдеров от базового протокола.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1346,6 +1350,10 @@ Clippy указал на тело HTTP без проверки. Добавлен
 
 Независимое ревью NT01–05 прошло без замечаний. При сверке исправлено значение провайдера по умолчанию openai-compatible, ключ метаданных остался openresponses.
 
+### 6-003.open-responses.tools. Полнота группы Open Responses tools
+
+На первом ревью NK01 найден лишний ID входного ответа. Тестовые данные исправлены с сохранением точного ожидания восьми событий. Повторное ревью прошло без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1672,6 +1680,8 @@ Clippy указал на тело HTTP без проверки. Добавлен
 Для группы 80 выполнить XE01–05, повторить все пять групп xAI Responses на одном кандидате.
 
 Для группы 62 выполнить NT01–05, повторить общие назначения и проверить два реальных запроса через продукт.
+
+Для группы 63 выполнить NK01–05, регрессию OpenAI и xAI, общие проверки Rust и публичные сценарии.
 
 ## Контрольные точки
 
@@ -2267,3 +2277,7 @@ Clippy указал на тело HTTP без проверки. Добавлен
 ### 6-003.open-responses.text. Приёмка текста Open Responses
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.open-responses.text/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `e7f273c8395c113406db6ad134db0284fda7f117`. Прошли 106 целевых проверок, 244 теста Rust при 10 пропущенных, 42 публичных сценария и 35 корневых задач из кеша.
+
+### 6-003.open-responses.tools. Приёмка инструментов Open Responses
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.open-responses.tools/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `1394a8114f813c1abf4ab524deac6656db4294cd`. Прошли 108 целевых проверок, 246 тестов Rust при 10 пропущенных, 42 публичных сценария и 35 корневых задач из кеша.
