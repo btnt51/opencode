@@ -1,0 +1,709 @@
+{
+  "story": "6-003.openai-responses.usage-cache",
+  "task": "M5.03.r.openai-responses.usage-cache",
+  "attempt": 3,
+  "status": "accepted",
+  "scope": "Исправить имя переменной вспомогательного скрипта, сверить журнал и сохранить акт на том же кандидате.",
+  "result": "Проверены настройки Responses и отключение prompt_cache_key. В записи GPT-6.2-sol из 4764 входных токенов 4761 записан, затем 4761 прочитан, оба раза вне кеша 3. Во втором запросе GPT-4.1-mini из 4765 прочитано 4608, осталось 157. Полные исходные данные сохранены, включая TTL и явные нули.",
+  "platform": "linux-arm64",
+  "product_revision": "fa2839120dda3bfec95d7f0db9789d658a6873ea",
+  "product_branch": "epic-six",
+  "binary_sha256": "6c4307be764427ab67dc310403c48f1e581dde89bb1b73c77a7bd05988c7826d",
+  "cli_tree": "78e090beeec7e6848bc35ec23a85895a9f881f61",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 222,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "8d75ea2889a63a760ee623f6b49882b139003ca69cb2fe40a46c45759fe49abd",
+      "clippy": "3bf2ec402755a084a0e1ce75b8fa2db7f2d062cceca598af3e9bfc72a7056c74",
+      "build": "802338ffbeb86143ebd68dfca793bdd6ab761da92285bcb9c5466df19a78e8dc",
+      "cargo-tests": "272ee5748b9b8b22f26e4d013cb905f47998c12c4e754ebd253f00cd6b6dceff"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "99071106a96db73eab4f2d5ce682081f41177a202887c10a3ba070384e2b244f"
+  },
+  "public": [
+    {
+      "suite": "oai-res-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "37d94ea40a926551914f44215bb5c41ee357bed6d00d63b651f2cb847315736a"
+    },
+    {
+      "suite": "meta-msg-text",
+      "passed": [
+        "test_external_provider_generates_text_limits_recover_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "0528d9171599d518806c115ce83294da189fb2c7a05aa820c2e19aa1091c8228"
+    },
+    {
+      "suite": "zai-msg-text",
+      "passed": [
+        "test_external_provider_generates_text_limits_recover_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2038486eecb8bfebebb54b705e6475e922bf20ed7ddf635442e3161a70bf77cb"
+    },
+    {
+      "suite": "ali-msg-text",
+      "passed": [
+        "test_external_provider_two_generations_limits_recover_and_preserve_session_state"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3f5b07e3cb21d3bea738b7792cfb2ede29e969cb761ec5e4381a9fa969ac9e32"
+    },
+    {
+      "suite": "anthropic-text",
+      "passed": [
+        "test_stateless_anthropic_text_limits_recover_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "34eb2f757573b1943f235ece4bac6f442db05c5e50d924a8fbb4f2818c4a5371"
+    },
+    {
+      "suite": "router-text",
+      "passed": [
+        "test_stateless_text_uses_openrouter_and_recovers_from_all_stream_limits"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7e17721c111cbd2ee9f6a1041dd24574c141a1121d11e8f0dca2450fb093ff76"
+    },
+    {
+      "suite": "mistral-text",
+      "passed": [
+        "test_stateless_mistral_error_recovers_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2e878f69607750103ea7181dc7570a51603f6064029d4e0ad834877962b5f34a"
+    },
+    {
+      "suite": "zai-text",
+      "passed": [
+        "test_four_zai_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "72a334ad4ab0e415742a3183dd00a8ac37653fe5fa603b2b136e6d43011519c6"
+    },
+    {
+      "suite": "moon-text",
+      "passed": [
+        "test_both_moonshot_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "f038ab1bf94fd88af087afc93e6905f10e867a595596af3d78b62b5b5a11199a"
+    },
+    {
+      "suite": "mini-text",
+      "passed": [
+        "test_text_generation_uses_minimax_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "3ebd296ca23cdd8be04c30256c07f868ec6f22d393ef29ed07a1280b40ae1c53"
+    },
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "24136c66caef0cbb60152916a22de36a3d3eb72860379fc5d07ee9e59f7a17fe"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ff0d701ba5fa7b1cc024a68c3a3d53b74eb89b6ee3f1b63db327404d3785709d"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e8dff69727f998f4ee92cdbef94fbe63f7b0570a69857bfcbb586825b672e3ca"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "446f9197cccd8c7dfc630cd3a6d3c7d1793a98101bb999053f0050d99edc43f2"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9e62d46a6b285895db0ba8c536beb7d97321ee0c7ccd50da1aa8b365e9087701"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "990e2eadb65658a8256f07b236fcb0ad5eb2cac7f55dd2c88e1ebbac06e57dc5"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "2d8577aaa29d5451b8c2f7bbab99003b21591033c322e739907350bc52827dd3"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "b8efbb9a614b7fbb30639353cfe47452192151448168d2d8b0e7e7db1b55b8fc"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "52e2a6247321ddeed6daa778b702e0a8fb03fcaf0e5a6d1635243c82e2ca3c05"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "539b15dd9f7d00e45d96f1e10f2375d3cfa5665c40e24f932590c654073fe97a"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "77718137ad8fe3d5d9372def09934d09d4f2711fccb17c4d11f6eec4580116b5"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "377abfcea1f10c57e73a4b33207561116460d73d104f88f2bb9cada948160e67"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Семь проверок OpenAI Responses и две общих. В прежней матрице для этих ячеек нет выбранных наблюдений.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.openai-responses.usage-cache/caches-the-system-prompt-on-gpt-6-2-sol.json": "eb063eb0e0c406673dd73f87bee692c6a4e0498a2dbf5472f3036026f425a7a6",
+      "specs/evidence/rust-m5/6-003.openai-responses.usage-cache/reports-cached-tokens-on-identical-second-call.json": "19ccc540e3c9cf82cba304ce987bb3576e5c1cc8dfce5ead8361839a5bc3a57e",
+      "specs/evidence/rust-m5/6-003.openai-responses.tools/attempt-02.json": "20a87570b4365b56ca9ed6e094852d96f33c231aebe219e4b18f53eecfdb2282",
+      "specs/evidence/rust-m5/6-003.openai-chat.errors/attempt-04.json": "f8620db8dfcea058edac693e1129af5423d3be8acb5a664dbc900ad3e289d9e7",
+      "specs/evidence/rust-m5/6-003.openai-responses.usage-cache/verification.md": "3fbc5d252d33017fcb20cb6627232929d0a619eee66db7f68b92b02f41737d9e"
+    },
+    "pinned_files": {
+      "packages/ai/src/cache-policy.ts": "0ea6e50b296f22348496d4718626d6d02031755ce563023a848e124a707de80c",
+      "packages/ai/test/provider-error.test.ts": "6d765bcd89f91c082719f1672e334c005c6bf141290880f30d2cdd97d98e6ba2",
+      "packages/ai/test/raw-events.test.ts": "ac9c7c5ea896d6c96f4c485f1c14e20f51408479721ba661e4bbace38c5cd770",
+      "packages/ai/src/protocols/openai-responses.ts": "497e79437c138fa94dbf2b0227268ed6073a22287762a666913a22d3da37f2ce",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/src/providers/openai.ts": "a711b273927b4907edb861ebe756567669f8831f2ded8898553ff8b7c94bcfea",
+      "packages/ai/test/provider/openai-responses.test.ts": "8f455ce94a6569c030d0a63ca1f30e2d26c739f2de70e1a3c039d100761305aa",
+      "packages/ai/src/providers/openai/responses.ts": "5b1484442086e4c29277457d4f9c0f5b47c9588d2a1e24a8f1e0af72c64219b8",
+      "packages/ai/src/protocols/utils/cache.ts": "0abdec32c60073da44469c19933e098d88593ff6bd6f00eba42633e52997a9ba",
+      "packages/ai/src/protocols/xai-responses.ts": "f333969ee2d342db4d0815334ce2908360e57f2ed4594d53e4b53a3ea7e9481d",
+      "packages/ai/src/providers/xai.ts": "153a21ee51a0cac0e226c28bd2036d19cd8952581d4b70698e1a0c2dc9e9b402",
+      "packages/ai/src/protocols/open-responses-channel.ts": "1ca5020345261f93b8a51ef4bc995e7b7b1ebaa295882244cef903669d43acc4",
+      "packages/ai/src/protocols/open-responses.ts": "6d6df76f837211569d8f2928b96ff45a0fd24f6bb1c297f332dfc8abaed4d26f",
+      "packages/ai/src/protocols/open-responses-continuation.ts": "26dd066a2ee354e73590403948c4d27e90268ce0f85f1d8373a94f2e9afd8d45",
+      "packages/ai/src/route/transport/websocket.ts": "39546706611c0ec9da1e1ab07b22927ba9c16667796aa9ede6eff0dfad415f87",
+      "packages/ai/src/route/transport/websocket-channel.ts": "e6a7d6d0515f209aaa1747e8735502c04c55f4f9a8a772e3c133361dd976fc39",
+      "packages/ai/src/protocols/utils/open-responses-options.ts": "53cd453dff0b6176ed3177eddbe2b6925f814aa93450cd6d7131175bbeb61aa3",
+      "packages/ai/src/providers/settings.ts": "6d02569c7898bdec5a861c71d88053984c9dc33bdd47e2dd3992a447a6e0d2c8",
+      "packages/ai/test/response.test.ts": "5c5a4e158321b7bce4a04f44a633a69540490a17506bfae8cb2d67040b4a7e07",
+      "packages/ai/src/providers/openai-options.ts": "27e5f7d3e9212c6ffaa91ff71cb73912bf5c783cda070d91e7354b604ee29365",
+      "packages/ai/test/provider/openai-responses-cache.recorded.test.ts": "b6b91caa1d2b9b59de68d7c8f3b851e12c837cec0eeec804c0dbdf05f560d032",
+      "packages/ai/test/recorded-scenarios.ts": "209d5f3b085dc498a86202ef99a295ccb3e58aecc036f934b948e9b0771c5f0d",
+      "packages/ai/test/fixtures/recordings/openai-responses-cache/caches-the-system-prompt-on-gpt-6-2-sol.json": "eb063eb0e0c406673dd73f87bee692c6a4e0498a2dbf5472f3036026f425a7a6",
+      "packages/ai/test/fixtures/recordings/openai-responses-cache/reports-cached-tokens-on-identical-second-call.json": "19ccc540e3c9cf82cba304ce987bb3576e5c1cc8dfce5ead8361839a5bc3a57e"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "8746de72f3d3030b64fcbc74412c6bdeb4158d7009620d47760fecf0a12505cc",
+  "briefs": {
+    "rust-m5-oai-res-usage-implementation-v1.0.md": "4397a64c300c1277c08187774e7ef62274626b3292dca826b67948a9ede1cad3",
+    "rust-m5-oai-res-usage-tester-v1.0.md": "98b7985c60b8ad90f580ad7915437b5d292fdf362c9cf13b02df077502e50d0f"
+  },
+  "changes": [
+    "rust/cli/src/openai_responses.rs",
+    "rust/cli/tests/fixtures/openai-responses/caches-the-system-prompt-on-gpt-6-2-sol.json",
+    "rust/cli/tests/fixtures/openai-responses/reports-cached-tokens-on-identical-second-call.json",
+    "rust/cli/tests/openai_responses_usage_cache.rs"
+  ],
+  "public_passed": 40,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_text.rs",
+      "git_object": "59d2deb2d41509e769d721016677e3c5a2b53adb"
+    },
+    {
+      "path": "rust/cli/tests/test_alibaba_chat_product.py",
+      "git_object": "08535ca224c6b824a8cbbe972f08f9584002e7bd"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    },
+    {
+      "path": "rust/cli/tests/anthropic_messages_text.rs",
+      "git_object": "c2dbc2adb3998b54951989a4b2b9a1552714de0f"
+    },
+    {
+      "path": "rust/cli/tests/anthropic_messages_errors.rs",
+      "git_object": "e56e12af413882a61c7cffee3bd459eb5254bfa2"
+    },
+    {
+      "path": "rust/cli/tests/test_anthropic_messages_product.py",
+      "git_object": "3f89f9445e01aa0605786f7cd365934240b15638"
+    },
+    {
+      "path": "rust/cli/tests/fixtures/anthropic-messages",
+      "git_object": "b2bbd5de6eec73bca2a16ed1464a8bb385492f07"
+    },
+    {
+      "path": "rust/cli/tests/openrouter_chat_text.rs",
+      "git_object": "bd8f03ab70571b5ff745f8195d8a1205777f014e"
+    }
+  ],
+  "requirements": "OU01–OU05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:openai-responses#cache",
+        "protocol:openai-responses#usage"
+      ],
+      "id": "M5.03.r.openai-responses.usage-cache",
+      "protocol_id": "protocol:openai-responses"
+    },
+    "source_group": "/groups/74",
+    "associated_cases": {
+      "packages/ai/test/provider/openai-responses.test.ts#OpenAI Responses route > assembles streamed function call input": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1272",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "cache",
+          "usage"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-responses.test.ts#OpenAI Responses route > maps OpenAI provider options to Responses options": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1212",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "cache"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-responses.test.ts#OpenAI Responses route > maps the request prompt cache key": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1221",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "cache"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-responses.test.ts#OpenAI Responses route > omits the prompt cache key when caching is disabled": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1222",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "cache"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-responses.test.ts#OpenAI Responses route > decodes code_interpreter_call as provider-executed events with code input": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1294",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-responses.test.ts#OpenAI Responses route > decodes computer_call as provider-executed tool-call + tool-result": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1289",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/openai-responses.test.ts#OpenAI Responses route > decodes web_search_call as provider-executed tool-call + tool-result": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1288",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/response.test.ts#LLMResponse reducer > assembles interleaved reasoning and text with end metadata": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1586",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/response.test.ts#LLMResponse reducer > uses terminal usage when present and keeps prior usage when finish omits it": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1591",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": true
+      }
+    },
+    "library_checks": {
+      "openai_responses_usage_cache": [
+        "recorded_usage_fixture_sha256_is_pinned",
+        "responses_cache_usage_flows_through_result_finish_reducer_and_terminal_metadata",
+        "responses_provider_options_map_into_prepared_and_sent_body_without_text",
+        "zero_cost_usage_retains_full_raw_openai_metadata_without_synthetic_counters",
+        "recorded_responses_cache_calls_reuse_the_same_system_and_user_input",
+        "prompt_cache_key_is_sent_unless_cache_or_model_capability_disables_it"
+      ],
+      "openai_responses_tools": [
+        "response_continuation_selects_incremental_or_full_prefix",
+        "response_reducer_omits_partial_tool_input_and_keeps_completed_call",
+        "gpt_55_tool_loop_fixture_hash_and_request_bodies_are_pinned",
+        "response_generate_sends_incremental_continuation_over_websocket",
+        "response_tool_results_serialize_as_openai_function_outputs",
+        "gpt_55_tool_loop_preserves_history_reasoning_and_usage",
+        "responses_native_tools_emit_complete_normalized_call_and_result_events"
+      ],
+      "openai_responses_text": [
+        "openai_responses_fragmented_function_input_replays_actual_assembled_message",
+        "openai_responses_partial_websocket_stream_closes_after_consumer_break",
+        "openai_responses_accepts_terminal_at_eof_without_lf_and_rejects_missing_terminal",
+        "openai_responses_prepare_matches_final_http_and_websocket_forms",
+        "openai_responses_native_raw_events_preserve_frames_and_generate_result",
+        "openai_responses_xai_websocket_request_uses_public_prepared_shape",
+        "openai_responses_shared_raw_event_policy_preserves_frames_and_order",
+        "openai_responses_parser_cases_cover_messages_reasoning_and_incomplete_calls",
+        "openai_responses_stream_limits_fail_safely_and_next_request_recovers"
+      ],
+      "openai_chat_tools": [
+        "fragmented_crlf_utf8_and_interleaved_tools_keep_call_identity",
+        "candidate_tools_transformation_matches_both_http_interactions",
+        "oversized_tool_events_and_body_fail_safely_then_recover"
+      ],
+      "openai_chat_usage_cache": [
+        "from_events_preserves_reasoning_order_and_finish_usage_precedence",
+        "copilot_cost_and_negative_provider_cost_are_normalized_safely",
+        "deepseek_reasoning_metadata_roundtrips_into_assistant_wire_message",
+        "xai_uses_grok_conversation_header_instead_of_prompt_cache_body",
+        "prompt_cache_key_requires_capability_and_cache_enabled",
+        "reasoning_usage_counts_preserve_total_tokens",
+        "nested_and_top_level_cache_counters_are_mapped_without_synthetic_zeros"
+      ],
+      "meta_messages_text": [
+        "meta_messages_baseline_defaults_and_bearer_headers",
+        "meta_messages_replays_redacted_thinking_and_normalizes_usage",
+        "meta_messages_raw_stream_and_incomplete_response_contract"
+      ],
+      "zai_messages_text": [
+        "zai_messages_baseline_body_auth_and_usage",
+        "zai_messages_incomplete_stream_and_raw_opt_in",
+        "zai_messages_effort_thinking_and_signed_reasoning_mapping"
+      ],
+      "anthropic_messages_text": [
+        "anthropic_messages_text_cases"
+      ],
+      "anthropic_messages_errors": [
+        "zai_provider_code_1261_maps_to_context_overflow_without_retry",
+        "anthropic_stream_cancellation_child_is_reaped_and_recovers_after_eof",
+        "echoed_key_is_redacted_and_explicit_recovery_succeeds",
+        "anthropic_sse_and_http_errors_map_to_public_codes_without_retry"
+      ],
+      "alibaba_messages_text": [
+        "alibaba_messages_thinking_budget_cache_and_effort_mapping",
+        "alibaba_messages_replays_all_eight_public_streams"
+      ],
+      "openai_chat_text": [
+        "normal_eof_finishes_text_without_usage_or_sentinel",
+        "oversized_assembled_text_with_small_events_is_rejected_and_recovers",
+        "oversized_sse_event_with_delimiter_is_rejected_and_recovers",
+        "oversized_sse_line_without_lf_is_rejected_and_recovers",
+        "tx01_sse_matches_public_reference",
+        "oversized_sse_body_with_small_events_is_rejected_and_recovers",
+        "caller_headers_are_sent_and_redirect_does_not_forward_them"
+      ],
+      "openrouter_chat_text": [
+        "callback_stream_and_generate_keep_the_public_result_shape",
+        "recorded_openrouter_reasoning_replays_with_and_without_done",
+        "shared_openai_chat_cases_and_native_openrouter_options"
+      ],
+      "openai_chat_errors": [
+        "classify_failure_preserves_public_provider_and_transport_codes",
+        "echoed_api_key_is_removed_from_http_error",
+        "http_400_maps_to_provider_error",
+        "cancellation_child_is_reaped_and_owned_root_is_removed",
+        "incomplete_tool_delta_returns_safe_protocol_error",
+        "invalid_sse_event_maps_to_protocol_error",
+        "provider_error_redacts_bearer_and_oauth_fields",
+        "stream_continues_through_terminal_events",
+        "unsupported_media_is_rejected_without_connecting",
+        "rate_limit_bodies_are_classified_without_retry_and_recover"
+      ],
+      "openai_chat_reasoning_continuation": [
+        "from_events_keeps_reasoning_order_and_multiple_parts",
+        "from_events_preserves_finish_usage_precedence_and_multiple_reasoning_parts",
+        "compatibility_reasoning_field_controls_wire_serialization",
+        "reasoning_and_details_roundtrip_as_reasoning_wire_fields",
+        "summary_and_encrypted_details_accumulate_independently",
+        "unknown_reasoning_details_are_dropped_but_reasoning_continues",
+        "reasoning_details_limits_are_safe_and_recover"
+      ],
+      "zai_chat_text": [
+        "invalid_zai_option_types_are_rejected_before_network_access",
+        "zai_provider_options_map_false_unknown_strings_and_tool_stream_defaults",
+        "replay_all_zai_chat_text_records_and_default_glm_53_eof_repeat"
+      ]
+    },
+    "focus_sha256": "fa7efe1eda4b037de95aecdb0f4034ccbabc717d60326dfb0757caf02b9604ff",
+    "new_public": [
+      "oai-res-text",
+      "meta-msg-text",
+      "zai-msg-text",
+      "ali-msg-text",
+      "anthropic-text",
+      "router-text",
+      "mistral-text",
+      "zai-text",
+      "moon-text",
+      "mini-text",
+      "groq-text",
+      "ali-text",
+      "provider-cancel",
+      "chat-text",
+      "m2-tools",
+      "m2-chat",
+      "provider-policy",
+      "client",
+      "plugin",
+      "tui",
+      "selection",
+      "unknown"
+    ]
+  },
+  "limits": "Локальные записи двух моделей и синтетические HTTP ответы. Счётчики относятся к зафиксированным ответам. Внешний кеш не использовался.",
+  "review_triage": "Первый прогон выявил отсутствие reasoningEffort low и лишнее temperature null при подготовке GPT-6.2-sol в тесте. После исправления все четыре тела совпали с записями целиком. Ревью OU01–05 прошло без замечаний."
+}

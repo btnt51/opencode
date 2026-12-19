@@ -33437,7 +33437,70 @@
           "product_revision": "f9bcc836d4ec58f61687d0ce8c67c5dbd7ea4aa4"
         }
       ]
+    },
+    "M5.03.r.openai-responses.usage-cache": {
+      "budget_id": "M5.03.r.openai-responses.usage-cache",
+      "aliases": [
+        "6-003.openai-responses.usage-cache"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.openai-responses.usage-cache не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.openai-responses.usage-cache не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T12:17:46.528960+00:00",
+          "scope": "Группа 74. Учёт токенов и кеш OpenAI Responses.",
+          "ended_at": "2026-12-19T12:33:03.619804+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.usage-cache/attempt-01.json",
+              "sha256": "14493ba1596cfa20845e688a0cbefbf2b4ead53d518456114620a169682ca198"
+            }
+          ],
+          "reason": "OU03 в вызове по записи GPT-6.2-sol пропущен reasoningEffort low, полное HTTP тело отличается."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T12:33:04.073173+00:00",
+          "scope": "Восстановить входные параметры записанного caller и повторить OU01–05.",
+          "ended_at": "2026-12-19T13:06:14.370492+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.usage-cache/attempt-02.json",
+              "sha256": "9f91705dfc7a89226ad9d9c7c088f9ee9a887979b96fb629bb783f46596253f0"
+            }
+          ],
+          "reason": "Финальная запись протокола остановилась из-за одноимённых переменных пути каталога и префикса записи. Продукт и проверки прошли."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-19T13:06:14.654777+00:00",
+          "scope": "Исправить имя переменной вспомогательного скрипта, сверить журнал и сохранить акт на том же кандидате.",
+          "ended_at": "2026-12-19T13:06:16.697474+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.openai-responses.usage-cache/attempt-03.json",
+              "sha256": "59c8d3faed4632fd8c46075420cc2b0be22a5584b7eee3b642110e7101986ea5"
+            }
+          ],
+          "outcome": "Проверены настройки Responses и отключение prompt_cache_key. В записи GPT-6.2-sol из 4764 входных токенов 4761 записан, затем 4761 прочитан, оба раза вне кеша 3. Во втором запросе GPT-4.1-mini из 4765 прочитано 4608, осталось 157. Полные исходные данные сохранены, включая TTL и явные нули.",
+          "product_revision": "fa2839120dda3bfec95d7f0db9789d658a6873ea"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T12:17:04.381428+00:00"
+  "updated_at": "2026-12-19T13:06:16.697474+00:00"
 }
