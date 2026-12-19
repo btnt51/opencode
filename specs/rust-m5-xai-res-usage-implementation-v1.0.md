@@ -1,0 +1,21 @@
+# Реализация M5.03.r.xai-responses.usage-cache v1.0
+
+6-003.xai-responses.usage-cache, группа 84. Pin 0cb1d0f04e, packages/ai/src/providers/xai.ts, test/provider/xai-responses.test.ts. Разрешены только rust/cli/src/** в rust/target/seq-refactor-worktree. Назначены 1416 и общие 1586/1591.
+
+XU01–02. Применить политику xAI для реального WS. Сохранённые ответы могут продолжаться без instructions. Несохранённые требуют полного запроса. Не менять глобальную семантику OpenAI prepare_continuation и не определять провайдера по имени модели. Без новых API. XU03. Сохранить принятую проверку XT и нормализацию исходных данных xai в четырёх представлениях. XU04. Повторить прежний from_events_preserves_reasoning_order_and_finish_usage_precedence. XU05. Сохранить M4, auth/redaction, лимиты, закрытие сокетов и отсутствие автоматического повтора. Без reconnect, persistence, WSS, глобального состояния. Новый Original не нужен. Тесты пишет отдельный исполнитель, проверяет координатор.
+
+## Публичный контракт M5.03.r.xai-responses.usage-cache v1.0
+
+6-003.xai-responses.usage-cache, группа 84. Публичные openai_responses::{prepare_request,generate}, openai_chat::from_events. Только собственный loopback, Bearer test.
+
+Для каждого значения store отдельно выполнить два реальных вызова WebSocket generate. Первый caller {"model":{"id":"grok-4.6","provider":"xai","route":{"id":"xai-responses"}},"transport":"websocket","system":"You are terse.","messages":[{"role":"user","content":[{"type":"text","text":"First"}]}],"providerOptions":{"store":true}}. Для XU02 заменить true на false. Сервер получает create, отправляет {"type":"response.created","response":{"id":"resp_1"}} и {"type":"response.completed","response":{"id":"resp_1"}}. Второй caller сохраняет system/options и исходный user, добавляет user "Second" и continuation:{previous_create,previous_frames} с фактическим первым create и предоставленными frames.
+
+XU01. Второе сообщение при store:true точно {"type":"response.create","model":"grok-4.6","store":true,"include":["reasoning.encrypted_content"],"previous_response_id":"resp_1","input":[{"type":"message","role":"user","content":[{"type":"input_text","text":"Second"}]}]}. Без instructions.
+
+XU02. При store:false второе сообщение точно {"type":"response.create","model":"grok-4.6","store":false,"include":["reasoning.encrypted_content"],"input":[{"type":"message","role":"developer","content":"You are terse."},{"type":"message","role":"user","content":[{"type":"input_text","text":"First"}]},{"type":"message","role":"user","content":[{"type":"input_text","text":"Second"}]}]}. Без previous_response_id. Оба вторых вызова завершить штатным completed resp_2. Проверить успешное завершение, отсутствие дополнительных create и закрытие соединений. Один общий сокет не требуется.
+
+XU03. Повторить прежний XT usage/raw. Дополнительно настоящий HTTP/SSE added/delta/done для текста Hello и completed с usage {"input_tokens":5,"output_tokens":2,"total_tokens":7,"input_tokens_details":{"cached_tokens":1,"cache_write_tokens":2},"output_tokens_details":{"reasoning_tokens":0}}. Ожидается input 5, nonCached 2, cacheRead 1, cacheWrite 2, output 2, reasoning явный 0, total 7. Полная исходная usage в providerMetadata.xai. Сравнить в generate, step-finish, finish и reducer. Не добавлять отсутствующие поля в прежнем профиле.
+
+XU04–05. Повторить прежний shared reducer и неизменённые проверки Responses/xAI. Писать только rust/cli/tests/xai_responses_usage_cache.rs. Разрешена публичная тестовая обвязка rust/cli/tests/. Без новых fixtures/env. Координатор запускает из rust/cli cargo test --release --locked --offline --test xai_responses_usage_cache --test xai_responses_text --test xai_responses_tools --test openai_chat_usage_cache --test openai_responses_tools --test openai_responses_usage_cache --test openai_responses_reasoning_continuation и python3 tests/test_xai_responses_product.py -v.
+
+XU01–02. Оба исходных первых сообщения имеют type response.create, model grok-4.6, store своего профиля, include ["reasoning.encrypted_content"] и input [{"type":"message","role":"developer","content":"You are terse."},{"type":"message","role":"user","content":[{"type":"input_text","text":"First"}]}]. Без instructions и previous_response_id. Отдельно проверить исключение явно переданных http.body.instructions при продолжении по ID.

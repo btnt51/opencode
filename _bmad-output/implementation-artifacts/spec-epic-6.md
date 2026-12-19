@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-xai-res-tools-implementation-v1.0.md]
+context: [specs/rust-m5-xai-res-usage-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -731,6 +731,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-xai-res-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-xai-res-tools-tester-v1.0.md) проверить разбор x_search_call и повторную передачу результатов с правильными ID.
 
+### 6-003.xai-responses.usage-cache. Сохранение и учёт токенов
+
+По [заданию исполнителю](../../specs/rust-m5-xai-res-usage-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-xai-res-usage-tester-v1.0.md) обеспечить полную отправку при store false, продолжение при store true и проверить учёт xAI.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1314,6 +1318,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Независимое ревью XK01–05 прошло без замечаний и подтвердило повторное использование прежних проверок общих случаев.
 
+### 6-003.xai-responses.usage-cache. Полнота группы xAI Responses usage-cache
+
+Clippy указал на тело HTTP без проверки. Добавлена сверка фактического запроса, обоих начальных сообщений WS и отдельный контроль явно переданных instructions. Ревью XU01–05 прошло без замечаний.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1632,6 +1640,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Группа 82 требует XT01–05, реального HTTP и WS, отказа без type, защиты синтетического ключа и повторения прежних публичных проверок.
 
 Выполнить XK01–05, два HTTP цикла с фактическим сообщением и контроль отличия providerExecuted от обычной функции.
+
+Выполнить XU01–05, сравнить полные сообщения четырёх реальных WS вызовов и четыре представления usage.
 
 ## Контрольные точки
 
@@ -2211,3 +2221,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.xai-responses.tools. Приёмка инструментов xAI Responses
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.xai-responses.tools/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `d6b46e95c554de40d9e3cd7361edcf3b5eab4ccd`. Прошли 99 целевых проверок, 237 тестов Rust при 10 пропущенных, 41 публичный сценарий и 35 корневых задач из кеша.
+
+### 6-003.xai-responses.usage-cache. Приёмка учёта токенов xAI Responses
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.xai-responses.usage-cache/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `c9bbb2dc4e6ec9779b2e8400645160801da9b2b7`. Прошли 103 целевые проверки, 241 тест Rust при 10 пропущенных, 41 публичный сценарий и 35 корневых задач из кеша.

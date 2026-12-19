@@ -33710,7 +33710,56 @@
           "product_revision": "d6b46e95c554de40d9e3cd7361edcf3b5eab4ccd"
         }
       ]
+    },
+    "M5.03.r.xai-responses.usage-cache": {
+      "budget_id": "M5.03.r.xai-responses.usage-cache",
+      "aliases": [
+        "6-003.xai-responses.usage-cache"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.xai-responses.usage-cache не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.xai-responses.usage-cache не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T16:01:46.289623+00:00",
+          "scope": "Группа 84. Учёт токенов xAI Responses и параметры кеша.",
+          "ended_at": "2026-12-19T16:14:22.948497+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.xai-responses.usage-cache/attempt-01.json",
+              "sha256": "46ea238855ddc7464ae1adf6cb7d09ed1aca1eadaf8c20845d81c6b421af1097"
+            }
+          ],
+          "reason": "Clippy выявил сохранённое без проверки тело HTTP в новом тесте."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-19T16:14:23.302863+00:00",
+          "scope": "Проверить отправленное тело и оба начальных сообщения WS, повторить XU01–05.",
+          "ended_at": "2026-12-19T16:51:51.068577+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.xai-responses.usage-cache/attempt-02.json",
+              "sha256": "f6cefb7ce8d7396b7edae6db18b0bcc0ad35bc0a03c95eb53b5c1a81921243a3"
+            }
+          ],
+          "outcome": "В шести вызовах WS проверены полный контекст для store false и продолжение по ID без instructions для store true. Нормализация 5 входных токенов, из них 1 прочитан и 2 записаны в кеш, оставляет 2 вне кеша. Сохранены явный ноль reasoning и исходные метаданные xai.",
+          "product_revision": "c9bbb2dc4e6ec9779b2e8400645160801da9b2b7"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T16:01:13.309991+00:00"
+  "updated_at": "2026-12-19T16:51:51.068577+00:00"
 }
