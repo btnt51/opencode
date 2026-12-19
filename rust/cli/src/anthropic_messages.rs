@@ -643,7 +643,7 @@ impl Parser {
         if self.raw {
             self.events.push(json!({"type":"raw","data":frame}));
         }
-        if frame.get("error").is_some_and(|error| !error.is_null()) {
+        if frame["type"] == "error" || frame.get("error").is_some_and(|error| !error.is_null()) {
             let kind = frame["error"]["type"].as_str().unwrap_or("");
             let message = frame["error"]["message"].as_str().unwrap_or("");
             let text = if !kind.is_empty() && !message.is_empty() {
