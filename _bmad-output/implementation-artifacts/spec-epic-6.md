@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-meta-msg-reason-implementation-v1.0.md]
+context: [specs/rust-m5-meta-msg-errors-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -695,6 +695,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-meta-msg-reason-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-meta-msg-reason-tester-v1.0.md) для группы 36 проверить непрозрачные данные провайдера на прежнем кандидате.
 
+### 6-003.meta-messages.errors. Ошибки, отмена и восстановление
+
+По [заданию исполнителю](../../specs/rust-m5-meta-msg-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-meta-msg-errors-tester-v1.0.md) проверить профиль Meta в общей матрице Messages, защиту ключа и завершение потока.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1246,6 +1250,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Ревью MR01–05 подтвердило полноту существующих проверок. Изменений в продукте и тестах нет. Повторено на 76db56de43.
 
+### 6-003.meta-messages.errors. Полнота группы Meta Messages errors
+
+Независимое ревью ME01–05 прошло без замечаний. Утечек реализации в тестах не обнаружено.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1546,6 +1554,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 39 проверить MU01–05, повторить общие проверки и сверить хеш бинарника.
 
 Для группы 36 проверить MR01–05, повторить общие проверки и сверить хеш бинарника.
+
+Для группы 35 выполнить ME01–05, повторить все пять групп Meta Messages на одном кандидате и сверить сохранённые результаты по хешам.
 
 ## Контрольные точки
 
@@ -2093,3 +2103,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.meta-messages.reasoning-continuation. Приёмка продолжения Meta Messages
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.meta-messages.reasoning-continuation/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `76db56de4326e1bc6126ca4065946b91b0f7b385`. 14 целевых, 200 Rust, 10 пропущено, повторно один публичный тест Meta и 38 прежних по тому же SHA-256, 35 корневых задач из кеша.
+
+### 6-003.meta-messages.errors. Приёмка ошибок Meta Messages
+
+[Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.meta-messages.errors/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `fec24282cc6dbb0198b963e349ae0558d0750a8e`. Прошли 28 целевых проверок и 200 тестов Rust, 10 пропущено. Повторно выполнен публичный тест Meta, для 38 остальных сверены результаты по хешам. Все 35 корневых задач прошли из кеша.
