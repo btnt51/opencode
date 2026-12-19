@@ -134,6 +134,14 @@ pub fn prepare_request(
         }
     }
     let mut body = json!({"model":model,"input":input,"stream":true,"store":false,"include":["reasoning.encrypted_content"]});
+    if caller["cache"] != "none" && caller["model"]["capabilities"]["promptCacheKey"] != false {
+        if let Some(key) = caller["promptCacheKey"]
+            .as_str()
+            .filter(|key| !key.is_empty())
+        {
+            body["prompt_cache_key"] = json!(key.chars().take(64).collect::<String>());
+        }
+    }
     for (source, target) in [
         ("maxTokens", "max_output_tokens"),
         ("temperature", "temperature"),
@@ -157,10 +165,19 @@ pub fn prepare_request(
             ("parallelToolCalls", "parallel_tool_calls"),
             ("safetyIdentifier", "safety_identifier"),
             ("maxToolCalls", "max_tool_calls"),
+            ("topLogprobs", "top_logprobs"),
+            ("truncation", "truncation"),
         ] {
             if let Some(value) = options.get(source) {
                 body[target] = value.clone();
             }
+        }
+        if let Some(obfuscation) = options
+            .get("streamOptions")
+            .and_then(|options| options.get("includeObfuscation"))
+            .and_then(Value::as_bool)
+        {
+            body["stream_options"] = json!({"include_obfuscation":obfuscation});
         }
         if let Some(include) = options.get("include") {
             if !include
@@ -213,6 +230,29 @@ pub fn prepare_request(
                     None => choice.clone(),
                 };
             }
+        }
+    }
+    if body["tools"]
+        .as_array()
+        .is_some_and(|tools| !tools.is_empty())
+    {
+        if let Some(allowed) = caller["providerOptions"].get("allowedTools") {
+            let invalid = || error("INVALID_REQUEST", "Invalid Responses allowed tools");
+            let names = allowed["toolNames"].as_array().ok_or_else(invalid)?;
+            let tools = names
+                .iter()
+                .map(|name| {
+                    name.as_str()
+                        .map(|name| json!({"type":"function","name":name}))
+                        .ok_or_else(invalid)
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            let mode = allowed
+                .get("mode")
+                .map(|mode| mode.as_str().ok_or_else(invalid))
+                .transpose()?
+                .unwrap_or("auto");
+            body["tool_choice"] = json!({"type":"allowed_tools","mode":mode,"tools":tools});
         }
     }
     if let Some(extra) = caller["http"].get("body") {
@@ -854,12 +894,24 @@ impl Parser {
                     if let Some(total) = raw["total_tokens"].as_u64() {
                         usage["totalTokens"] = json!(total);
                     }
+                    if let Some(cost) = raw.get("cost").filter(|cost| {
+                        cost.as_f64()
+                            .is_some_and(|value| value.is_finite() && value >= 0.0)
+                    }) {
+                        usage["cost"] = cost.clone();
+                    }
                     usage["providerMetadata"] = json!({self.namespace.clone():raw});
                     step["usage"] = usage.clone();
                     finish["usage"] = usage;
                 }
-                if let Some(id) = event["response"]["id"].as_str() {
-                    let metadata = json!({self.namespace.clone():{"responseId":id}});
+                let mut metadata = json!({});
+                for (source, target) in [("id", "responseId"), ("service_tier", "serviceTier")] {
+                    if let Some(value) = event["response"][source].as_str() {
+                        metadata[target] = json!(value);
+                    }
+                }
+                if !metadata.as_object().unwrap().is_empty() {
+                    let metadata = json!({self.namespace.clone():metadata});
                     step["providerMetadata"] = metadata.clone();
                     finish["providerMetadata"] = metadata;
                 }
