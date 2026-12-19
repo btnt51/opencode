@@ -7,7 +7,8 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-meta-res-text-implementation-v1.1.md]
+baseline_commit: 'be98fb7b21d0b68047f7861afe4df078bc7ac106'
+context: [specs/rust-m5-meta-res-tools-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -771,6 +772,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-meta-res-text-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-meta-res-text-tester-v1.1.md) проверить оба поля метаданных по семи записям.
 
+### 6-003.meta-responses.tools. Инструменты Meta Responses
+
+По [заданию исполнителю](../../specs/rust-m5-meta-res-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-meta-res-tools-tester-v1.0.md) проверить группу 43, включая встроенные инструменты и перенос видео.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1389,6 +1394,10 @@ Clippy указал на тело HTTP без проверки. Добавлен
 ### 6-003.meta-responses.text. Ревью текста Meta Responses
 
 PT02 v1.1. Повторное ревью пройдено. Семь записей подтверждают responseId и serviceTier auto. При возобновлении хеш проверенного изменения совпал. Попытка 3 завершилась сбоем настройки автора Git, код и тесты не менялись.
+
+### 6-003.meta-responses.tools. Ревью. Инструменты Meta Responses
+
+После уточнения распознавания MIME и replay исправлено замечание Clippy. Независимое ревью CLEAR. Отдельно не покрыты несовпадающий ID, неизвестный MIME и часть сигнатур.
 
 ## Verification
 
@@ -2343,3 +2352,7 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 ### 6-003.meta-responses.text. Приёмка текста Meta Responses
 
 [Приёмка на попытке 4/14](../../specs/evidence/rust-m5/6-003.meta-responses.text/attempt-04.json). Осталось 10 попыток этого бюджета. Продуктовый коммит `141ff2cd3b25472e72c452ca36fc934b103aed49`. По сохранённым журналам прошли 118 целевых проверок, 256 тестов Rust при 10 пропущенных, 43 публичных сценария и 35 корневых задач из кеша.
+
+### 6-003.meta-responses.tools. Приёмка. Инструменты Meta Responses
+
+[Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.meta-responses.tools/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `0081e276480451fbfdc7ad47f65444eea92ea8f1`. Прошли 128 целевых проверок, 266 тестов Rust при 10 пропущенных, 35 задач корня и 43 публичных сценария. Из 25 публичных наборов повторно использовано 0 на том же бинарнике.
