@@ -1,0 +1,560 @@
+{
+  "story": "6-003.anthropic-messages.tools",
+  "task": "M5.03.r.anthropic-messages.tools",
+  "attempt": 1,
+  "status": "accepted",
+  "scope": "Группа 18 Anthropic Messages. Проверить вызовы, результаты и передачу вложений по закреплённому контракту.",
+  "result": "В Messages сохранены раздельные блоки текста и PNG в результате инструмента. Полное тело запроса совпало с записью Opus 4.7. Ошибка серверного инструмента сохранила providerExecuted и не прервала ответ.",
+  "platform": "linux-arm64",
+  "product_revision": "34cb2769a9a4c629073c2368df16e66eeb316a4f",
+  "product_branch": "epic-six",
+  "binary_sha256": "7672b2fe82731f7cf36661cacb6dd050760af88d45ffecf0e045fe64cc3be06c",
+  "cli_tree": "fd693e07136a193eaf62b160d30eceffde083018",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 171,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "e3f6c7675487d754c160cd4a64199ba0b70d24ec41434e36cb809f6fe9738bea",
+      "clippy": "051a3119b5c03a73ed837169b7d4605fc77f474ba35de22f9857fc7f50d3ef87",
+      "build": "90140031696e21287d928fb1e91662a2a2e96b5ddd68061fb80856674933883e",
+      "cargo-tests": "25b5826d5fdaed5e31c551fe3990a218fd415bea815f436229cb7f64b527f944"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "1d649ab2fdd96562d66f2594ff8c25bc5d9c83f225e29311ebdda414c68ffe68"
+  },
+  "public": [
+    {
+      "suite": "anthropic-text",
+      "passed": [
+        "test_stateless_anthropic_text_limits_recover_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "28f1714eee261101724285c038fed17c4bcb2dafe517bfbea27e742ee5032f2b"
+    },
+    {
+      "suite": "router-text",
+      "passed": [
+        "test_stateless_text_uses_openrouter_and_recovers_from_all_stream_limits"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5bb0808f363e687c1f201ba872b38bff19c2c48b594a093c7f3a1c69e34c0b10"
+    },
+    {
+      "suite": "mistral-text",
+      "passed": [
+        "test_stateless_mistral_error_recovers_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ac93b0252934142fa268cd048077fb0567edbb02832fb7f2370338425dcf47c0"
+    },
+    {
+      "suite": "zai-text",
+      "passed": [
+        "test_four_zai_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d27077b239c5e3b7780587527cb15f2c102deac54d0b422397d16958c8b12e3a"
+    },
+    {
+      "suite": "moon-text",
+      "passed": [
+        "test_both_moonshot_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "172b6caac8242a56bdaf5a3aa734f1218e7b5b9c592225adb82b55227e73a493"
+    },
+    {
+      "suite": "mini-text",
+      "passed": [
+        "test_text_generation_uses_minimax_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ccb6448f553acd4c03932cf8a5b5e25c69493ebb00cd66bacbe68c7f06e43fb9"
+    },
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "717cd11e2f34381fd3fa7eb933aae8f7d9fda022d42af219d608462005eb37ea"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "609c1ba7a27e8a12773a5a15603fcbd41502506d3a4a3205aaa9293dc7f421dd"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c6f8c5d44f51d84a563b4617bd1e1dc311a1e6ca56375ba1b5d33716f63cb9ac"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "e64cad5d7b24147aa5633a41d94a3c1732f4cc27bb07512ffb363051ced377c3"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "92361e4d136fff5b1f5c51cac991e7753121f266fe5335efc2639a076a2e7452"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "353466c638ee40e5afe69403e3d9904bb40b9b6f9d4778e2ede293465208fd67"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "aec993d00aced30d07dd60c13946bdb5e59e7337375c5187fca017a0d7199d56"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "09abbf3b29e80be7b9ae319aeb3b31179b8e2486fa721780bd8faed8bc4f3939"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "fb388f8f15043fbd574853aac2e07d3b8b484852dea95ad5920d7a7bb2fa1f7a"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "4a6af620fc825c4f402fd737b10809b273586604b26803f19f9860818c55ac50"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a5fc427876db1d3ebfa3c719ef32f5f73188fa8478ed34245abf10164a90505d"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1aeb38065e4b8b15e9d545bf5b761830668e0034712d8edfe2def4b7a5f82767"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Шесть прямых проверок и две общие. Запись Anthropic Opus 4.7 с изображением в результате инструмента. Исходники и тесты проверены на обеих текущих ревизиях. Ранний исторический перечень не имеет выбранных примеров этих ячеек.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.anthropic-messages.tools/anthropic-opus-4-7-image-tool-result.json": "72b412e824fd3cbd14662e001c881776e32a70556bc3126fbc083fc32694006c",
+      "specs/evidence/rust-m5/6-003.anthropic-messages.text/attempt-01.json": "810a6332052fcfd08cf77178b7cc800702069c6df222173464d8fd321adc860c",
+      "specs/evidence/rust-m5/6-003.anthropic-messages.tools/verification.md": "b69a8f0a11ac7aad1e409a4e84bc4a3635b528831790b41cde5fe61d9040033e",
+      "specs/evidence/rust-m5/6-003.anthropic-messages.tools/cases.json": "2719e089afaacf7ae10c148432748ea64c0461cf0df45332a2bae69355834d0a"
+    },
+    "pinned_files": {
+      "packages/ai/test/provider/anthropic-messages.test.ts": "c07854e64f32bada7d5c1df9b8eecd34ab114b5dae2da2e251547dfb627536ce",
+      "packages/ai/test/response.test.ts": "5c5a4e158321b7bce4a04f44a633a69540490a17506bfae8cb2d67040b4a7e07",
+      "packages/ai/test/tool-stream.test.ts": "76f4710dcf3e6c90011e39aa203d17ef739772de041d502a5bf62d973533ba4a",
+      "packages/ai/test/provider/golden.recorded.test.ts": "0b4269abdf2a5d2d9b83187f9a16290c70ca0f3fad3738f22a7c5f71cbd193ca",
+      "packages/ai/test/recorded-scenarios.ts": "209d5f3b085dc498a86202ef99a295ccb3e58aecc036f934b948e9b0771c5f0d",
+      "packages/ai/src/protocols/anthropic-messages.ts": "e41b846ca224b384d8743a889d080ef5d8f19a12ddbcf257975a32d6d750fa03",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/src/providers/anthropic.ts": "f4c46ec95326ad04ada3a32675f66acfd0e8183e85e06a50dd23f5f3c5c70a61",
+      "packages/ai/src/cache-policy.ts": "0ea6e50b296f22348496d4718626d6d02031755ce563023a848e124a707de80c",
+      "packages/ai/test/fixtures/media/restroom.png": "df0c8cb36e5f9f546fc9e2a3f1f1fc563ff1a2f696bf2204f268487de12c30d4",
+      "packages/ai/test/fixtures/recordings/anthropic-messages/anthropic-opus-4-7-image-tool-result.json": "72b412e824fd3cbd14662e001c881776e32a70556bc3126fbc083fc32694006c"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "0e0d9e86019b9f4fbfa4dda0a7d5f04f26ec6ae4169f6d5ea429a91f795b999d",
+  "briefs": {
+    "rust-m5-anthropic-tools-implementation-v1.1.md": "51a24cd380a0196df6d3032d515b5cb11188474ed1f62f318a46340dba2d3f04",
+    "rust-m5-anthropic-tools-tester-v1.1.md": "7162b734c04b002a7921f041372f8f2f9c6143d219563c427d7976f4f0b12d03"
+  },
+  "changes": [
+    "rust/cli/src/anthropic_messages.rs",
+    "rust/cli/tests/anthropic_messages_tools.rs",
+    "rust/cli/tests/fixtures/anthropic-messages/anthropic-opus-4-7-image-tool-result.json",
+    "rust/cli/tests/fixtures/anthropic-messages/tools-cases.json"
+  ],
+  "public_passed": 36,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_text.rs",
+      "git_object": "59d2deb2d41509e769d721016677e3c5a2b53adb"
+    },
+    {
+      "path": "rust/cli/tests/test_alibaba_chat_product.py",
+      "git_object": "08535ca224c6b824a8cbbe972f08f9584002e7bd"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    },
+    {
+      "path": "rust/cli/tests/anthropic_messages_text.rs",
+      "git_object": "c2dbc2adb3998b54951989a4b2b9a1552714de0f"
+    },
+    {
+      "path": "rust/cli/tests/test_anthropic_messages_product.py",
+      "git_object": "3f89f9445e01aa0605786f7cd365934240b15638"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_tools.rs",
+      "git_object": "87152452297e6c2e48b0fe9a3b12afad1772a340"
+    },
+    {
+      "path": "rust/cli/tests/groq_chat_text.rs",
+      "git_object": "6153bc114700801e028e71d68441e1f61a8093b9"
+    },
+    {
+      "path": "rust/cli/tests/test_groq_chat_product.py",
+      "git_object": "e73e24ec3c0dcd1fc5a2d412325f8bd11002a350"
+    },
+    {
+      "path": "rust/cli/tests/test_minimax_chat_product.py",
+      "git_object": "b2e22ce803b3d9b064bef09a126ce9b54bbbbcca"
+    },
+    {
+      "path": "rust/cli/tests/test_moonshot_chat_product.py",
+      "git_object": "42f6dd2f063abc561d95db67f97682d96935a441"
+    }
+  ],
+  "requirements": "AN01–AN05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:anthropic-messages#tools.call",
+        "protocol:anthropic-messages#tools.result"
+      ],
+      "id": "M5.03.r.anthropic-messages.tools",
+      "protocol_id": "protocol:anthropic-messages"
+    },
+    "source_group": "/groups/18",
+    "associated_cases": {
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > assembles and persists multiple tool calls from one Anthropic response": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/137",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > assembles streamed tool call input": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/134",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > decodes server_tool_use + web_search_tool_result as provider-executed events": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/145",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call",
+          "tools.result"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > decodes web_search_tool_result_error as provider-executed error result": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/146",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call",
+          "tools.result"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/response.test.ts#LLMResponse reducer > assembles tool-call content only after the completed tool call event": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1593",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/tool-stream.test.ts#ToolStream > keeps accumulated identity when later deltas contain empty strings": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1648",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.call"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > batches parallel tool results into one Anthropic user message": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/96",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.result"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > emits cache_control on tool definitions and tool-result blocks": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/151",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "tools.result"
+        ],
+        "shared": false
+      }
+    },
+    "library_checks": {
+      "anthropic_messages_tools": [
+        "recorded_opus_image_tool_result_is_sent_once_without_image_reencoding",
+        "server_tool_error_is_one_provider_executed_error_result",
+        "manual_tool_cache_markers_survive_cache_none_without_marking_the_user"
+      ],
+      "anthropic_messages_text": [
+        "anthropic_messages_text_cases"
+      ],
+      "openai_chat_tools": [
+        "fragmented_crlf_utf8_and_interleaved_tools_keep_call_identity",
+        "candidate_tools_transformation_matches_both_http_interactions",
+        "oversized_tool_events_and_body_fail_safely_then_recover"
+      ],
+      "alibaba_chat_tools": [
+        "from_events_requires_tool_call_completion_before_message_part",
+        "fragmented_tool_arguments_keep_delta_text_and_partial_input",
+        "image_tool_result_is_serialized_as_tool_text_and_user_image",
+        "empty_followup_id_and_name_keep_original_call_identity",
+        "qwen_named_choice_matches_recorded_wire_and_response",
+        "provider_specific_tool_call_ids_are_normalized",
+        "qwen_tool_dialogue_replays_actual_assistant_messages"
+      ]
+    },
+    "focus_sha256": "67ebee7dc2eac2ae32df4f1afc778da80b1da800f1c4d5e707468726a316f592",
+    "passingTitle": 656,
+    "recording": "specs/evidence/rust-m5/6-003.anthropic-messages.tools/anthropic-opus-4-7-image-tool-result.json",
+    "new_public": [
+      "anthropic-text",
+      "router-text",
+      "mistral-text",
+      "zai-text",
+      "moon-text",
+      "mini-text",
+      "groq-text",
+      "ali-text",
+      "provider-cancel",
+      "chat-text",
+      "m2-tools",
+      "m2-chat",
+      "provider-policy",
+      "client",
+      "plugin",
+      "tui",
+      "selection",
+      "unknown"
+    ]
+  },
+  "limits": "Локальные ответы HTTP/SSE и исходная запись, без вызова поиска или захвата экрана.",
+  "review_triage": "Ревью AN01–05 завершено без замечаний. Обе фикстуры совпали побайтно. Прежние сценарии повторены без изменений."
+}
