@@ -492,6 +492,7 @@ pub(crate) struct Parser {
     pub(crate) events: Vec<Value>,
     namespace: String,
     xai: bool,
+    hosted: bool,
     raw: bool,
     started: bool,
     terminal: bool,
@@ -511,11 +512,12 @@ pub(crate) struct Parser {
     has_calls: bool,
 }
 impl Parser {
-    pub(crate) fn new(raw: bool, namespace: &str, xai: bool) -> Self {
+    pub(crate) fn new(raw: bool, namespace: &str, xai: bool, hosted: bool) -> Self {
         Self {
             events: Vec::new(),
             namespace: namespace.into(),
             xai,
+            hosted,
             raw,
             started: false,
             terminal: false,
@@ -638,6 +640,9 @@ impl Parser {
         Ok(())
     }
     fn hosted_tool(&mut self, item: &Value) {
+        if !self.hosted {
+            return;
+        }
         let Some(id) = item["id"].as_str() else {
             return;
         };
@@ -1268,6 +1273,7 @@ where
             caller["includeRaw"] == true,
             namespace(caller),
             caller["model"]["route"]["id"] == "xai-responses",
+            caller["model"]["route"]["id"] != "openai-compatible-responses",
         );
         let mut emitted = 0;
         let mut body_bytes = 0usize;

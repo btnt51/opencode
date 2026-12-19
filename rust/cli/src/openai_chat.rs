@@ -127,6 +127,7 @@ where
         Some("openai-responses" | "xai-responses" | "openai-compatible-responses")
     );
     let xai_responses = caller["model"]["route"]["id"] == "xai-responses";
+    let hosted_responses = caller["model"]["route"]["id"] != "openai-compatible-responses";
     let response_request = responses
         .then(|| crate::openai_responses::prepare_request(base_url, api_key, caller))
         .transpose()?;
@@ -574,6 +575,7 @@ where
             caller["includeRaw"] == true,
             metadata_key,
             xai_responses,
+            hosted_responses,
         )));
     }
     if anthropic {
