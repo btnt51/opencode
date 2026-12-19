@@ -3,8 +3,8 @@ use futures_util::StreamExt;
 use serde_json::{json, Value};
 use std::{collections::BTreeMap, fmt, ops::ControlFlow, time::Duration};
 
-const EVENT_LIMIT: usize = 64 * 1024;
-const BODY_LIMIT: usize = 1024 * 1024;
+pub(crate) const EVENT_LIMIT: usize = 64 * 1024;
+pub(crate) const BODY_LIMIT: usize = 1024 * 1024;
 pub(crate) const TEXT_LIMIT: usize = 64 * 1024;
 
 #[derive(Debug)]
@@ -112,12 +112,21 @@ pub(crate) async fn stream_mode<F>(
 where
     F: FnMut(&Value) -> ControlFlow<()> + Send,
 {
+    let responses = matches!(
+        caller["model"]["route"]["id"].as_str(),
+        Some("openai-responses" | "xai-responses")
+    );
+    let response_request = responses
+        .then(|| crate::openai_responses::prepare_request(base_url, api_key, caller))
+        .transpose()?;
     let alibaba_messages = caller["model"]["route"]["id"] == "alibaba-messages";
     let zai_messages = caller["model"]["route"]["id"] == "zai-coding-messages";
     let meta_messages = caller["model"]["route"]["id"] == "meta-messages";
     let bearer_messages = alibaba_messages || zai_messages || meta_messages;
     let anthropic = bearer_messages || caller["model"]["route"]["id"] == "anthropic-messages";
-    let prepared = if anthropic {
+    let prepared = if let Some(request) = &response_request {
+        Some(crate::openai_responses::transport_caller(request, caller))
+    } else if anthropic {
         Some(crate::anthropic_messages::request(caller)?)
     } else {
         mistral
@@ -226,38 +235,44 @@ where
         })
         .transpose()?;
     let caller = normalized.as_ref().unwrap_or(caller);
+    let final_url = response_request
+        .as_ref()
+        .and_then(|request| request["http"]["url"].as_str())
+        .unwrap_or(base_url);
     let mut url =
-        reqwest::Url::parse(base_url).map_err(|_| error("INVALID_REQUEST", "Invalid base URL"))?;
+        reqwest::Url::parse(final_url).map_err(|_| error("INVALID_REQUEST", "Invalid base URL"))?;
     if !matches!(url.scheme(), "http" | "https")
         || !url.username().is_empty()
         || url.password().is_some()
     {
         return Err(error("INVALID_REQUEST", "Invalid base URL"));
     }
-    url.set_path(&format!(
-        "{}/{}",
-        url.path().trim_end_matches('/'),
-        if anthropic {
-            "messages"
-        } else {
-            "chat/completions"
+    if !responses {
+        url.set_path(&format!(
+            "{}/{}",
+            url.path().trim_end_matches('/'),
+            if anthropic {
+                "messages"
+            } else {
+                "chat/completions"
+            }
+        ));
+        url.set_query(None);
+        if let Some(query) = caller["http"]["query"].as_object() {
+            for (key, value) in query {
+                url.query_pairs_mut().append_pair(
+                    key,
+                    value
+                        .as_str()
+                        .map(str::to_owned)
+                        .unwrap_or_else(|| value.to_string())
+                        .as_str(),
+                );
+            }
         }
-    ));
-    url.set_query(None);
-    if let Some(query) = caller["http"]["query"].as_object() {
-        for (key, value) in query {
-            url.query_pairs_mut().append_pair(
-                key,
-                value
-                    .as_str()
-                    .map(str::to_owned)
-                    .unwrap_or_else(|| value.to_string())
-                    .as_str(),
-            );
+        if anthropic && !bearer_messages {
+            url.query_pairs_mut().append_pair("beta", "true");
         }
-    }
-    if anthropic && !bearer_messages {
-        url.query_pairs_mut().append_pair("beta", "true");
     }
     url.set_fragment(None);
     let model = caller["model"]["id"]
@@ -267,143 +282,149 @@ where
         .as_str()
         .or_else(|| caller["model"]["provider"].as_str())
         .unwrap_or("openai");
-    let mut cache_remaining = 4;
-    let mut tools = caller.get("tools").cloned();
-    if openrouter {
-        if let Some(tools) = tools.as_mut().and_then(Value::as_array_mut) {
-            for tool in tools {
-                if let Some(cache) = router_cache(tool, &mut cache_remaining) {
-                    tool["cache_control"] = cache;
-                }
-                if let Some(tool) = tool.as_object_mut() {
-                    tool.remove("cache");
+    let body = if let Some(request) = &response_request {
+        request["http"]["body"].clone()
+    } else {
+        let mut cache_remaining = 4;
+        let mut tools = caller.get("tools").cloned();
+        if openrouter {
+            if let Some(tools) = tools.as_mut().and_then(Value::as_array_mut) {
+                for tool in tools {
+                    if let Some(cache) = router_cache(tool, &mut cache_remaining) {
+                        tool["cache_control"] = cache;
+                    }
+                    if let Some(tool) = tool.as_object_mut() {
+                        tool.remove("cache");
+                    }
                 }
             }
         }
-    }
-    let messages = if let Some(messages) = caller.get("messages") {
-        lower_messages(
-            messages
-                .as_array()
-                .ok_or_else(|| error("INVALID_REQUEST", "Invalid messages"))?,
-            metadata_key,
-            &caller["model"],
-            alibaba,
-            &mut cache_remaining,
-        )?
-    } else {
-        let prompt = caller["prompt"]
-            .as_str()
-            .ok_or_else(|| error("INVALID_REQUEST", "Missing prompt"))?;
-        let mut messages = Vec::new();
-        if let Some(system) = caller["system"]
-            .as_str()
-            .filter(|system| !system.is_empty())
-        {
-            messages.push(json!({"role":"system","content":system}));
-        }
-        messages.push(json!({"role":"user","content":prompt}));
-        messages
-    };
-    for message in &messages {
-        for part in message["content"].as_array().into_iter().flatten() {
-            if let Some(media_type) = part["media"]["source"]["mediaType"]
+        let messages = if let Some(messages) = caller.get("messages") {
+            lower_messages(
+                messages
+                    .as_array()
+                    .ok_or_else(|| error("INVALID_REQUEST", "Invalid messages"))?,
+                metadata_key,
+                &caller["model"],
+                alibaba,
+                &mut cache_remaining,
+            )?
+        } else {
+            let prompt = caller["prompt"]
                 .as_str()
-                .filter(|media_type| media_type.starts_with("audio/"))
+                .ok_or_else(|| error("INVALID_REQUEST", "Missing prompt"))?;
+            let mut messages = Vec::new();
+            if let Some(system) = caller["system"]
+                .as_str()
+                .filter(|system| !system.is_empty())
             {
-                // The caller supplies the MIME type; never include its data in diagnostics.
-                let message = if media_type == "audio/mpeg" {
-                    "OpenAI Chat does not support media type audio/mpeg"
-                } else {
-                    "OpenAI Chat does not support audio media"
-                };
-                return Err(error("INVALID_REQUEST", message));
+                messages.push(json!({"role":"system","content":system}));
+            }
+            messages.push(json!({"role":"user","content":prompt}));
+            messages
+        };
+        for message in &messages {
+            for part in message["content"].as_array().into_iter().flatten() {
+                if let Some(media_type) = part["media"]["source"]["mediaType"]
+                    .as_str()
+                    .filter(|media_type| media_type.starts_with("audio/"))
+                {
+                    // The caller supplies the MIME type; never include its data in diagnostics.
+                    let message = if media_type == "audio/mpeg" {
+                        "OpenAI Chat does not support media type audio/mpeg"
+                    } else {
+                        "OpenAI Chat does not support audio media"
+                    };
+                    return Err(error("INVALID_REQUEST", message));
+                }
             }
         }
-    }
-    let mut body = json!({"model":model,"messages":messages,"stream":true,"stream_options":{"include_usage":true}});
-    if caller["model"]["capabilities"]["promptCacheKey"] == true && caller["cache"] != "none" {
-        if let Some(key) = caller["promptCacheKey"]
-            .as_str()
-            .filter(|key| !key.is_empty())
+        let mut body = json!({"model":model,"messages":messages,"stream":true,"stream_options":{"include_usage":true}});
+        if caller["model"]["capabilities"]["promptCacheKey"] == true && caller["cache"] != "none" {
+            if let Some(key) = caller["promptCacheKey"]
+                .as_str()
+                .filter(|key| !key.is_empty())
+            {
+                body["prompt_cache_key"] = json!(key.chars().take(64).collect::<String>());
+            }
+        }
+        if caller["model"]["compatibility"]["supportsStore"] == true {
+            body["store"] = json!(caller["generation"]["store"].as_bool().unwrap_or(false));
+        }
+        if let Some(tools) = tools {
+            if !tools.is_array() {
+                return Err(error("INVALID_REQUEST", "Invalid tools"));
+            }
+            body["tools"] = tools.clone();
+        }
+        if body["tools"]
+            .as_array()
+            .is_some_and(|tools| !tools.is_empty())
         {
-            body["prompt_cache_key"] = json!(key.chars().take(64).collect::<String>());
-        }
-    }
-    if caller["model"]["compatibility"]["supportsStore"] == true {
-        body["store"] = json!(caller["generation"]["store"].as_bool().unwrap_or(false));
-    }
-    if let Some(tools) = tools {
-        if !tools.is_array() {
-            return Err(error("INVALID_REQUEST", "Invalid tools"));
-        }
-        body["tools"] = tools.clone();
-    }
-    if body["tools"]
-        .as_array()
-        .is_some_and(|tools| !tools.is_empty())
-    {
-        if let Some(choice) = caller.get("toolChoice") {
-            match choice["type"].as_str() {
-                Some("tool") => {
-                    let name = choice["name"]
-                        .as_str()
-                        .ok_or_else(|| error("INVALID_REQUEST", "Invalid tool choice"))?;
-                    body["tool_choice"] = json!({"type":"function","function":{"name":name}});
+            if let Some(choice) = caller.get("toolChoice") {
+                match choice["type"].as_str() {
+                    Some("tool") => {
+                        let name = choice["name"]
+                            .as_str()
+                            .ok_or_else(|| error("INVALID_REQUEST", "Invalid tool choice"))?;
+                        body["tool_choice"] = json!({"type":"function","function":{"name":name}});
+                    }
+                    Some(kind @ ("auto" | "none" | "required")) => {
+                        body["tool_choice"] = json!(kind);
+                    }
+                    _ => {}
                 }
-                Some(kind @ ("auto" | "none" | "required")) => {
-                    body["tool_choice"] = json!(kind);
-                }
-                _ => {}
             }
         }
-    }
-    if caller["model"]["compatibility"]["supportsUsageInStreaming"] == false {
-        body.as_object_mut().unwrap().remove("stream_options");
-    }
-    let tokens = if caller["model"]["compatibility"]["maxTokensField"] == "max_completion_tokens" {
-        "max_completion_tokens"
-    } else {
-        "max_tokens"
+        if caller["model"]["compatibility"]["supportsUsageInStreaming"] == false {
+            body.as_object_mut().unwrap().remove("stream_options");
+        }
+        let tokens =
+            if caller["model"]["compatibility"]["maxTokensField"] == "max_completion_tokens" {
+                "max_completion_tokens"
+            } else {
+                "max_tokens"
+            };
+        for (source, target) in [
+            ("maxTokens", tokens),
+            ("temperature", "temperature"),
+            ("topP", "top_p"),
+            ("frequencyPenalty", "frequency_penalty"),
+            ("presencePenalty", "presence_penalty"),
+            ("seed", "seed"),
+            ("stop", "stop"),
+        ] {
+            if let Some(value) = caller["generation"]
+                .get(source)
+                .filter(|value| !value.is_null())
+            {
+                body[target] = value.clone();
+            }
+        }
+        if alibaba {
+            alibaba_options(caller, &mut body)?;
+        }
+        if groq {
+            groq_options(caller, &mut body)?;
+        }
+        if minimax {
+            minimax_options(caller, &mut body)?;
+        }
+        if moonshot {
+            moonshot_options(caller, &mut body)?;
+        }
+        if zai {
+            zai_options(caller, &mut body)?;
+        }
+        if openrouter {
+            openrouter_options(caller, &mut body);
+        }
+        if let Some(extra) = caller["http"]["body"].as_object() {
+            body.as_object_mut().unwrap().extend(extra.clone());
+        }
+        body["stream"] = json!(true);
+        body
     };
-    for (source, target) in [
-        ("maxTokens", tokens),
-        ("temperature", "temperature"),
-        ("topP", "top_p"),
-        ("frequencyPenalty", "frequency_penalty"),
-        ("presencePenalty", "presence_penalty"),
-        ("seed", "seed"),
-        ("stop", "stop"),
-    ] {
-        if let Some(value) = caller["generation"]
-            .get(source)
-            .filter(|value| !value.is_null())
-        {
-            body[target] = value.clone();
-        }
-    }
-    if alibaba {
-        alibaba_options(caller, &mut body)?;
-    }
-    if groq {
-        groq_options(caller, &mut body)?;
-    }
-    if minimax {
-        minimax_options(caller, &mut body)?;
-    }
-    if moonshot {
-        moonshot_options(caller, &mut body)?;
-    }
-    if zai {
-        zai_options(caller, &mut body)?;
-    }
-    if openrouter {
-        openrouter_options(caller, &mut body);
-    }
-    if let Some(extra) = caller["http"]["body"].as_object() {
-        body.as_object_mut().unwrap().extend(extra.clone());
-    }
-    body["stream"] = json!(true);
     let mut headers = reqwest::header::HeaderMap::new();
     if let Some(values) = caller.get("headers") {
         let values = values
@@ -537,6 +558,12 @@ where
             .map(str::to_owned),
         ..TextStream::default()
     }));
+    if responses {
+        state = SharedParser::Responses(Box::new(crate::openai_responses::Parser::new(
+            caller["includeRaw"] == true,
+            metadata_key,
+        )));
+    }
     if anthropic {
         state = SharedParser::Anthropic(Box::new(crate::anthropic_messages::Parser::new(
             caller["includeRaw"] == true,
@@ -617,7 +644,7 @@ where
     publish(&events, &mut emitted, &mut on_event);
     Ok(())
 }
-fn publish<F: FnMut(&Value) -> ControlFlow<()>>(
+pub(crate) fn publish<F: FnMut(&Value) -> ControlFlow<()>>(
     events: &[Value],
     emitted: &mut usize,
     on_event: &mut F,
@@ -633,6 +660,7 @@ fn publish<F: FnMut(&Value) -> ControlFlow<()>>(
 
 enum SharedParser {
     OpenAI(Box<TextStream>),
+    Responses(Box<crate::openai_responses::Parser>),
     Mistral(Box<crate::mistral_chat::Parser>),
     Anthropic(Box<crate::anthropic_messages::Parser>),
 }
@@ -640,6 +668,7 @@ impl SharedParser {
     fn frame(&mut self, data: &[u8]) -> Result<bool, Error> {
         match self {
             Self::OpenAI(parser) => parser.frame(data),
+            Self::Responses(parser) => parser.frame(data),
             Self::Mistral(parser) => parser.frame(data),
             Self::Anthropic(parser) => parser.frame(data),
         }
@@ -647,6 +676,7 @@ impl SharedParser {
     fn events(&self) -> &[Value] {
         match self {
             Self::OpenAI(parser) => &parser.events,
+            Self::Responses(parser) => &parser.events,
             Self::Mistral(parser) => &parser.events,
             Self::Anthropic(parser) => &parser.events,
         }
@@ -654,6 +684,7 @@ impl SharedParser {
     fn finish(self) -> Result<Vec<Value>, Error> {
         match self {
             Self::OpenAI(parser) => parser.finish(),
+            Self::Responses(parser) => parser.finish(),
             Self::Mistral(parser) => parser.finish(),
             Self::Anthropic(parser) => parser.finish(),
         }
@@ -978,7 +1009,7 @@ impl TextStream {
         Ok(self.events)
     }
 }
-fn usage_value(raw: &Value, metadata_key: &str, frame: &Value) -> Value {
+pub(crate) fn usage_value(raw: &Value, metadata_key: &str, frame: &Value) -> Value {
     let input = raw["prompt_tokens"].as_u64();
     let completion = raw["completion_tokens"].as_u64();
     let cached = raw["prompt_tokens_details"]["cached_tokens"]
@@ -1556,7 +1587,7 @@ fn sensitive_value(value: &Value) -> bool {
 // HTTP diagnostics are already decoded JSON here, so ordinary JSON escapes
 // cannot hide an echoed credential. Also cover an escaped value embedded in a
 // diagnostic string without retaining any part of that string in the error.
-fn guard_credential(mut failure: Error, credential: Option<&str>) -> Error {
+pub(crate) fn guard_credential(mut failure: Error, credential: Option<&str>) -> Error {
     let Some(credential) = credential.filter(|credential| !credential.is_empty()) else {
         return failure;
     };

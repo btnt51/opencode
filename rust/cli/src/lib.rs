@@ -15,3 +15,5 @@ pub mod openai_chat;
 pub mod mistral_chat;
 
 pub mod anthropic_messages;
+
+pub mod openai_responses;

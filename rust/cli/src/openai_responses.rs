@@ -1,0 +1,795 @@
+//! Stateless Responses requests using the shared bounded transport and reducer.
+use crate::openai_chat::{error, from_events, Error, TEXT_LIMIT};
+use serde_json::{json, Value};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    ops::ControlFlow,
+    time::Duration,
+};
+
+pub fn prepare_request(
+    base_url: &str,
+    api_key: Option<&str>,
+    caller: &Value,
+) -> Result<Value, Error> {
+    let mut caller = caller.clone();
+    crate::openai_chat::merge_model_options(&mut caller)?;
+    let model = caller["model"]["id"]
+        .as_str()
+        .ok_or_else(|| error("INVALID_REQUEST", "Missing model"))?;
+    let namespace = namespace(&caller);
+    let mut input = Vec::new();
+    if let Some(system) = caller.get("system") {
+        let text = if let Some(text) = system.as_str() {
+            text.to_owned()
+        } else {
+            system
+                .as_array()
+                .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses system"))?
+                .iter()
+                .filter_map(|part| part["text"].as_str())
+                .collect::<Vec<_>>()
+                .join("\n")
+        };
+        if !text.is_empty() {
+            input.push(json!({"type":"message","role":"developer","content":text}));
+        }
+    }
+    let messages = match caller.get("messages") {
+        Some(value) => value
+            .as_array()
+            .cloned()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses messages"))?,
+        None => vec![
+            json!({"role":"user","content":caller["prompt"].as_str().ok_or_else(|| error("INVALID_REQUEST", "Missing prompt"))?}),
+        ],
+    };
+    for message in messages {
+        let role = message["role"]
+            .as_str()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses role"))?;
+        let parts = if let Some(text) = message["content"].as_str() {
+            vec![json!({"type":"text","text":text})]
+        } else {
+            message["content"]
+                .as_array()
+                .cloned()
+                .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses content"))?
+        };
+        if matches!(role, "user" | "system") {
+            let mut content = Vec::new();
+            for part in parts {
+                if part["type"] != "text" {
+                    return Err(error("INVALID_REQUEST", "Unsupported Responses content"));
+                }
+                let text = part["text"]
+                    .as_str()
+                    .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses text"))?;
+                content.push(json!({"type":"input_text","text":text}));
+            }
+            if role == "system" {
+                input.push(json!({"type":"message","role":"developer","content":content.iter().filter_map(|part| part["text"].as_str()).collect::<Vec<_>>().join("\n")}));
+            } else if !content.is_empty() {
+                input.push(json!({"type":"message","role":"user","content":content}));
+            }
+        } else if role == "assistant" {
+            for part in parts {
+                let metadata = &part["providerMetadata"][namespace];
+                match part["type"].as_str() {
+                    Some("reasoning") => {
+                        if !metadata.is_object() {
+                            continue;
+                        }
+                        let text = part["text"].as_str().unwrap_or("");
+                        let encrypted = metadata.get("reasoningEncryptedContent");
+                        if text.is_empty()
+                            && encrypted
+                                .is_none_or(|value| value.as_str().is_none_or(str::is_empty))
+                        {
+                            continue;
+                        }
+                        let mut item = json!({"type":"reasoning","summary":if text.is_empty() { vec![] } else { vec![json!({"type":"summary_text","text":text})] }});
+                        if let Some(id) = metadata.get("itemId") {
+                            item["id"] = id.clone();
+                        }
+                        if let Some(encrypted) = encrypted {
+                            item["encrypted_content"] = encrypted.clone();
+                        }
+                        input.push(item);
+                    }
+                    Some("tool-call") => {
+                        let mut item = json!({"type":"function_call","call_id":part["id"],"name":part["name"],"arguments":part.get("input").cloned().unwrap_or(json!({})).to_string()});
+                        if let Some(id) = metadata.get("itemId") {
+                            item["id"] = id.clone();
+                        }
+                        input.push(item);
+                    }
+                    Some("text") => {
+                        let mut item = json!({"type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":part["text"]}]});
+                        for (source, target) in [("itemId", "id"), ("phase", "phase")] {
+                            if let Some(value) = metadata.get(source) {
+                                item[target] = value.clone();
+                            }
+                        }
+                        input.push(item);
+                    }
+                    _ => {
+                        return Err(error(
+                            "INVALID_REQUEST",
+                            "Unsupported Responses assistant content",
+                        ))
+                    }
+                }
+            }
+        } else if role == "tool" {
+            for part in parts {
+                if part["type"] != "tool-result" {
+                    return Err(error("INVALID_REQUEST", "Invalid Responses tool result"));
+                }
+                let result = &part["result"]["value"];
+                input.push(json!({"type":"function_call_output","call_id":part["id"],"output":result.as_str().map(str::to_owned).unwrap_or_else(|| result.to_string())}));
+            }
+        } else {
+            return Err(error("INVALID_REQUEST", "Invalid Responses role"));
+        }
+    }
+    let mut body = json!({"model":model,"input":input,"stream":true,"store":false,"include":["reasoning.encrypted_content"]});
+    for (source, target) in [
+        ("maxTokens", "max_output_tokens"),
+        ("temperature", "temperature"),
+        ("topP", "top_p"),
+        ("presencePenalty", "presence_penalty"),
+        ("frequencyPenalty", "frequency_penalty"),
+    ] {
+        if let Some(value) = caller["generation"].get(source) {
+            body[target] = value.clone();
+        }
+    }
+    if let Some(options) = caller.get("providerOptions") {
+        let options = options
+            .as_object()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses provider options"))?;
+        for (source, target) in [
+            ("store", "store"),
+            ("include", "include"),
+            ("metadata", "metadata"),
+            ("serviceTier", "service_tier"),
+            ("parallelToolCalls", "parallel_tool_calls"),
+            ("safetyIdentifier", "safety_identifier"),
+            ("maxToolCalls", "max_tool_calls"),
+        ] {
+            if let Some(value) = options.get(source) {
+                body[target] = value.clone();
+            }
+        }
+        if let Some(include) = options.get("include") {
+            if !include
+                .as_array()
+                .is_some_and(|values| values.iter().all(Value::is_string))
+            {
+                return Err(error("INVALID_REQUEST", "Invalid Responses include"));
+            }
+        }
+        let mut reasoning = json!({});
+        for (source, target) in [
+            ("reasoningEffort", "effort"),
+            ("reasoningSummary", "summary"),
+            ("reasoningMode", "mode"),
+            ("reasoningContext", "context"),
+        ] {
+            if let Some(value) = options.get(source) {
+                reasoning[target] = value.clone();
+            }
+        }
+        if !reasoning.as_object().unwrap().is_empty() {
+            body["reasoning"] = reasoning;
+        }
+    }
+    if let Some(tools) = caller.get("tools") {
+        let tools = tools
+            .as_array()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses tools"))?;
+        let mut output = Vec::new();
+        for tool in tools {
+            let function = tool.get("function").unwrap_or(tool);
+            let mut value = json!({"type":"function","name":function["name"],"parameters":function.get("parameters").or_else(|| function.get("inputSchema")).cloned().unwrap_or(json!({"type":"object"}))});
+            for key in ["description", "strict"] {
+                if let Some(value_in) = function.get(key) {
+                    value[key] = value_in.clone();
+                }
+            }
+            output.push(value);
+        }
+        if !output.is_empty() {
+            body["tools"] = json!(output);
+            if let Some(choice) = caller.get("toolChoice") {
+                body["tool_choice"] = match choice.as_str() {
+                    Some("auto" | "none" | "required") => choice.clone(),
+                    Some(name) => json!({"type":"function","name":name}),
+                    None => choice.clone(),
+                };
+            }
+        }
+    }
+    if let Some(extra) = caller["http"].get("body") {
+        body.as_object_mut().unwrap().extend(
+            extra
+                .as_object()
+                .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses HTTP body"))?
+                .clone(),
+        );
+    }
+    body["stream"] = json!(true);
+    let mut url =
+        reqwest::Url::parse(base_url).map_err(|_| error("INVALID_REQUEST", "Invalid base URL"))?;
+    if !matches!(url.scheme(), "http" | "https")
+        || !url.username().is_empty()
+        || url.password().is_some()
+    {
+        return Err(error("INVALID_REQUEST", "Invalid base URL"));
+    }
+    url.set_path(&format!("{}/responses", url.path().trim_end_matches('/')));
+    url.set_query(None);
+    url.set_fragment(None);
+    if let Some(query) = caller["http"].get("query") {
+        for (key, value) in query
+            .as_object()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses query"))?
+        {
+            url.query_pairs_mut().append_pair(
+                key,
+                value
+                    .as_str()
+                    .ok_or_else(|| error("INVALID_REQUEST", "Invalid Responses query value"))?,
+            );
+        }
+    }
+    let mut headers = serde_json::Map::new();
+    headers.insert("content-type".into(), json!("application/json"));
+    if let Some(values) = caller.get("headers") {
+        for (key, value) in values
+            .as_object()
+            .ok_or_else(|| error("INVALID_REQUEST", "Invalid headers"))?
+        {
+            reqwest::header::HeaderName::from_bytes(key.as_bytes())
+                .map_err(|_| error("INVALID_REQUEST", "Invalid headers"))?;
+            reqwest::header::HeaderValue::from_str(
+                value
+                    .as_str()
+                    .ok_or_else(|| error("INVALID_REQUEST", "Invalid headers"))?,
+            )
+            .map_err(|_| error("INVALID_REQUEST", "Invalid headers"))?;
+            headers.insert(key.to_ascii_lowercase(), value.clone());
+        }
+    }
+    if let Some(key) = api_key {
+        let value = format!("Bearer {key}");
+        reqwest::header::HeaderValue::from_str(&value)
+            .map_err(|_| error("INVALID_REQUEST", "Invalid API key"))?;
+        headers.insert("authorization".into(), json!(value));
+    }
+    let mut ws_headers = headers.clone();
+    ws_headers.remove("content-length");
+    let xai = caller["model"]["route"]["id"] == "xai-responses";
+    if !xai {
+        ws_headers.insert(
+            "openai-beta".into(),
+            json!("responses_websockets=2026-02-06"),
+        );
+    }
+    let http_url = url.to_string();
+    url.set_scheme(if url.scheme() == "https" { "wss" } else { "ws" })
+        .map_err(|_| error("INVALID_REQUEST", "Invalid WebSocket URL"))?;
+    let mut message = body.clone();
+    for key in ["stream", "stream_options", "background"] {
+        message.as_object_mut().unwrap().remove(key);
+    }
+    message["type"] = json!("response.create");
+    Ok(
+        json!({"http":{"url":http_url,"headers":headers,"body":body},"webSocket":{"url":url.as_str(),"headers":ws_headers,"message":message.to_string(),"rotateAfterMs":if xai {1440000} else {3300000}}}),
+    )
+}
+fn namespace(caller: &Value) -> &str {
+    caller["model"]["route"]["providerMetadataKey"]
+        .as_str()
+        .or_else(|| caller["model"]["provider"].as_str())
+        .unwrap_or("openai")
+}
+pub(crate) fn transport_caller(prepared: &Value, caller: &Value) -> Value {
+    json!({"model":{"id":caller["model"]["id"],"provider":namespace(caller),"compatibility":{"supportsUsageInStreaming":false}},"prompt":"","headers":prepared["http"]["headers"],"includeRaw":caller["includeRaw"] == true})
+}
+pub async fn generate(
+    base_url: &str,
+    api_key: Option<&str>,
+    caller: &Value,
+    timeout: Duration,
+) -> Result<Value, Error> {
+    let mut events = Vec::new();
+    stream(base_url, api_key, caller, timeout, |event| {
+        if event["type"] != "raw" {
+            events.push(event.clone());
+        }
+        ControlFlow::Continue(())
+    })
+    .await?;
+    let mut result = from_events(&events)?;
+    result.as_object_mut().unwrap().remove("message");
+    result.as_object_mut().unwrap().remove("reasoning");
+    let calls: Vec<_> = events
+        .iter()
+        .filter(|event| event["type"] == "tool-call")
+        .map(|event| json!({"id":event["id"],"name":event["name"],"input":event["input"]}))
+        .collect();
+    if !calls.is_empty() {
+        result["tool_calls"] = json!(calls);
+    }
+    Ok(result)
+}
+pub async fn stream<F>(
+    base_url: &str,
+    api_key: Option<&str>,
+    caller: &Value,
+    timeout: Duration,
+    on_event: F,
+) -> Result<(), Error>
+where
+    F: FnMut(&Value) -> ControlFlow<()> + Send,
+{
+    if caller["transport"] == "websocket" {
+        return websocket(base_url, api_key, caller, timeout, on_event).await;
+    }
+    if caller
+        .get("transport")
+        .is_some_and(|transport| transport != "http")
+    {
+        return Err(error("INVALID_REQUEST", "Unsupported Responses transport"));
+    }
+    let mut caller = caller.clone();
+    if !caller["model"].is_object() {
+        return Err(error("INVALID_REQUEST", "Missing model"));
+    }
+    if caller["model"]["route"]["id"] != "xai-responses" {
+        caller["model"]["route"] = json!({"id":"openai-responses"});
+    }
+    crate::openai_chat::stream_mode(base_url, api_key, &caller, timeout, on_event, false).await
+}
+
+#[derive(Default)]
+struct Tool {
+    id: String,
+    name: String,
+    arguments: String,
+}
+pub(crate) struct Parser {
+    pub(crate) events: Vec<Value>,
+    namespace: String,
+    raw: bool,
+    started: bool,
+    terminal: bool,
+    active: Option<String>,
+    open_text: BTreeSet<String>,
+    closed_text: BTreeSet<String>,
+    tools: BTreeMap<String, Tool>,
+    completed_tools: BTreeSet<String>,
+    text_bytes: usize,
+    has_calls: bool,
+}
+impl Parser {
+    pub(crate) fn new(raw: bool, namespace: &str) -> Self {
+        Self {
+            events: Vec::new(),
+            namespace: namespace.into(),
+            raw,
+            started: false,
+            terminal: false,
+            active: None,
+            open_text: BTreeSet::new(),
+            closed_text: BTreeSet::new(),
+            tools: BTreeMap::new(),
+            completed_tools: BTreeSet::new(),
+            text_bytes: 0,
+            has_calls: false,
+        }
+    }
+    fn metadata(&self, id: &str) -> Value {
+        json!({self.namespace.clone():{"itemId":id}})
+    }
+    fn start(&mut self) {
+        if !self.started {
+            self.events.push(json!({"type":"step-start","index":0}));
+            self.started = true;
+        }
+    }
+    fn close_text(&mut self, id: &str, text: Option<String>) {
+        if self.open_text.remove(id) {
+            let mut end = json!({"type":"text-end","id":id,"providerMetadata":self.metadata(id)});
+            if let Some(text) = text {
+                end["text"] = json!(text);
+            }
+            self.events.push(end);
+        }
+        self.closed_text.insert(id.into());
+        if self.active.as_deref() == Some(id) {
+            self.active = None;
+        }
+    }
+    fn complete_tool(&mut self, item_id: &str, final_item: Option<&Value>) -> Result<(), Error> {
+        if self.completed_tools.contains(item_id) {
+            return Ok(());
+        }
+        let Some(mut tool) = self.tools.remove(item_id) else {
+            return Ok(());
+        };
+        if let Some(arguments) = final_item.and_then(|item| item["arguments"].as_str()) {
+            tool.arguments = arguments.into();
+        }
+        if tool.name.is_empty() || tool.id.is_empty() {
+            return Err(error(
+                "PROVIDER_PROTOCOL",
+                "Incomplete Responses tool identity",
+            ));
+        }
+        let input: Value = if tool.arguments.is_empty() {
+            json!({})
+        } else {
+            serde_json::from_str(&tool.arguments)
+                .map_err(|_| error("PROVIDER_PROTOCOL", "Invalid Responses tool arguments"))?
+        };
+        self.events.push(json!({"type":"tool-input-end","id":tool.id,"name":tool.name,"providerMetadata":self.metadata(item_id)}));
+        self.events.push(json!({"type":"tool-call","id":tool.id,"name":tool.name,"providerMetadata":self.metadata(item_id),"input":input}));
+        self.has_calls = true;
+        self.completed_tools.insert(item_id.into());
+        Ok(())
+    }
+    pub(crate) fn frame(&mut self, data: &[u8]) -> Result<bool, Error> {
+        if data.is_empty() {
+            return Ok(false);
+        }
+        if data == b"[DONE]" {
+            return Ok(false);
+        }
+        let event: Value = serde_json::from_slice(data)
+            .map_err(|_| error("PROVIDER_PROTOCOL", "Invalid Responses stream event"))?;
+        if self.raw {
+            self.events.push(json!({"type":"raw","data":event}));
+        }
+        if self.terminal {
+            return Ok(false);
+        }
+        let kind = event["type"].as_str().unwrap_or("");
+        if matches!(kind, "error" | "response.failed") {
+            let failure = if event["response"]["error"].is_object() {
+                json!({"error":event["response"]["error"]})
+            } else {
+                event.clone()
+            };
+            return Err(crate::openai_chat::classify_failure(
+                None,
+                &failure.to_string(),
+                None,
+                None,
+            ));
+        }
+        match kind {
+            "response.output_item.added" => {
+                let item = &event["item"];
+                let Some(id) = item["id"].as_str() else {
+                    return Ok(false);
+                };
+                match item["type"].as_str() {
+                    Some("message") => {
+                        if let Some(previous) =
+                            self.active.clone().filter(|previous| previous != id)
+                        {
+                            self.close_text(&previous, None);
+                        }
+                        if !self.closed_text.contains(id) {
+                            self.active = Some(id.into());
+                        }
+                    }
+                    Some("function_call") => {
+                        if self.tools.contains_key(id) || self.completed_tools.contains(id) {
+                            return Ok(false);
+                        }
+                        let Some(call_id) = item["call_id"].as_str().filter(|id| !id.is_empty())
+                        else {
+                            return Ok(false);
+                        };
+                        let name = item["name"].as_str().unwrap_or("");
+                        self.start();
+                        self.events.push(json!({"type":"tool-input-start","id":call_id,"name":name,"providerMetadata":self.metadata(id)}));
+                        self.tools.insert(
+                            id.into(),
+                            Tool {
+                                id: call_id.into(),
+                                name: name.into(),
+                                arguments: item["arguments"].as_str().unwrap_or("").into(),
+                            },
+                        );
+                    }
+                    _ => {}
+                }
+            }
+            "response.output_text.delta" => {
+                let id = event["item_id"]
+                    .as_str()
+                    .or(self.active.as_deref())
+                    .unwrap_or("text-0")
+                    .to_owned();
+                if self.closed_text.contains(&id)
+                    || self.active.as_ref().is_some_and(|active| active != &id)
+                {
+                    return Ok(false);
+                }
+                let text = event["delta"]
+                    .as_str()
+                    .ok_or_else(|| error("PROVIDER_PROTOCOL", "Invalid Responses text delta"))?;
+                if text.is_empty() {
+                    return Ok(false);
+                }
+                if text.len() > TEXT_LIMIT.saturating_sub(self.text_bytes) {
+                    return Err(error("LIMIT_EXCEEDED", "Provider text exceeds the limit"));
+                }
+                self.text_bytes += text.len();
+                self.start();
+                self.active = Some(id.clone());
+                if self.open_text.insert(id.clone()) {
+                    self.events.push(
+                        json!({"type":"text-start","id":id,"providerMetadata":self.metadata(&id)}),
+                    );
+                }
+                self.events
+                    .push(json!({"type":"text-delta","id":id,"text":text}));
+            }
+            "response.function_call_arguments.delta" | "response.function_call_arguments.done" => {
+                let Some(item_id) = event["item_id"].as_str() else {
+                    return Ok(false);
+                };
+                let Some(tool) = self.tools.get_mut(item_id) else {
+                    return Ok(false);
+                };
+                let delta = if kind.ends_with(".done") {
+                    let Some(final_input) = event["arguments"].as_str() else {
+                        return Ok(false);
+                    };
+                    if !final_input.starts_with(&tool.arguments) {
+                        tool.arguments = final_input.into();
+                        return Ok(false);
+                    }
+                    final_input[tool.arguments.len()..].to_owned()
+                } else {
+                    event["delta"].as_str().unwrap_or("").to_owned()
+                };
+                if !delta.is_empty() {
+                    tool.arguments.push_str(&delta);
+                    self.events.push(json!({"type":"tool-input-delta","id":tool.id,"name":tool.name,"text":delta,"input":crate::openai_chat::partial_input(&tool.arguments)}));
+                }
+            }
+            "response.output_item.done" => {
+                let item = &event["item"];
+                let Some(id) = item["id"].as_str() else {
+                    return Ok(false);
+                };
+                match item["type"].as_str() {
+                    Some("function_call") => self.complete_tool(id, Some(item))?,
+                    Some("message") => {
+                        let text = item["content"]
+                            .as_array()
+                            .map(|parts| {
+                                parts
+                                    .iter()
+                                    .filter_map(|part| part["text"].as_str())
+                                    .collect::<String>()
+                            })
+                            .filter(|text| !text.is_empty());
+                        if text.as_ref().is_some_and(|text| text.len() > TEXT_LIMIT) {
+                            return Err(error("LIMIT_EXCEEDED", "Provider text exceeds the limit"));
+                        }
+                        if text.is_some()
+                            && !self.open_text.contains(id)
+                            && !self.closed_text.contains(id)
+                        {
+                            self.start();
+                            self.open_text.insert(id.into());
+                            self.events.push(json!({"type":"text-start","id":id,"providerMetadata":self.metadata(id)}));
+                        }
+                        self.close_text(id, text);
+                    }
+                    _ => {}
+                }
+            }
+            "response.completed" | "response.incomplete" => {
+                if kind == "response.completed" {
+                    for item in event["response"]["output"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter(|item| item["type"] == "function_call")
+                    {
+                        if let Some(id) = item["id"].as_str() {
+                            self.complete_tool(id, Some(item))?;
+                        }
+                    }
+                    let pending: Vec<_> = self.tools.keys().cloned().collect();
+                    for id in pending {
+                        self.complete_tool(&id, None)?;
+                    }
+                }
+                let open: Vec<_> = self.open_text.iter().cloned().collect();
+                for id in open {
+                    self.close_text(&id, None);
+                }
+                self.start();
+                let raw_reason = event["response"]["incomplete_details"]["reason"].as_str();
+                let normalized = match raw_reason {
+                    Some("max_output_tokens") => "length",
+                    Some("content_filter") => "content-filter",
+                    _ if self.has_calls => "tool-calls",
+                    None if kind == "response.completed" => "stop",
+                    _ => "unknown",
+                };
+                let mut reason = json!({"normalized":normalized});
+                if let Some(raw) = raw_reason {
+                    reason["raw"] = json!(raw);
+                }
+                let mut finish = json!({"type":"finish","reason":reason});
+                let mut step = json!({"type":"step-finish","index":0,"reason":reason});
+                if let Some(raw) = event["response"]
+                    .get("usage")
+                    .filter(|usage| usage.is_object())
+                {
+                    let mut mapped = json!({});
+                    for (source, target) in [
+                        ("input_tokens", "prompt_tokens"),
+                        ("output_tokens", "completion_tokens"),
+                        ("cost", "cost"),
+                    ] {
+                        if let Some(value) = raw.get(source) {
+                            mapped[target] = value.clone();
+                        }
+                    }
+                    if let Some(details) = raw.get("input_tokens_details") {
+                        mapped["prompt_tokens_details"] = details.clone();
+                    }
+                    if let Some(details) = raw.get("output_tokens_details") {
+                        mapped["completion_tokens_details"] = details.clone();
+                    }
+                    let mut usage =
+                        crate::openai_chat::usage_value(&mapped, &self.namespace, &event);
+                    if let Some(total) = raw["total_tokens"].as_u64() {
+                        usage["totalTokens"] = json!(total);
+                    }
+                    usage["providerMetadata"] = json!({self.namespace.clone():raw});
+                    step["usage"] = usage.clone();
+                    finish["usage"] = usage;
+                }
+                if let Some(id) = event["response"]["id"].as_str() {
+                    let metadata = json!({self.namespace.clone():{"responseId":id}});
+                    step["providerMetadata"] = metadata.clone();
+                    finish["providerMetadata"] = metadata;
+                }
+                self.events.extend([step, finish]);
+                self.terminal = true;
+            }
+            _ => {}
+        }
+        Ok(false)
+    }
+    pub(crate) fn finish(self) -> Result<Vec<Value>, Error> {
+        if !self.terminal {
+            let mut failure = error(
+                "PROVIDER_PROTOCOL",
+                "The provider response ended unexpectedly.",
+            );
+            failure.classification = Some("incomplete-stream".into());
+            return Err(failure);
+        }
+        Ok(self.events)
+    }
+}
+
+async fn websocket<F>(
+    base_url: &str,
+    api_key: Option<&str>,
+    caller: &Value,
+    timeout: Duration,
+    mut on_event: F,
+) -> Result<(), Error>
+where
+    F: FnMut(&Value) -> ControlFlow<()> + Send,
+{
+    use futures_util::{SinkExt, StreamExt};
+    use tokio_tungstenite::tungstenite::{
+        client::IntoClientRequest,
+        protocol::{Message, WebSocketConfig},
+    };
+    let prepared = prepare_request(base_url, api_key, caller)?;
+    let ws = &prepared["webSocket"];
+    let url = reqwest::Url::parse(ws["url"].as_str().unwrap())
+        .map_err(|_| error("INVALID_REQUEST", "Invalid WebSocket URL"))?;
+    // The existing dependency exposes a plain handshake only. Reject wss before
+    // opening a socket rather than ever sending credentials over plaintext.
+    if url.scheme() != "ws" {
+        return Err(error(
+            "INVALID_REQUEST",
+            "TLS WebSocket transport is unavailable",
+        ));
+    }
+    let mut request = url
+        .as_str()
+        .into_client_request()
+        .map_err(|_| error("INVALID_REQUEST", "Invalid WebSocket URL"))?;
+    for (name, value) in ws["headers"].as_object().unwrap() {
+        request.headers_mut().insert(
+            http::header::HeaderName::from_bytes(name.as_bytes())
+                .map_err(|_| error("INVALID_REQUEST", "Invalid headers"))?,
+            http::header::HeaderValue::from_str(value.as_str().unwrap())
+                .map_err(|_| error("INVALID_REQUEST", "Invalid headers"))?,
+        );
+    }
+    let credential = api_key.map(str::to_owned).or_else(|| {
+        ws["headers"]["authorization"]
+            .as_str()
+            .and_then(|value| value.strip_prefix("Bearer "))
+            .map(str::to_owned)
+    });
+    let execute = async {
+        let tcp = tokio::net::TcpStream::connect((
+            url.host_str()
+                .ok_or_else(|| error("INVALID_REQUEST", "Missing WebSocket host"))?,
+            url.port_or_known_default().unwrap_or(80),
+        ))
+        .await
+        .map_err(|_| error("PROVIDER_FAILED", "WebSocket connection failed"))?;
+        let config = WebSocketConfig::default()
+            .max_message_size(Some(crate::openai_chat::EVENT_LIMIT))
+            .max_frame_size(Some(crate::openai_chat::EVENT_LIMIT));
+        let (mut socket, _) =
+            tokio_tungstenite::client_async_with_config(request, tcp, Some(config))
+                .await
+                .map_err(|_| error("PROVIDER_FAILED", "WebSocket handshake failed"))?;
+        socket
+            .send(Message::Text(ws["message"].as_str().unwrap().into()))
+            .await
+            .map_err(|_| error("PROVIDER_FAILED", "WebSocket send failed"))?;
+        let mut parser = Parser::new(caller["includeRaw"] == true, namespace(caller));
+        let mut emitted = 0;
+        let mut body_bytes = 0usize;
+        while let Some(frame) = socket.next().await {
+            let frame = frame.map_err(|_| error("PROVIDER_PROTOCOL", "Invalid WebSocket frame"))?;
+            let bytes = match &frame {
+                Message::Text(text) => text.as_bytes(),
+                Message::Binary(bytes) => bytes.as_ref(),
+                Message::Ping(_) | Message::Pong(_) => continue,
+                Message::Close(_) => break,
+                _ => continue,
+            };
+            if bytes.len() > crate::openai_chat::BODY_LIMIT.saturating_sub(body_bytes) {
+                return Err(error(
+                    "LIMIT_EXCEEDED",
+                    "Provider response body exceeds the limit",
+                ));
+            }
+            body_bytes += bytes.len();
+            parser.frame(bytes).map_err(|failure| {
+                crate::openai_chat::guard_credential(failure, credential.as_deref())
+            })?;
+            if crate::openai_chat::publish(&parser.events, &mut emitted, &mut on_event) {
+                let _ = socket.send(Message::Close(None)).await;
+                return Ok(());
+            }
+            if parser.terminal {
+                let _ = socket.send(Message::Close(None)).await;
+                break;
+            }
+        }
+        let events = parser.finish().map_err(|failure| {
+            crate::openai_chat::guard_credential(failure, credential.as_deref())
+        })?;
+        crate::openai_chat::publish(&events, &mut emitted, &mut on_event);
+        Ok(())
+    };
+    tokio::time::timeout(timeout, execute)
+        .await
+        .map_err(|_| error("PROVIDER_FAILED", "WebSocket request timed out"))?
+}

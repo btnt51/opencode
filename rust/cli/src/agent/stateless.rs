@@ -39,7 +39,12 @@ pub(super) async fn text(
         }
         _ => None,
     };
+    let responses = matches!(
+        model.info["package"].as_str(),
+        Some("@opencode/ai/providers/openai" | "@opencode/ai/providers/openai/responses")
+    );
     if messages.is_some()
+        || responses
         || matches!(
             model.info["package"].as_str(),
             Some(
@@ -114,6 +119,20 @@ pub(super) async fn text(
                 json!({"id":if coding { "zai-coding-chat" } else { "zai-chat" }});
             caller["providerOptions"] = model.info["settings"].clone();
         }
+        if responses {
+            caller["model"]["provider"] = json!("openai");
+            caller["model"]["route"] = json!({"id":"openai-responses"});
+            let mut options = model.info["settings"].clone();
+            if let Some(options) = options.as_object_mut() {
+                for key in ["apiKey", "baseURL", "headers", "body"] {
+                    options.remove(key);
+                }
+            }
+            caller["providerOptions"] = options;
+            if let Some(body) = model.info["settings"].get("body") {
+                caller["http"] = json!({"body":body});
+            }
+        }
         if let Some((provider, route)) = messages {
             caller["model"]["provider"] = json!(provider);
             caller["model"]["route"] = json!({"id":route});
@@ -146,7 +165,15 @@ pub(super) async fn text(
             caller["providerOptions"] = model.info["settings"].clone();
         }
         let generate = async {
-            if messages.is_some() {
+            if responses {
+                opencode_rust::openai_responses::generate(
+                    url,
+                    key,
+                    &caller,
+                    std::time::Duration::from_millis(c.timeout),
+                )
+                .await
+            } else if messages.is_some() {
                 opencode_rust::anthropic_messages::generate(
                     url,
                     key,
