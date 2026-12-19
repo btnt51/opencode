@@ -31,6 +31,7 @@ pub(super) async fn text(
     )?;
     crate::model_selection::prepare_stateless(&model, &mut input)?;
     let messages = match model.info["package"].as_str() {
+        Some("@opencode/ai/providers/meta/messages") => Some(("meta", "meta-messages")),
         Some("@opencode/ai/providers/anthropic") => Some(("anthropic", "anthropic-messages")),
         Some("@opencode/ai/providers/alibaba/messages") => Some(("alibaba", "alibaba-messages")),
         Some("@opencode/ai/providers/zai-coding-plan/messages") => {

@@ -47,7 +47,7 @@ where
     }
     if !matches!(
         caller["model"]["route"]["id"].as_str(),
-        Some("alibaba-messages" | "zai-coding-messages")
+        Some("alibaba-messages" | "zai-coding-messages" | "meta-messages")
     ) {
         caller["model"]["route"] = json!({"id":"anthropic-messages"});
     }
@@ -185,10 +185,13 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
     let mut caller = caller.clone();
     let alibaba = caller["model"]["route"]["id"] == "alibaba-messages";
     let zai = caller["model"]["route"]["id"] == "zai-coding-messages";
+    let meta = caller["model"]["route"]["id"] == "meta-messages";
     let namespace = if alibaba {
         "alibaba"
     } else if zai {
         "zai"
+    } else if meta {
+        "meta"
     } else {
         "anthropic"
     };
@@ -412,15 +415,20 @@ pub(crate) fn request(caller: &Value) -> Result<Value, Error> {
             thinking_options(input, &body["max_tokens"])?
         };
     }
-    if alibaba || zai {
+    if meta && caller["providerOptions"].get("thinking").is_none() {
+        body["thinking"] = json!({"type":"adaptive","display":"omitted"});
+    }
+    if alibaba || zai || meta {
         if let Some(effort) = caller["providerOptions"].get("effort") {
             if !effort.is_string() {
                 return Err(error(
                     "INVALID_REQUEST",
                     if alibaba {
                         "Invalid Alibaba Messages effort"
-                    } else {
+                    } else if zai {
                         "Invalid Z.AI Messages effort"
+                    } else {
+                        "Invalid Meta Messages effort"
                     },
                 ));
             }

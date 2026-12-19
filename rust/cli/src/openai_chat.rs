@@ -114,7 +114,8 @@ where
 {
     let alibaba_messages = caller["model"]["route"]["id"] == "alibaba-messages";
     let zai_messages = caller["model"]["route"]["id"] == "zai-coding-messages";
-    let bearer_messages = alibaba_messages || zai_messages;
+    let meta_messages = caller["model"]["route"]["id"] == "meta-messages";
+    let bearer_messages = alibaba_messages || zai_messages || meta_messages;
     let anthropic = bearer_messages || caller["model"]["route"]["id"] == "anthropic-messages";
     let prepared = if anthropic {
         Some(crate::anthropic_messages::request(caller)?)
@@ -438,7 +439,7 @@ where
             headers.remove("x-api-key");
         }
     }
-    if anthropic {
+    if anthropic && !meta_messages {
         headers
             .entry("anthropic-version")
             .or_insert(reqwest::header::HeaderValue::from_static("2023-06-01"));
@@ -543,6 +544,8 @@ where
                 "alibaba"
             } else if zai_messages {
                 "zai"
+            } else if meta_messages {
+                "meta"
             } else {
                 "anthropic"
             },
