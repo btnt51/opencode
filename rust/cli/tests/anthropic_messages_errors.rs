@@ -52,7 +52,17 @@ const ALIBABA: Profile = Profile {
     auth_header: AuthHeader::Bearer,
 };
 
-const PROFILES: [Profile; 2] = [ANTHROPIC, ALIBABA];
+const ZAI: Profile = Profile {
+    name: "zai",
+    model: "glm-5.3",
+    provider: "zai-coding-plan",
+    route: "zai-coding-messages",
+    base_path: "/api/anthropic/v1",
+    request_target: "/api/anthropic/v1/messages",
+    auth_header: AuthHeader::Bearer,
+};
+
+const PROFILES: [Profile; 3] = [ANTHROPIC, ALIBABA, ZAI];
 
 fn profile_named(name: &str) -> Profile {
     PROFILES
@@ -290,7 +300,7 @@ fn validate_request(request: &Request, profile: Profile, key: &str) {
             );
             assert!(
                 request.headers.iter().all(|(name, _)| name != "x-api-key"),
-                "Alibaba profile must not use x-api-key"
+                "Bearer profile must not use x-api-key"
             );
         }
     }
@@ -421,6 +431,39 @@ async fn anthropic_sse_and_http_errors_map_to_public_codes_without_retry() {
         validate_request(&requests[0], profile, API_KEY);
         assert!(!extra, "{} HTTP 400 was retried", profile.name);
     }
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn zai_provider_code_1261_maps_to_context_overflow_without_retry() {
+    let response = br#"{"type":"error","error":{"type":"invalid_request_error","code":"1261","message":"[1261][Prompt too long][2026092913]"}}"#.to_vec();
+    let (base, server) = serve_sequence(ZAI, vec![error_plan(400, "application/json", response)]);
+    let error = anthropic_messages::generate(
+        &base,
+        Some(API_KEY),
+        &caller(ZAI, "Hello"),
+        Duration::from_secs(5),
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(error.code, "PROVIDER_FAILED");
+    assert_eq!(error.reason, "InvalidRequest");
+    assert_eq!(error.classification.as_deref(), Some("context-overflow"));
+    assert_eq!(error.provider_code.as_deref(), Some("1261"));
+    assert_eq!(error.status, Some(400));
+    assert!(
+        !error.is_retryable,
+        "context overflow must not be retryable"
+    );
+    assert!(
+        error
+            .message
+            .contains("[1261][Prompt too long][2026092913]"),
+        "public error message omitted the safe provider text"
+    );
+    let (requests, extra) = server.join().unwrap();
+    assert_eq!(requests.len(), 1, "Z.AI 1261 request count");
+    validate_request(&requests[0], ZAI, API_KEY);
+    assert!(!extra, "Z.AI 1261 response was retried");
 }
 
 #[tokio::test(flavor = "current_thread")]
