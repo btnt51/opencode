@@ -223,6 +223,73 @@ fn check_call(message: &Value, id: &str, name: &str, input: Value) {
     assert_eq!(calls[0]["input"], input);
 }
 
+fn expected_meta_usage(input: u64, output: u64, total: u64, reasoning: u64) -> Value {
+    json!({
+        "inputTokens":input,
+        "nonCachedInputTokens":input,
+        "cacheReadInputTokens":0,
+        "cacheWriteInputTokens":0,
+        "outputTokens":output,
+        "totalTokens":total,
+        "reasoningTokens":reasoning,
+        "providerMetadata":{
+            "meta":{
+                "cache_creation_input_tokens":0,
+                "cache_read_input_tokens":0,
+                "input_tokens":input,
+                "output_tokens":output,
+                "output_tokens_details":{"thinking_tokens":reasoning}
+            }
+        }
+    })
+}
+
+fn check_usage(actual: &Value, expected: &Value, source: &str) {
+    for field in [
+        "inputTokens",
+        "nonCachedInputTokens",
+        "cacheReadInputTokens",
+        "cacheWriteInputTokens",
+        "outputTokens",
+        "totalTokens",
+        "reasoningTokens",
+    ] {
+        assert_eq!(actual[field], expected[field], "{source} {field}");
+    }
+    assert!(actual.get("cost").is_none(), "{source} cost must be absent");
+    assert_eq!(
+        actual["providerMetadata"], expected["providerMetadata"],
+        "{source} complete providerMetadata"
+    );
+    assert!(
+        actual["providerMetadata"].get("anthropic").is_none(),
+        "{source} unexpected Anthropic metadata"
+    );
+}
+
+fn check_usage_sources(result: &Value, expected: &Value, label: &str) {
+    check_usage(&result["usage"], expected, &format!("{label} generate"));
+    let events = result["events"].as_array().unwrap();
+    let assembled = openai_chat::from_events(events).unwrap();
+    check_usage(
+        &assembled["usage"],
+        expected,
+        &format!("{label} from_events"),
+    );
+    for event_type in ["step-finish", "finish"] {
+        let matching: Vec<&Value> = events
+            .iter()
+            .filter(|event| event["type"] == event_type)
+            .collect();
+        assert_eq!(matching.len(), 1, "{label} {event_type} count");
+        check_usage(
+            &matching[0]["usage"],
+            expected,
+            &format!("{label} {event_type}"),
+        );
+    }
+}
+
 #[tokio::test(flavor = "current_thread")]
 async fn meta_messages_replays_encrypted_reasoning_tool_loop() {
     let fixture = fixture();
@@ -255,6 +322,8 @@ async fn meta_messages_replays_encrypted_reasoning_tool_loop() {
     assert_eq!(first["text"], "I'll look up the current weather in Paris.");
     assert_eq!(first["finishReason"]["normalized"], "tool-calls");
     assert_eq!(first["finishReason"]["raw"], "tool_use");
+    let first_usage = expected_meta_usage(564, 97, 661, 29);
+    check_usage_sources(&first, &first_usage, "first tool-loop response");
     let first_assembled = openai_chat::from_events(first["events"].as_array().unwrap()).unwrap();
     check_call(
         &first_assembled["message"],
@@ -309,6 +378,8 @@ async fn meta_messages_replays_encrypted_reasoning_tool_loop() {
     assert_eq!(second["text"], "It's sunny in Paris right now.");
     assert_eq!(second["finishReason"]["normalized"], "stop");
     assert_eq!(second["finishReason"]["raw"], "end_turn");
+    let second_usage = expected_meta_usage(152, 55, 207, 38);
+    check_usage_sources(&second, &second_usage, "second tool-loop response");
     let second_assembled = openai_chat::from_events(second["events"].as_array().unwrap()).unwrap();
     assert!(second_assembled["message"]["content"]
         .as_array()
