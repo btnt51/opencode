@@ -1,0 +1,610 @@
+{
+  "story": "6-003.zai-messages.usage-cache",
+  "task": "M5.03.r.zai-messages.usage-cache",
+  "attempt": 2,
+  "status": "accepted",
+  "scope": "Сверить полный запрос с четырьмя автоматическими метками и контроль без меток.",
+  "result": "В Z.AI Messages итоговые значения 14 и 9 проверены в четырёх представлениях. Сохранены явные нули и вложенные метаданные zai, отсутствующие поля не добавлены.",
+  "platform": "linux-arm64",
+  "product_revision": "6df1954f2e028ae6c1e4a19801a8d4ea228f593a",
+  "product_branch": "epic-six",
+  "binary_sha256": "82c29333491236a222e588e231a35b99cf120e8010f2186f396b7aa29957459c",
+  "cli_tree": "ae838cf8aecdff5cde5f76cc99d814f2b2a0fb9b",
+  "bridge_tree": "dce0d1539bf492fc7419138de129abb1fb063519",
+  "rust": {
+    "passed": 192,
+    "failed": 0,
+    "ignored": 10,
+    "logs": {
+      "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "check": "4f042ab7afc0523cd1e4d7a010f9e7c92b6b4c3ed43cb010ac2bb7f090f86adc",
+      "clippy": "73a7f3b082f0d69703d998ba537748f0a5201c9b3b25bddcdc5eede9de8ea608",
+      "build": "90cf830373db453d84495a4e6fd37c6b76570bd6d22bfa550514a72b498c4898",
+      "cargo-tests": "3ab09fcdcff6e6eb9ca130509b52d353583d904622259783902dc954e08cde1c"
+    }
+  },
+  "bun_check": {
+    "passed": 35,
+    "cached": 35,
+    "sha256": "630e03352f6dd7e19160f63bd230ae5f7f3169b632080afe913e9a399e60e574"
+  },
+  "public": [
+    {
+      "suite": "zai-msg-text",
+      "passed": [
+        "test_external_provider_generates_text_limits_recover_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "22d46eb6769a596d168c2dd84d30a26d2a55853d49fe9f1e8befb2e16cced58c"
+    },
+    {
+      "suite": "ali-msg-text",
+      "passed": [
+        "test_external_provider_two_generations_limits_recover_and_preserve_session_state"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "c83e567f1271412f4320907ebe809e21ebcc1f63f4b6f50d7757eeedbc1d59d6"
+    },
+    {
+      "suite": "anthropic-text",
+      "passed": [
+        "test_stateless_anthropic_text_limits_recover_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "eb00966e776845ee0ea75d7eb2e53d2ccd5739d791320dd2b24ff1e7268fddf6"
+    },
+    {
+      "suite": "router-text",
+      "passed": [
+        "test_stateless_text_uses_openrouter_and_recovers_from_all_stream_limits"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "aefecbc9d65bc78f3ddbdeb2517d38d82fd5d9b29d73f6965b9ed23a0d0391af"
+    },
+    {
+      "suite": "mistral-text",
+      "passed": [
+        "test_stateless_mistral_error_recovers_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a413e3484e59d5508a9e93da8cbb165a34ef4104d2a6acc9a4064e5923a749b3"
+    },
+    {
+      "suite": "zai-text",
+      "passed": [
+        "test_four_zai_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "1f8ecdaa4761e250e8682cabf563e93a5ba83b1ff074d4bd6b160ebf52a893d5"
+    },
+    {
+      "suite": "moon-text",
+      "passed": [
+        "test_both_moonshot_packages_generate_without_session_side_effects"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "8819d2e1e49b689c1cec7d12c04ad63192a16af0ccb4027f482a4c50a2b81fa7"
+    },
+    {
+      "suite": "mini-text",
+      "passed": [
+        "test_text_generation_uses_minimax_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "14270f6f2c1788af92d8707130ea7dde94bde4ce2f0cb6e8b5ea7dd8bc11598a"
+    },
+    {
+      "suite": "groq-text",
+      "passed": [
+        "test_text_generation_uses_groq_route_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "7a697bfb607d07c13f98b803e3f27dc8e9d167ac4ee10062bf7fcb20acceaa60"
+    },
+    {
+      "suite": "ali-text",
+      "passed": [
+        "test_text_generation_uses_alibaba_chat_and_preserves_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "bf662731ed1a846976dc4cf2a61e25154da9b33241fbab961f7a574b46e329ef"
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5aab04a6ce76a59f43f3b96acf93e092ec64e2c39805713386747eac11318385"
+    },
+    {
+      "suite": "chat-text",
+      "passed": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "5c3dd975414db46f35c4f49a97bcbfc83b50c699a23ece7e0a6f17ec8fe4daf0"
+    },
+    {
+      "suite": "m2-tools",
+      "passed": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "a2a1820a5b679a0eecffced7851626a0387e10f4caa0cf9e917eeb67a6f8fa8f"
+    },
+    {
+      "suite": "m2-chat",
+      "passed": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "9656b0325ee3f95b6e2c55665d9c5ee618644b1d575925d8fa1bc7f3e89a0935"
+    },
+    {
+      "suite": "provider-policy",
+      "passed": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "d1e99e60fcc9b43344f52b5db61b2fb33ac6b449b1fa9ac171cf407cb6510ccd"
+    },
+    {
+      "suite": "client",
+      "passed": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "ab2ae5ef00333f32fae846b4a5d0e62f2dcf96560cc03025f5880ea27edf1962"
+    },
+    {
+      "suite": "plugin",
+      "passed": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "16a7257e0543c339ffd5de468d0b28f71a406b28e3ba1fe41533e6daf627749a"
+    },
+    {
+      "suite": "tui",
+      "passed": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "75f21627e3cc6a7471e8b31a6a8c7a0fe670d33c4f9d8d8e98c04b085605b5aa"
+    },
+    {
+      "suite": "selection",
+      "passed": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "bea4187c4d6bb9119fbfe5a770f6f887ad7ea2212f833bef871dbe125eb15dc7"
+    },
+    {
+      "suite": "unknown",
+      "passed": [
+        "test_unknown_models_and_recovery"
+      ],
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      },
+      "sha256": "cf4a4cd5ef5b51b4d68f2c754bcdeb1a5755bb29ec4912cf9dfc8131c8ffb91d"
+    }
+  ],
+  "environment": "Отдельные пространства сети и PID. Только loopback. Неизменённый bridge этого кандидата смонтирован для тестов поверх дерева с установленными зависимостями. Публичные HTTP и CLI, признаки завершения и коды выхода. Тестовые HOME и XDG изолированы.",
+  "reference": {
+    "source_revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "runtime_revision": "a8233046c3630aacb21fc35dc6f68269ffa990d1",
+    "scope": "Семь назначенных проверок Messages и две общие. Z.AI Coding Plan по прямым проверкам и синтетическому HTTP. Прежняя матрица не содержит выбранных наблюдений по этим ячейкам.",
+    "observed_revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "new_original_runs": 0,
+    "inputs": {
+      "specs/evidence/rust-m5/6-003/attempt-06.json": "3c48772a66cf7f4a6ea55fb6cf24121d951c74531f8f2e6bcb726c4855dfe9de",
+      "specs/evidence/rust-m5/6-003/manifest.json.gz": "98a0d7bb2f118d7c276545f99b749e2ca84bcb315ee56a0572eaa676bcce543c",
+      "specs/evidence/rust-m0r3-protocol-inventory/publication1.json": "c302514592b09d0b2c5e6072f2f7ea85b251b91e4a2eaa174e69c40fd978db1f",
+      "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad",
+      "specs/evidence/rust-m5/6-003.zai-messages.tools/attempt-01.json": "69f76488e42f7826fb8e71af7bae81e6a3a6a79839504ddb214d03be9aab1ce9",
+      "specs/evidence/rust-m5/6-003.anthropic-messages.usage-cache/attempt-04.json": "25f43636eb8712e58b77264f2b79974e20b00acf08a01ea5477c86abac0374e9",
+      "specs/evidence/rust-m5/6-003.zai-messages.text/attempt-03.json": "39ec4746d5c88d5922a2577783021481021a69caeef2a1a42f5dda292d8538e3",
+      "specs/evidence/rust-m5/6-003.anthropic-messages.tools/attempt-01.json": "08ab23c973f30ca9e4d733014c2bf0fef889cb4a78684c9ebbe5923cd7a3ad98",
+      "specs/evidence/rust-m5/6-003.anthropic-messages.text/cases.json": "e5aa54d2c39814b2f95301ebad65f71b2183138e7697af9c54120a4eda8874d9",
+      "specs/evidence/rust-m5/6-003.anthropic-messages.text/attempt-01.json": "810a6332052fcfd08cf77178b7cc800702069c6df222173464d8fd321adc860c",
+      "specs/evidence/rust-m5/6-003.anthropic-messages.errors/attempt-02.json": "199575a7f70bdbd4ee106ce8279e837b87f9c106b49100f0f112d1f5fdcaf5ee",
+      "specs/evidence/rust-m5/6-003.zai-messages.usage-cache/verification.md": "1a3dad49ef5503a605f871fd5722a4fd9c19e546851bfe09c350617310ab463c"
+    },
+    "pinned_files": {
+      "packages/ai/src/cache-policy.ts": "0ea6e50b296f22348496d4718626d6d02031755ce563023a848e124a707de80c",
+      "packages/ai/test/provider-error.test.ts": "6d765bcd89f91c082719f1672e334c005c6bf141290880f30d2cdd97d98e6ba2",
+      "packages/ai/test/raw-events.test.ts": "ac9c7c5ea896d6c96f4c485f1c14e20f51408479721ba661e4bbace38c5cd770",
+      "packages/ai/src/protocols/anthropic-messages.ts": "e41b846ca224b384d8743a889d080ef5d8f19a12ddbcf257975a32d6d750fa03",
+      "packages/ai/src/protocols/shared.ts": "80568e854529a48707e20448d6aeb58ebc6812693089cb12eb5f97ea1a55b938",
+      "packages/ai/src/schema/events.ts": "d7bfdcc4a3637453cbb0e2c9844663e2ca66141c5c89acc349fd95c279512ab0",
+      "packages/ai/src/schema/errors.ts": "c2340ab607e60e9e44befdf5fd632d6f58456dcc2c2c32ea7253b12c8f4a2a1a",
+      "packages/ai/src/providers/anthropic.ts": "f4c46ec95326ad04ada3a32675f66acfd0e8183e85e06a50dd23f5f3c5c70a61",
+      "packages/ai/test/provider/anthropic-messages.test.ts": "c07854e64f32bada7d5c1df9b8eecd34ab114b5dae2da2e251547dfb627536ce",
+      "packages/ai/src/providers/anthropic-compatible.ts": "3c323682003445b4ed33bf3f8582bd6ad88e2e021ff95a4bc7452f9b9e68d33e",
+      "packages/ai/src/protocols/utils/cache.ts": "0abdec32c60073da44469c19933e098d88593ff6bd6f00eba42633e52997a9ba",
+      "packages/ai/src/providers/zai-coding-plan.ts": "70b72df41f2a4102d7f92ca8e2f2ac5b14efb1909e7d845cd1ce669832c11604",
+      "packages/ai/src/providers/zai-coding-plan/messages.ts": "bbbbc360a46377170c072bdc0f4ada15e78eb66ff868ee6d8ae028ba05195291",
+      "packages/ai/src/protocols/zai-messages.ts": "dd0bfee5d2ab946add6a686bfac763519a97f95245167f006a0e5197dbfde7a5",
+      "packages/ai/test/provider/zai.test.ts": "5060d19b3662b7c59cbbc88db6d0ef359cadb3e5dea5e160b2ad0530e3e4472b",
+      "packages/ai/src/providers/settings.ts": "6d02569c7898bdec5a861c71d88053984c9dc33bdd47e2dd3992a447a6e0d2c8"
+    }
+  },
+  "typecheck_bridge": {
+    "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+    "manifest_sha256": "55ed0bb6f093ec9361a6d7bbd5efe26b2a28d0963c2027f905abd641b780b0f3"
+  },
+  "review": "CLEAR",
+  "reviewed_diff_sha256": "8642c385fa952c9143275a87233ef30162db25106b59c731a5715e3f07ed1737",
+  "briefs": {
+    "rust-m5-zai-msg-usage-tester-v1.0.md": "d5ce058aad34fc65081be415c32b8e585ae2f7107d2dfe8736dd52e483e5599e",
+    "rust-m5-zai-msg-usage-implementation-v1.0.md": "05fe4720b11b25573933a070e4c02aced626e43349c728bd5beb8a306b45fafc"
+  },
+  "changes": [
+    "rust/cli/tests/zai_messages_usage_cache.rs"
+  ],
+  "public_passed": 38,
+  "unchanged_tests": [
+    {
+      "path": "rust/e2e/test_m2a_agent.py",
+      "git_object": "71c94ed4514c0c8f0a332dc7278fb18d05722786"
+    },
+    {
+      "path": "rust/e2e/tests/model-selection",
+      "git_object": "7039c8fc9f744eee7bc1cff7555bcd3cd6e366ab"
+    },
+    {
+      "path": "rust/e2e/tests/model-unknown",
+      "git_object": "bf5d7900ab413ca2bbe1c847fb48e3a52e25354a"
+    },
+    {
+      "path": "rust/e2e/tests/native-provider-policy",
+      "git_object": "adabcaf166d58eecf973a5061ecce4eef8d7cac5"
+    },
+    {
+      "path": "rust/e2e/tests/m3-plugin-instance",
+      "git_object": "e12fa96d9e1ac05388040506d30b8b9890bfd5f9"
+    },
+    {
+      "path": "rust/e2e/tests/m3-reference-guidance",
+      "git_object": "a121e52e7f0fa3ad6382499b78731cdab5528fb3"
+    },
+    {
+      "path": "rust/e2e/test_tui_mvp.py",
+      "git_object": "f73a34a41ba8e40355da1c3076f907e1613c435c"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_text.rs",
+      "git_object": "59d2deb2d41509e769d721016677e3c5a2b53adb"
+    },
+    {
+      "path": "rust/cli/tests/test_alibaba_chat_product.py",
+      "git_object": "08535ca224c6b824a8cbbe972f08f9584002e7bd"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_reasoning_continuation.rs",
+      "git_object": "7b800f4052d4ce4b02da275176968b5c4d38dc5f"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_errors.rs",
+      "git_object": "1641117c8561612e4743bdce869d122f4229f7d5"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_usage_cache.rs",
+      "git_object": "da3275846e41b613c5966c21bdda4c365e8763a7"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_tools.rs",
+      "git_object": "790ded0559fba1feb18d73d74d94306d3d559112"
+    },
+    {
+      "path": "rust/cli/tests/openai_chat_text.rs",
+      "git_object": "3116debfb0d3fec79bfc18eee2ccfd64f74dab26"
+    },
+    {
+      "path": "rust/cli/tests/test_openai_chat_product.py",
+      "git_object": "5fb88f2d3a48475b8e962b3114c16a6fd8b66965"
+    },
+    {
+      "path": "rust/cli/tests/zai_messages_tools.rs",
+      "git_object": "dcc1ba3caa1d7b0b64f22eb91ce87b9d57480ede"
+    },
+    {
+      "path": "rust/cli/tests/anthropic_messages_usage_cache.rs",
+      "git_object": "7e06718881ff3f4feaf06ad4ef815e5122b2271a"
+    },
+    {
+      "path": "rust/cli/tests/zai_messages_text.rs",
+      "git_object": "df8ee9b4571f72c7b42f024b2a77148e7fd2c82b"
+    },
+    {
+      "path": "rust/cli/tests/test_zai_messages_product.py",
+      "git_object": "9a5fa9adfb98cebd5a82f9e986953540cea742c2"
+    },
+    {
+      "path": "rust/cli/tests/anthropic_messages_tools.rs",
+      "git_object": "b42472f5ff43ee02d116716f782f794acccd851e"
+    },
+    {
+      "path": "rust/cli/tests/alibaba_chat_tools.rs",
+      "git_object": "87152452297e6c2e48b0fe9a3b12afad1772a340"
+    },
+    {
+      "path": "rust/cli/tests/anthropic_messages_text.rs",
+      "git_object": "c2dbc2adb3998b54951989a4b2b9a1552714de0f"
+    },
+    {
+      "path": "rust/cli/tests/anthropic_messages_errors.rs",
+      "git_object": "c333cd5899d73633768ee39460f538c8bbc75414"
+    },
+    {
+      "path": "rust/cli/tests/test_anthropic_messages_product.py",
+      "git_object": "3f89f9445e01aa0605786f7cd365934240b15638"
+    },
+    {
+      "path": "rust/cli/tests/fixtures/anthropic-messages",
+      "git_object": "b2bbd5de6eec73bca2a16ed1464a8bb385492f07"
+    },
+    {
+      "path": "rust/cli/tests/openrouter_chat_text.rs",
+      "git_object": "bd8f03ab70571b5ff745f8195d8a1205777f014e"
+    }
+  ],
+  "requirements": "ZU01–ZU05",
+  "qualification": {
+    "group": {
+      "cell_ids": [
+        "protocol:zai-messages#cache",
+        "protocol:zai-messages#usage"
+      ],
+      "id": "M5.03.r.zai-messages.usage-cache",
+      "protocol_id": "protocol:zai-messages"
+    },
+    "source_group": "/groups/94",
+    "associated_cases": {
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > assembles streamed tool call input": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/134",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "cache",
+          "usage"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > batches parallel tool results into one Anthropic user message": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/96",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "cache"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > does not infer native system update support for older or undocumented Claude families": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/86",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "cache"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > drops cache_control breakpoints past the 4-per-request cap": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/152",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "cache"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > assembles and persists multiple tool calls from one Anthropic response": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/137",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > carries a refusal's category and explanation on the content-filter finish": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/133",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/provider/anthropic-messages.test.ts#Anthropic Messages route > continues a conversation with user media content": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/149",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": false
+      },
+      "packages/ai/test/response.test.ts#LLMResponse reducer > assembles interleaved reasoning and text with end metadata": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1586",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": true
+      },
+      "packages/ai/test/response.test.ts#LLMResponse reducer > uses terminal usage when present and keeps prior usage when finish omits it": {
+        "receipt": {
+          "path": "specs/evidence/rust-m0r3-epic-mandatory/protocol-original3.json",
+          "pointer": "/passingTitles/1591",
+          "sha256": "2dffacf5da85886d8a119d00ffce22434c9058c9aa9a544760f19f16787f0dad"
+        },
+        "facets": [
+          "usage"
+        ],
+        "shared": true
+      }
+    },
+    "library_checks": {
+      "zai_messages_usage_cache": [
+        "zai_messages_cache_markers_and_usage_merge_follow_terminal_values"
+      ],
+      "zai_messages_tools": [
+        "zai_messages_replays_fragmented_tool_call_and_tool_result"
+      ],
+      "zai_messages_text": [
+        "zai_messages_baseline_body_auth_and_usage",
+        "zai_messages_incomplete_stream_and_raw_opt_in",
+        "zai_messages_effort_thinking_and_signed_reasoning_mapping"
+      ],
+      "anthropic_messages_text": [
+        "anthropic_messages_text_cases"
+      ],
+      "anthropic_messages_tools": [
+        "server_tool_error_is_one_provider_executed_error_result",
+        "recorded_opus_image_tool_result_is_sent_once_without_image_reencoding",
+        "manual_tool_cache_markers_survive_cache_none_without_marking_the_user"
+      ],
+      "anthropic_messages_usage_cache": [
+        "cache_marker_limit_applies_to_four_tools_only",
+        "system_cache_ttl_is_preserved",
+        "terminal_usage_merges_raw_metadata_and_overrides_start_counters",
+        "stop_sequence_and_provider_billing_survive_terminal_usage_updates",
+        "fixture_tool_refusal_and_media_counters_match_all_usage_views",
+        "iterations_aggregate_counters_without_filling_absent_fields"
+      ],
+      "openai_chat_usage_cache": [
+        "from_events_preserves_reasoning_order_and_finish_usage_precedence",
+        "copilot_cost_and_negative_provider_cost_are_normalized_safely",
+        "deepseek_reasoning_metadata_roundtrips_into_assistant_wire_message",
+        "xai_uses_grok_conversation_header_instead_of_prompt_cache_body",
+        "prompt_cache_key_requires_capability_and_cache_enabled",
+        "reasoning_usage_counts_preserve_total_tokens",
+        "nested_and_top_level_cache_counters_are_mapped_without_synthetic_zeros"
+      ]
+    },
+    "focus_sha256": "580a0d3f4112021f34c74f23e2c4878fcbd5737934adccbabe2606cc7acb6dbb",
+    "native_profile": "synthetic usage and caching",
+    "new_public": [
+      "zai-msg-text"
+    ]
+  },
+  "limits": "Синтетические локальные HTTP/SSE проверки. Без внешнего облака. Унаследованные случаи повторены на исходном маршруте Messages.",
+  "review_triage": "Ревью ZU01–05 прошло без замечаний. Полные тела запросов подтверждают четыре метки и их отсутствие при явном отключении."
+}
