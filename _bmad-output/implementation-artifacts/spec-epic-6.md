@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-open-res-errors-implementation-v1.0.md]
+context: [specs/rust-m5-meta-res-text-implementation-v1.1.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -763,6 +763,14 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-open-res-errors-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-open-res-errors-tester-v1.0.md) для группы 60 проверить HTTP 400, отражённый ключ и закрытие потока при отмене.
 
+### 6-003.meta-responses.text. Текст Meta Responses
+
+По [заданию исполнителю](../../specs/rust-m5-meta-res-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-meta-res-text-tester-v1.0.md) для группы 42 подключить Meta Responses, проверить семь записей, восстановление текста и оба пакета.
+
+### 6-003.meta-responses.text. Уточнение PT02
+
+По [заданию исполнителю](../../specs/rust-m5-meta-res-text-implementation-v1.1.md) и [публичному заданию](../../specs/rust-m5-meta-res-text-tester-v1.1.md) проверить оба поля метаданных по семи записям.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1378,6 +1386,10 @@ Clippy указал на тело HTTP без проверки. Добавлен
 
 Независимое ревью NE01–05 прошло без замечаний.
 
+### 6-003.meta-responses.text. Ревью текста Meta Responses
+
+PT02 v1.1. Повторное ревью пройдено. Семь записей подтверждают responseId и serviceTier auto. При возобновлении хеш проверенного изменения совпал. Попытка 3 завершилась сбоем настройки автора Git, код и тесты не менялись.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1712,6 +1724,10 @@ Clippy указал на тело HTTP без проверки. Добавлен
 Для группы 61 выполнить NR01–05, общие проверки Rust и проверку совместимых пакетов через сервер.
 
 Для группы 60 выполнить NE01–05, пять групп на одной сборке, общие проверки Rust и проверку совместимых пакетов через сервер.
+
+Для группы 42 выполнить PT01–05, регрессии Meta Messages и Responses, общие проверки Rust и публичные сценарии.
+
+Повторить PT02 v1.1, PT01 и PT03–05, общие проверки и ревью.
 
 ## Контрольные точки
 
@@ -2323,3 +2339,7 @@ Clippy указал на тело HTTP без проверки. Добавлен
 ### 6-003.open-responses.errors. Приёмка ошибок Open Responses
 
 [Приёмка на попытке 1/14](../../specs/evidence/rust-m5/6-003.open-responses.errors/attempt-01.json). Осталось 13 попыток этого бюджета. Продуктовый коммит `c1883f13a7a9a0dc432f2a2c721f9cc6e9b10607`. Прошли 113 целевых проверок, 251 тест Rust при 10 пропущенных, сценарий совместимых пакетов и 35 корневых задач из кеша. Для 41 другого публичного сценария использованы результаты на том же исполняемом файле.
+
+### 6-003.meta-responses.text. Приёмка текста Meta Responses
+
+[Приёмка на попытке 4/14](../../specs/evidence/rust-m5/6-003.meta-responses.text/attempt-04.json). Осталось 10 попыток этого бюджета. Продуктовый коммит `141ff2cd3b25472e72c452ca36fc934b103aed49`. По сохранённым журналам прошли 118 целевых проверок, 256 тестов Rust при 10 пропущенных, 43 публичных сценария и 35 корневых задач из кеша.

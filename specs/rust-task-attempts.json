@@ -34032,7 +34032,84 @@
           "product_revision": "c1883f13a7a9a0dc432f2a2c721f9cc6e9b10607"
         }
       ]
+    },
+    "M5.03.r.meta-responses.text": {
+      "budget_id": "M5.03.r.meta-responses.text",
+      "aliases": [
+        "6-003.meta-responses.text"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.meta-responses.text не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.meta-responses.text не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T19:18:28.186789+00:00",
+          "scope": "Группа 42. Текст Meta Responses.",
+          "ended_at": "2026-12-19T19:37:59.847732+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.meta-responses.text/attempt-01.json",
+              "sha256": "1bc34831f446af2d5419a703c651f8b207ab31f2f058a0ae677df8a802c09bb2"
+            }
+          ],
+          "reason": "cargo check завершился ошибкой E0425. В тестовой обвязке PT03–04 отсутствует функция sse для синтетических событий."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T19:38:11.537090+00:00",
+          "scope": "Добавить отсутствующую обвязку SSE и повторить проверки PT01–05.",
+          "ended_at": "2026-12-19T19:41:37.439313+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.meta-responses.text/attempt-02.json",
+              "sha256": "b92dbb8420824337f8025245d7585ca0e16b3e34419fdc1719a117f1c58b6356"
+            }
+          ],
+          "reason": "PT02. Фактические метаданные содержат responseId и serviceTier auto, тест ожидал только responseId. Требуется сверка с 2.3.2."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-19T19:42:37.960467+00:00",
+          "scope": "PT02 v1.1. Сверить оба поля метаданных по семи записям.",
+          "ended_at": "2026-12-19T21:15:00.595632+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.meta-responses.text/attempt-03.json",
+              "sha256": "dd6ae1bffb60979006df17dd9312c26602c915f102fee769f323d5413fdfa327"
+            }
+          ],
+          "reason": "После паузы проверенный индекс и журналы совпали. Сбой подготовки коммита — отсутствует Git author identity. Проверки PT01–05 и ревью CLEAR сохранены, diff SHA-256 1e6dbc972b4734d5e8b8ce6c8eab79cacc410baed18dcbd7f15680f4a3b135d0."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-19T21:15:02.079231+00:00",
+          "scope": "Сохранить неизменённый проверенный результат с локальной идентификацией Codex предыдущих коммитов и сверить все журналы.",
+          "ended_at": "2026-12-19T21:15:52.782619+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.meta-responses.text/attempt-04.json",
+              "sha256": "1ea13713b4c7ac222b1b58d3daad762226490ba745f33f3ef39f06819043951b"
+            }
+          ],
+          "outcome": "Группа 42. Приняты семь записей, восстановление текста и выбор обоих пакетов.",
+          "product_revision": "141ff2cd3b25472e72c452ca36fc934b103aed49"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T19:17:50.478916+00:00"
+  "updated_at": "2026-12-19T21:15:52.782619+00:00"
 }
