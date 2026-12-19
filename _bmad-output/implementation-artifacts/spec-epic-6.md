@@ -7,7 +7,7 @@ baseline_revision: '497114500f8d2a4564b6c5632996dc9aa5f1186b'
 product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-meta-msg-text-implementation-v1.0.md]
+context: [specs/rust-m5-meta-msg-tools-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -683,6 +683,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-meta-msg-text-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-meta-msg-text-tester-v1.0.md) для группы 37 добавить маршрут Meta Messages и проверить фактический HTTP-вызов.
 
+### 6-003.meta-messages.tools. Вызовы Muse
+
+По [заданию исполнителю](../../specs/rust-m5-meta-msg-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-meta-msg-tools-tester-v1.0.md) для группы 38 сверить два запроса из записи, порядок результатов с видео и объявления инструментов.
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1222,6 +1226,10 @@ Clippy выявил ненужное выделение Vec в новом тес
 
 Ревью MT01–05 прошло без замечаний. Проверены две исходные записи, сообщения, метаданные, полный поток, прежние маршруты и API.
 
+### 6-003.meta-messages.tools. Полнота группы Meta Messages tools
+
+Ревью MK01–05 прошло без замечаний. Подтверждены оба тела запросов с фактическим продолжением, расположение видео и три отказа до TCP.
+
 ## Verification
 
 В продуктовом `rust/` запускать `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Для 6-001 использовать `python3 -m unittest discover -s e2e/tests/provider-config -v`. Регрессии проверять на том же бинарнике. Из корня выполнить `bun run check`. Ожидается код 0 и отсутствие пропущенных обязательных случаев.
@@ -1516,6 +1524,8 @@ Clippy выявил ненужное выделение Vec в новом тес
 Для группы 90 проверить ZE01–05, повторить все пять групп Z.AI Messages на одной сборке.
 
 Для группы 37 проверить MT01–05, повторить общие проверки Messages и прежние регрессии.
+
+Для группы 38 проверить MK01–05, повторить общие проверки Messages и прежние регрессии.
 
 ## Контрольные точки
 
@@ -2051,3 +2061,7 @@ Clippy выявил ненужное выделение Vec в новом тес
 ### 6-003.meta-messages.text. Приёмка текста Meta Messages
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.meta-messages.text/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `f9aa038e54d7961dfb7c417a44359d9344c3e8ed`. 43 целевых, 197 Rust, 10 пропущено, 39 публичных и 35 корневых задач из кеша.
+
+### 6-003.meta-messages.tools. Приёмка инструментов Meta Messages
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.meta-messages.tools/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `516e2718089ae78cf4c3f75d98494ce44227023c`. 23 целевых, 200 Rust, 10 пропущено, 39 публичных и 35 корневых задач из кеша.
