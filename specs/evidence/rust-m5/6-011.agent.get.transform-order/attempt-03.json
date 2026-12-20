@@ -1,0 +1,275 @@
+{
+  "task": "M5.09.r.agent.get.transform-order",
+  "story": "6-011.agent.get.transform-order",
+  "mini_epic": "E6-A1",
+  "requirement": "A01",
+  "attempt": 3,
+  "started_at": "2026-12-20T17:10:54.044216+00:00",
+  "ended_at": "2026-12-20T17:14:28.569655+00:00",
+  "platform": "linux-arm64",
+  "baseline": "03466c635a68c0f6a5f5122af9ca3736f6ae2382",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-agent-context-a01-implementation-v1.1.md",
+      "sha256": "e88f2cf854673e38ef1c7e99f132bbb75690168ff06a11cbbf89c6e69f8a22ac"
+    },
+    {
+      "path": "specs/rust-m5-agent-context-a01-tester-v1.1.md",
+      "sha256": "0cb1776f8443e660834dce6144d4cf83d646072badf777adabef8887de335c25"
+    }
+  ],
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "dependency": "M5.09.r000",
+    "qualification": "specs/evidence/rust-m5/6-011/attempt-02.json",
+    "manifest": {
+      "path": "specs/evidence/rust-m5/6-011/manifest.json.gz",
+      "sha256": "9d53b304a137d1384a0369b3585655b5c052c6714320d84e37ccaa7d8cefc2fb",
+      "bytes": 58959
+    },
+    "task_pointer": "/tasks/1",
+    "callable": {
+      "applicability": [
+        "typed-service-boundary"
+      ],
+      "cases": [
+        {
+          "id": "effects#/rows/389/witnesses/0",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/389/witnesses/0",
+            "sha256": "9c69572e4c154550c65b2633f3b0a7c1f3d874dbff60069e69212aa54d59f109"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/typed-service-boundary",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/typed-service-boundary",
+            "sha256": "209cefc88c2753409e3f3aff196c7d6304d76cbb96e0e4e85bf5a389a270e71b"
+          }
+        },
+        {
+          "id": "errors#/rows/389/normalOutcomeWitnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/rows/389/normalOutcomeWitnesses/0",
+            "sha256": "c5a4282de0dbf01e309355dfc87711fa3ec9fbaeb754292e367a370b07dd890f"
+          }
+        },
+        {
+          "id": "success#/rows/389/witnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "success",
+            "pointer": "/rows/389/witnesses/0",
+            "sha256": "c5a4282de0dbf01e309355dfc87711fa3ec9fbaeb754292e367a370b07dd890f"
+          }
+        }
+      ],
+      "domain": "agent",
+      "error_status": "owned-guard-source-K-optional-observation-boundary",
+      "id": "context:promise.agent.get",
+      "method": "get",
+      "ordering_status": "no-additional-order-contract",
+      "refs": [
+        {
+          "input_id": "effects",
+          "pointer": "/rows/389",
+          "sha256": "211ddbb7583f09b3e0da6a46bc13a783428daff2bde1952a98610ef86cf138cf"
+        },
+        {
+          "input_id": "errors",
+          "pointer": "/rows/389",
+          "sha256": "9134fbf1db46e1b99bea43d161d061944fe4744a43b506a72842918aa97da9ec"
+        },
+        {
+          "input_id": "inventory",
+          "pointer": "/contexts/389",
+          "sha256": "70ff85486ba0f7d57625be480c96e7e8f741d5c17176cf46bf31b81cd402cc28"
+        },
+        {
+          "input_id": "reconciliation",
+          "pointer": "/facets/528",
+          "sha256": "06fe55c6b46c5fc32b827ea25dbf19451f961b2a421c76fa4e3cdd5af6fae744"
+        },
+        {
+          "input_id": "success",
+          "pointer": "/rows/389",
+          "sha256": "d6592b6247c9a494dee4c794f299a06fb8b8f65da26f9ef4c8404fff025c0101"
+        }
+      ]
+    },
+    "witnesses": [
+      {
+        "path": "specs/evidence/rust-m0r2-plugin-success/server-registry-v232/runtime50/result.json",
+        "pointer": "/gates/0",
+        "title": "Promise plugin host serves scoped server registry entries"
+      },
+      {
+        "path": "specs/evidence/rust-m0r2-plugin-success/server-registry-v232/runtime50/result.json",
+        "pointer": "/gates/0",
+        "title": "Promise plugin host serves scoped server registry entries"
+      },
+      {
+        "path": "specs/evidence/rust-m0r2-plugin-success/server-registry-v232/runtime50/result.json",
+        "pointer": "/gates/0",
+        "title": "Promise plugin host serves scoped server registry entries"
+      }
+    ],
+    "contract": "К. Объявления контекста V2 и поведение закреплённого host, Agent и State. Н. Общие акты M0.53 покрывают чтение и повторное применение, без утверждения о самостоятельном отказе каждой службы. Повторный запуск Original не требовался.",
+    "lifetime": []
+  },
+  "candidate": {
+    "branch": "epic-six",
+    "binary_sha256": "eeb8c8cd572a4ef09ea08ebce6c1b9943ccce9088ace9602cdebaa8cae67677d",
+    "bridge_tree_sha256": "09f60137ed6ce1c3c4d742b68a536af87587eaee93276a4c956e306735097c5b",
+    "reviewed_diff_sha256": "c5975d4aba23e4f53636f54ca31915788a523ff79825dc4dcbd8bf37b545cb37"
+  },
+  "environment": "Rust CLI bridge, Bun, публичный плагин V2 без изменения при загрузке. Изолированные HOME и XDG, PID и сеть только loopback. Наблюдения относятся к тестовому плагину, не к сторонним приложениям.",
+  "test_files": {
+    "rust/e2e/tests/agent-context/driver.py": "ad1bcc9677d5151be06e51fcf2b3de25f04fa5cf4f0c7dff50062e8b21058445",
+    "rust/e2e/tests/agent-context/promise.ts": "956b64001c80998877c153e7506040592e652fe594edc0e2965959a329d9004b",
+    "rust/e2e/tests/agent-context/test_a01.py": "04753b76a6bac9e04d09bf9e0daedc56aacdb41e71b447960fbcad513e155ec8"
+  },
+  "public": {
+    "suite": "api-a01",
+    "run": "a01-03",
+    "passed": 1,
+    "tests": [
+      "test_get_returns_transformed_agent_matching_current_list"
+    ],
+    "log_sha256": "d00a8d5d974badc1c8166e2a23784a271f90cf213d9d2725f90ab65d486ebdd3",
+    "cleanup": {
+      "returncode": 0,
+      "remaining": [],
+      "removed": true
+    }
+  },
+  "checks": {
+    "fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": "a01-01"
+    },
+    "check": {
+      "sha256": "c26fc98f6f64995340caf779475a92ed32f9659b7703e0dba2bc9d55342c0be1",
+      "run": "a01-01"
+    },
+    "clippy": {
+      "sha256": "372ab3dffba995289430234e2ada6eea07e74abc6ea8dc5bd9b2212b33aade1e",
+      "run": "a01-01"
+    },
+    "build": {
+      "sha256": "90cf830373db453d84495a4e6fd37c6b76570bd6d22bfa550514a72b498c4898",
+      "run": "a01-01"
+    },
+    "cargo-tests": {
+      "sha256": "2ba0480839a31d31084aec7c6ec473d95408ff51c236c4e5ab7591ab3aea4a44",
+      "run": "a01-01",
+      "passed": 273,
+      "failed": 0,
+      "ignored": 10
+    },
+    "bun-check": {
+      "sha256": "df69a45c584819dacdc5209f4d2f8d4f45fd837279bef1a20d05706904f5ba80",
+      "run": "a01-01"
+    },
+    "typecheck": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "run": "a01-01"
+    },
+    "regressions": [
+      {
+        "suite": "plugin",
+        "run": "a01-01",
+        "passed": 2,
+        "tests": [
+          "test_normal_server_close_releases_all_selected_activations",
+          "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+        ],
+        "log_sha256": "da5dd923811126f868701fbc1d43816598f7b687c7e023b866bf936623c97788",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      {
+        "suite": "client",
+        "run": "a01-01",
+        "passed": 5,
+        "tests": [
+          "test_default_off_primary_has_no_reference_guidance",
+          "test_reference_list_and_primary_request_use_complete_guidance",
+          "test_reference_without_description_is_listed_without_guidance",
+          "test_reopen_preserves_public_session_state_receipt",
+          "test_temporary_server_failure_closes_owned_resources"
+        ],
+        "log_sha256": "98174f6e28a5d4501d33dfa154e715b456792da6d726c31ad18e2883be45beac",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      {
+        "suite": "tui",
+        "run": "a01-01",
+        "passed": 4,
+        "tests": [
+          "test_auth_and_startup_contract",
+          "test_create_and_fixed_selection",
+          "test_prompt_stream_and_history",
+          "test_restart_reopen_and_continuation"
+        ],
+        "log_sha256": "6e6b57293bd0fffc4cd590b8e1e45a0dca4d5f6c9dd625fe3ebebf447d4f4fd9",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      {
+        "suite": "m1c",
+        "run": "a01-01",
+        "passed": 21,
+        "tests": [
+          "test_busy_handle_validation_precedence",
+          "test_declared_builtin_method_errors_are_catchable_by_public_type",
+          "test_dispose_and_reload_cleanup_finish_before_close",
+          "test_effect_construction_deadline_runs_cleanup_and_prevents_late_activation",
+          "test_effect_default_open_rpc_and_eof_drain_before_exit",
+          "test_failed_reload_invalidates_only_its_instance",
+          "test_instance_limit_and_explicit_handle_error_precedence",
+          "test_legacy_queue_overflow_counts_while_explicit_rpc_executes",
+          "test_legacy_queue_overflow_is_fatal_with_null_id",
+          "test_pipelined_promise_default_open_rpc_and_close_are_fifo",
+          "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+          "test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+          "test_reload_cleanup_finishes_before_eof_exit",
+          "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+          "test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+          "test_rpc_deadline_returns_timeout_without_late_reply",
+          "test_state_key_capacity_and_utf8_key_boundary",
+          "test_state_revisions_values_and_capacity_limits",
+          "test_uncooperative_cleanup_is_bounded_after_rpc_cancellation",
+          "test_uncooperative_rpc_is_cancelled_and_host_exits_within_cleanup_deadline",
+          "test_unknown_operation_precedes_field_validation"
+        ],
+        "log_sha256": "1482b4217b0c2f676e760b096112a8cbb541875c7356b39ccd6ce5be6c35234a",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      }
+    ]
+  },
+  "product_revision": "6b8f49b0372c7b30392f44e547db2db2d41479cb",
+  "review": "Повторное ревью A01 без замечаний после исправления аварийной очистки тестового драйвера.",
+  "status": "accepted",
+  "outcome": "Promise get вернул изменённую запись sc-agent из списка и текущий каталог. Плагин и процесс закрыты."
+}

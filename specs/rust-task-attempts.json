@@ -34628,7 +34628,75 @@
           "product_revision": "03466c635a68c0f6a5f5122af9ca3736f6ae2382"
         }
       ]
+    },
+    "M5.09.r.agent.get.transform-order": {
+      "budget_id": "M5.09.r.agent.get.transform-order",
+      "aliases": [
+        "6-011.agent.get.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.09.r.agent.get.transform-order не найдено. Акт 6-011 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:01:10.997492+00:00",
+          "scope": "A01. Проверить значение и порядок context:promise.agent.get публичным плагином по M0.53 через Rust. Сверить общие регрессии на том же кандидате.",
+          "product_baseline": "03466c635a68c0f6a5f5122af9ca3736f6ae2382",
+          "check_result": "FAIL",
+          "reason": "checks_failed",
+          "ended_at": "2026-12-20T17:06:57.638326+00:00",
+          "outcome": "Изоляция каталога зависимостей завершилась кодом 32 при повторном монтировании tmpfs. Проверка A01 не запускалась.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.agent.get.transform-order/attempt-01.json",
+              "sha256": "b95b1fed7915a3276ab1f79c0ecf425591fbf8c030d07b644060dda2b212b357"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:06:58.255280+00:00",
+          "scope": "A01. Применить read-only bind каталога с локальными зависимостями, проверить реальное расположение и явное завершение.",
+          "product_baseline": "03466c635a68c0f6a5f5122af9ca3736f6ae2382",
+          "check_result": "REVIEW",
+          "reason": "review_changes_requested",
+          "ended_at": "2026-12-20T17:10:53.189467+00:00",
+          "outcome": "A01 прошёл через CLI. Ревью потребовало гарантировать освобождение процесса и каналов после ошибки dispose или ожидания EOF без потери исходной ошибки.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.agent.get.transform-order/attempt-02.json",
+              "sha256": "31ca7ddef03faf7e673f4b2c2332e9ce3496b92f1011d5d2ec22c1603e2b5c7b"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-20T17:10:54.044216+00:00",
+          "scope": "Устранить пробел аварийной очистки тестового драйвера A01, повторить публичную проверку и ревью.",
+          "product_baseline": "03466c635a68c0f6a5f5122af9ca3736f6ae2382",
+          "product_revision": "6b8f49b0372c7b30392f44e547db2db2d41479cb",
+          "ended_at": "2026-12-20T17:14:28.569655+00:00",
+          "outcome": "Promise get вернул изменённую запись sc-agent из списка и текущий каталог. Плагин и процесс закрыты.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.agent.get.transform-order/attempt-03.json",
+              "sha256": "33a39ab6df7e6e27a88e9baca413b3a92b0ffdd1b1c9681ee8ec0e2ecb8d7402"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T13:14:53.862927+00:00"
+  "updated_at": "2026-12-20T17:14:29.131776+00:00"
 }
