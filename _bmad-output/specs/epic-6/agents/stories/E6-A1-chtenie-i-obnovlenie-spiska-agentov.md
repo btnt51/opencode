@@ -50,7 +50,7 @@ deferred: []
 - [x] A04 · `M5.10.r.agent.get.finalizer` · 6-012 /tasks/0 · Проверить принадлежность и кратность очистки.
 - [x] A05 · `M5.09.r.agent.list.transform-order` · 6-011 /tasks/3 · Сверить результат и назначенный порядок.
 - [x] A06 · `M5.09.r.agent.list.error` · 6-011 /tasks/2 · Проверить границу отказа и повторное чтение.
-- [ ] A07 · `M5.10.r.agent.list.scope` · 6-012 /tasks/3 · Проверить результат без отдельной области вызова.
+- [x] A07 · `M5.10.r.agent.list.scope` · 6-012 /tasks/3 · Проверить результат без отдельной области вызова.
 - [ ] A08 · `M5.10.r.agent.list.finalizer` · 6-012 /tasks/2 · Проверить принадлежность и кратность очистки.
 - [ ] A09 · `M5.09.r.agent.reload.transform-order` · 6-011 /tasks/5 · Сверить результат и назначенный порядок.
 - [ ] A10 · `M5.09.r.agent.reload.error` · 6-011 /tasks/4 · Проверить границу отказа и повторное чтение.
@@ -81,3 +81,4 @@ deferred: []
 | [A04](../../../../../specs/evidence/rust-m5/6-012.agent.get.finalizer/attempt-02.json) | Ошибка неизвестного ID перехвачена через Effect. Повторное чтение сработало. Финализатор плагина вызван один раз при освобождении владельца. | `f7d55845f3fdf8bba8b252fcef1cf94dd355fa87` | 2/14, осталось 12 |
 | [A05](../../../../../specs/evidence/rust-m5/6-011.agent.list.transform-order/attempt-01.json) | Повторные list вернули один и тот же полный каталог с изменённой записью sc-agent. | `89f6f7f6d305e43afab4dae35fe391b7ae702705` | 1/14, осталось 13 |
 | [A06](../../../../../specs/evidence/rust-m5/6-011.agent.list.error/attempt-01.json) | Сразу после перехваченного отказа get список сохранил запись sc-agent. Следующий get подтвердил её значение и расположение. | `ffcffd90e7646610255f0e3e87f942b7981bf059` | 1/14, осталось 13 |
+| [A07](../../../../../specs/evidence/rust-m5/6-012.agent.list.scope/attempt-01.json) | Effect list вернул sc-agent и текущее расположение без отдельной области вызова. | `3216a872d6cc52f4d5f859eebac4c7605d7b81ae` | 1/14, осталось 13 |
