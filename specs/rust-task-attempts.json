@@ -34319,7 +34319,104 @@
           "product_revision": "b8cf061f847f61e83fd5a87dc0279b072f630f29"
         }
       ]
+    },
+    "M5.04.r.claude-agent.models": {
+      "budget_id": "M5.04.r.claude-agent.models",
+      "aliases": [
+        "6-004.claude-agent.models"
+      ],
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Журналы rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, отчёт и журнал эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.04.r.claude-agent.models не найдено. Акт 6-004 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T10:16:43.719618+00:00",
+          "scope": "Каталог, выбор и ошибки Claude Agent SDK, операция 7.",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "ended_at": "2026-12-20T10:35:18.981725+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.models/attempt-01.json",
+              "sha256": "bd05f358607659bf38ead3e19931daa5f7cc3beded64ee33d474718b6b6a1fc5"
+            }
+          ],
+          "outcome": "TS2504 и TS2322 в двух местах использования ReadableStream. Временное дерево зависимостей также дублировало пути AI и не содержало legacy-plugin. Сборка и публичные тесты ещё не запускались."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T10:35:19.368718+00:00",
+          "scope": "Устранить несовместимость типов потоков. Подключить зависимости на едином пути в отдельном пространстве монтирования.",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "ended_at": "2026-12-20T10:49:07.123997+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.models/attempt-02.json",
+              "sha256": "42b9ff92a31a64e1cf100d88ead898dfce324a0243755c220972894a0416de88"
+            }
+          ],
+          "outcome": "Типы, fmt, check, clippy и release прошли. Публичный набор 3/8. Не появился каталог, обе генерации вернули 400, два сообщения needs_auth не совпали. Временный профиль удалён, оставшихся процессов нет."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T10:49:07.450339+00:00",
+          "scope": "Сверка контракта, причин неполучения каталога, HTTP 400 и сообщений needs_auth.",
+          "reason": "review_changes_requested",
+          "check_result": "REVIEW",
+          "ended_at": "2026-12-20T10:57:41.280883+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.models/attempt-03.json",
+              "sha256": "a368e6618c1ed8555f62c5086630a586eae53b0089aa8c4bbc334220ea4f83f3"
+            }
+          ],
+          "outcome": "Два замечания P2. Конфигурация disabled обходится при публикации и выборе обнаруженной модели. Для обнаруженных моделей не применяются настройки провайдера. Требуется уточнить оба задания по CM03. Форматирование, check, clippy прошли. Запущенная сборка и публичный прогон относятся к этому кандидату."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T10:57:42.415094+00:00",
+          "scope": "Уточнение публичного контракта, объединение каталога и настроек провайдера, обработка запретов. Два замечания ревью CM03–04.",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "ended_at": "2026-12-20T11:20:31.964971+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.models/attempt-04.json",
+              "sha256": "6a42c3a6feae9cf7ead35ce3c6761099b4f6b45193e2a4bde58f99eee6c45132"
+            }
+          ],
+          "outcome": "Сборка, типы и корневые проверки прошли. 15/16. При отказе подключения data=[] корректно, проверка ошибочно нашла claude-agent в имени временного каталога location.directory. Ревью CM03–04 без новых замечаний."
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-20T11:20:32.525070+00:00",
+          "scope": "Сверять политику по data списка, проверить оставшиеся утверждения, затем полные регрессии.",
+          "ended_at": "2026-12-20T11:41:03.890547+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.models/attempt-05.json",
+              "sha256": "75ffb1189c5b499e9108024da2f2e5ab0e6c2a512d4eddd388c09681bc0f01ba"
+            }
+          ],
+          "outcome": "Каталог и выбор Claude Agent",
+          "product_revision": "bfc2195299fe9e2b6ecf3618535352c8fca35c04"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T10:00:41.726144+00:00"
+  "updated_at": "2026-12-20T11:41:03.890547+00:00"
 }

@@ -1,0 +1,410 @@
+{
+  "task": "M5.04.r.claude-agent.models",
+  "story": "6-004.claude-agent.models",
+  "attempt": 5,
+  "status": "accepted",
+  "platform": "linux-arm64",
+  "started_at": "2026-12-20T11:20:32.525070+00:00",
+  "ended_at": "2026-12-20T11:41:03.890547+00:00",
+  "product_revision": "bfc2195299fe9e2b6ecf3618535352c8fca35c04",
+  "product_branch": "epic-six",
+  "binary_sha256": "eeb8c8cd572a4ef09ea08ebce6c1b9943ccce9088ace9602cdebaa8cae67677d",
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "manifest": "specs/evidence/rust-m5/6-004/manifest.json.gz",
+    "sha256": "31d9fc61634614efdda23e21aeebacda6128343ee65271db38c628a096b67845",
+    "operation": {
+      "conditions": [
+        "implicit-local-location-required",
+        "local-spawner-required",
+        "runtime-qualification-required"
+      ],
+      "evidence_scope": "shared-contract",
+      "gaps": [
+        "runtime-not-qualified"
+      ],
+      "handoff_cell_ids": [],
+      "id": "M5.04.r.claude-agent.models",
+      "operation": "models",
+      "runtime_executed": false,
+      "rust_qualified": false,
+      "sdk_id": "claude-agent",
+      "source_case_ids": [
+        "core-stock:180",
+        "core-stock:181",
+        "core-stock:182",
+        "core-stock:183",
+        "core-stock:184",
+        "core-stock:185",
+        "core-stock:186",
+        "provider-stock:69",
+        "provider-stock:73"
+      ],
+      "version_ref": "providers/claude-agent"
+    },
+    "contract": "К. Внутренний Claude Agent Plugin регистрирует SDK через aisdk.ts прежде чем нужен fallback. core-stock:181,186 — сохранение внутреннего SDK и передача modelID. provider-stock:69,73 — разрешение встроенного SDK и диагностика отсутствующего пакета. Не заявляется эквивалентность произвольному npm-загрузчику. core-stock:180,182,183,184,185 относятся к фабрикам custom/file/npm, которые неприменимы к этому встроенному маршруту. Контракты по specs/v2/claude-agent-provider.md, packages/core/src/plugin/provider/claude-agent/{provider,integration,aisdk,claude/probe}.ts и config/plugin/provider.ts. Model.available фильтрует disabled, Model.get при явном выборе не фильтрует. Для неизвестной модели использован акт 6-056. Н. Публичные проверки текущего Rust-кандидата и реального SDK на локальном протоколе, включая перезапуск, закрытие и очистку."
+  },
+  "checks": {
+    "fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": "models-04"
+    },
+    "check": {
+      "sha256": "316bc283b47f24c570b74a4d819294e9bd9e45e29338e5038eb097a1d9581862",
+      "run": "models-04"
+    },
+    "clippy": {
+      "sha256": "f8305266d01e7f6f0f31fb2fd5a8787282a74bd96add69889c55704e637a584f",
+      "run": "models-04"
+    },
+    "build": {
+      "sha256": "21a25a49a67aa18759c90459898e2a08ccf69b3d5bd77366d85df289b2e2fdd7",
+      "run": "models-04"
+    },
+    "cargo-tests": {
+      "sha256": "89978be3f761d4694c5ed07683ff3b62ee870a9ab1bce5b8b821340287ebc18c",
+      "run": "models-05",
+      "passed": 273,
+      "failed": 0,
+      "ignored": 10
+    },
+    "bun-check": {
+      "sha256": "4fe081bc7b2ef3cc5853dfc2cf467c5fd78b13bb5c41377e3dddde0771362702",
+      "run": "models-04"
+    },
+    "typecheck": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "run": "models-04"
+    }
+  },
+  "public": [
+    {
+      "suite": "claude-models",
+      "passed": 16,
+      "tests": [
+        "test_cm02_ready_and_auth",
+        "test_cm03_custom_settings_disabled_model_and_explicit_sonnet",
+        "test_cm03_discovery_context_reconnect_and_restart",
+        "test_cm04_connect_policy_denies_before_any_launch",
+        "test_cm04_cost_custom_base_url",
+        "test_cm04_cost_first_party_api_key",
+        "test_cm04_cost_subscription",
+        "test_cm04_cost_vertex",
+        "test_cm04_custom_base_url_child_environment",
+        "test_cm04_second_alias_wire_model_and_answer",
+        "test_cm04_unknown_model_returns_exact_404_without_launch",
+        "test_cm04_wire_model_and_local_answer",
+        "test_cm05_logged_out",
+        "test_cm05_missing_cli",
+        "test_cm05_missing_sdk",
+        "test_local_shim_protocol"
+      ],
+      "sha256": "46a59825b0029657c80c94f65f1b028f9ed3ce3348ee7f83bb04d2632b0811e7",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "catalog",
+      "passed": 3,
+      "tests": [
+        "test_builtin_catalog_matches_complete_public_fixture",
+        "test_explicit_technical_model_without_provider_config",
+        "test_renamed_configured_provider_model_keeps_catalog_metadata"
+      ],
+      "sha256": "af7b9be9424f4fefa61bb601acf191858040aed925adb08612beba574740205e",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "selection",
+      "passed": 3,
+      "tests": [
+        "test_default_agent_explicit_and_switch",
+        "test_project_provider_override_cannot_send_key_to_decoy",
+        "test_provider_credentials_are_isolated"
+      ],
+      "sha256": "ceda7ea9bf061787ebbd4d447625d85ddf0d04c8819bc492774074d91940aa99",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "unknown",
+      "passed": 1,
+      "tests": [
+        "test_unknown_models_and_recovery"
+      ],
+      "sha256": "3dee27a1bb98683cb62888ae9d48121839273b92d63278185f43b91de1c2fc7f",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "config",
+      "passed": 14,
+      "tests": [
+        "test_bedrock_settings_and_reasoning_mappings",
+        "test_builtin_cohere_catalog_and_provider_override",
+        "test_builtin_cohere_provider_and_model_base_url_overrides",
+        "test_c08_alias_snapshot_with_c11_package_mapping",
+        "test_canonical_provider_alias_with_and_without_models",
+        "test_cohere_canonical_alias_preserves_source_model",
+        "test_model_header_and_body_overlay_precedence",
+        "test_package_normalization_and_legacy_settings_fields",
+        "test_priority_chain_and_public_overlay_results",
+        "test_provider_and_model_base_urls",
+        "test_provider_id_package_mapping_rules",
+        "test_sdk_package_names_for_ordinary_provider_ids",
+        "test_settings_filtering_for_provider_and_model",
+        "test_unknown_packages_and_openrouter_settings"
+      ],
+      "sha256": "ddbb1e71c57b89981645536898ff39dc47d2566dae338c93baedb99ecaf4c3ad",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "login",
+      "passed": 2,
+      "tests": [
+        "test_deny_policy_hides_integration_and_blocks_connect",
+        "test_oauth_code_login_and_event_lifecycle"
+      ],
+      "sha256": "8be26a6771a99212451691cb0d1e5356dea7479c5cd222242d65b5cdfb68816d",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "plugin",
+      "passed": 2,
+      "tests": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "sha256": "caf258950e50cbe9a3b6db79d8ef1e1f542b8daeb2a7c6312014f2f474ed8e89",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "client",
+      "passed": 5,
+      "tests": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "sha256": "e078977c2a70d661d128baa867eed48bec427796cc8cf9a0347556cb4fbce28e",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "tui",
+      "passed": 4,
+      "tests": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "sha256": "7c82edc0e26b6e4ee24b711561ad3d98d4da4e78a7adc69a0711c605a357dbc6",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "m2-chat",
+      "passed": 6,
+      "tests": [
+        "test_jsonl_create_prompt_history_and_provider_contract",
+        "test_fragmented_utf8_crlf_comments_and_usage_only_chunk",
+        "test_provider_protocol_errors_do_not_retry",
+        "test_provider_key_requires_explicit_opt_in_and_proxy_env_is_ignored",
+        "test_redirect_is_not_followed",
+        "test_body_remains_deadline_limited_after_done"
+      ],
+      "sha256": "2ec75051ae33b5ecc6ec901d0c3ce1d8088e442794c10d1e1cdd648ee3c02963",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "m2-tools",
+      "passed": 4,
+      "tests": [
+        "test_echo_tool_transforms_text_and_persists_pair",
+        "test_unsupported_tool_and_invalid_echo_arguments_have_distinct_errors",
+        "test_echo_accepts_4096_utf8_bytes_and_applies_js_prefix",
+        "test_execution_stops_after_four_provider_steps_without_retry"
+      ],
+      "sha256": "6288f87fe359232ed8a8365b3ae37039cfde654def6540e32089dd0f7ef2e096",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "provider-policy",
+      "passed": 1,
+      "tests": [
+        "test_configured_omitted_and_disabled_provider_policy"
+      ],
+      "sha256": "edeeb2f398f0be641b4063c9b950c1e6410f98ea4642293fadac69d20521e441",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "provider-cancel",
+      "passed": 1,
+      "tests": [
+        "test_interrupt_closes_open_provider_stream_and_allows_next_item"
+      ],
+      "sha256": "286cb07d06b743b91a943ace6849d9776934a94b941d46e3631f1c82e06412f7",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "chat-text",
+      "passed": 1,
+      "tests": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "sha256": "c920535415013efc99dfed2ba60916338040c36853790d7dcd0bc37850305499",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "anthropic-text",
+      "passed": 1,
+      "tests": [
+        "test_stateless_anthropic_text_limits_recover_without_session_side_effects"
+      ],
+      "sha256": "eef8d02ea1a8227868532c031d8cc0abe8f7fb26a43ce688e88ce70fd93f2a50",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "router-text",
+      "passed": 1,
+      "tests": [
+        "test_stateless_text_uses_openrouter_and_recovers_from_all_stream_limits"
+      ],
+      "sha256": "c18f17a734e597969fb9624d201b587931ebe2c0cfc4cfd4ee40b5edd30441ed",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "oai-res-text",
+      "passed": 1,
+      "tests": [
+        "test_native_provider_generates_text_without_changing_sessions"
+      ],
+      "sha256": "52624bb43a858f9698759bc1fb5d8904bf2c9147d0fef9bc17405369a9ff8cd4",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "open-res-text",
+      "passed": 1,
+      "tests": [
+        "test_external_providers_generate_text_and_enforce_stream_limits"
+      ],
+      "sha256": "135ad801257a43e8dfda8025495171b425d8e059ffb328c3a6053283aa0afc83",
+      "bridge_tree_sha256": "067187bd8a1ccc204f4e75d4cbe958e068845b54648482bb9b2c9c2f32528e55",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    }
+  ],
+  "public_passed": 67,
+  "environment": "Раздельные профили HOME/XDG, PID и сеть только loopback. Установленные локальные зависимости Bun. Настоящий SDK и локальное воспроизведение протокола Claude Code. Без реальных секретов, внешних API и нового запуска Original.",
+  "versions": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.301",
+    "@ai-sdk/provider": "3.0.19"
+  },
+  "review": "Ревью CM01–05. Замечания по выбору и конфигурации устранены. Повторные проверки CM03–04 и теста политики без замечаний.",
+  "reviewed_diff_sha256": "67cedd3e9dcd1331c067fe709b88443485fdf4f5f83e22e107d621f4509368ee",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-claude-agent-models-implementation-v1.1.md",
+      "sha256": "5c8c7e55e6202be1d0ee68b4e3f9c0e0b4b5341366cd0a0a8e37f91441d38fc8"
+    },
+    {
+      "path": "specs/rust-m5-claude-agent-models-implementation-v1.2.md",
+      "sha256": "96ea06dd3e55295ad7beb62f6922e0ee7bbdf239b78e8f1e4d4571156ef38f6c"
+    },
+    {
+      "path": "specs/rust-m5-claude-agent-models-tester-v1.1.md",
+      "sha256": "f4c63a9c9b833b5e46a80d16893a0120f80b9ac52c185462ee281ffe83d9c7d1"
+    },
+    {
+      "path": "specs/rust-m5-claude-agent-models-tester-v1.2.md",
+      "sha256": "2af6250440140c60ff6ce21ccba58e3c3f2fcfe713f73c0298b6cc6ae1531afa"
+    }
+  ],
+  "limits": "Проверен локальный запуск Claude Agent через SDK с синтетическими данными. Облачный вход и прочие операции E6-S2 этой строкой не принимаются."
+}
