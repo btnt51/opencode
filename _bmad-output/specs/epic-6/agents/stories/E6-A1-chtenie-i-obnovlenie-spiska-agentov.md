@@ -7,7 +7,7 @@ baseline_revision: '616afcda6ea3647d3831cf1693fd3848a4f347e1'
 product_baseline: '03466c635a68c0f6a5f5122af9ca3736f6ae2382'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-agent-context-a02-implementation-v1.1.md, _bmad-output/specs/epic-6/agents/SPEC.md, _bmad-output/specs/epic-6/rules.md]
+context: [specs/rust-m5-agent-context-a03-implementation-v1.2.md, _bmad-output/specs/epic-6/agents/SPEC.md, _bmad-output/specs/epic-6/rules.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -46,7 +46,7 @@ deferred: []
 
 - [x] A01 · `M5.09.r.agent.get.transform-order` · 6-011 /tasks/1 · Сверить результат и назначенный порядок.
 - [x] A02 · `M5.09.r.agent.get.error` · 6-011 /tasks/0 · Проверить границу отказа и повторное чтение.
-- [ ] A03 · `M5.10.r.agent.get.scope` · 6-012 /tasks/1 · Проверить результат без отдельной области вызова.
+- [x] A03 · `M5.10.r.agent.get.scope` · 6-012 /tasks/1 · Проверить результат без отдельной области вызова.
 - [ ] A04 · `M5.10.r.agent.get.finalizer` · 6-012 /tasks/0 · Проверить принадлежность и кратность очистки.
 - [ ] A05 · `M5.09.r.agent.list.transform-order` · 6-011 /tasks/3 · Сверить результат и назначенный порядок.
 - [ ] A06 · `M5.09.r.agent.list.error` · 6-011 /tasks/2 · Проверить границу отказа и повторное чтение.
@@ -77,3 +77,4 @@ deferred: []
 |---|---|---|---|
 | [A01](../../../../../specs/evidence/rust-m5/6-011.agent.get.transform-order/attempt-03.json) | Promise get вернул изменённую запись sc-agent из списка и текущий каталог. Плагин и процесс закрыты. | `6b8f49b0372c7b30392f44e547db2db2d41479cb` | 3/14, осталось 11 |
 | [A02](../../../../../specs/evidence/rust-m5/6-011.agent.get.error/attempt-01.json) | При неизвестном ID получено Agent not found. Корректные get и list в том же плагине вернули изменённую запись и каталог. | `59cd1b4a758ebc34d118b1286ee24a24de8226ae` | 1/14, осталось 13 |
+| [A03](../../../../../specs/evidence/rust-m5/6-012.agent.get.scope/attempt-05.json) | Effect get и list вернули полные совпадающие записи и каталог без дополнительной области вызова. | `8c97049c7dd0318322864ac8f4052d690e322ac7` | 5/14, осталось 9 |

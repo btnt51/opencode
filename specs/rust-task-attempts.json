@@ -34730,7 +34730,109 @@
           ]
         }
       ]
+    },
+    "M5.10.r.agent.get.scope": {
+      "budget_id": "M5.10.r.agent.get.scope",
+      "aliases": [
+        "6-012.agent.get.scope"
+      ],
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.10.r.agent.get.scope не найдено. Акт 6-012 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:17:21.767536+00:00",
+          "scope": "Принять следующую строку E6-A1 по двум заданиям v1.1 через публичный контекст плагина с проверкой акта M0.53, результата и очистки.",
+          "product_baseline": "59cd1b4a758ebc34d118b1286ee24a24de8226ae",
+          "check_result": "REVIEW",
+          "reason": "review_changes_requested",
+          "ended_at": "2026-12-20T17:19:04.910154+00:00",
+          "outcome": "A03. Преобразование в проверочном плагине возвращало отложенный Effect вместо синхронного editor.update. В таком виде тест не создаёт sc-agent. Обнаружено до запуска кандидата.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.get.scope/attempt-01.json",
+              "sha256": "421cc386e01cc280d2e0640add3d6e803fe9fba4253f8d52d510ce486ed83289"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:19:06.336860+00:00",
+          "scope": "A03. Выполнить синхронное преобразование в Effect-плагине и повторно проверить значение и каталог.",
+          "product_baseline": "59cd1b4a758ebc34d118b1286ee24a24de8226ae",
+          "check_result": "FAIL",
+          "reason": "checks_failed",
+          "ended_at": "2026-12-20T17:19:58.024323+00:00",
+          "outcome": "После успешного instance.open вызов RPC клиента Effect получил отказ. Драйвер не выводил публичный код. После аварийного выхода в изоляции остался PID до уничтожения пространства имён. Статическое ревью исправленного вызова прошло.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.get.scope/attempt-02.json",
+              "sha256": "3bde3f78bb7dcdd5f841cb29b7fdf90677ebbd218f772c6366f6da92d2546d46"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:20:00.575968+00:00",
+          "scope": "Определить публичную ошибку A03 и исправить причину, при сбое проверять штатное закрытие до аварийной очистки.",
+          "product_baseline": "59cd1b4a758ebc34d118b1286ee24a24de8226ae",
+          "check_result": "FAIL",
+          "reason": "checks_failed",
+          "ended_at": "2026-12-20T17:21:20.144954+00:00",
+          "outcome": "A03 через instance.open успешно загружается. rpc.call ответил CALL_FAILED до получения результатов. После уточнения диагностики процесса остатков нет.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.get.scope/attempt-03.json",
+              "sha256": "89bcf601f70083c8c21705672786299d63d8b5dcbec92ee95770cb494c72cb05"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:23:47.237958+00:00",
+          "scope": "A03 v1.2 после повторного анализа. Разделить доступность RPC, выполнение get и list и выдачу полной записи через публичные схемы. Сохранить исходное сравнение.",
+          "product_baseline": "59cd1b4a758ebc34d118b1286ee24a24de8226ae",
+          "check_result": "REVIEW",
+          "reason": "review_changes_requested",
+          "ended_at": "2026-12-20T17:25:28.502488+00:00",
+          "outcome": "A03 все стадии прошли с публичными схемами. Ревью потребовало исключить печать полных записей при ошибке сравнения.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.get.scope/attempt-04.json",
+              "sha256": "f3c6c95862dd38780a8b37ebe829512843fc778202dd8b90873133287c4ab73d"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-20T17:25:29.413649+00:00",
+          "scope": "Сохранить полное сравнение Agent.Info и расположения с безопасной диагностикой без фактических значений.",
+          "product_baseline": "59cd1b4a758ebc34d118b1286ee24a24de8226ae",
+          "product_revision": "8c97049c7dd0318322864ac8f4052d690e322ac7",
+          "ended_at": "2026-12-20T17:26:48.171449+00:00",
+          "outcome": "Effect get и list вернули полные совпадающие записи и каталог без дополнительной области вызова.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.get.scope/attempt-05.json",
+              "sha256": "97e88983be4d1aab6cb72108b2bed664a922fbb786516f21331fcae73020ffe8"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T17:17:18.825368+00:00"
+  "updated_at": "2026-12-20T17:26:48.782889+00:00"
 }
