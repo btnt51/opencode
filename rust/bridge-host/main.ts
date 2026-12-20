@@ -48,6 +48,7 @@ process.env.XDG_STATE_HOME = join(temporary, "state")
 import { createSDK, type Active, type IntegrationInput } from "./sdk"
 let networks: ShellNetwork | undefined
 let active: Active | undefined
+let activeDirectory: string | undefined
 const instances = new Map<
   string,
   {
@@ -108,7 +109,7 @@ const respond = (value: unknown) => {
 const failure = (id: unknown, code: string, error: unknown) =>
   respond({ id, ok: false, error: { code, message: message(error) } })
 
-const streams = generation(respond, failure)
+const streams = generation(respond, failure, { executable: claudeExecutable, configDirectory: claudeConfigDirectory })
 async function bounded<T>(work: Promise<T>, ms = 5000): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined
   try {
@@ -184,6 +185,7 @@ async function cleanup() {
       const controlled = await Promise.allSettled(controls)
       const closing = [networks?.shutdown(), modelSockets?.close(), streams.close(), ...(active ? [active.close()] : [])]
       active = undefined
+      activeDirectory = undefined
       for (const [instance, entry] of instances) {
         closing.push(entry.active.close().finally(() => entry.formatter === undefined ? reverse("instance.release", instance).then(() => {}) : Promise.resolve()))
         instances.delete(instance)
@@ -294,7 +296,7 @@ async function dispatch(request: Envelope, job: Job) {
         const pluginOptions = request.pluginOptions as Record<string, Record<string, unknown>> | undefined
         const sdk = await construct(mode, directory, plugins, instance, request.formatter, request.storage === true, pluginOptions, request.credentialScope as string | undefined)
         if (instance) instances.set(instance, { active: sdk, mode, directory, plugins, formatter: request.formatter, storage: request.storage === true, pluginOptions })
-        else active = sdk
+        else { active = sdk; activeDirectory = directory }
         await reply(instance ? { instance } : { mode })
       } catch {
         if (instance && request.formatter === undefined) await reverse("instance.release", instance)
@@ -655,7 +657,7 @@ async function execute(request: Envelope, explicit: boolean) {
   }
   if (model) {
     // generation validates the operation's public fields before its state check.
-    await streams.request(request, !!active)
+    await streams.request(request, !!active, activeDirectory)
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }

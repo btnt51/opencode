@@ -1,6 +1,10 @@
 export * as ClaudeQueryOptions from "./query-options.js"
 
+import type { LanguageModelV3FunctionTool } from "@ai-sdk/provider"
 import type { Options } from "@anthropic-ai/claude-agent-sdk"
+import { ToolHooks } from "../tools/hooks.js"
+import type { PendingTools } from "../tools/pending.js"
+import { ToolServer } from "../tools/server.js"
 import type { ClaudeIO } from "./io.js"
 
 // Claude Code features that duplicate opencode's. opencode's version wins (specs/v2/claude-agent-provider.md, "Turned Off").
@@ -69,4 +73,42 @@ export function base(input: {
     allowedTools: ["mcp__opencode__*"],
     verbatimPrompts: true,
   }
+}
+
+export async function session(input: {
+  readonly executable: string
+  readonly io: ClaudeIO.Interface
+  readonly connection?: Readonly<Record<string, string>>
+  readonly directory: string
+  readonly model: string
+  readonly effort?: Options["effort"]
+  readonly maxOutputTokens?: number
+  readonly system: NonNullable<Options["systemPrompt"]>
+  readonly tools: readonly LanguageModelV3FunctionTool[]
+  readonly pending: PendingTools.Interface
+  // Side calls run without saving a transcript
+  readonly persist: boolean
+  readonly resume?: string
+}): Promise<Options> {
+  const options: Options = {
+    ...base(input),
+    cwd: input.directory,
+    model: input.model,
+    effort: input.effort,
+    systemPrompt: input.system,
+    includePartialMessages: true,
+    persistSession: input.persist,
+    hooks: ToolHooks.make(input.pending),
+    mcpServers: {},
+  }
+  if (input.maxOutputTokens !== undefined) {
+    options.env = { ...options.env, CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(input.maxOutputTokens) }
+  }
+  if (input.tools.length > 0) options.mcpServers = { opencode: await ToolServer.make(input.tools, input.pending) }
+  if (input.resume !== undefined) {
+    options.resume = input.resume
+    return options
+  }
+  options.sessionId = crypto.randomUUID()
+  return options
 }

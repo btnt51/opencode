@@ -1,3 +1,4 @@
+import { ClaudeIO } from "./claude-agent/claude/io.js"
 import { Effect, Option, Schema } from "effect"
 import type { AccountInfo } from "@anthropic-ai/claude-agent-sdk"
 import { ClaudeProbe } from "./claude-agent/claude/probe.js"
@@ -44,7 +45,7 @@ export async function claudeAgent(
   const operations = new Set<Promise<unknown>>()
   // Only Claude's child environment sees its login directory. Bun and plugins
   // keep their isolated HOME, and this host never reads the saved login.
-  const io = { env: (): Record<string, string | undefined> => ({ ...process.env, ...(configDirectory ? { CLAUDE_CONFIG_DIR: configDirectory } : {}) }) }
+  const io = { ...ClaudeIO.real, which: () => executable, env: (): Record<string, string | undefined> => ({ ...process.env, ...(configDirectory ? { CLAUDE_CONFIG_DIR: configDirectory } : {}) }) }
   const refresh = (input: ConnectionSettings) => {
     checking = checking.then(async () => {
       if (abort.signal.aborted) return

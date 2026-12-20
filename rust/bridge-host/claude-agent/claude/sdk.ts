@@ -1,9 +1,9 @@
 export * as ClaudeSDK from "./sdk.js"
 
-import type { query } from "@anthropic-ai/claude-agent-sdk"
+import type { query, getSessionInfo, forkSession, deleteSession, getSessionMessages } from "@anthropic-ai/claude-agent-sdk"
 
 // Loaded on first use, so opencode starts without loading the SDK.
-let sdk: Promise<{ query: typeof query }> | undefined
+let sdk: Promise<{ query: typeof query; getSessionInfo: typeof getSessionInfo; forkSession: typeof forkSession; deleteSession: typeof deleteSession; getSessionMessages: typeof getSessionMessages }> | undefined
 
 export function load() {
   sdk ??= import("@anthropic-ai/claude-agent-sdk").catch((cause) => {
