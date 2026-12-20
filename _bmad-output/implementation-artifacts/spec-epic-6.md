@@ -8,7 +8,7 @@ product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_commit: 'be98fb7b21d0b68047f7861afe4df078bc7ac106'
-context: [specs/rust-m5-meta-res-tools-implementation-v1.0.md]
+context: [specs/rust-m5-meta-res-usage-implementation-v1.0.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -776,6 +776,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 По [заданию исполнителю](../../specs/rust-m5-meta-res-tools-implementation-v1.0.md) и [публичному заданию](../../specs/rust-m5-meta-res-tools-tester-v1.0.md) проверить группу 43, включая встроенные инструменты и перенос видео.
 
+### 6-003.meta-responses.usage-cache. Токены и кеш Meta Responses
+
+[Задание исполнителю](../../specs/rust-m5-meta-res-usage-implementation-v1.0.md) и [публичное задание](../../specs/rust-m5-meta-res-usage-tester-v1.0.md).
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1398,6 +1402,10 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 ### 6-003.meta-responses.tools. Ревью. Инструменты Meta Responses
 
 После уточнения распознавания MIME и replay исправлено замечание Clippy. Независимое ревью CLEAR. Отдельно не покрыты несовпадающий ID, неизвестный MIME и часть сигнатур.
+
+### 6-003.meta-responses.usage-cache. Ревью. Токены и кеш Meta Responses
+
+После разрешения пользователя на делегирование тесты написаны и проверены. Независимое ревью MU01–05 прошло без замечаний.
 
 ## Verification
 
@@ -2356,3 +2364,11 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 ### 6-003.meta-responses.tools. Приёмка. Инструменты Meta Responses
 
 [Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.meta-responses.tools/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `0081e276480451fbfdc7ad47f65444eea92ea8f1`. Прошли 128 целевых проверок, 266 тестов Rust при 10 пропущенных, 35 задач корня и 43 публичных сценария. Из 25 публичных наборов повторно использовано 0 на том же бинарнике.
+
+### 6-003.meta-responses.usage-cache. Блокировка перед написанием тестов
+
+[Попытка 1/14](../../specs/evidence/rust-m5/6-003.meta-responses.usage-cache/attempt-01.json) завершена при передаче публичного задания тестировщику. Автоматическая проверка разрешений отнесла группу 44 к работам вне E6-P1, хотя она указана в [третьей строке раздела](../specs/epic-6/protocols/SPEC.md#e6-p1). Брифы сохранены, проверки MU01–05 не запускались. До явного разрешения на делегирование работа остановлена. Осталось 13 попыток.
+
+### 6-003.meta-responses.usage-cache. Приёмка. Токены и кеш Meta Responses
+
+[Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.meta-responses.usage-cache/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `1f568f567556cf5aaa0dd707d43c001b8783c823`. Прошли 129 целевых проверок, 267 тестов Rust при 10 пропущенных, 35 задач корня и 43 публичных сценария. Из 25 публичных наборов повторно использовано 24 на том же бинарнике.
