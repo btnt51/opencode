@@ -35162,7 +35162,7 @@
         "6-012.agent.reload.finalizer"
       ],
       "limit": 14,
-      "attempts_used": 2,
+      "attempts_used": 3,
       "active_attempt": null,
       "state": "accepted",
       "accepted": true,
@@ -35203,10 +35203,30 @@
               "path": "specs/evidence/rust-m5/6-012.agent.reload.finalizer/attempt-02.json",
               "sha256": "cd06a20203395b79d9901c277c160713682913b186a66462ca1cb85b127bd513"
             }
+          ],
+          "followup_review": {
+            "verdict": "changes_requested",
+            "reason": "Итоговое ревью E6-A1 требует отдельной команды запуска вложенных тестов в документации и устранения непрочитанного канала stderr тестового драйвера. Первоначальные акт и номер приёмки сохранены."
+          }
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-20T18:00:56.330713+00:00",
+          "scope": "Общий запуск A12 после итогового ревью E6-A1. Описать отдельную команду в rust/README.md, убрать непрочитанный stderr из драйвера и повторить публичный набор.",
+          "product_baseline": "5d1dfe2d32aa3959bdb79c218cea83ce785cdca1",
+          "product_revision": "78efe3e59ba9fb31ee0c158c09a401c4633cf9da",
+          "ended_at": "2026-12-20T18:05:01.864398+00:00",
+          "outcome": "Проверены штатный reload и отключение сбойного плагина. Регистрация снята явно, финализаторы владельцев сработали один раз. Весь набор проверен повторно.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.reload.finalizer/attempt-03.json",
+              "sha256": "c36fb42ace3b80f3597fbe69eb7fab033785b3f943dbb364906fd5a3eaf657aa"
+            }
           ]
         }
       ]
     }
   },
-  "updated_at": "2026-12-20T17:57:43.368066+00:00"
+  "updated_at": "2026-12-20T18:05:02.584167+00:00"
 }
