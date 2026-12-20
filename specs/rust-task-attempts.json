@@ -34985,7 +34985,58 @@
           ]
         }
       ]
+    },
+    "M5.10.r.agent.list.finalizer": {
+      "budget_id": "M5.10.r.agent.list.finalizer",
+      "aliases": [
+        "6-012.agent.list.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.10.r.agent.list.finalizer не найдено. Акт 6-012 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:36:05.161556+00:00",
+          "scope": "Принять следующую строку E6-A1 по двум заданиям v1.1 через публичный контекст плагина с проверкой акта M0.53, результата и очистки.",
+          "product_baseline": "3216a872d6cc52f4d5f859eebac4c7605d7b81ae",
+          "check_result": "REVIEW",
+          "reason": "review_changes_requested",
+          "ended_at": "2026-12-20T17:38:52.734755+00:00",
+          "outcome": "A08. Вызывался отсутствующий plugin.reload вместо agent.reload. Проба удалённого RPC зависела от исчезнувшего агента, что не различало отсутствие самого RPC и отказ get. Статус проверялся без ожидания. Обнаружено до запуска.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.list.finalizer/attempt-01.json",
+              "sha256": "e49a3149ecc4ca68e3ce90a20bf27ddd86e96d5beaed043b6c7f861cfdbd6c20"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-20T17:38:53.429682+00:00",
+          "scope": "Исправить вызов reload и наблюдать именно исчезновение обработчика через независимый ping и ограниченное ожидание отключения.",
+          "product_baseline": "3216a872d6cc52f4d5f859eebac4c7605d7b81ae",
+          "product_revision": "1d2f92e8086a3453f1716c5f03308e7979f46922",
+          "ended_at": "2026-12-20T17:41:01.786873+00:00",
+          "outcome": "Повторный list не закрыл плагины. После сбоя agent.transform исчезли его записи и RPC, а второй плагин остался доступен. Каждый финализатор вызван один раз.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.list.finalizer/attempt-02.json",
+              "sha256": "0d629f59467527b0cffe9293f3fe297c5b044bcfa8f11c51ba0793dc217930d4"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T17:36:03.151523+00:00"
+  "updated_at": "2026-12-20T17:41:02.364749+00:00"
 }
