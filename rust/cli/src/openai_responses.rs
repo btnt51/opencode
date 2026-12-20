@@ -77,6 +77,7 @@ pub fn prepare_request(
             }
         } else if role == "assistant" {
             let mut hosted_items = BTreeSet::new();
+            let mut reasoning_items: BTreeMap<String, usize> = BTreeMap::new();
             for part in parts {
                 let metadata = &part["providerMetadata"][namespace];
                 match part["type"].as_str() {
@@ -85,7 +86,9 @@ pub fn prepare_request(
                             continue;
                         }
                         let text = part["text"].as_str().unwrap_or("");
-                        let encrypted = metadata.get("reasoningEncryptedContent");
+                        let encrypted = metadata
+                            .get("reasoningEncryptedContent")
+                            .filter(|value| !meta || value.is_string() || value.is_null());
                         if text.is_empty()
                             && encrypted
                                 .is_none_or(|value| value.as_str().is_none_or(str::is_empty))
@@ -93,11 +96,34 @@ pub fn prepare_request(
                             continue;
                         }
                         let mut item = json!({"type":"reasoning","summary":if text.is_empty() { vec![] } else { vec![json!({"type":"summary_text","text":text})] }});
-                        if let Some(id) = metadata.get("itemId") {
+                        if let Some(id) = metadata.get("itemId").filter(|id| {
+                            !meta
+                                || id.as_str().is_some_and(|id| {
+                                    id.split_once('_').is_some_and(|(prefix, suffix)| {
+                                        !prefix.is_empty() && !suffix.is_empty()
+                                    })
+                                })
+                        }) {
                             item["id"] = id.clone();
                         }
                         if let Some(encrypted) = encrypted {
                             item["encrypted_content"] = encrypted.clone();
+                        }
+                        if meta {
+                            if let Some(id) = item["id"].as_str() {
+                                if let Some(index) = reasoning_items.get(id).copied() {
+                                    input[index]["summary"].as_array_mut().unwrap().extend(
+                                        item["summary"].as_array().unwrap().iter().cloned(),
+                                    );
+                                    if let Some(encrypted) =
+                                        encrypted.filter(|value| value.is_string())
+                                    {
+                                        input[index]["encrypted_content"] = encrypted.clone();
+                                    }
+                                    continue;
+                                }
+                                reasoning_items.insert(id.to_owned(), input.len());
+                            }
                         }
                         input.push(item);
                     }
