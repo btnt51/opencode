@@ -1,3 +1,4 @@
+import type { ClaudeInput, claudeAgent } from "./claude-agent"
 import type { VcsInput } from "./vcs"
 import type { StorageScanOptions, StorageScanResult } from "@opencode/plugin/storage"
 import { isAbsolute } from "node:path"
@@ -30,6 +31,7 @@ export type IntegrationInput =
   | { operation: "complete"; integrationID: string; attemptID: string; code: string }
 
 export type Active = {
+  claude?: (input: ClaudeInput, signal: AbortSignal) => Promise<unknown>
   vcs?: (operation: "info" | "diff", input: VcsInput, signal: AbortSignal) => Promise<unknown>
   commands?: () => Promise<unknown>
   publicCall?: (rpcID: string, method: string, input: unknown, signal: AbortSignal) => Promise<unknown>
@@ -109,6 +111,8 @@ export async function createSDK(
   nativeStorage = false,
   pluginOptions: Record<string, Record<string, unknown>> = {},
   credentialScope?: string,
+  claudeExecutable?: string,
+  claudeConfigDirectory?: string,
 ): Promise<Active> {
   if (formatter) {
     const { createFormatter } = await import("./formatter")
@@ -360,9 +364,11 @@ export async function createSDK(
   const pluginScopes: Scope.Closeable[] = []
   const commandNames = new Set<Set<string>>()
   const publicRpcs = new Set<{ id: string; call: (method: string, input: unknown) => Effect.Effect<unknown, unknown> }>()
+  let claude: Awaited<ReturnType<typeof claudeAgent>> | undefined
   let closing: Promise<void> | undefined
   const close = () =>
     (closing ??= (async () => {
+      await claude?.close()
       await Promise.allSettled(operations)
       for (const pluginScope of pluginScopes.toReversed()) await Effect.runPromise(Scope.close(pluginScope, Exit.void))
       await Effect.runPromise(Scope.close(scope, Exit.void))
@@ -508,8 +514,13 @@ export async function createSDK(
       signal,
       !!instance && nativeStorage,
     )
+    if (nativeStorage) {
+      const { claudeAgent } = await import("./claude-agent")
+      claude = await claudeAgent(directory, storageCalls("opencode.provider.claude-agent", instance, reverse), claudeExecutable, claudeConfigDirectory)
+    }
     return {
       close,
+      claude: claude ? (input, signal) => claude!.call(input, signal) : undefined,
       list: () => Effect.runPromise(sdk.agent.list({ location })),
       pluginList: async () => inventory((await Effect.runPromise(sdk.plugin.list({ location }))).data),
       commands: async () => {

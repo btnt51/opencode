@@ -99,8 +99,26 @@ impl Config {
         self.entries.push(entry);
     }
 
+    pub(super) fn claude_models(&self, discovered: &[Value]) -> Vec<Value> {
+        let mut config = Self {
+            entries: self.entries.clone(),
+            providers: Vec::new(),
+            models: Vec::new(),
+        };
+        config.fold_with_claude(discovered);
+        config
+            .models
+            .into_iter()
+            .filter(|model| model["providerID"] == "claude-agent")
+            .collect()
+    }
+
     fn fold(&mut self) {
-        let ids: Vec<_> = self
+        self.fold_with_claude(&[]);
+    }
+
+    fn fold_with_claude(&mut self, claude: &[Value]) {
+        let mut ids: Vec<_> = self
             .entries
             .iter()
             .filter_map(|entry| entry["info"]["providers"].as_object())
@@ -110,10 +128,51 @@ impl Config {
                 })
             })
             .collect();
+        if !claude.is_empty() && !ids.iter().any(|id| id == "claude-agent") {
+            ids.push("claude-agent".into());
+        }
         if ids.is_empty() {
             return;
         }
         let (mut providers, mut bases) = catalog::load(&ids);
+        if ids.iter().any(|id| id == "claude-agent") {
+            providers.insert("claude-agent".into(), json!({"id":"claude-agent","name":"Claude Agent","activation":"auto","package":"aisdk:@opencode/claude-agent"}));
+            let prices = catalog::claude_prices();
+            bases.insert(
+                "claude-agent".into(),
+                Value::Object(
+                    claude
+                        .iter()
+                        .map(|model| {
+                            let mut model = model.clone();
+                            let source = model["priceSource"].as_str().unwrap_or("");
+                            let id = model["resolvedModel"]
+                                .as_str()
+                                .unwrap_or_else(|| model["id"].as_str().unwrap_or(""));
+                            let id = id.strip_suffix("[1m]").unwrap_or(id);
+                            let priced = prices.get(source);
+                            model["cost"] = priced
+                                .and_then(|priced| {
+                                    priced
+                                        .get(id)
+                                        .or_else(|| {
+                                            priced.get(id.strip_prefix("anthropic.").unwrap_or(id))
+                                        })
+                                        .or_else(|| priced.get(format!("{id}@default")))
+                                })
+                                .cloned()
+                                .unwrap_or_else(|| json!([]));
+                            model.as_object_mut().unwrap().remove("priceSource");
+                            model.as_object_mut().unwrap().remove("resolvedModel");
+                            (model["id"].as_str().unwrap().to_owned(), model)
+                        })
+                        .collect(),
+                ),
+            );
+            if !claude.is_empty() {
+                providers.get_mut("claude-agent").unwrap()["activation"] = json!("enabled");
+            }
+        }
         let catalog_packages: Map<String, Value> = providers
             .iter()
             .filter_map(|(id, provider)| {
@@ -333,7 +392,11 @@ impl Config {
                 {
                     model["enabled"] = json!(false);
                 }
-                if let Some(settings) = model.get_mut("settings").and_then(Value::as_object_mut) {
+                if let Some(settings) = model
+                    .get_mut("settings")
+                    .and_then(Value::as_object_mut)
+                    .filter(|_| provider_id != "claude-agent")
+                {
                     for key in [
                         "timeout",
                         "headerTimeout",
@@ -345,7 +408,7 @@ impl Config {
                     }
                 }
                 if provider["activation"] == "enabled"
-                    && model["enabled"] == true
+                    && (model["enabled"] == true || provider_id == "claude-agent")
                     && !(enabled("OPENCODE_DISABLE_FREE_MODELS")
                         && matches!(provider_id.as_str(), "opencode" | "opencode-go")
                         && !model["cost"].as_array().is_some_and(|costs| {

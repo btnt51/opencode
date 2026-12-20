@@ -129,3 +129,38 @@ pub(super) fn released(value: &str) -> i64 {
     ];
     (days + months[..(month - 1) as usize].iter().sum::<i64>() + day - 1) * 86400000
 }
+
+// Derive Claude's price lookup from the existing production catalog once.
+// This keeps the bridge independent of a second shipped copy of the prices.
+pub(super) fn claude_prices() -> &'static Map<String, Value> {
+    static PRICES: std::sync::LazyLock<Map<String, Value>> = std::sync::LazyLock::new(|| {
+        serde_json::from_str::<Vec<Value>>(SNAPSHOT)
+            .expect("bundled models.dev snapshot is JSON")
+            .into_iter()
+            .filter(|provider| {
+                matches!(
+                    provider["info"]["id"].as_str(),
+                    Some("anthropic" | "amazon-bedrock" | "google-vertex" | "azure")
+                )
+            })
+            .map(|provider| {
+                let models = provider["models"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|model| {
+                        (
+                            model["id"].as_str().unwrap().to_owned(),
+                            model["cost"].clone(),
+                        )
+                    })
+                    .collect();
+                (
+                    provider["info"]["id"].as_str().unwrap().to_owned(),
+                    Value::Object(models),
+                )
+            })
+            .collect()
+    });
+    &PRICES
+}

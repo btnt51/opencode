@@ -1313,6 +1313,7 @@ struct Bridge {
     input: std::process::ChildStdin,
     receive: mpsc::UnboundedReceiver<Value>,
     received: Arc<tokio::sync::Notify>,
+    idle_received: Option<Arc<tokio::sync::Notify>>,
     pending: std::collections::HashMap<String, tokio::sync::oneshot::Sender<Value>>,
     state: super::State,
     storage: Arc<Mutex<Connection>>,
@@ -1341,20 +1342,29 @@ impl Bridge {
         let (send, receive) = mpsc::unbounded_channel();
         let received = Arc::new(tokio::sync::Notify::new());
         let wake = received.clone();
+        let idle_received = c.tui_compat.then(|| Arc::new(tokio::sync::Notify::new()));
+        let idle_wake = idle_received.clone();
         std::thread::spawn(move || {
             let _ = super::forward(BufReader::new(output), |frame| {
                 let value = serde_json::from_slice(frame).map_err(io::Error::other)?;
                 send.send(value).map_err(io::Error::other)?;
                 wake.notify_one();
+                if let Some(wake) = &idle_wake {
+                    wake.notify_one();
+                }
                 Ok(())
             });
             wake.notify_one();
+            if let Some(wake) = &idle_wake {
+                wake.notify_one();
+            }
         });
         Ok(Self {
             child,
             input,
             receive,
             received,
+            idle_received,
             pending: std::collections::HashMap::new(),
             state: super::State::default(),
             storage,

@@ -71,6 +71,55 @@ pub(super) async fn route(
                 .unwrap(),
         );
     }
+    if path == "/api/integration/claude-agent"
+        || path == "/api/integration/claude-agent/connect/external"
+    {
+        let input = match (method, path.ends_with("/external")) {
+            ("GET", false) => json!({"operation":"get"}),
+            ("POST", true)
+                if body["methodID"] == "claude-login"
+                    && body.get("label").is_none_or(Value::is_string) =>
+            {
+                if !connectable(api, "claude-agent") {
+                    return Some(reply(
+                        400,
+                        json!({"kind":"integration_policy","message":"Blocked by configuration policy: connecting claude-agent is not allowed"}),
+                    ));
+                }
+                let mut input = json!({"operation":"connect","methodID":"claude-login"});
+                if let Some(label) = body.get("label") {
+                    input["label"] = label.clone();
+                }
+                for provider in &api.config.providers {
+                    if provider["id"] == "claude-agent" {
+                        for key in ["settings", "headers", "body"] {
+                            if let Some(value) = provider.get(key) {
+                                input[key] = value.clone();
+                            }
+                        }
+                    }
+                }
+                input
+            }
+            _ => return Some(failure(400, "Invalid Claude Agent connection")),
+        };
+        let value = match rpc(state, json!({"op":"claude.call","input":input})).await {
+            Ok(value) => value,
+            Err(status) => return Some(failure(status, "Claude Agent unavailable")),
+        };
+        if method == "POST" {
+            return Some(
+                Response::builder()
+                    .status(204)
+                    .body(Full::new(Bytes::new()).boxed_unsync())
+                    .unwrap(),
+            );
+        }
+        return Some(reply(
+            200,
+            json!({"location":{"directory":api.directory},"data":value}),
+        ));
+    }
     let suffix = path.strip_prefix("/api/integration")?;
     if !suffix.is_empty() && !suffix.starts_with('/') {
         return None;
@@ -117,7 +166,7 @@ pub(super) async fn route(
         }
     }
     let integration_id = input["integrationID"].as_str().unwrap_or("").to_owned();
-    let value = match rpc(state, json!({"op":"integration.call","input":input})).await {
+    let mut value = match rpc(state, json!({"op":"integration.call","input":input})).await {
         Ok(value) => value,
         Err(404) if operation == "get" => {
             return Some(reply(
@@ -127,6 +176,18 @@ pub(super) async fn route(
         }
         Err(status) => return Some(failure(status, "Integration operation unavailable")),
     };
+    if operation == "list" && connectable(api, "claude-agent") {
+        if let Ok(claude) = rpc(
+            state,
+            json!({"op":"claude.call","input":{"operation":"get"}}),
+        )
+        .await
+        {
+            if let Some(integrations) = value.as_array_mut() {
+                integrations.push(claude);
+            }
+        }
+    }
     if operation == "get" && value["_tag"] == "IntegrationNotFoundError" {
         return Some(reply(404, value));
     }

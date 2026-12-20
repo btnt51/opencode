@@ -1379,6 +1379,81 @@ impl Engine {
             }
             return Ok(Some(json!(c.mcp_auth.servers())));
         }
+        if op == "claude.call" {
+            if !adapter || !c.tui_compat || !r["input"].is_object() {
+                return Err("INVALID_REQUEST");
+            }
+            if r["input"]["operation"] == "models" {
+                let saved: Option<String> = self.adapter.db.lock().unwrap().query_row(
+                    "SELECT value FROM plugin_storage WHERE plugin_id='opencode.provider.claude-agent' AND key='public-models'", [], |row| row.get(0)
+                ).optional().map_err(|_| "STORAGE_FAILED")?;
+                return saved
+                    .map(|value| serde_json::from_str(&value).map_err(|_| "STORAGE_FAILED"))
+                    .transpose()
+                    .map(|value| Some(value.unwrap_or_else(|| json!([]))));
+            }
+            if self.adapter.integration_state.load(Ordering::SeqCst) != 1 {
+                return Err("NOT_FOUND");
+            }
+            if r["input"]["operation"] == "text" {
+                if c.provider_disabled {
+                    return Err("PROVIDER_DISABLED");
+                }
+                if self.waits.len() >= 8 {
+                    return Err("BUSY");
+                }
+                let bridge = self.adapter.bridge.clone();
+                let request = r.clone();
+                let public = id.clone();
+                let task = tokio::spawn(async move {
+                    let mut bridge = bridge.lock().await;
+                    let selection = if c.plugins.is_null() {
+                        json!({"mode":"effect","paths":[]})
+                    } else {
+                        c.plugins.clone()
+                    };
+                    let instance = bridge
+                        .instances
+                        .iter()
+                        .find(|(saved, _)| {
+                            *saved == json!({"directory":c.directory,"plugins":selection})
+                        })
+                        .map(|(_, handle)| handle.clone());
+                    let result = if let Some(instance) = instance {
+                        bridge.call(json!({"op":"claude.call","instance":instance,"input":request["input"],"timeoutMs":70000})).await
+                    } else {
+                        Err("NOT_FOUND")
+                    };
+                    reply(public, result);
+                });
+                self.seq += 1;
+                let (detach, _) = watch::channel(false);
+                self.waits.insert(
+                    self.seq,
+                    Wait {
+                        id,
+                        detach,
+                        task,
+                        resume: false,
+                        cancel: None,
+                    },
+                );
+                return Ok(None);
+            }
+            let selection = if c.plugins.is_null() {
+                json!({"mode":"effect","paths":[]})
+            } else {
+                c.plugins.clone()
+            };
+            let mut bridge = self.adapter.bridge.try_lock().map_err(|_| "BUSY")?;
+            let instance = bridge
+                .instances
+                .iter()
+                .find(|(saved, _)| *saved == json!({"directory":c.directory,"plugins":selection}))
+                .map(|(_, handle)| handle.clone())
+                .ok_or("NOT_FOUND")?;
+            return bridge.call(json!({"op":"claude.call","instance":instance,"input":r["input"],"timeoutMs":70000})).await.map(Some);
+        }
         if op == "integration.call" {
             if !adapter || !c.tui_compat || !r["input"].is_object() {
                 return Err("INVALID_REQUEST");
@@ -2613,19 +2688,56 @@ pub(super) async fn run_ready(
         }
     }
     let mut engine = Engine::new(c, db, bridge, client);
+    // Discovery can finish after the connect RPC returns. Service its storage
+    // callbacks even when no HTTP request or Session is using the bridge.
+    let idle_received = engine.adapter.bridge.lock().await.idle_received.clone();
+    if let Some(received) = idle_received {
+        let idle_bridge = Arc::downgrade(&engine.adapter.bridge);
+        tokio::spawn(async move {
+            loop {
+                received.notified().await;
+                let Some(bridge) = idle_bridge.upgrade() else {
+                    return;
+                };
+                let mut bridge = bridge.lock().await;
+                loop {
+                    match bridge.receive.try_recv() {
+                        Ok(frame) => {
+                            if bridge.dispatch_pending(&frame) {
+                                continue;
+                            }
+                            if frame["bridge"] == "m1c" && frame["kind"] == "call" {
+                                let reply = bridge.reverse(&frame);
+                                if bridge.send(&reply).is_err() {
+                                    return;
+                                }
+                            }
+                        }
+                        Err(mpsc::error::TryRecvError::Empty) => break,
+                        Err(mpsc::error::TryRecvError::Disconnected) => return,
+                    }
+                }
+            }
+        });
+    }
     engine.adapter.c.mcp_auth.start(engine.adapter.db.clone());
     for profile in engine.adapter.c.locations.values() {
         profile.mcp_auth.start(engine.adapter.db.clone());
     }
-    if engine.adapter.c.tui_compat && !engine.adapter.c.plugins.is_null() {
+    if engine.adapter.c.tui_compat {
         let adapter = engine.adapter.clone();
         tokio::spawn(async move {
             let profile = &adapter.c;
+            let selection = if profile.plugins.is_null() {
+                json!({"mode":"effect","paths":[]})
+            } else {
+                profile.plugins.clone()
+            };
             let opened = adapter
                 .bridge
                 .lock()
                 .await
-                .instance(profile, &profile.plugins)
+                .instance(profile, &selection)
                 .await;
             adapter
                 .integration_state

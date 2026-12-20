@@ -1,3 +1,4 @@
+import type { ClaudeInput } from "./claude-agent"
 import type { VcsInput } from "./vcs"
 import { mkdtemp, rm } from "node:fs/promises"
 import { statSync } from "node:fs"
@@ -17,6 +18,9 @@ const output = process.stdout.write.bind(process.stdout)
 Object.assign(console, new Console(process.stderr, process.stderr))
 const formatterEnvironment = Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
 const packageRegistry = process.env.npm_config_registry ?? process.env.NPM_CONFIG_REGISTRY
+// An explicit local executable is a host capability, not plugin environment.
+const claudeExecutable = process.env.OPENCODE_CLAUDE_PATH || Bun.which("claude") || undefined
+const claudeConfigDirectory = process.env.CLAUDE_CONFIG_DIR || (process.env.HOME ? join(process.env.HOME, ".claude") : undefined)
 const temporary = await mkdtemp(join(tmpdir(), "opencode-rust-bridge-"))
 // Configuration and credentials from the invoking shell are not bridge inputs.
 const inherited = new Set([
@@ -149,6 +153,8 @@ async function construct(
     storage,
     pluginOptions,
     credentialScope,
+    claudeExecutable,
+    claudeConfigDirectory,
   )
   try {
     return await bounded(work, 60000)
@@ -375,6 +381,22 @@ async function dispatch(request: Envelope, job: Job) {
       await reply(await invoke(selected.vcs(request.operation as "info" | "diff", request.input, job.abort.signal)))
       return
     }
+    if (request.op === "claude.call") {
+      const input = request.input
+      if (!input || typeof input !== "object" || Array.isArray(input)) throw new BridgeError("INVALID_REQUEST")
+      const fields = input as Record<string, unknown>
+      for (const key of ["settings", "body", "headers"]) {
+        const value = fields[key]
+        if (value !== undefined && (!value || typeof value !== "object" || Array.isArray(value))) throw new BridgeError("INVALID_REQUEST")
+      }
+      if (fields.headers !== undefined && Object.values(fields.headers as Record<string, unknown>).some((value) => typeof value !== "string")) throw new BridgeError("INVALID_REQUEST")
+      if (!["models", "get", "connect", "text"].includes(String(fields.operation)) ||
+        (fields.operation === "connect" && (fields.methodID !== "claude-login" || fields.label !== undefined && typeof fields.label !== "string")) ||
+        (fields.operation === "text" && (typeof fields.modelID !== "string" || !fields.modelID.length || typeof fields.prompt !== "string"))) throw new BridgeError("INVALID_REQUEST")
+      if (!selected.claude) throw new BridgeError("INVALID_STATE")
+      await reply(await invoke(selected.claude(input as ClaudeInput, job.abort.signal)))
+      return
+    }
     if (request.op === "integration.call") {
       const input = integrationInput(request.input)
       if (!input || !selected.integration) throw new BridgeError("INVALID_REQUEST")
@@ -567,7 +589,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "application.call", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
+    !["snapshot.project", "snapshot.restore", "snapshot.capture", "snapshot.diff", "open", "instance.open", "instance.reload", "instance.dispose", "application.call", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "claude.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http", "form.scalar", "shell.network.open", "shell.network.close", "close"].includes(
       request.op,
     ) &&
     !model
@@ -637,7 +659,7 @@ async function execute(request: Envelope, explicit: boolean) {
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }
-  if ((["application.call", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
+  if ((["application.call", "plugins.list", "agents.list", "skills.list", "vcs.call", "integration.call", "claude.call", "rpc.call", "session.retry", "model.request", "model.execute", "model.prepare", "model.http"].includes(request.op)) && request.instance === undefined && !active) {
     await failure(request.id, "INVALID_STATE", "SDK is not open")
     return
   }

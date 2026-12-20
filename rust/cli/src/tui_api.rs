@@ -1513,11 +1513,39 @@ async fn route_api(
                         .flat_map(|kind| {
                             api.config.models.iter().filter(move |model| {
                                 model["type"].as_str().unwrap_or("chat") == kind
+                                    && model["providerID"] != "claude-agent"
                             })
                         })
                         .cloned()
                         .collect()
                 };
+                let mut data = data;
+                if types.iter().any(|kind| kind == "chat") {
+                    match rpc(
+                        state,
+                        json!({"op":"claude.call","input":{"operation":"models"}}),
+                    )
+                    .await
+                    {
+                        Ok(models) => {
+                            data.extend(
+                                api.config
+                                    .claude_models(
+                                        models.as_array().map(Vec::as_slice).unwrap_or(&[]),
+                                    )
+                                    .into_iter()
+                                    .filter(|model| {
+                                        model["enabled"] != false
+                                            && types.iter().any(|kind| {
+                                                model["type"].as_str().unwrap_or("chat") == kind
+                                            })
+                                    }),
+                            );
+                        }
+                        Err(404) | Err(503) => {}
+                        Err(status) => return failure(status, "Claude Agent catalog unavailable"),
+                    }
+                }
                 Some(json!({"location":location,"data":data}))
             }
             "/api/model/default" => Some(
@@ -1583,6 +1611,41 @@ async fn route_api(
                     .map(|model| json!({"providerID":model["providerID"],"id":model["id"]}))
             })
             .unwrap_or(Value::Null);
+        if model["providerID"] == "claude-agent" {
+            let Some(prompt) = body["prompt"].as_str() else {
+                return failure(400, "Invalid prompt");
+            };
+            let catalog = match rpc(
+                state,
+                json!({"op":"claude.call","input":{"operation":"models"}}),
+            )
+            .await
+            {
+                Ok(value) => value,
+                Err(status) => return failure(status, "Claude Agent catalog unavailable"),
+            };
+            let models = api
+                .config
+                .claude_models(catalog.as_array().map(Vec::as_slice).unwrap_or(&[]));
+            let selected = models.iter().find(|entry| entry["id"] == model["id"]);
+            let Some(selected) = selected else {
+                return reply(
+                    404,
+                    json!({"_tag":"ModelNotFoundError","providerID":"claude-agent","modelID":model["id"],"message":format!("Model not found: claude-agent/{}", model["id"].as_str().unwrap_or(""))}),
+                );
+            };
+            let mut input =
+                json!({"operation":"text","prompt":prompt,"modelID":selected["modelID"]});
+            for key in ["settings", "headers", "body"] {
+                if let Some(value) = selected.get(key) {
+                    input[key] = value.clone();
+                }
+            }
+            return match rpc(state, json!({"op":"claude.call","input":input})).await {
+                Ok(value) => reply(200, json!({"data":value})),
+                Err(status) => failure(status, "Generation unavailable"),
+            };
+        }
         if api.base_catalog.find(&model).is_none() {
             return reply(
                 404,
