@@ -1,6 +1,9 @@
 import json
 import select
 import subprocess
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
 
 
 class Bridge:
@@ -39,7 +42,8 @@ class Bridge:
         if response.get("id") != request_id:
             raise AssertionError("bridge reply id did not match request")
         if response.get("ok") is not True or "result" not in response:
-            raise AssertionError("public bridge operation failed")
+            code = response.get("error", {}).get("code") if isinstance(response.get("error"), dict) else None
+            raise AssertionError(f"public bridge operation {op} failed with code {code}")
         return response["result"]
 
     def finish(self):
@@ -65,8 +69,16 @@ class Bridge:
     def abort(self):
         try:
             if self.process.poll() is None:
-                self.process.kill()
-            self.process.wait(timeout=5)
+                if self.process.stdin and not self.process.stdin.closed:
+                    try:
+                        self.process.stdin.close()
+                    except BaseException:
+                        pass
+                try:
+                    self.process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    self.process.kill()
+                    self.process.wait(timeout=5)
         except BaseException:
             pass
         finally:
@@ -83,3 +95,29 @@ class Bridge:
     def close(self):
         self.call("close")
         self.finish()
+
+
+@contextmanager
+def session(binary, bun, host, cwd, mode, plugin):
+    with tempfile.TemporaryDirectory(prefix="agent-context-") as temp:
+        workspace = str(Path(temp).resolve())
+        bridge = Bridge(binary, bun, host, cwd)
+        instance = None
+        try:
+            opened = bridge.call(
+                "instance.open",
+                timeout=70,
+                mode=mode,
+                directory=workspace,
+                plugins=[str(Path(plugin).resolve())],
+            )
+            instance = opened.get("instance")
+            if not isinstance(instance, str):
+                raise AssertionError("public bridge did not return an instance handle")
+            yield bridge, workspace, instance
+            bridge.dispose(instance)
+            instance = None
+            bridge.close()
+        except BaseException:
+            bridge.abort()
+            raise
