@@ -265,6 +265,25 @@ OPENCODE_BRIDGE_HOST="$PWD/bridge-host/main.ts" \
 python3 -m unittest discover -s e2e -p 'test_*.py'
 ```
 
+### V2 agent plugin checks (E6-A1)
+
+The discovery command above skips the nested `agent-context` directory. Run this
+additional suite from `rust/e2e/` when checking the agent context API.
+
+```sh
+python3 -m unittest discover -s tests/agent-context -p 'test_a*.py' -v
+```
+
+These checks use Python 3's standard `unittest` module, a release build of
+`opencode-rust`, Bun and the TypeScript bridge host. Install the matching workspace
+dependencies so the host can resolve `@opencode/sdk` and the test plugins can
+resolve `@opencode/plugin`, `@opencode/schema` and `effect`.
+
+The driver defaults to `rust/target/release/opencode-rust`, Bun on `PATH` and
+`rust/bridge-host/main.ts`. Set `OPENCODE_RUST_BIN`, `OPENCODE_BUN` or
+`OPENCODE_BRIDGE_HOST` in the test environment to override the corresponding path.
+An invalid override fails setup.
+
 Host typechecking runs separately because this directory is outside the Bun
 workspace: run `bun typecheck` from `rust/bridge-host`. Rust fmt, check, clippy,
 test and build run from `rust/`, with `--locked --offline` where applicable.

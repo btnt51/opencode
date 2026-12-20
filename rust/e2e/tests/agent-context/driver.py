@@ -42,7 +42,6 @@ class Bridge:
             cwd=cwd,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
             text=True,
             bufsize=1,
         )
@@ -83,10 +82,10 @@ class Bridge:
             self.process.communicate(timeout=10)
             if self.process.returncode != 0:
                 raise AssertionError("bridge did not exit successfully")
-            for pipe in (self.process.stdin, self.process.stdout, self.process.stderr):
-                if not pipe.closed:
+            for pipe in (self.process.stdin, self.process.stdout):
+                if pipe is not None and not pipe.closed:
                     pipe.close()
-            if not all(pipe.closed for pipe in (self.process.stdin, self.process.stdout, self.process.stderr)):
+            if not all(pipe is None or pipe.closed for pipe in (self.process.stdin, self.process.stdout)):
                 raise AssertionError("bridge pipes were not closed")
         except subprocess.TimeoutExpired:
             self.abort()
@@ -111,9 +110,9 @@ class Bridge:
         except BaseException:
             pass
         finally:
-            for pipe in (self.process.stdin, self.process.stdout, self.process.stderr):
+            for pipe in (self.process.stdin, self.process.stdout):
                 try:
-                    if not pipe.closed:
+                    if pipe is not None and not pipe.closed:
                         pipe.close()
                 except BaseException:
                     pass
