@@ -1,0 +1,4 @@
+# Реализация M5.03.r.meta-responses.reasoning-continuation v1.0
+
+Группа 41, база 1f568f5675. Только rust/target/seq-refactor-worktree/rust/cli/src/openai_responses.rs, при необходимости openai_chat.rs. Тесты пишет другой агент. Сохранить чужие правки, существующие маршруты и M4. Эталон 0cb1d0f04eade50562487292f53f5146cb07734d, packages/ai/src/protocols/{meta-responses,open-responses}.ts, lowerReasoning/lowerMessages. Наблюдения 1586/1596 только для общего reducer, продолжение по коду.
+MR01–05. Выполнить [контракт](rust-m5-meta-res-reason-tester-v1.0.md). Для Meta в пределах одного assistant при повторном item ID объединить summary по порядку, сохранить последнее строковое encrypted_content. Учитывать правила допустимого itemID из pin. Границы фрагментов в событиях и reducer и дедупликацию terminal по индексу сохранить. Без Session, WS, previous_response_id, новых API, изменения тестов и фикстур. Проверки проводит координатор.

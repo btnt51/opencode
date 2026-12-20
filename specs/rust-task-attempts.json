@@ -34221,7 +34221,70 @@
           "product_revision": "1f568f567556cf5aaa0dd707d43c001b8783c823"
         }
       ]
+    },
+    "M5.03.r.meta-responses.reasoning-continuation": {
+      "budget_id": "M5.03.r.meta-responses.reasoning-continuation",
+      "aliases": [
+        "6-003.meta-responses.reasoning-continuation"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Общий журнал с псевдонимами, история Git всех веток, отчёт предыдущего запуска эпика 6 и закрытие M4.",
+        "prior_records": [
+          "Проверены журналы корня и рабочих деревьев seq-refactor-worktree и continuation-worktree, git log --all по ID, истории актов и отчёт эпика 6. Предыдущего исполнения 6-003.meta-responses.reasoning-continuation не найдено."
+        ],
+        "result": "Прежних циклов M5.03.r.meta-responses.reasoning-continuation не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T08:59:27.800706+00:00",
+          "scope": "Группа 41. Meta Responses reasoning-continuation.",
+          "ended_at": "2026-12-20T09:11:45.292147+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.meta-responses.reasoning-continuation/attempt-01.json",
+              "sha256": "53c9cb0d5023b065f0a66e0637e1a4eda248c32c6bacb142e54fee1ed876773b"
+            }
+          ],
+          "reason": "MR04. Два теста прошли, один ошибочно ожидал encrypted content на первой части. Pin open-responses.ts:1072,1406 и schema/events.ts:556 подтверждают отсутствие этого поля у первой части."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T09:11:45.626916+00:00",
+          "scope": "MR04. Уточнить точное ожидание первой части, проверить отсутствие previous_response_id и повторить ревью и регрессии.",
+          "ended_at": "2026-12-20T09:50:31.696098+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.meta-responses.reasoning-continuation/attempt-02.json",
+              "sha256": "b3f2657b884abd4e5ed899f89227e1af7448020817f657fd3442ca1166488cc2"
+            }
+          ],
+          "reason": "MR05. 270 тестов Rust прошли, 10 пропущено, все публичные наборы завершились успешно. При ревью найден пробел проверки отсутствия previous_response_id во втором сценарии. Хеш бинарника b7c5656368cb1bc095ef2475960fdb8171aafa14abae3fe2498111b8b8046c5d."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-20T09:50:31.929133+00:00",
+          "scope": "Перенести проверку MR05 в общую функцию обоих сценариев, повторить проверки и ревью.",
+          "ended_at": "2026-12-20T09:54:28.691432+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-003.meta-responses.reasoning-continuation/attempt-03.json",
+              "sha256": "97aa914e9b73dd0861cd98ba7298546604801d2da862d06d7c0cce298ec1b1bb"
+            }
+          ],
+          "outcome": "Группа 41. Продолжение ответа Meta Responses. MR01–05.",
+          "product_revision": "449ed73ba7de5c7e61aee9cb1d2219238b24a95a"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T08:59:17.496934+00:00"
+  "updated_at": "2026-12-20T09:54:28.691432+00:00"
 }

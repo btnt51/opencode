@@ -8,7 +8,7 @@ product_baseline: '9e65a70decbc05dd9490365f04526d3514bffe30'
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_commit: 'be98fb7b21d0b68047f7861afe4df078bc7ac106'
-context: [specs/rust-m5-meta-res-usage-implementation-v1.0.md]
+context: [specs/rust-m5-meta-res-reason-implementation-v1.1.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -780,6 +780,10 @@ Linux ARM64. Применять [принятый эталон M0](../../specs/r
 
 [Задание исполнителю](../../specs/rust-m5-meta-res-usage-implementation-v1.0.md) и [публичное задание](../../specs/rust-m5-meta-res-usage-tester-v1.0.md).
 
+### 6-003.meta-responses.reasoning-continuation. Продолжение ответа Meta Responses
+
+[Задание исполнителю](../../specs/rust-m5-meta-res-reason-implementation-v1.1.md) и [публичное задание](../../specs/rust-m5-meta-res-reason-tester-v1.1.md).
+
 ## Review Triage Log
 
 ### 6-001. Первый проход
@@ -1406,6 +1410,10 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 ### 6-003.meta-responses.usage-cache. Ревью. Токены и кеш Meta Responses
 
 После разрешения пользователя на делегирование тесты написаны и проверены. Независимое ревью MU01–05 прошло без замечаний.
+
+### 6-003.meta-responses.reasoning-continuation. Ревью. Продолжение ответа Meta Responses
+
+Исправлено ожидание метаданных первой части MR04 согласно 2.3.2. После замечания MR05 отсутствие previous_response_id проверяется во всех четырёх POST. Повторное ревью CLEAR.
 
 ## Verification
 
@@ -2372,3 +2380,7 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 ### 6-003.meta-responses.usage-cache. Приёмка. Токены и кеш Meta Responses
 
 [Приёмка на попытке 2/14](../../specs/evidence/rust-m5/6-003.meta-responses.usage-cache/attempt-02.json). Осталось 12 попыток этого бюджета. Продуктовый коммит `1f568f567556cf5aaa0dd707d43c001b8783c823`. Прошли 129 целевых проверок, 267 тестов Rust при 10 пропущенных, 35 задач корня и 43 публичных сценария. Из 25 публичных наборов повторно использовано 24 на том же бинарнике.
+
+### 6-003.meta-responses.reasoning-continuation. Приёмка. Продолжение ответа Meta Responses
+
+[Приёмка на попытке 3/14](../../specs/evidence/rust-m5/6-003.meta-responses.reasoning-continuation/attempt-03.json). Осталось 11 попыток этого бюджета. Продуктовый коммит `449ed73ba7de5c7e61aee9cb1d2219238b24a95a`. Прошли 132 целевых проверок, 270 тестов Rust при 10 пропущенных, 35 задач корня и 43 публичных сценария. Из 25 публичных наборов повторно использовано 24 на том же бинарнике.
