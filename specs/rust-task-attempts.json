@@ -34416,7 +34416,72 @@
           "product_revision": "bfc2195299fe9e2b6ecf3618535352c8fca35c04"
         }
       ]
+    },
+    "M5.04.r.claude-agent.stream": {
+      "budget_id": "M5.04.r.claude-agent.stream",
+      "aliases": [
+        "6-004.claude-agent.stream"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Журналы rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, отчёт и журнал эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.04.r.claude-agent.stream не найдено. Акт 6-004 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T11:41:35.534623+00:00",
+          "scope": "Claude Agent SDK, операция 9. Поток, порядок, текст, вызов и результат инструмента, продолжение, рассуждения, usage и cache, EOF.",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "ended_at": "2026-12-20T12:02:18.327613+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.stream/attempt-01.json",
+              "sha256": "2424217294976fa5bbde5072d783c283c6f5d2650e9920cb49b6f38f7dae7465"
+            }
+          ],
+          "outcome": "9/10, тест записи ошибочно читал вложенное поле request.request. Фактические запросы к SDK, продолжение и три шага инструментов прошли. Ревью требует усилить привязку hook, metadata, порядок и терминальные события. Прошли 23 теста M1b и 273 Rust, 10 пропущено."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T12:02:18.703583+00:00",
+          "scope": "Исправить проверку публичной записи и точность наблюдения событий, повторить изменённый набор.",
+          "reason": "review_changes_requested",
+          "check_result": "REVIEW",
+          "ended_at": "2026-12-20T12:07:45.370058+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.stream/attempt-02.json",
+              "sha256": "d27bc211d5622c6895e8ef2b0ec547d5dbd48c2f216069eb59b3376bb1aa025b"
+            }
+          ],
+          "outcome": "Поток 10/10, каталог 16/16 и 2 проверки плагинов прошли. Замечание CS06: при обрыве и таймауте тест останавливается на первом end и не обнаружит дубли события."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-20T12:07:46.010123+00:00",
+          "scope": "Уточнить наблюдение единственного end при обрыве и таймауте по исходным кадрам.",
+          "ended_at": "2026-12-20T12:13:31.165431+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.stream/attempt-03.json",
+              "sha256": "35bb29ff33257b5273f101b43371548c52350ff3f581769af3250880f3381d59"
+            }
+          ],
+          "outcome": "Поток Claude Agent и результаты инструментов",
+          "product_revision": "90f989830911a39c7341939c15937c41d8be7679"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T11:41:03.890547+00:00"
+  "updated_at": "2026-12-20T12:13:31.165431+00:00"
 }

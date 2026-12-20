@@ -5,7 +5,7 @@ created: '2026-12-20'
 status: 'in-progress'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-claude-agent-models-implementation-v1.2.md, specs/rust-m5-claude-agent-models-implementation-v1.1.md, _bmad-output/specs/epic-6/sdk/SPEC.md, _bmad-output/specs/epic-6/rules.md, _bmad-output/specs/epic-6/scope.md]
+context: [specs/rust-m5-claude-agent-stream-implementation-v1.0.md, _bmad-output/specs/epic-6/sdk/SPEC.md, _bmad-output/specs/epic-6/rules.md, _bmad-output/specs/epic-6/scope.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 baseline_revision: 'ea8d790ad54b2516de487d0c56913b24844df27c'
@@ -42,7 +42,7 @@ Linux ARM64, неявное локальное размещение, досту�
 ## Tasks & Acceptance
 
 - [x] `M5.04.r.claude-agent.models` · /operations/7. В `rust/cli/src/tui_integration.rs`, `rust/cli/src/tui_api.rs` и `rust/bridge-host/` подключить получение каталога, выбор и ошибки. Проследить девять случаев общего загрузчика.
-- [ ] `M5.04.r.claude-agent.stream` · /operations/9. В `rust/cli/src/agent/` и `rust/bridge-host/` передать назначенные события и метаданные.
+- [x] `M5.04.r.claude-agent.stream` · /operations/9. В `rust/cli/src/agent/` и `rust/bridge-host/` передать назначенные события и метаданные.
 - [ ] `M5.04.r.claude-agent.abort` · /operations/5. В тех же путях провести прерывание до SDK.
 - [ ] `M5.04.r.claude-agent.resources` · /operations/8. В `rust/bridge-host/` и `rust/cli/src/agent/` подтвердить владение и освобождение ресурсов.
 - [ ] `M5.04.r.claude-agent.errors` · /operations/6. В тех же путях сопоставить публичные ошибки и очистку.
@@ -64,6 +64,10 @@ Linux ARM64, неявное локальное размещение, досту�
 
 Два замечания P2 приняты к исправлению. При объединении обнаруженного каталога и конфигурации сохранять параметры сервера и модели, а также фильтр доступности. Запрет явного вызова по одному disabled не следует из Model.get и ModelResolver.resolve закреплённой версии. Дополнение v1.2 различает список доступных и явный выбор. Скрытие из списка, запрет подключения политикой, цены и ошибки неизвестной модели проверяются раздельно.
 
+### CS01–06 · попытки 1–3
+
+[Первая попытка](../../../../../specs/evidence/rust-m5/6-004.claude-agent.stream/attempt-01.json) выявила ошибку чтения тестовой записи. После ревью уточнены привязка callback, метаданные и порядок. Во [второй попытке](../../../../../specs/evidence/rust-m5/6-004.claude-agent.stream/attempt-02.json) все десять проверок прошли, но наблюдение прекращалось на первом end. В третьей попытке проверено отсутствие второго end и поздних данных до закрытия, включая обрыв и таймаут. Замечаний не осталось. Из десяти проверок потока семь используют публичный CLI, три сверяют входные записи.
+
 ## Verification
 
 По каждой строке в продуктовом `rust/` выполнить `cargo fmt --all -- --check`, `cargo check --locked --offline --all-targets`, `cargo clippy --locked --offline --all-targets -- -D warnings`, `cargo build --release --locked --offline`, `cargo test --workspace --release --locked --offline`. Выполнить `bun run typecheck` в bridge-host, `bun run check` в корне, публичные проверки, регрессии неизменённых клиента, плагинов и TUI на одном кандидате. Требуются успешные проверки и независимое ревью. При непринятой строке остановиться.
@@ -79,3 +83,7 @@ Linux ARM64, неявное локальное размещение, досту�
 ### 6-004.claude-agent.models · Каталог и выбор Claude Agent
 
 [Акт попытки 5/14](../../../../../specs/evidence/rust-m5/6-004.claude-agent.models/attempt-05.json) на Linux ARM64. Осталось 9 попыток. Ревизия продукта `bfc2195299fe9e2b6ecf3618535352c8fca35c04`. Проверки Rust прошли 273, пропущено 10. Публичные проверки прошли 67 в 18 наборах. Проверки типов и сборки успешны. Ревью CM01–05. Замечания по выбору и конфигурации устранены. Повторные проверки CM03–04 и теста политики без замечаний. Проверен локальный запуск Claude Agent через SDK с синтетическими данными. Облачный вход и прочие операции E6-S2 этой строкой не принимаются.
+
+### 6-004.claude-agent.stream · Поток Claude Agent и результаты инструментов
+
+[Акт попытки 3/14](../../../../../specs/evidence/rust-m5/6-004.claude-agent.stream/attempt-03.json) на Linux ARM64. Осталось 11 попыток. Ревизия продукта `90f989830911a39c7341939c15937c41d8be7679`. Проверки Rust прошли 273, пропущено 10. Публичные проверки прошли 60 в 6 наборах. Проверки типов и сборки успешны. Ревью CS01–06. Повторно проверены привязка callback ID, порядок, метаданные, лимит токенов и терминальное событие. Записи Claude Code воспроизведены локально с настоящим SDK. Блок reasoning синтетический. Не заявляется облачная проверка или приёмка других операций.

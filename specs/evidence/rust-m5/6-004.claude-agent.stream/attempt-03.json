@@ -1,0 +1,239 @@
+{
+  "task": "M5.04.r.claude-agent.stream",
+  "story": "6-004.claude-agent.stream",
+  "attempt": 3,
+  "status": "accepted",
+  "platform": "linux-arm64",
+  "started_at": "2026-12-20T12:07:46.010123+00:00",
+  "ended_at": "2026-12-20T12:13:31.165431+00:00",
+  "product_revision": "90f989830911a39c7341939c15937c41d8be7679",
+  "product_branch": "epic-six",
+  "binary_sha256": "eeb8c8cd572a4ef09ea08ebce6c1b9943ccce9088ace9602cdebaa8cae67677d",
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "manifest": "specs/evidence/rust-m5/6-004/manifest.json.gz",
+    "sha256": "31d9fc61634614efdda23e21aeebacda6128343ee65271db38c628a096b67845",
+    "operation": {
+      "conditions": [
+        "implicit-local-location-required",
+        "local-spawner-required",
+        "runtime-qualification-required"
+      ],
+      "evidence_scope": "shared-contract",
+      "gaps": [
+        "runtime-not-qualified"
+      ],
+      "handoff_cell_ids": [
+        "protocol:ai-sdk#cache",
+        "protocol:ai-sdk#continuation",
+        "protocol:ai-sdk#reasoning",
+        "protocol:ai-sdk#stream.eof",
+        "protocol:ai-sdk#text.request",
+        "protocol:ai-sdk#text.response",
+        "protocol:ai-sdk#tools.call",
+        "protocol:ai-sdk#tools.result",
+        "protocol:ai-sdk#usage"
+      ],
+      "id": "M5.04.r.claude-agent.stream",
+      "operation": "stream",
+      "runtime_executed": false,
+      "rust_qualified": false,
+      "sdk_id": "claude-agent",
+      "source_case_ids": [],
+      "version_ref": "providers/claude-agent"
+    },
+    "contract": "К. Claude Agent SDK на публичной JSONL границе Rust, версии из 6-004. source_case_ids пуст. Девять ячеек protocol:ai-sdk. Н. text.request, text.response и continuation проверяются на двух последовательных запросах, usage/cache по каждому шагу. tools.call и tools.result через настоящие MCP callbacks на трёх шагах. stream.eof — терминальные события завершения и обрыв. reasoning по контролируемому потоку с добавленным блоком thinking. Эталонные записи text и tools версии OpenCode 2.3.2, эталонный контракт Claude Agent и существующая семантика M1b. Нет нового запуска Original."
+  },
+  "checks": {
+    "fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": "stream-01"
+    },
+    "check": {
+      "sha256": "129e0c530cfde4e73649e5c6808a066d6dfdf43a6cfb57cb6f7685021e67a00c",
+      "run": "stream-01"
+    },
+    "clippy": {
+      "sha256": "5a98124ec862935b7871f29f50e2f8500bb7f484065a46c249739acf8120ba21",
+      "run": "stream-01"
+    },
+    "build": {
+      "sha256": "90cf830373db453d84495a4e6fd37c6b76570bd6d22bfa550514a72b498c4898",
+      "run": "stream-01"
+    },
+    "cargo-tests": {
+      "sha256": "36eb91cb8710ce0bd6c084ecc819e7f5c1107a8925ea1a84d66b6b624593e16f",
+      "run": "stream-01",
+      "passed": 273,
+      "failed": 0,
+      "ignored": 10
+    },
+    "bun-check": {
+      "sha256": "c5d1ec69b3455a7ab5c60314ad7cd7c7169d8a6507d9001024f481200f9111ae",
+      "run": "stream-01"
+    },
+    "typecheck": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "run": "stream-01"
+    }
+  },
+  "public": [
+    {
+      "suite": "claude-stream",
+      "passed": 10,
+      "tests": [
+        "test_text_recording_contains_two_reusable_streams_and_interrupt",
+        "test_tools_recording_contains_tool_results_and_callback_cycle",
+        "test_utility_recording_has_thinking_token_usage_metadata",
+        "test_invalid_stream_limits_are_rejected",
+        "test_minimum_max_tokens_is_accepted",
+        "test_premature_eof_and_timeout_fail_the_stream",
+        "test_public_close_and_release_are_null_and_exit_cleanly",
+        "test_reasoning_is_separate_and_precedes_text",
+        "test_text_stream_and_reused_history",
+        "test_tool_history_and_client_results"
+      ],
+      "sha256": "0622719e5799d02e9586ae6d3e92320813f614711092c687a6059d6b12345a80",
+      "bridge_tree_sha256": "a276f8b7db9ca74df4d552da627b1ea2d571b2211777bb5f4e4408f4bd1e7daf",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "m1b",
+      "passed": 23,
+      "tests": [
+        "test_active_model_release_and_competing_start_are_busy",
+        "test_cancel_is_cooperative_and_model_can_be_reused",
+        "test_close_waits_for_active_stream_cancellation",
+        "test_effect_mode_stream_release_and_close",
+        "test_eof_cancels_active_stream_and_waits_for_end",
+        "test_missing_and_foreign_handles_are_rejected",
+        "test_missing_finish_is_a_stream_failure",
+        "test_model_handle_cap_and_released_handle_validation",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_output_frame_limit_on_large_public_rpc_result",
+        "test_oversized_input_frame_is_fatal_with_null_id",
+        "test_provider_error_does_not_expose_provider_body_or_secret",
+        "test_reserved_provider_controls_are_rejected_before_and_after_open",
+        "test_slow_reader_preserves_large_burst_framing",
+        "test_stream_byte_cap_fails_with_limit_exceeded",
+        "test_stream_candidate_near_byte_cap_is_refused_with_terminal_room",
+        "test_stream_deadline_reports_timeout",
+        "test_stream_option_bounds_are_rejected",
+        "test_text_stream_has_ordered_deltas_finish_usage_and_completed_end",
+        "test_tool_arguments_are_assembled_and_reported_without_execution",
+        "test_unknown_and_finished_stream_cannot_be_cancelled",
+        "test_unrelated_settings_body_field_reaches_provider"
+      ],
+      "sha256": "c254dccd48b0b22d6d9891e9c8acedc88afbbeb4e929f09f8e8068d702d50b8c",
+      "bridge_tree_sha256": "a276f8b7db9ca74df4d552da627b1ea2d571b2211777bb5f4e4408f4bd1e7daf",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "claude-models",
+      "passed": 16,
+      "tests": [
+        "test_cm02_ready_and_auth",
+        "test_cm03_custom_settings_disabled_model_and_explicit_sonnet",
+        "test_cm03_discovery_context_reconnect_and_restart",
+        "test_cm04_connect_policy_denies_before_any_launch",
+        "test_cm04_cost_custom_base_url",
+        "test_cm04_cost_first_party_api_key",
+        "test_cm04_cost_subscription",
+        "test_cm04_cost_vertex",
+        "test_cm04_custom_base_url_child_environment",
+        "test_cm04_second_alias_wire_model_and_answer",
+        "test_cm04_unknown_model_returns_exact_404_without_launch",
+        "test_cm04_wire_model_and_local_answer",
+        "test_cm05_logged_out",
+        "test_cm05_missing_cli",
+        "test_cm05_missing_sdk",
+        "test_local_shim_protocol"
+      ],
+      "sha256": "47314ed71e1e8162fb05d7e6a5d5044e5e7b2209fe27a820127ad94f1136ee15",
+      "bridge_tree_sha256": "a276f8b7db9ca74df4d552da627b1ea2d571b2211777bb5f4e4408f4bd1e7daf",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "plugin",
+      "passed": 2,
+      "tests": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "sha256": "9f80608fc740a0595bb62b69aca5627eb2f3a0913682c02c3ad800c51e50e29d",
+      "bridge_tree_sha256": "a276f8b7db9ca74df4d552da627b1ea2d571b2211777bb5f4e4408f4bd1e7daf",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "client",
+      "passed": 5,
+      "tests": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "sha256": "48726975adade46e4b51eb744adb5b9a723d0078cdb7b99d5a17800fb979f366",
+      "bridge_tree_sha256": "a276f8b7db9ca74df4d552da627b1ea2d571b2211777bb5f4e4408f4bd1e7daf",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "tui",
+      "passed": 4,
+      "tests": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "sha256": "f82c969aff9b3356c70e4547c86c3ffa2d5c33e7683b5e4996ab2eae9d6a96b6",
+      "bridge_tree_sha256": "a276f8b7db9ca74df4d552da627b1ea2d571b2211777bb5f4e4408f4bd1e7daf",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    }
+  ],
+  "public_passed": 60,
+  "environment": "Раздельные профили HOME/XDG, PID и сеть только loopback. Установленные локальные зависимости Bun. Настоящий SDK и локальное воспроизведение протокола Claude Code. Без реальных секретов, внешних API и нового запуска Original.",
+  "versions": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.301",
+    "@ai-sdk/provider": "3.0.19"
+  },
+  "review": "Ревью CS01–06. Повторно проверены привязка callback ID, порядок, метаданные, лимит токенов и терминальное событие.",
+  "reviewed_diff_sha256": "bdf95701baba1ee7eced00f149de701583e16f09918021e4bbed1e63a56c6b0c",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-claude-agent-stream-implementation-v1.0.md",
+      "sha256": "197edb5e92d688f269a00b297f95a63eb1ac02a876415bbdba2537e176de5a6d"
+    },
+    {
+      "path": "specs/rust-m5-claude-agent-stream-tester-v1.0.md",
+      "sha256": "89f7908587fe9bfaef368cb15f11e9bfbc19fdb860503971f986455ea1ba9bd6"
+    }
+  ],
+  "limits": "Записи Claude Code воспроизведены локально с настоящим SDK. Блок reasoning синтетический. Не заявляется облачная проверка или приёмка других операций."
+}
