@@ -35155,7 +35155,58 @@
           ]
         }
       ]
+    },
+    "M5.10.r.agent.reload.finalizer": {
+      "budget_id": "M5.10.r.agent.reload.finalizer",
+      "aliases": [
+        "6-012.agent.reload.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.10.r.agent.reload.finalizer не найдено. Акт 6-012 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:51:26.983222+00:00",
+          "scope": "Принять следующую строку E6-A1 по двум заданиям v1.1 через публичный контекст плагина с проверкой акта M0.53, результата и очистки.",
+          "product_baseline": "94d4a97f5e569ad2f640a046050255d61e2ccf3e",
+          "check_result": "REVIEW",
+          "reason": "review_changes_requested",
+          "ended_at": "2026-12-20T17:54:30.496484+00:00",
+          "outcome": "Оба сценария A12 прошли. При сверке остальных модулей до общего запуска обнаружены недостающие импорты settings в A08/A10 и подмена пустых явных параметров локальными значениями.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.reload.finalizer/attempt-01.json",
+              "sha256": "3e6059cd67809df6262dd33a97756eff919af9c6cbacc20316c2d320b2c5ba90"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-20T17:54:31.478241+00:00",
+          "scope": "Исправить импорт общей настройки, явно отличать пустой параметр от отсутствующего. Проверить обе части A12 и весь набор без пропусков.",
+          "product_baseline": "94d4a97f5e569ad2f640a046050255d61e2ccf3e",
+          "product_revision": "5d1dfe2d32aa3959bdb79c218cea83ce785cdca1",
+          "ended_at": "2026-12-20T17:57:42.602363+00:00",
+          "outcome": "Reload сохранил регистрацию до dispose и не закрыл плагин. Финализатор вызван один раз при закрытии. Повторно проверен сценарий сбоя A08.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.reload.finalizer/attempt-02.json",
+              "sha256": "cd06a20203395b79d9901c277c160713682913b186a66462ca1cb85b127bd513"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T17:51:24.013497+00:00"
+  "updated_at": "2026-12-20T17:57:43.368066+00:00"
 }
