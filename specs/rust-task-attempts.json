@@ -35036,7 +35036,58 @@
           ]
         }
       ]
+    },
+    "M5.09.r.agent.reload.transform-order": {
+      "budget_id": "M5.09.r.agent.reload.transform-order",
+      "aliases": [
+        "6-011.agent.reload.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.09.r.agent.reload.transform-order не найдено. Акт 6-011 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:41:10.200502+00:00",
+          "scope": "Принять следующую строку E6-A1 по двум заданиям v1.1 через публичный контекст плагина с проверкой акта M0.53, результата и очистки.",
+          "product_baseline": "1d2f92e8086a3453f1716c5f03308e7979f46922",
+          "check_result": "REVIEW",
+          "reason": "review_changes_requested",
+          "ended_at": "2026-12-20T17:43:41.433123+00:00",
+          "outcome": "A09 прошёл, но проверочный плагин не ожидал Promise регистрации при dispose. Ревью требует наблюдать завершение снятия до чтения и повторного reload.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.agent.reload.transform-order/attempt-01.json",
+              "sha256": "26ad0bb8da766680b77f08b254b372afbb02086bb73b0277ffc1a24342a18cab"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-20T17:43:42.134411+00:00",
+          "scope": "Дождаться завершения registration.dispose перед повторным чтением и проверить стабильность счётчика.",
+          "product_baseline": "1d2f92e8086a3453f1716c5f03308e7979f46922",
+          "product_revision": "141bce558c3b91a0079110133d894c189b615b32",
+          "ended_at": "2026-12-20T17:44:38.087216+00:00",
+          "outcome": "Результат Promise reload равен undefined. Активный обработчик вызывался при перезагрузке, после снятия счётчик не менялся. Полный каталог сохранился.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.agent.reload.transform-order/attempt-02.json",
+              "sha256": "ef8651077f78916e933b0aa75f9ca6195850e3cc8bc18a6c66239a011a1fd163"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T17:41:02.364749+00:00"
+  "updated_at": "2026-12-20T17:44:38.650936+00:00"
 }
