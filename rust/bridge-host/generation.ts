@@ -50,7 +50,7 @@ export function generation(
             (request.provider !== "openai-compatible" || url(request.settings.baseURL))
           : request.op === "stream.start"
             ? nonempty(request.handle) &&
-              (typeof request.prompt === "string" || models.get(request.handle)?.provider === "claude-agent" && claudePrompt(request.prompt)) &&
+              (typeof request.prompt === "string" || claudePrompt(request.prompt)) &&
               integer(request.maxTokens, 512) &&
               integer(request.timeoutMs, 45000) &&
               (request.tools === undefined ||
@@ -137,6 +137,10 @@ export function generation(
         }
         models.delete(request.handle as string)
         await reply(request.id, null)
+        return true
+      }
+      if (model.provider !== "claude-agent" && typeof request.prompt !== "string") {
+        await fail(request.id, "INVALID_REQUEST", "Invalid operation fields")
         return true
       }
       if (running) {
