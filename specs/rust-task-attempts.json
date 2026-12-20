@@ -34832,7 +34832,58 @@
           ]
         }
       ]
+    },
+    "M5.10.r.agent.get.finalizer": {
+      "budget_id": "M5.10.r.agent.get.finalizer",
+      "aliases": [
+        "6-012.agent.get.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.10.r.agent.get.finalizer не найдено. Акт 6-012 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T17:26:53.718601+00:00",
+          "scope": "Принять следующую строку E6-A1 по двум заданиям v1.1 через публичный контекст плагина с проверкой акта M0.53, результата и очистки.",
+          "product_baseline": "8c97049c7dd0318322864ac8f4052d690e322ac7",
+          "check_result": "FAIL",
+          "reason": "checks_failed",
+          "ended_at": "2026-12-20T17:28:32.810853+00:00",
+          "outcome": "Проверочный плагин не перехватил ошибку неизвестного ID в канале Effect. RPC вернул CALL_FAILED. Остаточных процессов нет.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.get.finalizer/attempt-01.json",
+              "sha256": "4661ed6e79806a643cc77e1703a58a869bc4a527afd183038e4cafb79c254be0"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-20T17:28:33.444152+00:00",
+          "scope": "Проверить перехват через публичный API Effect и точное сообщение, затем финализацию владельца.",
+          "product_baseline": "8c97049c7dd0318322864ac8f4052d690e322ac7",
+          "product_revision": "f7d55845f3fdf8bba8b252fcef1cf94dd355fa87",
+          "ended_at": "2026-12-20T17:29:44.926593+00:00",
+          "outcome": "Ошибка неизвестного ID перехвачена через Effect. Повторное чтение сработало. Финализатор плагина вызван один раз при освобождении владельца.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.get.finalizer/attempt-02.json",
+              "sha256": "f7d73f567bdd113717e82ef41e676783402e4d3a6c9159c4f367045762e17cfd"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T17:26:48.782889+00:00"
+  "updated_at": "2026-12-20T17:29:45.506756+00:00"
 }
