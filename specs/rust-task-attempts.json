@@ -34514,7 +34514,88 @@
           "product_revision": "2959246bfddc3c5203e0db847058d7518a3b18b1"
         }
       ]
+    },
+    "M5.04.r.claude-agent.resources": {
+      "budget_id": "M5.04.r.claude-agent.resources",
+      "aliases": [
+        "6-004.claude-agent.resources"
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Журналы rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, отчёт и журнал эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.04.r.claude-agent.resources не найдено. Акт 6-004 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T12:29:00.162135+00:00",
+          "scope": "Проверить создание, повторное использование, model.release, close и входной EOF на реальном SDK с локальным Claude Code в изоляции M4.",
+          "reason": "review_changes_requested",
+          "check_result": "REVIEW",
+          "ended_at": "2026-12-20T12:42:08.924476+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.resources/attempt-01.json",
+              "sha256": "774958beeb21092988e3d840ee0307e605d8d077ef071aff5d6322f29d659c4d"
+            }
+          ],
+          "outcome": "Ревью CR01–05. Локальная запись зависит от переменной окружения, неполное наблюдение ввода, конца журнала и повторного использования PID. Выдача result не обусловлена interrupt. Сборка, типы, Rust, плагины, клиент и TUI прошли. Сценарий ресурсов не запускался до исправления."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T12:42:09.231242+00:00",
+          "scope": "Проверить идентичность процессов, явное прерывание и полный журнал в автономном воспроизведении, затем выполнить сценарии CR01–05.",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "ended_at": "2026-12-20T12:48:11.855848+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.resources/attempt-02.json",
+              "sha256": "945ab73a4ed569216b6f64ed9262aecf8215c09ed454afd2571b7c2afac09257"
+            }
+          ],
+          "outcome": "0 из 3. После двух корректных ответов model.release вернул отказ. При close и EOF процесс вернул exit 1. Воспроизведение не выдаёт записанную финальную смену состояния idle. Остаточных PID нет. Статическое ревью исправленных проверок без замечаний."
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-20T12:48:12.151816+00:00",
+          "scope": "Сверить воспроизведение завершения с протоколом Claude Code, проверить штатное освобождение и фактическую очистку по PID.",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "ended_at": "2026-12-20T12:51:49.663851+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.resources/attempt-03.json",
+              "sha256": "fd3328bd1b863fea9c2cb611f86464a96dcd8fa591908d38511b60acff2ba752"
+            }
+          ],
+          "outcome": "Два из трёх прошли. После воспроизведения idle подтверждены close, EOF и исчезновение PID при release. Повторный stream.start с V3 prompt на освобождённом handle получает INVALID_REQUEST при ожидании INVALID_HANDLE. Повторно уточнить границу валидации у аналитика."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-20T12:52:32.381558+00:00",
+          "scope": "CR03 после повторного анализа. Различить валидный V3 prompt на освобождённом handle и ошибку формата. Повторить проверки и ревью.",
+          "ended_at": "2026-12-20T13:05:03.622562+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-004.claude-agent.resources/attempt-04.json",
+              "sha256": "87eea0ed9f879aba69750379d94e10fdcdcf7ec983970d915edc577c2b78989c"
+            }
+          ],
+          "outcome": "Создание и освобождение ресурсов Claude Agent",
+          "product_revision": "58021c6bfb58a459dff7e5606073536e59e390a0"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T12:28:52.189262+00:00"
+  "updated_at": "2026-12-20T13:05:03.622562+00:00"
 }

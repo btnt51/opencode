@@ -5,7 +5,7 @@ created: '2026-12-20'
 status: 'in-progress'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-claude-agent-abort-implementation-v1.0.md, _bmad-output/specs/epic-6/sdk/SPEC.md, _bmad-output/specs/epic-6/rules.md, _bmad-output/specs/epic-6/scope.md]
+context: [specs/rust-m5-claude-agent-resources-implementation-v1.1.md, _bmad-output/specs/epic-6/sdk/SPEC.md, _bmad-output/specs/epic-6/rules.md, _bmad-output/specs/epic-6/scope.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 baseline_revision: 'ea8d790ad54b2516de487d0c56913b24844df27c'
@@ -44,7 +44,7 @@ Linux ARM64, неявное локальное размещение, досту�
 - [x] `M5.04.r.claude-agent.models` · /operations/7. В `rust/cli/src/tui_integration.rs`, `rust/cli/src/tui_api.rs` и `rust/bridge-host/` подключить получение каталога, выбор и ошибки. Проследить девять случаев общего загрузчика.
 - [x] `M5.04.r.claude-agent.stream` · /operations/9. В `rust/cli/src/agent/` и `rust/bridge-host/` передать назначенные события и метаданные.
 - [x] `M5.04.r.claude-agent.abort` · /operations/5. В тех же путях провести прерывание до SDK.
-- [ ] `M5.04.r.claude-agent.resources` · /operations/8. В `rust/bridge-host/` и `rust/cli/src/agent/` подтвердить владение и освобождение ресурсов.
+- [x] `M5.04.r.claude-agent.resources` · /operations/8. В `rust/bridge-host/` и `rust/cli/src/agent/` подтвердить владение и освобождение ресурсов.
 - [ ] `M5.04.r.claude-agent.errors` · /operations/6. В тех же путях сопоставить публичные ошибки и очистку.
 - [ ] Для каждой строки в `rust/e2e/tests/` проверить её границу и крайние случаи, в `specs/evidence/rust-m5/` сохранить отдельный акт после проверки и ревью.
 
@@ -67,6 +67,10 @@ Linux ARM64, неявное локальное размещение, досту�
 ### CS01–06 · попытки 1–3
 
 [Первая попытка](../../../../../specs/evidence/rust-m5/6-004.claude-agent.stream/attempt-01.json) выявила ошибку чтения тестовой записи. После ревью уточнены привязка callback, метаданные и порядок. Во [второй попытке](../../../../../specs/evidence/rust-m5/6-004.claude-agent.stream/attempt-02.json) все десять проверок прошли, но наблюдение прекращалось на первом end. В третьей попытке проверено отсутствие второго end и поздних данных до закрытия, включая обрыв и таймаут. Замечаний не осталось. Из десяти проверок потока семь используют публичный CLI, три сверяют входные записи.
+
+### CR01–05 · попытки 1–3
+
+[Первое ревью](../../../../../specs/evidence/rust-m5/6-004.claude-agent.resources/attempt-01.json) выявило зависимость от переменной окружения и недостаточные проверки ввода, прерывания, идентичности процессов и последних кадров. Во [второй попытке](../../../../../specs/evidence/rust-m5/6-004.claude-agent.resources/attempt-02.json) при остановке в локальном воспроизведении пропускалось событие idle. После его восстановления в [третьей попытке](../../../../../specs/evidence/rust-m5/6-004.claude-agent.resources/attempt-03.json) проверены закрытие и конец ввода. Попытка запуска с освобождённым handle и корректной историей V3 выявила ошибку в мосте. [Уточнение CR03](../../../../../specs/rust-m5-claude-agent-resources-tester-v1.1.md) сохраняет ожидание INVALID_HANDLE и отдельно требует INVALID_REQUEST при неверном формате.
 
 ## Verification
 
@@ -91,3 +95,7 @@ Linux ARM64, неявное локальное размещение, досту�
 ### 6-004.claude-agent.abort · Отмена и продолжение Claude Agent
 
 [Акт попытки 1/14](../../../../../specs/evidence/rust-m5/6-004.claude-agent.abort/attempt-01.json) на Linux ARM64. Осталось 13 попыток. Ревизия продукта `2959246bfddc3c5203e0db847058d7518a3b18b1`. Проверки Rust прошли 273, пропущено 10. Публичные проверки прошли 63 в 7 наборах. Проверки типов и сборки успешны. Ревью CA01–04 проверило порядок прерывания, повторный запрос и границы stream.cancel. Проверка локальная. Повторный cancel исследован после завершения отмены. Наборы потока, каталога и M1b повторно учтены для того же бинарника и идентичного моста.
+
+### 6-004.claude-agent.resources · Создание и освобождение ресурсов Claude Agent
+
+[Акт попытки 4/14](../../../../../specs/evidence/rust-m5/6-004.claude-agent.resources/attempt-04.json) на Linux ARM64. Осталось 10 попыток. Ревизия продукта `58021c6bfb58a459dff7e5606073536e59e390a0`. Проверки Rust прошли 273, пропущено 10. Публичные проверки прошли 66 в 8 наборах. Проверки типов и сборки успешны. Ревью CR01–05. Замечания по наблюдению процессов, сигналам и полному журналу устранены. После уточнения CR03 проверены обе ошибки и сохранение формата остальных моделей. Все восемь наборов проверены на исправленном мосте. Rust-бинарник тот же. Проверены штатная остановка и кооперативная отмена в изоляции, без имитации падения ОС и без облака.

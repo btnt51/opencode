@@ -1,0 +1,394 @@
+{
+  "task": "M5.04.r.claude-agent.resources",
+  "story": "6-004.claude-agent.resources",
+  "attempt": 4,
+  "status": "accepted",
+  "platform": "linux-arm64",
+  "started_at": "2026-12-20T12:52:32.381558+00:00",
+  "ended_at": "2026-12-20T13:05:03.622562+00:00",
+  "product_revision": "58021c6bfb58a459dff7e5606073536e59e390a0",
+  "product_branch": "epic-six",
+  "binary_sha256": "eeb8c8cd572a4ef09ea08ebce6c1b9943ccce9088ace9602cdebaa8cae67677d",
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "manifest": "specs/evidence/rust-m5/6-004/manifest.json.gz",
+    "sha256": "31d9fc61634614efdda23e21aeebacda6128343ee65271db38c628a096b67845",
+    "operation": {
+      "conditions": [
+        "implicit-local-location-required",
+        "local-spawner-required",
+        "runtime-qualification-required"
+      ],
+      "evidence_scope": "shared-contract",
+      "gaps": [
+        "runtime-not-qualified"
+      ],
+      "handoff_cell_ids": [
+        "protocol:ai-sdk#stream.cancel",
+        "protocol:ai-sdk#stream.eof"
+      ],
+      "id": "M5.04.r.claude-agent.resources",
+      "operation": "resources",
+      "runtime_executed": false,
+      "rust_qualified": false,
+      "sdk_id": "claude-agent",
+      "source_case_ids": [],
+      "version_ref": "providers/claude-agent"
+    },
+    "contract": "К. Операция 8, без source_case_ids, protocol:ai-sdk#stream.cancel и protocol:ai-sdk#stream.eof. Контракт M1b, исходники и записи Claude Code в 2.3.2. Н. Публичный CLI реально запускает SDK с локальным процессом. Два обычных запроса на одном процессе, busy при активном запросе, освобождение и новый процесс. Для освобождённого handle с корректной V3 history получен INVALID_HANDLE, с некорректной формой INVALID_REQUEST. При close и EOF во время активного запроса подтверждены interrupt, receipt, result и idle при остановке, порядок кадров и отсутствие оставшихся PID Claude и Bun. Идентичность процессов сверена по PID и времени запуска из /proc."
+  },
+  "checks": {
+    "fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": "resources-01"
+    },
+    "check": {
+      "sha256": "1e3fe26383916d5f7df65982469aaeaca20cdd34610de16437ad2795e7401b77",
+      "run": "resources-01"
+    },
+    "clippy": {
+      "sha256": "8ff208724cf0c04081c037b021a39dac4e914bed652a41bbea2f278fdd6433e0",
+      "run": "resources-01"
+    },
+    "build": {
+      "sha256": "802338ffbeb86143ebd68dfca793bdd6ab761da92285bcb9c5466df19a78e8dc",
+      "run": "resources-01"
+    },
+    "cargo-tests": {
+      "sha256": "5e6d1522df56b0bd8fc858dd24dbdfe9f19707b8dfcbccf06ae0f611985288ef",
+      "run": "resources-01",
+      "passed": 273,
+      "failed": 0,
+      "ignored": 10
+    },
+    "bun-check": {
+      "sha256": "88403ed2478bc41c56116e8f2e86d517fb755f1c3953678fedd1df9349a2de1c",
+      "run": "resources-01"
+    },
+    "typecheck": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "run": "resources-04"
+    }
+  },
+  "public": [
+    {
+      "suite": "claude-resources",
+      "run": "resources-04",
+      "passed": 3,
+      "tests": [
+        "test_close_cancels_then_exits_cleanly",
+        "test_create_reuse_busy_release_and_new_process",
+        "test_stdin_eof_cancels_then_exits_cleanly"
+      ],
+      "sha256": "75a47bd37d17fe368ef4478802c6497a5e1e52f5f4fc358cc98de32d3ad74c35",
+      "bridge_tree_sha256": "09f60137ed6ce1c3c4d742b68a536af87587eaee93276a4c956e306735097c5b",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "claude-abort",
+      "run": "resources-04",
+      "passed": 3,
+      "tests": [
+        "test_cancel_with_partial_assistant_and_resume",
+        "test_cancel_without_partial_assistant_and_resume",
+        "test_invalid_and_repeated_cancels_do_not_affect_active_stream"
+      ],
+      "sha256": "fb08a340d3eb793241daaca0ee76ffa39b4c15fde912455054508f942a07f3a6",
+      "bridge_tree_sha256": "09f60137ed6ce1c3c4d742b68a536af87587eaee93276a4c956e306735097c5b",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "claude-stream",
+      "run": "resources-04",
+      "passed": 10,
+      "tests": [
+        "test_text_recording_contains_two_reusable_streams_and_interrupt",
+        "test_tools_recording_contains_tool_results_and_callback_cycle",
+        "test_utility_recording_has_thinking_token_usage_metadata",
+        "test_invalid_stream_limits_are_rejected",
+        "test_minimum_max_tokens_is_accepted",
+        "test_premature_eof_and_timeout_fail_the_stream",
+        "test_public_close_and_release_are_null_and_exit_cleanly",
+        "test_reasoning_is_separate_and_precedes_text",
+        "test_text_stream_and_reused_history",
+        "test_tool_history_and_client_results"
+      ],
+      "sha256": "1e325b8e4c763e88004e40d91c874d0d85697d340e7db725dcd15c5eae55e649",
+      "bridge_tree_sha256": "09f60137ed6ce1c3c4d742b68a536af87587eaee93276a4c956e306735097c5b",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "m1b",
+      "run": "resources-04",
+      "passed": 23,
+      "tests": [
+        "test_active_model_release_and_competing_start_are_busy",
+        "test_cancel_is_cooperative_and_model_can_be_reused",
+        "test_close_waits_for_active_stream_cancellation",
+        "test_effect_mode_stream_release_and_close",
+        "test_eof_cancels_active_stream_and_waits_for_end",
+        "test_missing_and_foreign_handles_are_rejected",
+        "test_missing_finish_is_a_stream_failure",
+        "test_model_handle_cap_and_released_handle_validation",
+        "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_output_frame_limit_on_large_public_rpc_result",
+        "test_oversized_input_frame_is_fatal_with_null_id",
+        "test_provider_error_does_not_expose_provider_body_or_secret",
+        "test_reserved_provider_controls_are_rejected_before_and_after_open",
+        "test_slow_reader_preserves_large_burst_framing",
+        "test_stream_byte_cap_fails_with_limit_exceeded",
+        "test_stream_candidate_near_byte_cap_is_refused_with_terminal_room",
+        "test_stream_deadline_reports_timeout",
+        "test_stream_option_bounds_are_rejected",
+        "test_text_stream_has_ordered_deltas_finish_usage_and_completed_end",
+        "test_tool_arguments_are_assembled_and_reported_without_execution",
+        "test_unknown_and_finished_stream_cannot_be_cancelled",
+        "test_unrelated_settings_body_field_reaches_provider"
+      ],
+      "sha256": "08621b3e66d90a83d80c45a3733ba81156bda1061080d0b83094320bb506743c",
+      "bridge_tree_sha256": "09f60137ed6ce1c3c4d742b68a536af87587eaee93276a4c956e306735097c5b",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "claude-models",
+      "run": "resources-04",
+      "passed": 16,
+      "tests": [
+        "test_cm02_ready_and_auth",
+        "test_cm03_custom_settings_disabled_model_and_explicit_sonnet",
+        "test_cm03_discovery_context_reconnect_and_restart",
+        "test_cm04_connect_policy_denies_before_any_launch",
+        "test_cm04_cost_custom_base_url",
+        "test_cm04_cost_first_party_api_key",
+        "test_cm04_cost_subscription",
+        "test_cm04_cost_vertex",
+        "test_cm04_custom_base_url_child_environment",
+        "test_cm04_second_alias_wire_model_and_answer",
+        "test_cm04_unknown_model_returns_exact_404_without_launch",
+        "test_cm04_wire_model_and_local_answer",
+        "test_cm05_logged_out",
+        "test_cm05_missing_cli",
+        "test_cm05_missing_sdk",
+        "test_local_shim_protocol"
+      ],
+      "sha256": "30358fd7dd435295110cb9da46149bd78bdbc6e9faf05d562c0febf410c89b4f",
+      "bridge_tree_sha256": "09f60137ed6ce1c3c4d742b68a536af87587eaee93276a4c956e306735097c5b",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "plugin",
+      "run": "resources-04",
+      "passed": 2,
+      "tests": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "sha256": "de40cf678a77cd5e2e80cfefb7c3744a483bed4b6f967263801db1d1ce41f6e1",
+      "bridge_tree_sha256": "09f60137ed6ce1c3c4d742b68a536af87587eaee93276a4c956e306735097c5b",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "client",
+      "run": "resources-04",
+      "passed": 5,
+      "tests": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "sha256": "3eefa98d1db05d5796376bd7afc83a731a3582cfecc62c6836e6193887ea5f5d",
+      "bridge_tree_sha256": "09f60137ed6ce1c3c4d742b68a536af87587eaee93276a4c956e306735097c5b",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    {
+      "suite": "tui",
+      "run": "resources-04",
+      "passed": 4,
+      "tests": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "sha256": "8ed3111575ac7e3c8bb83b7fe5b1ca131d028e692529ad834a4bad05bc1ab4e2",
+      "bridge_tree_sha256": "09f60137ed6ce1c3c4d742b68a536af87587eaee93276a4c956e306735097c5b",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    }
+  ],
+  "public_passed": 66,
+  "environment": "Раздельные профили HOME/XDG, PID и сеть только loopback. Установленные локальные зависимости Bun. Настоящий SDK и локальное воспроизведение протокола Claude Code. Без реальных секретов, внешних API и нового запуска Original.",
+  "versions": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.301",
+    "@ai-sdk/provider": "3.0.19"
+  },
+  "review": "Ревью CR01–05. Замечания по наблюдению процессов, сигналам и полному журналу устранены. После уточнения CR03 проверены обе ошибки и сохранение формата остальных моделей.",
+  "reviewed_diff_sha256": "00093569e41efffc77f1879a72653e91d5d1ed3216cb3bfa0d174adf4f12f55c",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-claude-agent-resources-implementation-v1.0.md",
+      "sha256": "991d809a8fb393ba26888d48042f5d5fa9feeaf3da4cb9392e318958ed389b42"
+    },
+    {
+      "path": "specs/rust-m5-claude-agent-resources-implementation-v1.1.md",
+      "sha256": "bfcc1d414a7f6c57347d40190497d5d4f4e656a38c0b2ac5f8158f121b309d3f"
+    },
+    {
+      "path": "specs/rust-m5-claude-agent-resources-tester-v1.0.md",
+      "sha256": "ce8e68a187bc88a048ea761183a3f15e8564e6a28fe67e5b7d021f04c15bcf19"
+    },
+    {
+      "path": "specs/rust-m5-claude-agent-resources-tester-v1.1.md",
+      "sha256": "b22ed88f453878218240bff0e05dc7961bf4579140a119d32005ea6705c1a6eb"
+    }
+  ],
+  "limits": "Все восемь наборов проверены на исправленном мосте. Rust-бинарник тот же. Проверены штатная остановка и кооперативная отмена в изоляции, без имитации падения ОС и без облака.",
+  "process_observations": [
+    [
+      {
+        "pid": 40,
+        "ppid": 22,
+        "state": "S",
+        "started_ticks": 27243177,
+        "stage": "cancel-child-active",
+        "outcome": "present",
+        "time": 272432.030116367
+      },
+      {
+        "pid": 22,
+        "ppid": 19,
+        "state": "S",
+        "started_ticks": 27241711,
+        "stage": "cancel-host-active",
+        "outcome": "present",
+        "time": 272432.030402124
+      },
+      {
+        "pid": 40,
+        "started_ticks": 27243177,
+        "stage": "cancel-child-gone",
+        "outcome": "gone",
+        "time": 272432.617114291
+      },
+      {
+        "pid": 22,
+        "started_ticks": 27241711,
+        "stage": "cancel-host-gone",
+        "outcome": "gone",
+        "time": 272432.617449399
+      }
+    ],
+    [
+      {
+        "pid": 63,
+        "ppid": 45,
+        "state": "S",
+        "started_ticks": 27244552,
+        "stage": "first-stream-active",
+        "outcome": "present",
+        "time": 272445.737866035
+      },
+      {
+        "pid": 63,
+        "started_ticks": 27244552,
+        "stage": "released-process",
+        "outcome": "gone",
+        "time": 272445.921065392
+      },
+      {
+        "pid": 65,
+        "ppid": 45,
+        "state": "S",
+        "started_ticks": 27244593,
+        "stage": "replacement-active",
+        "outcome": "present",
+        "time": 272446.108707217
+      },
+      {
+        "pid": 65,
+        "started_ticks": 27244593,
+        "stage": "replacement-gone",
+        "outcome": "gone",
+        "time": 272446.150310456
+      }
+    ],
+    [
+      {
+        "pid": 88,
+        "ppid": 70,
+        "state": "S",
+        "started_ticks": 27245779,
+        "stage": "cancel-child-active",
+        "outcome": "present",
+        "time": 272458.001252314
+      },
+      {
+        "pid": 70,
+        "ppid": 67,
+        "state": "S",
+        "started_ticks": 27244656,
+        "stage": "cancel-host-active",
+        "outcome": "present",
+        "time": 272458.001453646
+      },
+      {
+        "pid": 88,
+        "started_ticks": 27245779,
+        "stage": "cancel-child-gone",
+        "outcome": "gone",
+        "time": 272458.625688211
+      },
+      {
+        "pid": 70,
+        "started_ticks": 27244656,
+        "stage": "cancel-host-gone",
+        "outcome": "gone",
+        "time": 272458.625801729
+      }
+    ]
+  ],
+  "test_files": [
+    {
+      "path": "rust/e2e/tests/claude-agent-resources/resources-replay.py",
+      "sha256": "67f8366ce3757bab3de697ef8019e9f7b58e83429e45913b90f790b67d04637e"
+    },
+    {
+      "path": "rust/e2e/tests/claude-agent-resources/test_resources_public.py",
+      "sha256": "e2d105070a12509c5c211daabad7b5c157e55bb2db8ec1c926a78e84b0d49e93"
+    }
+  ]
+}
