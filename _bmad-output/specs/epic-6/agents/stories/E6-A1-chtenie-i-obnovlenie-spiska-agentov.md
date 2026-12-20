@@ -7,7 +7,7 @@ baseline_revision: '616afcda6ea3647d3831cf1693fd3848a4f347e1'
 product_baseline: '03466c635a68c0f6a5f5122af9ca3736f6ae2382'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: [specs/rust-m5-agent-context-a09-implementation-v1.1.md, _bmad-output/specs/epic-6/agents/SPEC.md, _bmad-output/specs/epic-6/rules.md]
+context: [specs/rust-m5-agent-context-a10-implementation-v1.1.md, _bmad-output/specs/epic-6/agents/SPEC.md, _bmad-output/specs/epic-6/rules.md]
 warnings: [multiple-goals, oversized]
 deferred: []
 ---
@@ -53,7 +53,7 @@ deferred: []
 - [x] A07 · `M5.10.r.agent.list.scope` · 6-012 /tasks/3 · Проверить результат без отдельной области вызова.
 - [x] A08 · `M5.10.r.agent.list.finalizer` · 6-012 /tasks/2 · Проверить принадлежность и кратность очистки.
 - [x] A09 · `M5.09.r.agent.reload.transform-order` · 6-011 /tasks/5 · Сверить результат и назначенный порядок.
-- [ ] A10 · `M5.09.r.agent.reload.error` · 6-011 /tasks/4 · Проверить границу отказа и повторное чтение.
+- [x] A10 · `M5.09.r.agent.reload.error` · 6-011 /tasks/4 · Проверить границу отказа и повторное чтение.
 - [ ] A11 · `M5.10.r.agent.reload.scope` · 6-012 /tasks/5 · Проверить результат без отдельной области вызова.
 - [ ] A12 · `M5.10.r.agent.reload.finalizer` · 6-012 /tasks/4 · Проверить принадлежность и кратность очистки.
 
@@ -84,3 +84,4 @@ deferred: []
 | [A07](../../../../../specs/evidence/rust-m5/6-012.agent.list.scope/attempt-01.json) | Effect list вернул sc-agent и текущее расположение без отдельной области вызова. | `3216a872d6cc52f4d5f859eebac4c7605d7b81ae` | 1/14, осталось 13 |
 | [A08](../../../../../specs/evidence/rust-m5/6-012.agent.list.finalizer/attempt-02.json) | Повторный list не закрыл плагины. После сбоя agent.transform исчезли его записи и RPC, а второй плагин остался доступен. Каждый финализатор вызван один раз. | `1d2f92e8086a3453f1716c5f03308e7979f46922` | 2/14, осталось 12 |
 | [A09](../../../../../specs/evidence/rust-m5/6-011.agent.reload.transform-order/attempt-02.json) | Результат Promise reload равен undefined. Активный обработчик вызывался при перезагрузке, после снятия счётчик не менялся. Полный каталог сохранился. | `141bce558c3b91a0079110133d894c189b615b32` | 2/14, осталось 12 |
+| [A10](../../../../../specs/evidence/rust-m5/6-011.agent.reload.error/attempt-01.json) | Исключение преобразования отключило источник ошибки. Promise reload завершился успешно. Не осталось частичных изменений или RPC первого плагина, второй сохранил доступ и данные. | `d1455198780db7ef9c13b0ec50eac53539814bd9` | 1/14, осталось 13 |
