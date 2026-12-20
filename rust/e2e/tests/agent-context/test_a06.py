@@ -1,15 +1,11 @@
-import os
 from pathlib import Path
 import unittest
 
-from driver import session
+from driver import session, settings
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT, RUST_BIN, BUN, HOST = settings()
 PLUGIN = Path(__file__).with_name("a06.ts").resolve()
-RUST_BIN = Path(os.environ.get("OPENCODE_RUST_BIN", ROOT / "target" / "release" / "opencode-rust"))
-BUN = Path(os.environ.get("OPENCODE_BUN", "/home/btnt51/.bun/bin/bun"))
-HOST = Path(os.environ.get("OPENCODE_BRIDGE_HOST", ROOT / "bridge-host" / "main.ts"))
 
 
 class AgentContextA06(unittest.TestCase):

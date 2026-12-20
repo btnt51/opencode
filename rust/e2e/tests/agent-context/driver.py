@@ -1,9 +1,38 @@
 import json
+import os
 import select
+import shutil
 import subprocess
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
+
+
+def settings():
+    root = Path(__file__).resolve().parents[3]
+
+    def configured_path(name, default, kind):
+        value = os.environ.get(name, str(default))
+        if not value:
+            raise RuntimeError(f"{name} must not be empty")
+        path = Path(value).expanduser().resolve()
+        if kind == "file" and not path.is_file():
+            raise RuntimeError(f"{name} must name an existing file: {path}")
+        if kind == "program" and (not path.is_file() or not os.access(path, os.X_OK)):
+            raise RuntimeError(f"{name} must name an executable program: {path}")
+        return path
+
+    rust = configured_path("OPENCODE_RUST_BIN", root / "target" / "release" / "opencode-rust", "program")
+    host = configured_path("OPENCODE_BRIDGE_HOST", root / "bridge-host" / "main.ts", "file")
+    bun_value = os.environ.get("OPENCODE_BUN")
+    if bun_value is not None:
+        bun = configured_path("OPENCODE_BUN", bun_value, "program")
+    else:
+        found = shutil.which("bun")
+        if not found:
+            raise RuntimeError("bun was not found in PATH; set OPENCODE_BUN to an executable")
+        bun = configured_path("OPENCODE_BUN", found, "program")
+    return root, rust, bun, host
 
 
 class Bridge:
