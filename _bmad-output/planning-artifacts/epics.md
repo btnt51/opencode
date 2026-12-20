@@ -30,7 +30,7 @@ FR7: Поддержать старые публичные JS/TS plugin entrypoin
 FR8: Сохранить clients, same-process embedding и отдельный Workerd runtime (CAP-3).
 FR9: Сохранить provider configuration, discovery/auth/refresh/logout, catalog и model selection (CAP-4).
 FR10: Сохранить LLM text/tools/usage/cache/reasoning/continuation/error/stream/cancel (CAP-4).
-FR11: Сохранить inline/stream/queued/evaluation media-возможности (CAP-4).
+FR11: Сохранить перечни медиа M0.34. В M5 отдельные медиамаршруты отложены, API генерации плагинов обязателен (CAP-3, CAP-4).
 FR12: Сохранить read/search/write/edit/formatter/patch/snapshot/revert проектных файлов (CAP-5).
 FR13: Запускать bash с раздельными pipes и продолжать тем же агентом после crash/timeout/cancel (CAP-5).
 FR14: Сохранить permissions/forms и filesystem/network/env/resource policy, включая deny/cleanup (CAP-5).
@@ -149,7 +149,7 @@ FR25: Epic1 (reference), Epic6 (implementation) — skills/VCS/workspaces/extens
 
 ### Epic 6: Поддерживаемые модели и плагины доступны без переписывания
 
-**Legacy phase:** `M5`. Пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+**Legacy phase:** `M5`. Пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **FRs covered:** FR6, FR7, FR9, FR10, FR11, FR20, FR23, FR24, FR25.
 
@@ -7032,7 +7032,9 @@ So that пользователь получает согласованные и�
 
 ## Epic 6: Поддерживаемые модели и плагины доступны без переписывания
 
-Пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+Пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
+
+[Активные мини-эпики](../specs/epic-6/README.md) · [Состав M5](../specs/epic-6/scope.md). Ниже сохранены исходные истории. Актуальные статусы указаны в [журнале](../implementation-artifacts/epic-6-execution.json).
 
 **Legacy phase:** `M5`. **Историй:** 63. **FR:** FR6, FR7, FR9, FR10, FR11, FR20, FR23, FR24, FR25. Все NFR обязательны в относящемся scope.
 
@@ -7042,7 +7044,7 @@ So that пользователь получает согласованные и�
 
 As a пользователь OpenCode,
 I want Merge provider config/defaults,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7062,7 +7064,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Login hook success,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7082,7 +7084,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest native protocol IDs и требуемых capabilities,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7102,7 +7104,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest JS AI SDK provider IDs × model/stream/abort/resource/errors,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7122,7 +7124,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest каждого inline media route из M0.34,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7142,7 +7144,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest streaming media routes,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7162,7 +7164,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest queued media routes и состояния,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7182,7 +7184,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Package plugin source,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7202,7 +7204,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Local plugin source,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7222,7 +7224,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Git source/ref,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7242,7 +7244,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest Promise domain/method IDs из M0.53,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7262,7 +7264,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest Effect domain/method/scope IDs,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7282,7 +7284,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Storage read/write через RPC,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7302,7 +7304,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want RPC callback correlation,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7322,7 +7324,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest M0.54 unchanged legacy plugin fixtures × legacy entrypoint,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7342,7 +7344,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest baseline MCP transport IDs,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7362,7 +7364,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Skills/commands discovery/precedence,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7382,7 +7384,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Git worktree create/select,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7402,7 +7404,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Omitted workspaceID,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7422,7 +7424,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Explicit existing placement,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7442,7 +7444,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Move,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7462,7 +7464,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Manifest websearch/codemode/reference operation IDs из M0.55–56,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7482,7 +7484,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want `/goal` registration/discovery,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7502,7 +7504,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Каталог provider/model metadata,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7522,7 +7524,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Token read/write,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7542,7 +7544,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Dependency resolution,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7562,7 +7564,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Options defaults/validation,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7582,7 +7584,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Storage scan/revision,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7602,7 +7604,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Storage restart readback,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7622,7 +7624,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Unauthorized/direct DB access,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7642,7 +7644,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Callback cancellation,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7662,7 +7664,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want RPC error propagation,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7682,7 +7684,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Reentrant SDK callback,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7702,7 +7704,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want MCP auth success,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7722,7 +7724,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Parameters,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7742,7 +7744,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Rendering,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7762,7 +7764,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Errors/priority,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7782,7 +7784,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Git diff,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7802,7 +7804,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Cleanup,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7822,7 +7824,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Conflict/failure,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7842,7 +7844,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Cleanup/failure,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7862,7 +7864,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Goal instructions,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7882,7 +7884,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Выбор настроенной модели,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7902,7 +7904,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Refresh success,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7922,7 +7924,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Refresh refusal/expiry,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7942,7 +7944,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Logout/revocation,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7962,7 +7964,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Source/dependency failures,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -7982,7 +7984,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want MCP refresh success/failure,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8002,7 +8004,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want MCP logout/persistence,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8022,7 +8024,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want MCP reconnect,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8042,7 +8044,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want MCP refused auth,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8062,7 +8064,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Invocation,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8082,7 +8084,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want VCS plugin callback,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8102,7 +8104,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Goal complete,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8122,7 +8124,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Goal blocked/error,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8142,7 +8144,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Ошибка неизвестной модели/provider,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8162,7 +8164,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Plugin source/open,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8182,7 +8184,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Reload/replacement,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8202,7 +8204,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Dispose,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8222,7 +8224,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Failed registration rollback,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8242,13 +8244,13 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Сверка всех V2 M5 IDs,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
 **Given** выполнены обязательные входные условия: M5.01–21.
 **When** выполнен ограниченный результат `M5.22.r01` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Manifest не содержит незакрытых обязательных V2 cases.
+**Then** Для всех обязательных V2 ID есть акты по составу M5, включая весь API плагинов.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 6-001 / M5.01.r01, 6-024 / M5.01.r02, 6-043 / M5.01.r03, 6-056 / M5.01.r04, 6-002 / M5.02.r01, 6-025 / M5.02.r02, 6-044 / M5.02.r03, 6-045 / M5.02.r04, 6-046 / M5.02.r05, 6-003 / M5.03.r000, 6-004 / M5.04.r000, 6-005 / M5.05.r000, 6-006 / M5.06.r000, 6-007 / M5.07.r000, 6-008 / M5.08.r01, 6-009 / M5.08.r02, 6-010 / M5.08.r03, 6-026 / M5.08.r04, 6-027 / M5.08.r05, 6-047 / M5.08.r06, 6-011 / M5.09.r000, 6-012 / M5.10.r000, 6-057 / M5.11.r01, 6-058 / M5.11.r02, 6-059 / M5.11.r03, 6-060 / M5.11.r04, 6-013 / M5.12.r01, 6-028 / M5.12.r02, 6-029 / M5.12.r03, 6-030 / M5.12.r04, 6-014 / M5.13.r01, 6-031 / M5.13.r02, 6-032 / M5.13.r03, 6-033 / M5.13.r04, 6-015 / M5.14.r000, 6-016 / M5.15.r000, 6-034 / M5.16.r01, 6-048 / M5.16.r02, 6-049 / M5.16.r03, 6-050 / M5.16.r04, 6-051 / M5.16.r05, 6-017 / M5.17.r01, 6-035 / M5.17.r02, 6-036 / M5.17.r03, 6-052 / M5.17.r04, 6-037 / M5.17.r05, 6-018 / M5.18.r01, 6-038 / M5.18.r02, 6-053 / M5.18.r03, 6-039 / M5.18.r04, 6-040 / M5.18.r05, 6-019 / M5.19.r01, 6-020 / M5.19.r02, 6-021 / M5.19.r03, 6-041 / M5.19.r04, 6-022 / M5.20.r000, 6-023 / M5.21.r01, 6-042 / M5.21.r02, 6-054 / M5.21.r03, 6-055 / M5.21.r04.
@@ -8262,7 +8264,7 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Сверка legacy IDs и реально доступных plugins,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
@@ -8282,13 +8284,13 @@ So that пользователь использует provider/media breadth, MC
 
 As a пользователь OpenCode,
 I want Итоговый M5 candidate review,
-So that пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.
+So that пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.
 
 **Acceptance Criteria:**
 
 **Given** выполнены обязательные входные условия: M5.22.r01–02.
 **When** выполнен ограниченный результат `M5.22.r03` на соответствующей публичной поверхности или установлен достаточный источник К/Н для reference.
-**Then** Один candidate проходит все обязательные domain cases.
+**Then** Один кандидат проходит проверки выбранных моделей, всего API плагинов и остальных обязательных функций M5.
 **And** результаты/error/эффекты/cleanup сохранены в требуемом source scope, никакой более широкий parent/phase не принят автоматически; применяются SPEC и глобальные NFR.
 
 **Зависимости историй:** 6-061 / M5.22.r01, 6-062 / M5.22.r02.

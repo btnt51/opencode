@@ -7,7 +7,7 @@
 | CAP-1 | M6.13–15 | Существующие web/TUI/Electron и unchanged TUI plugins выполняют обязательные действия на Rust |
 | CAP-2 | M2, M3 | Prompt→tool→answer→reopen; весь Session/Instructions/compaction/recovery corpus |
 | CAP-3 | M1 readiness, M5.08–14/.22, M6.14/.16–19 | Тот же plugin/embedding исходник; сохранены editors, reentry, scope/finalizers и runtime-specific поведение |
-| CAP-4 | M0.31–34, M5.01–07 | Config/auth/catalog и каждый обязательный protocol/media route дают ожидаемые result/error/cleanup |
+| CAP-4 | M0.31–34, M5.01–07 | Настройки, каталог, авторизация и результат, ошибка и очистка по [выбранным подключениям](../epic-6/scope.md). Для M5.05–07 сохранены только акты перечней |
 | CAP-5 | M4 | Реальное изменение проекта; отказ доступа; bash crash/timeout/cancel и следующий успешный запрос тому же агенту |
 | CAP-6 | M0.38–43, M6 | Реальные существующие consumers проходят wire/service/CLI/terminal корпус |
 | CAP-7 | M0.49–52, M7 | Backup/import→новые Rust записи→reverse export→TS readback без потерь |

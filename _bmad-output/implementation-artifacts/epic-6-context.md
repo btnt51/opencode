@@ -4,7 +4,7 @@
 
 ## Goal
 
-На этапе M5 пользователь должен получить доступ к поддерживаемым провайдерам и моделям, мультимодальным возможностям, MCP, публичным plugin domains и legacy adapters, skills/commands, VCS/worktree и `/goal`, сохраняя совместимость без переписывания существующих плагинов. Это расширяет Rust backend после завершения основного пути сессии и проектных инструментов.
+На этапе M5 пользователь работает с Claude напрямую и через Claude Agent SDK, OpenAI-совместимыми API и OpenRouter. Сохраняются все плагины, MCP, команды и работа с проектом. [Обязательный состав](../specs/epic-6/scope.md) уточняет исходные перечни ниже.
 
 ## Stories
 
@@ -74,7 +74,7 @@
 
 ## Requirements & Constraints
 
-- Сохранить работу неизменённых Promise/Effect/host/TUI плагинов и старых JS/TS plugin entrypoints; также сохранить provider discovery/auth/refresh/logout, каталог и выбор моделей, LLM streaming/tools/errors/cancellation и inline, streaming и queued media.
+- Сохранить работу неизменённых Promise/Effect/host/TUI плагинов и старых JS/TS plugin entrypoints; также сохранить provider discovery/auth/refresh/logout, каталог и выбор моделей, LLM streaming/tools/errors/cancellation для выбранных маршрутов и весь API генерации плагинов.
 - Сохранить MCP connect/list/call/cancel/disconnect и auth/refresh/reconnect, а также публичные операции skills/commands, VCS/worktree/workspace, websearch/codemode/reference и `/goal` complete/blocked.
 - Permissions и ограничения networking/resource должны сохранять исходную политику: deny не отменяется allow, а отсутствие обязательной изоляции завершается явным отказом. Плагины должны сохранять cleanup, cancellation, reentry и корректную обработку ошибок.
 - Доказательства совместимости должны охватывать неизменённый corpus плагинов; неизвестные inventory значения нельзя подменять предположениями. Общие критерии миграции, evidence и проверки применяются только в относящейся области и не расширяют принятие одного результата на весь этап.
@@ -92,4 +92,4 @@
 
 ## Cross-Story Dependencies
 
-Эпик зависит от M3 и M4; общий порядок миграции также требует завершённых M0 контрактов и принятой M1 compatibility foundation. Provider/auth и каталог опираются на manifest и discovery; media breadth — на зафиксированные route IDs; plugin domains — на Promise/Effect и legacy fixture manifests; MCP операции — на transport IDs и persistence; skills, VCS/workspace и `/goal` требуют своих публичных operation manifests. Lifecycle, callback/RPC и storage истории образуют основу для invocation и завершающих compatibility/candidate reviews. Точные исходные зависимости отдельных историй остаются в stories catalog.
+Эпик опирается на M0, M1, M3 и M4. Каталог и авторизация зависят от обнаружения провайдеров. Для M5.05–07 достаточно принятых перечней, отдельные медиамаршруты отложены. Для плагинов нужны перечни Promise, Effect и legacy, для MCP — транспорты и сохранение состояния. Загрузка, обратные вызовы, RPC и хранилище обязательны для итоговой проверки. Зависимости по ID указаны в [каталоге](../planning-artifacts/rust-migration/stories.json).

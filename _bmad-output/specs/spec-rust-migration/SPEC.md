@@ -4,6 +4,7 @@ companions:
   - current-state.md
   - remaining-work.md
   - acceptance.md
+  - ../epic-6/scope.md
   - ../../../AGENTS.md
   - ../../../specs/rust-migration.md
   - ../../../specs/rust-migration-tasks.md
@@ -41,8 +42,8 @@ TUI, остальные интерфейсы, данные и существую
   - **intent:** Существующие публичные JS/TS-плагины и приложения SDK работают без переписывания исходников.
   - **success:** V2 Promise/Effect/host/TUI и legacy unchanged corpus, callbacks/scopes/cleanup, native embedding и Workerd проходят свои M5/M6 gates.
 - **CAP-4 — Модели и авторизация**
-  - **intent:** Пользователь выбирает поддерживаемые модели и media-возможности с сохранением настроек и авторизации.
-  - **success:** Для inventory M0.31–34 проверены config/catalog/auth/refresh/selection и LLM, inline, streaming, queued и evaluation-контракты M5.
+  - **intent:** Пользователь выбирает Claude через Anthropic API или Claude Agent SDK, OpenAI-совместимые модели и OpenRouter с сохранением настроек и авторизации.
+  - **success:** Для выбранных подключений M5 подтверждены каталог, авторизация, обновление ключей доступа, выбор модели, поток, инструменты, продолжение, учёт токенов, ошибки и отмена.
 - **CAP-5 — Работа с проектом и устойчивость команд**
   - **intent:** Агент читает и меняет проект, запускает команды и продолжает отвечать после их отказа.
   - **success:** M4 coding/permission/sandbox/network corpus проходит; падение bash не завершает агента, stdout/stderr сохраняются раздельно, timeout/cancel завершают принадлежащие вызову процессы.
@@ -77,6 +78,7 @@ TUI, остальные интерфейсы, данные и существую
 
 ## Non-goals
 
+- В M5 отложены остальные провайдеры и отдельные медиамаршруты по [составу эпика 6](../epic-6/scope.md). Все методы плагинов, включая генерацию, остаются в CAP-3.
 - Переписывание TUI, web, Electron или удаление Bun ради «чистого Rust».
 - Переписывание console, billing, stats, sites и инфраструктуры; их интеграции остаются в scope.
 - Новые clustering/exactly-once/security-гарантии сверх согласованного baseline.

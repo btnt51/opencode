@@ -406,7 +406,7 @@ Rust-разработка использует отдельный data directory
 | M2 Автономный Rust агент | CLI/server, изолированная SQLite, create/prompt/stream/history/interrupt, один нативный протокол, один JS transform/tool | Полный M0, M1 и M2-specific эталон К/Н | Prompt → stream → безопасный plugin tool → ответ → история после рестарта без TS SessionRunner; deterministic provider и отдельный live smoke |
 | M3 Session и recovery parity | Inbox, Steps/Attempts, Instructions, native compaction, claims/restart, pending controls, jobs и выбранные instance plugins | M2 | R3 scenarios и crash recovery с durable limits проходят; документированы пределы at-least-once |
 | M4 Инструменты и security | Files/edit/apply_patch/search, shell/background, permissions/forms, sandbox/restricted relay, env, output bounding, snapshot/revert | M3 | Реальное изменение проекта и проверки; fail-closed denial cases и process cleanup проходят |
-| M5 AI и расширения | Provider/media breadth, auth, MCP, все V2 domains, legacy plugin adapters, skills/commands, worktrees/workspaces, `/goal` | M3; финальная приёмка после M4 | Корпус текущих и старых плагинов без правок; metadata/protocol/media routes квалифицированы |
+| M5 AI и расширения | [Claude, OpenAI-совместимые API и OpenRouter](../_bmad-output/specs/epic-6/scope.md), auth, MCP, все V2 domains, legacy plugin adapters, skills/commands, worktrees/workspaces, `/goal` | M3; финальная приёмка после M4 | Корпус текущих и старых плагинов без правок; подтверждены каталог и выбранные подключения |
 | M6 API и потребители | Полный V2 HTTP/SSE/RPC/forms, PTY/persistent terminals, LSP/watchers, CLI/ACP/service, web/TUI/desktop, SDK/Workerd, Telegram | M4, M5 | Existing client/UI/SDK e2e и terminal lifecycle проходят; compatibility lane старых API квалифицирован |
 | M7 Пользовательские данные | Import/export, backup/dry-run, schema versions, claims/jobs migration и обратный экспорт | Read-only исследование форматов данных; приёмка после M6 | Миграция и возврат после новых записей сохраняют подтверждённые данные |
 | M8 Релиз и переключение | Platform artifacts, Bun runtime/host, native addons, install/update/uninstall, canary, performance и docs | M6, M7 | Полный обязательный набор зелёный, rollback отрепетирован; Rust default, удаление TS backend отдельным PR |
@@ -432,7 +432,7 @@ Rust с установленным эталоном; это не требова�
 | V2 Promise/Effect/host | Plugin/Core → Bun host + bridge | M1, M5 | Sync editors, scopes, cleanup, runtime callbacks |
 | Старое поколение plugins/API | Прежняя dev → дополнительные adapters | M1, M5, M6 | Unchanged старые packages и client calls; не baseline V2 |
 | TUI plugins | Plugin/TUI → сохранённый TUI | M1, M6 | JSX/commands/keybindings и lifecycle |
-| AI/provider/media | AI/Core/Plugin → Rust AI + Bun SDK adapter | M5 | Протоколы, continuation metadata, tools, usage/cache/media |
+| AI/provider/media | AI/Core/Plugin → Rust AI + Bun SDK adapter | M5 | Выбранные протоколы, continuation metadata, tools, usage/cache и полный API плагинов |
 | Tools и policy | Core → Rust Core | M4 | Files/processes, symlinks, deny/env/network |
 | MCP/LSP/websearch/codemode | Core/Plugin → Rust adapters + host | M5, M6 | Transports, cancellation, diagnostics, public runtime behavior |
 | PTY/persistent PTY/shell | Core/Server → Rust services | M6 | Read/write/resize/attach/restart/exit, separate policy boundary |

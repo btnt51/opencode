@@ -103,7 +103,7 @@
       "number": 6,
       "legacy_phase": "M5",
       "title": "Поддерживаемые модели и плагины доступны без переписывания",
-      "user_outcome": "Пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.",
+      "user_outcome": "Пользователь работает с Claude (Anthropic API и Claude Agent SDK), OpenAI-совместимыми API и OpenRouter, сохраняя весь API плагинов, MCP, команды и /goal.",
       "functional_requirements": [
         "FR6",
         "FR7",
@@ -118,7 +118,8 @@
       "depends_on": [
         "M3",
         "M4"
-      ]
+      ],
+      "execution_scope": "_bmad-output/specs/epic-6/scope.md"
     },
     {
       "number": 7,
@@ -17580,7 +17581,7 @@
       "legacy_task_id": "M5.22.r01",
       "parent": "M5.22",
       "scope": "Сверка всех V2 M5 IDs",
-      "acceptance": "Manifest не содержит незакрытых обязательных V2 cases",
+      "acceptance": "Для всех обязательных V2 ID есть акты по составу M5, включая весь API плагинов",
       "dependency_text": "M5.01–21",
       "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — исходный inventory и акты зависимостей, затем определения спорного public ID. **Выход:** конечная карта ID/case → источник/акт/конкретный пробел по критерию строки. **Запуск:** сверка сама его не требует; недоказанный runtime-факт передать задаче-владельцу. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
       "source": {
@@ -17737,7 +17738,7 @@
       "legacy_task_id": "M5.22.r03",
       "parent": "M5.22",
       "scope": "Итоговый M5 candidate review",
-      "acceptance": "Один candidate проходит все обязательные domain cases",
+      "acceptance": "Один кандидат проходит проверки выбранных моделей, всего API плагинов и остальных обязательных функций M5",
       "dependency_text": "M5.22.r01–02",
       "evidence_rule": "**Эталон:** акт зависимости для данного case; при пробеле — исходный inventory и акты зависимостей, затем определения спорного public ID. **Выход:** конечная карта ID/case → источник/акт/конкретный пробел по критерию строки. **Запуск:** сверка сама его не требует; недоказанный runtime-факт передать задаче-владельцу. [Порядок/карточка](rust-original-evidence-policy.md#rust-parity)",
       "source": {
@@ -28284,50 +28285,50 @@
       "id": "M5.03",
       "status": "Частично",
       "title": "Native LLM protocol adapters",
-      "acceptance": "Все протоколы M0.33 проходят text/tools/usage/cache/reasoning/continuation/error cases; один M2 adapter не закрывает семейство Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity).",
+      "acceptance": "Для Anthropic Messages, OpenAI Chat, Open Responses, OpenAI Responses и OpenRouter Chat подтверждены текст, инструменты, токены и кеш, рассуждения и продолжение, ошибки и отмена. Сквозная проверка кандидата остаётся в M5.22. [Правила проверки](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-migration-tasks.md",
-        "line": 578
+        "line": 586
       }
     },
     {
       "id": "M5.04",
       "status": "Частично",
       "title": "JS AI SDK providers",
-      "acceptance": "Models/streams/abort/resources исполняются в Bun; Rust получает совместимые frames и явные ошибки Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity).",
+      "acceptance": "Для Claude Agent SDK через Bun подтверждены выбор модели, поток, отмена, освобождение ресурсов и передача ошибок клиенту Rust. [Правила проверки](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-migration-tasks.md",
-        "line": 579
+        "line": 587
       }
     },
     {
       "id": "M5.05",
-      "status": "Открыто",
+      "status": "Маршруты отложены, перечень принят",
       "title": "Inline media protocols",
-      "acceptance": "Все inline маршруты M0.34 проходят body/result/model-specific/error corpus Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity).",
+      "acceptance": "В M5 требуется только принятый перечень. При возврате маршрутов в план действуют исходные критерии из [атомарного реестра](rust-atomic-plan-m5-m8.md). [Правила проверки](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-migration-tasks.md",
-        "line": 580
+        "line": 588
       }
     },
     {
       "id": "M5.06",
-      "status": "Открыто",
+      "status": "Маршруты отложены, перечень принят",
       "title": "Streaming media protocols",
-      "acceptance": "Stream framing/decoder/termination/cancel проходят corpus для каждого маршрута Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity).",
+      "acceptance": "В M5 требуется только принятый перечень. При возврате маршрутов в план действуют исходные критерии из [атомарного реестра](rust-atomic-plan-m5-m8.md). [Правила проверки](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-migration-tasks.md",
-        "line": 581
+        "line": 589
       }
     },
     {
       "id": "M5.07",
-      "status": "Открыто",
+      "status": "Маршруты отложены, перечень принят",
       "title": "Queued media protocols",
-      "acceptance": "Submit/poll/resume/cancel и terminal errors совпадают с baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity).",
+      "acceptance": "В M5 требуется только принятый перечень. При возврате маршрутов в план действуют исходные критерии из [атомарного реестра](rust-atomic-plan-m5-m8.md). [Правила проверки](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-migration-tasks.md",
-        "line": 582
+        "line": 590
       }
     },
     {
@@ -28474,10 +28475,10 @@
       "id": "M5.22",
       "status": "Открыто",
       "title": "Принять M5",
-      "acceptance": "Все V2 и legacy domain IDs закрыты unchanged corpus, включая реальные доступные плагины; отсутствующий обязательный corpus остаётся блокером Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity).",
+      "acceptance": "На одном кандидате проверены выбранные модели, весь API V2 и legacy, неизменённые клиенты и плагины. Пропуск обязательного примера блокирует приёмку. [Правила проверки](rust-original-evidence-policy.md#rust-parity).",
       "source": {
         "path": "specs/rust-migration-tasks.md",
-        "line": 597
+        "line": 605
       }
     },
     {
