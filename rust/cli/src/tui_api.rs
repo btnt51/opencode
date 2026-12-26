@@ -17,6 +17,7 @@ pub(super) struct Api {
     db: Mutex<Connection>,
     directory: String,
     model: String,
+    tools: bool,
     execution_history: bool,
     max_active_sessions: usize,
     project: Value,
@@ -77,9 +78,7 @@ impl Api {
                 .and_then(|p| p[1].to_str())
                 .ok_or(())
         };
-        if !super::super::agent::validate_tui(args) {
-            return Err(());
-        }
+        let (model, tools) = super::super::agent::tui_profile(args).map_err(|_| ())?;
         // The native agent holds its database in SQLite EXCLUSIVE locking mode.
         // Keep this derived public projection beside it so the HTTP process never
         // competes with, or weakens, the native execution owner's storage lock.
@@ -112,7 +111,8 @@ impl Api {
         Ok(Self {
             db: Mutex::new(db),
             directory: get("--directory")?.into(),
-            model: get("--model")?.into(),
+            model,
+            tools,
             execution_history: get("--step-accounting").ok() == Some("logical")
                 && get("--instructions").ok() == Some("v2"),
             max_active_sessions: get("--max-active-sessions")
@@ -151,7 +151,7 @@ impl Api {
             return self.catalog.agents().to_vec();
         }
         vec![
-            json!({"id":"rust","name":"rust","description":"Experimental native text-only backend","mode":"primary","hidden":false,"model":self.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}),
+            json!({"id":"rust","name":"rust","description":if self.tools { "Experimental native read backend" } else { "Experimental native text-only backend" },"mode":"primary","hidden":false,"model":self.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}),
         ]
     }
     fn selected(&self, sid: &str) -> (String, Value) {
@@ -162,8 +162,19 @@ impl Api {
             _ => (agent.to_owned(), self.model()),
         }
     }
+    fn provider_info(&self) -> Value {
+        json!({"id":"rust","name":if self.tools { "Experimental native read" } else { "Experimental native text-only" },"activation":"enabled","package":"rust"})
+    }
+    fn native_profile(&self) -> bool {
+        self.config.providers.is_empty()
+            && !self.config.entries.iter().any(|entry| {
+                entry["info"]["providers"]
+                    .as_object()
+                    .is_some_and(|providers| !providers.is_empty())
+            })
+    }
     fn model_info(&self) -> Value {
-        json!({"id":self.model,"modelID":self.model,"providerID":"rust","name":format!("{} (experimental text-only)",self.model),"capabilities":{"tools":false,"input":["text"],"output":["text"]},"variants":[],"time":{"released":0},"cost":[],"status":"alpha","enabled":true,"limit":{"context":65536,"output":256}})
+        json!({"id":self.model,"modelID":self.model,"providerID":"rust","name":format!("{} (experimental{})",self.model, if self.tools { " read" } else { " text-only" }),"capabilities":{"tools":self.tools,"input":["text"],"output":["text"]},"variants":[],"time":{"released":0},"cost":[],"status":"alpha","enabled":true,"limit":{"context":65536,"output":256}})
     }
     fn event(&self, kind: &str, data: Value) {
         let sid = data["sessionID"].as_str().unwrap_or("server");
@@ -1472,7 +1483,7 @@ async fn route_api(
     if method == "GET" {
         let value = match path {
             "/api/info" => Some(
-                json!({"version":"2.0.16+rust-tui-mvp","pid":std::process::id(),"urls":[*api.url.lock().unwrap()],"paths":{"tmp":std::env::temp_dir()}}),
+                json!({"version":env!("CARGO_PKG_VERSION"),"pid":std::process::id(),"urls":[*api.url.lock().unwrap()],"paths":{"tmp":std::env::temp_dir()}}),
             ),
             "/api/location" => Some(location.clone()),
             // Legacy V1 import is not required in the validated native storage domain.
@@ -1527,8 +1538,12 @@ async fn route_api(
                 if types.is_empty() {
                     types.push("chat".into());
                 }
-                let data = if api.config.providers.is_empty() {
-                    vec![api.model_info()]
+                let data = if api.native_profile() {
+                    if types.iter().any(|kind| kind == "chat") {
+                        vec![api.model_info()]
+                    } else {
+                        Vec::new()
+                    }
                 } else {
                     types
                         .iter()
@@ -1570,12 +1585,21 @@ async fn route_api(
                 }
                 Some(json!({"location":location,"data":data}))
             }
-            "/api/model/default" => Some(
-                json!({"location":location,"data":api.catalog.default_model().cloned().unwrap_or_else(|| api.model_info())}),
-            ),
+            "/api/model/default" => {
+                let mut value = json!({"location":location});
+                if let Some(model) = api
+                    .catalog
+                    .default_model()
+                    .cloned()
+                    .or_else(|| api.native_profile().then(|| api.model_info()))
+                {
+                    value["data"] = model;
+                }
+                Some(value)
+            }
             "/api/agent" => Some(json!({"location":location,"data":api.agents()})),
             "/api/provider" => Some(
-                json!({"location":location,"data":if api.config.providers.is_empty() { vec![json!({"id":"rust","name":"Experimental native text-only","activation":"enabled","package":"rust"})] } else { api.config.providers.clone() }}),
+                json!({"location":location,"data":if api.native_profile() { vec![api.provider_info()] } else { api.config.providers.clone() }}),
             ),
             "/api/mcp/resource" => {
                 Some(json!({"location":location,"data":{"resources":[],"templates":[]}}))
@@ -1603,9 +1627,13 @@ async fn route_api(
             return reply(200, value);
         }
         if let Some(id) = path.strip_prefix("/api/provider/") {
-            let provider = api.config.providers.iter().find(|provider| provider["id"] == id).cloned().or_else(|| {
-                (api.config.providers.is_empty() && id == "rust").then(|| json!({"id":"rust","name":"Experimental native text-only","activation":"enabled","package":"rust"}))
-            });
+            let provider = api
+                .config
+                .providers
+                .iter()
+                .find(|provider| provider["id"] == id)
+                .cloned()
+                .or_else(|| (api.native_profile() && id == "rust").then(|| api.provider_info()));
             return match provider {
                 Some(provider) => reply(
                     200,
@@ -1798,7 +1826,7 @@ async fn session_route(
         {
             return failure(503, "Storage unavailable");
         }
-        let mut created = json!({"sessionID":sid,"projectID":api.project["id"],"location":{"directory":api.directory},"slug":sid,"title":body["title"],"agent":"rust","model":api.model(),"version":"2.0.16+rust-tui-mvp"});
+        let mut created = json!({"sessionID":sid,"projectID":api.project["id"],"location":{"directory":api.directory},"slug":sid,"title":body["title"],"agent":"rust","model":api.model(),"version":env!("CARGO_PKG_VERSION")});
         if body.get("title").is_none() {
             created.as_object_mut().unwrap().remove("title");
         }

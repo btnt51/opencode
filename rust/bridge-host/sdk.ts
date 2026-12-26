@@ -171,10 +171,15 @@ export async function createSDK(
     selected.push({ id, source })
     if (Object.hasOwn(pluginOptions, path)) configured.set(id, pluginOptions[path])
   }
-  const inventory = <T extends { readonly id?: string }>(loaded: readonly T[]) => {
-    const decorated = loaded.map((plugin) =>
-      plugin.id !== undefined && sources.has(plugin.id) ? { ...plugin, source: sources.get(plugin.id) } : plugin,
-    )
+  const inventory = <T extends { readonly id?: string; readonly source?: { readonly type?: string } }>(loaded: readonly T[]) => {
+    const decorated = loaded
+      .filter(
+        (plugin) =>
+          !plugin.id?.startsWith("opencode.bridge.") || sources.has(plugin.id) || plugin.source?.type !== "sdk",
+      )
+      .map((plugin) =>
+        plugin.id !== undefined && sources.has(plugin.id) ? { ...plugin, source: sources.get(plugin.id) } : plugin,
+      )
     if (!instance || !nativeStorage) return decorated
     const chosen = selected.flatMap<unknown>((entry) => {
       if (!("id" in entry)) return [entry]

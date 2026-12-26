@@ -1280,16 +1280,21 @@ impl Engine {
             if !adapter || !c.tui_compat {
                 return Err("INVALID_REQUEST");
             }
-            if c.plugins.is_null() || self.adapter.integration_state.load(Ordering::SeqCst) == 0 {
+            if self.adapter.integration_state.load(Ordering::SeqCst) == 0 {
                 return Ok(Some(json!([])));
             }
             let Ok(mut bridge) = self.adapter.bridge.try_lock() else {
                 return Ok(Some(json!([])));
             };
+            let selection = if c.plugins.is_null() {
+                json!({"mode":"effect","paths":[]})
+            } else {
+                c.plugins.clone()
+            };
             let instance = bridge
                 .instances
                 .iter()
-                .find(|(saved, _)| *saved == json!({"directory":c.directory,"plugins":c.plugins}))
+                .find(|(saved, _)| *saved == json!({"directory":c.directory,"plugins":selection}))
                 .map(|(_, handle)| handle.clone());
             let Some(instance) = instance else {
                 return Ok(Some(json!([])));
