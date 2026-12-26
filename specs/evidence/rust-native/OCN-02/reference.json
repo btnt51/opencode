@@ -1,0 +1,39 @@
+{
+  "task": "OCN-02",
+  "version": "2.3.2",
+  "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "sources": [
+    {
+      "id": "OCN02-IDENTITY",
+      "path": "packages/server/src/handlers/server.ts",
+      "basis": "app.version, pid и urls. В Rust использовать версию исполняемого файла, а не версию эталона или комплектного сервера клиента."
+    },
+    {
+      "id": "OCN02-PROFILE",
+      "path": "specs/evidence/rust-native/OCN-01/attempt-07.json",
+      "basis": "В профиле read локальная модель получила содержимое после разрешения, хотя клиент видел text-only и tools=false."
+    },
+    {
+      "id": "OCN02-LOCATION",
+      "path": "rust/cli/src/agent.rs",
+      "tree": "epic-six",
+      "basis": "config и Config::location задают эффективные model, modelRoute и toolPolicy для стартовой директории."
+    },
+    {
+      "id": "OCN02-CATALOG",
+      "path": "packages/core/src/model.ts",
+      "basis": "Model.available учитывает types, default возвращает доступную модель или undefined. packages/protocol/src/groups/model.ts допускает UndefinedOr(Model.Info). При сериализации неопределённое поле data отсутствует."
+    },
+    {
+      "id": "OCN02-PLUGINS",
+      "path": "packages/server/src/handlers/plugin.ts",
+      "basis": "plugin.list возвращает текущие записи. В прежнем MVP не было поддержанного списка, позднее мост начал открывать реальный экземпляр даже без пользовательских плагинов. Применяется имеющийся inventory. Время готовности проверяется исполнением."
+    },
+    {
+      "id": "OCN02-COLD",
+      "path": "packages/cli/src/services/plugin-startup.ts",
+      "basis": "Исходники TS-клиента содержат клиентское ожидание непустого перечня. Запросы preview.9 и длительности получены отдельно на реальном бинарнике. Замеры не являются гарантиями времени."
+    }
+  ],
+  "original_execution": "Повторный запуск эталонного сервера не нужен. Требования определяются схемами и исходниками, наблюдения получены через штатный клиент против Rust."
+}

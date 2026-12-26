@@ -1,0 +1,618 @@
+{
+  "task": "OCN-02",
+  "revision": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+  "profile": "Свежий сервер и HOME для каждого запуска. Linux ARM64, opencode-native preview.9 models --server через локальную прозрачную запись запросов, без внешнего API.",
+  "no_free": {
+    "raw_log_sha256": "2e675dc63ea360b019b4025856e01bcc3e956952b20263dcd56c13273d9af8f8",
+    "server_sha256": "b2aca01f1be669cc15ceab240d518cfda32a58a3a8b1d5cab7f4dc57495e9020",
+    "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+    "observations": [
+      {
+        "case": "none",
+        "seconds": 5.051,
+        "exit": 0,
+        "stdout": [
+          "rust/fixture"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 19.4,
+            "last_ms": 19.4,
+            "max_latency_ms": 4.4,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 5047.3,
+            "last_ms": 5047.3,
+            "max_latency_ms": 0.8,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 182,
+            "first_ms": 26.9,
+            "last_ms": 5046.3,
+            "max_latency_ms": 6.8,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "2.0.16+rust-tui-mvp",
+        "plugin_count": 0,
+        "active_builtins": 0,
+        "service_plugins": [],
+        "skill": [],
+        "external_effect": [],
+        "model_ids": [
+          "rust/fixture"
+        ],
+        "default": "rust/fixture",
+        "model": {
+          "id": "fixture",
+          "modelID": "fixture",
+          "providerID": "rust",
+          "name": "fixture (experimental text-only)",
+          "capabilities": {
+            "tools": false,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": [],
+          "time": {
+            "released": 0
+          },
+          "cost": [],
+          "status": "alpha",
+          "enabled": true,
+          "limit": {
+            "context": 65536,
+            "output": 256
+          }
+        },
+        "provider": "Experimental native text-only",
+        "agent": "Experimental native text-only backend"
+      },
+      {
+        "case": "read",
+        "seconds": 5.045,
+        "exit": 0,
+        "stdout": [
+          "rust/fixture"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 12.7,
+            "last_ms": 12.7,
+            "max_latency_ms": 0.7,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 5040.7,
+            "last_ms": 5040.7,
+            "max_latency_ms": 1.3,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 181,
+            "first_ms": 15.5,
+            "last_ms": 5039.0,
+            "max_latency_ms": 6.5,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "2.0.16+rust-tui-mvp",
+        "plugin_count": 0,
+        "active_builtins": 0,
+        "service_plugins": [],
+        "skill": [],
+        "external_effect": [],
+        "model_ids": [
+          "rust/fixture"
+        ],
+        "default": "rust/fixture",
+        "model": {
+          "id": "fixture",
+          "modelID": "fixture",
+          "providerID": "rust",
+          "name": "fixture (experimental text-only)",
+          "capabilities": {
+            "tools": false,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": [],
+          "time": {
+            "released": 0
+          },
+          "cost": [],
+          "status": "alpha",
+          "enabled": true,
+          "limit": {
+            "context": 65536,
+            "output": 256
+          }
+        },
+        "provider": "Experimental native text-only",
+        "agent": "Experimental native text-only backend"
+      },
+      {
+        "case": "empty",
+        "seconds": 5.462,
+        "exit": 0,
+        "stdout": [],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 13.9,
+            "last_ms": 13.9,
+            "max_latency_ms": 0.9,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 5033.7,
+            "last_ms": 5033.7,
+            "max_latency_ms": 425.8,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 181,
+            "first_ms": 15.7,
+            "last_ms": 5032.0,
+            "max_latency_ms": 8.4,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "2.0.16+rust-tui-mvp",
+        "plugin_count": 0,
+        "active_builtins": 0,
+        "service_plugins": [],
+        "skill": [],
+        "external_effect": [],
+        "model_ids": [],
+        "default": "rust/fixture"
+      },
+      {
+        "case": "filled",
+        "seconds": 5.408,
+        "exit": 0,
+        "stdout": [
+          "ocnlocal/chat"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 13.1,
+            "last_ms": 13.1,
+            "max_latency_ms": 0.6,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 5016.5,
+            "last_ms": 5016.5,
+            "max_latency_ms": 388.8,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 183,
+            "first_ms": 14.6,
+            "last_ms": 5015.7,
+            "max_latency_ms": 7.4,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "2.0.16+rust-tui-mvp",
+        "plugin_count": 0,
+        "active_builtins": 0,
+        "service_plugins": [],
+        "skill": [],
+        "external_effect": [],
+        "model_ids": [
+          "ocnlocal/chat"
+        ],
+        "default": "ocnlocal/chat"
+      },
+      {
+        "case": "activated",
+        "seconds": 1.332,
+        "exit": 0,
+        "stdout": [
+          "rust/fixture"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 11.5,
+            "last_ms": 11.5,
+            "max_latency_ms": 0.5,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 1315.9,
+            "last_ms": 1315.9,
+            "max_latency_ms": 7.7,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 45,
+            "first_ms": 12.8,
+            "last_ms": 1291.4,
+            "max_latency_ms": 23.3,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "2.0.16+rust-tui-mvp",
+        "plugin_count": 91,
+        "active_builtins": 88,
+        "service_plugins": [
+          "opencode.bridge.state",
+          "opencode.bridge.echo"
+        ],
+        "skill": [
+          {
+            "id": "opencode.skill",
+            "source": {
+              "type": "builtin"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          }
+        ],
+        "external_effect": [
+          {
+            "id": "fixture.m1c.effect",
+            "source": "local",
+            "state": "active",
+            "features": {
+              "server": true
+            }
+          }
+        ],
+        "model_ids": [
+          "rust/fixture"
+        ],
+        "default": "rust/fixture"
+      }
+    ]
+  },
+  "free_enabled": {
+    "raw_log_sha256": "8a109b5e21cbff1a9b738ee808b157919411b30430d95ef23e141888bcd9d4b7",
+    "server_sha256": "b2aca01f1be669cc15ceab240d518cfda32a58a3a8b1d5cab7f4dc57495e9020",
+    "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+    "observations": [
+      {
+        "case": "none",
+        "seconds": 5.048,
+        "exit": 0,
+        "stdout": [
+          "rust/fixture"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 16.2,
+            "last_ms": 16.2,
+            "max_latency_ms": 1.3,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 5043.6,
+            "last_ms": 5043.6,
+            "max_latency_ms": 1.2,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 179,
+            "first_ms": 19.0,
+            "last_ms": 5042.6,
+            "max_latency_ms": 17.2,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "2.0.16+rust-tui-mvp",
+        "plugin_count": 0,
+        "active_builtins": 0,
+        "service_plugins": [],
+        "skill": [],
+        "external_effect": [],
+        "model_ids": [
+          "rust/fixture"
+        ],
+        "default": "rust/fixture",
+        "model": {
+          "id": "fixture",
+          "modelID": "fixture",
+          "providerID": "rust",
+          "name": "fixture (experimental text-only)",
+          "capabilities": {
+            "tools": false,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": [],
+          "time": {
+            "released": 0
+          },
+          "cost": [],
+          "status": "alpha",
+          "enabled": true,
+          "limit": {
+            "context": 65536,
+            "output": 256
+          }
+        },
+        "provider": "Experimental native text-only",
+        "agent": "Experimental native text-only backend"
+      },
+      {
+        "case": "read",
+        "seconds": 5.053,
+        "exit": 0,
+        "stdout": [
+          "rust/fixture"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 20.1,
+            "last_ms": 20.1,
+            "max_latency_ms": 0.6,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 5046.0,
+            "last_ms": 5046.0,
+            "max_latency_ms": 1.6,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 181,
+            "first_ms": 21.7,
+            "last_ms": 5044.1,
+            "max_latency_ms": 8.0,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "2.0.16+rust-tui-mvp",
+        "plugin_count": 0,
+        "active_builtins": 0,
+        "service_plugins": [],
+        "skill": [],
+        "external_effect": [],
+        "model_ids": [
+          "rust/fixture"
+        ],
+        "default": "rust/fixture",
+        "model": {
+          "id": "fixture",
+          "modelID": "fixture",
+          "providerID": "rust",
+          "name": "fixture (experimental text-only)",
+          "capabilities": {
+            "tools": false,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": [],
+          "time": {
+            "released": 0
+          },
+          "cost": [],
+          "status": "alpha",
+          "enabled": true,
+          "limit": {
+            "context": 65536,
+            "output": 256
+          }
+        },
+        "provider": "Experimental native text-only",
+        "agent": "Experimental native text-only backend"
+      },
+      {
+        "case": "empty",
+        "seconds": 5.433,
+        "exit": 0,
+        "stdout": [
+          "opencode/beam-free",
+          "opencode/big-pickle",
+          "opencode/deepseek-v4.1-flash-free",
+          "opencode/flint-40b-free",
+          "opencode/glm-5.3-flash-free",
+          "opencode/mimo-v2.6-flash-free",
+          "opencode/nemotron-3-ultra-free",
+          "opencode/nemotron-3.5-lightning-free",
+          "opencode/nemotron-3.5-super-vl-free"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 12.1,
+            "last_ms": 12.1,
+            "max_latency_ms": 0.6,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 5015.6,
+            "last_ms": 5015.6,
+            "max_latency_ms": 414.3,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 177,
+            "first_ms": 13.8,
+            "last_ms": 5014.6,
+            "max_latency_ms": 19.7,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "2.0.16+rust-tui-mvp",
+        "plugin_count": 0,
+        "active_builtins": 0,
+        "service_plugins": [],
+        "skill": [],
+        "external_effect": [],
+        "model_ids": [
+          "opencode/big-pickle",
+          "opencode/deepseek-v4.1-flash-free",
+          "opencode/glm-5.3-flash-free",
+          "opencode/flint-40b-free",
+          "opencode/nemotron-3.5-super-vl-free",
+          "opencode/beam-free",
+          "opencode/mimo-v2.6-flash-free",
+          "opencode/nemotron-3.5-lightning-free",
+          "opencode/nemotron-3-ultra-free"
+        ],
+        "default": "opencode/big-pickle"
+      },
+      {
+        "case": "filled",
+        "seconds": 5.441,
+        "exit": 0,
+        "stdout": [
+          "ocnlocal/chat",
+          "opencode/beam-free",
+          "opencode/big-pickle",
+          "opencode/deepseek-v4.1-flash-free",
+          "opencode/flint-40b-free",
+          "opencode/glm-5.3-flash-free",
+          "opencode/mimo-v2.6-flash-free",
+          "opencode/nemotron-3-ultra-free",
+          "opencode/nemotron-3.5-lightning-free",
+          "opencode/nemotron-3.5-super-vl-free"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 14.2,
+            "last_ms": 14.2,
+            "max_latency_ms": 0.6,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 5022.6,
+            "last_ms": 5022.6,
+            "max_latency_ms": 415.4,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 183,
+            "first_ms": 16.1,
+            "last_ms": 5021.8,
+            "max_latency_ms": 5.3,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "2.0.16+rust-tui-mvp",
+        "plugin_count": 0,
+        "active_builtins": 0,
+        "service_plugins": [],
+        "skill": [],
+        "external_effect": [],
+        "model_ids": [
+          "opencode/flint-40b-free",
+          "opencode/nemotron-3.5-super-vl-free",
+          "opencode/beam-free",
+          "opencode/mimo-v2.6-flash-free",
+          "opencode/deepseek-v4.1-flash-free",
+          "opencode/glm-5.3-flash-free",
+          "opencode/nemotron-3.5-lightning-free",
+          "opencode/nemotron-3-ultra-free",
+          "opencode/big-pickle",
+          "ocnlocal/chat"
+        ],
+        "default": "opencode/flint-40b-free"
+      }
+    ]
+  }
+}

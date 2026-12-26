@@ -1,0 +1,593 @@
+{
+  "task": "OCN-02",
+  "story": "OCN-02",
+  "epic": "OCN",
+  "attempt": 8,
+  "started_at": "2026-12-26T17:50:39.003236+00:00",
+  "ended_at": "2026-12-26T18:01:40.039142+00:00",
+  "platform": "linux-arm64",
+  "baseline": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+  "product_branch": "epic-six",
+  "product_revision": "5ab50e52da412f1b70ad681c9e6a285086ce9589",
+  "server_sha256": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+  "bridge_sdk_sha256": "d72792ced84b6f91f1b5b024102287eefea63b481d36a6906f8efd723e4ad75a",
+  "client": {
+    "name": "opencode-native",
+    "version": "0.1.0-preview.9",
+    "sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+    "source": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9",
+    "archive_sha256": "af911f10ea5e97fcba0e6a3eea1730b824cffdfc82c368387e2ea67daa17356d",
+    "mode": "Явный --server, штатный бинарник, комплектный сервер не запущен."
+  },
+  "environment": {
+    "server": "--tui-compat on. Временные HOME, XDG, проекты и БД. Отдельные пространства сети с loopback. Никаких внешних моделей и пользовательских ключей.",
+    "sdk": "rust-continuation a8233046c3630aacb21fc35dc6f68269ffa990d1, исходники bridge-host из ветки epic-six с доступом только для чтения."
+  },
+  "briefs": [
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-ocn-02.md",
+      "sha256": "b0b2d49fb83d45f3771ad57c468c79916099265f36d4a864fc7b336dc32b56f0"
+    },
+    {
+      "path": "specs/rust-ocn-02-tester-v1.2.md",
+      "sha256": "cec078878505e0a9812833194b2c91084ca111a901015f8fbfcb547f230bdf5e"
+    }
+  ],
+  "references": [
+    {
+      "path": "specs/evidence/rust-native/OCN-02/reference.json",
+      "sha256": "56cae82abcbce33e1e80ed6c3d64c449511a9e7a5d57859a7300390b5768efbf"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-02/before.json",
+      "sha256": "c7d618998c960246fbb0e26b9687a0e4fab62e3c62601c4b2825ed5f95e8d189"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-02/after.json",
+      "sha256": "292de0a72ed5193431af5b17b59d3ec69b124e02c9f080de246df1023d2ae038"
+    }
+  ],
+  "checks": {
+    "rustfmt": "pass, edition 2021, три изменённых файла Rust",
+    "build": "cargo build --offline --locked --release -p opencode-rust --bin opencode-rust",
+    "build_log_sha256": "6f7bf85d6fbd7690d924f5c615b00a2432ca6520f189c56981282533df9b53e6",
+    "cargo_test": {
+      "suites": [
+        "m3c_coordinator",
+        "m3_background_job"
+      ],
+      "log_sha256": "f7e2a6295965b373cbae89e467839048725ac361ec544338f6df9739f869c211",
+      "summary": [
+        "test result: ok. 2 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s"
+      ],
+      "note": "Пять сценариев с внешним сервером выполняются отдельно через m3-background-job."
+    },
+    "bun run check": {
+      "tree": "rust-foundation",
+      "result": "pass",
+      "details": "35 из 35 задач проверки типов из кэша. Есть предупреждения линтера.",
+      "log_sha256": "fb15b29b902b7a5a3979a771987948d843b488211c7e5dac033602cf1a2b5fc7"
+    },
+    "bridge_typecheck": {
+      "result": "pass",
+      "command": "bun run typecheck",
+      "dependency_versions_sha256": {
+        "@anthropic-ai/claude-agent-sdk": [
+          "0.3.301",
+          "78ac8f8708081485005016f2b0aae8ff0f7845ee25478ad2e58b8645a92f7b5a"
+        ],
+        "@ai-sdk/provider": [
+          "3.0.19",
+          "8034f2bd4715ccf8721a7a98afff16713d3800b0a3d23ade3230db4c7430ba9f"
+        ],
+        "@modelcontextprotocol/server": [
+          "2.4.0",
+          "c82767fbf0247c56e39a2b757245d56109a538a12ea0b6162fd65a1d3c0a3c52"
+        ]
+      },
+      "source_match": true
+    },
+    "public": {
+      "native-client-capabilities": {
+        "passed": 5,
+        "seconds": 110.422,
+        "tests": [
+          "test_builtin_plugin_becomes_active_without_internal_records",
+          "test_catalog_type_filters_and_custom_provider_catalog",
+          "test_identity_auth_events_and_session_version",
+          "test_location_overrides_model_and_policy_in_both_directions",
+          "test_none_and_read_profiles_publish_matching_model_metadata"
+        ],
+        "log_sha256": "28bba451effaca03beedc7c4457b985eb79eade3b631699f50d0a9f989f43d1e"
+      },
+      "native-client-session": {
+        "passed": 11,
+        "seconds": 130.119,
+        "tests": [
+          "test_descendant_jobs_remain_visible_until_acknowledged",
+          "test_disconnect_waiter_does_not_cancel_execution_or_other_wait",
+          "test_history_keeps_completed_text_on_repeated_reads",
+          "test_native_preview_plain_and_json_runs",
+          "test_once_does_not_authorize_next_read",
+          "test_permission_once_read_and_following_ask",
+          "test_permission_reject_and_interrupt_do_not_read",
+          "test_provider_failure_releases_wait",
+          "test_wait_capacity_rejects_excess_connections",
+          "test_wait_idle_admit_only_auth_and_unknown_session",
+          "test_waits_share_session_and_idle_wait_is_independent"
+        ],
+        "log_sha256": "120393d62ffd3bd0e05a4c692e009e6557687c24f17e590b3aeac5290ee1fa95"
+      },
+      "catalog": {
+        "passed": 3,
+        "seconds": 33.644,
+        "tests": [
+          "test_builtin_catalog_matches_complete_public_fixture",
+          "test_explicit_technical_model_without_provider_config",
+          "test_renamed_configured_provider_model_keeps_catalog_metadata"
+        ],
+        "log_sha256": "a05f175b621af375627dec200ef23d7045a92ab6c92fecf82bd865ab94da722f",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "selection": {
+        "passed": 3,
+        "seconds": 36.152,
+        "tests": [
+          "test_default_agent_explicit_and_switch",
+          "test_project_provider_override_cannot_send_key_to_decoy",
+          "test_provider_credentials_are_isolated"
+        ],
+        "log_sha256": "ec5bfe79bf433891d409c76fdb46e5a7ef3fd06f38dd6d10014b2882ec83abb3",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "tui": {
+        "passed": 4,
+        "seconds": 54.901,
+        "tests": [
+          "test_auth_and_startup_contract",
+          "test_create_and_fixed_selection",
+          "test_prompt_stream_and_history",
+          "test_restart_reopen_and_continuation"
+        ],
+        "log_sha256": "63fb9a0fdd1045a02ea3c759a07485ec21c89cd701dfee8459a1bf26310873f6",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "tui-reopen": {
+        "passed": 1,
+        "seconds": 58.852,
+        "tests": [
+          "test_tui_restart_reopens_history_and_continues"
+        ],
+        "log_sha256": "9d171d0fe5a6dd7ae8ec2d80be486714f0421f727dfb82b968e8dd308d344751",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "read-permission": {
+        "passed": 1,
+        "seconds": 8.143,
+        "tests": [
+          "test_perm04_once_is_not_saved_and_read_asks_again"
+        ],
+        "log_sha256": "da2786f024aa4724eddeefbf575b37b4b3b944ef2991bae6e6cfe8615d1bfe6d",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "bridge": {
+        "passed": 15,
+        "seconds": 109.119,
+        "tests": [
+          "test_bridge_flags_are_required_once_and_accept_either_order",
+          "test_effect_activation_failure_cleans_up_prior_plugin",
+          "test_effect_plugin_finalizer_is_awaited_on_eof",
+          "test_envelope_errors_unknown_operations_and_processing_continues",
+          "test_open_failure_cleans_up_and_exits_nonzero",
+          "test_open_rpc_close_and_async_promise_cleanup",
+          "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+          "test_promise_activation_failure_cleans_up_prior_plugin",
+          "test_promise_transform_order_reload_disposal_and_snapshots",
+          "test_rpc_validation_state_and_missing_handler",
+          "test_openrouter_key_is_scrubbed_without_opt_in",
+          "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+          "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+          "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+          "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+        ],
+        "log_sha256": "eda8eab46061791605ca90c76c1005e5cf0bef0789a2beb771a2ee554a8f5717",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "rpc": {
+        "passed": 1,
+        "seconds": 10.615,
+        "tests": [
+          "test_promise_and_effect_rpc_responses_remain_correlated"
+        ],
+        "log_sha256": "aacc32bc57a7e1628d457caebc5c793d9fd47c8ec03dbb76d9cfbd30da087da6",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "options": {
+        "passed": 1,
+        "seconds": 104.887,
+        "tests": [
+          "test_explicit_config_plugin_options_are_typed_and_scoped"
+        ],
+        "log_sha256": "8edc78e24390cc6e1e085d65547a1f33db3dfbc3c6a3102553e28b98c80ec551",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "source-failure": {
+        "passed": 4,
+        "seconds": 49.256,
+        "tests": [
+          "test_broken_local_source",
+          "test_dependency_leaf_missing_source",
+          "test_missing_git_source",
+          "test_registry_missing_source"
+        ],
+        "log_sha256": "d7ccfa449404168e87dd79b599d6ce284868452f4d9fd57b75d88089465fc121",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "config": {
+        "passed": 14,
+        "seconds": 330.63,
+        "tests": [
+          "test_bedrock_settings_and_reasoning_mappings",
+          "test_builtin_cohere_catalog_and_provider_override",
+          "test_builtin_cohere_provider_and_model_base_url_overrides",
+          "test_c08_alias_snapshot_with_c11_package_mapping",
+          "test_canonical_provider_alias_with_and_without_models",
+          "test_cohere_canonical_alias_preserves_source_model",
+          "test_model_header_and_body_overlay_precedence",
+          "test_package_normalization_and_legacy_settings_fields",
+          "test_priority_chain_and_public_overlay_results",
+          "test_provider_and_model_base_urls",
+          "test_provider_id_package_mapping_rules",
+          "test_sdk_package_names_for_ordinary_provider_ids",
+          "test_settings_filtering_for_provider_and_model",
+          "test_unknown_packages_and_openrouter_settings"
+        ],
+        "log_sha256": "3c96b34049782bb5fc927cae0a4930b4db2a711e5750b02528701307d9fabc0b",
+        "binary": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        }
+      },
+      "m3-background-job": {
+        "passed": 5,
+        "seconds": 58.116,
+        "tests": [
+          "test_background_result_stays_visible_until_acknowledged",
+          "test_cancelled_background_stays_visible_until_acknowledged",
+          "test_completed_background_recovers_after_storage_fault",
+          "test_early_background_ack_is_not_restored_after_completion",
+          "test_error_background_recovers_after_storage_fault"
+        ],
+        "log_sha256": "01f6c86e71f6ab8f7db86ee49517d9213f20da813742cdaed2fa5da8285bafd5"
+      }
+    }
+  },
+  "observations": {
+    "OCN02-IDENTITY": {
+      "log_sha256": "52c10280cc6510ffbd3029e4c369585e8eee6c145e83c6482c3f529e75d8522d",
+      "samples": [
+        "event ses_1a2b36f7e51_6638ceb8467df ses_1a2b36f7e51_6638ceb8467df 2.0.16+rust-tui-mvp info 2.0.16+rust-tui-mvp",
+        "original-cli 0 b'Hello world\\n' 1",
+        "snapshot 200 200 session ses_1a2b36f7e51_6638ceb8467df log 890 sha256 1115a594371aa0a7a20ed4ad635eb3c38431a455ca507327ce9dc5a2ca087651 old-version-in-log False sample b'data: {\"id\":\"evt_6267057e990b21be1fbe97fd702644a1\",\"created\":1798306759638,\"type\":\"session.inbox.enqueued\",\"data\":{\"sessionID\":\"ses_1a2b36f7e51_6638ceb8467df\",\"inboxID\":\"'",
+        "snapshot 200 200 session ses_1a2b36f7e51_6638ceb8467df log 890 sha256 1115a594371aa0a7a20ed4ad635eb3c38431a455ca507327ce9dc5a2ca087651 old-version-in-log False sample b'data: {\"id\":\"evt_6267057e990b21be1fbe97fd702644a1\",\"created\":1798306759638,\"type\":\"session.inbox.enqueued\",\"data\":{\"sessionID\":\"ses_1a2b36f7e51_6638ceb8467df\",\"inboxID\":\"'",
+        "same-view True same-history True same-log True old-message True model-calls 1",
+        "event ses_1a2b36fa3f0_6638cec181e29 ses_1a2b36fa3f0_6638cec181e29 0.1.0 info 0.1.0"
+      ],
+      "old_binary": "1c8208ae5b14cb016df5e9841253b62c0f7086c9b8ea9812081da53746eea213",
+      "details": "Исполняемый файл собран из предыдущего коммита с оптимизацией финального пакета opt-level=0. В обеих частях проверки используется одна версия моста. В старом журнале нет строки с версией сервера. Подтверждены неизменность существующих данных и версия новых событий session.created."
+    },
+    "OCN02-PROFILE": {
+      "log_sha256": "f881826ffb705b1354dba8811d8f6dd09a2b2d85db276daf710007a4e266ee19",
+      "samples": [
+        "MODEL (200, {'location': {'directory': '/dev/shm/tmp/tmp3nm0g0_l/project'}, 'data': [{'id': 'fixture', 'modelID': 'fixture', 'providerID': 'rust', 'name': 'fixture (experimental read)', 'capabilities': {'tools': True, 'input': ['text'], 'output': ['text']}, 'variants': [], 'time': {'released': 0}, 'cost': [], 'status': 'alpha', 'enabled': True, 'limit': {'context': 65536, 'output': 256}}]})",
+        "TOOLS ['read'] LAST {'role': 'user', 'content': 'READ_NOTE'}",
+        "ASK [('read', ['note.txt'])]",
+        "TOOLS ['read'] LAST {'role': 'tool', 'tool_call_id': 'call_1', 'content': 'Read file /dev/shm/tmp/tmp3nm0g0_l/project/note.txt, lines 1-1\\n1: MARKER_9452'}",
+        "calls 2 screen",
+        "READ_CONFIRMED",
+        "┃  Rust · fixture (experimental read) Experimental native read",
+        "FINAL : [{'type': 'tool', 'id': 'call_1', 'name': 'read', 'executed': False, 'state': {'status': 'completed', 'input': {'path': '/dev/shm/tmp/tmp3nm0g0_l/project/note.txt'}, 'content': [{'type': 'text', 'text': 'Read file /dev/shm/tmp/tmp3nm0g0_l/project/note.txt, lines 1-1\\n1: MARKER_9452'}]}, 'time': {'created': 1798306743688, 'completed': 1798306744627}}], 'finish': 'tool-calls'}, {'id': 'msg_1a2b36f43f7_6638cea849b2a', 'type': 'assistant', 'agent': 'rust', 'model': {'id': 'fixture', 'providerID': 'rust'}, 'time': {'created': 1798306743287, 'completed': 1798306744828, 'firstToken': 1798306744827}, 'content': [{'type': 'text', 'text': 'READ_CONFIRMED'}], 'finish': 'stop'}, {'id': 'msg_1a2b36f49fd_6638cea849b32', 'type': 'idle', 'outcome': 'succeeded', 'time': {'created': 1798306744829}}], 'cursor': {}})"
+      ]
+    },
+    "OCN02-CATALOG": "Пустая настроенная выдача без бесплатных моделей даёт [] и default без data. Выбор каждой из двух настроенных моделей сохранён, включая input image и tools. Сохранена прежняя форма встроенной записи без type.",
+    "OCN02-LOCATION": "В обе стороны проверены переопределения модели и доступности инструментов для стартовой директории.",
+    "OCN02-PLUGINS": "В том числе без выбранных извне плагинов после активации виден builtin opencode.skill, служебных записей моста нет. С явной загрузкой Effect виден и сам fixture.m1c.effect.",
+    "OCN02-COLD": "Измерения preview.9 в before.json и after.json. Между сериями произошла перезагрузка хоста. По одному наблюдению на профиль, без обещания задержки. Для явного плагина приведены три дополнительных запуска. Не включены в первую серию.",
+    "plugin_timing": {
+      "calls": 151,
+      "median_ms": 14.33,
+      "p95_ms": 18.93,
+      "max_ms": 58.07,
+      "first_skill_s": 1.556,
+      "empty": 25,
+      "non_200": 0,
+      "external_without_flag": false,
+      "provider_calls": 0,
+      "scope": "Дополнительный десятисекундный замер GET /api/config и GET /api/plugin через проектный файл с опциями, без выбора плагина. Таймаут первого запуска теста не объясняет."
+    },
+    "repeat_external": {
+      "raw_log_sha256": "d5941d5662785c0e03cb380caa31cafdc21f9dd35d24550c905dd3dd9cb84dac",
+      "server_sha256": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+      "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+      "observations": [
+        {
+          "case": "activated",
+          "seconds": 1.408,
+          "exit": 0,
+          "stdout": [
+            "rust/fixture"
+          ],
+          "http": {
+            "/api/info": {
+              "count": 1,
+              "first_ms": 12.0,
+              "last_ms": 12.0,
+              "max_latency_ms": 1.2,
+              "status": [
+                200
+              ]
+            },
+            "/api/model": {
+              "count": 1,
+              "first_ms": 1402.6,
+              "last_ms": 1402.6,
+              "max_latency_ms": 1.6,
+              "status": [
+                200
+              ]
+            },
+            "/api/plugin": {
+              "count": 45,
+              "first_ms": 14.2,
+              "last_ms": 1337.0,
+              "max_latency_ms": 64.3,
+              "status": [
+                200
+              ]
+            }
+          },
+          "provider_calls": 0,
+          "version": "0.1.0",
+          "plugin_count": 89,
+          "active_builtins": 88,
+          "service_plugins": [],
+          "skill": [
+            {
+              "id": "opencode.skill",
+              "source": {
+                "type": "builtin"
+              },
+              "features": {
+                "server": true
+              },
+              "state": {
+                "status": "active"
+              }
+            }
+          ],
+          "external_effect": [
+            {
+              "id": "fixture.m1c.effect",
+              "source": "local",
+              "state": "active",
+              "features": {
+                "server": true
+              }
+            }
+          ],
+          "model_ids": [
+            "rust/fixture"
+          ],
+          "default": "rust/fixture"
+        },
+        {
+          "case": "activated",
+          "seconds": 1.297,
+          "exit": 0,
+          "stdout": [
+            "rust/fixture"
+          ],
+          "http": {
+            "/api/info": {
+              "count": 1,
+              "first_ms": 11.0,
+              "last_ms": 11.0,
+              "max_latency_ms": 0.8,
+              "status": [
+                200
+              ]
+            },
+            "/api/model": {
+              "count": 1,
+              "first_ms": 1292.8,
+              "last_ms": 1292.8,
+              "max_latency_ms": 1.4,
+              "status": [
+                200
+              ]
+            },
+            "/api/plugin": {
+              "count": 44,
+              "first_ms": 12.6,
+              "last_ms": 1267.5,
+              "max_latency_ms": 24.0,
+              "status": [
+                200
+              ]
+            }
+          },
+          "provider_calls": 0,
+          "version": "0.1.0",
+          "plugin_count": 89,
+          "active_builtins": 88,
+          "service_plugins": [],
+          "skill": [
+            {
+              "id": "opencode.skill",
+              "source": {
+                "type": "builtin"
+              },
+              "features": {
+                "server": true
+              },
+              "state": {
+                "status": "active"
+              }
+            }
+          ],
+          "external_effect": [
+            {
+              "id": "fixture.m1c.effect",
+              "source": "local",
+              "state": "active",
+              "features": {
+                "server": true
+              }
+            }
+          ],
+          "model_ids": [
+            "rust/fixture"
+          ],
+          "default": "rust/fixture"
+        },
+        {
+          "case": "activated",
+          "seconds": 1.593,
+          "exit": 0,
+          "stdout": [
+            "rust/fixture"
+          ],
+          "http": {
+            "/api/info": {
+              "count": 1,
+              "first_ms": 14.1,
+              "last_ms": 14.1,
+              "max_latency_ms": 0.5,
+              "status": [
+                200
+              ]
+            },
+            "/api/model": {
+              "count": 1,
+              "first_ms": 1586.6,
+              "last_ms": 1586.6,
+              "max_latency_ms": 1.3,
+              "status": [
+                200
+              ]
+            },
+            "/api/plugin": {
+              "count": 53,
+              "first_ms": 15.6,
+              "last_ms": 1560.1,
+              "max_latency_ms": 25.3,
+              "status": [
+                200
+              ]
+            }
+          },
+          "provider_calls": 0,
+          "version": "0.1.0",
+          "plugin_count": 89,
+          "active_builtins": 88,
+          "service_plugins": [],
+          "skill": [
+            {
+              "id": "opencode.skill",
+              "source": {
+                "type": "builtin"
+              },
+              "features": {
+                "server": true
+              },
+              "state": {
+                "status": "active"
+              }
+            }
+          ],
+          "external_effect": [
+            {
+              "id": "fixture.m1c.effect",
+              "source": "local",
+              "state": "active",
+              "features": {
+                "server": true
+              }
+            }
+          ],
+          "model_ids": [
+            "rust/fixture"
+          ],
+          "default": "rust/fixture"
+        }
+      ]
+    }
+  },
+  "review": {
+    "result": "Принято после усиления проверки выбора модели и возврата прежней формы встроенной записи. Изолированная повторная проверка не выявила замечаний.",
+    "reviewed_diff_sha256": "053dec08cc158fec168209468b85a9e76f5959c2b6c712c79333296dbcf9819b",
+    "committed_diff_sha256": "053dec08cc158fec168209468b85a9e76f5959c2b6c712c79333296dbcf9819b"
+  },
+  "retained_retry": {
+    "name": "options",
+    "case": "valid-no-cli-options",
+    "first": "TimeoutError при запросе /api/plugin в пределах общего окна 10 с. Причина не установлена.",
+    "first_sha256": "24f4d46f1c90321a11098ed8cdd27361e2021e7a1d7f276c489f4a6b2b288787",
+    "retry": "На том же release с неизменёнными кодом, тестом и лимитом времени весь набор прошёл повторно. Данные не позволяют утверждать, что риск таймаута исчез."
+  },
+  "status": "accepted",
+  "outcome": "Терминал показывает реальный профиль чтения и активные плагины. Встроенный и настроенный каталоги различаются, запросы при запуске models не вызывают модель.",
+  "remaining": [
+    "В preview.9 сохранено предупреждение о различии версий.",
+    "Изменение файлов, откат, фильтры фоновых задач и stats остаются в OCN-03–04.",
+    "Иные ОС, реальные облачные провайдеры, автоматический выбор сервера и смена приложения по умолчанию не проверялись."
+  ]
+}

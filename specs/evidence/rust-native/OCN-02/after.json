@@ -1,0 +1,377 @@
+{
+  "task": "OCN-02",
+  "profile": "Итоговая сборка, тот же Linux ARM64 и opencode-native preview.9 models --server. Сравнение с before.json учитывает только no_free. Это отдельные прогоны без заявлений о типичном времени выполнения. В ключе default указано имя модели либо null для отсутствующей модели. В тесте пустого каталога дополнительно проверено отсутствие ключа data в ответе HTTP.",
+  "no_free": {
+    "raw_log_sha256": "9eb022384c365140afa800b3784a8cb537e3c9ba54a58d86a8116f46736a6215",
+    "server_sha256": "9eb1f4f60a6729e367ea7ca59625b9b277492d998645c29395e3950c878a0212",
+    "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+    "observations": [
+      {
+        "case": "none",
+        "seconds": 1.343,
+        "exit": 0,
+        "stdout": [
+          "rust/fixture"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 12.6,
+            "last_ms": 12.6,
+            "max_latency_ms": 1.2,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 1332.0,
+            "last_ms": 1332.0,
+            "max_latency_ms": 2.2,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 45,
+            "first_ms": 14.6,
+            "last_ms": 1301.5,
+            "max_latency_ms": 28.7,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "0.1.0",
+        "plugin_count": 88,
+        "active_builtins": 88,
+        "service_plugins": [],
+        "skill": [
+          {
+            "id": "opencode.skill",
+            "source": {
+              "type": "builtin"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          }
+        ],
+        "external_effect": [],
+        "model_ids": [
+          "rust/fixture"
+        ],
+        "default": "rust/fixture",
+        "model": {
+          "id": "fixture",
+          "modelID": "fixture",
+          "providerID": "rust",
+          "name": "fixture (experimental text-only)",
+          "capabilities": {
+            "tools": false,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": [],
+          "time": {
+            "released": 0
+          },
+          "cost": [],
+          "status": "alpha",
+          "enabled": true,
+          "limit": {
+            "context": 65536,
+            "output": 256
+          }
+        },
+        "provider": "Experimental native text-only",
+        "agent": "Experimental native text-only backend"
+      },
+      {
+        "case": "read",
+        "seconds": 1.356,
+        "exit": 0,
+        "stdout": [
+          "rust/fixture"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 22.2,
+            "last_ms": 22.2,
+            "max_latency_ms": 0.8,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 1350.0,
+            "last_ms": 1350.0,
+            "max_latency_ms": 1.5,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 46,
+            "first_ms": 24.0,
+            "last_ms": 1323.5,
+            "max_latency_ms": 25.2,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "0.1.0",
+        "plugin_count": 88,
+        "active_builtins": 88,
+        "service_plugins": [],
+        "skill": [
+          {
+            "id": "opencode.skill",
+            "source": {
+              "type": "builtin"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          }
+        ],
+        "external_effect": [],
+        "model_ids": [
+          "rust/fixture"
+        ],
+        "default": "rust/fixture",
+        "model": {
+          "id": "fixture",
+          "modelID": "fixture",
+          "providerID": "rust",
+          "name": "fixture (experimental read)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": [],
+          "time": {
+            "released": 0
+          },
+          "cost": [],
+          "status": "alpha",
+          "enabled": true,
+          "limit": {
+            "context": 65536,
+            "output": 256
+          }
+        },
+        "provider": "Experimental native read",
+        "agent": "Experimental native read backend"
+      },
+      {
+        "case": "empty",
+        "seconds": 1.708,
+        "exit": 0,
+        "stdout": [],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 15.6,
+            "last_ms": 15.6,
+            "max_latency_ms": 0.5,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 1319.1,
+            "last_ms": 1319.1,
+            "max_latency_ms": 387.2,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 45,
+            "first_ms": 17.0,
+            "last_ms": 1295.9,
+            "max_latency_ms": 21.4,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "0.1.0",
+        "plugin_count": 88,
+        "active_builtins": 88,
+        "service_plugins": [],
+        "skill": [
+          {
+            "id": "opencode.skill",
+            "source": {
+              "type": "builtin"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          }
+        ],
+        "external_effect": [],
+        "model_ids": [],
+        "default": null
+      },
+      {
+        "case": "filled",
+        "seconds": 2.207,
+        "exit": 0,
+        "stdout": [
+          "ocnlocal/chat"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 13.4,
+            "last_ms": 13.4,
+            "max_latency_ms": 0.6,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 1704.6,
+            "last_ms": 1704.6,
+            "max_latency_ms": 500.2,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 54,
+            "first_ms": 15.1,
+            "last_ms": 1621.4,
+            "max_latency_ms": 80.8,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "0.1.0",
+        "plugin_count": 88,
+        "active_builtins": 88,
+        "service_plugins": [],
+        "skill": [
+          {
+            "id": "opencode.skill",
+            "source": {
+              "type": "builtin"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          }
+        ],
+        "external_effect": [],
+        "model_ids": [
+          "ocnlocal/chat"
+        ],
+        "default": "ocnlocal/chat"
+      },
+      {
+        "case": "activated",
+        "seconds": 2.003,
+        "exit": 0,
+        "stdout": [
+          "rust/fixture"
+        ],
+        "http": {
+          "/api/info": {
+            "count": 1,
+            "first_ms": 18.1,
+            "last_ms": 18.1,
+            "max_latency_ms": 1.8,
+            "status": [
+              200
+            ]
+          },
+          "/api/model": {
+            "count": 1,
+            "first_ms": 1987.0,
+            "last_ms": 1987.0,
+            "max_latency_ms": 3.1,
+            "status": [
+              200
+            ]
+          },
+          "/api/plugin": {
+            "count": 62,
+            "first_ms": 26.6,
+            "last_ms": 1928.6,
+            "max_latency_ms": 53.0,
+            "status": [
+              200
+            ]
+          }
+        },
+        "provider_calls": 0,
+        "version": "0.1.0",
+        "plugin_count": 89,
+        "active_builtins": 88,
+        "service_plugins": [],
+        "skill": [
+          {
+            "id": "opencode.skill",
+            "source": {
+              "type": "builtin"
+            },
+            "features": {
+              "server": true
+            },
+            "state": {
+              "status": "active"
+            }
+          }
+        ],
+        "external_effect": [
+          {
+            "id": "fixture.m1c.effect",
+            "source": "local",
+            "state": "active",
+            "features": {
+              "server": true
+            }
+          }
+        ],
+        "model_ids": [
+          "rust/fixture"
+        ],
+        "default": "rust/fixture"
+      }
+    ]
+  }
+}
