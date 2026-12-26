@@ -452,7 +452,8 @@ impl Native<'_> {
                 message.to_owned()
             };
             let mut aborted = json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}});
-            if self.authenticated_mcp && name == "echo_echo" {
+            if self.authenticated_mcp && name == "echo_echo" || self.c.tui_compat && name == "read"
+            {
                 let time = retry::now();
                 aborted["time"] = json!({"created":time,"completed":time});
             }
@@ -473,7 +474,12 @@ impl Native<'_> {
                 }) {
                     continue;
                 }
-                self.messages.push(json!({"role":"tool","name":call["function"]["name"],"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}}));
+                let mut pending = json!({"role":"tool","name":call["function"]["name"],"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}});
+                if self.c.tui_compat && pending["name"] == "read" {
+                    let time = retry::now();
+                    pending["time"] = json!({"created":time,"completed":time});
+                }
+                self.messages.push(pending);
             }
             if !self.c.snapshots {
                 append(
@@ -536,7 +542,12 @@ impl Native<'_> {
         } else {
             self.model_error("tool.execution", message.clone())
         };
-        self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":code,"message":message},"isError":true}));
+        let mut result = json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":code,"message":message},"isError":true});
+        if self.c.tui_compat && name == "read" {
+            let time = retry::now();
+            result["time"] = json!({"created":time,"completed":time});
+        }
+        self.messages.push(result);
         self.tool_completions.push(self.messages.len() - 1);
         Ok(true)
     }
@@ -998,7 +1009,7 @@ impl Native<'_> {
                     result.content
                 };
                 let mut result = json!({"role":"tool","content":content,"tool_call_id":call["id"],"name":"read","output":result.output,"isError":result.is_error});
-                if self.c.read_policy.is_some() {
+                if self.c.read_policy.is_some() || self.c.tui_compat {
                     result["time"] = json!({"created":started,"completed":completed});
                 }
                 self.messages.push(result);

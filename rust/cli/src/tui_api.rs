@@ -300,6 +300,16 @@ impl Api {
             return;
         };
         match event["event"].as_str().unwrap_or("") {
+            kind @ ("permission.asked" | "permission.replied") => {
+                let mut data = event.clone();
+                if let Some(data) = data.as_object_mut() {
+                    data.remove("event");
+                }
+                let seq = self.sequence.fetch_add(1, Ordering::SeqCst);
+                let _ = self.events.send(
+                    json!({"id":format!("evt_{}_{}",now(),seq),"created":now(),"type":kind,"data":data,"location":{"directory":self.directory}}).to_string(),
+                );
+            }
             "goal.review.settled" => {
                 if self.execution_history && self.succeeded_idle(sid) {
                     self.event("session.execution.succeeded", json!({"sessionID":sid}));
@@ -485,18 +495,21 @@ impl Api {
         }
     }
     fn session(&self, sid: &str) -> Option<Value> {
-        self.db
-            .lock()
-            .unwrap()
-            .query_row("SELECT data FROM tui_sessions WHERE id=?", [sid], |r| {
-                r.get::<_, String>(0)
-            })
-            .optional()
+        raw_session(&self.db.lock().unwrap(), sid)
             .ok()
             .flatten()
-            .and_then(|v| serde_json::from_str(&v).ok())
             .map(effective_session)
     }
+}
+
+fn raw_session(db: &Connection, sid: &str) -> Result<Option<Value>, ()> {
+    db.query_row("SELECT data FROM tui_sessions WHERE id=?", [sid], |row| {
+        row.get::<_, String>(0)
+    })
+    .optional()
+    .map_err(|_| ())?
+    .map(|raw| serde_json::from_str(&raw).map_err(|_| ()))
+    .transpose()
 }
 
 fn effective_session(mut session: Value) -> Value {
@@ -702,8 +715,11 @@ fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Resul
         || interrupted
             && results.iter().any(|result| {
                 result["status"] != "aborted"
-                    || result["error"]
-                        != json!({"type":"aborted","message":"Tool execution interrupted"})
+                    || !(result["error"]
+                        == json!({"type":"aborted","message":"Tool execution interrupted"})
+                        || result["name"] == "read"
+                            && (result["error"] == json!({"type":"aborted","code":"INTERRUPTED","message":"The tool call was interrupted"})
+                                || result["error"] == json!({"type":"aborted","code":"PERMISSION_DECLINED","message":"The user declined this tool call"})))
             })
     {
         return Err(());
@@ -745,6 +761,12 @@ fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Resul
             json!({"status":"error","input":input,"error":error["error"]})
         } else if result["status"] == "aborted" {
             let error: Value = serde_json::from_str(output).map_err(|_| ())?;
+            if error["error"]["type"] != "aborted"
+                || !error["error"]["message"].is_string()
+                || error["content"] != json!([])
+            {
+                return Err(());
+            }
             json!({"status":"error","input":input,"error":error["error"]})
         } else {
             if result["isError"] != false {
@@ -1840,8 +1862,19 @@ async fn session_route(
         return failure(501, "Unsupported operation");
     };
     let (sid, action) = trimmed.split_once('/').unwrap_or((trimmed, ""));
-    let Some(session) = api.session(sid) else {
-        if method == "POST" && action == "interrupt" {
+    let wait =
+        method == "POST" && action == "wait" && path.starts_with("/api/experimental/session/");
+    let session = if wait {
+        match raw_session(&api.db.lock().unwrap(), sid) {
+            Ok(Some(session)) if session.is_object() => Some(session),
+            Ok(None) => None,
+            _ => return failure(503, "Session storage failed"),
+        }
+    } else {
+        api.session(sid)
+    };
+    let Some(session) = session else {
+        if wait || method == "POST" && action == "interrupt" {
             return reply(
                 404,
                 json!({"_tag":"SessionNotFoundError","sessionID":sid,"message":format!("Session not found: {sid}")}),
@@ -2090,6 +2123,18 @@ async fn session_route(
             }
             reply(200, json!({"data":data}))
         }
+        ("POST", "wait") if wait => {
+            // Waiting must leave admission available for replies and interruption.
+            drop(_admission);
+            match rpc(state, json!({"op":"session.awaitIdle","sessionID":sid})).await {
+                Ok(_) => Response::builder()
+                    .status(204)
+                    .body(Full::new(Bytes::new()).boxed_unsync())
+                    .unwrap(),
+                Err(409) => failure(503, "Wait capacity unavailable"),
+                Err(status) => failure(status, "Wait failed"),
+            }
+        }
         ("POST", "interrupt") => match rpc(
             state,
             json!({"op":"session.interrupt","sessionID":sid,"awaitSettlement":true}),
@@ -2298,15 +2343,20 @@ pub(super) async fn job_route(state: &Arc<State>, request: Request<Incoming>) ->
             return failure(400, "Invalid input");
         }
     }
-    if filters
+    let descendants = filters
         .get("descendants")
-        .is_some_and(|value| value == "true")
+        .is_some_and(|value| value == "true");
+    if descendants
+        && (state.tui.is_none()
+            || !filters.contains_key("sessionID")
+            || filters.contains_key("kind")
+            || filters.contains_key("status"))
     {
         return failure(501, "Descendant jobs are not supported");
     }
     if filters
         .get("descendants")
-        .is_some_and(|value| value != "false")
+        .is_some_and(|value| value != "false" && value != "true")
         || filters.get("kind").is_some_and(|value| {
             !matches!(value.as_str(), "shell" | "subagent" | "image" | "codemode")
         })
@@ -2331,6 +2381,39 @@ pub(super) async fn job_route(state: &Arc<State>, request: Request<Incoming>) ->
         Ok(items) => items,
         Err(_) => return failure(503, "Job storage failed"),
     };
+    if descendants {
+        let Some(api) = &state.tui else {
+            return failure(501, "Descendant jobs are not supported");
+        };
+        let db = api.db.lock().unwrap();
+        let mut owned = Vec::new();
+        for item in items {
+            let Some(mut current) = item["sessionID"].as_str().map(str::to_owned) else {
+                return failure(501, "Job ownership unavailable");
+            };
+            let mut seen = std::collections::HashSet::new();
+            loop {
+                if filters.get("sessionID") == Some(&current) {
+                    owned.push(item);
+                    break;
+                }
+                if !seen.insert(current.clone()) {
+                    return failure(501, "Job ownership unavailable");
+                }
+                let session = match raw_session(&db, &current) {
+                    Ok(Some(session)) if session.is_object() => session,
+                    Ok(None) => return failure(501, "Job ownership unavailable"),
+                    _ => return failure(503, "Session storage failed"),
+                };
+                match session.get("parentID") {
+                    None | Some(Value::Null) => break,
+                    Some(Value::String(parent)) if !parent.is_empty() => current = parent.clone(),
+                    _ => return failure(501, "Job ownership unavailable"),
+                }
+            }
+        }
+        return reply(200, json!({"data":owned}));
+    }
     reply(
         200,
         json!({"data":items.into_iter().filter(|item| filters.iter().all(|(key,value)| key == "descendants" || item[key].as_str() == Some(value.as_str()))).collect::<Vec<_>>()}),

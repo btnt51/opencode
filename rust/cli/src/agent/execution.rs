@@ -2115,8 +2115,12 @@ impl Engine {
                 return Ok(None);
             }
             if op == "session.awaitIdle" {
-                self.wait(id, op == "session.resume", async move {
+                let adapter = self.adapter.clone();
+                self.wait(id, false, async move {
                     coordinator.await_idle(&session).await;
+                    if adapter.failed.load(Ordering::SeqCst) {
+                        return Err("STORAGE_FAILED");
+                    }
                     Ok(Value::Null)
                 })
                 .await;
