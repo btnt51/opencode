@@ -1,0 +1,312 @@
+{
+  "task": "OCN-01",
+  "story": "OCN-01",
+  "epic": "OCN",
+  "attempt": 7,
+  "started_at": "2026-12-26T13:59:52.503421+00:00",
+  "ended_at": "2026-12-26T14:17:01.902164+00:00",
+  "platform": "linux-arm64",
+  "baseline": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+  "product_branch": "epic-six",
+  "product_revision": "090533cee33ca2a7fb099f4f22b8d0d56b8591be",
+  "server_sha256": "b2aca01f1be669cc15ceab240d518cfda32a58a3a8b1d5cab7f4dc57495e9020",
+  "client": {
+    "name": "opencode-native",
+    "version": "0.1.0-preview.9",
+    "sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+    "bundled_server_version": "2.6.7",
+    "source": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9",
+    "mode": "--server, неизменённый клиент. Комплектный сервер не запущен."
+  },
+  "environment": {
+    "profile": "--tui-compat on, явный адрес, временные HOME, XDG, БД и проект, отдельное пространство сети с loopback",
+    "model": "Локальный эмулятор потоковых ответов OpenAI Chat Completions, без внешнего API. Файл читает сервер.",
+    "retained": "SDK и прежний TUI 2.0.16 из a8233046c3630aacb21fc35dc6f68269ffa990d1, bridge-host из продукта в режиме только чтения. Для 4-020 неизменённый Promise-клиент 2.3.2."
+  },
+  "briefs": [
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-ocn-01.md",
+      "sha256": "af5c78b20dba42bdd08d68cfa4d2f32dfb3c7a50fbdd04b4acfa534d6f9112dd"
+    },
+    {
+      "path": "specs/rust-ocn-01-implementation-v1.1.md",
+      "sha256": "6f8bbfb10920065043b3035b0b2a08e7620b7514d59ae0e319237e391cf2d78f"
+    },
+    {
+      "path": "specs/rust-ocn-01-tester-v1.0.md",
+      "sha256": "9c24b937e0c2ff2410706ec1b17811c40d46ae87237504382a82e12a6c5b4204"
+    },
+    {
+      "path": "specs/rust-ocn-01-tester-v1.1.md",
+      "sha256": "253feeaffc9637983a3a007546d6de611def1468775285c052d44429adfd1214"
+    }
+  ],
+  "reference": [
+    {
+      "path": "specs/evidence/rust-native/OCN-01/before.json",
+      "sha256": "4dac8745d2ca7d1cb46e053f3223f553a99855431732712d863a3bae3fd2c47e"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-01/reference.json",
+      "sha256": "ab3f216a92b90348022701835c8c4b68e68c9192344350ed9d30b7ef91529da3"
+    }
+  ],
+  "checks": {
+    "rustfmt": {
+      "result": "pass",
+      "paths": [
+        "cli/src/agent/execution.rs",
+        "cli/src/agent/logical.rs",
+        "cli/src/tui_api.rs"
+      ]
+    },
+    "cargo_build": {
+      "profile": "release",
+      "locked": true,
+      "offline": true,
+      "log_sha256": "03efedbb2c1b0c395f5dcd0f744f21e38c61ad2a00f0890a4fc76b5b23ed52bb"
+    },
+    "cargo_test": {
+      "suites": [
+        "m3_background_job",
+        "m3c_coordinator"
+      ],
+      "log_sha256": "17f9fcdbdac65b206381463ca8bf27a68420acf84de0b46346f9a70f58fd0c08",
+      "summary": [
+        "test result: ok. 2 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s"
+      ],
+      "note": "Пять сценариев с внешним сервером запущены через m3-background-job ниже."
+    },
+    "bun run check": {
+      "tree": "rust-foundation",
+      "result": "pass",
+      "details": "Есть предупреждения линтера. 35 из 35 задач проверки типов из кэша.",
+      "log_sha256": "856f481c1c8def98216e08c2557f189d3d2c5c7097cf89b77a1c1506237f346c"
+    },
+    "public": {
+      "native-client-session": {
+        "passed": 11,
+        "duration_seconds": 129.877,
+        "tests": [
+          "test_descendant_jobs_remain_visible_until_acknowledged",
+          "test_disconnect_waiter_does_not_cancel_execution_or_other_wait",
+          "test_history_keeps_completed_text_on_repeated_reads",
+          "test_native_preview_plain_and_json_runs",
+          "test_once_does_not_authorize_next_read",
+          "test_permission_once_read_and_following_ask",
+          "test_permission_reject_and_interrupt_do_not_read",
+          "test_provider_failure_releases_wait",
+          "test_wait_capacity_rejects_excess_connections",
+          "test_wait_idle_admit_only_auth_and_unknown_session",
+          "test_waits_share_session_and_idle_wait_is_independent"
+        ],
+        "result": "OK",
+        "log_sha256": "08f887edb0668a86a58b1e3701a258f26217751aa91d98e840817b63da71dea2"
+      },
+      "m3-background-job": {
+        "passed": 5,
+        "duration_seconds": 49.6,
+        "tests": [
+          "test_background_result_stays_visible_until_acknowledged",
+          "test_cancelled_background_stays_visible_until_acknowledged",
+          "test_completed_background_recovers_after_storage_fault",
+          "test_early_background_ack_is_not_restored_after_completion",
+          "test_error_background_recovers_after_storage_fault"
+        ],
+        "result": "OK",
+        "log_sha256": "9269728a9951ece2adcbbd7fe3e02d625623bcc44b939dc10cf95008ccb01b76"
+      },
+      "tui": {
+        "passed": 4,
+        "duration_seconds": 47.955,
+        "tests": [
+          "test_auth_and_startup_contract",
+          "test_create_and_fixed_selection",
+          "test_prompt_stream_and_history",
+          "test_restart_reopen_and_continuation"
+        ],
+        "result": "OK",
+        "log_sha256": "f0e0f445407a1b2f16916076b62e08cf071859d2180cfb439cf8b0bd440ffbb0",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        },
+        "binary": "b2aca01f1be669cc15ceab240d518cfda32a58a3a8b1d5cab7f4dc57495e9020",
+        "interfaces": [
+          "lo"
+        ],
+        "routes": []
+      },
+      "tui-reopen": {
+        "passed": 1,
+        "duration_seconds": 67.99,
+        "tests": [
+          "test_tui_restart_reopens_history_and_continues"
+        ],
+        "result": "OK",
+        "log_sha256": "0f21cac2eb9d0c8979de451ca74e3d0ccdc6a3bef17213ddf3b6c0b5ed1d9465",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        },
+        "binary": "b2aca01f1be669cc15ceab240d518cfda32a58a3a8b1d5cab7f4dc57495e9020",
+        "interfaces": [
+          "lo"
+        ],
+        "routes": []
+      },
+      "read-permission": {
+        "passed": 1,
+        "duration_seconds": 9.22,
+        "tests": [
+          "test_perm04_once_is_not_saved_and_read_asks_again"
+        ],
+        "result": "OK",
+        "log_sha256": "9fd06cb3dba72d44a1653692c2b92d3d182fe97f8f54ccf484da15b5e03c4621",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        },
+        "binary": "b2aca01f1be669cc15ceab240d518cfda32a58a3a8b1d5cab7f4dc57495e9020",
+        "interfaces": [
+          "lo"
+        ],
+        "routes": []
+      },
+      "bridge": {
+        "passed": 15,
+        "duration_seconds": 109.296,
+        "tests": [
+          "test_bridge_flags_are_required_once_and_accept_either_order",
+          "test_effect_activation_failure_cleans_up_prior_plugin",
+          "test_effect_plugin_finalizer_is_awaited_on_eof",
+          "test_envelope_errors_unknown_operations_and_processing_continues",
+          "test_open_failure_cleans_up_and_exits_nonzero",
+          "test_open_rpc_close_and_async_promise_cleanup",
+          "test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+          "test_promise_activation_failure_cleans_up_prior_plugin",
+          "test_promise_transform_order_reload_disposal_and_snapshots",
+          "test_rpc_validation_state_and_missing_handler",
+          "test_openrouter_key_is_scrubbed_without_opt_in",
+          "test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+          "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+          "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+          "test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+        ],
+        "result": "OK",
+        "log_sha256": "49bd84c90dad041aec12ef162d9bd6129b23059fbe5dd99811288f79bf5011b9",
+        "cleanup": {
+          "returncode": 0,
+          "remaining": [],
+          "removed": true
+        },
+        "binary": "b2aca01f1be669cc15ceab240d518cfda32a58a3a8b1d5cab7f4dc57495e9020",
+        "interfaces": [
+          "lo"
+        ],
+        "routes": []
+      }
+    }
+  },
+  "observations": {
+    "OCN01-NATIVE": {
+      "run": "--format default и --format json завершились с кодом 0. В JSON один text и один step_finish с reason=stop.",
+      "restart": "ONE и TWO, перезапуск на прежней БД, THREE в той же сессии. История видна в терминале и передана модели.",
+      "pty": {
+        "sha256": "72ad956f3c24c6d6b566c1b730e789cb11f8f572a8bd50612808516dae22d224",
+        "samples": [
+          "Rust TUI demo: ONE",
+          "Rust TUI demo: TWO",
+          "< GET /api/session/ses_d4d5356a8ffeVQVVCobemJZpBW/message b'200'",
+          "Rust TUI demo: ONE",
+          "Rust TUI demo: TWO",
+          "Rust TUI demo: THREE",
+          "PROVIDER HISTORY [{'role': 'user', 'content': 'ONE'}, {'role': 'assistant', 'content': 'Rust TUI demo: ONE', 'tool_calls': []}, {'role': 'user', 'content': 'TWO'}, {'role': 'assistant', 'content': 'Rust TUI demo: TWO', 'tool_calls': []}, {'role': 'user', 'content': 'THREE'}]"
+        ]
+      }
+    },
+    "OCN01-WAIT": {
+      "interrupt": "Первый Esc показывает подсказку. По двойному Esc пришло interrupted, затем wait 204, в том же терминале получен новый ответ.",
+      "pty": {
+        "sha256": "72ad956f3c24c6d6b566c1b730e789cb11f8f572a8bd50612808516dae22d224",
+        "samples": [
+          "events [b'session.execution.interrupted']",
+          "< POST /api/session/ses_d4d52fad5ffeyys9aGlvk9BXwJ/interrupt b'200'",
+          "< POST /api/experimental/session/ses_d4d52fad5ffeyys9aGlvk9BXwJ/wait b'204'",
+          "< GET /api/session/ses_d4d52fad5ffeyys9aGlvk9BXwJ/message b'200'",
+          "body b'{\"messageID\":\"msg_2b2ad052a0029hr4XPoWKfgPqw\",\"files\":false}'",
+          "< POST /api/session/ses_d4d52fad5ffeyys9aGlvk9BXwJ/revert/stage b'501' b'{\"message\":\"Unsupported operation\"}'",
+          "body b'{\"id\":\"msg_2b2ad219c001cmzAeOL0J610nB\",\"text\":\"AFTER_ESC\",\"files\":[],\"agents\":[],\"delivery\":\"steer\"}'",
+          "Rust TUI demo: AFTER_ESC"
+        ]
+      },
+      "storage": "Одна idle-сессия, затем BEGIN EXCLUSIVE на временной БД проекций, затем rollback. Ошибка хранилища видна клиенту, модель не запущена.",
+      "probe": {
+        "sha256": "edf19e1a695f99a2bbf6598fc7bb27065323aaeba8f898b6dc0e6e5962f51d07",
+        "samples": [
+          "204 b''",
+          "503 b'{\"message\":\"Session storage failed\"}'",
+          "204 b''",
+          "provider calls 0"
+        ]
+      }
+    },
+    "OCN01-PERMISSION": {
+      "read": "Разрешение для note.txt появилось в потоке событий. Enter отправил once. Локальный провайдер получил содержимое только после ответа.",
+      "pty": {
+        "sha256": "92dd16fe47ae75ff0e8179e0e57c493130136e344b02771c40cedb623e27bc19",
+        "samples": [
+          "MODEL (200, {'location': {'directory': '/dev/shm/tmp/tmpw1qlmfju/project'}, 'data': [{'id': 'fixture', 'modelID': 'fixture', 'providerID': 'rust', 'name': 'fixture (experimental text-only)', 'capabilities': {'tools': False, 'input': ['text'], 'output': ['text']}, 'variants': [], 'time': {'released': 0}, 'cost': [], 'status': 'alpha', 'enabled': True, 'limit': {'context': 65536, 'output': 256}}]})",
+          "events [b'permission.asked', b'tool']",
+          "PENDING (200, {'location': {'directory': '/dev/shm/tmp/tmpw1qlmfju/project'}, 'data': [{'id': 'per_11_1798294042929_0', 'sessionID': 'ses_d4d528c23ffelWgvB4Wub7hMq7', 'action': 'read', 'resources': ['note.txt'], 'save': ['*'], 'source': {'type': 'tool', 'messageID': 'assistant-11-1798294042629-0', 'id': 'call_1'}}]})",
+          "> POST /api/session/ses_d4d528c23ffelWgvB4Wub7hMq7/permission/per_11_1798294042929_0/reply",
+          "body b'{\"decision\":\"once\"}'",
+          "events [b'permission.replied']",
+          "< POST /api/session/ses_d4d528c23ffelWgvB4Wub7hMq7/permission/per_11_1798294042929_0/reply b'204'",
+          "{'role': 'tool', 'tool_call_id': 'call_1', 'content': 'Read file /dev/shm/tmp/tmpw1qlmfju/project/note.txt, lines 1-1\\n1: MARKER_9452'}",
+          "events [b'session.text.ended', b'session.step.ended', b'session.execution.succeeded']"
+        ]
+      }
+    },
+    "OCN01-HISTORY": {
+      "read": "Вновь открытая сессия содержит завершённый read и ответ. В терминале до и после открытия виден READ_CONFIRMED. Отдельная карточка чтения в видимой области не подтверждена.",
+      "pty": {
+        "sha256": "92dd16fe47ae75ff0e8179e0e57c493130136e344b02771c40cedb623e27bc19",
+        "samples": [
+          "READ_CONFIRMED",
+          "< GET /api/session/ses_d4d528c23ffelWgvB4Wub7hMq7/message b'200'",
+          "READ_CONFIRMED",
+          "┃  Rust · fixture (experimental text-only) Experimental native text-only",
+          "FINAL 'id': 'call_1', 'name': 'read', 'executed': False, 'state': {'status': 'completed', 'input': {'path': '/dev/shm/tmp/tmpw1qlmfju/project/note.txt'}, 'content': [{'type': 'text', 'text': 'Read file /dev/shm/tmp/tmpw1qlmfju/project/note.txt, lines 1-1\\n1: MARKER_9452'}]}, 'time': {'created': 1798294042929, 'completed': 1798294048293}}], 'finish': 'tool-calls'}, {'id': 'msg_1a2b2ad7805_66389f586e745', 'type': 'assistant', 'agent': 'rust', 'model': {'id': 'fixture', 'providerID': 'rust'}, 'time': {'created': 1798294042629, 'completed': 1798294048398, 'firstToken': 1798294048395}, 'content': [{'type': 'text', 'text': 'READ_CONFIRMED'}], 'finish': 'stop'}, {'id': 'msg_1a2b2ad8e8e_66389f586e74d', 'type': 'idle', 'outcome': 'succeeded', 'time': {'created': 1798294048398}}], 'cursor': {}})"
+        ]
+      }
+    },
+    "OCN01-JOBS": {
+      "run": "Для запроса с sessionID и descendants=true без дополнительных фильтров подтверждены пустая выдача, running, completed до подтверждения, исчезновение после него и изоляция чужой сессии. Сценарий с реальным parentID через этот публичный профиль недоступен.",
+      "pty": {
+        "sha256": "fd0664d4877904f79351a3f577c35a0614db348c1044583f9792f6f1ff550ff3",
+        "samples": [
+          "< GET /api/experimental/job?sessionID=ses_d4d5178ddffekWBOOs65w5S8Gi&status=running&descendants=true b'501' b'{\"message\":\"Descendant jobs are not supported\"}'",
+          "esc again to interrupt                                                  shift+tab agents  ctrl+p commands"
+        ]
+      }
+    }
+  },
+  "review": {
+    "result": "Принято после исправлений. Ошибка хранилища больше не выглядит как успешное ожидание. Уточнены проверки независимости ожидающих клиентов и отложенного 503 при перегрузке. На повторном ревью открытых замечаний по OCN-01 нет.",
+    "reviewed_diff_sha256": "3a83baaec46544206d26abf854b4da9571648b637f2593439bdefdcf255ef082",
+    "committed_diff_sha256": "3a83baaec46544206d26abf854b4da9571648b637f2593439bdefdcf255ef082"
+  },
+  "remaining": [
+    "OCN-02. В профиле read видны tools=false и experimental text-only. Проверить каталог и запуск models.",
+    "OCN-03. После отмены revert/stage с files=false возвращает 501. Нужны проверка карточки инструмента и сценарий изменения проекта.",
+    "OCN-04. Для status=running и descendants=true пока 501. Проверить потомков и stats, который при диагностике возвращал 404.",
+    "OCN-05. Смена клиента по умолчанию, обнаружение сервиса, другие платформы, клиентские плагины и реальные провайдеры не подтверждены. Старые повреждённые записи read без времени не мигрировали."
+  ],
+  "status": "accepted",
+  "outcome": "Официальный preview.9 через --server завершает run, принимает решение о чтении в текущей сессии, показывает ответ после открытия и продолжает работу после прерывания."
+}

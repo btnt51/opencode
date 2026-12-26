@@ -1,0 +1,60 @@
+{
+  "id": "OCN-01",
+  "date": "2026-12-24",
+  "stage": "diagnostic",
+  "platform": "Linux ARM64",
+  "product_revision": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+  "server_sha256": "eeb8c8cd572a4ef09ea08ebce6c1b9943ccce9088ace9602cdebaa8cae67677d",
+  "client": "opencode-native 0.1.0-preview.9",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "profile": "--server, --tui-compat on, локальный провайдер, временный проект и БД. Диагностика предшествовала постановке задачи.",
+  "observations": [
+    {
+      "source": "anchor-suite.log",
+      "sha256": "9e3feca2ea8caf2a693fe4cd3efd36deac985ad6aa91010170ff2133628653dd",
+      "samples": [
+        "     Rust TUI demo: THREE",
+        "< POST /api/experimental/session/ses_1a2a75fe9e6_6635dcdba6947/wait b'501' b'{\"message\":\"Unsupported operation\"}'",
+        "events [b'session.execution.interrupted']",
+        "< GET /api/experimental/job b'501' b'{\"message\":\"Descendant jobs are not supported\"}'",
+        "< GET /api/experimental/session/stats b'404' b'{\"message\":\"Unknown session\"}'"
+      ]
+    },
+    {
+      "source": "anchor-cli.log",
+      "sha256": "8520b0b87520106445eb98044efcde250c636b68a2f96104e223f9678bf8e5ef",
+      "samples": [
+        "['run', 'RECHECK2'] 1 0.37 b'Hello world\\n' b'Warning: Server at http://127.0.0.1:42087 has version 2.0.16+rust-tui-mvp; this client is 0.1.0-preview.9. Continuing anyway.\\n\\x1b[0m\\n> rust \\xc2\\xb7 fixture\\n\\x1b[91m\\x1b[1mError: \\x1b[0mUnexpectedStatus: 501\\n'",
+        "HISTORY (200, {'data': [{'id': 'msg_2a75f79ee0014kbZDMyDK7R0gU', 'type': 'user', 'text': 'RECHECK', 'time': {'created': 1798104382004}}, {'id': 'msg_1a2a75f7a39_6635dccb76e49', 'type': 'assistant', 'agent': 'rust', 'model': {'id': 'fixture', 'providerID': 'rust'}, 'time': {'created': 1798104382009, 'completed': 1798104382074, 'firstToken': 1798104382042}, 'content': [{'type': 'text', 'text': 'Hello world'}], 'finish': 'stop'}], 'cursor': {}})",
+        "requests 2"
+      ]
+    },
+    {
+      "source": "anchor-tool.log",
+      "sha256": "e6c0d25452fbaf24137c62e00d5959475b5ddb342b36b2a60dd86f6994819bbd",
+      "samples": [
+        "PENDING (200, {'location': {'directory': '/tmp/tmpe3m509e6/project'}, 'data': [{'id': 'per_1013988_1798104384669_0', 'sessionID': 'ses_d58a08c79fferG7cmCKuyl4FoJ', 'action': 'read', 'resources': ['note.txt'], 'save': ['*'], 'source': {'type': 'tool', 'messageID': 'assistant-1013988-1798104383806-0', 'id': 'call_1'}}]})",
+        "     ⠴ Thinking"
+      ]
+    },
+    {
+      "source": "resume.log",
+      "sha256": "274d1ef21f39907d664e5d1c35c632d8956085ba0d19a741948db4475d7aa9c4",
+      "samples": [
+        "LIVE_EVENTS ['server.connected', 'session.created', 'session.inbox.enqueued', 'session.inbox.delivered', 'session.execution.started', 'session.step.started', 'session.text.started']",
+        "body b'{\"decision\":\"once\"}'",
+        "REPLY_EVENTS ['server.connected', 'session.created', 'session.inbox.enqueued', 'session.inbox.delivered', 'session.execution.started', 'session.step.started', 'session.text.started', 'session.text.delta', 'session.text.ended', 'session.step.ended', 'session.execution.succeeded']",
+        "FINAL (503, {'message': 'History unavailable'})"
+      ]
+    },
+    {
+      "source": "allow.log",
+      "sha256": "92aad9bb9ba37b40ba9913abfa04eec562f6ce860f9e1875c8d8f23eed001962",
+      "samples": [
+        "TOOLS [{'type': 'function', 'function': {'name': 'read', 'description': 'Read a text file or directory. Lines and entries are 1-based. Use offset and limit to read a page.', 'parameters': {'type': 'object', 'properties': {'path': {'type': 'string'}, 'offset': {'type': 'integer', 'minimum': 0}, 'limit': {'type': 'integer', 'minimum': 0}}, 'required': ['path'], 'additionalProperties': False}, 'strict': False}}] LAST {'role': 'tool', 'tool_call_id': 'call_1', 'content': 'Read file /tmp/tmp8d86prp0/project/note.txt, lines 1-1\\n1: MARKER_9452'}",
+        "     READ_CONFIRMED",
+        "< GET /api/session/ses_d589f556affe5gDfBfZzRFktp3/message b'503' b'{\"message\":\"History unavailable\"}'"
+      ]
+    }
+  ]
+}

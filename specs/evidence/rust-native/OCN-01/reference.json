@@ -1,0 +1,21 @@
+{
+  "id": "OCN-01",
+  "version": "1.1",
+  "source": "Original 2.3.2, 0cb1d0f04eade50562487292f53f5146cb07734d",
+  "contract": {
+    "wait": "packages/protocol/src/groups/session.ts, packages/server/src/handlers/session.ts, packages/core/src/session/session.ts. Проверить существование и ждать idle без запуска работы.",
+    "events": "packages/schema/src/permission.ts и event.ts. Эфемерные permission.asked и permission.replied.",
+    "jobs": "packages/core/src/session/background.ts. Собственные Job и цепочка parentID, с сохранением прежних ограничений 4-020 за пределами запроса клиента."
+  },
+  "observed": "Неизменённый preview.9, промежуточный Rust с реализованным wait. Комплектный сервер не запущен.",
+  "wire": [
+    "> POST /api/experimental/session/ses_1a2b29371f7_663898ff411fa/wait",
+    "< POST /api/experimental/session/ses_1a2b29371f7_663898ff411fa/wait b'204' ",
+    "> GET /api/experimental/job?sessionID=ses_1a2b29371f7_663898ff411fa&descendants=true",
+    "< GET /api/experimental/job?sessionID=ses_1a2b29371f7_663898ff411fa&descendants=true b'501' b'{\"message\":\"Descendant jobs are not supported\"}'",
+    "> GET /api/experimental/job?sessionID=ses_1a2b29371f7_663898ff411fa&descendants=true",
+    "< GET /api/experimental/job?sessionID=ses_1a2b29371f7_663898ff411fa&descendants=true b'501' b'{\"message\":\"Descendant jobs are not supported\"}'",
+    "Error: UnexpectedStatus: 501"
+  ],
+  "decision": "Добавить запрос списка задач preview.9 в OCN01-JOBS. Новый запуск Original не нужен."
+}
