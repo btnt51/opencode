@@ -42,6 +42,12 @@ class AgentContextA48(unittest.TestCase):
                     initial["data"], [*baseline["data"], {"name": "a48-primary", "description": "Primary"}],
                 )
 
+                def check_inside(catalog, name):
+                    self.assertEqual(catalog["location"], baseline["location"])
+                    self.assertCountEqual(
+                        catalog["data"], [*initial["data"], {"name": name, "description": "Temporary"}],
+                    )
+
                 def check_cleanup(marker):
                     wait_for_single_marker(marker)
                     self.assertEqual(invoke("read"), initial)
@@ -52,11 +58,11 @@ class AgentContextA48(unittest.TestCase):
                     assert_single_marker(self, marker)
 
                 error = invoke("failScope")
-                self.assertIs(error["visibleInside"], True)
+                check_inside(error["inside"], "a48-error-temporary")
                 self.assertEqual(error["message"], "A48 scope failure")
                 check_cleanup(failed)
                 self.assertFalse(interrupted.exists())
-                self.assertIs(invoke("interruptScope"), True)
+                check_inside(invoke("interruptScope"), "a48-interrupt-temporary")
                 check_cleanup(interrupted)
                 assert_single_marker(self, failed)
 

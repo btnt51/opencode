@@ -13,9 +13,9 @@ const definition = Rpc.define({
     read: { input: Schema.Unknown, output: catalog },
     failScope: {
       input: Schema.Unknown,
-      output: Schema.Struct({ visibleInside: Schema.Boolean, message: Schema.String }),
+      output: Schema.Struct({ inside: catalog, message: Schema.String }),
     },
-    interruptScope: { input: Schema.Unknown, output: Schema.Boolean },
+    interruptScope: { input: Schema.Unknown, output: catalog },
     reload: {
       input: Schema.Unknown,
       output: Schema.Struct({ isUndefined: Schema.Boolean, temporaryCalls: Schema.Array(Schema.String) }),
@@ -48,31 +48,29 @@ export default Plugin.define({
         temporaryCalls.push(name)
         editor.add({ name, description: "Temporary", execute })
       })
-      const list = yield* ctx.command.list()
-      return list.data.some((command) => command.name === name)
+      return yield* ctx.command.list()
     }).pipe(Effect.orDie)
 
     yield* ctx.rpc.register(definition, {
       baseline: () => Effect.succeed(baseline),
       read: () => ctx.command.list().pipe(Effect.orDie),
       failScope: () => Effect.gen(function* () {
-        let visibleInside = false
+        let inside = baseline
         const error = yield* Effect.flip(Effect.scoped(Effect.gen(function* () {
-          visibleInside = yield* temporary("error")
+          inside = yield* temporary("error")
           return yield* Effect.fail(new Error("A48 scope failure"))
         })))
-        return { visibleInside, message: error.message }
+        return { inside, message: error.message }
       }),
       interruptScope: () => Effect.gen(function* () {
-        const ready = yield* Deferred.make<boolean>()
+        const ready = yield* Deferred.make<typeof baseline>()
         const fiber = yield* Effect.forkChild(Effect.scoped(Effect.gen(function* () {
-          const visible = yield* temporary("interrupt")
-          yield* Deferred.succeed(ready, visible)
+          yield* Deferred.complete(ready, temporary("interrupt"))
           yield* Effect.never
         })))
-        const visibleInside = yield* Deferred.await(ready)
+        const inside = yield* Deferred.await(ready)
         yield* Fiber.interrupt(fiber)
-        return visibleInside
+        return inside
       }),
       reload: () => Effect.gen(function* () {
         temporaryCalls.length = 0
