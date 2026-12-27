@@ -14,10 +14,16 @@ const catalog = Schema.Struct({
   list: Location.response(Schema.Array(Agent.Info)),
   records: Schema.Array(Schema.String),
   events: Schema.Array(Schema.Unknown),
+  unchanged: Schema.Array(Schema.Boolean),
 })
 const scoped = {
   input: Schema.Unknown,
-  output: Schema.Struct({ inside: catalog, replay: catalog, after: catalog }),
+  output: Schema.Struct({
+    inside: catalog,
+    replay: catalog,
+    third: Schema.NullOr(Schema.Struct({ inside: catalog, replay: catalog, after: catalog, restored: catalog })),
+    after: catalog,
+  }),
 }
 const definition = Rpc.define({
   id: "fixture.agent-context.a31",
@@ -31,6 +37,9 @@ const definition = Rpc.define({
     singleRule: scoped,
     editFirst: scoped,
     insertSecond: scoped,
+    prependDeny: scoped,
+    copiedInsert: scoped,
+    duplicateAsk: scoped,
   },
   events: {},
 })
@@ -79,13 +88,17 @@ export default Plugin.define({
       onFailure: (error) => ({ response: null, error: error instanceof Error ? error.message : String(error) }),
       onSuccess: (response) => ({ response, error: null }),
     }))
+    // Keep references to earlier public responses so a later rebuild cannot silently change them.
+    const retained: { value: unknown; saved: string }[] = []
     const read = () => Effect.gen(function* () {
-      return {
-        events: events.splice(0),
-        records: [...records],
+      const current = { events: events.splice(0), records: [...records] }
+      const value = {
         gets: yield* Effect.all(ids.map(get)),
         list: yield* ctx.agent.list(),
       }
+      const unchanged = retained.map((previous) => JSON.stringify(previous.value) === previous.saved)
+      retained.push({ value, saved: JSON.stringify(value) })
+      return { ...current, ...value, unchanged }
     }).pipe(Effect.orDie)
     const reload = () => Effect.gen(function* () {
       yield* ctx.agent.reload()
@@ -97,7 +110,29 @@ export default Plugin.define({
     )
     yield* Effect.addFinalizer(() => marker("owner"))
 
-    const run = (operation: "edit" | "append" | "replace" | "copyRules" | "singleRule" | "editFirst" | "insertSecond") =>
+    const runThird = (operation: "append" | "duplicateAsk" | "singleRule") => Effect.gen(function* () {
+      const result = yield* Effect.scoped(Effect.gen(function* () {
+        yield* Effect.addFinalizer(() => marker(`${operation}-third`))
+        yield* ctx.agent.transform((editor) => {
+          observe(editor, "third")
+          if (operation !== "singleRule") return
+          const removed = editor.remove(ids[0])
+          observe(editor, "removed", removed === undefined)
+          const added = editor.update(ids[0], (agent) => {
+            observe(editor, "new", agent)
+            agent.description = "recreated z"
+          })
+          observe(editor, "created", added === undefined)
+        })
+        return { inside: yield* read(), replay: yield* reload() }
+      }))
+      return { ...result, after: yield* read(), restored: yield* reload() }
+    }).pipe(Effect.orDie)
+
+    const run = (
+      operation: "edit" | "append" | "replace" | "copyRules" | "singleRule" | "editFirst" | "insertSecond"
+        | "prependDeny" | "copiedInsert" | "duplicateAsk",
+    ) =>
       Effect.gen(function* () {
         const result = yield* Effect.scoped(Effect.gen(function* () {
           yield* Effect.addFinalizer(() => marker(operation))
@@ -129,13 +164,25 @@ export default Plugin.define({
                 first.effect = "deny"
               }
               if (operation === "insertSecond") agent.permissions.splice(1, 0, { ...deny, resource: "*" })
+              if (operation === "prependDeny") agent.permissions.unshift({ action: "*", resource: "*", effect: "deny" })
+              if (operation === "copiedInsert") {
+                const copy = structuredClone(agent.permissions)
+                copy.splice(1, 0, { ...deny, resource: "*" })
+                agent.permissions = copy
+              }
+              if (operation === "duplicateAsk") agent.permissions.push(ask, { ...ask })
               observe(editor, "changed", agent)
             })
             observe(editor, "updated", updated === undefined)
             editor.default(ids[1])
             observe(editor, "default-m")
           })
-          return { inside: yield* read(), replay: yield* reload() }
+          const inside = yield* read()
+          const replay = yield* reload()
+          const third = operation === "append" || operation === "duplicateAsk" || operation === "singleRule"
+            ? yield* runThird(operation)
+            : null
+          return { inside, replay, third }
         }))
         return { ...result, after: yield* read() }
       }).pipe(Effect.orDie)
@@ -150,6 +197,9 @@ export default Plugin.define({
       singleRule: () => run("singleRule"),
       editFirst: () => run("editFirst"),
       insertSecond: () => run("insertSecond"),
+      prependDeny: () => run("prependDeny"),
+      copiedInsert: () => run("copiedInsert"),
+      duplicateAsk: () => run("duplicateAsk"),
     })
   }).pipe(Effect.orDie),
 })
