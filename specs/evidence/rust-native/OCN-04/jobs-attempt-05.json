@@ -1,0 +1,149 @@
+{
+  "task": "M6.01.r.experimental.job.list.GET.success-200",
+  "story": "OCN-04",
+  "epic": "OCN",
+  "attempt": 5,
+  "status": "accepted",
+  "platform": "linux-arm64-gnu",
+  "scope": "OJ01–07. В TUI on и coding пересечение параметров для GET /api/experimental/job и настоящая цепочка Session. Узкая поддержка parentID в создании и чтении сессий, без приёмки всей session.create или session.list.",
+  "original": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "version": "2.3.2",
+    "basis": "Фильтрация и владение по исходникам, указанным в брифах. Сохранены прежние акты на Linux ARM64. Новый запуск Original не нужен. Следующие наблюдения получены на Rust, с клиентом preview.9."
+  },
+  "before": {
+    "server_sha256": "87e535affd69df4f9f3d8047c413dc3ccb2e260318ccce6261187f58363f8ba4",
+    "create_child": "HTTP 200, parentID отсутствует",
+    "native_pty": "GET /api/experimental/job?sessionID=ROOT&status=running&descendants=true → 501",
+    "close": 200,
+    "exit": 0
+  },
+  "job_source": "Отдельный процесс, Cargo integration test ocn04_jobs, JobRuntime::start и background с Recovery::Shell. Работа создаёт одноразовый файл и возвращает результат. Одна обычная работа и фоновые работы в ROOT, CHILD, GRANDCHILD и OTHER. Остановка сервера не останавливает владельца.",
+  "change_4_020": "Сохранён исходный акт M3.18.r01. В старом тесте GET с kind=shell и descendants=true выполняется через Basic в TUI on. Изменено одно ожидание 501 → 200, жизненный цикл, восстановление и сбои сохранены. Прежние проверки OCN-01 с дополнительными фильтрами и без sessionID требуют 200 после подтверждения с data=[]. Вне TUI на Bearer descendants=true всё ещё 501.",
+  "excluded": [
+    "Полный M6, остальные HTTP-исходы, SDK и сервер из архива, все ОС кроме Linux ARM64",
+    "Дополнительные производители Job, запуск дочерних агентов, список, вывод и остановка Shell-процессов",
+    "Пагинация session.list и остальные варианты session.create"
+  ],
+  "owner_sha256": "1c9c3400eb7c9931d470ee83bea056c5e6796bf037a9ab2f33cee22b718b6356",
+  "wire_and_pty": {
+    "profile": "coding",
+    "auth": "Basic",
+    "parent_validation": {
+      "empty": 400,
+      "number": 400,
+      "unknown": 404
+    },
+    "session_tree": [
+      "ROOT → CHILD → GRANDCHILD",
+      "OTHER"
+    ],
+    "foreground_visible": 0,
+    "root": "completed",
+    "child": "running",
+    "grandchild": "running",
+    "other": "running",
+    "restart": {
+      "before": 200,
+      "after": 200,
+      "full_job_list_equal": true,
+      "rows": 4
+    },
+    "native_requests": [
+      "GET /api/session?limit=200&order=desc&parentID=ROOT → 200 [CHILD]",
+      "GET /api/session?limit=200&order=desc&parentID=CHILD → 200 [GRANDCHILD]",
+      "GET /api/session?limit=200&order=desc&parentID=GRANDCHILD → 200 []",
+      "GET /api/experimental/job?sessionID=ROOT&status=running&descendants=true → 200 [job_child,job_nested]"
+    ],
+    "cross_checks": [
+      "ROOT без потомков → job_main",
+      "ROOT с потомками и kind=shell&status=completed → job_main",
+      "Без sessionID с descendants=true → все четыре",
+      "После завершения → четыре completed, после подтверждения → []"
+    ],
+    "screen": "Во вкладке Subagents две строки Child session. В Shell надпись No shell commands, GET /api/shell → 200 с пустым data. Это наблюдение передачи Job клиенту и отображения семьи сессий. Отображение процессов оболочки не подтверждено.",
+    "owner_exit": 0,
+    "model_calls": 0,
+    "server_close": [
+      200,
+      200
+    ],
+    "server_exit": [
+      0,
+      0
+    ]
+  },
+  "review": "Независимый reviewer одобрил OJ01–07 и OJ03 v1.1. Признаков утечки реализации в тесты не обнаружил. Отдельный прогон дополнил проверку создания прямо в coding и равенства полных записей после restart. HOME и XDG изолированы до запуска suite.",
+  "verification": {
+    "rustfmt": "pass, edition 2021",
+    "clippy": "pass",
+    "release": "pass, offline locked",
+    "bun_check": "lint прошёл, 35/35 задач typecheck из кеша",
+    "native_client_jobs": "2/2, 62.670 s",
+    "native_client_session": "11/11, 133.494 s",
+    "m3_background_job": "5/5, 66.708 s",
+    "legacy": "Без --tui-compat с Bearer на descendants=true подтверждён 501"
+  },
+  "started_at": "2026-12-27T12:52:11.129636+00:00",
+  "ended_at": "2026-12-27T13:04:55.274338+00:00",
+  "baseline": "29d8b5a2b400eb42905325de2d4438c698ecfe38",
+  "product_revision": "9de5beb193e5142232a20ca1089d6615885e3a09",
+  "product_diff_sha256": "cdee0623cce910ca05e9ab8993aaea8ec054b4253790596c591a77ac7c5a1a2b",
+  "review_diff_sha256": "b16719d29215d74dab644d1c56449cbce4a04a2a07b4dc5891d4a87c6a3ad4e2",
+  "product_files": [
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/tests/ocn04_jobs.rs",
+    "rust/e2e/tests/m3-background-job/test_m3_background_job.py",
+    "rust/e2e/tests/native-client-jobs/test_native_client_jobs.py",
+    "rust/e2e/tests/native-client-session/test_native_client_session.py"
+  ],
+  "server_sha256": "44a6602a54d25bec38e22a01bfc00274dced1a689962b5ba25cc566d6f9c8ed6",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "reference": [
+    {
+      "path": "specs/evidence/rust-native/OCN-04/inventory-01.json",
+      "sha256": "b6f4dacd1b969475b90e5ed730e9c2d2e66f942ed002173d4216d51e30edbd1b"
+    },
+    {
+      "path": "specs/rust-ocn-04-jobs-implementation-v1.0.md",
+      "sha256": "bb1fa8a2e6613156de7f665c7cd72c822f72e386d4716fd0dbacd2b2c7a1ae4f"
+    },
+    {
+      "path": "specs/rust-ocn-04-jobs-tester-v1.0.md",
+      "sha256": "fb64a19620f255436debfd2851a1f22409f2a6b26b963503b691124cd256b3d0"
+    },
+    {
+      "path": "specs/rust-ocn-04-jobs-implementation-v1.1.md",
+      "sha256": "0ad410977ac436ad7500ecbe262ba17fbde91ba6e07d289eadbf52f576407af0"
+    },
+    {
+      "path": "specs/rust-ocn-04-jobs-tester-v1.1.md",
+      "sha256": "8f61d26d044ec5afcc3f65275640d46032f35c07aeabe7565f7204878277b1b8"
+    },
+    {
+      "path": "specs/evidence/rust-m3-background-job/act.json",
+      "sha256": "21476821de2e931a0ea70697f7a70022f69f79505135f0faceb481ca3ac8a199"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-01/attempt-07.json",
+      "sha256": "38f6449bbc985bcd07772265220bf0d180cafd6f4262016b7aa330454f8bba2e"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-03/attempt-10.json",
+      "sha256": "424e3da76425737b2a741ff29ff7340cdc9de49a0dbe4a30f55dc3a83fb99e4c"
+    }
+  ],
+  "logs_sha256": {
+    "job-before2": "5170db352411648d71bef7843ae66bcb5ff3ec971e8681dbf4a84a107244674a",
+    "owner-j4": "6a14534e2736f02ccc6198c223313c914aa5f26b99fd86b5e2c8a9ae96a096e3",
+    "checkj4": "0da392a23cdbe452281d8c9daf35a0f08f5e0fa54e452c7ccc963c2486fa2b6a",
+    "release-j5": "3fbfd193a1a352bde0d7e1bd656f2214e235093f7628999af6b497b39a4b9b12",
+    "clippy-j5": "a3f5843c41fa55697ac9a2cb9f2945a43a0f8758ff96382cd43e68db4d0b2a21",
+    "fmtj5": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "job-apij5": "04f37081987d35d2f6274cceeb06351e81c61d9ffaf430abcb8df346843fd497",
+    "job-livej5": "c4a0c2a3a7db8ba438c7fbdb5dc80cc97d57baf952a305acd3184e3cc6787b3c",
+    "jobsj5": "4243d895b810a26358c7b597b00b72b3616bd7bbd06d34a92c1cdfc8ebf0509e",
+    "nativej5": "db9fd54d908a9047cd4162b97ede2b9119fa66f028adb1656aa18b53093a61e2"
+  },
+  "isolation": "Отдельная сеть с loopback для запуска клиента и сервера, без внешнего маршрута. Одноразовые HOME, XDG, Git-проект, БД и пароль, отдельное пространство PID. Официальный клиент preview.9, подключение --server. Без запуска комплектного сервера и без запросов к облачным моделям."
+}
