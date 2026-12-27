@@ -9,6 +9,10 @@ from finalizer_markers import assert_single_marker, wait_for_single_marker
 ROOT, RUST_BIN, BUN, HOST = settings()
 PLUGIN = Path(__file__).with_name("a37.ts").resolve()
 COMMAND = {"name": "dc-command", "description": "fixture command"}
+PERSISTENT = [
+    {"name": "a37-z", "description": "first persistent command"},
+    {"name": "a37-a", "description": "second persistent command"},
+]
 
 
 class AgentContextA37(unittest.TestCase):
@@ -37,6 +41,10 @@ class AgentContextA37(unittest.TestCase):
                         self.assertIsInstance(entry["name"], str)
                         if "description" in entry:
                             self.assertIsInstance(entry["description"], str)
+                    for command in PERSISTENT:
+                        self.assertEqual(
+                            [entry for entry in response["data"] if entry["name"] == command["name"]], [command],
+                        )
                     return response
 
                 baseline = catalog("read")
