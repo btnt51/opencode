@@ -376,10 +376,12 @@ class NativeClientSessionTests(unittest.TestCase):
         for query in ({"kind": "shell", "status": "running", "descendants": "true"}, {"status": "running", "descendants": "true"}, {"kind": "shell", "descendants": "true"}):
             params = {"sessionID": session_id, **query}
             path = "/api/experimental/job?" + urllib.parse.urlencode(params)
-            status, _, _ = server.request("GET", path)
-            server.assert_status(status, 501)
-        status, _, _ = server.request("GET", "/api/experimental/job?descendants=true")
-        server.assert_status(status, 501)
+            status, body, _ = server.request("GET", path)
+            server.assert_status(status, 200)
+            self.assertEqual(json.loads(body)["data"], [])
+        status, body, _ = server.request("GET", "/api/experimental/job?descendants=true")
+        server.assert_status(status, 200)
+        self.assertEqual(json.loads(body)["data"], [])
         status, body, _ = self.job_list(server, session_id, {"descendants": "true"}, token="")
         server.assert_status(status, 401)
         status, body, _ = self.job_list(server, session_id, {"descendants": "true"}, token="not-valid")

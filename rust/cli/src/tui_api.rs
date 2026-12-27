@@ -1996,6 +1996,17 @@ async fn session_route(
         return reply(200, json!({"data":data}));
     }
     if path == "/api/session" && method == "POST" {
+        let parent = match body.get("parentID") {
+            None => None,
+            Some(Value::String(id)) if !id.is_empty() => {
+                match raw_session(&api.db.lock().unwrap(), id) {
+                    Ok(Some(session)) if session.is_object() => Some(effective_session(session)),
+                    Ok(None) => return session_not_found(id),
+                    _ => return failure(503, "Session storage failed"),
+                }
+            }
+            Some(_) => return failure(400, "Invalid parent ID"),
+        };
         if body.get("agent").is_some_and(|v| {
             v.as_str()
                 .is_none_or(|agent| !api.catalog.valid_agent(agent))
@@ -2026,6 +2037,9 @@ async fn session_route(
             None => api.id("ses"),
         };
         let mut request = json!({"op":"session.create","sessionID":sid});
+        if let Some(parent) = &parent {
+            request["location"] = parent["location"].clone();
+        }
         if api.catalog.configured() {
             request["agent"] = body
                 .get("agent")
@@ -2051,6 +2065,11 @@ async fn session_route(
             return reply(200, json!({"data":session}));
         }
         let mut session = json!({"id":sid,"projectID":api.project["id"],"agent":"rust","model":api.model(),"cost":0,"tokens":tokens(),"time":{"created":now(),"updated":now()},"location":{"directory":api.directory},"title":body["title"]});
+        if let Some(parent) = &parent {
+            session["parentID"] = body["parentID"].clone();
+            session["location"] = parent["location"].clone();
+            session["projectID"] = parent["projectID"].clone();
+        }
         if body.get("title").is_none() {
             session.as_object_mut().unwrap().remove("title");
         }
@@ -2082,6 +2101,11 @@ async fn session_route(
             return failure(503, "Storage unavailable");
         }
         let mut created = json!({"sessionID":sid,"projectID":api.project["id"],"location":{"directory":api.directory},"slug":sid,"title":body["title"],"agent":"rust","model":api.model(),"version":env!("CARGO_PKG_VERSION")});
+        if parent.is_some() {
+            created["parentID"] = session["parentID"].clone();
+            created["location"] = session["location"].clone();
+            created["projectID"] = session["projectID"].clone();
+        }
         if body.get("title").is_none() {
             created.as_object_mut().unwrap().remove("title");
         }
@@ -2115,11 +2139,13 @@ async fn session_route(
             .query_pairs()
             .map(|(k, v)| (k.into_owned(), v.into_owned()))
             .collect::<HashMap<_, _>>();
-        if params
-            .get("parentID")
-            .is_some_and(|v| !v.is_empty() && *v != "null")
-        {
-            data.clear();
+        if let Some(parent) = params.get("parentID") {
+            data.retain(|session| {
+                if parent == "null" {
+                    return session["parentID"].is_null();
+                }
+                session["parentID"].as_str() == Some(parent.as_str())
+            });
         }
         if params.get("directory").is_some_and(|v| v != &api.directory) {
             data.clear();
@@ -2696,12 +2722,7 @@ pub(super) async fn job_route(state: &Arc<State>, request: Request<Incoming>) ->
     let descendants = filters
         .get("descendants")
         .is_some_and(|value| value == "true");
-    if descendants
-        && (state.tui.is_none()
-            || !filters.contains_key("sessionID")
-            || filters.contains_key("kind")
-            || filters.contains_key("status"))
-    {
+    if descendants && state.tui.is_none() {
         return failure(501, "Descendant jobs are not supported");
     }
     if filters
@@ -2731,7 +2752,7 @@ pub(super) async fn job_route(state: &Arc<State>, request: Request<Incoming>) ->
         Ok(items) => items,
         Err(_) => return failure(503, "Job storage failed"),
     };
-    if descendants {
+    if descendants && filters.contains_key("sessionID") {
         let Some(api) = &state.tui else {
             return failure(501, "Descendant jobs are not supported");
         };
@@ -2762,7 +2783,10 @@ pub(super) async fn job_route(state: &Arc<State>, request: Request<Incoming>) ->
                 }
             }
         }
-        return reply(200, json!({"data":owned}));
+        return reply(
+            200,
+            json!({"data":owned.into_iter().filter(|item| filters.iter().all(|(key,value)| matches!(key.as_str(), "sessionID" | "descendants") || item[key].as_str() == Some(value.as_str()))).collect::<Vec<_>>()}),
+        );
     }
     reply(
         200,

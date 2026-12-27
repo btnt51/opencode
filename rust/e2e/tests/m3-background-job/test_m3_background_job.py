@@ -313,7 +313,7 @@ class M3BackgroundJob(unittest.TestCase):
                 "descendants": "true",
             }),
         )
-        self.assertEqual(descendants[0], 501)
+        self.assertEqual(descendants[0], 200)
 
         request = Request(self.app.base + "/api/experimental/job?" + urlencode({
             "sessionID": session_id,
