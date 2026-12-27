@@ -1,0 +1,294 @@
+{
+  "task": "OCN-03",
+  "story": "OCN-03",
+  "epic": "OCN",
+  "attempt": 10,
+  "started_at": "2026-12-27T11:55:03.116138+00:00",
+  "ended_at": "2026-12-27T12:19:54.756459+00:00",
+  "platform": "linux-arm64-gnu",
+  "baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+  "product_revision": "b071c982e6754f6dc6e3d5d3c8ef2f316c6979a9",
+  "product_diff_sha256": "32f0894b253184ac0a46ef620df6f2b32e82c3b754c77540b730cdc8a3056cb7",
+  "review_diff_sha256": "32f0894b253184ac0a46ef620df6f2b32e82c3b754c77540b730cdc8a3056cb7",
+  "server_sha256": "87e535affd69df4f9f3d8047c413dc3ccb2e260318ccce6261187f58363f8ba4",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "bridge_snapshot_sha256": "d47b8161f02e8f2672503fd15a943dcdcba040309aeff9d6324eb91d1af7dd30",
+  "reference": [
+    {
+      "path": "specs/evidence/rust-native/OCN-03/reference.json",
+      "sha256": "4c3896c6fb3585cb116ecd3e19354071085792d90086ec7e2da1b8f0da77bf15"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-03/before.json",
+      "sha256": "be6bde8a1124880bb3966d2cc8f5c99783bfb8ad414e850d9697ef6bab8e1708"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-03/client.json",
+      "sha256": "a5c4a223c363cbb05f64149959c4e38dcf02aa31e34a57fb43b7a7588bb5bd2c"
+    }
+  ],
+  "verification": {
+    "bun_check": "35/35, cache",
+    "bridge_typecheck": "tsgo --noEmit",
+    "rustfmt": "pass",
+    "clippy": "pass",
+    "cargo_release": "pass",
+    "logs": {
+      "check": "4faf374457d633ccaf86fd3eae6a7fd16080803e8eb5a5cc286a59ad1372ed51",
+      "bridge": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "rustfmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "clippy": "1523c3011cab5f25a896198fa0c98bd72da30c3bab0d8bcbfddcc4a46d280632",
+      "build": "105174e372a0bd9e9faba52128561655430430798e46d4fe1f2997f1f67aac53",
+      "cargo_test": "9079aee3389cc7b6ab68ef183a6bef798e6f44ac2b1ca7acc6bddbd48bf0b15c"
+    },
+    "commands": [
+      "cargo build --offline --locked --release -p opencode-rust --bin opencode-rust --jobs 3",
+      "cargo clippy --offline --locked --release -p opencode-rust --bin opencode-rust --jobs 2",
+      "cargo test --offline --locked --release --jobs 2 -p opencode-rust --test m3c_coordinator --test m3_background_job --test openai_chat_tools --test openai_chat_text --test openai_chat_errors --test openai_chat_reasoning_continuation --test openai_chat_usage_cache",
+      "rustfmt --edition 2021 --config skip_children=true --check <six changed Rust files>",
+      "bun run typecheck (bridge-host)",
+      "bun run check (rust-foundation)"
+    ]
+  },
+  "suites": {
+    "public": {
+      "passed": 17,
+      "seconds": 379.96,
+      "tests": [
+        "test_ocn03_contract.ClientContract.test_shell_events_history_and_restart_keep_tool_state",
+        "test_ocn03_contract.FilesRevertContract.test_files_revert_without_snapshots_is_unsupported_without_effect",
+        "test_ocn03_contract.FilesRevertContract.test_files_stage_clear_and_commit",
+        "test_ocn03_contract.FlowContract.test_two_prompts_execute_search_then_read_edit_and_shell",
+        "test_ocn03_contract.MCPProfileContract.test_coding_profile_rejects_mcp_calls_without_exposing_instructions",
+        "test_ocn03_contract.MCPProfileContract.test_global_shell_deny_hides_tool_and_rejects_injected_call",
+        "test_ocn03_contract.MCPProfileContract.test_incompatible_coding_options_fail_before_ready",
+        "test_ocn03_contract.MCPProfileContract.test_on_read_profile_calls_local_echo_mcp_tool",
+        "test_ocn03_contract.PermissionContract.test_interrupt_active_shell_leaves_no_delayed_effect_and_next_prompt_runs",
+        "test_ocn03_contract.PermissionContract.test_interrupting_pending_permission_clears_request_and_rejects_late_reply",
+        "test_ocn03_contract.PermissionContract.test_once_allows_pending_effect",
+        "test_ocn03_contract.PermissionContract.test_reject_keeps_old_bytes_and_permission_reply_is_explicit",
+        "test_ocn03_contract.ProfileContract.test_coding_profile_offers_read_write_edit_and_shell",
+        "test_ocn03_contract.RevertContract.test_bad_revert_and_auth_statuses",
+        "test_ocn03_contract.RevertContract.test_invalid_prompt_does_not_change_stage_and_valid_prompt_commits_boundary",
+        "test_ocn03_contract.RevertContract.test_stage_clear_commit_and_automatic_boundary",
+        "test_ocn03_contract.RevertContract.test_stage_while_session_busy_returns_conflict"
+      ],
+      "log_sha256": "714b44bbfba4628184bb3a858b30b4d67248445cc1478e2c8174ff26cba1da6c"
+    },
+    "native": {
+      "passed": 11,
+      "seconds": 185.123,
+      "tests": [
+        "test_native_client_session.NativeClientSessionTests.test_descendant_jobs_remain_visible_until_acknowledged",
+        "test_native_client_session.NativeClientSessionTests.test_disconnect_waiter_does_not_cancel_execution_or_other_wait",
+        "test_native_client_session.NativeClientSessionTests.test_history_keeps_completed_text_on_repeated_reads",
+        "test_native_client_session.NativeClientSessionTests.test_native_preview_plain_and_json_runs",
+        "test_native_client_session.NativeClientSessionTests.test_once_does_not_authorize_next_read",
+        "test_native_client_session.NativeClientSessionTests.test_permission_once_read_and_following_ask",
+        "test_native_client_session.NativeClientSessionTests.test_permission_reject_and_interrupt_do_not_read",
+        "test_native_client_session.NativeClientSessionTests.test_provider_failure_releases_wait",
+        "test_native_client_session.NativeClientSessionTests.test_wait_capacity_rejects_excess_connections",
+        "test_native_client_session.NativeClientSessionTests.test_wait_idle_admit_only_auth_and_unknown_session",
+        "test_native_client_session.NativeClientSessionTests.test_waits_share_session_and_idle_wait_is_independent"
+      ],
+      "log_sha256": "ba11479455e1e2748f2d46935b3521c51876b13cf75f81ca10e698ea49d19b55"
+    },
+    "cap": {
+      "passed": 5,
+      "seconds": 149.746,
+      "tests": [
+        "test_native_client_capabilities.NativeClientCapabilities.test_builtin_plugin_becomes_active_without_internal_records",
+        "test_native_client_capabilities.NativeClientCapabilities.test_catalog_type_filters_and_custom_provider_catalog",
+        "test_native_client_capabilities.NativeClientCapabilities.test_identity_auth_events_and_session_version",
+        "test_native_client_capabilities.NativeClientCapabilities.test_location_overrides_model_and_policy_in_both_directions",
+        "test_native_client_capabilities.NativeClientCapabilities.test_none_and_read_profiles_publish_matching_model_metadata"
+      ],
+      "log_sha256": "286c5cd30b3435f4859d82af8cadd3ec553b007071bf987ff3fa8022a220166f"
+    },
+    "jobs": {
+      "passed": 5,
+      "seconds": 59.65,
+      "tests": [
+        "test_m3_background_job.M3BackgroundJob.test_background_result_stays_visible_until_acknowledged",
+        "test_m3_background_job.M3BackgroundJob.test_cancelled_background_stays_visible_until_acknowledged",
+        "test_m3_background_job.M3BackgroundJob.test_completed_background_recovers_after_storage_fault",
+        "test_m3_background_job.M3BackgroundJob.test_early_background_ack_is_not_restored_after_completion",
+        "test_m3_background_job.M3BackgroundJob.test_error_background_recovers_after_storage_fault"
+      ],
+      "log_sha256": "6e0e4d24d8cdc44be820a9b0786fbd7c876119b579e8e26acbb977b57d738a6e"
+    },
+    "legacy": {
+      "passed": 10,
+      "seconds": 150.808,
+      "tests": [
+        "test_coding_sequence.CodingSequenceTests.test_rust",
+        "test_coding_sequence.CodingSequenceTests.test_rust_policy_guards",
+        "test_coding_sequence.CodingSequenceTests.test_rust_coding_rejects_tui_compat",
+        "test_coding_sequence.CodingSequenceTests.test_rust_compaction_preserves_coding",
+        "test_coding_tools.CodingToolsTests.test_coding_global_shell_deny",
+        "test_coding_tools.CodingToolsTests.test_coding_write_creates_file",
+        "test_coding_tools.CodingToolsTests.test_write_denied_creation",
+        "test_coding_tools.CodingToolsTests.test_write_denied_overwrite",
+        "test_denied_edit.DeniedEditTests.test_rust",
+        "test_revert_files.NativeRevertFilesTests.test_stage_clear_commit_restores_files_and_history_boundary"
+      ],
+      "log_sha256": "0346b6e9887e7b578054f8f0323490a8bab670d31cbf0655a1b1a52a152162e9"
+    },
+    "transitions": {
+      "passed": 12,
+      "seconds": 199.006,
+      "tests": [
+        "test_instruction_transitions.InstructionTransitions.test_ep_fork_01_cutoff_copies_history_but_uses_current_baseline",
+        "test_instruction_transitions.InstructionTransitions.test_ep_fork_01_full_fork_suffix_revert_preserves_instruction_fold",
+        "test_instruction_transitions.InstructionTransitions.test_ep_fork_01_no_cutoff_and_earliest_cutoff",
+        "test_instruction_transitions.InstructionTransitions.test_ep_guard_01_busy_revert_is_non_mutating",
+        "test_instruction_transitions.InstructionTransitions.test_ep_guard_01_empty_fork_and_invalid_arguments",
+        "test_instruction_transitions.InstructionTransitions.test_ep_guard_01_invalid_files_type_is_invalid_request_and_non_mutating",
+        "test_instruction_transitions.InstructionTransitions.test_ep_guard_01_missing_files_is_unsupported_and_non_mutating",
+        "test_instruction_transitions.InstructionTransitions.test_ep_guard_01_true_files_is_unsupported_and_non_mutating",
+        "test_instruction_transitions.InstructionTransitions.test_ep_guard_01_unknown_session_and_message_are_not_found",
+        "test_instruction_transitions.InstructionTransitions.test_ep_move_01_keeps_baseline_and_observes_moved_change_once",
+        "test_instruction_transitions.InstructionTransitions.test_ep_revert_01_staged_clear_then_commit_updates_baseline",
+        "test_instruction_transitions.InstructionTransitions.test_ep_revert_01_unchanged_value_preserves_earlier_delta_and_unstaged_noop"
+      ],
+      "log_sha256": "09b9ac3303ba3f169b0fa058060681074f9302c55755ca1432abaff38fef51df"
+    },
+    "epoch": {
+      "passed": 1,
+      "seconds": 45.137,
+      "tests": [
+        "test_instruction_epoch.NativeInstructionEpochTests.test_instruction_file_epoch_restores_and_truncates"
+      ],
+      "log_sha256": "6348e4dceae249e30a3f8f7c68b8a2282e570b697f9eb72bb7e280edacc71b0a"
+    },
+    "snapshot": {
+      "passed": 1,
+      "seconds": 27.315,
+      "tests": [
+        "test_snapshot.NativeSnapshotPublicTests.test_write_and_next_step_snapshots_survive_session_reopen"
+      ],
+      "log_sha256": "0b9840cb17c900ca163108f6d84bc755e70c9aa0f4239cf38134fa21551d4a31"
+    },
+    "tui": {
+      "passed": 4,
+      "seconds": 57.392,
+      "tests": [
+        "test_tui_mvp.TuiMvpTests.test_auth_and_startup_contract",
+        "test_tui_mvp.TuiMvpTests.test_create_and_fixed_selection",
+        "test_tui_mvp.TuiMvpTests.test_prompt_stream_and_history",
+        "test_tui_mvp.TuiMvpTests.test_restart_reopen_and_continuation"
+      ],
+      "log_sha256": "cfc52f835f7fc97274994815bc680bfac27ac99f7eeff10d533c98d06eec9771",
+      "binary": "87e535affd69df4f9f3d8047c413dc3ccb2e260318ccce6261187f58363f8ba4",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    "tui-reopen": {
+      "passed": 1,
+      "seconds": 86.654,
+      "tests": [
+        "test_tui_mvp.TuiMvpTests.test_tui_restart_reopens_history_and_continues"
+      ],
+      "log_sha256": "3f6e42ff7bd80477d2f6f50dcf56e371295d33e894f85db8d6bd60ab9fe0db8a",
+      "binary": "87e535affd69df4f9f3d8047c413dc3ccb2e260318ccce6261187f58363f8ba4",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    "read-permission": {
+      "passed": 1,
+      "seconds": 9.327,
+      "tests": [
+        "test_permission.NativePermission.test_perm04_once_is_not_saved_and_read_asks_again"
+      ],
+      "log_sha256": "b74330dfb2cc00a19c9a29edfca3a1beb152c6e39174654c251b6aa73b070715",
+      "binary": "87e535affd69df4f9f3d8047c413dc3ccb2e260318ccce6261187f58363f8ba4",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    },
+    "bridge": {
+      "passed": 15,
+      "seconds": 114.573,
+      "tests": [
+        "test_bridge_m1a.BridgeM1aTests.test_bridge_flags_are_required_once_and_accept_either_order",
+        "test_bridge_m1a.BridgeM1aTests.test_effect_activation_failure_cleans_up_prior_plugin",
+        "test_bridge_m1a.BridgeM1aTests.test_effect_plugin_finalizer_is_awaited_on_eof",
+        "test_bridge_m1a.BridgeM1aTests.test_envelope_errors_unknown_operations_and_processing_continues",
+        "test_bridge_m1a.BridgeM1aTests.test_open_failure_cleans_up_and_exits_nonzero",
+        "test_bridge_m1a.BridgeM1aTests.test_open_rpc_close_and_async_promise_cleanup",
+        "test_bridge_m1a.BridgeM1aTests.test_operation_validation_precedes_lifecycle_and_close_before_open_succeeds",
+        "test_bridge_m1a.BridgeM1aTests.test_promise_activation_failure_cleans_up_prior_plugin",
+        "test_bridge_m1a.BridgeM1aTests.test_promise_transform_order_reload_disposal_and_snapshots",
+        "test_bridge_m1a.BridgeM1aTests.test_rpc_validation_state_and_missing_handler",
+        "test_m1b_bridge.M1BBridgeTests.test_openrouter_key_is_scrubbed_without_opt_in",
+        "test_m1b_bridge.M1BBridgeTests.test_openrouter_key_is_forwarded_only_with_explicit_opt_in",
+        "test_m1c_bridge.BridgeM1CTest.test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_m1c_bridge.BridgeM1CTest.test_pipelined_promise_default_open_rpc_and_close_are_fifo"
+      ],
+      "log_sha256": "10ee87e635421544398979c13ed2671ecc1bb8348cf9a2b2f2ed9bb4d7fb422e",
+      "binary": "87e535affd69df4f9f3d8047c413dc3ccb2e260318ccce6261187f58363f8ba4",
+      "cleanup": {
+        "returncode": 0,
+        "remaining": [],
+        "removed": true
+      }
+    }
+  },
+  "passed": 83,
+  "rust": {
+    "passed": 52,
+    "ignored": 5,
+    "summaries": [
+      "test result: ok. 2 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s",
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s",
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.01s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s",
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s"
+    ],
+    "ignored_explanation": "Пять сценариев m3_background_job требуют отдельного HTTP-сервера и проверены набором jobs. В сумме 83 они учтены однократно."
+  },
+  "status": "accepted",
+  "contracts": {
+    "OCN03-PROFILE": "Включение только по явной паре coding/coding с конфигурацией разрешений. Несовместимые режимы отклонены. Для предложенного shell проверены разрешение и прямой отказ. При глобальном запрете команда отсутствует в списке. Дополнительный локальный MCP echo работал в положительном контроле и не исполнялся в coding.",
+    "OCN03-FLOW": "Два запроса, 2 и 4 шага. Поиск через разрешённый shell, чтение, одна замена, реальная проверка содержимого. Модельный результат shell сохранён в виде JSON-строки.",
+    "OCN03-PERMISSION": "Ожидание, once, reject, прерывание до разрешения и во время команды. Не осталось запроса или отложенного маркера. Следующий ответ виден в истории.",
+    "OCN03-REVERT": "Проверены stage, clear, commit, неверный и следующий валидный ввод, срез истории и модельного контекста, префикс, ошибки и события. Прежняя JSONL история сохранена.",
+    "OCN03-FILES": "Восстановление new → old, clear → new, commit → old, staged restart. Проверены FileDiff, HEAD, индекс, режимы, отдельное изменение другого файла. Для true и пропуска files без снимков проверен 501.",
+    "OCN03-CLIENT": "CLI default и JSON, PTY 128×49 с четырьмя подтверждениями, отдельным отказом и двойным Esc. В истории при Low видны только ответы, на следующем уровне группы, при High раскрыты команды и патч. Отдельно проверен shutdown после дельты."
+  },
+  "limitations": [
+    "Один доверенный проект Git. Восстановление файла целиком может затереть поздние изменения в нём.",
+    "Модель OpenAI Chat эмулируется на loopback, внешних запросов и ключей нет. Изоляция сети обеспечена тестовым окружением.",
+    "Подтверждена только GNU/Linux ARM64 и явное подключение preview.9 через --server. Клиент предупреждает о различии версий.",
+    "Для восстановления при shutdown нужен созданный этим сервером признак прерывания. Старая повреждённая история не мигрируется."
+  ],
+  "isolation": "Отдельные Linux user, PID и network namespaces. Только loopback, приватный /dev/shm, одноразовые профили и Git-проекты. Рабочий фоновый сервис не использовался.",
+  "review": "Независимая сверка двух брифов и полного diff. Повторная проверка ограничений MCP, JSONL, видимости отмены и сохранения прав 0644 при umask 077 после исправлений.",
+  "outcome": "Профиль coding прошёл локальную проверку с неизменённым opencode-native preview.9. Смена клиента по умолчанию и квалификация других провайдеров не проводились.",
+  "bridge_mode_regression": {
+    "initial_umask": "077",
+    "before_stage": "0644",
+    "first_observation_after_stage": "0600",
+    "correction": "lstat и возврат прав на обычных файлах, которые остались обычными",
+    "retained_rerun": {
+      "passed": 1,
+      "seconds": 56.893,
+      "tests": [
+        "test_revert_files.NativeRevertFilesTests.test_stage_clear_commit_restores_files_and_history_boundary"
+      ],
+      "log_sha256": "a903fb2ceea41cb6a13d3cd579ab42d728ac772f050b2a3a7d9a404816d5bec6"
+    }
+  },
+  "review_scope": "Для символических ссылок выполнена статическая проверка. В терминале проверены добавление и удаление файлов. Интеграционные тесты охватили режим 0644 при umask 077."
+}
