@@ -602,7 +602,14 @@ export async function createSDK(
                         const registration = yield* ctx.command.transform((editor) => {
                           names.clear()
                           try {
-                            change({ add: (definition) => { editor.add(definition); names.add(definition.name) } })
+                            change({
+                              add: (definition) => {
+                                // The host returns its command Map even though add is typed as void.
+                                const result = editor.add(definition)
+                                names.add(definition.name)
+                                return result
+                              },
+                            })
                           } catch (error) {
                             names.clear()
                             throw error
