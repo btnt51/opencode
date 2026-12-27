@@ -15,6 +15,7 @@ import type { ToolCallID } from "@opencode/ai/schema/ids"
 import { legacy } from "./legacy"
 import type { SessionModelRequest, SessionRetry } from "@opencode/plugin/effect/session"
 import type { Plugin } from "@opencode/plugin/promise/plugin"
+import type { AgentEditor } from "@opencode/plugin/effect/agent"
 import type { Context } from "@opencode/plugin/effect/plugin"
 import type { Effect, Scope, Schema } from "effect"
 type EffectPlugin = {
@@ -83,6 +84,115 @@ function storageCalls(pluginID: string, instance: string | undefined, reverse: R
 
 const reserved = "opencode.bridge.state"
 const names = ["INVALID_REQUEST", "LIMIT_EXCEEDED", "INVALID_HANDLE", "TIMEOUT"] as const
+
+async function pluginAgents() {
+  const { Effect, Layer } = await import("effect")
+  const { Agent } = await import("../../packages/core/src/agent")
+  type Rules = ReturnType<AgentEditor["list"]>[number]["permissions"]
+  // The Promise and Effect editors use different mutable types for branded IDs.
+  type Editor<A> = Pick<AgentEditor, "default" | "remove"> & {
+    list(): readonly A[]
+    get(id: string): A | undefined
+    update(id: string, change: (agent: A) => void): void
+  }
+  // A fresh object gets fresh defaults on every replay. Deleting its entry
+  // records an explicit replacement, even if it contains a wildcard allow.
+  const inherited = new WeakMap<Pick<Agent.Info, "permissions">, Rules>()
+  const visible = <R extends Rules[number]>(rules: readonly R[], directories: Rules) => {
+    const hidden = new Set(directories)
+    return rules.filter((rule) => !hidden.delete(rule))
+  }
+  const containsInOrder = (rules: Rules, before: Agent.Info["permissions"]) => {
+    let index = 0
+    for (const rule of rules) {
+      const prior = before[index]
+      if (!prior) break
+      if (rule.action === prior.action && rule.resource === prior.resource && rule.effect === prior.effect) index++
+    }
+    return index === before.length
+  }
+
+  // The retained SDK inserts an external-directory prompt after the wildcard
+  // and four private path grants after the three read rules. Only a new agent
+  // created by a V2 callback gets the 2.3.2 view of those defaults.
+  const edit = <A extends { permissions: Rules }>(editor: Editor<A>, change: (editor: Editor<A>) => void) => {
+    const snapshots = new Map<A, { rules: Rules; before: Agent.Info["permissions"]; directories: Rules }>()
+    const expose = (agent: A, directories: Rules) => {
+      // Start from the live rules so later SDK configuration is retained.
+      const rules = visible(agent.permissions, directories)
+      snapshots.set(agent, { rules, before: rules.map((rule) => ({ ...rule })), directories })
+      agent.permissions = rules
+    }
+    for (const agent of editor.list()) {
+      const directories = inherited.get(agent)
+      if (directories) expose(agent, directories)
+    }
+    try {
+      change({
+        ...editor,
+        update(id, update) {
+          if (editor.get(id)) return editor.update(id, update)
+          editor.update(id, (agent) => {
+            // Separate only pristine SDK defaults, before any plugin rules exist.
+            expose(agent, agent.permissions.filter((rule) => rule.action === "external_directory"))
+            update(agent)
+          })
+        },
+      })
+    } finally {
+      for (const [agent, snapshot] of snapshots) {
+        // In-place edits and complete copies with insertions inherit the policy.
+        if (agent.permissions !== snapshot.rules && !containsInOrder(agent.permissions, snapshot.before)) {
+          inherited.delete(agent)
+          continue
+        }
+        inherited.set(agent, snapshot.directories)
+        const rules = agent.permissions.slice()
+        const wildcard = rules.findIndex((rule) => rule.action === "*" && rule.resource === "*")
+        // Last match wins. A changed wildcard or an explicit directory rule
+        // after the default wildcard must take precedence over SDK path grants.
+        const offset = rules[wildcard]?.effect === "allow" ? wildcard + 1 : 0
+        rules.splice(offset, 0, ...snapshot.directories)
+        agent.permissions = rules
+      }
+    }
+  }
+
+  // Project before the Promise adapter serializes the result. SDK execution
+  // still uses the original resolve/select methods and the full ruleset.
+  const read = (agent: Agent.Info) => {
+    const directories = inherited.get(agent)
+    return directories ? { ...agent, permissions: visible(agent.permissions, directories) } : agent
+  }
+  const replacement = Agent.node.replace(Agent.node.mapLayer((original) =>
+    Layer.effect(Agent.Service, Effect.gen(function* () {
+      const agents = yield* Agent.Service
+      return Agent.Service.of({
+        ...agents,
+        get: (id) => agents.get(id).pipe(Effect.map((agent) => agent && read(agent))),
+        list: () => agents.list().pipe(Effect.map((list) => list.map(read))),
+      })
+    })).pipe(Layer.provide(original)),
+  ))
+  return {
+    replacement,
+    promise: (plugin: Plugin): Plugin => ({
+      ...plugin,
+      setup: (ctx) => plugin.setup({
+        ...ctx,
+        agent: { ...ctx.agent, transform: (change) => ctx.agent.transform((editor) => edit(editor, change)) },
+      }),
+    }),
+    effect: (plugin: EffectPlugin): EffectPlugin => ({
+      ...plugin,
+      effect: (ctx) => plugin.effect({
+        ...ctx,
+        agent: { ...ctx.agent, transform: (change) => ctx.agent.transform((editor) => edit(editor, change)) },
+      }),
+    }),
+  }
+}
+
 async function ready(
   list: () => Promise<{ data: readonly { id?: string; state: { status: string; error?: string } }[] }>,
   ids: string[],
@@ -193,9 +303,16 @@ export async function createSDK(
     (index > 0 && (plugin as { id: string }).id === promiseEcho.id)))
     throw new Error("Reserved plugin")
   if (mode === "legacy") plugins.splice(0, plugins.length, legacy([...plugins], directory, invocations))
+  const agents = mode !== "legacy" && paths.length ? await pluginAgents() : undefined
   if (mode === "promise" || mode === "legacy") {
-    const { OpenCode } = await import("@opencode/sdk")
-    const sdk = await OpenCode.create(options)
+    const sdk = await (async () => {
+      if (agents) {
+        const { PromiseSdk } = await import("../../packages/sdk/src/promise")
+        return PromiseSdk.create(options, { overrides: [agents.replacement] })
+      }
+      const { OpenCode } = await import("@opencode/sdk")
+      return OpenCode.create(options)
+    })()
     const cleanups: (() => Promise<void>)[] = []
     const running = new Set<Promise<unknown>>()
     const retrying = new Set<Promise<unknown>>()
@@ -246,7 +363,7 @@ export async function createSDK(
           },
         })
       for (const value of plugins) {
-        const plugin = value as Plugin
+        const plugin = agents ? agents.promise(value as Plugin) : value as Plugin
         await sdk.plugin(
           !instance && mode !== "legacy" && !configured.has(plugin.id)
             ? plugin
@@ -391,6 +508,7 @@ export async function createSDK(
           return nativeCredentials(reverse, instance, credentialScope)
         })()]
       : []
+    if (agents) overrides.push(agents.replacement)
     const sdk = await Effect.runPromise(OpenCode.create(options, { nativeSessions: true, overrides: [...overrides, vcs.replacement] }).pipe(Scope.provide(scope)), { signal })
     signal.throwIfAborted()
     const errors = {
@@ -444,7 +562,7 @@ export async function createSDK(
         }),
       )
     for (const value of plugins) {
-      const plugin = value as EffectPlugin
+      const plugin = agents ? agents.effect(value as EffectPlugin) : value as EffectPlugin
       await Effect.runPromise(
         sdk.plugin(
           !instance
