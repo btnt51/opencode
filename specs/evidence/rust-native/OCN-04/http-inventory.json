@@ -1,0 +1,4557 @@
+{
+  "task": "M6.01.r000",
+  "story": "7-001",
+  "scope": "Инвентарь M6.01. Ключи относятся к HTTP-операциям, а не к факту их реализации. Исходы транспорта и middleware проверяются в своей области.",
+  "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+  "source": {
+    "path": "packages/protocol/openapi.json",
+    "sha256": "bc152825b9b65224bfc56bddefcdd8f44b50e7f1d1541f741ae017aa791478ba"
+  },
+  "inputs": [
+    {
+      "path": "specs/evidence/rust-m0r4-http-reconciliation/catalog.json",
+      "sha256": "95221a0bd6ef5aa3d104aef81f4233b4d455efac6d9b7682d91c69795a579604"
+    },
+    {
+      "path": "specs/evidence/rust-m0-37-enumeration-v232/http.json.gz",
+      "sha256": "b225a679d3c453b93bd0a77d12844fc21a9a52622c78eb796f699f9db89d9d7d"
+    },
+    {
+      "path": "specs/evidence/rust-m2-operations/public-reference-ids.json",
+      "sha256": "ea99f80df269cd8090bb674f6b48eda38e63f844229290cacd63e548478092f3"
+    },
+    {
+      "path": "specs/rust-m0r4-http-reconciliation-qualification.json",
+      "sha256": "b782ee96353c4ed69026b4e13cc5cea0a4179a820f9fb31e75b19c644675942c"
+    },
+    {
+      "path": "specs/rust-m0-linux-arm64-closure.md",
+      "sha256": "3e30f1682ccbd5995bb5458aad8ff37d34f626d90ac40449be2692afeea34a48"
+    }
+  ],
+  "source_files": {
+    "packages/protocol/src/groups/server.ts": "f6842b51b8cefba55c4247b729e025470c1dadece2a11cb42abb255c281061f8",
+    "packages/protocol/src/groups/location.ts": "574f2502d1927d8884805bec252b11670803be9422c6ad40b533ec4492236119",
+    "packages/protocol/src/groups/agent.ts": "a21d3640313f02e3f01ad89e98421e5b2deb5d11cad36810925af3dc425d5d08",
+    "packages/protocol/src/groups/plugin.ts": "8e810c744292ac8b1e62ce59578aca50e8add89afd73f623178c2c733ea18a43",
+    "packages/protocol/src/groups/session.ts": "cd1b7063c80b7c5085c275f4f1f264ac9f04b31d3d58325690d47f68833388fa",
+    "packages/protocol/src/groups/message.ts": "7c61ce6321ab54ff216061445204374d2f9f7d4c72c5f066e924c014f1e8843c",
+    "packages/protocol/src/groups/model.ts": "5f308bfa3c7ec03b65610bba6cef865fc802bfc0b81c0d25261db2f738fc8a44",
+    "packages/protocol/src/groups/generate.ts": "dd540a8ce5310f3dc822b9be34bc9316876cf9e1b0dfa2afb5aa230f9b610880",
+    "packages/protocol/src/groups/voice.ts": "054a8126f0831c112d4959b0f20031b53c38fbf33d54a9b58eea4fd32a78eb76",
+    "packages/protocol/src/groups/provider.ts": "c3cd35c5b750f38ec44de24c325f9d657601a1894c4c96b923ff0bd061b599e7",
+    "packages/protocol/src/groups/integration.ts": "62c8828452041845e1c62e4e40b57e15c6c682b00e0bbd1a1c3b6e7e52588c12",
+    "packages/protocol/src/groups/mcp.ts": "6e6f52b090957b3a411e52acfede367ac6c7bb6f80f7ce564bd1192cbb3e4db7",
+    "packages/protocol/src/groups/credential.ts": "159b45805856ef68475c309ea742c6cb549ac896eee30d57c3a9471553913256",
+    "packages/protocol/src/groups/project.ts": "a2f9a5d9d66afe3d37b196737b8b17fc15895b3dbe1aedf7255269f1238f7d0f",
+    "packages/protocol/src/groups/form.ts": "03ce26f5e479927e1f8a71875ee2a73cfbfd7cabe85ac7d14bfbb48cb4bf350e",
+    "packages/protocol/src/groups/permission.ts": "7423b57b5a39a2151871031910b492bb25cf177654e310a512b49871b0e70819",
+    "packages/protocol/src/groups/fs.ts": "2f2b0d89f7544f6e371980462e9f9ed7861c189a06463a25e1a0216ba9efb405",
+    "packages/protocol/src/groups/command.ts": "f7dc659fca84d5491055be1045446ecde81a8182a24a3149ce01379a5718dfec",
+    "packages/protocol/src/groups/skill.ts": "18d47e5dc4cc2ec598ec37cf0222eee6f6527c38cc71f861869618b6e6541b0c",
+    "packages/protocol/src/groups/rpc.ts": "8ea7f4503444a9564d3eefb7d4907d1840d0bb58f15a67c187c12f6fe84689a2",
+    "packages/protocol/src/groups/event.ts": "cdf88186681b233031bdc70dd478e660680ca0334f82f98d131900c81aae7048",
+    "packages/protocol/src/groups/pty.ts": "c51fe7c3704b938ddac0da48252368843a7b1004262974ccb4b67b98808bffde",
+    "packages/protocol/src/groups/persistent-pty.ts": "3d6b0005f1f9abf2e484c3337076934205e14f8db2eda64ae1e2be6183d1b786",
+    "packages/protocol/src/groups/media.ts": "cd56b1903e7776d01d64f9dcf5e8c3ffa387d50273a426a2417a5a6704910acc",
+    "packages/protocol/src/groups/blob.ts": "7123a8dd089e68140a0397a121eced8fe3b9b4ca21b496f7cd7ae99f388ca94d",
+    "packages/protocol/src/groups/automation.ts": "f595849d8a152da9713593058764094bf3154640a4ecc6158f6b48dc874e836f",
+    "packages/protocol/src/groups/artifact.ts": "06d3fc552eebdec7950baeb9f00a38f67951be52978b6ed49c035c6314cbd16a",
+    "packages/protocol/src/groups/job.ts": "43ee63a7c94c408f3058c61ceac6626c4909ccbb433542ca51ee3ff77c3b95af",
+    "packages/protocol/src/groups/shell.ts": "bb09bfcb5e10f7ccdc425ef3d8b79e3baff88f94ffd92ce26bd68b80d24695ac",
+    "packages/protocol/src/groups/reference.ts": "5fb70f358b239bb42847efac182feb286d8f626bd2c3af7c462384552f50c2c0",
+    "packages/protocol/src/groups/worktree.ts": "2a7e51e7fcf2649b517c01171d46d068bdd930142298977b153836ea0394751b",
+    "packages/protocol/src/groups/vcs.ts": "a428fbd933b0bd2a5f18211e53065bee315864e33b3733a35494d224a7f7a15c",
+    "packages/protocol/src/groups/debug.ts": "f025863a0a760ad308fea0efa6b2acac0f54c541334fbd695b486dc11ffee831",
+    "packages/protocol/src/groups/migration.ts": "fe9256f61373dcc58809d65b6b9d69c3bd262c67d8d17f96ef7c0c46a86bea2d",
+    "packages/protocol/src/groups/websearch.ts": "8a7ca20d56c071637cf3958deee1d45a35196ddce925ae9e6166726f938a8540",
+    "packages/protocol/src/groups/usage.ts": "14bc0fe11fdd5fef9fa4a5a68b56da5a0717b0ef679e184817d9660b4b433e2d",
+    "packages/protocol/src/groups/config.ts": "856cfee7133dca4c95b43deff172b447ba3c170ec8411bc95b1184e69fe3187a"
+  },
+  "counts": {
+    "operations": 173,
+    "paths": 142,
+    "historical": 136,
+    "new": 37,
+    "special": 6,
+    "response_keys": 765,
+    "defaults": 173,
+    "openapi": 173,
+    "upgrades": 3,
+    "statuses": {
+      "200": 123,
+      "204": 50,
+      "400": 173,
+      "401": 173,
+      "403": 21,
+      "404": 149,
+      "409": 14,
+      "413": 1,
+      "422": 5,
+      "500": 9,
+      "501": 2,
+      "502": 5,
+      "503": 40
+    },
+    "total_keys": 1114
+  },
+  "operations": [
+    {
+      "operation": "agent.get",
+      "method": "GET",
+      "path": "/api/agent/{agentID}",
+      "source": "packages/protocol/src/groups/agent.ts#L24",
+      "openapi": "/paths/~1api~1agent~1{agentID}/get",
+      "operation_sha256": "f7b3b5b9e52a0dbfe5081ff45254c71383d15e524be56f95dd16c5d50505dd90",
+      "scenario": "http-v232:agent.get",
+      "exceptional": false,
+      "historical_operation": "agent.get",
+      "parameters": [
+        "path.agentID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.agent.get.GET.success-200",
+          "400": "M6.01.r.agent.get.GET.error-400",
+          "401": "M6.01.r.agent.get.GET.error-401",
+          "404": "M6.01.r.agent.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.agent.get.GET.defaults",
+        "openapi": "M6.01.r.agent.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "agent.list",
+      "method": "GET",
+      "path": "/api/agent",
+      "source": "packages/protocol/src/groups/agent.ts#L10",
+      "openapi": "/paths/~1api~1agent/get",
+      "operation_sha256": "f7fcc64f1e7ce248979d4da6df3d42e9dbf01d89e7d894115ba2b20e65b27e04",
+      "scenario": "http-v232:agent.list",
+      "exceptional": false,
+      "historical_operation": "agent.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.agent.list.GET.success-200",
+          "400": "M6.01.r.agent.list.GET.error-400",
+          "401": "M6.01.r.agent.list.GET.error-401",
+          "404": "M6.01.r.agent.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.agent.list.GET.defaults",
+        "openapi": "M6.01.r.agent.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "command.list",
+      "method": "GET",
+      "path": "/api/command",
+      "source": "packages/protocol/src/groups/command.ts#L9",
+      "openapi": "/paths/~1api~1command/get",
+      "operation_sha256": "14318589a43f5def241f20d5aa8f3b7f0096f6e761265215f3c12b06ad6fa80f",
+      "scenario": "http-v232:command.list",
+      "exceptional": false,
+      "historical_operation": "command.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.command.list.GET.success-200",
+          "400": "M6.01.r.command.list.GET.error-400",
+          "401": "M6.01.r.command.list.GET.error-401",
+          "404": "M6.01.r.command.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.command.list.GET.defaults",
+        "openapi": "M6.01.r.command.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "config.get",
+      "method": "GET",
+      "path": "/api/config",
+      "source": "packages/protocol/src/groups/config.ts#L9",
+      "openapi": "/paths/~1api~1config/get",
+      "operation_sha256": "805bf72efe4d1293b9dbc225601754e3829683ac786b53c79884a7f256f3ee27",
+      "scenario": "http-v232:config.get",
+      "exceptional": false,
+      "historical_operation": "config.get",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.config.get.GET.success-200",
+          "400": "M6.01.r.config.get.GET.error-400",
+          "401": "M6.01.r.config.get.GET.error-401",
+          "404": "M6.01.r.config.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.config.get.GET.defaults",
+        "openapi": "M6.01.r.config.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "config.shells",
+      "method": "GET",
+      "path": "/api/config/shell",
+      "source": "packages/protocol/src/groups/config.ts#L24",
+      "openapi": "/paths/~1api~1config~1shell/get",
+      "operation_sha256": "c08d20f32b6003b949fae4b281bc475916b88199c60a25434646e859edbbf745",
+      "scenario": "http-v232:config.shells",
+      "exceptional": false,
+      "historical_operation": "config.shells",
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.config.shells.GET.success-200",
+          "400": "M6.01.r.config.shells.GET.error-400",
+          "401": "M6.01.r.config.shells.GET.error-401",
+          "404": "M6.01.r.config.shells.GET.error-404"
+        },
+        "defaults": "M6.01.r.config.shells.GET.defaults",
+        "openapi": "M6.01.r.config.shells.GET.openapi"
+      }
+    },
+    {
+      "operation": "credential.activate",
+      "method": "POST",
+      "path": "/api/credential/{credentialID}/activate",
+      "source": "packages/protocol/src/groups/credential.ts#L48",
+      "openapi": "/paths/~1api~1credential~1{credentialID}~1activate/post",
+      "operation_sha256": "98baa54728596b186eaf66ceedd3252e67d6ed13a45eae6cf1edba5a11441a57",
+      "scenario": "http-v232:credential.activate",
+      "exceptional": false,
+      "historical_operation": "credential.activate",
+      "parameters": [
+        "path.credentialID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.credential.activate.POST.success-204",
+          "400": "M6.01.r.credential.activate.POST.error-400",
+          "401": "M6.01.r.credential.activate.POST.error-401"
+        },
+        "defaults": "M6.01.r.credential.activate.POST.defaults",
+        "openapi": "M6.01.r.credential.activate.POST.openapi"
+      }
+    },
+    {
+      "operation": "credential.create",
+      "method": "POST",
+      "path": "/api/credential",
+      "source": "packages/protocol/src/groups/credential.ts#L19",
+      "openapi": "/paths/~1api~1credential/post",
+      "operation_sha256": "aba9f9238d35b4ec45720039aa970b322026034cd8adfbfba2aeefb7295738f3",
+      "scenario": "http-v232:credential.create",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.credential.create.POST.success-200",
+          "400": "M6.01.r.credential.create.POST.error-400",
+          "401": "M6.01.r.credential.create.POST.error-401",
+          "409": "M6.01.r.credential.create.POST.error-409"
+        },
+        "defaults": "M6.01.r.credential.create.POST.defaults",
+        "openapi": "M6.01.r.credential.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "credential.list",
+      "method": "GET",
+      "path": "/api/credential",
+      "source": "packages/protocol/src/groups/credential.ts#L8",
+      "openapi": "/paths/~1api~1credential/get",
+      "operation_sha256": "7a939acac3d680e724c7f08df86b71a70c5afae27c565ff632130537457b852e",
+      "scenario": "http-v232:credential.list",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.credential.list.GET.success-200",
+          "400": "M6.01.r.credential.list.GET.error-400",
+          "401": "M6.01.r.credential.list.GET.error-401"
+        },
+        "defaults": "M6.01.r.credential.list.GET.defaults",
+        "openapi": "M6.01.r.credential.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "credential.remove",
+      "method": "DELETE",
+      "path": "/api/credential/{credentialID}",
+      "source": "packages/protocol/src/groups/credential.ts#L61",
+      "openapi": "/paths/~1api~1credential~1{credentialID}/delete",
+      "operation_sha256": "673847b081add22911f9b99f8ce347e6c2af5de1f223c6610762e0638c74c39d",
+      "scenario": "http-v232:credential.remove",
+      "exceptional": false,
+      "historical_operation": "credential.remove",
+      "parameters": [
+        "path.credentialID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.credential.remove.DELETE.success-204",
+          "400": "M6.01.r.credential.remove.DELETE.error-400",
+          "401": "M6.01.r.credential.remove.DELETE.error-401"
+        },
+        "defaults": "M6.01.r.credential.remove.DELETE.defaults",
+        "openapi": "M6.01.r.credential.remove.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "credential.update",
+      "method": "PATCH",
+      "path": "/api/credential/{credentialID}",
+      "source": "packages/protocol/src/groups/credential.ts#L33",
+      "openapi": "/paths/~1api~1credential~1{credentialID}/patch",
+      "operation_sha256": "cbab84b80c4fb2b70fbe6fa7a4549f963e71108b5670939c7b3e866b474b6ab3",
+      "scenario": "http-v232:credential.update",
+      "exceptional": false,
+      "historical_operation": "credential.update",
+      "parameters": [
+        "path.credentialID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.credential.update.PATCH.success-204",
+          "400": "M6.01.r.credential.update.PATCH.error-400",
+          "401": "M6.01.r.credential.update.PATCH.error-401"
+        },
+        "defaults": "M6.01.r.credential.update.PATCH.defaults",
+        "openapi": "M6.01.r.credential.update.PATCH.openapi"
+      }
+    },
+    {
+      "operation": "debug.heapDump",
+      "method": "POST",
+      "path": "/api/debug/heap-dump",
+      "source": "packages/protocol/src/groups/debug.ts#L9",
+      "openapi": "/paths/~1api~1debug~1heap-dump/post",
+      "operation_sha256": "1c5a7bf5fb004f9cf853cbe28a4c8070b86230fa5efa9b12dcd9575c8ebfe694",
+      "scenario": "http-v232:debug.heapDump",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.directory"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.debug.heapDump.POST.success-200",
+          "400": "M6.01.r.debug.heapDump.POST.error-400",
+          "401": "M6.01.r.debug.heapDump.POST.error-401",
+          "500": "M6.01.r.debug.heapDump.POST.error-500"
+        },
+        "defaults": "M6.01.r.debug.heapDump.POST.defaults",
+        "openapi": "M6.01.r.debug.heapDump.POST.openapi"
+      }
+    },
+    {
+      "operation": "debug.location.evict",
+      "method": "DELETE",
+      "path": "/api/debug/location",
+      "source": "packages/protocol/src/groups/debug.ts#L55",
+      "openapi": "/paths/~1api~1debug~1location/delete",
+      "operation_sha256": "ef09bc7da2a91d880e33da4967f6342adcabb95841a0dcd1b0084184c018891a",
+      "scenario": "http-v232:debug.location.evict",
+      "exceptional": false,
+      "historical_operation": "debug.location.evict",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.debug.location.evict.DELETE.success-204",
+          "400": "M6.01.r.debug.location.evict.DELETE.error-400",
+          "401": "M6.01.r.debug.location.evict.DELETE.error-401"
+        },
+        "defaults": "M6.01.r.debug.location.evict.DELETE.defaults",
+        "openapi": "M6.01.r.debug.location.evict.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "debug.location.list",
+      "method": "GET",
+      "path": "/api/debug/location",
+      "source": "packages/protocol/src/groups/debug.ts#L44",
+      "openapi": "/paths/~1api~1debug~1location/get",
+      "operation_sha256": "5befac1b66c85ca8d251a6b686cce06afcff44a2a9e3f59392f4f58cad213fff",
+      "scenario": "http-v232:debug.location.list",
+      "exceptional": false,
+      "historical_operation": "debug.location.list",
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.debug.location.list.GET.success-200",
+          "400": "M6.01.r.debug.location.list.GET.error-400",
+          "401": "M6.01.r.debug.location.list.GET.error-401"
+        },
+        "defaults": "M6.01.r.debug.location.list.GET.defaults",
+        "openapi": "M6.01.r.debug.location.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "event.subscribe",
+      "method": "GET",
+      "path": "/api/event",
+      "source": "packages/protocol/src/groups/event.ts#L61",
+      "openapi": "/paths/~1api~1event/get",
+      "operation_sha256": "e14a441dacad64c59cd9b31ec04c1414c01caffb2f9cb0e62e0c4b62a02b2bd5",
+      "scenario": "http-v232:event.subscribe",
+      "exceptional": true,
+      "historical_operation": "event.subscribe",
+      "parameters": [
+        "query.types"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.event.subscribe.GET.success-200",
+          "400": "M6.01.r.event.subscribe.GET.error-400",
+          "401": "M6.01.r.event.subscribe.GET.error-401"
+        },
+        "defaults": "M6.01.r.event.subscribe.GET.defaults",
+        "openapi": "M6.01.r.event.subscribe.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.artifacts.create",
+      "method": "POST",
+      "path": "/api/experimental/artifacts",
+      "source": "packages/protocol/src/groups/artifact.ts#L56",
+      "openapi": "/paths/~1api~1experimental~1artifacts/post",
+      "operation_sha256": "49f9fe4541f37722331e79530d00a02c8ea48120bd50f06ad56e0a87715d824e",
+      "scenario": "http-v232:experimental.artifacts.create",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.artifacts.create.POST.success-200",
+          "400": "M6.01.r.experimental.artifacts.create.POST.error-400",
+          "401": "M6.01.r.experimental.artifacts.create.POST.error-401",
+          "403": "M6.01.r.experimental.artifacts.create.POST.error-403",
+          "404": "M6.01.r.experimental.artifacts.create.POST.error-404",
+          "503": "M6.01.r.experimental.artifacts.create.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.artifacts.create.POST.defaults",
+        "openapi": "M6.01.r.experimental.artifacts.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.artifacts.delete",
+      "method": "DELETE",
+      "path": "/api/experimental/artifacts/{artifactID}",
+      "source": "packages/protocol/src/groups/artifact.ts#L87",
+      "openapi": "/paths/~1api~1experimental~1artifacts~1{artifactID}/delete",
+      "operation_sha256": "5b779e51796f0dbb29e7bd8c26567f6edc0ec7682d14f1a522bdc74982b3acbe",
+      "scenario": "http-v232:experimental.artifacts.delete",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.artifactID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.artifacts.delete.DELETE.success-204",
+          "400": "M6.01.r.experimental.artifacts.delete.DELETE.error-400",
+          "401": "M6.01.r.experimental.artifacts.delete.DELETE.error-401",
+          "403": "M6.01.r.experimental.artifacts.delete.DELETE.error-403",
+          "404": "M6.01.r.experimental.artifacts.delete.DELETE.error-404",
+          "503": "M6.01.r.experimental.artifacts.delete.DELETE.error-503"
+        },
+        "defaults": "M6.01.r.experimental.artifacts.delete.DELETE.defaults",
+        "openapi": "M6.01.r.experimental.artifacts.delete.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "experimental.artifacts.get",
+      "method": "GET",
+      "path": "/api/experimental/artifacts/{artifactID}",
+      "source": "packages/protocol/src/groups/artifact.ts#L70",
+      "openapi": "/paths/~1api~1experimental~1artifacts~1{artifactID}/get",
+      "operation_sha256": "c66a9b1660507962d400b25bbe7b44fa7ebb4e7bc7f164a90d9e6a78e6027ee7",
+      "scenario": "http-v232:experimental.artifacts.get",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.artifactID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.artifacts.get.GET.success-200",
+          "400": "M6.01.r.experimental.artifacts.get.GET.error-400",
+          "401": "M6.01.r.experimental.artifacts.get.GET.error-401",
+          "403": "M6.01.r.experimental.artifacts.get.GET.error-403",
+          "404": "M6.01.r.experimental.artifacts.get.GET.error-404",
+          "503": "M6.01.r.experimental.artifacts.get.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.artifacts.get.GET.defaults",
+        "openapi": "M6.01.r.experimental.artifacts.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.artifacts.list",
+      "method": "GET",
+      "path": "/api/experimental/artifacts",
+      "source": "packages/protocol/src/groups/artifact.ts#L49",
+      "openapi": "/paths/~1api~1experimental~1artifacts/get",
+      "operation_sha256": "b16814771ab659f0dffaa922460ba3fb6c8adb0f3742473b164930924cc9268c",
+      "scenario": "http-v232:experimental.artifacts.list",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.location",
+        "query.sessionID",
+        "query.provider"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.artifacts.list.GET.success-200",
+          "400": "M6.01.r.experimental.artifacts.list.GET.error-400",
+          "401": "M6.01.r.experimental.artifacts.list.GET.error-401",
+          "403": "M6.01.r.experimental.artifacts.list.GET.error-403",
+          "404": "M6.01.r.experimental.artifacts.list.GET.error-404",
+          "503": "M6.01.r.experimental.artifacts.list.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.artifacts.list.GET.defaults",
+        "openapi": "M6.01.r.experimental.artifacts.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.artifacts.providers",
+      "method": "GET",
+      "path": "/api/experimental/artifacts/providers",
+      "source": "packages/protocol/src/groups/artifact.ts#L42",
+      "openapi": "/paths/~1api~1experimental~1artifacts~1providers/get",
+      "operation_sha256": "7cf69f2f826fa6db0569245daa0fe0d54ea493efd06d7b5a39d137b5981bd14a",
+      "scenario": "http-v232:experimental.artifacts.providers",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.artifacts.providers.GET.success-200",
+          "400": "M6.01.r.experimental.artifacts.providers.GET.error-400",
+          "401": "M6.01.r.experimental.artifacts.providers.GET.error-401",
+          "403": "M6.01.r.experimental.artifacts.providers.GET.error-403",
+          "404": "M6.01.r.experimental.artifacts.providers.GET.error-404",
+          "503": "M6.01.r.experimental.artifacts.providers.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.artifacts.providers.GET.defaults",
+        "openapi": "M6.01.r.experimental.artifacts.providers.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.artifacts.update",
+      "method": "PATCH",
+      "path": "/api/experimental/artifacts/{artifactID}",
+      "source": "packages/protocol/src/groups/artifact.ts#L78",
+      "openapi": "/paths/~1api~1experimental~1artifacts~1{artifactID}/patch",
+      "operation_sha256": "dc47f7bde8174d1a44b5c36ff661314f7c1ee8c509c4f9ffe4b2d9b28a9c6cc1",
+      "scenario": "http-v232:experimental.artifacts.update",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.artifactID",
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.artifacts.update.PATCH.success-200",
+          "400": "M6.01.r.experimental.artifacts.update.PATCH.error-400",
+          "401": "M6.01.r.experimental.artifacts.update.PATCH.error-401",
+          "403": "M6.01.r.experimental.artifacts.update.PATCH.error-403",
+          "404": "M6.01.r.experimental.artifacts.update.PATCH.error-404",
+          "503": "M6.01.r.experimental.artifacts.update.PATCH.error-503"
+        },
+        "defaults": "M6.01.r.experimental.artifacts.update.PATCH.defaults",
+        "openapi": "M6.01.r.experimental.artifacts.update.PATCH.openapi"
+      }
+    },
+    {
+      "operation": "experimental.artifacts.view",
+      "method": "GET",
+      "path": "/api/experimental/artifacts/{artifactID}/view/*",
+      "source": "packages/protocol/src/groups/artifact.ts#L95",
+      "openapi": "/paths/~1api~1experimental~1artifacts~1{artifactID}~1view~1*/get",
+      "operation_sha256": "e0d72c60f43cdf40164eaef58b10f26dd52f63786fe34d162e853a05f29fafce",
+      "scenario": "http-v232:experimental.artifacts.view",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.artifactID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.artifacts.view.GET.success-200",
+          "400": "M6.01.r.experimental.artifacts.view.GET.error-400",
+          "401": "M6.01.r.experimental.artifacts.view.GET.error-401",
+          "403": "M6.01.r.experimental.artifacts.view.GET.error-403",
+          "404": "M6.01.r.experimental.artifacts.view.GET.error-404",
+          "503": "M6.01.r.experimental.artifacts.view.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.artifacts.view.GET.defaults",
+        "openapi": "M6.01.r.experimental.artifacts.view.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.automation.create",
+      "method": "POST",
+      "path": "/api/experimental/automation",
+      "source": "packages/protocol/src/groups/automation.ts#L33",
+      "openapi": "/paths/~1api~1experimental~1automation/post",
+      "operation_sha256": "0d9447133a4305fe8174466ed255878222cf2f160372235a8de8985edb96c13b",
+      "scenario": "http-v232:experimental.automation.create",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.automation.create.POST.success-200",
+          "400": "M6.01.r.experimental.automation.create.POST.error-400",
+          "401": "M6.01.r.experimental.automation.create.POST.error-401",
+          "403": "M6.01.r.experimental.automation.create.POST.error-403",
+          "404": "M6.01.r.experimental.automation.create.POST.error-404"
+        },
+        "defaults": "M6.01.r.experimental.automation.create.POST.defaults",
+        "openapi": "M6.01.r.experimental.automation.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.automation.delete",
+      "method": "DELETE",
+      "path": "/api/experimental/automation/{automationID}",
+      "source": "packages/protocol/src/groups/automation.ts#L70",
+      "openapi": "/paths/~1api~1experimental~1automation~1{automationID}/delete",
+      "operation_sha256": "8c87de32db19cacb9d6e40a1bdc3a0ebcfc84c93ce2a4417204b8eff31ece911",
+      "scenario": "http-v232:experimental.automation.delete",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.automationID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.automation.delete.DELETE.success-204",
+          "400": "M6.01.r.experimental.automation.delete.DELETE.error-400",
+          "401": "M6.01.r.experimental.automation.delete.DELETE.error-401",
+          "403": "M6.01.r.experimental.automation.delete.DELETE.error-403",
+          "404": "M6.01.r.experimental.automation.delete.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.experimental.automation.delete.DELETE.defaults",
+        "openapi": "M6.01.r.experimental.automation.delete.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "experimental.automation.get",
+      "method": "GET",
+      "path": "/api/experimental/automation/{automationID}",
+      "source": "packages/protocol/src/groups/automation.ts#L49",
+      "openapi": "/paths/~1api~1experimental~1automation~1{automationID}/get",
+      "operation_sha256": "fe4c12dd7e56be012cea059cb4f1d998d4313043eb6f1271cfe0ab4b3eca6f4d",
+      "scenario": "http-v232:experimental.automation.get",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.automationID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.automation.get.GET.success-200",
+          "400": "M6.01.r.experimental.automation.get.GET.error-400",
+          "401": "M6.01.r.experimental.automation.get.GET.error-401",
+          "403": "M6.01.r.experimental.automation.get.GET.error-403",
+          "404": "M6.01.r.experimental.automation.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.experimental.automation.get.GET.defaults",
+        "openapi": "M6.01.r.experimental.automation.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.automation.list",
+      "method": "GET",
+      "path": "/api/experimental/automation",
+      "source": "packages/protocol/src/groups/automation.ts#L44",
+      "openapi": "/paths/~1api~1experimental~1automation/get",
+      "operation_sha256": "6fe7467d205d231200e08aa77e9a3e10571d99d57f14cc41e0b2bd6578b6cb8b",
+      "scenario": "http-v232:experimental.automation.list",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.sessionID",
+        "query.directory"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.automation.list.GET.success-200",
+          "400": "M6.01.r.experimental.automation.list.GET.error-400",
+          "401": "M6.01.r.experimental.automation.list.GET.error-401",
+          "403": "M6.01.r.experimental.automation.list.GET.error-403",
+          "404": "M6.01.r.experimental.automation.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.experimental.automation.list.GET.defaults",
+        "openapi": "M6.01.r.experimental.automation.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.automation.pause",
+      "method": "POST",
+      "path": "/api/experimental/automation/{automationID}/pause",
+      "source": "packages/protocol/src/groups/automation.ts#L54",
+      "openapi": "/paths/~1api~1experimental~1automation~1{automationID}~1pause/post",
+      "operation_sha256": "a0f9d0c8f9a2178e0fdfae5bab199b3f62eda5c34c8d5748a569146110863dd6",
+      "scenario": "http-v232:experimental.automation.pause",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.automationID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.automation.pause.POST.success-200",
+          "400": "M6.01.r.experimental.automation.pause.POST.error-400",
+          "401": "M6.01.r.experimental.automation.pause.POST.error-401",
+          "403": "M6.01.r.experimental.automation.pause.POST.error-403",
+          "404": "M6.01.r.experimental.automation.pause.POST.error-404"
+        },
+        "defaults": "M6.01.r.experimental.automation.pause.POST.defaults",
+        "openapi": "M6.01.r.experimental.automation.pause.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.automation.resume",
+      "method": "POST",
+      "path": "/api/experimental/automation/{automationID}/resume",
+      "source": "packages/protocol/src/groups/automation.ts#L59",
+      "openapi": "/paths/~1api~1experimental~1automation~1{automationID}~1resume/post",
+      "operation_sha256": "1e0eeba1ee2010da85f07503ba53ffc7171570bddb7a4b178a3858df6f882eb3",
+      "scenario": "http-v232:experimental.automation.resume",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.automationID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.automation.resume.POST.success-200",
+          "400": "M6.01.r.experimental.automation.resume.POST.error-400",
+          "401": "M6.01.r.experimental.automation.resume.POST.error-401",
+          "403": "M6.01.r.experimental.automation.resume.POST.error-403",
+          "404": "M6.01.r.experimental.automation.resume.POST.error-404"
+        },
+        "defaults": "M6.01.r.experimental.automation.resume.POST.defaults",
+        "openapi": "M6.01.r.experimental.automation.resume.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.blob.get",
+      "method": "GET",
+      "path": "/api/experimental/blob/{id}",
+      "source": "packages/protocol/src/groups/blob.ts#L7",
+      "openapi": "/paths/~1api~1experimental~1blob~1{id}/get",
+      "operation_sha256": "083223b2fe92a3595074339c0ace9e0b9b4fca1e96cbf71f555a4ea7ba5476cb",
+      "scenario": "http-v232:experimental.blob.get",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.id"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.blob.get.GET.success-200",
+          "400": "M6.01.r.experimental.blob.get.GET.error-400",
+          "401": "M6.01.r.experimental.blob.get.GET.error-401",
+          "404": "M6.01.r.experimental.blob.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.experimental.blob.get.GET.defaults",
+        "openapi": "M6.01.r.experimental.blob.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.config.update",
+      "method": "PATCH",
+      "path": "/api/experimental/config",
+      "source": "packages/protocol/src/groups/config.ts#L35",
+      "openapi": "/paths/~1api~1experimental~1config/patch",
+      "operation_sha256": "b6c47408de0bb99a898878caec2850fb2abedcfe982135956d80eec4b2b06045",
+      "scenario": "http-v232:experimental.config.update",
+      "exceptional": false,
+      "historical_operation": "experimental.config.update",
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.config.update.PATCH.success-204",
+          "400": "M6.01.r.experimental.config.update.PATCH.error-400",
+          "401": "M6.01.r.experimental.config.update.PATCH.error-401",
+          "404": "M6.01.r.experimental.config.update.PATCH.error-404"
+        },
+        "defaults": "M6.01.r.experimental.config.update.PATCH.defaults",
+        "openapi": "M6.01.r.experimental.config.update.PATCH.openapi"
+      }
+    },
+    {
+      "operation": "experimental.fs.unwatch",
+      "method": "DELETE",
+      "path": "/api/experimental/fs/watch",
+      "source": "packages/protocol/src/groups/fs.ts#L116",
+      "openapi": "/paths/~1api~1experimental~1fs~1watch/delete",
+      "operation_sha256": "202c554f2712f9ef86f6e9774ff509d1aac44d0fb69b02f2b7476a38b4383c7d",
+      "scenario": "http-v232:experimental.fs.unwatch",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.fs.unwatch.DELETE.success-204",
+          "400": "M6.01.r.experimental.fs.unwatch.DELETE.error-400",
+          "401": "M6.01.r.experimental.fs.unwatch.DELETE.error-401",
+          "404": "M6.01.r.experimental.fs.unwatch.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.experimental.fs.unwatch.DELETE.defaults",
+        "openapi": "M6.01.r.experimental.fs.unwatch.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "experimental.fs.watch",
+      "method": "POST",
+      "path": "/api/experimental/fs/watch",
+      "source": "packages/protocol/src/groups/fs.ts#L99",
+      "openapi": "/paths/~1api~1experimental~1fs~1watch/post",
+      "operation_sha256": "ad328129d7eeba71679f98c501d1f0b275f72aee724b7799e1f62739ed45c4e9",
+      "scenario": "http-v232:experimental.fs.watch",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.fs.watch.POST.success-204",
+          "400": "M6.01.r.experimental.fs.watch.POST.error-400",
+          "401": "M6.01.r.experimental.fs.watch.POST.error-401",
+          "404": "M6.01.r.experimental.fs.watch.POST.error-404",
+          "503": "M6.01.r.experimental.fs.watch.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.fs.watch.POST.defaults",
+        "openapi": "M6.01.r.experimental.fs.watch.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.fs.write",
+      "method": "POST",
+      "path": "/api/experimental/fs/write",
+      "source": "packages/protocol/src/groups/fs.ts#L83",
+      "openapi": "/paths/~1api~1experimental~1fs~1write/post",
+      "operation_sha256": "912a77ec843f6b118d0c3016bc78cead0b87c265daf001fe7cb235679094ce7e",
+      "scenario": "http-v232:experimental.fs.write",
+      "exceptional": false,
+      "historical_operation": "experimental.fs.write",
+      "parameters": [
+        "query.location",
+        "query.path"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.fs.write.POST.success-200",
+          "400": "M6.01.r.experimental.fs.write.POST.error-400",
+          "401": "M6.01.r.experimental.fs.write.POST.error-401",
+          "404": "M6.01.r.experimental.fs.write.POST.error-404"
+        },
+        "defaults": "M6.01.r.experimental.fs.write.POST.defaults",
+        "openapi": "M6.01.r.experimental.fs.write.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.generate.decisions",
+      "method": "POST",
+      "path": "/api/experimental/generate/decisions",
+      "source": "packages/protocol/src/groups/generate.ts#L103",
+      "openapi": "/paths/~1api~1experimental~1generate~1decisions/post",
+      "operation_sha256": "f3543d564702cd931d4b8047efe2668282c7b8a18c9504ba48230ec6715e24be",
+      "scenario": "http-v232:experimental.generate.decisions",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.generate.decisions.POST.success-200",
+          "400": "M6.01.r.experimental.generate.decisions.POST.error-400",
+          "401": "M6.01.r.experimental.generate.decisions.POST.error-401",
+          "404": "M6.01.r.experimental.generate.decisions.POST.error-404",
+          "422": "M6.01.r.experimental.generate.decisions.POST.error-422",
+          "502": "M6.01.r.experimental.generate.decisions.POST.error-502",
+          "503": "M6.01.r.experimental.generate.decisions.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.generate.decisions.POST.defaults",
+        "openapi": "M6.01.r.experimental.generate.decisions.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.generate.image",
+      "method": "POST",
+      "path": "/api/experimental/generate/image",
+      "source": "packages/protocol/src/groups/generate.ts#L61",
+      "openapi": "/paths/~1api~1experimental~1generate~1image/post",
+      "operation_sha256": "5793bcebd93f7f3ba8e02b6d2ea02c6ab6ab8eda98e4cc097f528d53c0086ff8",
+      "scenario": "http-v232:experimental.generate.image",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.generate.image.POST.success-200",
+          "400": "M6.01.r.experimental.generate.image.POST.error-400",
+          "401": "M6.01.r.experimental.generate.image.POST.error-401",
+          "404": "M6.01.r.experimental.generate.image.POST.error-404",
+          "422": "M6.01.r.experimental.generate.image.POST.error-422",
+          "502": "M6.01.r.experimental.generate.image.POST.error-502",
+          "503": "M6.01.r.experimental.generate.image.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.generate.image.POST.defaults",
+        "openapi": "M6.01.r.experimental.generate.image.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.generate.text",
+      "method": "POST",
+      "path": "/api/experimental/generate/text",
+      "source": "packages/protocol/src/groups/generate.ts#L40",
+      "openapi": "/paths/~1api~1experimental~1generate~1text/post",
+      "operation_sha256": "061b1c9734709a4ad034ec44c7230cf41339db1da6d9097b68e33087dad8625a",
+      "scenario": "http-v232:experimental.generate.text",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.generate.text.POST.success-200",
+          "400": "M6.01.r.experimental.generate.text.POST.error-400",
+          "401": "M6.01.r.experimental.generate.text.POST.error-401",
+          "404": "M6.01.r.experimental.generate.text.POST.error-404",
+          "422": "M6.01.r.experimental.generate.text.POST.error-422",
+          "502": "M6.01.r.experimental.generate.text.POST.error-502",
+          "503": "M6.01.r.experimental.generate.text.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.generate.text.POST.defaults",
+        "openapi": "M6.01.r.experimental.generate.text.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.generate.textLegacy",
+      "method": "POST",
+      "path": "/api/experimental/generate",
+      "source": "packages/protocol/src/groups/generate.ts#L51",
+      "openapi": "/paths/~1api~1experimental~1generate/post",
+      "operation_sha256": "4f6770d3c33cffea986f84f849a3c6bafa0ca9e1bdcd6c671495bf0e130320ac",
+      "scenario": "http-v232:experimental.generate.textLegacy",
+      "exceptional": true,
+      "historical_operation": "experimental.generate.text",
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.generate.textLegacy.POST.success-200",
+          "400": "M6.01.r.experimental.generate.textLegacy.POST.error-400",
+          "401": "M6.01.r.experimental.generate.textLegacy.POST.error-401",
+          "404": "M6.01.r.experimental.generate.textLegacy.POST.error-404",
+          "422": "M6.01.r.experimental.generate.textLegacy.POST.error-422",
+          "502": "M6.01.r.experimental.generate.textLegacy.POST.error-502",
+          "503": "M6.01.r.experimental.generate.textLegacy.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.generate.textLegacy.POST.defaults",
+        "openapi": "M6.01.r.experimental.generate.textLegacy.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.generate.video.create",
+      "method": "POST",
+      "path": "/api/experimental/generate/video",
+      "source": "packages/protocol/src/groups/generate.ts#L75",
+      "openapi": "/paths/~1api~1experimental~1generate~1video/post",
+      "operation_sha256": "636db2f0cd1f17052f2efea61f7e063172609e9f2b048c5d5c2ac30b4cd66e82",
+      "scenario": "http-v232:experimental.generate.video.create",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.generate.video.create.POST.success-200",
+          "400": "M6.01.r.experimental.generate.video.create.POST.error-400",
+          "401": "M6.01.r.experimental.generate.video.create.POST.error-401",
+          "403": "M6.01.r.experimental.generate.video.create.POST.error-403",
+          "404": "M6.01.r.experimental.generate.video.create.POST.error-404",
+          "422": "M6.01.r.experimental.generate.video.create.POST.error-422",
+          "502": "M6.01.r.experimental.generate.video.create.POST.error-502",
+          "503": "M6.01.r.experimental.generate.video.create.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.generate.video.create.POST.defaults",
+        "openapi": "M6.01.r.experimental.generate.video.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.generate.video.get",
+      "method": "GET",
+      "path": "/api/experimental/generate/video/{id}",
+      "source": "packages/protocol/src/groups/generate.ts#L89",
+      "openapi": "/paths/~1api~1experimental~1generate~1video~1{id}/get",
+      "operation_sha256": "6f4c2f32266c5eb626dbe6d3c3142cb22ef4744ea2588b4ab41595310b0e16b5",
+      "scenario": "http-v232:experimental.generate.video.get",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.id"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.generate.video.get.GET.success-200",
+          "400": "M6.01.r.experimental.generate.video.get.GET.error-400",
+          "401": "M6.01.r.experimental.generate.video.get.GET.error-401",
+          "403": "M6.01.r.experimental.generate.video.get.GET.error-403",
+          "404": "M6.01.r.experimental.generate.video.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.experimental.generate.video.get.GET.defaults",
+        "openapi": "M6.01.r.experimental.generate.video.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.integration.wellknown.add",
+      "method": "POST",
+      "path": "/api/experimental/integration/wellknown",
+      "source": "packages/protocol/src/groups/integration.ts#L46",
+      "openapi": "/paths/~1api~1experimental~1integration~1wellknown/post",
+      "operation_sha256": "912848ccaf9c28d445939178c163e6e843094749a56dbdc000af4cf37404899e",
+      "scenario": "http-v232:experimental.integration.wellknown.add",
+      "exceptional": false,
+      "historical_operation": "experimental.integration.wellknown.add",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.integration.wellknown.add.POST.success-204",
+          "400": "M6.01.r.experimental.integration.wellknown.add.POST.error-400",
+          "401": "M6.01.r.experimental.integration.wellknown.add.POST.error-401",
+          "404": "M6.01.r.experimental.integration.wellknown.add.POST.error-404"
+        },
+        "defaults": "M6.01.r.experimental.integration.wellknown.add.POST.defaults",
+        "openapi": "M6.01.r.experimental.integration.wellknown.add.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.job.list",
+      "method": "GET",
+      "path": "/api/experimental/job",
+      "source": "packages/protocol/src/groups/job.ts#L32",
+      "openapi": "/paths/~1api~1experimental~1job/get",
+      "operation_sha256": "7a771666fc79ab29ff9805b1aaddd504097d2c48c4212a3d39c181d231243b2f",
+      "scenario": "http-v232:experimental.job.list",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.sessionID",
+        "query.kind",
+        "query.status",
+        "query.descendants"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.job.list.GET.success-200",
+          "400": "M6.01.r.experimental.job.list.GET.error-400",
+          "401": "M6.01.r.experimental.job.list.GET.error-401",
+          "404": "M6.01.r.experimental.job.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.experimental.job.list.GET.defaults",
+        "openapi": "M6.01.r.experimental.job.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.mcp.add",
+      "method": "PUT",
+      "path": "/api/experimental/mcp/{server}",
+      "source": "packages/protocol/src/groups/mcp.ts#L40",
+      "openapi": "/paths/~1api~1experimental~1mcp~1{server}/put",
+      "operation_sha256": "38186afcf9f6e991fd5d6adfdab739108a9e9d39ae53af36d0355b5f974760e3",
+      "scenario": "http-v232:experimental.mcp.add",
+      "exceptional": false,
+      "historical_operation": "experimental.mcp.add",
+      "parameters": [
+        "path.server",
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.mcp.add.PUT.success-204",
+          "400": "M6.01.r.experimental.mcp.add.PUT.error-400",
+          "401": "M6.01.r.experimental.mcp.add.PUT.error-401",
+          "404": "M6.01.r.experimental.mcp.add.PUT.error-404"
+        },
+        "defaults": "M6.01.r.experimental.mcp.add.PUT.defaults",
+        "openapi": "M6.01.r.experimental.mcp.add.PUT.openapi"
+      }
+    },
+    {
+      "operation": "experimental.mcp.client",
+      "method": "GET",
+      "path": "/api/experimental/client-mcp",
+      "source": "packages/protocol/src/groups/mcp.ts#L139",
+      "openapi": "/paths/~1api~1experimental~1client-mcp/get",
+      "operation_sha256": "18f84077cb530bf12bf719421be7614a481391eb7c9184d3f3300dd7e06327a5",
+      "scenario": "http-v232:experimental.mcp.client",
+      "exceptional": true,
+      "historical_operation": null,
+      "parameters": [
+        "query.location",
+        "query.name",
+        "query.ticket"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.mcp.client.GET.success-200",
+          "400": "M6.01.r.experimental.mcp.client.GET.error-400",
+          "401": "M6.01.r.experimental.mcp.client.GET.error-401",
+          "403": "M6.01.r.experimental.mcp.client.GET.error-403",
+          "404": "M6.01.r.experimental.mcp.client.GET.error-404"
+        },
+        "defaults": "M6.01.r.experimental.mcp.client.GET.defaults",
+        "openapi": "M6.01.r.experimental.mcp.client.GET.openapi",
+        "upgrade": "M6.01.r.experimental.mcp.client.GET.upgrade-101"
+      }
+    },
+    {
+      "operation": "experimental.mcp.client.token",
+      "method": "POST",
+      "path": "/api/experimental/client-mcp/token",
+      "source": "packages/protocol/src/groups/mcp.ts#L120",
+      "openapi": "/paths/~1api~1experimental~1client-mcp~1token/post",
+      "operation_sha256": "0470daf7b87b997bbe6901f5a9052531f0539e30df9c7f3118c036dcc979acd6",
+      "scenario": "http-v232:experimental.mcp.client.token",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "header.x-opencode-ticket",
+        "query.location",
+        "query.name"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.mcp.client.token.POST.success-200",
+          "400": "M6.01.r.experimental.mcp.client.token.POST.error-400",
+          "401": "M6.01.r.experimental.mcp.client.token.POST.error-401",
+          "403": "M6.01.r.experimental.mcp.client.token.POST.error-403",
+          "404": "M6.01.r.experimental.mcp.client.token.POST.error-404"
+        },
+        "defaults": "M6.01.r.experimental.mcp.client.token.POST.defaults",
+        "openapi": "M6.01.r.experimental.mcp.client.token.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.mcp.connect",
+      "method": "POST",
+      "path": "/api/experimental/mcp/{server}/connect",
+      "source": "packages/protocol/src/groups/mcp.ts#L74",
+      "openapi": "/paths/~1api~1experimental~1mcp~1{server}~1connect/post",
+      "operation_sha256": "9ecf27cdbf89ca1572d5bf85955e9dccbc9710581d43cac898592e42a03836af",
+      "scenario": "http-v232:experimental.mcp.connect",
+      "exceptional": false,
+      "historical_operation": "experimental.mcp.connect",
+      "parameters": [
+        "path.server",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.mcp.connect.POST.success-204",
+          "400": "M6.01.r.experimental.mcp.connect.POST.error-400",
+          "401": "M6.01.r.experimental.mcp.connect.POST.error-401",
+          "404": "M6.01.r.experimental.mcp.connect.POST.error-404"
+        },
+        "defaults": "M6.01.r.experimental.mcp.connect.POST.defaults",
+        "openapi": "M6.01.r.experimental.mcp.connect.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.mcp.disconnect",
+      "method": "POST",
+      "path": "/api/experimental/mcp/{server}/disconnect",
+      "source": "packages/protocol/src/groups/mcp.ts#L90",
+      "openapi": "/paths/~1api~1experimental~1mcp~1{server}~1disconnect/post",
+      "operation_sha256": "fc9b15714addf035e906afc98774c672bc32babf578092228d468b0ccf22582b",
+      "scenario": "http-v232:experimental.mcp.disconnect",
+      "exceptional": false,
+      "historical_operation": "experimental.mcp.disconnect",
+      "parameters": [
+        "path.server",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.mcp.disconnect.POST.success-204",
+          "400": "M6.01.r.experimental.mcp.disconnect.POST.error-400",
+          "401": "M6.01.r.experimental.mcp.disconnect.POST.error-401",
+          "404": "M6.01.r.experimental.mcp.disconnect.POST.error-404"
+        },
+        "defaults": "M6.01.r.experimental.mcp.disconnect.POST.defaults",
+        "openapi": "M6.01.r.experimental.mcp.disconnect.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.mcp.remove",
+      "method": "DELETE",
+      "path": "/api/experimental/mcp/{server}",
+      "source": "packages/protocol/src/groups/mcp.ts#L58",
+      "openapi": "/paths/~1api~1experimental~1mcp~1{server}/delete",
+      "operation_sha256": "c2ee43c47a1f0fbbe3088092e610e82ce77ebf107bb2ec1a3718cb336130419e",
+      "scenario": "http-v232:experimental.mcp.remove",
+      "exceptional": false,
+      "historical_operation": "experimental.mcp.remove",
+      "parameters": [
+        "path.server",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.mcp.remove.DELETE.success-204",
+          "400": "M6.01.r.experimental.mcp.remove.DELETE.error-400",
+          "401": "M6.01.r.experimental.mcp.remove.DELETE.error-401",
+          "404": "M6.01.r.experimental.mcp.remove.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.experimental.mcp.remove.DELETE.defaults",
+        "openapi": "M6.01.r.experimental.mcp.remove.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "experimental.media.get",
+      "method": "GET",
+      "path": "/api/experimental/media/{hash}",
+      "source": "packages/protocol/src/groups/media.ts#L10",
+      "openapi": "/paths/~1api~1experimental~1media~1{hash}/get",
+      "operation_sha256": "41e8fe155cafbded69a1d093504d9d2158d02dce36f80fe0da7179fd342ea4fa",
+      "scenario": "http-v232:experimental.media.get",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.hash"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.media.get.GET.success-200",
+          "400": "M6.01.r.experimental.media.get.GET.error-400",
+          "401": "M6.01.r.experimental.media.get.GET.error-401",
+          "404": "M6.01.r.experimental.media.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.experimental.media.get.GET.defaults",
+        "openapi": "M6.01.r.experimental.media.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.migration.v1.status",
+      "method": "GET",
+      "path": "/api/experimental/migration/v1",
+      "source": "packages/protocol/src/groups/migration.ts#L18",
+      "openapi": "/paths/~1api~1experimental~1migration~1v1/get",
+      "operation_sha256": "a0107b36d599184aaf0c9af79400d0513c33ec04894df3e0af964d691c58b7aa",
+      "scenario": "http-v232:experimental.migration.v1.status",
+      "exceptional": false,
+      "historical_operation": "experimental.migration.v1.status",
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.migration.v1.status.GET.success-200",
+          "400": "M6.01.r.experimental.migration.v1.status.GET.error-400",
+          "401": "M6.01.r.experimental.migration.v1.status.GET.error-401"
+        },
+        "defaults": "M6.01.r.experimental.migration.v1.status.GET.defaults",
+        "openapi": "M6.01.r.experimental.migration.v1.status.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.connect",
+      "method": "GET",
+      "path": "/api/experimental/persistent-pty/{ptyID}/connect",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L118",
+      "openapi": "/paths/~1api~1experimental~1persistent-pty~1{ptyID}~1connect/get",
+      "operation_sha256": "309f4c32f74dc25b3da3d8c4810aeabc46d23bd275a29020516da5093c0c0453",
+      "scenario": "http-v232:experimental.persistentPty.connect",
+      "exceptional": true,
+      "historical_operation": "persistentPty.connect",
+      "parameters": [
+        "path.ptyID",
+        "query.cursor",
+        "query.role",
+        "query.attachment_id",
+        "query.takeover",
+        "query.input_protocol",
+        "query.ticket"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.persistentPty.connect.GET.success-200",
+          "400": "M6.01.r.experimental.persistentPty.connect.GET.error-400",
+          "401": "M6.01.r.experimental.persistentPty.connect.GET.error-401",
+          "403": "M6.01.r.experimental.persistentPty.connect.GET.error-403",
+          "404": "M6.01.r.experimental.persistentPty.connect.GET.error-404",
+          "503": "M6.01.r.experimental.persistentPty.connect.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.connect.GET.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.connect.GET.openapi",
+        "upgrade": "M6.01.r.experimental.persistentPty.connect.GET.upgrade-101"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.connectToken",
+      "method": "POST",
+      "path": "/api/experimental/persistent-pty/{ptyID}/connect-token",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L110",
+      "openapi": "/paths/~1api~1experimental~1persistent-pty~1{ptyID}~1connect-token/post",
+      "operation_sha256": "6fc0afe78c8088bfc2ab0f64064d2930905ac32702acaf68f28f13312cab4193",
+      "scenario": "http-v232:experimental.persistentPty.connectToken",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.connectToken",
+      "parameters": [
+        "path.ptyID",
+        "header.x-opencode-ticket"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.persistentPty.connectToken.POST.success-200",
+          "400": "M6.01.r.experimental.persistentPty.connectToken.POST.error-400",
+          "401": "M6.01.r.experimental.persistentPty.connectToken.POST.error-401",
+          "403": "M6.01.r.experimental.persistentPty.connectToken.POST.error-403",
+          "404": "M6.01.r.experimental.persistentPty.connectToken.POST.error-404",
+          "503": "M6.01.r.experimental.persistentPty.connectToken.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.connectToken.POST.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.connectToken.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.create",
+      "method": "POST",
+      "path": "/api/experimental/session/{sessionID}/terminal",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L55",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1terminal/post",
+      "operation_sha256": "f0196875c5bc4a8acb280b300f88692969523b3e5fcaec99d0bb652d2cff6955",
+      "scenario": "http-v232:experimental.persistentPty.create",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.create",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.persistentPty.create.POST.success-200",
+          "400": "M6.01.r.experimental.persistentPty.create.POST.error-400",
+          "401": "M6.01.r.experimental.persistentPty.create.POST.error-401",
+          "503": "M6.01.r.experimental.persistentPty.create.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.create.POST.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.get",
+      "method": "GET",
+      "path": "/api/experimental/persistent-pty/{ptyID}",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L75",
+      "openapi": "/paths/~1api~1experimental~1persistent-pty~1{ptyID}/get",
+      "operation_sha256": "168dd2e08d99c3168cab2f2c187d2d6862a31401f96908052832ef03aa48c96d",
+      "scenario": "http-v232:experimental.persistentPty.get",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.get",
+      "parameters": [
+        "path.ptyID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.persistentPty.get.GET.success-200",
+          "400": "M6.01.r.experimental.persistentPty.get.GET.error-400",
+          "401": "M6.01.r.experimental.persistentPty.get.GET.error-401",
+          "404": "M6.01.r.experimental.persistentPty.get.GET.error-404",
+          "503": "M6.01.r.experimental.persistentPty.get.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.get.GET.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.handoff",
+      "method": "POST",
+      "path": "/api/experimental/persistent-pty/handoff",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L69",
+      "openapi": "/paths/~1api~1experimental~1persistent-pty~1handoff/post",
+      "operation_sha256": "8671a0fe75f24d2801e3b93a11beeb116ba526e2808f3b1cc009dd90bae18160",
+      "scenario": "http-v232:experimental.persistentPty.handoff",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.handoff",
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.persistentPty.handoff.POST.success-200",
+          "400": "M6.01.r.experimental.persistentPty.handoff.POST.error-400",
+          "401": "M6.01.r.experimental.persistentPty.handoff.POST.error-401",
+          "503": "M6.01.r.experimental.persistentPty.handoff.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.handoff.POST.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.handoff.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.list",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/terminal",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L48",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1terminal/get",
+      "operation_sha256": "ce45c3db982f2c3810f87453f07a6a2e381ee1a80b465f4deac416f1ca14f1b3",
+      "scenario": "http-v232:experimental.persistentPty.list",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.list",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.persistentPty.list.GET.success-200",
+          "400": "M6.01.r.experimental.persistentPty.list.GET.error-400",
+          "401": "M6.01.r.experimental.persistentPty.list.GET.error-401",
+          "503": "M6.01.r.experimental.persistentPty.list.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.list.GET.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.read",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/terminal/read",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L31",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1terminal~1read/get",
+      "operation_sha256": "5c0446afc68cbecda5d8d2294a11235cd793414795bd9ec76c5ee2025fcf3c9b",
+      "scenario": "http-v232:experimental.persistentPty.read",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.read",
+      "parameters": [
+        "path.sessionID",
+        "query.lines"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.persistentPty.read.GET.success-200",
+          "400": "M6.01.r.experimental.persistentPty.read.GET.error-400",
+          "401": "M6.01.r.experimental.persistentPty.read.GET.error-401",
+          "503": "M6.01.r.experimental.persistentPty.read.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.read.GET.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.read.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.remove",
+      "method": "DELETE",
+      "path": "/api/experimental/persistent-pty/{ptyID}",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L103",
+      "openapi": "/paths/~1api~1experimental~1persistent-pty~1{ptyID}/delete",
+      "operation_sha256": "1de05b377aef915780f1719a580b9c3d163090376aefedadd4e65b38eed02548",
+      "scenario": "http-v232:experimental.persistentPty.remove",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.remove",
+      "parameters": [
+        "path.ptyID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.persistentPty.remove.DELETE.success-204",
+          "400": "M6.01.r.experimental.persistentPty.remove.DELETE.error-400",
+          "401": "M6.01.r.experimental.persistentPty.remove.DELETE.error-401",
+          "404": "M6.01.r.experimental.persistentPty.remove.DELETE.error-404",
+          "503": "M6.01.r.experimental.persistentPty.remove.DELETE.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.remove.DELETE.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.remove.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.shutdown",
+      "method": "POST",
+      "path": "/api/experimental/persistent-pty/shutdown",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L63",
+      "openapi": "/paths/~1api~1experimental~1persistent-pty~1shutdown/post",
+      "operation_sha256": "bd991bb95605a81ae4c3b2da0772a08e0e32d953e26ac7e1d28a68e0e5edcefb",
+      "scenario": "http-v232:experimental.persistentPty.shutdown",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.shutdown",
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.persistentPty.shutdown.POST.success-204",
+          "400": "M6.01.r.experimental.persistentPty.shutdown.POST.error-400",
+          "401": "M6.01.r.experimental.persistentPty.shutdown.POST.error-401",
+          "503": "M6.01.r.experimental.persistentPty.shutdown.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.shutdown.POST.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.shutdown.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.snapshot",
+      "method": "GET",
+      "path": "/api/experimental/persistent-pty/{ptyID}/snapshot",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L96",
+      "openapi": "/paths/~1api~1experimental~1persistent-pty~1{ptyID}~1snapshot/get",
+      "operation_sha256": "5896e1c6beae75757abf23f684b148eb56879efc7564ef85cff79b0a7c96ba63",
+      "scenario": "http-v232:experimental.persistentPty.snapshot",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.snapshot",
+      "parameters": [
+        "path.ptyID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.persistentPty.snapshot.GET.success-200",
+          "400": "M6.01.r.experimental.persistentPty.snapshot.GET.error-400",
+          "401": "M6.01.r.experimental.persistentPty.snapshot.GET.error-401",
+          "404": "M6.01.r.experimental.persistentPty.snapshot.GET.error-404",
+          "503": "M6.01.r.experimental.persistentPty.snapshot.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.snapshot.GET.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.snapshot.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.persistentPty.update",
+      "method": "PUT",
+      "path": "/api/experimental/persistent-pty/{ptyID}",
+      "source": "packages/protocol/src/groups/persistent-pty.ts#L82",
+      "openapi": "/paths/~1api~1experimental~1persistent-pty~1{ptyID}/put",
+      "operation_sha256": "5c9bbe94e256c39cfdfbd32ce0cf7e741021099f4ce8a9126967901790a7e398",
+      "scenario": "http-v232:experimental.persistentPty.update",
+      "exceptional": false,
+      "historical_operation": "server.experimental.persistentPty.update",
+      "parameters": [
+        "path.ptyID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.persistentPty.update.PUT.success-200",
+          "400": "M6.01.r.experimental.persistentPty.update.PUT.error-400",
+          "401": "M6.01.r.experimental.persistentPty.update.PUT.error-401",
+          "404": "M6.01.r.experimental.persistentPty.update.PUT.error-404",
+          "501": "M6.01.r.experimental.persistentPty.update.PUT.error-501",
+          "503": "M6.01.r.experimental.persistentPty.update.PUT.error-503"
+        },
+        "defaults": "M6.01.r.experimental.persistentPty.update.PUT.defaults",
+        "openapi": "M6.01.r.experimental.persistentPty.update.PUT.openapi"
+      }
+    },
+    {
+      "operation": "experimental.session.export",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/export",
+      "source": "packages/protocol/src/groups/session.ts#L211",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1export/get",
+      "operation_sha256": "4779d1d126179c058f5c1ef806aa5e689ac4061e75f2699dff5cd980234a1aee",
+      "scenario": "http-v232:experimental.session.export",
+      "exceptional": false,
+      "historical_operation": "experimental.session.export",
+      "parameters": [
+        "path.sessionID",
+        "query.sanitize"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.session.export.GET.success-200",
+          "400": "M6.01.r.experimental.session.export.GET.error-400",
+          "401": "M6.01.r.experimental.session.export.GET.error-401",
+          "404": "M6.01.r.experimental.session.export.GET.error-404",
+          "500": "M6.01.r.experimental.session.export.GET.error-500"
+        },
+        "defaults": "M6.01.r.experimental.session.export.GET.defaults",
+        "openapi": "M6.01.r.experimental.session.export.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.session.import",
+      "method": "POST",
+      "path": "/api/experimental/session/import",
+      "source": "packages/protocol/src/groups/session.ts#L193",
+      "openapi": "/paths/~1api~1experimental~1session~1import/post",
+      "operation_sha256": "25e7020e574a831ff7bafcf8baddb81eb4fb972ede15af40691ac6ecfaaa55b8",
+      "scenario": "http-v232:experimental.session.import",
+      "exceptional": false,
+      "historical_operation": "experimental.session.import",
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.session.import.POST.success-200",
+          "400": "M6.01.r.experimental.session.import.POST.error-400",
+          "401": "M6.01.r.experimental.session.import.POST.error-401",
+          "404": "M6.01.r.experimental.session.import.POST.error-404",
+          "409": "M6.01.r.experimental.session.import.POST.error-409"
+        },
+        "defaults": "M6.01.r.experimental.session.import.POST.defaults",
+        "openapi": "M6.01.r.experimental.session.import.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.session.instructions.entry.list",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/instructions/entries",
+      "source": "packages/protocol/src/groups/session.ts#L586",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1instructions~1entries/get",
+      "operation_sha256": "5aa664935efe3259821b15b8dc055154ecdf12a9c105dcbb886589705fcd83ae",
+      "scenario": "http-v232:experimental.session.instructions.entry.list",
+      "exceptional": false,
+      "historical_operation": "experimental.session.instructions.entry.list",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.session.instructions.entry.list.GET.success-200",
+          "400": "M6.01.r.experimental.session.instructions.entry.list.GET.error-400",
+          "401": "M6.01.r.experimental.session.instructions.entry.list.GET.error-401",
+          "404": "M6.01.r.experimental.session.instructions.entry.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.experimental.session.instructions.entry.list.GET.defaults",
+        "openapi": "M6.01.r.experimental.session.instructions.entry.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.session.instructions.entry.put",
+      "method": "PUT",
+      "path": "/api/experimental/session/{sessionID}/instructions/entries/{key}",
+      "source": "packages/protocol/src/groups/session.ts#L603",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1instructions~1entries~1{key}/put",
+      "operation_sha256": "dba5bf04f332567b0ec39049f5798987ef2208c0a716c2df39528a650b105634",
+      "scenario": "http-v232:experimental.session.instructions.entry.put",
+      "exceptional": false,
+      "historical_operation": "experimental.session.instructions.entry.put",
+      "parameters": [
+        "path.sessionID",
+        "path.key"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.session.instructions.entry.put.PUT.success-204",
+          "400": "M6.01.r.experimental.session.instructions.entry.put.PUT.error-400",
+          "401": "M6.01.r.experimental.session.instructions.entry.put.PUT.error-401",
+          "404": "M6.01.r.experimental.session.instructions.entry.put.PUT.error-404",
+          "413": "M6.01.r.experimental.session.instructions.entry.put.PUT.error-413"
+        },
+        "defaults": "M6.01.r.experimental.session.instructions.entry.put.PUT.defaults",
+        "openapi": "M6.01.r.experimental.session.instructions.entry.put.PUT.openapi"
+      }
+    },
+    {
+      "operation": "experimental.session.instructions.entry.remove",
+      "method": "DELETE",
+      "path": "/api/experimental/session/{sessionID}/instructions/entries/{key}",
+      "source": "packages/protocol/src/groups/session.ts#L622",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1instructions~1entries~1{key}/delete",
+      "operation_sha256": "6f5c7bf39bbaef85384413b412d80714e6773b3a1d0308bfe1829d88528d4a4e",
+      "scenario": "http-v232:experimental.session.instructions.entry.remove",
+      "exceptional": false,
+      "historical_operation": "experimental.session.instructions.entry.remove",
+      "parameters": [
+        "path.sessionID",
+        "path.key"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.session.instructions.entry.remove.DELETE.success-204",
+          "400": "M6.01.r.experimental.session.instructions.entry.remove.DELETE.error-400",
+          "401": "M6.01.r.experimental.session.instructions.entry.remove.DELETE.error-401",
+          "404": "M6.01.r.experimental.session.instructions.entry.remove.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.experimental.session.instructions.entry.remove.DELETE.defaults",
+        "openapi": "M6.01.r.experimental.session.instructions.entry.remove.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "experimental.session.log",
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/log",
+      "source": "packages/protocol/src/groups/session.ts#L659",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1log/get",
+      "operation_sha256": "f804d9936f8b05340d0bb8c36a12f40d814617657125ab8b2ad572321608bbca",
+      "scenario": "http-v232:experimental.session.log",
+      "exceptional": true,
+      "historical_operation": "session.log",
+      "parameters": [
+        "path.sessionID",
+        "query.after",
+        "query.follow"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.session.log.GET.success-200",
+          "400": "M6.01.r.experimental.session.log.GET.error-400",
+          "401": "M6.01.r.experimental.session.log.GET.error-401",
+          "404": "M6.01.r.experimental.session.log.GET.error-404"
+        },
+        "defaults": "M6.01.r.experimental.session.log.GET.defaults",
+        "openapi": "M6.01.r.experimental.session.log.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.session.skill",
+      "method": "POST",
+      "path": "/api/experimental/session/{sessionID}/skill",
+      "source": "packages/protocol/src/groups/session.ts#L384",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1skill/post",
+      "operation_sha256": "f696e6980e94d65380e3f8e1d42bb28701d1ef5e85c1c5eb35aef8bc1126c187",
+      "scenario": "http-v232:experimental.session.skill",
+      "exceptional": false,
+      "historical_operation": "experimental.session.skill",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.session.skill.POST.success-204",
+          "400": "M6.01.r.experimental.session.skill.POST.error-400",
+          "401": "M6.01.r.experimental.session.skill.POST.error-401",
+          "404": "M6.01.r.experimental.session.skill.POST.error-404"
+        },
+        "defaults": "M6.01.r.experimental.session.skill.POST.defaults",
+        "openapi": "M6.01.r.experimental.session.skill.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.session.stats",
+      "method": "GET",
+      "path": "/api/experimental/session/stats",
+      "source": "packages/protocol/src/groups/session.ts#L148",
+      "openapi": "/paths/~1api~1experimental~1session~1stats/get",
+      "operation_sha256": "f59a75e670c2abd5c1bf67c65184e99e6e6cf68f2e40aa627c1475bb7a07affa",
+      "scenario": "http-v232:experimental.session.stats",
+      "exceptional": false,
+      "historical_operation": "experimental.session.stats",
+      "parameters": [
+        "query.from",
+        "query.to",
+        "query.project",
+        "query.timezone",
+        "query.tools"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.session.stats.GET.success-200",
+          "400": "M6.01.r.experimental.session.stats.GET.error-400",
+          "401": "M6.01.r.experimental.session.stats.GET.error-401"
+        },
+        "defaults": "M6.01.r.experimental.session.stats.GET.defaults",
+        "openapi": "M6.01.r.experimental.session.stats.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.session.wait",
+      "method": "POST",
+      "path": "/api/experimental/session/{sessionID}/wait",
+      "source": "packages/protocol/src/groups/session.ts#L462",
+      "openapi": "/paths/~1api~1experimental~1session~1{sessionID}~1wait/post",
+      "operation_sha256": "aa441a391a66473e4cb9ab6971958dea0bd45375d9c2100fb7866733c880a208",
+      "scenario": "http-v232:experimental.session.wait",
+      "exceptional": false,
+      "historical_operation": "experimental.session.wait",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.experimental.session.wait.POST.success-204",
+          "400": "M6.01.r.experimental.session.wait.POST.error-400",
+          "401": "M6.01.r.experimental.session.wait.POST.error-401",
+          "404": "M6.01.r.experimental.session.wait.POST.error-404",
+          "503": "M6.01.r.experimental.session.wait.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.session.wait.POST.defaults",
+        "openapi": "M6.01.r.experimental.session.wait.POST.openapi"
+      }
+    },
+    {
+      "operation": "experimental.usage.limits",
+      "method": "GET",
+      "path": "/api/experimental/usage/limits",
+      "source": "packages/protocol/src/groups/usage.ts#L10",
+      "openapi": "/paths/~1api~1experimental~1usage~1limits/get",
+      "operation_sha256": "104270e69d11296a3685a22b446afd195f025dc0e9c79e0d39c3740ff003896e",
+      "scenario": "http-v232:experimental.usage.limits",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.usage.limits.GET.success-200",
+          "400": "M6.01.r.experimental.usage.limits.GET.error-400",
+          "401": "M6.01.r.experimental.usage.limits.GET.error-401",
+          "404": "M6.01.r.experimental.usage.limits.GET.error-404",
+          "503": "M6.01.r.experimental.usage.limits.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.usage.limits.GET.defaults",
+        "openapi": "M6.01.r.experimental.usage.limits.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.voice.models",
+      "method": "GET",
+      "path": "/api/experimental/voice/models",
+      "source": "packages/protocol/src/groups/voice.ts#L50",
+      "openapi": "/paths/~1api~1experimental~1voice~1models/get",
+      "operation_sha256": "8e3df37cdb817a2afa5291762cea2f379da8ad03396a7bd1ee63ff0e8cb82ec2",
+      "scenario": "http-v232:experimental.voice.models",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.voice.models.GET.success-200",
+          "400": "M6.01.r.experimental.voice.models.GET.error-400",
+          "401": "M6.01.r.experimental.voice.models.GET.error-401",
+          "404": "M6.01.r.experimental.voice.models.GET.error-404",
+          "503": "M6.01.r.experimental.voice.models.GET.error-503"
+        },
+        "defaults": "M6.01.r.experimental.voice.models.GET.defaults",
+        "openapi": "M6.01.r.experimental.voice.models.GET.openapi"
+      }
+    },
+    {
+      "operation": "experimental.voice.session",
+      "method": "POST",
+      "path": "/api/experimental/voice/session",
+      "source": "packages/protocol/src/groups/voice.ts#L68",
+      "openapi": "/paths/~1api~1experimental~1voice~1session/post",
+      "operation_sha256": "a7ba0dad472af276cd1f1b858b3a458e73f7817eb443a330b250805ed9d7123a",
+      "scenario": "http-v232:experimental.voice.session",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.experimental.voice.session.POST.success-200",
+          "400": "M6.01.r.experimental.voice.session.POST.error-400",
+          "401": "M6.01.r.experimental.voice.session.POST.error-401",
+          "404": "M6.01.r.experimental.voice.session.POST.error-404",
+          "503": "M6.01.r.experimental.voice.session.POST.error-503"
+        },
+        "defaults": "M6.01.r.experimental.voice.session.POST.defaults",
+        "openapi": "M6.01.r.experimental.voice.session.POST.openapi"
+      }
+    },
+    {
+      "operation": "form.list",
+      "method": "GET",
+      "path": "/api/form",
+      "source": "packages/protocol/src/groups/form.ts#L12",
+      "openapi": "/paths/~1api~1form/get",
+      "operation_sha256": "3c8bfa1d3819fd7183ce0c40156543f106441caa95700a73f24fb7b775fb5b3c",
+      "scenario": "http-v232:form.list",
+      "exceptional": false,
+      "historical_operation": "form.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.form.list.GET.success-200",
+          "400": "M6.01.r.form.list.GET.error-400",
+          "401": "M6.01.r.form.list.GET.error-401",
+          "404": "M6.01.r.form.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.form.list.GET.defaults",
+        "openapi": "M6.01.r.form.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "fs.find",
+      "method": "GET",
+      "path": "/api/fs/find",
+      "source": "packages/protocol/src/groups/fs.ts#L69",
+      "openapi": "/paths/~1api~1fs~1find/get",
+      "operation_sha256": "7fbe6fc3e91aec3c152504c32b4f4f0832027e3e9a8eba36838817ffdce3b2c1",
+      "scenario": "http-v232:fs.find",
+      "exceptional": false,
+      "historical_operation": "fs.find",
+      "parameters": [
+        "query.location",
+        "query.query",
+        "query.type",
+        "query.limit"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.fs.find.GET.success-200",
+          "400": "M6.01.r.fs.find.GET.error-400",
+          "401": "M6.01.r.fs.find.GET.error-401",
+          "404": "M6.01.r.fs.find.GET.error-404"
+        },
+        "defaults": "M6.01.r.fs.find.GET.defaults",
+        "openapi": "M6.01.r.fs.find.GET.openapi"
+      }
+    },
+    {
+      "operation": "fs.list",
+      "method": "GET",
+      "path": "/api/fs/list",
+      "source": "packages/protocol/src/groups/fs.ts#L53",
+      "openapi": "/paths/~1api~1fs~1list/get",
+      "operation_sha256": "fdadc66de7f6e4c66631b4db05cf5ac14373d37612124e2d289f5069feed0391",
+      "scenario": "http-v232:fs.list",
+      "exceptional": false,
+      "historical_operation": "fs.list",
+      "parameters": [
+        "query.location",
+        "query.path"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.fs.list.GET.success-200",
+          "400": "M6.01.r.fs.list.GET.error-400",
+          "401": "M6.01.r.fs.list.GET.error-401",
+          "404": "M6.01.r.fs.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.fs.list.GET.defaults",
+        "openapi": "M6.01.r.fs.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "fs.read",
+      "method": "GET",
+      "path": "/api/fs/read/*",
+      "source": "packages/protocol/src/groups/fs.ts#L37",
+      "openapi": "/paths/~1api~1fs~1read~1*/get",
+      "operation_sha256": "bf44cd26849433387d4071991f660ed1a93914b1935bc9bd49078003915d68d2",
+      "scenario": "http-v232:fs.read",
+      "exceptional": false,
+      "historical_operation": "fs.read",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.fs.read.GET.success-200",
+          "400": "M6.01.r.fs.read.GET.error-400",
+          "401": "M6.01.r.fs.read.GET.error-401",
+          "404": "M6.01.r.fs.read.GET.error-404"
+        },
+        "defaults": "M6.01.r.fs.read.GET.defaults",
+        "openapi": "M6.01.r.fs.read.GET.openapi"
+      }
+    },
+    {
+      "operation": "integration.command.cancel",
+      "method": "DELETE",
+      "path": "/api/integration/{integrationID}/connect/command/{attemptID}",
+      "source": "packages/protocol/src/groups/integration.ts#L214",
+      "openapi": "/paths/~1api~1integration~1{integrationID}~1connect~1command~1{attemptID}/delete",
+      "operation_sha256": "35cded6462fad02d59a531733614c17a056353f0653b005410540e3996d0edb6",
+      "scenario": "http-v232:integration.command.cancel",
+      "exceptional": false,
+      "historical_operation": "integration.command.cancel",
+      "parameters": [
+        "path.integrationID",
+        "path.attemptID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.integration.command.cancel.DELETE.success-204",
+          "400": "M6.01.r.integration.command.cancel.DELETE.error-400",
+          "401": "M6.01.r.integration.command.cancel.DELETE.error-401",
+          "404": "M6.01.r.integration.command.cancel.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.integration.command.cancel.DELETE.defaults",
+        "openapi": "M6.01.r.integration.command.cancel.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "integration.command.connect",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/command",
+      "source": "packages/protocol/src/groups/integration.ts#L178",
+      "openapi": "/paths/~1api~1integration~1{integrationID}~1connect~1command/post",
+      "operation_sha256": "ea1a1c49c44d6c412b1db46de3d7a7935cc662fb10252c351100a529fd605436",
+      "scenario": "http-v232:integration.command.connect",
+      "exceptional": false,
+      "historical_operation": "integration.command.connect",
+      "parameters": [
+        "path.integrationID",
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.integration.command.connect.POST.success-200",
+          "400": "M6.01.r.integration.command.connect.POST.error-400",
+          "401": "M6.01.r.integration.command.connect.POST.error-401",
+          "404": "M6.01.r.integration.command.connect.POST.error-404"
+        },
+        "defaults": "M6.01.r.integration.command.connect.POST.defaults",
+        "openapi": "M6.01.r.integration.command.connect.POST.openapi"
+      }
+    },
+    {
+      "operation": "integration.command.status",
+      "method": "GET",
+      "path": "/api/integration/{integrationID}/connect/command/{attemptID}",
+      "source": "packages/protocol/src/groups/integration.ts#L198",
+      "openapi": "/paths/~1api~1integration~1{integrationID}~1connect~1command~1{attemptID}/get",
+      "operation_sha256": "41a38a80d7c6745e7e1ade7d34b3cf1e5f5ee6df6b84925ec6412b93f0a9b216",
+      "scenario": "http-v232:integration.command.status",
+      "exceptional": false,
+      "historical_operation": "integration.command.status",
+      "parameters": [
+        "path.integrationID",
+        "path.attemptID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.integration.command.status.GET.success-200",
+          "400": "M6.01.r.integration.command.status.GET.error-400",
+          "401": "M6.01.r.integration.command.status.GET.error-401",
+          "404": "M6.01.r.integration.command.status.GET.error-404"
+        },
+        "defaults": "M6.01.r.integration.command.status.GET.defaults",
+        "openapi": "M6.01.r.integration.command.status.GET.openapi"
+      }
+    },
+    {
+      "operation": "integration.connect.external",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/external",
+      "source": "packages/protocol/src/groups/integration.ts#L83",
+      "openapi": "/paths/~1api~1integration~1{integrationID}~1connect~1external/post",
+      "operation_sha256": "ec7a61114ef95d6464789bc821ba46b9ff8207643dc197f8c1f3cdba30c9862a",
+      "scenario": "http-v232:integration.connect.external",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.integrationID",
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.integration.connect.external.POST.success-204",
+          "400": "M6.01.r.integration.connect.external.POST.error-400",
+          "401": "M6.01.r.integration.connect.external.POST.error-401",
+          "404": "M6.01.r.integration.connect.external.POST.error-404"
+        },
+        "defaults": "M6.01.r.integration.connect.external.POST.defaults",
+        "openapi": "M6.01.r.integration.connect.external.POST.openapi"
+      }
+    },
+    {
+      "operation": "integration.connect.key",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/key",
+      "source": "packages/protocol/src/groups/integration.ts#L62",
+      "openapi": "/paths/~1api~1integration~1{integrationID}~1connect~1key/post",
+      "operation_sha256": "fd14ea19f6d1529f32ebf0a677dfb97f1c7773d09923153daee0c5a4da877f11",
+      "scenario": "http-v232:integration.connect.key",
+      "exceptional": false,
+      "historical_operation": "integration.connect.key",
+      "parameters": [
+        "path.integrationID",
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.integration.connect.key.POST.success-204",
+          "400": "M6.01.r.integration.connect.key.POST.error-400",
+          "401": "M6.01.r.integration.connect.key.POST.error-401",
+          "404": "M6.01.r.integration.connect.key.POST.error-404"
+        },
+        "defaults": "M6.01.r.integration.connect.key.POST.defaults",
+        "openapi": "M6.01.r.integration.connect.key.POST.openapi"
+      }
+    },
+    {
+      "operation": "integration.get",
+      "method": "GET",
+      "path": "/api/integration/{integrationID}",
+      "source": "packages/protocol/src/groups/integration.ts#L30",
+      "openapi": "/paths/~1api~1integration~1{integrationID}/get",
+      "operation_sha256": "63ffe87e9853cbb3fb9a4ce84ff51ec86aacaca4d5fe98beb4de573076b1ebde",
+      "scenario": "http-v232:integration.get",
+      "exceptional": false,
+      "historical_operation": "integration.get",
+      "parameters": [
+        "path.integrationID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.integration.get.GET.success-200",
+          "400": "M6.01.r.integration.get.GET.error-400",
+          "401": "M6.01.r.integration.get.GET.error-401",
+          "404": "M6.01.r.integration.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.integration.get.GET.defaults",
+        "openapi": "M6.01.r.integration.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "integration.list",
+      "method": "GET",
+      "path": "/api/integration",
+      "source": "packages/protocol/src/groups/integration.ts#L16",
+      "openapi": "/paths/~1api~1integration/get",
+      "operation_sha256": "d2e08becd1d42a2d8b8f53a29a88b710f087d82656fb8df862c3b7006e09b760",
+      "scenario": "http-v232:integration.list",
+      "exceptional": false,
+      "historical_operation": "integration.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.integration.list.GET.success-200",
+          "400": "M6.01.r.integration.list.GET.error-400",
+          "401": "M6.01.r.integration.list.GET.error-401",
+          "404": "M6.01.r.integration.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.integration.list.GET.defaults",
+        "openapi": "M6.01.r.integration.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "integration.oauth.cancel",
+      "method": "DELETE",
+      "path": "/api/integration/{integrationID}/connect/oauth/{attemptID}",
+      "source": "packages/protocol/src/groups/integration.ts#L163",
+      "openapi": "/paths/~1api~1integration~1{integrationID}~1connect~1oauth~1{attemptID}/delete",
+      "operation_sha256": "216209d623bf322e325d5fb6ca2af86f33538b33258603cda683982dc15e378c",
+      "scenario": "http-v232:integration.oauth.cancel",
+      "exceptional": false,
+      "historical_operation": "integration.oauth.cancel",
+      "parameters": [
+        "path.integrationID",
+        "path.attemptID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.integration.oauth.cancel.DELETE.success-204",
+          "400": "M6.01.r.integration.oauth.cancel.DELETE.error-400",
+          "401": "M6.01.r.integration.oauth.cancel.DELETE.error-401",
+          "404": "M6.01.r.integration.oauth.cancel.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.integration.oauth.cancel.DELETE.defaults",
+        "openapi": "M6.01.r.integration.oauth.cancel.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "integration.oauth.complete",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/oauth/{attemptID}/complete",
+      "source": "packages/protocol/src/groups/integration.ts#L141",
+      "openapi": "/paths/~1api~1integration~1{integrationID}~1connect~1oauth~1{attemptID}~1complete/post",
+      "operation_sha256": "a5d6ba8fa961599cc34d0a1879c59e715d4bd17ca11ec8edc21459999af2fc4d",
+      "scenario": "http-v232:integration.oauth.complete",
+      "exceptional": false,
+      "historical_operation": "integration.oauth.complete",
+      "parameters": [
+        "path.integrationID",
+        "path.attemptID",
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.integration.oauth.complete.POST.success-204",
+          "400": "M6.01.r.integration.oauth.complete.POST.error-400",
+          "401": "M6.01.r.integration.oauth.complete.POST.error-401",
+          "404": "M6.01.r.integration.oauth.complete.POST.error-404"
+        },
+        "defaults": "M6.01.r.integration.oauth.complete.POST.defaults",
+        "openapi": "M6.01.r.integration.oauth.complete.POST.openapi"
+      }
+    },
+    {
+      "operation": "integration.oauth.connect",
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/oauth",
+      "source": "packages/protocol/src/groups/integration.ts#L104",
+      "openapi": "/paths/~1api~1integration~1{integrationID}~1connect~1oauth/post",
+      "operation_sha256": "2d996efaabf789ea961d325c10fee589056a5b87108770f1e780527ed31b4e9f",
+      "scenario": "http-v232:integration.oauth.connect",
+      "exceptional": false,
+      "historical_operation": "integration.oauth.connect",
+      "parameters": [
+        "path.integrationID",
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.integration.oauth.connect.POST.success-200",
+          "400": "M6.01.r.integration.oauth.connect.POST.error-400",
+          "401": "M6.01.r.integration.oauth.connect.POST.error-401",
+          "404": "M6.01.r.integration.oauth.connect.POST.error-404"
+        },
+        "defaults": "M6.01.r.integration.oauth.connect.POST.defaults",
+        "openapi": "M6.01.r.integration.oauth.connect.POST.openapi"
+      }
+    },
+    {
+      "operation": "integration.oauth.status",
+      "method": "GET",
+      "path": "/api/integration/{integrationID}/connect/oauth/{attemptID}",
+      "source": "packages/protocol/src/groups/integration.ts#L125",
+      "openapi": "/paths/~1api~1integration~1{integrationID}~1connect~1oauth~1{attemptID}/get",
+      "operation_sha256": "9251cdecde7b157bf7a6ae947ebeb5d13be09202a34428586de54c975321c7fa",
+      "scenario": "http-v232:integration.oauth.status",
+      "exceptional": false,
+      "historical_operation": "integration.oauth.status",
+      "parameters": [
+        "path.integrationID",
+        "path.attemptID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.integration.oauth.status.GET.success-200",
+          "400": "M6.01.r.integration.oauth.status.GET.error-400",
+          "401": "M6.01.r.integration.oauth.status.GET.error-401",
+          "404": "M6.01.r.integration.oauth.status.GET.error-404"
+        },
+        "defaults": "M6.01.r.integration.oauth.status.GET.defaults",
+        "openapi": "M6.01.r.integration.oauth.status.GET.openapi"
+      }
+    },
+    {
+      "operation": "location.get",
+      "method": "GET",
+      "path": "/api/location",
+      "source": "packages/protocol/src/groups/location.ts#L36",
+      "openapi": "/paths/~1api~1location/get",
+      "operation_sha256": "4241151430b0926c2a72ea09018a5f28bb7e4434959cc042a2315f8711fecde3",
+      "scenario": "http-v232:location.get",
+      "exceptional": false,
+      "historical_operation": "location.get",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.location.get.GET.success-200",
+          "400": "M6.01.r.location.get.GET.error-400",
+          "401": "M6.01.r.location.get.GET.error-401",
+          "404": "M6.01.r.location.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.location.get.GET.defaults",
+        "openapi": "M6.01.r.location.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "location.reload",
+      "method": "POST",
+      "path": "/api/location/reload",
+      "source": "packages/protocol/src/groups/location.ts#L51",
+      "openapi": "/paths/~1api~1location~1reload/post",
+      "operation_sha256": "57610b785d5d1b9b25e23bfb13f1476220a5a68da5f78b21704d42a51d2cb0c1",
+      "scenario": "http-v232:location.reload",
+      "exceptional": false,
+      "historical_operation": "location.reload",
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.location.reload.POST.success-204",
+          "400": "M6.01.r.location.reload.POST.error-400",
+          "401": "M6.01.r.location.reload.POST.error-401",
+          "503": "M6.01.r.location.reload.POST.error-503"
+        },
+        "defaults": "M6.01.r.location.reload.POST.defaults",
+        "openapi": "M6.01.r.location.reload.POST.openapi"
+      }
+    },
+    {
+      "operation": "mcp.list",
+      "method": "GET",
+      "path": "/api/mcp",
+      "source": "packages/protocol/src/groups/mcp.ts#L26",
+      "openapi": "/paths/~1api~1mcp/get",
+      "operation_sha256": "19eb4c87bf27eeb36ec6e08ea974d3c47d5db9bac227d04661eef17527a162c9",
+      "scenario": "http-v232:mcp.list",
+      "exceptional": false,
+      "historical_operation": "mcp.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.mcp.list.GET.success-200",
+          "400": "M6.01.r.mcp.list.GET.error-400",
+          "401": "M6.01.r.mcp.list.GET.error-401",
+          "404": "M6.01.r.mcp.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.mcp.list.GET.defaults",
+        "openapi": "M6.01.r.mcp.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "mcp.resource.catalog",
+      "method": "GET",
+      "path": "/api/mcp/resource",
+      "source": "packages/protocol/src/groups/mcp.ts#L106",
+      "openapi": "/paths/~1api~1mcp~1resource/get",
+      "operation_sha256": "d1f4a707b4a37f0ea4ec95de3e7a89b1075f2ab5dd2476e69753c0a64b7dc909",
+      "scenario": "http-v232:mcp.resource.catalog",
+      "exceptional": false,
+      "historical_operation": "mcp.resource.catalog",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.mcp.resource.catalog.GET.success-200",
+          "400": "M6.01.r.mcp.resource.catalog.GET.error-400",
+          "401": "M6.01.r.mcp.resource.catalog.GET.error-401",
+          "404": "M6.01.r.mcp.resource.catalog.GET.error-404"
+        },
+        "defaults": "M6.01.r.mcp.resource.catalog.GET.defaults",
+        "openapi": "M6.01.r.mcp.resource.catalog.GET.openapi"
+      }
+    },
+    {
+      "operation": "model.default",
+      "method": "GET",
+      "path": "/api/model/default",
+      "source": "packages/protocol/src/groups/model.ts#L33",
+      "openapi": "/paths/~1api~1model~1default/get",
+      "operation_sha256": "3476670aebecb4740ff36db9719f6d9b81169d95355c5e37d87821894ad8dbd1",
+      "scenario": "http-v232:model.default",
+      "exceptional": false,
+      "historical_operation": "model.default",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.model.default.GET.success-200",
+          "400": "M6.01.r.model.default.GET.error-400",
+          "401": "M6.01.r.model.default.GET.error-401",
+          "404": "M6.01.r.model.default.GET.error-404",
+          "503": "M6.01.r.model.default.GET.error-503"
+        },
+        "defaults": "M6.01.r.model.default.GET.defaults",
+        "openapi": "M6.01.r.model.default.GET.openapi"
+      }
+    },
+    {
+      "operation": "model.list",
+      "method": "GET",
+      "path": "/api/model",
+      "source": "packages/protocol/src/groups/model.ts#L17",
+      "openapi": "/paths/~1api~1model/get",
+      "operation_sha256": "ea67f19ab18ab16cade7fb60ed448018c07ad63030f95e52a502683329b2dfd8",
+      "scenario": "http-v232:model.list",
+      "exceptional": false,
+      "historical_operation": "model.list",
+      "parameters": [
+        "query.location",
+        "query.types"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.model.list.GET.success-200",
+          "400": "M6.01.r.model.list.GET.error-400",
+          "401": "M6.01.r.model.list.GET.error-401",
+          "404": "M6.01.r.model.list.GET.error-404",
+          "503": "M6.01.r.model.list.GET.error-503"
+        },
+        "defaults": "M6.01.r.model.list.GET.defaults",
+        "openapi": "M6.01.r.model.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "permission.request.list",
+      "method": "GET",
+      "path": "/api/permission/request",
+      "source": "packages/protocol/src/groups/permission.ts#L29",
+      "openapi": "/paths/~1api~1permission~1request/get",
+      "operation_sha256": "97e7debd8bf6779505dc275d7368c4491dc4a4b10f24e0902771aa18263333de",
+      "scenario": "http-v232:permission.request.list",
+      "exceptional": false,
+      "historical_operation": "permission.request.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.permission.request.list.GET.success-200",
+          "400": "M6.01.r.permission.request.list.GET.error-400",
+          "401": "M6.01.r.permission.request.list.GET.error-401",
+          "404": "M6.01.r.permission.request.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.permission.request.list.GET.defaults",
+        "openapi": "M6.01.r.permission.request.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "permission.saved.list",
+      "method": "GET",
+      "path": "/api/permission/saved",
+      "source": "packages/protocol/src/groups/permission.ts#L44",
+      "openapi": "/paths/~1api~1permission~1saved/get",
+      "operation_sha256": "9ee2b9acc637ebe3b2b605ea43c7d184ef567ffb87f3a771e67a3e372e3040af",
+      "scenario": "http-v232:permission.saved.list",
+      "exceptional": false,
+      "historical_operation": "permission.saved.list",
+      "parameters": [
+        "query.projectID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.permission.saved.list.GET.success-200",
+          "400": "M6.01.r.permission.saved.list.GET.error-400",
+          "401": "M6.01.r.permission.saved.list.GET.error-401",
+          "404": "M6.01.r.permission.saved.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.permission.saved.list.GET.defaults",
+        "openapi": "M6.01.r.permission.saved.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "permission.saved.remove",
+      "method": "DELETE",
+      "path": "/api/permission/saved/{id}",
+      "source": "packages/protocol/src/groups/permission.ts#L76",
+      "openapi": "/paths/~1api~1permission~1saved~1{id}/delete",
+      "operation_sha256": "35141735790232c093623e39d54c25bd61fbca93709c12e76e8cd10126b9b964",
+      "scenario": "http-v232:permission.saved.remove",
+      "exceptional": false,
+      "historical_operation": "permission.saved.remove",
+      "parameters": [
+        "path.id"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.permission.saved.remove.DELETE.success-204",
+          "400": "M6.01.r.permission.saved.remove.DELETE.error-400",
+          "401": "M6.01.r.permission.saved.remove.DELETE.error-401"
+        },
+        "defaults": "M6.01.r.permission.saved.remove.DELETE.defaults",
+        "openapi": "M6.01.r.permission.saved.remove.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "permission.saved.update",
+      "method": "PATCH",
+      "path": "/api/permission/saved/{id}",
+      "source": "packages/protocol/src/groups/permission.ts#L58",
+      "openapi": "/paths/~1api~1permission~1saved~1{id}/patch",
+      "operation_sha256": "dba434bbf7170b5cd846ce12bb8f5dd14987a9cde5054af40f0d8af4b6c9eb52",
+      "scenario": "http-v232:permission.saved.update",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.id"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.permission.saved.update.PATCH.success-200",
+          "400": "M6.01.r.permission.saved.update.PATCH.error-400",
+          "401": "M6.01.r.permission.saved.update.PATCH.error-401",
+          "404": "M6.01.r.permission.saved.update.PATCH.error-404",
+          "409": "M6.01.r.permission.saved.update.PATCH.error-409"
+        },
+        "defaults": "M6.01.r.permission.saved.update.PATCH.defaults",
+        "openapi": "M6.01.r.permission.saved.update.PATCH.openapi"
+      }
+    },
+    {
+      "operation": "plugin.check",
+      "method": "POST",
+      "path": "/api/plugin/check",
+      "source": "packages/protocol/src/groups/plugin.ts#L43",
+      "openapi": "/paths/~1api~1plugin~1check/post",
+      "operation_sha256": "7036227adaac1c1db93e55278e1778f4a3eb3a83d836eedb24fff4715175dad7",
+      "scenario": "http-v232:plugin.check",
+      "exceptional": false,
+      "historical_operation": "plugin.check",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.plugin.check.POST.success-200",
+          "400": "M6.01.r.plugin.check.POST.error-400",
+          "401": "M6.01.r.plugin.check.POST.error-401",
+          "404": "M6.01.r.plugin.check.POST.error-404"
+        },
+        "defaults": "M6.01.r.plugin.check.POST.defaults",
+        "openapi": "M6.01.r.plugin.check.POST.openapi"
+      }
+    },
+    {
+      "operation": "plugin.gui",
+      "method": "GET",
+      "path": "/api/plugin/gui",
+      "source": "packages/protocol/src/groups/plugin.ts#L24",
+      "openapi": "/paths/~1api~1plugin~1gui/get",
+      "operation_sha256": "90af9810f337bab619d43f6fecf7531297c649439fe3bb3f8ab7ac2a65410ccc",
+      "scenario": "http-v232:plugin.gui",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.location",
+        "query.id"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.plugin.gui.GET.success-200",
+          "400": "M6.01.r.plugin.gui.GET.error-400",
+          "401": "M6.01.r.plugin.gui.GET.error-401",
+          "404": "M6.01.r.plugin.gui.GET.error-404"
+        },
+        "defaults": "M6.01.r.plugin.gui.GET.defaults",
+        "openapi": "M6.01.r.plugin.gui.GET.openapi"
+      }
+    },
+    {
+      "operation": "plugin.list",
+      "method": "GET",
+      "path": "/api/plugin",
+      "source": "packages/protocol/src/groups/plugin.ts#L10",
+      "openapi": "/paths/~1api~1plugin/get",
+      "operation_sha256": "be8bf3d3499a0e13b5d4ad944e9c6dd449a2b21b48fe8cab634de975fdfb7bd9",
+      "scenario": "http-v232:plugin.list",
+      "exceptional": false,
+      "historical_operation": "plugin.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.plugin.list.GET.success-200",
+          "400": "M6.01.r.plugin.list.GET.error-400",
+          "401": "M6.01.r.plugin.list.GET.error-401",
+          "404": "M6.01.r.plugin.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.plugin.list.GET.defaults",
+        "openapi": "M6.01.r.plugin.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "plugin.update",
+      "method": "POST",
+      "path": "/api/plugin/update",
+      "source": "packages/protocol/src/groups/plugin.ts#L59",
+      "openapi": "/paths/~1api~1plugin~1update/post",
+      "operation_sha256": "d0e6dffce5628bf7ad5002553693386f1f2d6ad681fe6b91fe8aad166b794d47",
+      "scenario": "http-v232:plugin.update",
+      "exceptional": false,
+      "historical_operation": "plugin.update",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.plugin.update.POST.success-204",
+          "400": "M6.01.r.plugin.update.POST.error-400",
+          "401": "M6.01.r.plugin.update.POST.error-401",
+          "404": "M6.01.r.plugin.update.POST.error-404",
+          "503": "M6.01.r.plugin.update.POST.error-503"
+        },
+        "defaults": "M6.01.r.plugin.update.POST.defaults",
+        "openapi": "M6.01.r.plugin.update.POST.openapi"
+      }
+    },
+    {
+      "operation": "project.list",
+      "method": "GET",
+      "path": "/api/project",
+      "source": "packages/protocol/src/groups/project.ts#L17",
+      "openapi": "/paths/~1api~1project/get",
+      "operation_sha256": "fe9fe3d0554b2e7d4650fd1e23434c2f796dfd2f88cd8f62efeffac9fc475701",
+      "scenario": "http-v232:project.list",
+      "exceptional": false,
+      "historical_operation": "project.list",
+      "parameters": [
+        "query.archived"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.project.list.GET.success-200",
+          "400": "M6.01.r.project.list.GET.error-400",
+          "401": "M6.01.r.project.list.GET.error-401"
+        },
+        "defaults": "M6.01.r.project.list.GET.defaults",
+        "openapi": "M6.01.r.project.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "project.update",
+      "method": "PATCH",
+      "path": "/api/project/{projectID}",
+      "source": "packages/protocol/src/groups/project.ts#L29",
+      "openapi": "/paths/~1api~1project~1{projectID}/patch",
+      "operation_sha256": "c225f857c0b26e6f9e30247eaa08ef2d2f62d99baa5e11c4076a2b2e47b246a2",
+      "scenario": "http-v232:project.update",
+      "exceptional": false,
+      "historical_operation": "project.update",
+      "parameters": [
+        "path.projectID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.project.update.PATCH.success-200",
+          "400": "M6.01.r.project.update.PATCH.error-400",
+          "401": "M6.01.r.project.update.PATCH.error-401",
+          "404": "M6.01.r.project.update.PATCH.error-404"
+        },
+        "defaults": "M6.01.r.project.update.PATCH.defaults",
+        "openapi": "M6.01.r.project.update.PATCH.openapi"
+      }
+    },
+    {
+      "operation": "provider.get",
+      "method": "GET",
+      "path": "/api/provider/{providerID}",
+      "source": "packages/protocol/src/groups/provider.ts#L25",
+      "openapi": "/paths/~1api~1provider~1{providerID}/get",
+      "operation_sha256": "febae9448512105166511e4e0ab24ee01a3d26e1729a8c1713c02617412bc824",
+      "scenario": "http-v232:provider.get",
+      "exceptional": false,
+      "historical_operation": "provider.get",
+      "parameters": [
+        "path.providerID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.provider.get.GET.success-200",
+          "400": "M6.01.r.provider.get.GET.error-400",
+          "401": "M6.01.r.provider.get.GET.error-401",
+          "404": "M6.01.r.provider.get.GET.error-404",
+          "503": "M6.01.r.provider.get.GET.error-503"
+        },
+        "defaults": "M6.01.r.provider.get.GET.defaults",
+        "openapi": "M6.01.r.provider.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "provider.list",
+      "method": "GET",
+      "path": "/api/provider",
+      "source": "packages/protocol/src/groups/provider.ts#L10",
+      "openapi": "/paths/~1api~1provider/get",
+      "operation_sha256": "fe379bfbdbb8aa228528203689001a5f64698d067d50e5533c8e8262533bce88",
+      "scenario": "http-v232:provider.list",
+      "exceptional": false,
+      "historical_operation": "provider.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.provider.list.GET.success-200",
+          "400": "M6.01.r.provider.list.GET.error-400",
+          "401": "M6.01.r.provider.list.GET.error-401",
+          "404": "M6.01.r.provider.list.GET.error-404",
+          "503": "M6.01.r.provider.list.GET.error-503"
+        },
+        "defaults": "M6.01.r.provider.list.GET.defaults",
+        "openapi": "M6.01.r.provider.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "pty.connect",
+      "method": "GET",
+      "path": "/api/pty/{ptyID}/connect",
+      "source": "packages/protocol/src/groups/pty.ts#L122",
+      "openapi": "/paths/~1api~1pty~1{ptyID}~1connect/get",
+      "operation_sha256": "0ae0c8c48d09224862ce7d045266681c0d5553d771c264bc748f9a904bae0509",
+      "scenario": "http-v232:pty.connect",
+      "exceptional": true,
+      "historical_operation": "pty.connect",
+      "parameters": [
+        "path.ptyID",
+        "query.location[directory]",
+        "query.cursor",
+        "query.ticket"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.pty.connect.GET.success-200",
+          "400": "M6.01.r.pty.connect.GET.error-400",
+          "401": "M6.01.r.pty.connect.GET.error-401",
+          "403": "M6.01.r.pty.connect.GET.error-403",
+          "404": "M6.01.r.pty.connect.GET.error-404"
+        },
+        "defaults": "M6.01.r.pty.connect.GET.defaults",
+        "openapi": "M6.01.r.pty.connect.GET.openapi",
+        "upgrade": "M6.01.r.pty.connect.GET.upgrade-101"
+      }
+    },
+    {
+      "operation": "pty.connect.token",
+      "method": "POST",
+      "path": "/api/pty/{ptyID}/connect-token",
+      "source": "packages/protocol/src/groups/pty.ts#L103",
+      "openapi": "/paths/~1api~1pty~1{ptyID}~1connect-token/post",
+      "operation_sha256": "35bd7b0f650a89943204ac107e0a83cff4707be50b3893e148abb6a11d2d08e0",
+      "scenario": "http-v232:pty.connect.token",
+      "exceptional": false,
+      "historical_operation": "pty.connect.token",
+      "parameters": [
+        "path.ptyID",
+        "header.x-opencode-ticket",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.pty.connect.token.POST.success-200",
+          "400": "M6.01.r.pty.connect.token.POST.error-400",
+          "401": "M6.01.r.pty.connect.token.POST.error-401",
+          "403": "M6.01.r.pty.connect.token.POST.error-403",
+          "404": "M6.01.r.pty.connect.token.POST.error-404"
+        },
+        "defaults": "M6.01.r.pty.connect.token.POST.defaults",
+        "openapi": "M6.01.r.pty.connect.token.POST.openapi"
+      }
+    },
+    {
+      "operation": "pty.create",
+      "method": "POST",
+      "path": "/api/pty",
+      "source": "packages/protocol/src/groups/pty.ts#L39",
+      "openapi": "/paths/~1api~1pty/post",
+      "operation_sha256": "52ec6fc545c50e0f2da17b49ffdb25e11014a2272d5694a2cba68a652155b1a7",
+      "scenario": "http-v232:pty.create",
+      "exceptional": false,
+      "historical_operation": "pty.create",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.pty.create.POST.success-200",
+          "400": "M6.01.r.pty.create.POST.error-400",
+          "401": "M6.01.r.pty.create.POST.error-401",
+          "404": "M6.01.r.pty.create.POST.error-404"
+        },
+        "defaults": "M6.01.r.pty.create.POST.defaults",
+        "openapi": "M6.01.r.pty.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "pty.get",
+      "method": "GET",
+      "path": "/api/pty/{ptyID}",
+      "source": "packages/protocol/src/groups/pty.ts#L54",
+      "openapi": "/paths/~1api~1pty~1{ptyID}/get",
+      "operation_sha256": "5861e75d41aa2ef2beb731c7db93e000bfade4a5eb284c333a4469242c4f5bd9",
+      "scenario": "http-v232:pty.get",
+      "exceptional": false,
+      "historical_operation": "pty.get",
+      "parameters": [
+        "path.ptyID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.pty.get.GET.success-200",
+          "400": "M6.01.r.pty.get.GET.error-400",
+          "401": "M6.01.r.pty.get.GET.error-401",
+          "404": "M6.01.r.pty.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.pty.get.GET.defaults",
+        "openapi": "M6.01.r.pty.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "pty.list",
+      "method": "GET",
+      "path": "/api/pty",
+      "source": "packages/protocol/src/groups/pty.ts#L25",
+      "openapi": "/paths/~1api~1pty/get",
+      "operation_sha256": "2a0a4aa3afc12f0963143570ae2b0916edbe43ca47d5d7092c64dd957a55b3a4",
+      "scenario": "http-v232:pty.list",
+      "exceptional": false,
+      "historical_operation": "pty.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.pty.list.GET.success-200",
+          "400": "M6.01.r.pty.list.GET.error-400",
+          "401": "M6.01.r.pty.list.GET.error-401",
+          "404": "M6.01.r.pty.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.pty.list.GET.defaults",
+        "openapi": "M6.01.r.pty.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "pty.remove",
+      "method": "DELETE",
+      "path": "/api/pty/{ptyID}",
+      "source": "packages/protocol/src/groups/pty.ts#L87",
+      "openapi": "/paths/~1api~1pty~1{ptyID}/delete",
+      "operation_sha256": "1aeebf200f8a547d960f25e7381e1a507bfa27c58cd726b15ca99e88706be402",
+      "scenario": "http-v232:pty.remove",
+      "exceptional": false,
+      "historical_operation": "pty.remove",
+      "parameters": [
+        "path.ptyID",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.pty.remove.DELETE.success-204",
+          "400": "M6.01.r.pty.remove.DELETE.error-400",
+          "401": "M6.01.r.pty.remove.DELETE.error-401",
+          "404": "M6.01.r.pty.remove.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.pty.remove.DELETE.defaults",
+        "openapi": "M6.01.r.pty.remove.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "pty.update",
+      "method": "PUT",
+      "path": "/api/pty/{ptyID}",
+      "source": "packages/protocol/src/groups/pty.ts#L70",
+      "openapi": "/paths/~1api~1pty~1{ptyID}/put",
+      "operation_sha256": "5ad6a6d137ab9739b3d27f703e35ea8c9838c29cfeb12ea8b2744fc7e98c268b",
+      "scenario": "http-v232:pty.update",
+      "exceptional": false,
+      "historical_operation": "pty.update",
+      "parameters": [
+        "path.ptyID",
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.pty.update.PUT.success-200",
+          "400": "M6.01.r.pty.update.PUT.error-400",
+          "401": "M6.01.r.pty.update.PUT.error-401",
+          "404": "M6.01.r.pty.update.PUT.error-404"
+        },
+        "defaults": "M6.01.r.pty.update.PUT.defaults",
+        "openapi": "M6.01.r.pty.update.PUT.openapi"
+      }
+    },
+    {
+      "operation": "reference.list",
+      "method": "GET",
+      "path": "/api/reference",
+      "source": "packages/protocol/src/groups/reference.ts#L24",
+      "openapi": "/paths/~1api~1reference/get",
+      "operation_sha256": "629f718aecc931f8a21560ff94fe604e116dc7410c28580d2e8d1cea5cc4b0a9",
+      "scenario": "http-v232:reference.list",
+      "exceptional": false,
+      "historical_operation": "reference.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.reference.list.GET.success-200",
+          "400": "M6.01.r.reference.list.GET.error-400",
+          "401": "M6.01.r.reference.list.GET.error-401",
+          "404": "M6.01.r.reference.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.reference.list.GET.defaults",
+        "openapi": "M6.01.r.reference.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "rpc.call",
+      "method": "POST",
+      "path": "/api/rpc/{rpcID}/{method}",
+      "source": "packages/protocol/src/groups/rpc.ts#L14",
+      "openapi": "/paths/~1api~1rpc~1{rpcID}~1{method}/post",
+      "operation_sha256": "43cbf7b35357bb6e72c2dec6a410c8fcc6c244892f0521ca8ca527bc4109d40e",
+      "scenario": "http-v232:rpc.call",
+      "exceptional": false,
+      "historical_operation": "rpc.call",
+      "parameters": [
+        "path.rpcID",
+        "path.method",
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.rpc.call.POST.success-200",
+          "400": "M6.01.r.rpc.call.POST.error-400",
+          "401": "M6.01.r.rpc.call.POST.error-401",
+          "404": "M6.01.r.rpc.call.POST.error-404",
+          "500": "M6.01.r.rpc.call.POST.error-500"
+        },
+        "defaults": "M6.01.r.rpc.call.POST.defaults",
+        "openapi": "M6.01.r.rpc.call.POST.openapi"
+      }
+    },
+    {
+      "operation": "server.connect",
+      "method": "GET",
+      "path": "/auth/connect/{code}",
+      "source": "packages/protocol/src/groups/server.ts#L67",
+      "openapi": "/paths/~1auth~1connect~1{code}/get",
+      "operation_sha256": "a5077c43246fcd06b3b8d5b4f3ef29974de7fffd501359fa48a9c81946006417",
+      "scenario": "http-v232:server.connect",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "path.code"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.server.connect.GET.success-200",
+          "400": "M6.01.r.server.connect.GET.error-400",
+          "401": "M6.01.r.server.connect.GET.error-401"
+        },
+        "defaults": "M6.01.r.server.connect.GET.defaults",
+        "openapi": "M6.01.r.server.connect.GET.openapi"
+      }
+    },
+    {
+      "operation": "server.info",
+      "method": "GET",
+      "path": "/api/info",
+      "source": "packages/protocol/src/groups/server.ts#L45",
+      "openapi": "/paths/~1api~1info/get",
+      "operation_sha256": "4b34d5543dff315729fc9d0392c278e41f17b380d07565a6083aaf94ea2cbaec",
+      "scenario": "http-v232:server.info",
+      "exceptional": false,
+      "historical_operation": "server.info",
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.server.info.GET.success-200",
+          "400": "M6.01.r.server.info.GET.error-400",
+          "401": "M6.01.r.server.info.GET.error-401"
+        },
+        "defaults": "M6.01.r.server.info.GET.defaults",
+        "openapi": "M6.01.r.server.info.GET.openapi"
+      }
+    },
+    {
+      "operation": "server.pair",
+      "method": "POST",
+      "path": "/api/pair",
+      "source": "packages/protocol/src/groups/server.ts#L56",
+      "openapi": "/paths/~1api~1pair/post",
+      "operation_sha256": "ae54044b15e3cfc17f28a18de7adce6a62bda96c86b8cbf599bdddf308c93b16",
+      "scenario": "http-v232:server.pair",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.server.pair.POST.success-200",
+          "400": "M6.01.r.server.pair.POST.error-400",
+          "401": "M6.01.r.server.pair.POST.error-401"
+        },
+        "defaults": "M6.01.r.server.pair.POST.defaults",
+        "openapi": "M6.01.r.server.pair.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.active",
+      "method": "GET",
+      "path": "/api/session/active",
+      "source": "packages/protocol/src/groups/session.ts#L225",
+      "openapi": "/paths/~1api~1session~1active/get",
+      "operation_sha256": "3c9589112ddbc2c1f1837e7fdb5b92721a9b22855c170ccdc3bc2ec5904348d0",
+      "scenario": "http-v232:session.active",
+      "exceptional": false,
+      "historical_operation": "session.active",
+      "parameters": [],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.active.GET.success-200",
+          "400": "M6.01.r.session.active.GET.error-400",
+          "401": "M6.01.r.session.active.GET.error-401"
+        },
+        "defaults": "M6.01.r.session.active.GET.defaults",
+        "openapi": "M6.01.r.session.active.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.background",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/background",
+      "source": "packages/protocol/src/groups/session.ts#L698",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1background/post",
+      "operation_sha256": "eb7bbcd7588f7475d36fffd665de586961025cbf2749b135fcab46162039dc39",
+      "scenario": "http-v232:session.background",
+      "exceptional": false,
+      "historical_operation": "session.background",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.background.POST.success-204",
+          "400": "M6.01.r.session.background.POST.error-400",
+          "401": "M6.01.r.session.background.POST.error-401",
+          "404": "M6.01.r.session.background.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.background.POST.defaults",
+        "openapi": "M6.01.r.session.background.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.command",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/command",
+      "source": "packages/protocol/src/groups/session.ts#L364",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1command/post",
+      "operation_sha256": "b7fae6ca589f426af385c3533ed46965e2a5b1650642e8d42641461cb130ccc8",
+      "scenario": "http-v232:session.command",
+      "exceptional": false,
+      "historical_operation": "session.command",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.command.POST.success-204",
+          "400": "M6.01.r.session.command.POST.error-400",
+          "401": "M6.01.r.session.command.POST.error-401",
+          "404": "M6.01.r.session.command.POST.error-404",
+          "500": "M6.01.r.session.command.POST.error-500"
+        },
+        "defaults": "M6.01.r.session.command.POST.defaults",
+        "openapi": "M6.01.r.session.command.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.compact",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/compact",
+      "source": "packages/protocol/src/groups/session.ts#L444",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1compact/post",
+      "operation_sha256": "3cc70e61d9f0591492eb5617538132f4b45b6eee0843718d86f14e02f9ffb6b6",
+      "scenario": "http-v232:session.compact",
+      "exceptional": false,
+      "historical_operation": "session.compact",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.compact.POST.success-200",
+          "400": "M6.01.r.session.compact.POST.error-400",
+          "401": "M6.01.r.session.compact.POST.error-401",
+          "404": "M6.01.r.session.compact.POST.error-404",
+          "409": "M6.01.r.session.compact.POST.error-409"
+        },
+        "defaults": "M6.01.r.session.compact.POST.defaults",
+        "openapi": "M6.01.r.session.compact.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.context",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/context",
+      "source": "packages/protocol/src/groups/session.ts#L507",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1context/get",
+      "operation_sha256": "5c7c51dec010a2908a613bc7cb785c4bbe7d651f1bb725505edefc2b477f038d",
+      "scenario": "http-v232:session.context",
+      "exceptional": false,
+      "historical_operation": "session.context",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.context.GET.success-200",
+          "400": "M6.01.r.session.context.GET.error-400",
+          "401": "M6.01.r.session.context.GET.error-401",
+          "404": "M6.01.r.session.context.GET.error-404",
+          "500": "M6.01.r.session.context.GET.error-500"
+        },
+        "defaults": "M6.01.r.session.context.GET.defaults",
+        "openapi": "M6.01.r.session.context.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.create",
+      "method": "POST",
+      "path": "/api/session",
+      "source": "packages/protocol/src/groups/session.ts#L167",
+      "openapi": "/paths/~1api~1session/post",
+      "operation_sha256": "ea5d674a103ccc14dc743fcfdc224dc335d6a0e0271cf99defb9f5d105d21f1c",
+      "scenario": "http-v232:session.create",
+      "exceptional": false,
+      "historical_operation": "session.create",
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.create.POST.success-200",
+          "400": "M6.01.r.session.create.POST.error-400",
+          "401": "M6.01.r.session.create.POST.error-401",
+          "404": "M6.01.r.session.create.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.create.POST.defaults",
+        "openapi": "M6.01.r.session.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.diff",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/diff",
+      "source": "packages/protocol/src/groups/session.ts#L520",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1diff/get",
+      "operation_sha256": "9d73179fd9cda486f4bac477a02905ba86e565ac4b5241d5ab0632e623bb308b",
+      "scenario": "http-v232:session.diff",
+      "exceptional": false,
+      "historical_operation": "session.diff",
+      "parameters": [
+        "path.sessionID",
+        "query.from",
+        "query.to",
+        "query.context"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.diff.GET.success-200",
+          "400": "M6.01.r.session.diff.GET.error-400",
+          "401": "M6.01.r.session.diff.GET.error-401",
+          "404": "M6.01.r.session.diff.GET.error-404",
+          "500": "M6.01.r.session.diff.GET.error-500"
+        },
+        "defaults": "M6.01.r.session.diff.GET.defaults",
+        "openapi": "M6.01.r.session.diff.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.environment",
+      "method": "PUT",
+      "path": "/api/session/{sessionID}/environment",
+      "source": "packages/protocol/src/groups/session.ts#L803",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1environment/put",
+      "operation_sha256": "fe0e97cf61099f48a1aa6800322ac3521ab76735a5398af40d84a7a8f030e660",
+      "scenario": "http-v232:session.environment",
+      "exceptional": false,
+      "historical_operation": "session.environment",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.environment.PUT.success-204",
+          "400": "M6.01.r.session.environment.PUT.error-400",
+          "401": "M6.01.r.session.environment.PUT.error-401",
+          "404": "M6.01.r.session.environment.PUT.error-404"
+        },
+        "defaults": "M6.01.r.session.environment.PUT.defaults",
+        "openapi": "M6.01.r.session.environment.PUT.openapi"
+      }
+    },
+    {
+      "operation": "session.fork",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/fork",
+      "source": "packages/protocol/src/groups/session.ts#L263",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1fork/post",
+      "operation_sha256": "c59e4f4e57a57602f5cd97c03939c4201306e554f6b1a4905536e3346ec3e0d0",
+      "scenario": "http-v232:session.fork",
+      "exceptional": false,
+      "historical_operation": "session.fork",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.fork.POST.success-200",
+          "400": "M6.01.r.session.fork.POST.error-400",
+          "401": "M6.01.r.session.fork.POST.error-401",
+          "404": "M6.01.r.session.fork.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.fork.POST.defaults",
+        "openapi": "M6.01.r.session.fork.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.form.cancel",
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}/form/{formID}",
+      "source": "packages/protocol/src/groups/session.ts#L787",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1form~1{formID}/delete",
+      "operation_sha256": "ad979006c943d4045c863d375c68c47b120d0d26407f82373ddceef89aef0bcb",
+      "scenario": "http-v232:session.form.cancel",
+      "exceptional": false,
+      "historical_operation": "session.form.cancel",
+      "parameters": [
+        "path.sessionID",
+        "path.formID",
+        "query.message"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.form.cancel.DELETE.success-204",
+          "400": "M6.01.r.session.form.cancel.DELETE.error-400",
+          "401": "M6.01.r.session.form.cancel.DELETE.error-401",
+          "404": "M6.01.r.session.form.cancel.DELETE.error-404",
+          "409": "M6.01.r.session.form.cancel.DELETE.error-409"
+        },
+        "defaults": "M6.01.r.session.form.cancel.DELETE.defaults",
+        "openapi": "M6.01.r.session.form.cancel.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "session.form.create",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/form",
+      "source": "packages/protocol/src/groups/session.ts#L740",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1form/post",
+      "operation_sha256": "7ba8e7ee096f5c7dfc5e78a8a7698aa7bc08db6c502f9c2cec5b75d9b19a8681",
+      "scenario": "http-v232:session.form.create",
+      "exceptional": false,
+      "historical_operation": "session.form.create",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.form.create.POST.success-200",
+          "400": "M6.01.r.session.form.create.POST.error-400",
+          "401": "M6.01.r.session.form.create.POST.error-401",
+          "404": "M6.01.r.session.form.create.POST.error-404",
+          "409": "M6.01.r.session.form.create.POST.error-409"
+        },
+        "defaults": "M6.01.r.session.form.create.POST.defaults",
+        "openapi": "M6.01.r.session.form.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.form.get",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/form/{formID}",
+      "source": "packages/protocol/src/groups/session.ts#L756",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1form~1{formID}/get",
+      "operation_sha256": "84c0e540d1b4ac5e619dd0e446dea4aec73a04928632c6c456cfe0c236d48fba",
+      "scenario": "http-v232:session.form.get",
+      "exceptional": false,
+      "historical_operation": "session.form.get",
+      "parameters": [
+        "path.sessionID",
+        "path.formID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.form.get.GET.success-200",
+          "400": "M6.01.r.session.form.get.GET.error-400",
+          "401": "M6.01.r.session.form.get.GET.error-401",
+          "404": "M6.01.r.session.form.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.session.form.get.GET.defaults",
+        "openapi": "M6.01.r.session.form.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.form.list",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/form",
+      "source": "packages/protocol/src/groups/session.ts#L725",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1form/get",
+      "operation_sha256": "af30bc057a8b6eb6da7f7ffd7e1399615a9fdf889855e0495d6af823951464fc",
+      "scenario": "http-v232:session.form.list",
+      "exceptional": false,
+      "historical_operation": "session.form.list",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.form.list.GET.success-200",
+          "400": "M6.01.r.session.form.list.GET.error-400",
+          "401": "M6.01.r.session.form.list.GET.error-401",
+          "404": "M6.01.r.session.form.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.session.form.list.GET.defaults",
+        "openapi": "M6.01.r.session.form.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.form.reply",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/form/{formID}/reply",
+      "source": "packages/protocol/src/groups/session.ts#L771",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1form~1{formID}~1reply/post",
+      "operation_sha256": "e7b4d02e22d15e21b2fbf7e5b796711e438aa9662affce7e4263388078089531",
+      "scenario": "http-v232:session.form.reply",
+      "exceptional": false,
+      "historical_operation": "session.form.reply",
+      "parameters": [
+        "path.sessionID",
+        "path.formID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.form.reply.POST.success-204",
+          "400": "M6.01.r.session.form.reply.POST.error-400",
+          "401": "M6.01.r.session.form.reply.POST.error-401",
+          "404": "M6.01.r.session.form.reply.POST.error-404",
+          "409": "M6.01.r.session.form.reply.POST.error-409"
+        },
+        "defaults": "M6.01.r.session.form.reply.POST.defaults",
+        "openapi": "M6.01.r.session.form.reply.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.generate",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/generate",
+      "source": "packages/protocol/src/groups/session.ts#L639",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1generate/post",
+      "operation_sha256": "7b91a5e06b6bfb591932b2c0b1f89885f3fc61d5dd772f687863471ae912adc4",
+      "scenario": "http-v232:session.generate",
+      "exceptional": false,
+      "historical_operation": "session.generate",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.generate.POST.success-200",
+          "400": "M6.01.r.session.generate.POST.error-400",
+          "401": "M6.01.r.session.generate.POST.error-401",
+          "404": "M6.01.r.session.generate.POST.error-404",
+          "503": "M6.01.r.session.generate.POST.error-503"
+        },
+        "defaults": "M6.01.r.session.generate.POST.defaults",
+        "openapi": "M6.01.r.session.generate.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.get",
+      "method": "GET",
+      "path": "/api/session/{sessionID}",
+      "source": "packages/protocol/src/groups/session.ts#L237",
+      "openapi": "/paths/~1api~1session~1{sessionID}/get",
+      "operation_sha256": "d70ae6b9e204adf2896860ae1286c1878985f197c715787216ce450329828181",
+      "scenario": "http-v232:session.get",
+      "exceptional": false,
+      "historical_operation": "session.get",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.get.GET.success-200",
+          "400": "M6.01.r.session.get.GET.error-400",
+          "401": "M6.01.r.session.get.GET.error-401",
+          "404": "M6.01.r.session.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.session.get.GET.defaults",
+        "openapi": "M6.01.r.session.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.inbox.cancel",
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}/inbox/{inboxID}",
+      "source": "packages/protocol/src/groups/session.ts#L559",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1inbox~1{inboxID}/delete",
+      "operation_sha256": "29519e21b3f06e922320d25a93fe1bf6287e13b5f3fe6d45906420eb13da741c",
+      "scenario": "http-v232:session.inbox.cancel",
+      "exceptional": false,
+      "historical_operation": "session.inbox.cancel",
+      "parameters": [
+        "path.sessionID",
+        "path.inboxID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.inbox.cancel.DELETE.success-204",
+          "400": "M6.01.r.session.inbox.cancel.DELETE.error-400",
+          "401": "M6.01.r.session.inbox.cancel.DELETE.error-401",
+          "404": "M6.01.r.session.inbox.cancel.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.session.inbox.cancel.DELETE.defaults",
+        "openapi": "M6.01.r.session.inbox.cancel.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "session.inbox.list",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/inbox",
+      "source": "packages/protocol/src/groups/session.ts#L545",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1inbox/get",
+      "operation_sha256": "c16e3214a80f42520cadd5a6e3d3c797e46fb15979739b2356bdaa1912b2ba47",
+      "scenario": "http-v232:session.inbox.list",
+      "exceptional": false,
+      "historical_operation": "session.inbox.list",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.inbox.list.GET.success-200",
+          "400": "M6.01.r.session.inbox.list.GET.error-400",
+          "401": "M6.01.r.session.inbox.list.GET.error-401",
+          "404": "M6.01.r.session.inbox.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.session.inbox.list.GET.defaults",
+        "openapi": "M6.01.r.session.inbox.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.inbox.update",
+      "method": "PATCH",
+      "path": "/api/session/{sessionID}/inbox/{inboxID}",
+      "source": "packages/protocol/src/groups/session.ts#L572",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1inbox~1{inboxID}/patch",
+      "operation_sha256": "065cd64fd428dbc4531c39f3afd4381c0b2fe811fe4bde1233d1a6148973e9b4",
+      "scenario": "http-v232:session.inbox.update",
+      "exceptional": false,
+      "historical_operation": "session.inbox.update",
+      "parameters": [
+        "path.sessionID",
+        "path.inboxID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.inbox.update.PATCH.success-204",
+          "400": "M6.01.r.session.inbox.update.PATCH.error-400",
+          "401": "M6.01.r.session.inbox.update.PATCH.error-401",
+          "404": "M6.01.r.session.inbox.update.PATCH.error-404",
+          "409": "M6.01.r.session.inbox.update.PATCH.error-409"
+        },
+        "defaults": "M6.01.r.session.inbox.update.PATCH.defaults",
+        "openapi": "M6.01.r.session.inbox.update.PATCH.openapi"
+      }
+    },
+    {
+      "operation": "session.interrupt",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/interrupt",
+      "source": "packages/protocol/src/groups/session.ts#L679",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1interrupt/post",
+      "operation_sha256": "67982dd29974beeb9244ec1b59a6707b7c451665ad312f38c7f0b32867792c94",
+      "scenario": "http-v232:session.interrupt",
+      "exceptional": false,
+      "historical_operation": "session.interrupt",
+      "parameters": [
+        "path.sessionID",
+        "query.resume"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.interrupt.POST.success-200",
+          "400": "M6.01.r.session.interrupt.POST.error-400",
+          "401": "M6.01.r.session.interrupt.POST.error-401",
+          "404": "M6.01.r.session.interrupt.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.interrupt.POST.defaults",
+        "openapi": "M6.01.r.session.interrupt.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.list",
+      "method": "GET",
+      "path": "/api/session",
+      "source": "packages/protocol/src/groups/session.ts#L128",
+      "openapi": "/paths/~1api~1session/get",
+      "operation_sha256": "d342b61981af0a75a03fc1229f9295824081b8ad6bdea3cd6bec47952510191c",
+      "scenario": "http-v232:session.list",
+      "exceptional": false,
+      "historical_operation": "session.list",
+      "parameters": [
+        "query.limit",
+        "query.order",
+        "query.search",
+        "query.parentID",
+        "query.archived",
+        "query.directory",
+        "query.project",
+        "query.subpath",
+        "query.cursor"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.list.GET.success-200",
+          "400": "M6.01.r.session.list.GET.error-400",
+          "401": "M6.01.r.session.list.GET.error-401"
+        },
+        "defaults": "M6.01.r.session.list.GET.defaults",
+        "openapi": "M6.01.r.session.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.message.get",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/message/{messageID}",
+      "source": "packages/protocol/src/groups/session.ts#L712",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1message~1{messageID}/get",
+      "operation_sha256": "4ab559ac0bed224c75dd61ec3aa85f0342a037ad553fd928a5d615c650c3efa6",
+      "scenario": "http-v232:session.message.get",
+      "exceptional": false,
+      "historical_operation": "session.message.get",
+      "parameters": [
+        "path.sessionID",
+        "path.messageID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.message.get.GET.success-200",
+          "400": "M6.01.r.session.message.get.GET.error-400",
+          "401": "M6.01.r.session.message.get.GET.error-401",
+          "404": "M6.01.r.session.message.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.session.message.get.GET.defaults",
+        "openapi": "M6.01.r.session.message.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.message.list",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/message",
+      "source": "packages/protocol/src/groups/message.ts#L102",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1message/get",
+      "operation_sha256": "70721b189d58950ea41bb2eac57eae3568ca42c7d6ec758c9306a2ee7e1c1635",
+      "scenario": "http-v232:session.message.list",
+      "exceptional": false,
+      "historical_operation": "session.message.list",
+      "parameters": [
+        "path.sessionID",
+        "query.limit",
+        "query.order",
+        "query.cursor",
+        "query.type"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.message.list.GET.success-200",
+          "400": "M6.01.r.session.message.list.GET.error-400",
+          "401": "M6.01.r.session.message.list.GET.error-401",
+          "404": "M6.01.r.session.message.list.GET.error-404",
+          "500": "M6.01.r.session.message.list.GET.error-500"
+        },
+        "defaults": "M6.01.r.session.message.list.GET.defaults",
+        "openapi": "M6.01.r.session.message.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.move",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/move",
+      "source": "packages/protocol/src/groups/session.ts#L328",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1move/post",
+      "operation_sha256": "afc6a4a9233a0c5fb67308ce40c9ddb9b6a83b9c1fbb5e7915ab87411eb742ea",
+      "scenario": "http-v232:session.move",
+      "exceptional": false,
+      "historical_operation": "session.move",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.move.POST.success-204",
+          "400": "M6.01.r.session.move.POST.error-400",
+          "401": "M6.01.r.session.move.POST.error-401",
+          "404": "M6.01.r.session.move.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.move.POST.defaults",
+        "openapi": "M6.01.r.session.move.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.permission.create",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/permission",
+      "source": "packages/protocol/src/groups/permission.ts#L88",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1permission/post",
+      "operation_sha256": "839b7b53e3880dff3e6bb6d1cbcb517ae797d76489dc21c41266bbc65ddd83d9",
+      "scenario": "http-v232:session.permission.create",
+      "exceptional": false,
+      "historical_operation": "session.permission.create",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.permission.create.POST.success-200",
+          "400": "M6.01.r.session.permission.create.POST.error-400",
+          "401": "M6.01.r.session.permission.create.POST.error-401",
+          "404": "M6.01.r.session.permission.create.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.permission.create.POST.defaults",
+        "openapi": "M6.01.r.session.permission.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.permission.get",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/permission/{requestID}",
+      "source": "packages/protocol/src/groups/permission.ts#L127",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1permission~1{requestID}/get",
+      "operation_sha256": "027d53207bac9b49b33aeca3dd3f80110a9ae75c4e222d7cf978e457b5a1967a",
+      "scenario": "http-v232:session.permission.get",
+      "exceptional": false,
+      "historical_operation": "session.permission.get",
+      "parameters": [
+        "path.sessionID",
+        "path.requestID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.permission.get.GET.success-200",
+          "400": "M6.01.r.session.permission.get.GET.error-400",
+          "401": "M6.01.r.session.permission.get.GET.error-401",
+          "404": "M6.01.r.session.permission.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.session.permission.get.GET.defaults",
+        "openapi": "M6.01.r.session.permission.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.permission.list",
+      "method": "GET",
+      "path": "/api/session/{sessionID}/permission",
+      "source": "packages/protocol/src/groups/permission.ts#L114",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1permission/get",
+      "operation_sha256": "3090b2053a3dcc3775b2198f2c0b3612a24e3130b80806ff0cba797dd7331863",
+      "scenario": "http-v232:session.permission.list",
+      "exceptional": false,
+      "historical_operation": "session.permission.list",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.permission.list.GET.success-200",
+          "400": "M6.01.r.session.permission.list.GET.error-400",
+          "401": "M6.01.r.session.permission.list.GET.error-401",
+          "404": "M6.01.r.session.permission.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.session.permission.list.GET.defaults",
+        "openapi": "M6.01.r.session.permission.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "session.permission.reply",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/permission/{requestID}/reply",
+      "source": "packages/protocol/src/groups/permission.ts#L142",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1permission~1{requestID}~1reply/post",
+      "operation_sha256": "c78f1eb6dc72b22fea87fb7e381d92f5167e6d638c15c004c2c20534f245911f",
+      "scenario": "http-v232:session.permission.reply",
+      "exceptional": false,
+      "historical_operation": "session.permission.reply",
+      "parameters": [
+        "path.sessionID",
+        "path.requestID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.permission.reply.POST.success-204",
+          "400": "M6.01.r.session.permission.reply.POST.error-400",
+          "401": "M6.01.r.session.permission.reply.POST.error-401",
+          "404": "M6.01.r.session.permission.reply.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.permission.reply.POST.defaults",
+        "openapi": "M6.01.r.session.permission.reply.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.prompt",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/prompt",
+      "source": "packages/protocol/src/groups/session.ts#L342",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1prompt/post",
+      "operation_sha256": "7b68d6655e4369bb612497868694d10ba181c09d98688a3a860ea62d2367d619",
+      "scenario": "http-v232:session.prompt",
+      "exceptional": false,
+      "historical_operation": "session.prompt",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.prompt.POST.success-200",
+          "400": "M6.01.r.session.prompt.POST.error-400",
+          "401": "M6.01.r.session.prompt.POST.error-401",
+          "404": "M6.01.r.session.prompt.POST.error-404",
+          "409": "M6.01.r.session.prompt.POST.error-409"
+        },
+        "defaults": "M6.01.r.session.prompt.POST.defaults",
+        "openapi": "M6.01.r.session.prompt.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.remove",
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}",
+      "source": "packages/protocol/src/groups/session.ts#L250",
+      "openapi": "/paths/~1api~1session~1{sessionID}/delete",
+      "operation_sha256": "b56b67737b822975b9de376a0472c36ccd909258e679472dc29113a3b211ceef",
+      "scenario": "http-v232:session.remove",
+      "exceptional": false,
+      "historical_operation": "session.remove",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.remove.DELETE.success-204",
+          "400": "M6.01.r.session.remove.DELETE.error-400",
+          "401": "M6.01.r.session.remove.DELETE.error-401",
+          "404": "M6.01.r.session.remove.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.session.remove.DELETE.defaults",
+        "openapi": "M6.01.r.session.remove.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "session.revert.clear",
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}/revert",
+      "source": "packages/protocol/src/groups/session.ts#L491",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1revert/delete",
+      "operation_sha256": "05ba789fb2737fec89f88c65d25dcda5810f60eab7495db2368a1768d388d98b",
+      "scenario": "http-v232:session.revert.clear",
+      "exceptional": false,
+      "historical_operation": "session.revert.clear",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.revert.clear.DELETE.success-204",
+          "400": "M6.01.r.session.revert.clear.DELETE.error-400",
+          "401": "M6.01.r.session.revert.clear.DELETE.error-401",
+          "404": "M6.01.r.session.revert.clear.DELETE.error-404",
+          "409": "M6.01.r.session.revert.clear.DELETE.error-409",
+          "500": "M6.01.r.session.revert.clear.DELETE.error-500"
+        },
+        "defaults": "M6.01.r.session.revert.clear.DELETE.defaults",
+        "openapi": "M6.01.r.session.revert.clear.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "session.revert.commit",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/revert/commit",
+      "source": "packages/protocol/src/groups/session.ts#L500",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1revert~1commit/post",
+      "operation_sha256": "f66c9c3d00bda26a512f86aa95b31a3489600902e3052f817e77f5263e5d9cfa",
+      "scenario": "http-v232:session.revert.commit",
+      "exceptional": false,
+      "historical_operation": "session.revert.commit",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.revert.commit.POST.success-204",
+          "400": "M6.01.r.session.revert.commit.POST.error-400",
+          "401": "M6.01.r.session.revert.commit.POST.error-401",
+          "404": "M6.01.r.session.revert.commit.POST.error-404",
+          "409": "M6.01.r.session.revert.commit.POST.error-409"
+        },
+        "defaults": "M6.01.r.session.revert.commit.POST.defaults",
+        "openapi": "M6.01.r.session.revert.commit.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.revert.stage",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/revert/stage",
+      "source": "packages/protocol/src/groups/session.ts#L475",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1revert~1stage/post",
+      "operation_sha256": "9338afff5722c822b38c2b034ccada678abd5332fb43efd2dd24ba33f9fbb12a",
+      "scenario": "http-v232:session.revert.stage",
+      "exceptional": false,
+      "historical_operation": "session.revert.stage",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.revert.stage.POST.success-200",
+          "400": "M6.01.r.session.revert.stage.POST.error-400",
+          "401": "M6.01.r.session.revert.stage.POST.error-401",
+          "404": "M6.01.r.session.revert.stage.POST.error-404",
+          "409": "M6.01.r.session.revert.stage.POST.error-409",
+          "500": "M6.01.r.session.revert.stage.POST.error-500"
+        },
+        "defaults": "M6.01.r.session.revert.stage.POST.defaults",
+        "openapi": "M6.01.r.session.revert.stage.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.shell",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/shell",
+      "source": "packages/protocol/src/groups/session.ts#L424",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1shell/post",
+      "operation_sha256": "863eebc2725cb1fd7b423fafa5d23cd704e7de4a0a1cda8772e6c2d39657a974",
+      "scenario": "http-v232:session.shell",
+      "exceptional": false,
+      "historical_operation": "session.shell",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.shell.POST.success-204",
+          "400": "M6.01.r.session.shell.POST.error-400",
+          "401": "M6.01.r.session.shell.POST.error-401",
+          "404": "M6.01.r.session.shell.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.shell.POST.defaults",
+        "openapi": "M6.01.r.session.shell.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.switchAgent",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/agent",
+      "source": "packages/protocol/src/groups/session.ts#L278",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1agent/post",
+      "operation_sha256": "5f16e5e5e8fc872bede53465535ee19c891af23287182e8dbba5f0cc14cb9c2e",
+      "scenario": "http-v232:session.switchAgent",
+      "exceptional": false,
+      "historical_operation": "session.switchAgent",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.switchAgent.POST.success-204",
+          "400": "M6.01.r.session.switchAgent.POST.error-400",
+          "401": "M6.01.r.session.switchAgent.POST.error-401",
+          "404": "M6.01.r.session.switchAgent.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.switchAgent.POST.defaults",
+        "openapi": "M6.01.r.session.switchAgent.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.switchModel",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/model",
+      "source": "packages/protocol/src/groups/session.ts#L292",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1model/post",
+      "operation_sha256": "6456f65f29c2dcdb1b7722d0796df7f557ca89c0bd3d7f48d58e9b546f86b235",
+      "scenario": "http-v232:session.switchModel",
+      "exceptional": false,
+      "historical_operation": "session.switchModel",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.switchModel.POST.success-204",
+          "400": "M6.01.r.session.switchModel.POST.error-400",
+          "401": "M6.01.r.session.switchModel.POST.error-401",
+          "404": "M6.01.r.session.switchModel.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.switchModel.POST.defaults",
+        "openapi": "M6.01.r.session.switchModel.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.synthetic",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/synthetic",
+      "source": "packages/protocol/src/groups/session.ts#L403",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1synthetic/post",
+      "operation_sha256": "4ae6ca39df108955f88b1198b21cc7ebfe642b3a4f2586b7727734ddc5655e7b",
+      "scenario": "http-v232:session.synthetic",
+      "exceptional": false,
+      "historical_operation": "session.synthetic",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.session.synthetic.POST.success-200",
+          "400": "M6.01.r.session.synthetic.POST.error-400",
+          "401": "M6.01.r.session.synthetic.POST.error-401",
+          "404": "M6.01.r.session.synthetic.POST.error-404",
+          "409": "M6.01.r.session.synthetic.POST.error-409"
+        },
+        "defaults": "M6.01.r.session.synthetic.POST.defaults",
+        "openapi": "M6.01.r.session.synthetic.POST.openapi"
+      }
+    },
+    {
+      "operation": "session.update",
+      "method": "PATCH",
+      "path": "/api/session/{sessionID}",
+      "source": "packages/protocol/src/groups/session.ts#L306",
+      "openapi": "/paths/~1api~1session~1{sessionID}/patch",
+      "operation_sha256": "32f0feaadf6857eff0ffd920cb478db627b50b279c7c6dbd0bcf13a648e65131",
+      "scenario": "http-v232:session.update",
+      "exceptional": false,
+      "historical_operation": "session.update",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.update.PATCH.success-204",
+          "400": "M6.01.r.session.update.PATCH.error-400",
+          "401": "M6.01.r.session.update.PATCH.error-401",
+          "404": "M6.01.r.session.update.PATCH.error-404"
+        },
+        "defaults": "M6.01.r.session.update.PATCH.defaults",
+        "openapi": "M6.01.r.session.update.PATCH.openapi"
+      }
+    },
+    {
+      "operation": "session.view",
+      "method": "POST",
+      "path": "/api/session/{sessionID}/view",
+      "source": "packages/protocol/src/groups/session.ts#L817",
+      "openapi": "/paths/~1api~1session~1{sessionID}~1view/post",
+      "operation_sha256": "b5701d12aa08764092ad6ab8f2f0d18815e68d045d4ea4bffb1013be3fa16704",
+      "scenario": "http-v232:session.view",
+      "exceptional": false,
+      "historical_operation": "session.view",
+      "parameters": [
+        "path.sessionID"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.session.view.POST.success-204",
+          "400": "M6.01.r.session.view.POST.error-400",
+          "401": "M6.01.r.session.view.POST.error-401",
+          "404": "M6.01.r.session.view.POST.error-404"
+        },
+        "defaults": "M6.01.r.session.view.POST.defaults",
+        "openapi": "M6.01.r.session.view.POST.openapi"
+      }
+    },
+    {
+      "operation": "shell.create",
+      "method": "POST",
+      "path": "/api/shell",
+      "source": "packages/protocol/src/groups/shell.ts#L24",
+      "openapi": "/paths/~1api~1shell/post",
+      "operation_sha256": "5ce44b9ffd94d28eb6cc105a9183aee07b6793444438ec0814bbeea08a8d166e",
+      "scenario": "http-v232:shell.create",
+      "exceptional": false,
+      "historical_operation": "shell.create",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.shell.create.POST.success-200",
+          "400": "M6.01.r.shell.create.POST.error-400",
+          "401": "M6.01.r.shell.create.POST.error-401",
+          "404": "M6.01.r.shell.create.POST.error-404"
+        },
+        "defaults": "M6.01.r.shell.create.POST.defaults",
+        "openapi": "M6.01.r.shell.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "shell.get",
+      "method": "GET",
+      "path": "/api/shell/{id}",
+      "source": "packages/protocol/src/groups/shell.ts#L40",
+      "openapi": "/paths/~1api~1shell~1{id}/get",
+      "operation_sha256": "4fe9f39d856ca56d119b1c52010c98ef0403348dcee637345f77d31b48bc10d9",
+      "scenario": "http-v232:shell.get",
+      "exceptional": false,
+      "historical_operation": "shell.get",
+      "parameters": [
+        "path.id",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.shell.get.GET.success-200",
+          "400": "M6.01.r.shell.get.GET.error-400",
+          "401": "M6.01.r.shell.get.GET.error-401",
+          "404": "M6.01.r.shell.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.shell.get.GET.defaults",
+        "openapi": "M6.01.r.shell.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "shell.list",
+      "method": "GET",
+      "path": "/api/shell",
+      "source": "packages/protocol/src/groups/shell.ts#L10",
+      "openapi": "/paths/~1api~1shell/get",
+      "operation_sha256": "9bcb17d0b4b99e57cd5a121a1691c66b910b5262601733e2c986dfb08ea64721",
+      "scenario": "http-v232:shell.list",
+      "exceptional": false,
+      "historical_operation": "shell.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.shell.list.GET.success-200",
+          "400": "M6.01.r.shell.list.GET.error-400",
+          "401": "M6.01.r.shell.list.GET.error-401",
+          "404": "M6.01.r.shell.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.shell.list.GET.defaults",
+        "openapi": "M6.01.r.shell.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "shell.output",
+      "method": "GET",
+      "path": "/api/shell/{id}/output",
+      "source": "packages/protocol/src/groups/shell.ts#L56",
+      "openapi": "/paths/~1api~1shell~1{id}~1output/get",
+      "operation_sha256": "51885f917287f63fd79ac3c2b4a7c6e2135ca3267a12a0eae9877465c64dccf7",
+      "scenario": "http-v232:shell.output",
+      "exceptional": false,
+      "historical_operation": "shell.output",
+      "parameters": [
+        "path.id",
+        "query.location",
+        "query.cursor",
+        "query.limit"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.shell.output.GET.success-200",
+          "400": "M6.01.r.shell.output.GET.error-400",
+          "401": "M6.01.r.shell.output.GET.error-401",
+          "404": "M6.01.r.shell.output.GET.error-404"
+        },
+        "defaults": "M6.01.r.shell.output.GET.defaults",
+        "openapi": "M6.01.r.shell.output.GET.openapi"
+      }
+    },
+    {
+      "operation": "shell.remove",
+      "method": "DELETE",
+      "path": "/api/shell/{id}",
+      "source": "packages/protocol/src/groups/shell.ts#L72",
+      "openapi": "/paths/~1api~1shell~1{id}/delete",
+      "operation_sha256": "044820f2f41d213365362e4e35a621544d1632c37818f0ca0f0169d9c39ae888",
+      "scenario": "http-v232:shell.remove",
+      "exceptional": false,
+      "historical_operation": "shell.remove",
+      "parameters": [
+        "path.id",
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.shell.remove.DELETE.success-204",
+          "400": "M6.01.r.shell.remove.DELETE.error-400",
+          "401": "M6.01.r.shell.remove.DELETE.error-401",
+          "404": "M6.01.r.shell.remove.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.shell.remove.DELETE.defaults",
+        "openapi": "M6.01.r.shell.remove.DELETE.openapi"
+      }
+    },
+    {
+      "operation": "skill.list",
+      "method": "GET",
+      "path": "/api/skill",
+      "source": "packages/protocol/src/groups/skill.ts#L9",
+      "openapi": "/paths/~1api~1skill/get",
+      "operation_sha256": "aa249d65bfcb04f3586fd73148cad510fe8d81cb8a2b4678fe9a9cc8c746682a",
+      "scenario": "http-v232:skill.list",
+      "exceptional": false,
+      "historical_operation": "skill.list",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.skill.list.GET.success-200",
+          "400": "M6.01.r.skill.list.GET.error-400",
+          "401": "M6.01.r.skill.list.GET.error-401",
+          "404": "M6.01.r.skill.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.skill.list.GET.defaults",
+        "openapi": "M6.01.r.skill.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "vcs.base",
+      "method": "GET",
+      "path": "/api/vcs/base",
+      "source": "packages/protocol/src/groups/vcs.ts#L67",
+      "openapi": "/paths/~1api~1vcs~1base/get",
+      "operation_sha256": "191103d41f29f484c15c5d6b1651770d8003a4647b7312b3bf6eefc177de0c7c",
+      "scenario": "http-v232:vcs.base",
+      "exceptional": false,
+      "historical_operation": "vcs.base",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.vcs.base.GET.success-200",
+          "400": "M6.01.r.vcs.base.GET.error-400",
+          "401": "M6.01.r.vcs.base.GET.error-401",
+          "404": "M6.01.r.vcs.base.GET.error-404",
+          "503": "M6.01.r.vcs.base.GET.error-503"
+        },
+        "defaults": "M6.01.r.vcs.base.GET.defaults",
+        "openapi": "M6.01.r.vcs.base.GET.openapi"
+      }
+    },
+    {
+      "operation": "vcs.branch.list",
+      "method": "GET",
+      "path": "/api/vcs/branch",
+      "source": "packages/protocol/src/groups/vcs.ts#L97",
+      "openapi": "/paths/~1api~1vcs~1branch/get",
+      "operation_sha256": "3d8d57b2e4812e97f5ce0d0726266911e00fc1bb4e6cbb5fc37e16fc8ee2cf96",
+      "scenario": "http-v232:vcs.branch.list",
+      "exceptional": false,
+      "historical_operation": "vcs.branch.list",
+      "parameters": [
+        "query.location",
+        "query.search",
+        "query.limit"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.vcs.branch.list.GET.success-200",
+          "400": "M6.01.r.vcs.branch.list.GET.error-400",
+          "401": "M6.01.r.vcs.branch.list.GET.error-401",
+          "404": "M6.01.r.vcs.branch.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.vcs.branch.list.GET.defaults",
+        "openapi": "M6.01.r.vcs.branch.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "vcs.diff",
+      "method": "GET",
+      "path": "/api/vcs/diff",
+      "source": "packages/protocol/src/groups/vcs.ts#L111",
+      "openapi": "/paths/~1api~1vcs~1diff/get",
+      "operation_sha256": "ce039f5b8cc517195e18cfe0d03750d666e50d260db583cef04ec07c7c6185b0",
+      "scenario": "http-v232:vcs.diff",
+      "exceptional": false,
+      "historical_operation": "vcs.diff",
+      "parameters": [
+        "query.location",
+        "query.mode",
+        "query.base",
+        "query.context",
+        "query.untracked"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.vcs.diff.GET.success-200",
+          "400": "M6.01.r.vcs.diff.GET.error-400",
+          "401": "M6.01.r.vcs.diff.GET.error-401",
+          "404": "M6.01.r.vcs.diff.GET.error-404",
+          "503": "M6.01.r.vcs.diff.GET.error-503"
+        },
+        "defaults": "M6.01.r.vcs.diff.GET.defaults",
+        "openapi": "M6.01.r.vcs.diff.GET.openapi"
+      }
+    },
+    {
+      "operation": "vcs.get",
+      "method": "GET",
+      "path": "/api/vcs",
+      "source": "packages/protocol/src/groups/vcs.ts#L53",
+      "openapi": "/paths/~1api~1vcs/get",
+      "operation_sha256": "94e93cafde2f720ec65d4d57d7c67ea91fb19f6666cf69be3886a40e522e8e16",
+      "scenario": "http-v232:vcs.get",
+      "exceptional": false,
+      "historical_operation": "vcs.get",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.vcs.get.GET.success-200",
+          "400": "M6.01.r.vcs.get.GET.error-400",
+          "401": "M6.01.r.vcs.get.GET.error-401",
+          "404": "M6.01.r.vcs.get.GET.error-404"
+        },
+        "defaults": "M6.01.r.vcs.get.GET.defaults",
+        "openapi": "M6.01.r.vcs.get.GET.openapi"
+      }
+    },
+    {
+      "operation": "vcs.init",
+      "method": "POST",
+      "path": "/api/vcs/init",
+      "source": "packages/protocol/src/groups/vcs.ts#L37",
+      "openapi": "/paths/~1api~1vcs~1init/post",
+      "operation_sha256": "dfcf34c3d305bb9dc739b10a1169316153e025273d60ac3eb3c618708ca993d4",
+      "scenario": "http-v232:vcs.init",
+      "exceptional": false,
+      "historical_operation": null,
+      "parameters": [
+        "query.location",
+        "query.provider"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.vcs.init.POST.success-204",
+          "400": "M6.01.r.vcs.init.POST.error-400",
+          "401": "M6.01.r.vcs.init.POST.error-401",
+          "404": "M6.01.r.vcs.init.POST.error-404",
+          "409": "M6.01.r.vcs.init.POST.error-409",
+          "501": "M6.01.r.vcs.init.POST.error-501",
+          "503": "M6.01.r.vcs.init.POST.error-503"
+        },
+        "defaults": "M6.01.r.vcs.init.POST.defaults",
+        "openapi": "M6.01.r.vcs.init.POST.openapi"
+      }
+    },
+    {
+      "operation": "vcs.status",
+      "method": "GET",
+      "path": "/api/vcs/status",
+      "source": "packages/protocol/src/groups/vcs.ts#L83",
+      "openapi": "/paths/~1api~1vcs~1status/get",
+      "operation_sha256": "cd6aad253c954a8cb6e5670ebd085621510116669ad2251f3b3a5972b1e72f26",
+      "scenario": "http-v232:vcs.status",
+      "exceptional": false,
+      "historical_operation": "vcs.status",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.vcs.status.GET.success-200",
+          "400": "M6.01.r.vcs.status.GET.error-400",
+          "401": "M6.01.r.vcs.status.GET.error-401",
+          "404": "M6.01.r.vcs.status.GET.error-404"
+        },
+        "defaults": "M6.01.r.vcs.status.GET.defaults",
+        "openapi": "M6.01.r.vcs.status.GET.openapi"
+      }
+    },
+    {
+      "operation": "websearch.providers",
+      "method": "GET",
+      "path": "/api/websearch/provider",
+      "source": "packages/protocol/src/groups/websearch.ts#L10",
+      "openapi": "/paths/~1api~1websearch~1provider/get",
+      "operation_sha256": "39a875f1865b5d2b79460976ec17e94c29220f70312455bc2824c2fb446f79d1",
+      "scenario": "http-v232:websearch.providers",
+      "exceptional": false,
+      "historical_operation": "websearch.providers",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.websearch.providers.GET.success-200",
+          "400": "M6.01.r.websearch.providers.GET.error-400",
+          "401": "M6.01.r.websearch.providers.GET.error-401",
+          "404": "M6.01.r.websearch.providers.GET.error-404",
+          "503": "M6.01.r.websearch.providers.GET.error-503"
+        },
+        "defaults": "M6.01.r.websearch.providers.GET.defaults",
+        "openapi": "M6.01.r.websearch.providers.GET.openapi"
+      }
+    },
+    {
+      "operation": "websearch.query",
+      "method": "POST",
+      "path": "/api/websearch",
+      "source": "packages/protocol/src/groups/websearch.ts#L25",
+      "openapi": "/paths/~1api~1websearch/post",
+      "operation_sha256": "85d9f18fd5870908d7e679f38227b391510bf40e3658116a4a229966fb431be6",
+      "scenario": "http-v232:websearch.query",
+      "exceptional": false,
+      "historical_operation": "websearch.query",
+      "parameters": [
+        "query.location"
+      ],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.websearch.query.POST.success-200",
+          "400": "M6.01.r.websearch.query.POST.error-400",
+          "401": "M6.01.r.websearch.query.POST.error-401",
+          "404": "M6.01.r.websearch.query.POST.error-404",
+          "503": "M6.01.r.websearch.query.POST.error-503"
+        },
+        "defaults": "M6.01.r.websearch.query.POST.defaults",
+        "openapi": "M6.01.r.websearch.query.POST.openapi"
+      }
+    },
+    {
+      "operation": "worktree.create",
+      "method": "POST",
+      "path": "/api/worktree",
+      "source": "packages/protocol/src/groups/worktree.ts#L37",
+      "openapi": "/paths/~1api~1worktree/post",
+      "operation_sha256": "84a7b6d5f9d0b7be6f17beba334fd4a2371f227308a6ac482a9509075e79826e",
+      "scenario": "http-v232:worktree.create",
+      "exceptional": false,
+      "historical_operation": "worktree.create",
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.worktree.create.POST.success-200",
+          "400": "M6.01.r.worktree.create.POST.error-400",
+          "401": "M6.01.r.worktree.create.POST.error-401",
+          "404": "M6.01.r.worktree.create.POST.error-404"
+        },
+        "defaults": "M6.01.r.worktree.create.POST.defaults",
+        "openapi": "M6.01.r.worktree.create.POST.openapi"
+      }
+    },
+    {
+      "operation": "worktree.list",
+      "method": "GET",
+      "path": "/api/worktree",
+      "source": "packages/protocol/src/groups/worktree.ts#L23",
+      "openapi": "/paths/~1api~1worktree/get",
+      "operation_sha256": "bacd5972af21f341074dafe43b83615d515c028c3f0ab79879d87fe2d2ab3ee0",
+      "scenario": "http-v232:worktree.list",
+      "exceptional": false,
+      "historical_operation": "worktree.list",
+      "parameters": [
+        "query.projectID"
+      ],
+      "requestBody": false,
+      "keys": {
+        "responses": {
+          "200": "M6.01.r.worktree.list.GET.success-200",
+          "400": "M6.01.r.worktree.list.GET.error-400",
+          "401": "M6.01.r.worktree.list.GET.error-401",
+          "404": "M6.01.r.worktree.list.GET.error-404"
+        },
+        "defaults": "M6.01.r.worktree.list.GET.defaults",
+        "openapi": "M6.01.r.worktree.list.GET.openapi"
+      }
+    },
+    {
+      "operation": "worktree.refresh",
+      "method": "POST",
+      "path": "/api/worktree/refresh",
+      "source": "packages/protocol/src/groups/worktree.ts#L65",
+      "openapi": "/paths/~1api~1worktree~1refresh/post",
+      "operation_sha256": "b2812b88eedbe19e470d3188899c4ae028ef0e403ae0122ebcc96ee9546b9a99",
+      "scenario": "http-v232:worktree.refresh",
+      "exceptional": false,
+      "historical_operation": "worktree.refresh",
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.worktree.refresh.POST.success-204",
+          "400": "M6.01.r.worktree.refresh.POST.error-400",
+          "401": "M6.01.r.worktree.refresh.POST.error-401",
+          "404": "M6.01.r.worktree.refresh.POST.error-404"
+        },
+        "defaults": "M6.01.r.worktree.refresh.POST.defaults",
+        "openapi": "M6.01.r.worktree.refresh.POST.openapi"
+      }
+    },
+    {
+      "operation": "worktree.remove",
+      "method": "DELETE",
+      "path": "/api/worktree",
+      "source": "packages/protocol/src/groups/worktree.ts#L51",
+      "openapi": "/paths/~1api~1worktree/delete",
+      "operation_sha256": "13366f5afa35ae6cf661bdbe151186940e123270fbee2a430655bfc7e55d279b",
+      "scenario": "http-v232:worktree.remove",
+      "exceptional": false,
+      "historical_operation": "worktree.remove",
+      "parameters": [],
+      "requestBody": true,
+      "keys": {
+        "responses": {
+          "204": "M6.01.r.worktree.remove.DELETE.success-204",
+          "400": "M6.01.r.worktree.remove.DELETE.error-400",
+          "401": "M6.01.r.worktree.remove.DELETE.error-401",
+          "404": "M6.01.r.worktree.remove.DELETE.error-404"
+        },
+        "defaults": "M6.01.r.worktree.remove.DELETE.defaults",
+        "openapi": "M6.01.r.worktree.remove.DELETE.openapi"
+      }
+    }
+  ]
+}
