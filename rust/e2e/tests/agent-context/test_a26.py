@@ -43,6 +43,11 @@ class AgentContextA26(unittest.TestCase):
                     self.assertIn(result["agent"]["data"], result["list"]["data"])
                     self.assertFalse(healthy_marker.exists())
 
+                def reload_healthy():
+                    result = invoke(healthy, "reload")
+                    self.assertIs(result["voidResult"], True)
+                    self.assertGreater(result["after"], result["before"])
+
                 before = invoke(broken, "read")
                 self.assertTrue(before["checks"])
                 for check in before["checks"]:
@@ -52,22 +57,25 @@ class AgentContextA26(unittest.TestCase):
                         self.assertNotIn("a26-broken-agent", check[stage]["ids"])
                         self.assertNotIn("a26-partial-agent", check[stage]["ids"])
                     self.assertNotIn("a26-removed", check["before"]["ids"])
-                    self.assertIn("a26-removed", check["added"]["ids"])
-                    self.assertNotIn("a26-removed", check["removed"]["ids"])
+                    self.assertEqual(check["added"]["ids"], [*check["before"]["ids"], "a26-removed"])
+                    self.assertEqual(check["removed"]["ids"], check["before"]["ids"])
                 self.assertEqual(before["agent"]["location"]["directory"], str(workspace))
                 self.assertEqual(before["agent"]["data"]["id"], "a26-broken-agent")
                 self.assertEqual(before["agent"]["data"]["description"], "A26 broken agent")
                 self.assertEqual(invoke(broken, "ping"), "pong")
                 initial = invoke(healthy, "read")
                 assert_healthy(initial)
-                self.assertEqual(initial["missing"], [False, True])
+                partial_error = {"error": "Agent not found: a26-partial-agent"}
+                self.assertEqual(initial["lookups"], [{"response": before["agent"]}, partial_error])
                 self.assertIn(before["agent"]["data"], initial["list"]["data"])
-                self.assertNotIn("a26-removed", [item["id"] for item in initial["list"]["data"]])
+                ids = [item["id"] for item in initial["list"]["data"]]
+                self.assertNotIn("a26-removed", ids)
+                self.assertNotIn("a26-partial-agent", ids)
                 self.assertFalse(broken_marker.exists())
                 self.assertFalse(reads.exists())
 
                 self.assertEqual(invoke(broken, "fail"), "failure enabled")
-                self.assertIs(invoke(healthy, "reload")["voidResult"], True)
+                reload_healthy()
                 failed = wait_for_failed_plugin(bridge, instance, healthy, broken)
                 self.assertEqual(failed["status"], "failed")
                 self.assertEqual(
@@ -90,14 +98,14 @@ class AgentContextA26(unittest.TestCase):
                         invoke(broken, "ping")
                     result = invoke(healthy, "read")
                     assert_healthy(result)
-                    self.assertEqual(result["missing"], [True, True])
+                    self.assertEqual(result["lookups"], [{"error": "Agent not found: a26-broken-agent"}, partial_error])
                     ids = [item["id"] for item in result["list"]["data"]]
                     self.assertNotIn("a26-broken-agent", ids)
                     self.assertNotIn("a26-partial-agent", ids)
                     assert_single_marker(self, broken_marker)
 
                 assert_isolated()
-                self.assertIs(invoke(healthy, "reload")["voidResult"], True)
+                reload_healthy()
                 assert_isolated()
                 bridge.dispose(instance)
                 wait_for_single_marker(healthy_marker)

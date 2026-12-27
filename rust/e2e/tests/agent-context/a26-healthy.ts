@@ -14,7 +14,9 @@ const definition = Rpc.define({
 export default Plugin.define({
   id: "fixture.agent-context.a26.healthy",
   async setup(ctx) {
+    let calls = 0
     await ctx.agent.transform((editor) => {
+      calls += 1
       editor.update("a26-healthy-agent", (agent) => {
         agent.description = "A26 healthy agent"
         agent.mode = "primary"
@@ -24,18 +26,20 @@ export default Plugin.define({
       read: async () => ({
         agent: await ctx.agent.get({ agentID: "a26-healthy-agent" }),
         list: await ctx.agent.list(),
-        missing: await Promise.all(
-          ["a26-broken-agent", "a26-partial-agent"].map(async (agentID) => {
-            try {
-              await ctx.agent.get({ agentID })
-              return false
-            } catch {
-              return true
-            }
-          }),
+        lookups: await Promise.all(
+          ["a26-broken-agent", "a26-partial-agent"].map((agentID) =>
+            ctx.agent.get({ agentID }).then(
+              (response) => ({ response }),
+              (reason: unknown) => ({ error: reason instanceof Error ? reason.message : String(reason) }),
+            ),
+          ),
         ),
       }),
-      reload: async () => ({ voidResult: (await ctx.agent.reload()) === undefined }),
+      reload: async () => {
+        const before = calls
+        const voidResult = (await ctx.agent.reload()) === undefined
+        return { before, after: calls, voidResult }
+      },
       plugins: async () => {
         const result = await ctx.plugin.list()
         return result.data

@@ -44,7 +44,7 @@ export default Plugin.define({
       const snapshot = {
         array: Array.isArray(agents),
         agents: agents
-          .filter((agent) => agent.id === "a26-partial-agent")
+          .filter((agent) => agent.id.toString() === "a26-partial-agent")
           .map((agent) => ({ id: agent.id, mode: agent.mode, description: agent.description })),
       }
       appendFileSync(`${ctx.location.directory}/a26-reads.jsonl`, JSON.stringify(snapshot) + "\n")
