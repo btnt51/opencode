@@ -45,6 +45,7 @@ class AgentContextA51(unittest.TestCase):
                 assert_single_marker(self, marker)
                 bridge.close()
                 assert_single_marker(self, marker)
+                assert_single_marker(self, workspace / "a51-scope-marker")
                 self.assertFalse((workspace / "a51-executed").exists())
 
     def test_scoped_replacement_over_http(self):
@@ -113,8 +114,8 @@ class AgentContextA51(unittest.TestCase):
         basic = "Basic " + base64.b64encode(f"opencode:{token}".encode()).decode()
         query = urlencode({"location[directory]": str(workspace)})
 
-        def post(path, body, auth):
-            connection = HTTPConnection(parsed.hostname, parsed.port, timeout=10)
+        def post(path, body, auth, timeout=10):
+            connection = HTTPConnection(parsed.hostname, parsed.port, timeout=timeout)
             try:
                 connection.request("POST", path, json.dumps(body), {
                     "Authorization": auth, "Content-Type": "application/json",
@@ -127,11 +128,17 @@ class AgentContextA51(unittest.TestCase):
         def rpc(method):
             deadline = time.monotonic() + 10
             while True:
-                status, raw = post(f"/api/rpc/fixture.agent-context.a51/{method}?{query}", {"input": {}}, basic)
-                if method != "baseline" or status == 200 or time.monotonic() >= deadline:
-                    self.assertEqual(status, 200, method)
-                    return json.loads(raw)["output"]
-                time.sleep(0.05)
+                remaining = deadline - time.monotonic()
+                self.assertGreater(remaining, 0, method)
+                status, raw = post(
+                    f"/api/rpc/fixture.agent-context.a51/{method}?{query}", {"input": {}}, basic, remaining,
+                )
+                self.assertLessEqual(time.monotonic(), deadline, method)
+                if method == "baseline" and status == 400 and json.loads(raw).get("type") == "rpc.unavailable":
+                    time.sleep(min(0.05, max(0, deadline - time.monotonic())))
+                    continue
+                self.assertEqual(status, 200, method)
+                return json.loads(raw)["output"]
 
         self.check_scope(workspace, rpc)
         status, _ = post("/experimental/m2/command", {"id": "close", "op": "close"}, "Bearer " + token)
@@ -141,6 +148,7 @@ class AgentContextA51(unittest.TestCase):
             reader.join(timeout=5)
             self.assertFalse(reader.is_alive(), "server output did not reach EOF")
         assert_single_marker(self, workspace / "a51-marker")
+        assert_single_marker(self, workspace / "a51-scope-marker")
         self.assertFalse((workspace / "a51-executed").exists())
 
     def check_scope(self, workspace, rpc):
@@ -170,6 +178,8 @@ class AgentContextA51(unittest.TestCase):
         check_catalog("inside", "second")
         check_catalog("read", "first")
         checks = invoke("checks")
+        self.assertIs(checks["scopeFinalized"], True)
+        assert_single_marker(self, workspace / "a51-scope-marker")
         for key in ("x", "y", "replacement"):
             self.assertTrue(checks[key])
             self.assertTrue(all(result is True for result in checks[key]))
