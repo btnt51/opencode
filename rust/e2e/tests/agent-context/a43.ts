@@ -1,3 +1,4 @@
+import { appendFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin/effect"
 import { Command } from "@opencode/schema/command"
@@ -10,6 +11,7 @@ const definition = Rpc.define({
   methods: {
     baseline: { input: Schema.Unknown, output: catalog },
     read: { input: Schema.Unknown, output: catalog },
+    calls: { input: Schema.Unknown, output: Schema.Array(Schema.String) },
     reload: {
       input: Schema.Unknown,
       output: Schema.Struct({ calls: Schema.Array(Schema.String), isUndefined: Schema.Boolean }),
@@ -28,19 +30,27 @@ export default Plugin.define({
     ))
     const baseline = yield* ctx.command.list()
     const calls: string[] = []
+    let revision = 0
+    const description = (text: string) => revision === 0 ? text : `${text} v${revision}`
+    const execute = () => {
+      appendFileSync(`${ctx.location.directory}/a43-executed`, "executed\n")
+      return Effect.void
+    }
     const a = yield* ctx.command.transform((editor) => {
       calls.push("A")
-      editor.add({ name: "dc-command", description: "fixture command", execute: () => Effect.void })
+      editor.add({ name: "dc-command", description: description("fixture command"), execute })
     })
     const b = yield* ctx.command.transform((editor) => {
       calls.push("B")
-      editor.add({ name: "dc-b", description: "second command", execute: () => Effect.void })
+      editor.add({ name: "dc-b", description: description("second command"), execute })
     })
 
     yield* ctx.rpc.register(definition, {
       baseline: () => Effect.succeed(baseline),
       read: () => ctx.command.list().pipe(Effect.orDie),
+      calls: () => Effect.succeed([...calls]),
       reload: () => Effect.gen(function* () {
+        revision += 1
         calls.length = 0
         const result = yield* ctx.command.reload()
         return { calls: [...calls], isUndefined: result === undefined }
