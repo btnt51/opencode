@@ -21,6 +21,8 @@ export default Plugin.define({
     const baseline = await ctx.command.list()
     const calls: string[] = []
     const checks: boolean[] = []
+    const contents = (map: unknown, description: string) =>
+      map instanceof Map && map.get("a49-x")?.description === description && map.get("a49-y")?.description === "other"
     const execute = async () => {
       appendFileSync(`${ctx.location.directory}/a49-executed`, "executed\n")
     }
@@ -30,11 +32,13 @@ export default Plugin.define({
       checks.push(x instanceof Map && x.has("a49-x"))
       const y: unknown = editor.add({ name: "a49-y", description: "other", execute })
       checks.push(y instanceof Map && y.has("a49-y"))
+      checks.push(x === y, contents(y, "first"))
     })
     const b = await ctx.command.transform((editor) => {
       calls.push("B")
       const replacement: unknown = editor.add({ name: "a49-x", description: "second", execute })
       checks.push(replacement instanceof Map && replacement.has("a49-x"))
+      checks.push(contents(replacement, "second"))
     })
     await ctx.rpc.register(definition, {
       baseline: async () => baseline,
