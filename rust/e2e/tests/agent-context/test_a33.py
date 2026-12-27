@@ -106,6 +106,29 @@ class AgentContextA33(unittest.TestCase):
             for call in initial["calls"]:
                 self.assertEqual(call, creation)
             self.assert_public(initial, workspace, False)
+
+            early = invoke("removeMissing")
+            self.assertTrue(early["calls"])
+            self.assertEqual(len(early["calls"]) % 2, 0)
+            for index in range(0, len(early["calls"]), 2):
+                first, second = early["calls"][index:index + 2]
+                self.assertEqual(first, creation)
+                self.assertEqual(second["name"], "B")
+                self.assertEqual(second["before"], creation["selected"])
+                self.assertEqual(len(second["steps"]), 1)
+                step = second["steps"][0]
+                self.assertEqual(step["id"], "a33-missing")
+                self.assertIs(step["returnedUndefined"], True)
+                self.assertEqual(step["state"], second["before"])
+            restored = invoke("disposeB")
+            self.assertTrue(restored["calls"])
+            for call in restored["calls"]:
+                self.assertEqual(call, creation)
+            for result in (early, restored):
+                self.assert_public(result, workspace, False)
+                self.assertEqual(result["list"], initial["list"])
+                self.assertEqual(result["gets"], initial["gets"])
+
             agents = initial["list"]["data"]
             fallback = [
                 initial["gets"][IDS.index("build")]["response"]["data"],

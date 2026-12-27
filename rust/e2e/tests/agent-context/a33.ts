@@ -6,6 +6,7 @@ const definition = Rpc.define({
   id: "fixture.agent-context.a33",
   methods: {
     read: { input: {}, output: {} },
+    removeMissing: { input: {}, output: {} },
     registerB: { input: {}, output: {} },
     reload: { input: {}, output: {} },
     disposeB: { input: {}, output: {} },
@@ -64,21 +65,24 @@ export default Plugin.define({
       ))),
     })
 
+    const registerB = async (targets: readonly string[]) => {
+      calls.length = 0
+      const registration = await ctx.agent.transform((editor) => {
+        const before = snapshot(editor)
+        const steps = targets.map((id) => {
+          const result = editor.remove(id)
+          return { id, returnedUndefined: result === undefined, state: snapshot(editor) }
+        })
+        calls.push({ name: "B", before, steps })
+      })
+      disposeB = () => registration.dispose()
+      return read()
+    }
+
     await ctx.rpc.register(definition, {
       read,
-      registerB: async () => {
-        calls.length = 0
-        const registration = await ctx.agent.transform((editor) => {
-          const before = snapshot(editor)
-          const steps = ["a33-m", "a33-m", "a33-missing"].map((id) => {
-            const result = editor.remove(id)
-            return { id, returnedUndefined: result === undefined, state: snapshot(editor) }
-          })
-          calls.push({ name: "B", before, steps })
-        })
-        disposeB = () => registration.dispose()
-        return read()
-      },
+      removeMissing: () => registerB(["a33-missing"]),
+      registerB: () => registerB(["a33-m", "a33-m", "a33-missing"]),
       reload: async () => {
         calls.length = 0
         await ctx.agent.reload()
