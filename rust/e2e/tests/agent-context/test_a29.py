@@ -8,7 +8,10 @@ from driver import session, settings
 ROOT, RUST_BIN, BUN, HOST = settings()
 PLUGIN = Path(__file__).with_name("a29.ts").resolve()
 IDS = ["a29-z", "a29-m", "a29-a"]
-PHASES = ("registerB", "append", "replace", "copyRules", "singleRule", "editFirst", "insertSecond")
+PHASES = (
+    "registerB", "append", "replace", "copyRules", "singleRule", "editFirst", "insertSecond",
+    "prependDeny", "copiedInsert", "duplicateAsk",
+)
 ASK = {"action": "external_directory", "resource": "*", "effect": "ask"}
 DENY = {"action": "external_directory", "resource": "fixture/*", "effect": "deny"}
 
@@ -25,10 +28,29 @@ def expected_z(agent, operation):
     if operation == "editFirst":
         first, *rest = agent["permissions"]
         return {**agent, "permissions": [{**first, "effect": "deny"}, *rest]}
-    if operation == "insertSecond":
+    if operation in ("insertSecond", "copiedInsert"):
         first, *rest = agent["permissions"]
         return {**agent, "permissions": [first, {**DENY, "resource": "*"}, *rest]}
+    if operation == "prependDeny":
+        return {**agent, "permissions": [{"action": "*", "resource": "*", "effect": "deny"}, *agent["permissions"]]}
+    if operation == "duplicateAsk":
+        return {**agent, "permissions": [*agent["permissions"], ASK, ASK]}
+    if operation == "recreateC":
+        return {**agent, "description": "C a29-z"}
     return agent
+
+
+def steps(phase):
+    yield phase, phase, None
+    yield "reload", phase, None
+    if phase in ("append", "duplicateAsk", "singleRule"):
+        third = "recreateC" if phase == "singleRule" else "observeC"
+        yield third, phase, third
+        yield "reload", phase, third
+        yield "disposeC", phase, None
+        yield "reload", phase, None
+    yield "disposeB", None, None
+    yield "reload", None, None
 
 
 def expand_snapshots(result):
@@ -40,6 +62,10 @@ def expand_snapshots(result):
 
     for call in result["calls"]:
         expand(call["before"])
+        if call["name"] == "C":
+            if "missing" not in call:
+                continue
+            expand(call["missing"])
         if "updates" in call:
             expand(call["after"])
         for update in call.get("updates", [call]):
@@ -75,8 +101,12 @@ class AgentContextA29(unittest.TestCase):
             expected = [("*", "*", "allow")]
         if operation == "editFirst":
             expected[0] = ("*", "*", "deny")
-        if operation == "insertSecond":
+        if operation in ("insertSecond", "copiedInsert"):
             expected.insert(1, ("external_directory", "*", "deny"))
+        if operation == "prependDeny":
+            expected.insert(0, ("*", "*", "deny"))
+        if operation == "duplicateAsk":
+            expected.extend([("external_directory", "*", "ask")] * 2)
         self.assertEqual(
             [(rule["action"], rule["resource"], rule["effect"]) for rule in agent["permissions"]],
             expected,
@@ -85,8 +115,9 @@ class AgentContextA29(unittest.TestCase):
     def assert_editor(self, state, others, entries):
         self.assertIs(state["array"], True)
         self.assertIs(state["alternateMissing"], True)
-        self.assertEqual(state["missing"], [key not in IDS[:len(entries)] for key in IDS])
-        self.assertEqual(state["entries"], entries + [None] * (len(IDS) - len(entries)))
+        by_id = {agent["id"]: agent for agent in entries}
+        self.assertEqual(state["missing"], [key not in by_id for key in IDS])
+        self.assertEqual(state["entries"], [by_id.get(key) for key in IDS])
         self.assertEqual(state["list"], others + entries)
 
     def assert_creation(self, call):
@@ -118,6 +149,26 @@ class AgentContextA29(unittest.TestCase):
         if operation != "registerB":
             self.assertEqual(call["changed"], [{"agent": changed, "state": call["after"]}])
 
+    def assert_third(self, call, previous, creation, third):
+        self.assertEqual(call["before"], previous["after"])
+        if third == "observeC":
+            self.assertEqual(call, {"name": "C", "before": previous["after"]})
+            self.assertEqual(len(call["before"]["entries"][0]["permissions"]), 6)
+            return
+        self.assertEqual(third, "recreateC")
+        others = creation["before"]["list"]
+        z, m, a = creation["after"]["entries"]
+        self.assert_agent(call["before"]["entries"][0], IDS[0], "singleRule")
+        self.assertIs(call["removedUndefined"], True)
+        self.assert_editor(call["missing"], others, [m, a])
+        self.assertIs(call["returnedUndefined"], True)
+        self.assertEqual(len(call["inside"]), 1)
+        inside = call["inside"][0]
+        self.assert_agent(inside["agent"], IDS[0])
+        self.assertEqual(inside["agent"], creation["updates"][0]["inside"][0]["agent"])
+        self.assert_editor(inside["state"], others, [m, a, inside["agent"]])
+        self.assert_editor(call["after"], others, [m, a, expected_z(z, "recreateC")])
+
     def assert_public(self, result, workspace, operation):
         self.assertNotIn("failure", result["list"], f"agent.list failed: {result['list'].get('failure')}")
         location = result["list"]["location"]
@@ -132,17 +183,24 @@ class AgentContextA29(unittest.TestCase):
             self.assertEqual(response["location"], location)
             agent = response["data"]
             self.assert_agent(agent, key, operation if key == "a29-z" else None)
-            edited = operation == "registerB" and key == "a29-z"
-            self.assertEqual(agent["description"], "B a29-z" if edited else f"A {key}")
+            label = {"registerB": "B", "recreateC": "C"}.get(operation, "A") if key == "a29-z" else "A"
+            self.assertEqual(agent["description"], f"{label} {key}")
             self.assertEqual([item for item in agents if item["id"] == key], [agent])
 
     def test_update_observes_creation_and_replays_in_registration_order(self):
         with session(RUST_BIN, BUN, HOST, ROOT, "promise", PLUGIN) as (bridge, workspace, instance):
+            reads = 0
+
             def invoke(method):
+                nonlocal reads
                 result = bridge.call(
                     "rpc.call", instance=instance, rpcID="fixture.agent-context.a29",
                     method=method, input={}, timeoutMs=10000,
                 )
+                self.assertEqual(len(result["unchanged"]), reads)
+                for index, unchanged in enumerate(result["unchanged"]):
+                    self.assertIs(unchanged, True, f"earlier get/list response {index} changed during {method}")
+                reads += 1
                 expand_snapshots(result)
                 return result
 
@@ -155,21 +213,38 @@ class AgentContextA29(unittest.TestCase):
             self.assert_public(initial, workspace, None)
 
             for phase in PHASES:
-                for method, operation in ((phase, phase), ("reload", phase), ("disposeB", None), ("reload", None)):
-                    with self.subTest(phase=phase, method=method, active=operation is not None):
+                previous = initial
+                for method, operation, third in steps(phase):
+                    with self.subTest(phase=phase, method=method, active=operation is not None, third=third):
                         result = invoke(method)
                         calls = result["calls"]
                         order = ["A", "B"] if operation else ["A"]
+                        if third:
+                            order.append("C")
                         self.assertTrue(calls)
                         cycles = 1 if method == "reload" else len(calls) // len(order)
                         self.assertEqual([call["name"] for call in calls], order * cycles)
-                        for call in calls:
+                        for index, call in enumerate(calls):
                             if call["name"] == "A":
                                 self.assertEqual(call, creation)
-                            else:
+                            elif call["name"] == "B":
                                 self.assert_update(call, creation, operation)
-                        self.assert_public(result, workspace, operation)
+                            else:
+                                self.assert_third(call, calls[index - 1], creation, third)
+                        effective = "recreateC" if third == "recreateC" else operation
+                        self.assert_public(result, workspace, effective)
                         self.assertEqual(result["list"]["location"], initial["list"]["location"])
+                        if method == "reload":
+                            self.assertEqual(result["list"], previous["list"])
+                            self.assertEqual(result["gets"], previous["gets"])
+                        previous = result
+                        if third == "recreateC":
+                            self.assertEqual(result["gets"][0]["data"], expected_z(initial["gets"][0]["data"], third))
+                            self.assertEqual(
+                                [agent for agent in result["list"]["data"] if agent["id"] != "a29-z"],
+                                [agent for agent in initial["list"]["data"] if agent["id"] != "a29-z"],
+                            )
+                            continue
                         self.assertEqual(result["list"]["data"], [
                             expected_z(agent, operation) if agent["id"] == "a29-z" else agent
                             for agent in initial["list"]["data"]

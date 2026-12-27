@@ -3,6 +3,7 @@ import type { VcsInput } from "./vcs"
 import type { StorageScanOptions, StorageScanResult } from "@opencode/plugin/storage"
 import { isAbsolute } from "node:path"
 import type { PreparedHttpInput, PreparedModelInput } from "../../packages/sdk/src/internal/host"
+import { composeAgentPermissions, copiedAgentRules } from "./agent-permissions"
 import { retryResult } from "./retry"
 import type { Credential } from "@opencode/schema/credential"
 import type { Integration } from "@opencode/schema/integration"
@@ -97,80 +98,75 @@ async function pluginAgents() {
   }
   // A fresh object gets fresh defaults on every replay. Deleting its entry
   // records an explicit replacement, even if it contains a wildcard allow.
-  const inherited = new WeakMap<Pick<Agent.Info, "permissions">, Rules>()
-  const visible = <R extends Rules[number]>(rules: readonly R[], directories: Rules) => {
-    const hidden = new Set(directories)
-    return rules.filter((rule) => !hidden.delete(rule))
-  }
-  const containsInOrder = (rules: Rules, before: Agent.Info["permissions"]) => {
-    let index = 0
-    for (const rule of rules) {
-      const prior = before[index]
-      if (!prior) break
-      if (rule.action === prior.action && rule.resource === prior.resource && rule.effect === prior.effect) index++
-    }
-    return index === before.length
-  }
+  type Defaults = { directories: Rules; anchor: Rules[number] | null }
+  const inherited = new WeakMap<Pick<Agent.Info, "permissions">, Defaults>()
 
-  // The retained SDK inserts an external-directory prompt after the wildcard
-  // and four private path grants after the three read rules. Only a new agent
-  // created by a V2 callback gets the 2.3.2 view of those defaults.
   const edit = <A extends { permissions: Rules }>(editor: Editor<A>, change: (editor: Editor<A>) => void) => {
-    const snapshots = new Map<A, { rules: Rules; before: Agent.Info["permissions"]; directories: Rules }>()
-    const expose = (agent: A, directories: Rules) => {
-      // Start from the live rules so later SDK configuration is retained.
-      const rules = visible(agent.permissions, directories)
-      snapshots.set(agent, { rules, before: rules.map((rule) => ({ ...rule })), directories })
-      agent.permissions = rules
+    const snapshots = new Map<A, { rules: Rules; before: Agent.Info["permissions"]; defaults: Defaults; index: number }>()
+    const remember = (agent: A, defaults: Defaults) => {
+      snapshots.set(agent, {
+        rules: agent.permissions,
+        before: agent.permissions.map((rule) => ({ ...rule })),
+        defaults,
+        index: defaults.anchor ? agent.permissions.indexOf(defaults.anchor) : -1,
+      })
     }
     for (const agent of editor.list()) {
-      const directories = inherited.get(agent)
-      if (directories) expose(agent, directories)
+      const defaults = inherited.get(agent)
+      if (defaults) remember(agent, defaults)
     }
-    try {
-      change({
-        ...editor,
-        update(id, update) {
-          if (editor.get(id)) return editor.update(id, update)
-          editor.update(id, (agent) => {
-            // Separate only pristine SDK defaults, before any plugin rules exist.
-            expose(agent, agent.permissions.filter((rule) => rule.action === "external_directory"))
-            update(agent)
-          })
-        },
-      })
-    } finally {
-      for (const [agent, snapshot] of snapshots) {
-        // In-place edits and complete copies with insertions inherit the policy.
-        if (agent.permissions !== snapshot.rules && !containsInOrder(agent.permissions, snapshot.before)) {
-          inherited.delete(agent)
-          continue
-        }
-        inherited.set(agent, snapshot.directories)
-        const rules = agent.permissions.slice()
-        const wildcard = rules.findIndex((rule) => rule.action === "*" && rule.resource === "*")
-        // Last match wins. A changed wildcard or an explicit directory rule
-        // after the default wildcard must take precedence over SDK path grants.
-        const offset = rules[wildcard]?.effect === "allow" ? wildcard + 1 : 0
-        rules.splice(offset, 0, ...snapshot.directories)
-        agent.permissions = rules
+    change({
+      ...editor,
+      update(id, update) {
+        if (editor.get(id)) return editor.update(id, update)
+        editor.update(id, (agent) => {
+          // Only new V2 agents have pristine SDK defaults. Clone the private
+          // rules because the SDK shares its path grants with built-in agents.
+          const directories = agent.permissions
+            .filter((rule) => rule.action === "external_directory")
+            .map((rule) => ({ ...rule }))
+          agent.permissions = agent.permissions.filter((rule) => rule.action !== "external_directory")
+          const defaults = { directories, anchor: agent.permissions[0] ?? null }
+          inherited.set(agent, defaults)
+          remember(agent, defaults)
+          update(agent)
+        })
+      },
+    })
+    for (const [agent, snapshot] of snapshots) {
+      if (agent.permissions === snapshot.rules) continue
+      const copied = copiedAgentRules(snapshot.before, agent.permissions)
+      if (!copied) {
+        inherited.delete(agent)
+        continue
       }
+      snapshot.defaults.anchor = copied[snapshot.index] ?? null
     }
   }
 
-  // Project before the Promise adapter serializes the result. SDK execution
-  // still uses the original resolve/select methods and the full ruleset.
-  const read = (agent: Agent.Info) => {
-    const directories = inherited.get(agent)
-    return directories ? { ...agent, permissions: visible(agent.permissions, directories) } : agent
+  // Build a separate list for execution so later configuration is included
+  // and a plugin retaining its callback object never sees private defaults.
+  const execution = (agent: Agent.Info | undefined) => {
+    if (!agent) return
+    const defaults = inherited.get(agent)
+    if (!defaults) return agent
+    const policy = composeAgentPermissions({
+      before: agent.permissions,
+      after: agent.permissions,
+      directories: defaults.directories,
+      replaced: false,
+    }, defaults.anchor)
+    return { ...agent, permissions: policy.rules }
   }
   const replacement = Agent.node.replace(Agent.node.mapLayer((original) =>
     Layer.effect(Agent.Service, Effect.gen(function* () {
       const agents = yield* Agent.Service
       return Agent.Service.of({
         ...agents,
-        get: (id) => agents.get(id).pipe(Effect.map((agent) => agent && read(agent))),
-        list: () => agents.list().pipe(Effect.map((list) => list.map(read))),
+        resolve: (id) => agents.resolve(id).pipe(Effect.map(execution)),
+        select: (id) => agents.select(id).pipe(
+          Effect.map((selection) => ({ ...selection, info: execution(selection.info) })),
+        ),
       })
     })).pipe(Layer.provide(original)),
   ))
@@ -178,6 +174,7 @@ async function pluginAgents() {
     replacement,
     promise: (plugin: Plugin): Plugin => ({
       ...plugin,
+      id: plugin.id,
       setup: (ctx) => plugin.setup({
         ...ctx,
         agent: { ...ctx.agent, transform: (change) => ctx.agent.transform((editor) => edit(editor, change)) },
@@ -185,6 +182,7 @@ async function pluginAgents() {
     }),
     effect: (plugin: EffectPlugin): EffectPlugin => ({
       ...plugin,
+      id: plugin.id,
       effect: (ctx) => plugin.effect({
         ...ctx,
         agent: { ...ctx.agent, transform: (change) => ctx.agent.transform((editor) => edit(editor, change)) },

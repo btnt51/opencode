@@ -14,6 +14,12 @@ const definition = Rpc.define({
     singleRule: { input: {}, output: {} },
     editFirst: { input: {}, output: {} },
     insertSecond: { input: {}, output: {} },
+    prependDeny: { input: {}, output: {} },
+    copiedInsert: { input: {}, output: {} },
+    duplicateAsk: { input: {}, output: {} },
+    observeC: { input: {}, output: {} },
+    recreateC: { input: {}, output: {} },
+    disposeC: { input: {}, output: {} },
     reload: { input: {}, output: {} },
     disposeB: { input: {}, output: {} },
   },
@@ -29,6 +35,7 @@ export default Plugin.define({
   async setup(ctx) {
     const calls: unknown[] = []
     let disposeB: () => Promise<void>
+    let disposeC: () => Promise<void>
 
     // Keep a single copy of each full record, including unrelated agents.
     const records: string[] = []
@@ -65,19 +72,23 @@ export default Plugin.define({
     })
 
     const failure = (error: unknown) => ({ failure: message(error) })
-    const read = async () => ({
-      calls: [...calls],
-      records: [...records],
-      list: await ctx.agent.list().catch(failure),
-      gets: await Promise.all(ids.map((agentID) => ctx.agent.get({ agentID }).catch(failure))),
-      alternateError: await ctx.agent.get({ agentID: alternate }).then(
-        () => null,
-        message,
-      ),
-    })
+    // Keep the original public responses alive across subsequent registrations and reloads.
+    const retained: { value: unknown; saved: string }[] = []
+    const read = async () => {
+      const current = { calls: [...calls], records: [...records] }
+      const value = {
+        list: await ctx.agent.list().catch(failure),
+        gets: await Promise.all(ids.map((agentID) => ctx.agent.get({ agentID }).catch(failure))),
+      }
+      const alternateError = await ctx.agent.get({ agentID: alternate }).then(() => null, message)
+      const unchanged = retained.map((previous) => JSON.stringify(previous.value) === previous.saved)
+      retained.push({ value, saved: JSON.stringify(value) })
+      return { ...current, ...value, alternateError, unchanged }
+    }
 
     const registerB = async (
-      operation: "description" | "append" | "replace" | "copyRules" | "singleRule" | "editFirst" | "insertSecond",
+      operation: "description" | "append" | "replace" | "copyRules" | "singleRule" | "editFirst" | "insertSecond"
+        | "prependDeny" | "copiedInsert" | "duplicateAsk",
     ) => {
       calls.length = 0
       const registration = await ctx.agent.transform((editor) => {
@@ -103,11 +114,42 @@ export default Plugin.define({
             first.effect = "deny"
           }
           if (operation === "insertSecond") agent.permissions.splice(1, 0, { ...deny, resource: "*" })
+          if (operation === "prependDeny") agent.permissions.unshift({ action: "*", resource: "*", effect: "deny" })
+          if (operation === "copiedInsert") {
+            const copy = structuredClone(agent.permissions)
+            copy.splice(1, 0, { ...deny, resource: "*" })
+            agent.permissions = copy
+          }
+          if (operation === "duplicateAsk") agent.permissions.push(ask, { ...ask })
           changed.push({ agent: record(agent), state: snapshot(editor) })
         })
         calls.push({ name: "B", before, inside, changed, returnedUndefined: result === undefined, after: snapshot(editor) })
       })
       disposeB = () => registration.dispose()
+      return read()
+    }
+
+    const registerC = async (recreate: boolean) => {
+      calls.length = 0
+      const registration = await ctx.agent.transform((editor) => {
+        const before = snapshot(editor)
+        if (!recreate) {
+          calls.push({ name: "C", before })
+          return
+        }
+        const removed = editor.remove(ids[0])
+        const missing = snapshot(editor)
+        const inside: unknown[] = []
+        const result = editor.update(ids[0], (agent) => {
+          inside.push({ agent: record(agent), state: snapshot(editor) })
+          agent.description = "C a29-z"
+        })
+        calls.push({
+          name: "C", before, removedUndefined: removed === undefined, missing,
+          inside, returnedUndefined: result === undefined, after: snapshot(editor),
+        })
+      })
+      disposeC = () => registration.dispose()
       return read()
     }
 
@@ -120,6 +162,16 @@ export default Plugin.define({
       singleRule: () => registerB("singleRule"),
       editFirst: () => registerB("editFirst"),
       insertSecond: () => registerB("insertSecond"),
+      prependDeny: () => registerB("prependDeny"),
+      copiedInsert: () => registerB("copiedInsert"),
+      duplicateAsk: () => registerB("duplicateAsk"),
+      observeC: () => registerC(false),
+      recreateC: () => registerC(true),
+      disposeC: async () => {
+        calls.length = 0
+        await disposeC()
+        return read()
+      },
       reload: async () => {
         calls.length = 0
         await ctx.agent.reload()
