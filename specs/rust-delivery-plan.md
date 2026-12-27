@@ -1,6 +1,6 @@
 # Порядок завершения Rust migration
 
-**Активная очередь на 27 декабря 2026 года.** Приняты [OCN-01](evidence/rust-native/OCN-01/attempt-07.json), [OCN-02](evidence/rust-native/OCN-02/attempt-08.json) и [OCN-03](evidence/rust-native/OCN-03/attempt-10.json). Далее — [OCN-04, фоновые задачи и статистика](../_bmad-output/specs/opencode-native/SPEC.md), затем OCN-05 и возврат к M5 с E6-A3. Промежуточные записи M0 ниже сохранены для истории.
+**Активная очередь на 27 декабря 2026 года.** Приняты [OCN-01](evidence/rust-native/OCN-01/attempt-07.json), [OCN-02](evidence/rust-native/OCN-02/attempt-08.json), [OCN-03](evidence/rust-native/OCN-03/attempt-10.json) и обе операции OCN-04, [фоновые задачи](evidence/rust-native/OCN-04/jobs-attempt-05.json) и [статистика](evidence/rust-native/OCN-04/stats-attempt-08.json). [Инвентарь M6.01.r000](evidence/rust-native/OCN-04/inventory.md) закрепляет ключи исходов. Остальной M6 открыт. Далее — [OCN-05, квалификация клиента](../_bmad-output/specs/opencode-native/SPEC.md), затем возврат к M5 с E6-A3. Промежуточные записи M0 ниже сохранены для истории.
 
 **Текущий checkpoint:** [M0.32.r01 source-config scope принят](rust-m0r2-config-profile-reconciliation-status.md):
 43 namespace profiles /76 provider paths /27 loading boundaries связаны с точными cases/clauses.

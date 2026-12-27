@@ -6,10 +6,10 @@
 
 ## Очередь и границы
 
-На Linux ARM64 приняты [OCN-01](../../../specs/evidence/rust-native/OCN-01/attempt-07.json), [OCN-02](../../../specs/evidence/rust-native/OCN-02/attempt-08.json) и [OCN-03](../../../specs/evidence/rust-native/OCN-03/attempt-10.json). Следующая история — **OCN-04**, затем OCN-05. Выполнять по одной.
+На Linux ARM64 приняты [OCN-01](../../../specs/evidence/rust-native/OCN-01/attempt-07.json), [OCN-02](../../../specs/evidence/rust-native/OCN-02/attempt-08.json), [OCN-03](../../../specs/evidence/rust-native/OCN-03/attempt-10.json) и [OCN-04](stories/OCN-04-fonovye-zadachi-i-statistika.md). Следующая история — **OCN-05**, итоговая проверка клиента.
 
 ```text
-$bmad-build-auto папка _bmad-output/specs/opencode-native story_id OCN-04
+$bmad-build-auto папка _bmad-output/specs/opencode-native story_id OCN-05
 ```
 
 После эпика возобновить E6-A3 с `M5.09.r.editor.agent.get.transform-order`. Сохраняются все 726 заданий M5, включая проверки хуков SDK, и исходные условия M6 для HTTP, CLI и существующего TUI. Диагностика нового клиента не закрывает их автоматически. При совпадении результата с открытой задачей продолжать её исходный бюджет.
@@ -38,7 +38,11 @@ $bmad-build-auto папка _bmad-output/specs/opencode-native story_id OCN-04
 
 ## OCN-04 · Показать фоновые задачи и статистику
 
-Запрос `sessionID=S&descendants=true` без фильтров входит в OCN-01. В PTY обнаружен дополнительный запрос с `status=running`, который возвращает 501. После OCN-01 сверить фильтры, семантику потомков и статистику с закреплёнными контрактами. Сохранить акт 4-020 и явно описать смену его границ для расширенной выдачи. Проверить родителя, ребёнка и постороннюю сессию, активные и завершённые задания. Команда stats должна показывать данные по заданному периоду. Для каждой операции применять существующие зависимости и отдельные бюджеты HTTP-инвентаризации, без фиктивных пустых ответов.
+**Принято 27 декабря 2026 года.** Официальный preview.9 в PTY показал две вложенные сессии. Запрос с `status=running&descendants=true` вернул обе работающие задачи потомков, исключив завершённую задачу родителя и чужую сессию. При переходе между профилями сохранены 401 для неверных данных авторизации и прежний 501 при запросе потомков без TUI через Bearer. Исторический акт 4-020 сохранён. Просмотр процессов и вывода через /api/shell — отдельная операция.
+
+Все восемь вызовов stats с явным --server завершились с кодом 0. Проверены реальные шаги локальной модели и инструментов, суммы за период, проект, перезапуск, переход со старой БД и прерывания. Код продукта — 9de5beb193 и e0527a22e0 в epic-six. Перед OCN-05 учесть [оговорки контрольного прогона](verification-ocn-04.md#диагностика-контрольного-прогона), в том числе разовый сбой остановки при параллельной работе и прежнее отличие поля location в M2.
+
+[Задание](stories/OCN-04-fonovye-zadachi-i-statistika.md) · [Проверка](verification-ocn-04.md) · [Инвентарь HTTP](../../../specs/evidence/rust-native/OCN-04/inventory.md) · [Фоновые задачи](../../../specs/evidence/rust-native/OCN-04/jobs-attempt-05.json) · [Статистика](../../../specs/evidence/rust-native/OCN-04/stats-attempt-08.json) · [Ответы клиента](../../../specs/evidence/rust-native/OCN-04/stats-observations.json)
 
 ## OCN-05 · Квалифицировать клиент
 

@@ -1,0 +1,202 @@
+{
+  "task": "M6.01.r.experimental.session.stats.GET.success-200",
+  "story": "OCN-04",
+  "epic": "OCN",
+  "attempt": 8,
+  "status": "accepted",
+  "platform": "linux-arm64-gnu",
+  "scope": "OS01–07. GET /api/experimental/session/stats для TUI on и coding. Отдельная проверка пользовательской команды preview.9 с --server. Полная квалификация всех CLI/HTTP вариантов в этот результат не входит.",
+  "original": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "version": "2.3.2",
+    "basis": "Контракт из закреплённых исходников и тестов, см. бриф реализации. Для исторических границ периода сохранён M0.20. Повторный запуск Original не требовался. Ниже наблюдения на Rust с неизменённым клиентом и локальными поставщиками."
+  },
+  "before": {
+    "server_sha256": "44a6602a54d25bec38e22a01bfc00274dced1a689962b5ba25cc566d6f9c8ed6",
+    "samples": [
+      "--days 0 --json",
+      "--year 2025 --json",
+      "--all --project . --full"
+    ],
+    "status": 404,
+    "body": {
+      "message": "Unknown session"
+    },
+    "exit": 1,
+    "provider_calls": 2,
+    "close": 200,
+    "server_exit": 0
+  },
+  "host": "Тот же установленный Bun 1.4.2, один отдельный процесс Intl на отчёт, встроенный преобразователь дат без пакетов и доступа к данным поставщика. Пустое окружение, cwd /, --no-env-file и --no-install, JSON через stdin/stdout, тайм-аут 5 с. Расчёт сумм в Rust. Мост исполнения не менялся в итоговой версии.",
+  "excluded": [
+    "Другие ОС, реальные платные модели, управляемый сервис и выбор клиента по умолчанию",
+    "Остальные бюджеты M6, отчёты о производительности на больших историях, исчерпывающая квалификация CLI",
+    "Восстановление отсутствующего расхода и пересчёт старых сумм по текущим тарифам"
+  ],
+  "native": {
+    "summary": "8 запусков stats с --server, все коды 0. Присутствует предупреждение о версиях 0.1.0 и 0.1.0-preview.9 в stderr. Выходы сохранены в stats-observations.json.",
+    "search": "1 сессия, 1 prompt, 2 шага, 28 токенов по пяти компонентам, 1 успешный shell, 0.50 USD. Совпадает для --days 0 и после повторного открытия. --all --project . --full показал те же суммы. --year 2025 пуст.",
+    "change": "После правки всего 2 prompt, 6 шагов и 1.50 USD. shell 2, edit 1, read 1, все успешны.",
+    "price": "Контекст 10. У alpha порог 9 применяется, 10 ещё не превышен. Стоимость 0.000034 USD. У beta два шага с 0.00017 и явным 0 USD. При росте цен в 20 раз весь фиксированный отчёт прежний. Модели отсортированы по числу токенов.",
+    "interruption": "В coding GET во время открытого потока занял 53 мс в одном наблюдении, один опубликованный шаг без usage. Interrupt до окончания ответа, затем новый запуск FOLLOWUP → 0. При interrupt после принятия ответа, пока shell ждёт разрешения, один шаг с 14 токенами и 0.25 USD и после restart. Проверка read без snapshots также прошла.",
+    "compaction": "Подтверждённый расход сжатия только в общем итоге, 28/5/3/10/2 и 0.0125 USD. В интервале только сжатия нет дополнительных сообщений или строк модели. Reopen не меняет фиксированную выборку.",
+    "upgrade": "БД создана реальной предыдущей сборкой OCN-03. ID и времена сообщений не изменились после обновления. Оба старых интервала [created, created+1) дают по 1 шагу, 14 токенов и 0.25 USD. Повторных обращений к поставщику нет."
+  },
+  "historical_m2": {
+    "suite": "Дополнительная исходная проверка из rust-foundation, rust/e2e/tests/m2-durable-usage/test_usage.py. Прогон с остановкой после первого сбоя и дозапуск всех четырёх оставшихся тестов.",
+    "passed": 10,
+    "failed": 1,
+    "test": "test_legacy_profile_has_no_usage_field",
+    "cause": "На сборке OCN-03 и текущей одинаковое несовпадение полного объекта истории с исторической версией 08a7d2a6f9ec54c768b4af60fd7c02c3b2e060a7. После 4-009 и MV-R03 обязательно дополнительное поле location. Тест не менялся и не засчитан как PASS.",
+    "independent_observation": "На одной старой БД для обеих сборок весь ответ точно совпал с прежним объектом плюс location.directory правильного каталога. Ни у одного сообщения не появился usage, при повторных открытиях 0 запросов к провайдеру. m3-session-location 1/1."
+  },
+  "review": "Независимый reviewer одобрил финальный diff после двух повторных проверок. Исправлены расход при прерывании инструмента после полного ответа, дата старого сообщения и завершение потока теста при ошибке. Проверки разграничения ролей не выявили утечки реализации.",
+  "verification": {
+    "release": "cargo build --offline --locked --release -p opencode-rust --bin opencode-rust",
+    "rustfmt": "pass, edition 2021",
+    "clippy": "pass, release, без предупреждений",
+    "root": "bun run check прошёл. 35/35 задач typecheck из кеша.",
+    "bridge_snapshot_sha256": "33462163712b819a84aecfa37067db94d69c7d8b2f50da362bc2a48544954ca4",
+    "cargo": {
+      "passed": 71,
+      "failed": 0,
+      "ignored": 5,
+      "command": "cargo test --offline --locked --release --jobs 2 -p opencode-rust --test m3c_coordinator --test m3_background_job --test openai_chat_tools --test openai_chat_text --test openai_chat_errors --test openai_chat_reasoning_continuation --test openai_chat_usage_cache --test route_compaction",
+      "note": "Пять управляемых сценариев Job запускаются из Python."
+    },
+    "python_current": {
+      "passed": 85,
+      "failed": 0,
+      "native_client_stats": 9,
+      "native_client_jobs": 2,
+      "native_client_session": 11,
+      "native_client_capabilities": 5,
+      "native_client_coding": 17,
+      "m3_background_job": 5,
+      "m3_session_location": 1,
+      "m3_durable_usage": 2,
+      "m3_compaction_accounting": 12,
+      "tui_mvp": 4,
+      "tui_reopen": 1,
+      "read_permission": 1,
+      "bridge": 15
+    },
+    "reused": "Сборка, ревью и результаты уже завершённых тестов перенесены между попытками только при неизменных файлах. Полный diff на приёмке совпадает с одобренным reviews6.diff побайтово. На release отработали обе группы OCN-04 и повторная проверка PTY с четырьмя сохранёнными Job и показом двух дочерних сессий."
+  },
+  "observations_on_rerun": [
+    "При одновременных прогонах и сборке тестов после совпадения отчётов о ценах второй close вернул HTTP 400 SERVER_FAILED. Причина не установлена. На том же release отдельный повтор дал два close 200 и коды 0 за 0,405 и 1,868 с. Не приписывать сбой нагрузке без дополнительных данных.",
+    "HTTP retry с дедлайном 15 с не уложился в него при трёх параллельных группах. На свободном узле оба сценария M3.07.r04 прошли с исходным дедлайном за 55,367 с. Нагрузочные гарантии не заявлены."
+  ],
+  "started_at": "2026-12-27T14:02:46.175596+00:00",
+  "ended_at": "2026-12-27T14:14:25.849270+00:00",
+  "baseline": "644d164065d8c58d231e218c3beb3aaf02309496",
+  "product_revision": "e0527a22e066a2eae05257a89474ae685a22f930",
+  "product_diff_sha256": "780953dc96bad9cba999aad846f940a67b957134b2ebbeee0fc2a656278f87a7",
+  "review_diff_sha256": "c4568d67e6618e0d1814aea22637dcd1e29f195eaea0795cb7b7276e8a9861b2",
+  "product_files": [
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/execution.rs",
+    "rust/cli/src/agent/logical.rs",
+    "rust/cli/src/agent/prepared_compaction.rs",
+    "rust/cli/src/agent/usage.rs",
+    "rust/cli/src/lib.rs",
+    "rust/cli/src/openai_chat.rs",
+    "rust/cli/src/session_control.rs",
+    "rust/cli/src/session_usage.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/tui_stats.rs",
+    "rust/cli/src/tui_stats_calendar.js",
+    "rust/e2e/tests/native-client-stats/test_stats.py"
+  ],
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "reference": [
+    {
+      "path": "specs/evidence/rust-native/OCN-04/inventory-01.json",
+      "sha256": "b6f4dacd1b969475b90e5ed730e9c2d2e66f942ed002173d4216d51e30edbd1b"
+    },
+    {
+      "path": "specs/rust-ocn-04-stats-implementation-v1.0.md",
+      "sha256": "9f4a0c45700fddef382ae76d85e003b57a5c7bf3bb99187315295e0d5f88adf2"
+    },
+    {
+      "path": "specs/rust-ocn-04-stats-tester-v1.0.md",
+      "sha256": "42d1774622e5fe2faafdd2b9f4791b00511f6b756a30a59573d3eb2c476b4363"
+    },
+    {
+      "path": "specs/rust-m0r1-stats-status.md",
+      "sha256": "d7cd182b012bed474ae460261f4365b3f5ba0565c86252f71cf52ca9c2a680cc"
+    },
+    {
+      "path": "specs/evidence/rust-m2-durable-usage/usage-act.json",
+      "sha256": "8e5eae8b98d723b42468e036f800da4bd90bc4c1ad06a57e103c0236dda6614e"
+    },
+    {
+      "path": "specs/evidence/rust-m3-durable-attempt-usage/act.json",
+      "sha256": "9900fc84af44f599bad514b21f08b5f5119ed1f19b688512a356a64dc26ffa29"
+    },
+    {
+      "path": "specs/evidence/rust-m5/6-003.openai-chat.usage-cache/attempt-02.json",
+      "sha256": "6791bb2ef7a2583a06866c13edcc813a7dc01698369df9ce5db4666ff8b75d9c"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-01/attempt-07.json",
+      "sha256": "38f6449bbc985bcd07772265220bf0d180cafd6f4262016b7aa330454f8bba2e"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-03/attempt-10.json",
+      "sha256": "424e3da76425737b2a741ff29ff7340cdc9de49a0dbe4a30f55dc3a83fb99e4c"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-04/stats-observations.json",
+      "sha256": "58b2be4c4afc803292a31a310a0b4cc155183ddf77f2fc3ce1cac19db7324124"
+    },
+    {
+      "path": "specs/evidence/rust-native/OCN-04/jobs-attempt-05.json",
+      "sha256": "2fcf88a7d573ca52ea253cba262384fd8261165d6d6a682a93599a928c2f3005"
+    },
+    {
+      "path": "specs/evidence/rust-m3-session-location/act.json",
+      "sha256": "ae02fcbc3e6f417bf0b205635f958365bc66523a4db63b3bdc31ff656ff7d851"
+    },
+    {
+      "path": "specs/rust-m3-4-060-tester-v1.1.md",
+      "sha256": "aee59d8fcaa241b0b4fa63cf9f085cedc1f249296687147eb67c82d67bfe3913"
+    }
+  ],
+  "logs_sha256": {
+    "stats-cli-s1-before": "55eb5c60cddcd3ea77334665cd8a9100c13556e4b0eab503890d2c41e5886475",
+    "stats-clis6": "d589ace0fa50c3a82a1ef3d4343a863763765458cd4b454eaf897f8ff2b98823",
+    "pricess6": "53ac9446f4a4a72de09af0fffb797b3063eb8b6006965a5fad7bd12a1d504a92",
+    "pricess7": "7a497bb17954c84d926451fc0e74f34416a1f42a99ae07ce58d4d6599447512c",
+    "lives7": "9722f018fd90238a6bb80f387d48f41738954b7158e18d64bbc274caf0489d8a",
+    "upgrades7": "26e34dc6007cc68f044c61d46300674b010cd97f7ce66921850e2844674712f6",
+    "charges7": "7ceb471c750476d1b0f434322065b77379524ca2641ece53206b2da8d6299099",
+    "cps7": "194e87948e7e9cc46e12bf639536b6aa6061ae6d21e0f4a76f35978cf198ebaf",
+    "stats-apis7": "3ac798127fe98759702a106b574ccefd360c5ca01a3279d72c770b9e51a60138",
+    "jobs-apis7": "3001230dcf1750538dc5bd9b94f2594821256b12b9c9d002378d91ca8eb80068",
+    "jobs-ptys7": "2ecf7809039734e02fa981de90e389d6f677ba602aa0ec7ec0c7e5186363a48d",
+    "cargo-tests6": "8da84c9f6d30b6485f2a33005a64ec407233436e1b992fd874d6e53edba2261a",
+    "fmts8": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clippy-s6": "1925519ce537f050475fffe6a896d6f0f51612810a0791e9040e01344f836948",
+    "checks6": "f68dd724fec17312777c5fcf28d87079672e821bd18f1c52fbaba7166fca052f",
+    "release-s5": "b39abbcaa10d7c49af2087ec7881885476996f031968128e7cb0f1a9853ca704",
+    "publics7": "e2a0b2c17508d97584b43140d00f91098e3860e159c92d8a63e2c879b172f866",
+    "natives7": "58480762962543683af4b371b6ddc55171bbc32e880f170a026a56069fab0280",
+    "caps7": "511907a07156189b2a440759666aaafe2ef87929580cc0cb381790652da9e513",
+    "jobss7": "eb65ba57e43fb9c0cfb0b681dc35c6c41c24d50e9171532afbe61c15fcbb3098",
+    "m2s6": "7b5fa4036c731fa721217e4ea27b0a20901c3249988f09cfadf07c180a16c6af",
+    "m2control": "2f53eb7630bf3ff5dc9c9791ea9138e526ac587355d503a24fd95a05733927e6",
+    "m2tail-s7": "adac2c2099ef288737cf958ebc6a2b2a864075d340da2628908eb99a3c9309a5",
+    "location-s7": "3de540453ed841d6c8efc553344500116e43f039394b829c1d2135c5795bf9da",
+    "m3-placement-s7": "7d11df462fe6c0c6a22a8b65bdf1066ec61ec8563e841e700d4d85b330abcd31",
+    "m3s7": "db479dbd7aa7b479b0f0c7610fe19b09edf9a7f47464dfa0d4e163e02b6981ff",
+    "m3s8": "a5035c78a39c891e752305da95f558adbf92aa77c9d8d9de5352e58085c9c1b2",
+    "compacts8": "47b48c569f11e9a982d837b6348e22e762350d3e988aa93c0e1031bc11b13c88",
+    "ocn04-a08-tui": "679fbd9308efb6e7fefc6c84c15502d369c3848ea8033d386d716ae9370ea1c3",
+    "ocn04-a08-tui-reopen": "2c9c06b59bd75c030869f992262bd899c33e1dc4caa2dad030a605760092dd7f",
+    "ocn04-a08-read-permission": "18ae0043510890cd459449b004aed9e5e9b36469cf12ded407701e3ff6557dc5",
+    "ocn04-a08-bridge": "cc72822a7d260491097204b091878ab1b30247b0137ba3ddb11c91a06a32b448"
+  },
+  "isolation": "Отдельная сеть с loopback для запуска клиента и сервера, без внешнего маршрута. Одноразовые HOME, XDG, Git-проект, БД и пароль, отдельное пространство PID. Официальный клиент preview.9, подключение --server. Без запуска комплектного сервера и без запросов к облачным моделям."
+}
