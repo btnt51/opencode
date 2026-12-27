@@ -34,16 +34,24 @@ class AgentContextA21(unittest.TestCase):
                 matches = [item for item in result["list"]["data"] if item["id"] == expected["id"]]
                 self.assertEqual(matches, [actual])
 
-            initial = invoke("read")
-            self.assertIn(call_a, initial["calls"])
-            self.assertIn(call_b, initial["calls"])
-            assert_agent(initial, agent_b)
+            def assert_a_only(result):
+                self.assertTrue(result["calls"])
+                for entry in result["calls"]:
+                    self.assertEqual(entry, call_a)
+                assert_agent(result, agent_a)
+
+            assert_a_only(invoke("read"))
+            registered = invoke("registerB")
+            self.assertTrue(registered["calls"])
+            for offset in range(0, len(registered["calls"]), 2):
+                self.assertEqual(registered["calls"][offset:offset + 2], [call_a, call_b])
+            assert_agent(registered, agent_b)
 
             reloaded = invoke("reload")
             self.assertEqual(reloaded["calls"], [call_a, call_b])
             assert_agent(reloaded, agent_b)
 
-            assert_agent(invoke("disposeB"), agent_a)
+            assert_a_only(invoke("disposeB"))
             after_disposal = invoke("reload")
             self.assertEqual(after_disposal["calls"], [call_a])
             assert_agent(after_disposal, agent_a)
@@ -53,7 +61,8 @@ class AgentContextA21(unittest.TestCase):
             for entry in removed["removals"]:
                 self.assertEqual(entry["before"], agent_a)
                 self.assertIs(entry["missing"], True)
-            self.assertEqual(removed["list"]["location"]["directory"], workspace)
+            self.assertEqual(removed["error"], "Agent not found: a21-agent")
+            self.assertEqual(removed["list"]["location"], after_disposal["list"]["location"])
             self.assertNotIn(agent_a["id"], [item["id"] for item in removed["list"]["data"]])
 
 
