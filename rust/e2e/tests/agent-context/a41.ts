@@ -1,3 +1,4 @@
+import { appendFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin"
 
@@ -6,6 +7,7 @@ const definition = Rpc.define({
   methods: {
     baseline: { input: {}, output: {} },
     read: { input: {}, output: {} },
+    calls: { input: {}, output: {} },
     reload: { input: {}, output: {} },
     disposeB: { input: {}, output: {} },
     disposeA: { input: {}, output: {} },
@@ -18,19 +20,26 @@ export default Plugin.define({
   async setup(ctx) {
     const baseline = await ctx.command.list()
     const calls: string[] = []
+    let revision = 0
+    const description = (text: string) => revision === 0 ? text : `${text} v${revision}`
+    const execute = async () => {
+      appendFileSync(`${ctx.location.directory}/a41-executed`, "executed\n")
+    }
     const a = await ctx.command.transform((editor) => {
       calls.push("A")
-      editor.add({ name: "dc-command", description: "fixture command", execute: async () => undefined })
+      editor.add({ name: "dc-command", description: description("fixture command"), execute })
     })
     const b = await ctx.command.transform((editor) => {
       calls.push("B")
-      editor.add({ name: "dc-b", description: "second command", execute: async () => undefined })
+      editor.add({ name: "dc-b", description: description("second command"), execute })
     })
 
     await ctx.rpc.register(definition, {
       baseline: async () => baseline,
       read: () => ctx.command.list(),
+      calls: async () => [...calls],
       reload: async () => {
+        revision += 1
         calls.length = 0
         const result = await ctx.command.reload()
         return { calls: [...calls], isUndefined: result === undefined }
