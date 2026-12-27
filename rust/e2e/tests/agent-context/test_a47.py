@@ -15,6 +15,7 @@ class AgentContextA47(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="agent-context-a47-") as temp:
             workspace = Path(temp).resolve()
             marker = workspace / "a47-marker"
+            scope_marker = workspace / "a47-scope-marker"
             executed = workspace / "a47-executed"
             with Bridge(RUST_BIN, BUN, HOST, ROOT) as bridge:
                 instance = bridge.call(
@@ -44,6 +45,10 @@ class AgentContextA47(unittest.TestCase):
                     self.assertCountEqual(catalog["data"], [*baseline["data"], *active])
 
                 check("inside", primary, registered, temporary)
+                scope = invoke("scopeMarker")
+                self.assertIs(scope["absentInside"], True)
+                self.assertIs(scope["finalizedAfter"], True)
+                assert_single_marker(self, scope_marker)
                 check("read", primary, registered)
                 check("dispose", primary)
                 check("dispose", primary)
@@ -52,7 +57,9 @@ class AgentContextA47(unittest.TestCase):
 
                 bridge.dispose(instance)
                 wait_for_single_marker(marker)
+                assert_single_marker(self, scope_marker)
                 assert_single_marker(self, marker)
                 bridge.close()
+                assert_single_marker(self, scope_marker)
                 assert_single_marker(self, marker)
                 self.assertFalse(executed.exists())
