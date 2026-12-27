@@ -2,14 +2,18 @@ import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin/effect"
 import { Agent } from "@opencode/schema/agent"
 import { Location } from "@opencode/schema/location"
-import { Deferred, Effect, Fiber, Schema } from "effect"
+import { Deferred, Effect, Exit, Fiber, Schema } from "effect"
 
+const persistentID = "a28-z-persistent"
+const lexicalID = "a28-0-lexical"
 const catalog = Schema.Struct({
   persistent: Location.response(Agent.Info),
   list: Location.response(Schema.Array(Agent.Info)),
-  errorMissing: Schema.Boolean,
-  interruptMissing: Schema.Boolean,
+  errorLookup: Schema.NullOr(Schema.String),
+  interruptLookup: Schema.NullOr(Schema.String),
+  lexicalLookup: Schema.NullOr(Schema.String),
   calls: Schema.Array(Schema.Unknown),
+  observations: Schema.Array(Schema.Unknown),
 })
 
 const definition = Rpc.define({
@@ -24,44 +28,59 @@ const definition = Rpc.define({
       input: Schema.Unknown,
       output: Schema.Struct({ visible: Schema.Boolean, after: catalog }),
     },
-    reload: { input: Schema.Unknown, output: catalog },
+    reload: {
+      input: Schema.Unknown,
+      output: Schema.Struct({ before: Schema.Number, after: Schema.Number, current: catalog }),
+    },
   },
   events: {},
 })
 
-function snapshot(agents: readonly { id: string; mode?: string; description?: string }[]) {
+function snapshot(agents: readonly { id: unknown; mode?: string; description?: string; hidden?: boolean }[]) {
   return {
     array: Array.isArray(agents),
     entries: agents
-      .filter((agent) => agent.id.startsWith("a28-"))
-      .map((agent) => ({ id: agent.id, mode: agent.mode, description: agent.description })),
+      .filter((agent) => String(agent.id).startsWith("a28-"))
+      .map((agent) => ({ id: agent.id, mode: agent.mode, description: agent.description, hidden: agent.hidden })),
   }
+}
+
+function message(error: unknown) {
+  return error instanceof Error ? error.message : String(error)
 }
 
 export default Plugin.define({
   id: "fixture.agent-context.a28",
   effect: (ctx) => Effect.gen(function* () {
     const calls: unknown[] = []
+    const observations: unknown[] = []
+    let persistentCalls = 0
     yield* ctx.agent.transform((editor) => {
-      editor.update("a28-z-persistent", (agent) => {
+      persistentCalls += 1
+      editor.update(persistentID, (agent) => {
         agent.mode = "primary"
+        agent.hidden = false
         agent.description = "A28 persistent agent"
       })
+      editor.default(persistentID)
     })
 
-    const missing = (agentID: string) => ctx.agent.get({ agentID }).pipe(Effect.match({
-      onFailure: () => true,
-      onSuccess: () => false,
+    const get = (id: string) => ctx.agent.get({ agentID: Agent.ID.make(id) })
+    const lookupError = (id: string) => get(id).pipe(Effect.match({
+      onFailure: message,
+      onSuccess: () => null,
     }))
     const read = () => Effect.gen(function* () {
       return {
-        persistent: yield* ctx.agent.get({ agentID: "a28-z-persistent" }),
+        persistent: yield* get(persistentID),
         list: yield* ctx.agent.list(),
-        errorMissing: yield* missing("a28-a-error"),
-        interruptMissing: yield* missing("a28-b-interrupt"),
+        errorLookup: yield* lookupError("a28-a-error"),
+        interruptLookup: yield* lookupError("a28-b-interrupt"),
+        lexicalLookup: yield* lookupError(lexicalID),
         calls: [...calls],
+        observations: [...observations],
       }
-    })
+    }).pipe(Effect.orDie)
 
     const registerTemporary = (agentID: string, description: string) => Effect.gen(function* () {
       yield* Effect.addFinalizer(() => Effect.promise(() => appendFile(`${ctx.location.directory}/${agentID}-marker`, "finalized\n")))
@@ -69,15 +88,34 @@ export default Plugin.define({
         const before = snapshot(editor.list())
         editor.update(agentID, (agent) => {
           agent.mode = "primary"
+          agent.hidden = false
           agent.description = description
         })
-        calls.push({ before, after: snapshot(editor.list()) })
+        editor.update(lexicalID, (agent) => {
+          agent.mode = "primary"
+          agent.hidden = false
+          agent.description = "A28 lexical first agent"
+        })
+        const inserted = snapshot(editor.list())
+        editor.default(agentID)
+        calls.push({ before, inserted, after: snapshot(editor.list()) })
       })
-      const current = yield* ctx.agent.get({ agentID })
+      const agents = [yield* get(persistentID), yield* get(agentID), yield* get(lexicalID)]
       const list = yield* ctx.agent.list()
-      return current.data.id === agentID && current.data.description === description &&
-        list.data.some((agent) => agent.id === agentID && agent.description === description)
-    })
+      const visible = list.location.directory === ctx.location.directory &&
+        list.data[0]?.id === Agent.ID.make(agentID) &&
+        agents.every((response) =>
+          response.location.directory === ctx.location.directory &&
+          list.data.some((agent) => agent.id === response.data.id && agent.description === response.data.description)
+        )
+      if (!visible) return yield* Effect.die(new Error("A28 temporary default was not visible"))
+      observations.push({
+        first: list.data[0]?.id,
+        list: snapshot(list.data),
+        reads: snapshot(agents.map((response) => response.data)),
+      })
+      return visible
+    }).pipe(Effect.orDie)
 
     yield* ctx.rpc.register(definition, {
       read,
@@ -91,27 +129,31 @@ export default Plugin.define({
             }),
           ),
         )
-        return { visible, message: error.message, after: yield* read() }
-      }),
+        return { visible, message: message(error), after: yield* read() }
+      }).pipe(Effect.orDie),
       interruptScope: () => Effect.gen(function* () {
-        const ready = yield* Deferred.make<boolean>()
+        const ready = yield* Deferred.make<Exit.Exit<boolean, unknown>>()
         const fiber = yield* Effect.forkChild(
           Effect.scoped(
             Effect.gen(function* () {
-              const visible = yield* registerTemporary("a28-b-interrupt", "A28 interrupt agent")
-              yield* Deferred.succeed(ready, visible)
+              const result = yield* Effect.exit(registerTemporary("a28-b-interrupt", "A28 interrupt agent"))
+              yield* Deferred.succeed(ready, result)
+              if (Exit.isFailure(result)) return
               return yield* Effect.never
             }),
           ),
         )
-        const visible = yield* Deferred.await(ready)
+        const result = yield* Deferred.await(ready)
+        if (Exit.isFailure(result)) return yield* Effect.failCause(result.cause)
         yield* Fiber.interrupt(fiber)
-        return { visible, after: yield* read() }
-      }),
+        yield* Fiber.await(fiber)
+        return { visible: result.value, after: yield* read() }
+      }).pipe(Effect.orDie),
       reload: () => Effect.gen(function* () {
+        const before = persistentCalls
         yield* ctx.agent.reload()
-        return yield* read()
-      }),
+        return { before, after: persistentCalls, current: yield* read() }
+      }).pipe(Effect.orDie),
     })
-  }),
+  }).pipe(Effect.orDie),
 })
