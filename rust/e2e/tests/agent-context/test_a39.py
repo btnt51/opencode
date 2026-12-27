@@ -9,6 +9,10 @@ from finalizer_markers import assert_single_marker, wait_for_single_marker
 ROOT, RUST_BIN, BUN, HOST = settings()
 PLUGIN = Path(__file__).with_name("a39.ts").resolve()
 COMMAND = {"name": "dc-command", "description": "fixture command"}
+PERSISTENT = [
+    {"name": "a39-z", "description": "first persistent command"},
+    {"name": "a39-a", "description": "second persistent command"},
+]
 
 
 class AgentContextA39(unittest.TestCase):
@@ -25,13 +29,19 @@ class AgentContextA39(unittest.TestCase):
                 self.assertFalse(marker.exists())
 
                 def catalog(method):
-                    response = bridge.call(
+                    result = bridge.call(
                         "rpc.call", instance=instance, rpcID="fixture.agent-context.a39",
                         method=method, input={}, timeoutMs=10000,
                     )
                     self.assertFalse(marker.exists())
+                    self.assertIs(result["executed"], False)
+                    response = result["list"]
                     self.assertEqual(response["location"]["directory"], str(workspace))
                     self.assertIsInstance(response["data"], list)
+                    for command in PERSISTENT:
+                        self.assertEqual(
+                            [entry for entry in response["data"] if entry["name"] == command["name"]], [command],
+                        )
                     return response
 
                 baseline = catalog("baseline")

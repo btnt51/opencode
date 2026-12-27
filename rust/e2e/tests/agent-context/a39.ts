@@ -4,7 +4,10 @@ import { Command } from "@opencode/schema/command"
 import { Location } from "@opencode/schema/location"
 import { Effect, Schema } from "effect"
 
-const catalog = Location.response(Schema.Array(Command.Info))
+const catalog = Schema.Struct({
+  list: Location.response(Schema.Array(Command.Info)),
+  executed: Schema.Boolean,
+})
 const definition = Rpc.define({
   id: "fixture.agent-context.a39",
   methods: {
@@ -21,16 +24,29 @@ export default Plugin.define({
     yield* Effect.addFinalizer(() => Effect.promise(() =>
       appendFile(`${ctx.location.directory}/a39-marker`, "finalized\n")
     ))
-    const baseline = yield* ctx.command.list()
+    let executed = false
+    const execute = () => {
+      executed = true
+      return Effect.void
+    }
+    yield* ctx.command.transform((editor) => {
+      editor.add({ name: "a39-z", description: "first persistent command", execute })
+      editor.add({ name: "a39-a", description: "second persistent command", execute })
+    })
+    const read = () => ctx.command.list().pipe(
+      Effect.map((list) => ({ list, executed })),
+      Effect.orDie,
+    )
+    const baseline = yield* read()
     const registration = yield* ctx.command.transform((editor) => {
-      editor.add({ name: "dc-command", description: "fixture command", execute: () => Effect.void })
+      editor.add({ name: "dc-command", description: "fixture command", execute })
     })
     yield* ctx.rpc.register(definition, {
       baseline: () => Effect.succeed(baseline),
-      read: () => ctx.command.list().pipe(Effect.orDie),
+      read,
       disposeTransform: () => Effect.gen(function* () {
         yield* registration.dispose
-        return yield* ctx.command.list()
+        return yield* read()
       }).pipe(Effect.orDie),
     })
   }).pipe(Effect.orDie),
