@@ -18,6 +18,7 @@ class AgentContextA23(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="agent-context-a23-") as temp:
             workspace = str(Path(temp).resolve())
             marker = Path(workspace) / "a23-marker"
+            scope_marker = Path(workspace) / "a23-scope-marker"
             with Bridge(RUST_BIN, BUN, HOST, ROOT) as bridge:
                 opened = bridge.call(
                     "instance.open", timeout=70, mode="effect", directory=workspace, plugins=[str(PLUGIN)],
@@ -41,7 +42,9 @@ class AgentContextA23(unittest.TestCase):
                     self.assertEqual(result["list"]["location"]["directory"], workspace)
                     agents = result["list"]["data"]
                     ids = [agent["id"] for agent in agents]
+                    self.assertEqual(result["removedError"], "Agent not found: a23-removed")
                     self.assertNotIn(removed["id"], ids)
+                    self.assertEqual(result["temporaryError"], None if inside else "Agent not found: a23-temporary")
                     for name, expected in (("persistent", persistent), ("temporary", temporary)):
                         if name == "temporary" and not inside:
                             self.assertIsNone(result[name])
@@ -55,20 +58,30 @@ class AgentContextA23(unittest.TestCase):
                 initial = invoke("read")
                 assert_catalog(initial)
                 self.assertEqual(initial["scopedCalls"], [])
+                self.assertFalse(scope_marker.exists())
                 scoped = invoke("scoped")
                 assert_catalog(scoped["inside"], inside=True)
                 calls = scoped["inside"]["scopedCalls"]
                 self.assertTrue(calls)
                 for call in calls:
                     self.assertEqual(call, {"persistent": persistent, "temporary": temporary})
-                for result in (scoped["after"], invoke("reload"), invoke("read")):
+                wait_for_single_marker(scope_marker)
+                assert_single_marker(self, scope_marker)
+                assert_catalog(scoped["after"])
+                self.assertEqual(scoped["after"]["scopedCalls"], calls)
+                reloaded = invoke("reload")
+                self.assertGreater(reloaded["after"], reloaded["before"])
+                for result in (reloaded["current"], invoke("read")):
                     assert_catalog(result)
                     self.assertEqual(result["scopedCalls"], calls)
+                    assert_single_marker(self, scope_marker)
 
                 bridge.dispose(instance)
                 wait_for_single_marker(marker)
+                assert_single_marker(self, scope_marker)
                 assert_single_marker(self, marker)
                 bridge.close()
+                assert_single_marker(self, scope_marker)
                 assert_single_marker(self, marker)
 
 
