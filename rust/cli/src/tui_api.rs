@@ -4,6 +4,8 @@ use super::*;
 mod integration;
 #[path = "tui_invocation.rs"]
 mod invocation;
+#[path = "tui_stats.rs"]
+mod stats;
 #[path = "tui_vcs.rs"]
 mod vcs;
 #[path = "tui_worktree.rs"]
@@ -17,6 +19,7 @@ pub(super) struct Api {
     db: Mutex<Connection>,
     directory: String,
     model: String,
+    bun: String,
     tools: bool,
     coding: bool,
     execution_history: bool,
@@ -116,6 +119,7 @@ impl Api {
             db: Mutex::new(db),
             directory: get("--directory")?.into(),
             model: profile.model,
+            bun: get("--bun")?.into(),
             tools: profile.tools,
             coding: profile.coding,
             execution_history: get("--step-accounting").ok() == Some("logical")
@@ -283,11 +287,11 @@ impl Api {
     }
     fn start_span_id(&self, sid: &str, mid: String) {
         let started = now();
-        self.active
-            .lock()
-            .unwrap()
-            .insert(sid.into(), json!({"id":mid,"text":"","started":started}));
         let (agent, model) = self.selected(sid);
+        self.active.lock().unwrap().insert(
+            sid.into(),
+            json!({"id":mid,"text":"","started":started,"agent":agent,"model":model}),
+        );
         self.event("session.step.started",json!({"sessionID":sid,"assistantMessageID":mid,"agent":agent,"model":model,"started":started}));
         self.event(
             "session.text.started",
@@ -551,7 +555,8 @@ impl Api {
                     let delta = event["content"].as_str().unwrap_or("");
                     if !delta.is_empty() && span.get("firstToken").is_none() {
                         let first_token = now();
-                        if !self.save_message(sid, json!({"id":span["id"],"type":"assistant","agent":"rust","model":self.model(),"time":{"created":span["started"],"firstToken":first_token},"content":[{"type":"text","text":""}]})) {
+                        let (agent, model) = self.selected(sid);
+                        if !self.save_message(sid, json!({"id":span["id"],"type":"assistant","agent":agent,"model":model,"time":{"created":span["started"],"firstToken":first_token},"content":[{"type":"text","text":""}]})) {
                             self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
                             return;
                         }
@@ -882,7 +887,12 @@ fn preserved_time(value: &Value) -> Option<Value> {
         .map(|_| value.clone())
 }
 
-fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Result<Value, ()> {
+fn tool_assistant(
+    native: &Value,
+    following: &[Value],
+    session: &Value,
+    projected: Option<&Value>,
+) -> Result<Value, ()> {
     let calls = native["tool_calls"].as_array().ok_or(())?;
     if calls.is_empty() {
         return Err(());
@@ -980,6 +990,19 @@ fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Resul
         return Err(());
     }
     let mut message = json!({"id":native["id"],"type":"assistant","agent":session["agent"],"model":session["model"],"time":{"created":created,"completed":completed},"content":content,"finish":if interrupted {"error"} else {"tool-calls"}});
+    for key in ["model", "agent", "usage", "tokens", "cost"] {
+        if let Some(value) = native.get(key) {
+            message[key] = value.clone();
+        }
+    }
+    // Older tool assistants had no authored native time: their public timestamp
+    // is derived from tool results and must remain stable when opening that DB.
+    if let Some(time) = native.get("time") {
+        message["time"] = projected
+            .map(|message| &message["time"])
+            .unwrap_or(time)
+            .clone();
+    }
     if interrupted {
         message["error"] = native["error"].clone();
     }
@@ -1126,7 +1149,7 @@ fn reconcile_history<'a>(
             }
             None if message["type"] == "compaction" && matches!(message["status"].as_str(), Some("completed" | "failed")) => message.clone(),
             Some("assistant") if message["tool_calls"].as_array().is_some_and(|calls| !calls.is_empty()) => {
-                tool_assistant(message, &messages[position + 1..], session)?
+                tool_assistant(message, &messages[position + 1..], session, message["id"].as_str().and_then(|id| projected_by_id.get(id).copied()))?
             }
             Some("tool") => {
                 let owner = messages[..position].iter().rfind(|message| message["role"] != "tool").ok_or(())?;
@@ -1139,7 +1162,7 @@ fn reconcile_history<'a>(
                     value["content"][0]["text"] = message["content"].clone();
                 }
                 // Preserve the model that actually produced each historical span.
-                for key in ["model","agent"] {
+                for key in ["model","agent","usage","tokens","cost"] {
                     if let Some(selected) = message.get(key) { value[key] = selected.clone(); }
                 }
                 assistant += 1;
@@ -1969,6 +1992,9 @@ async fn route_api(
             Ok(value) => reply(200, json!({"data":value})),
             Err(status) => failure(status, "Generation unavailable"),
         };
+    }
+    if method == "GET" && path == "/api/experimental/session/stats" {
+        return stats::route(state, api, query).await;
     }
     session_route(state, api, method, path, query, body).await
 }

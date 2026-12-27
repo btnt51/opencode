@@ -160,6 +160,7 @@ struct Native<'a> {
     item: Value,
     epoch: u64,
     step: u64,
+    started: u64,
     bytes: usize,
     progress: Arc<AtomicU64>,
     request: Option<reqwest::RequestBuilder>,
@@ -611,7 +612,7 @@ impl Native<'_> {
     }
     async fn settle(
         &mut self,
-        span: (String, Vec<Value>),
+        span: (String, Vec<Value>, Option<Value>),
         input: &AttemptInput,
         failed: Option<&str>,
         cancel: &CancelSignal,
@@ -662,12 +663,12 @@ impl Native<'_> {
     }
     async fn settle_inner(
         &mut self,
-        span: (String, Vec<Value>),
+        span: (String, Vec<Value>, Option<Value>),
         input: &AttemptInput,
         failed: Option<&str>,
         cancel: &CancelSignal,
     ) -> Result<bool> {
-        let (content, calls) = span;
+        let (content, calls, usage) = span;
         self.tool_activity |= !calls.is_empty();
         let final_allowance = self.epoch == self.c.max_steps;
         if !calls.is_empty()
@@ -696,6 +697,22 @@ impl Native<'_> {
         )? {
             assistant["model"] = model.public;
             assistant["agent"] = json!(model.agent);
+        } else if self.c.tui_compat {
+            assistant["model"] = json!({"id":self.c.model,"providerID":"rust"});
+            assistant["agent"] = json!("rust");
+        }
+        assistant["time"] = json!({"created":self.started,"completed":retry::now()});
+        // Only a fully accepted model response supplies usage. Freeze its own
+        // accounting before a permission/tool branch can persist the assistant.
+        if let Some(usage) = usage {
+            assistant["usage"] = usage;
+            let prices = self
+                .c
+                .catalog
+                .find(&assistant["model"])
+                .and_then(|model| model.get("cost"))
+                .unwrap_or(&Value::Null);
+            opencode_rust::session_usage::record(&mut assistant, prices);
         }
         if let Some(code) = failed {
             assistant["finish"] = json!("error");
@@ -1609,7 +1626,7 @@ impl Driver for Native<'_> {
                         );
                     }
                     self.settle(
-                        (content, Vec::new()),
+                        (content, Vec::new(), None),
                         &input,
                         Some("PROVIDER_FAILED"),
                         &cancel,
@@ -1642,19 +1659,22 @@ impl Driver for Native<'_> {
                 let calls = result["calls"].as_array().cloned().unwrap_or_default();
                 let output_started = !content.is_empty() || !calls.is_empty();
                 if result["completed"] == true {
-                    let needs_continuation =
-                        self.settle((content, calls), &input, None, &cancel).await?;
-                    if !cancel.is_cancelled() {
-                        if let (Some(assistant), Some(usage)) =
-                            (self.messages.first_mut(), result.get("usage"))
-                        {
-                            assistant["usage"] = usage.clone();
-                            if self.c.model_route.is_some() {
-                                if assistant.get("model").is_none() {
-                                    assistant["model"] = result["provenance"]["model"].clone();
-                                }
-                                if assistant.get("agent").is_none() {
-                                    assistant["agent"] = result["provenance"]["agent"].clone();
+                    let needs_continuation = self
+                        .settle(
+                            (content, calls, result.get("usage").cloned()),
+                            &input,
+                            None,
+                            &cancel,
+                        )
+                        .await?;
+                    if !cancel.is_cancelled()
+                        && self.c.model_route.is_some()
+                        && result.get("usage").is_some()
+                    {
+                        if let Some(assistant) = self.messages.first_mut() {
+                            for key in ["model", "agent"] {
+                                if assistant.get(key).is_none() {
+                                    assistant[key] = result["provenance"][key].clone();
                                 }
                             }
                         }
@@ -1669,7 +1689,7 @@ impl Driver for Native<'_> {
                     decode_failure(&result["failure"])
                 };
                 self.settle(
-                    (content, Vec::new()),
+                    (content, Vec::new(), None),
                     &input,
                     Some("PROVIDER_FAILED"),
                     &cancel,
@@ -1701,19 +1721,10 @@ impl Driver for Native<'_> {
             };
             match result {
                 Ok((content, calls, usage)) => match self
-                    .settle((content, calls), &input, None, &cancel)
+                    .settle((content, calls, usage), &input, None, &cancel)
                     .await
                 {
-                    Ok(needs_continuation) => {
-                        if !cancel.is_cancelled() {
-                            if let (Some(assistant), Some(usage)) =
-                                (self.messages.first_mut(), usage)
-                            {
-                                assistant["usage"] = usage;
-                            }
-                        }
-                        Ok(AttemptResult::Completed { needs_continuation })
-                    }
+                    Ok(needs_continuation) => Ok(AttemptResult::Completed { needs_continuation }),
                     Err("INTERRUPTED") => Err("INTERRUPTED"),
                     Err(error) => {
                         if let Some(assistant) = self.messages.first_mut() {
@@ -1740,7 +1751,7 @@ impl Driver for Native<'_> {
                     let typed = failure(&error, output_started);
                     let settled = if output_started {
                         self.settle(
-                            (partial.text, partial.calls),
+                            (partial.text, partial.calls, None),
                             &input,
                             Some(error.code),
                             &cancel,
@@ -1862,6 +1873,10 @@ impl Driver for Native<'_> {
                 if self.tool_activity {
                     saved["logicalToolsStep"] = json!(state.step);
                 }
+                if matches!(action, Action::AttemptStarted { .. }) && state.attempts <= 1 {
+                    self.started = retry::now();
+                }
+                saved["logicalStarted"] = json!(self.started);
                 saved["logicalStep"] = encode(&state);
                 saved["steps"] = json!(state.step);
                 saved["epoch"] = json!(self.epoch);
@@ -1997,6 +2012,7 @@ async fn execute_connected(
         item: item.clone(),
         epoch,
         step: first,
+        started: saved["logicalStarted"].as_u64().unwrap_or_else(retry::now),
         bytes: saved["bytes"].as_u64().unwrap_or(0) as usize,
         progress: progress.0,
         request: None,

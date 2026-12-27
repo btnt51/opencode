@@ -1258,7 +1258,9 @@ fn normalize_provider_messages(
         if message.get("role").is_some_and(|role| role.is("tool")) {
             message.remove("time");
         }
-        for key in ["seq", "itemID", "usage", "snapshot"] {
+        for key in [
+            "seq", "itemID", "usage", "snapshot", "tokens", "cost", "time", "model", "agent",
+        ] {
             message.remove(key);
         }
         let synthetic = message.get("type").is_some_and(|kind| kind.is("synthetic"));

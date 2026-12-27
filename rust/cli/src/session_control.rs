@@ -490,7 +490,7 @@ fn compaction_accounting(result: &Value) -> Option<Value> {
         |tokens| safe(&tokens["output"]),
     );
     Some(
-        json!({"tokens":{"input":input,"output":output,"reasoning":reasoning,"cache":{"read":read,"write":write}},"cost":safe(&usage["cost"])}),
+        json!({"tokens":{"input":input as u64,"output":output as u64,"reasoning":reasoning as u64,"cache":{"read":read as u64,"write":write as u64}},"cost":result.get("cost").map_or_else(|| safe(&usage["cost"]), safe)}),
     )
 }
 

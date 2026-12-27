@@ -1027,7 +1027,7 @@ impl TextStream {
         Ok(self.events)
     }
 }
-pub(crate) fn usage_value(raw: &Value, metadata_key: &str, frame: &Value) -> Value {
+pub fn usage_value(raw: &Value, metadata_key: &str, frame: &Value) -> Value {
     let input = raw["prompt_tokens"].as_u64();
     let completion = raw["completion_tokens"].as_u64();
     let cached = raw["prompt_tokens_details"]["cached_tokens"]

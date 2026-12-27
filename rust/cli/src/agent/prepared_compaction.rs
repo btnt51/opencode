@@ -225,7 +225,14 @@ async fn send_prepared(
                 .as_str()
                 .ok_or_else(|| error("BRIDGE_FAILED"))?;
             if (200..300).contains(&status) {
-                return session_compaction::decode(route, status, body);
+                let mut result = session_compaction::decode(route, status, body)?;
+                let prices = c
+                    .catalog
+                    .find(&event["model"])
+                    .and_then(|model| model.get("cost"))
+                    .unwrap_or(&Value::Null);
+                opencode_rust::session_usage::record(&mut result, prices);
+                return Ok(result);
             }
             let parsed = serde_json::from_str::<Value>(body).ok();
             let message = parsed

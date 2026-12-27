@@ -1192,6 +1192,27 @@ impl Engine {
         }
         // The adapter capability comes from the private transport envelope,
         // never from public JSONL or HTTP request fields.
+        if op == "session.stats.snapshot" {
+            if !adapter || !self.adapter.c.tui_compat || !identifier(&r["sessionID"]) {
+                return Err("INVALID_REQUEST");
+            }
+            let db = self.adapter.db.lock().unwrap();
+            let session = r["sessionID"].as_str().unwrap();
+            let mut statement = db.prepare("SELECT event FROM inbox_events WHERE session=? AND kind IN ('session.usage.recorded','session.fork') ORDER BY seq")
+                .map_err(|_| "STORAGE_FAILED")?;
+            let events = statement
+                .query_map([session], |row| row.get::<_, String>(0))
+                .map_err(|_| "STORAGE_FAILED")?
+                .map(|row| {
+                    serde_json::from_str::<Value>(&row.map_err(|_| "STORAGE_FAILED")?)
+                        .map_err(|_| "STORAGE_FAILED")
+                })
+                .collect::<Result<Vec<_>>>()?;
+            let messages: Value =
+                serde_json::from_str(&Json::Array(raw_messages(&db, session)?).compact())
+                    .map_err(|_| "STORAGE_FAILED")?;
+            return Ok(Some(json!({"messages":messages,"events":events})));
+        }
         let admission = adapter && r["admission"] == true;
         let c = if op == "session.create" {
             let directory = match r.get("location") {
