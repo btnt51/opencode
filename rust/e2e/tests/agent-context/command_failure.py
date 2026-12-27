@@ -12,7 +12,7 @@ BROKEN = {"name": "dc-broken", "description": "broken command"}
 CALL_FAILED = r"public bridge operation rpc\.call failed with code CALL_FAILED\b"
 
 
-def assert_command_failure(case, row, mode):
+def assert_command_failure(case, row, mode, *, repeat_before_failure=False):
     broken = f"fixture.agent-context.{row}.broken"
     healthy = f"fixture.agent-context.{row}.healthy"
     failed = {
@@ -47,6 +47,10 @@ def assert_command_failure(case, row, mode):
             )
             case.assertFalse(broken_marker.exists())
             case.assertFalse(healthy_marker.exists())
+            if repeat_before_failure:
+                case.assertEqual(invoke("read"), initial)
+                case.assertFalse(broken_marker.exists())
+                case.assertFalse(healthy_marker.exists())
             case.assertEqual(invoke("fail", broken), "armed")
             case.assertIs(invoke("reload"), True)
 
