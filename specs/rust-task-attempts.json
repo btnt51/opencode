@@ -36690,7 +36690,7 @@
         "6-011.editor.agent.update.transform-order"
       ],
       "limit": 14,
-      "attempts_used": 5,
+      "attempts_used": 7,
       "active_attempt": null,
       "state": "accepted",
       "accepted": true,
@@ -36775,6 +36775,38 @@
               "sha256": "62d8a6f93822434f12e519eecd8e5ab606f32b887b4c68bb44edb87e52172a49"
             }
           ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T18:43:20.806723+00:00",
+          "product_baseline": "8e1341e4385d2402ff89f0d29ced6b407d39f26b",
+          "scope": "Итоговое ревью E6-A4. Проверить M5.09.r.editor.agent.update.transform-order",
+          "ended_at": "2026-12-27T18:51:28.244954+00:00",
+          "reason": "review_changes",
+          "outcome": "16 проверок и публичный сценарий прошли. При ревью найден случай, когда после изменения исходного wildcard на deny добавленный позже allow неверно переносил служебные правила в конец.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.update.transform-order/attempt-06.json",
+              "sha256": "33875fdf763a12c76ef5cad62c198787008d183454ab58c3748644baf4c04e36"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "accepted",
+          "started_at": "2026-12-27T18:51:28.568627+00:00",
+          "product_baseline": "8e1341e4385d2402ff89f0d29ced6b407d39f26b",
+          "scope": "Итоговое ревью E6-A4. Проверить M5.09.r.editor.agent.update.transform-order",
+          "ended_at": "2026-12-27T19:04:09.504542+00:00",
+          "product_revision": "2163f5e6f85662321846cbb2885f9f68dff10fd9",
+          "outcome": "Проверены 22 случая композиции правил и фазы Promise с дополнительным чтением, копированием и пересозданием агента.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.update.transform-order/attempt-07.json",
+              "sha256": "87f5eb13ec5bed85c048723262ea993465bbd05c5ec8c82ce46c473eed418786"
+            }
+          ]
         }
       ]
     },
@@ -36814,7 +36846,7 @@
         "6-012.editor.agent.update.scope"
       ],
       "limit": 14,
-      "attempts_used": 1,
+      "attempts_used": 2,
       "active_attempt": null,
       "state": "accepted",
       "accepted": true,
@@ -36833,6 +36865,22 @@
             {
               "path": "specs/evidence/rust-m5/6-012.editor.agent.update.scope/attempt-01.json",
               "sha256": "1f68d7c0b123e4b4a15e9c01d5e7cf2a30e5f790ad863f8c5c5da82784b002fb"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-27T19:04:10.807402+00:00",
+          "product_baseline": "2163f5e6f85662321846cbb2885f9f68dff10fd9",
+          "scope": "Итоговое ревью E6-A4. Проверить M5.10.r.editor.agent.update.scope",
+          "ended_at": "2026-12-27T19:06:33.060147+00:00",
+          "product_revision": "4ae7cea73cc896346b3a11205989f9c59ba9d717",
+          "outcome": "Десять фаз Effect подтвердили повторное чтение явных правил, пересоздание агента и неизменность ранее полученных ответов после перестроения.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.update.scope/attempt-02.json",
+              "sha256": "57c04d04af69518de2ae04106ed1a8a6aafa18e2faf939e90ad75903873eceae"
             }
           ]
         }
@@ -36906,21 +36954,152 @@
         "6-011.editor.agent.remove.transform-order"
       ],
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Новая строка E6-A4. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A28 предыдущих циклов нет.",
       "attempts": [
         {
           "number": 1,
-          "status": "active",
+          "status": "unsuccessful",
           "started_at": "2026-12-27T18:25:02.295343+00:00",
           "product_baseline": "8a0b4669fa27adacd8d097565043d62c81513944",
-          "scope": "E6-A4. Проверить M5.09.r.editor.agent.remove.transform-order"
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.remove.transform-order",
+          "ended_at": "2026-12-27T18:27:02.535955+00:00",
+          "reason": "review_changes",
+          "outcome": "Тест прошёл, но позиция build совпала с первым видимым агентом. Изменить порядок подготовки, чтобы различать резервный выбор и порядок вставки.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.remove.transform-order/attempt-01.json",
+              "sha256": "8407a85cd47acf0375cdb3bd373c4cdaab091f177e8808661fdba65e762e613e"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-27T18:27:05.509055+00:00",
+          "product_baseline": "8a0b4669fa27adacd8d097565043d62c81513944",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.remove.transform-order",
+          "ended_at": "2026-12-27T18:28:13.438900+00:00",
+          "product_revision": "92dd96325a5a404b1fadf6d09aaac1f91dde5519",
+          "outcome": "Повторное удаление и неизвестный ID оставляют каталог без изменений. После снятия B возвращается выбор m.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.remove.transform-order/attempt-02.json",
+              "sha256": "b2679bda686d42922d5ec3b09c8b9c8087e6a158d34ca11a86397e4827757549"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-27T19:06:33.703523+00:00",
+          "product_baseline": "4ae7cea73cc896346b3a11205989f9c59ba9d717",
+          "scope": "Итоговое ревью E6-A4. Проверить M5.09.r.editor.agent.remove.transform-order",
+          "ended_at": "2026-12-27T19:12:41.648218+00:00",
+          "product_revision": "4b2225e76ced9551630f5ba5b38f49eeb9d6111b",
+          "outcome": "Удаление неизвестного ID до удаления выбранного агента сохраняет точные снимки и выбор. Проверены повторное удаление и переход на build.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.remove.transform-order/attempt-03.json",
+              "sha256": "0eb2c666753cc0e508c4e5ec84a1bc0b640c49ad503948fed4a48d086a1f0ace"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.editor.agent.remove.error": {
+      "budget_id": "M5.09.r.editor.agent.remove.error",
+      "aliases": [
+        "6-011.editor.agent.remove.error"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A4. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A28 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-27T18:28:14.614522+00:00",
+          "product_baseline": "92dd96325a5a404b1fadf6d09aaac1f91dde5519",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.remove.error",
+          "ended_at": "2026-12-27T18:29:59.610101+00:00",
+          "product_revision": "cf28ef147bdda749f1e3b2028e0f388bded946c9",
+          "outcome": "До исключения подтверждено удаление выбранного агента, затем восстановлены список и выбор. Сбойный RPC недоступен, повторная очистка не наблюдалась.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.remove.error/attempt-01.json",
+              "sha256": "426e17ac9fe635c528a0d1d5d2bc41103aa00f9210424d2e08a303394a8deed0"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.editor.agent.remove.scope": {
+      "budget_id": "M5.10.r.editor.agent.remove.scope",
+      "aliases": [
+        "6-012.editor.agent.remove.scope"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A4. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A28 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-27T18:30:00.665122+00:00",
+          "product_baseline": "cf28ef147bdda749f1e3b2028e0f388bded946c9",
+          "scope": "E6-A4. Проверить M5.10.r.editor.agent.remove.scope",
+          "ended_at": "2026-12-27T18:31:49.113085+00:00",
+          "product_revision": "469222a5f43b362f0648e65fe63d3c2f27918e7f",
+          "outcome": "В области выбран build. После штатного выхода без dispose и последующей перезагрузки восстановлены прежняя запись и выбор, временный обработчик больше не вызван.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.remove.scope/attempt-01.json",
+              "sha256": "173e11638936e84984e292482d2f313d6b6d15b6ffd9764e52e76d2427a9245a"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.editor.agent.remove.finalizer": {
+      "budget_id": "M5.10.r.editor.agent.remove.finalizer",
+      "aliases": [
+        "6-012.editor.agent.remove.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A4. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A28 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-27T18:31:50.054127+00:00",
+          "product_baseline": "469222a5f43b362f0648e65fe63d3c2f27918e7f",
+          "scope": "E6-A4. Проверить M5.10.r.editor.agent.remove.finalizer",
+          "ended_at": "2026-12-27T18:38:08.537453+00:00",
+          "product_revision": "8e1341e4385d2402ff89f0d29ced6b407d39f26b",
+          "outcome": "После ошибки и чистого прерывания восстановлены удалённый агент и прежний выбор. Временный обработчик не повторялся, маркеры каждой области однократны.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.remove.finalizer/attempt-01.json",
+              "sha256": "5584958d5b841e5cdaaaad77c424aab09ea57538323cc9c0ee6eb43bc499e55b"
+            }
+          ]
         }
       ]
     }
   },
-  "updated_at": "2026-12-27T18:25:02.295343+00:00"
+  "updated_at": "2026-12-27T19:12:41.648218+00:00"
 }

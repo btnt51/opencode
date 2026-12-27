@@ -4,26 +4,26 @@
 
 ## Следующий запуск
 
-[Квалификация opencode-native](../opencode-native/verification-ocn-05.md) завершена на GNU/Linux ARM64. В очереди M5 завершён E6-A3.
+[Квалификация opencode-native](../opencode-native/verification-ocn-05.md) завершена на GNU/Linux ARM64. В очереди M5 завершён E6-A4.
 
 ### Текущая очередь M5
 
-[E6-A1 · Чтение и обновление списка агентов](agents/stories/E6-A1-chtenie-i-obnovlenie-spiska-agentov.md#акты-e6-a1) принят. [E6-A2 · Преобразование агентов и выбор по умолчанию](agents/stories/E6-A2-preobrazovanie-agentov-i-vybor-po-umolchaniyu.md#акты-e6-a2) принят. [E6-A3 · Поиск и список агентов в редакторе](agents/stories/E6-A3-poisk-i-spisok-agentov-v-redaktore.md#акты-e6-a3) принят. Следующий раздел — [E6-A4 · Изменение и удаление агента](agents/SPEC.md#e6-a4). Первая строка — `M5.09.r.editor.agent.update.transform-order`. Затем выбирайте по одному доступному мини-эпику из таблицы. [Итоговые проверки](acceptance/SPEC.md) идут последними.
+[E6-A1 · Чтение и обновление списка агентов](agents/stories/E6-A1-chtenie-i-obnovlenie-spiska-agentov.md#акты-e6-a1) принят. [E6-A2 · Преобразование агентов и выбор по умолчанию](agents/stories/E6-A2-preobrazovanie-agentov-i-vybor-po-umolchaniyu.md#акты-e6-a2) принят. [E6-A3 · Поиск и список агентов в редакторе](agents/stories/E6-A3-poisk-i-spisok-agentov-v-redaktore.md#акты-e6-a3) принят. [E6-A4 · Изменение и удаление агента](agents/stories/E6-A4-izmenenie-i-udalenie-agenta.md#акты-e6-a4) принят. Следующий раздел — [E6-A5 · Список и перезагрузка команд](agents/SPEC.md#e6-a5). Первая строка — `M5.09.r.command.list.transform-order`. Затем выбирайте по одному доступному мини-эпику из таблицы. [Итоговые проверки](acceptance/SPEC.md) идут последними.
 
 ```text
-$bmad-build-auto папка _bmad-output/specs/epic-6/agents story_id E6-A4
+$bmad-build-auto папка _bmad-output/specs/epic-6/agents story_id E6-A5
 ```
 
 [Правила](rules.md) · [Журнал исполнения](../../implementation-artifacts/epic-6-execution.json)
 
 ## Остаток на 27 декабря 2026 года
 
-**718 заданий** — 715 детальных задач и 3 итоговые проверки. В детальной части 628 задач по полному API плагинов, 41 по старым плагинам и 46 по расширениям. Ещё 121 задачу по другим провайдерам и медиа отложили.
+**710 заданий** — 707 детальных задач и 3 итоговые проверки. В детальной части 620 задач по полному API плагинов, 41 по старым плагинам и 46 по расширениям. Ещё 121 задачу по другим провайдерам и медиа отложили.
 
 | Раздел | Диапазон | Мини-эпиков | Задач |
 |---|---|---:|---:|
 | [Claude Agent SDK](sdk/SPEC.md) | `E6-S2` принят | 0 | 0 |
-| [Агенты, команды и навыки](agents/SPEC.md) | `E6-A4`–`E6-A9` | 6 | 56 |
+| [Агенты, команды и навыки](agents/SPEC.md) | `E6-A5`–`E6-A9` | 5 | 48 |
 | [Плагины моделей и генерации](models/SPEC.md) | `E6-D1`–`E6-D12` | 12 | 116 |
 | [Интеграции и подключение аккаунтов](integrations/SPEC.md) | `E6-I1`–`E6-I9` | 9 | 96 |
 | [Сессии и состояние плагинов](sessions/SPEC.md) | `E6-C1`–`E6-C11` | 11 | 112 |
@@ -33,7 +33,7 @@ $bmad-build-auto папка _bmad-output/specs/epic-6/agents story_id E6-A4
 | [Совместимость со старыми плагинами](legacy/SPEC.md) | `E6-L1`–`E6-L9` | 9 | 41 |
 | [Расширения поиска, справки и Code Mode](extensions/SPEC.md) | `E6-X1`–`E6-X7` | 7 | 46 |
 | [Итоговая приёмка M5](acceptance/SPEC.md) | `E6-G1`–`E6-G3` | 3 | 3 |
-| **Осталось** | | **83** | **718** |
+| **Осталось** | | **82** | **710** |
 
 ## Карточки по разделам
 
@@ -50,7 +50,7 @@ $bmad-build-auto папка _bmad-output/specs/epic-6/agents story_id E6-A4
 | [E6-A1](agents/SPEC.md#e6-a1) | [Приняты чтение и обновление списка агентов](agents/stories/E6-A1-chtenie-i-obnovlenie-spiska-agentov.md#акты-e6-a1) | 12 |
 | [E6-A2](agents/SPEC.md#e6-a2) | [Приняты преобразование агентов и выбор по умолчанию](agents/stories/E6-A2-preobrazovanie-agentov-i-vybor-po-umolchaniyu.md#акты-e6-a2) | 8 |
 | [E6-A3](agents/SPEC.md#e6-a3) | [Приняты поиск и список агентов в редакторе](agents/stories/E6-A3-poisk-i-spisok-agentov-v-redaktore.md#акты-e6-a3) | 8 |
-| [E6-A4](agents/SPEC.md#e6-a4) | Изменение и удаление агента | 8 |
+| [E6-A4](agents/SPEC.md#e6-a4) | [Приняты изменение и удаление агента](agents/stories/E6-A4-izmenenie-i-udalenie-agenta.md#акты-e6-a4) | 8 |
 | [E6-A5](agents/SPEC.md#e6-a5) | Список и перезагрузка команд | 8 |
 | [E6-A6](agents/SPEC.md#e6-a6) | Преобразование и добавление команд | 8 |
 | [E6-A7](agents/SPEC.md#e6-a7) | Чтение и преобразование навыков | 12 |
