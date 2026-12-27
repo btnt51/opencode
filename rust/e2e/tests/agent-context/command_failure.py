@@ -15,14 +15,13 @@ CALL_FAILED = r"public bridge operation rpc\.call failed with code CALL_FAILED\b
 def assert_command_failure(case, row, mode, *, repeat_before_failure=False, reload_before_failure=False):
     broken = f"fixture.agent-context.{row}.broken"
     healthy = f"fixture.agent-context.{row}.healthy"
-    observe_replay = row == "a38"
     active = {"id": healthy, "status": "active"}
     failed = {
         "id": broken,
         "status": "failed",
         "error": "Plugin disabled after command.transform failed. Check server logs for details.",
     }
-    after_failure = [failed, active] if observe_replay else [failed]
+    after_failure = [failed, active]
     plugins = [str(Path(__file__).with_name(f"{row}-{name}.ts").resolve()) for name in ("broken", "healthy")]
     with tempfile.TemporaryDirectory(prefix=f"agent-context-{row}-") as temp:
         workspace = Path(temp).resolve()
@@ -46,9 +45,8 @@ def assert_command_failure(case, row, mode, *, repeat_before_failure=False, relo
                 )
 
             def assert_single_failure():
-                if observe_replay:
-                    case.assertEqual(trace.read_text(), "entered\nadded\n")
-                    case.assertFalse(executed.exists())
+                case.assertEqual(trace.read_text(), "entered\nadded\n")
+                case.assertFalse(executed.exists())
 
             case.assertEqual(invoke("ping", broken), "pong")
             initial = invoke("read")
@@ -67,10 +65,9 @@ def assert_command_failure(case, row, mode, *, repeat_before_failure=False, relo
                 case.assertEqual(invoke("read"), initial)
                 case.assertFalse(broken_marker.exists())
                 case.assertFalse(healthy_marker.exists())
-            if observe_replay:
-                case.assertCountEqual(invoke("plugins"), [active, {"id": broken, "status": "active"}])
-                case.assertFalse(trace.exists())
-                case.assertFalse(executed.exists())
+            case.assertCountEqual(invoke("plugins"), [active, {"id": broken, "status": "active"}])
+            case.assertFalse(trace.exists())
+            case.assertFalse(executed.exists())
             case.assertEqual(invoke("fail", broken), "armed")
             case.assertIs(invoke("reload"), True)
 
@@ -98,15 +95,13 @@ def assert_command_failure(case, row, mode, *, repeat_before_failure=False, relo
             }
             case.assertEqual(invoke("read"), recovered)
             case.assertEqual(invoke("read"), recovered)
-            if observe_replay:
-                case.assertEqual(invoke("refresh"), "ready")
+            case.assertEqual(invoke("refresh"), "ready")
             case.assertIs(invoke("reload"), True)
-            if observe_replay:
-                case.assertEqual(invoke("calls"), 1)
-                recovered["data"] = [
-                    {**HEALTHY, "description": "refreshed command"} if entry["name"] == HEALTHY["name"] else entry
-                    for entry in recovered["data"]
-                ]
+            case.assertEqual(invoke("calls"), 1)
+            recovered["data"] = [
+                {**HEALTHY, "description": "refreshed command"} if entry["name"] == HEALTHY["name"] else entry
+                for entry in recovered["data"]
+            ]
             case.assertEqual(invoke("read"), recovered)
             case.assertCountEqual(invoke("plugins"), after_failure)
             with case.assertRaisesRegex(AssertionError, CALL_FAILED):
