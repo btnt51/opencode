@@ -13,11 +13,11 @@ const definition = Rpc.define({
     read: { input: Schema.Unknown, output: catalog },
     failScope: {
       input: Schema.Unknown,
-      output: Schema.Struct({ visibleInside: Schema.Boolean, message: Schema.String, after: catalog }),
+      output: Schema.Struct({ inside: catalog, message: Schema.String, after: catalog }),
     },
     interruptScope: {
       input: Schema.Unknown,
-      output: Schema.Struct({ visibleInside: Schema.Boolean, after: catalog }),
+      output: Schema.Struct({ inside: catalog, after: catalog }),
     },
     checks: {
       input: Schema.Unknown,
@@ -41,6 +41,8 @@ export default Plugin.define({
     const baseline = yield* ctx.command.list()
     const primary: boolean[] = []
     const temporary: boolean[] = []
+    const contents = (map: unknown, description: string) =>
+      map instanceof Map && map.get("a52-x")?.description === description && map.get("a52-y")?.description === "other"
     const execute = () => {
       appendFileSync(`${ctx.location.directory}/a52-executed`, "executed\n")
       return Effect.void
@@ -49,18 +51,15 @@ export default Plugin.define({
       const first: unknown = editor.add({ name: "a52-x", description: "first", execute })
       primary.push(first instanceof Map && first.has("a52-x"))
       const other: unknown = editor.add({ name: "a52-y", description: "other", execute })
-      primary.push(other instanceof Map && other.has("a52-y"))
+      primary.push(other instanceof Map && other.has("a52-y") && first === other && contents(other, "first"))
     })
     const replace = (scope: string) => Effect.gen(function* () {
       yield* marker(scope)
       yield* ctx.command.transform((editor) => {
         const second: unknown = editor.add({ name: "a52-x", description: "second", execute })
-        temporary.push(second instanceof Map && second.has("a52-x"))
+        temporary.push(second instanceof Map && second.has("a52-x") && contents(second, "second"))
       })
-      const list = yield* ctx.command.list()
-      const entries = list.data.filter((command) => command.name === "a52-x" || command.name === "a52-y")
-      return entries.length === 2 && entries[0]?.name === "a52-x" && entries[0].description === "second"
-        && entries[1]?.name === "a52-y" && entries[1].description === "other"
+      return yield* ctx.command.list()
     }).pipe(Effect.orDie)
 
     yield* ctx.rpc.register(definition, {
@@ -68,25 +67,24 @@ export default Plugin.define({
       read: () => ctx.command.list().pipe(Effect.orDie),
       checks: () => Effect.succeed({ primary: [...primary], temporary: [...temporary] }),
       failScope: () => Effect.gen(function* () {
-        let visibleInside = false
+        let inside = baseline
         const error = yield* Effect.flip(Effect.scoped(Effect.gen(function* () {
-          visibleInside = yield* replace("error")
+          inside = yield* replace("error")
           return yield* Effect.fail(new Error("A52 scope failure"))
         })))
         const after = yield* ctx.command.list()
-        return { visibleInside, message: error.message, after }
+        return { inside, message: error.message, after }
       }).pipe(Effect.orDie),
       interruptScope: () => Effect.gen(function* () {
-        const ready = yield* Deferred.make<boolean>()
+        const ready = yield* Deferred.make<typeof baseline>()
         const fiber = yield* Effect.forkChild(Effect.scoped(Effect.gen(function* () {
-          const visible = yield* replace("interrupt")
-          yield* Deferred.succeed(ready, visible)
+          yield* Deferred.complete(ready, replace("interrupt"))
           yield* Effect.never
         })))
-        const visibleInside = yield* Deferred.await(ready)
+        const inside = yield* Deferred.await(ready)
         yield* Fiber.interrupt(fiber)
         const after = yield* ctx.command.list()
-        return { visibleInside, after }
+        return { inside, after }
       }).pipe(Effect.orDie),
       reload: () => ctx.command.reload().pipe(Effect.map((result) => result === undefined), Effect.orDie),
     })

@@ -50,7 +50,13 @@ class AgentContextA52(unittest.TestCase):
                     before = invoke("checks")
                     self.assertFalse(marker.exists())
                     result = invoke(method)
-                    self.assertIs(result["visibleInside"], True)
+                    self.assertEqual(result["inside"], {
+                        "location": baseline["location"],
+                        "data": [
+                            {"name": "a52-x", "description": "second"} if entry["name"] == "a52-x" else entry
+                            for entry in initial["data"]
+                        ],
+                    })
                     if method == "failScope":
                         self.assertEqual(result["message"], "A52 scope failure")
                     self.assertEqual(result["after"], initial)
