@@ -44,9 +44,9 @@ deferred: []
 Реализатор проверяет только текущую зарезервированную строку по её заданию. Независимый тестировщик добавляет указанные файлы в rust/e2e/tests/agent-context/. Координатор ведёт проверки и учёт в specs/evidence/rust-m5/ по исходному псевдониму.
 
 - [x] A29 · `M5.09.r.editor.agent.update.transform-order` · test_a29.py и a29*.ts · Сверить значения и порядок
-- [ ] A30 · `M5.09.r.editor.agent.update.error` · test_a30.py и a30*.ts · Проверить откат
-- [ ] A31 · `M5.10.r.editor.agent.update.scope` · test_a31.py и a31*.ts · Проверить штатный выход
-- [ ] A32 · `M5.10.r.editor.agent.update.finalizer` · test_a32.py и a32*.ts · Проверить ошибку и прерывание
+- [x] A30 · `M5.09.r.editor.agent.update.error` · test_a30.py и a30*.ts · Проверить откат
+- [x] A31 · `M5.10.r.editor.agent.update.scope` · test_a31.py и a31*.ts · Проверить штатный выход
+- [x] A32 · `M5.10.r.editor.agent.update.finalizer` · test_a32.py и a32*.ts · Проверить ошибку и прерывание
 - [ ] A33 · `M5.09.r.editor.agent.remove.transform-order` · test_a33.py и a33*.ts · Сверить значения и порядок
 - [ ] A34 · `M5.09.r.editor.agent.remove.error` · test_a34.py и a34*.ts · Проверить откат
 - [ ] A35 · `M5.10.r.editor.agent.remove.scope` · test_a35.py и a35*.ts · Проверить штатный выход
@@ -75,3 +75,6 @@ deferred: []
 ### Акты E6-A4
 
 - [A29 · M5.09.r.editor.agent.update.transform-order](../../../../../specs/evidence/rust-m5/6-011.editor.agent.update.transform-order/attempt-05.json) · 5/14 · `b26114c491974166b93c9374651d01d2cf24e706` · Проверены создание, обновление, восстановление ID, четыре базовых правила, добавление, глубокая копия, замена, изменение и вставка правил, снятие регистрации.
+- [A30 · M5.09.r.editor.agent.update.error](../../../../../specs/evidence/rust-m5/6-011.editor.agent.update.error/attempt-01.json) · 1/14 · `8faccc0ac0b63dae73d6c81cd56caa3d0cd3ea9f` · Синхронно перехвачен тот же объект исключения, после двух reload подтверждены восстановление полей и правил, изоляция RPC и однократная очистка.
+- [A31 · M5.10.r.editor.agent.update.scope](../../../../../specs/evidence/rust-m5/6-012.editor.agent.update.scope/attempt-01.json) · 1/14 · `062fdcfa97ab486a4c8c6f28fd7de9b2f8645093` · Семь областей Effect проверили изменение и создание агентов, видимость правил и автоматическое восстановление после выхода и повторного reload.
+- [A32 · M5.10.r.editor.agent.update.finalizer](../../../../../specs/evidence/rust-m5/6-012.editor.agent.update.finalizer/attempt-03.json) · 3/14 · `8a0b4669fa27adacd8d097565043d62c81513944` · После точной ошибки и прерывания восстановлены поля, ID и правила. Подтверждены отдельные маркеры и повтор только постоянного обработчика.

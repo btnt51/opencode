@@ -36785,6 +36785,128 @@
       ],
       "limit": 14,
       "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A4. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A28 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-27T18:13:46.107844+00:00",
+          "product_baseline": "b26114c491974166b93c9374651d01d2cf24e706",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.update.error",
+          "ended_at": "2026-12-27T18:16:34.929919+00:00",
+          "product_revision": "8faccc0ac0b63dae73d6c81cd56caa3d0cd3ea9f",
+          "outcome": "Синхронно перехвачен тот же объект исключения, после двух reload подтверждены восстановление полей и правил, изоляция RPC и однократная очистка.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.update.error/attempt-01.json",
+              "sha256": "ccda2255df63c7630976dcef77996f33988d92d0090431b7ee7634013c6b8bda"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.editor.agent.update.scope": {
+      "budget_id": "M5.10.r.editor.agent.update.scope",
+      "aliases": [
+        "6-012.editor.agent.update.scope"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A4. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A28 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-27T18:16:35.619417+00:00",
+          "product_baseline": "8faccc0ac0b63dae73d6c81cd56caa3d0cd3ea9f",
+          "scope": "E6-A4. Проверить M5.10.r.editor.agent.update.scope",
+          "ended_at": "2026-12-27T18:19:32.860342+00:00",
+          "product_revision": "062fdcfa97ab486a4c8c6f28fd7de9b2f8645093",
+          "outcome": "Семь областей Effect проверили изменение и создание агентов, видимость правил и автоматическое восстановление после выхода и повторного reload.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.update.scope/attempt-01.json",
+              "sha256": "1f68d7c0b123e4b4a15e9c01d5e7cf2a30e5f790ad863f8c5c5da82784b002fb"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.editor.agent.update.finalizer": {
+      "budget_id": "M5.10.r.editor.agent.update.finalizer",
+      "aliases": [
+        "6-012.editor.agent.update.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A4. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A28 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T18:19:33.814520+00:00",
+          "product_baseline": "062fdcfa97ab486a4c8c6f28fd7de9b2f8645093",
+          "scope": "E6-A4. Проверить M5.10.r.editor.agent.update.finalizer",
+          "ended_at": "2026-12-27T18:21:46.300919+00:00",
+          "reason": "checks_failed",
+          "outcome": "Проверка типов прошла, оба RPC failScope и interruptScope завершились CALL_FAILED. Уточнить наблюдение подготовительной фазы.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.update.finalizer/attempt-01.json",
+              "sha256": "0bf8f8bd640f1e4c6ba36dbddcebf78eae436a26fe663b8adfd52f96e21568f7"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T18:21:47.297524+00:00",
+          "product_baseline": "062fdcfa97ab486a4c8c6f28fd7de9b2f8645093",
+          "scope": "E6-A4. Проверить M5.10.r.editor.agent.update.finalizer",
+          "ended_at": "2026-12-27T18:23:43.875049+00:00",
+          "reason": "review_changes",
+          "outcome": "Оба сценария прошли. При ревью обнаружено, что Exit.isFailure не отличает прерывание от сочетания прерывания с ошибкой финализатора.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.update.finalizer/attempt-02.json",
+              "sha256": "d1cd22202d537fd20df28a22790322b14d9b12aa5b5bc65596ef6a36882f2521"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-27T18:23:44.440163+00:00",
+          "product_baseline": "062fdcfa97ab486a4c8c6f28fd7de9b2f8645093",
+          "scope": "E6-A4. Проверить M5.10.r.editor.agent.update.finalizer",
+          "ended_at": "2026-12-27T18:25:01.630097+00:00",
+          "product_revision": "8a0b4669fa27adacd8d097565043d62c81513944",
+          "outcome": "После точной ошибки и прерывания восстановлены поля, ID и правила. Подтверждены отдельные маркеры и повтор только постоянного обработчика.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.update.finalizer/attempt-03.json",
+              "sha256": "4d8b390de1d5988e8ca866e746a425f86043b5629ce223f6479cf71d8ac669f9"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.editor.agent.remove.transform-order": {
+      "budget_id": "M5.09.r.editor.agent.remove.transform-order",
+      "aliases": [
+        "6-011.editor.agent.remove.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
       "active_attempt": 1,
       "state": "in_progress",
       "accepted": false,
@@ -36793,12 +36915,12 @@
         {
           "number": 1,
           "status": "active",
-          "started_at": "2026-12-27T18:13:46.107844+00:00",
-          "product_baseline": "b26114c491974166b93c9374651d01d2cf24e706",
-          "scope": "E6-A4. Проверить M5.09.r.editor.agent.update.error"
+          "started_at": "2026-12-27T18:25:02.295343+00:00",
+          "product_baseline": "8a0b4669fa27adacd8d097565043d62c81513944",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.remove.transform-order"
         }
       ]
     }
   },
-  "updated_at": "2026-12-27T18:13:46.107844+00:00"
+  "updated_at": "2026-12-27T18:25:02.295343+00:00"
 }
