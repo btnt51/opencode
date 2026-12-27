@@ -36683,7 +36683,122 @@
           ]
         }
       ]
+    },
+    "M5.09.r.editor.agent.update.transform-order": {
+      "budget_id": "M5.09.r.editor.agent.update.transform-order",
+      "aliases": [
+        "6-011.editor.agent.update.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A4. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A28 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T17:43:18.999010+00:00",
+          "product_baseline": "dab2392c025ea51096597b4c9c457728113408cf",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.update.transform-order",
+          "ended_at": "2026-12-27T17:49:53.430204+00:00",
+          "reason": "checks_failed",
+          "outcome": "При первом read возвращён CALL_FAILED до сравнения значений. Проверка типов прошла.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.update.transform-order/attempt-01.json",
+              "sha256": "4c7ac99d8e35a6971929278d08bcaaf9e2d14214ac07a5a7be2a1bd66f928313"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T17:49:54.078998+00:00",
+          "product_baseline": "dab2392c025ea51096597b4c9c457728113408cf",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.update.transform-order",
+          "ended_at": "2026-12-27T17:51:38.868187+00:00",
+          "reason": "checks_failed",
+          "outcome": "Внутри update публичный снимок нового агента содержит девять правил вместо четырёх. Первое отличие external_directory, *, ask. Уточнены задания по явным правилам и сохранению политики SDK.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.update.transform-order/attempt-02.json",
+              "sha256": "64f3cb6c64df873ca008bd88abc4ff6965abd36899a0bf1b736e4bd2cfa96dfc"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T17:51:40.279073+00:00",
+          "product_baseline": "dab2392c025ea51096597b4c9c457728113408cf",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.update.transform-order",
+          "ended_at": "2026-12-27T17:55:12.881493+00:00",
+          "reason": "review_changes",
+          "outcome": "Проверка Promise прошла. Ревью U3 выявило потерю правил исполнения при копировании и возможность перекрыть явный запрет поздними служебными правилами.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.update.transform-order/attempt-03.json",
+              "sha256": "692e0b3489a1b8d439b3e00a98222086b3624ac044ba65cdc92418d92045a0fc"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T17:55:14.356596+00:00",
+          "product_baseline": "dab2392c025ea51096597b4c9c457728113408cf",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.update.transform-order",
+          "ended_at": "2026-12-27T17:59:52.600355+00:00",
+          "reason": "review_changes",
+          "outcome": "Публичный тест прошёл. В U3 повторное ревью показало, что одиночная явная замена на wildcard allow не отличалась от унаследованного правила, а изменение исходного wildcard теряло служебные правила.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.update.transform-order/attempt-04.json",
+              "sha256": "dcb7fe12f232a1c7237082c348475812016eff6839b512e6d4a60a3843f403b4"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-27T18:01:31.776103+00:00",
+          "product_baseline": "dab2392c025ea51096597b4c9c457728113408cf",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.update.transform-order",
+          "ended_at": "2026-12-27T18:13:44.943920+00:00",
+          "product_revision": "b26114c491974166b93c9374651d01d2cf24e706",
+          "outcome": "Проверены создание, обновление, восстановление ID, четыре базовых правила, добавление, глубокая копия, замена, изменение и вставка правил, снятие регистрации.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.update.transform-order/attempt-05.json",
+              "sha256": "62d8a6f93822434f12e519eecd8e5ab606f32b887b4c68bb44edb87e52172a49"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.editor.agent.update.error": {
+      "budget_id": "M5.09.r.editor.agent.update.error",
+      "aliases": [
+        "6-011.editor.agent.update.error"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Новая строка E6-A4. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A28 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "active",
+          "started_at": "2026-12-27T18:13:46.107844+00:00",
+          "product_baseline": "b26114c491974166b93c9374651d01d2cf24e706",
+          "scope": "E6-A4. Проверить M5.09.r.editor.agent.update.error"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-27T17:39:55.180961+00:00"
+  "updated_at": "2026-12-27T18:13:46.107844+00:00"
 }

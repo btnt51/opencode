@@ -1,0 +1,15 @@
+# A33 · M5.09.r.editor.agent.remove.transform-order · implementation v1.0
+
+Режим строки — Promise. Для тестовых ID использовать префикс a33-, кроме штатного build.
+
+Только продукт rust/target/seq-refactor-worktree, ветка epic-six. Исправлять подтверждённое расхождение в rust/bridge-host/{main,sdk}.ts или необходимом транспорте rust/cli/src/. При соответствии оставить код без изменений. Исключить изменение тестов, эталона, SDK, актов, счётчика, других методов и тестовые API. Проверки проводит координатор. Перечень 6-011 /tasks/25. Зависимость M5.09.r000.
+
+К по 2.3.2 0cb1d0f04eade50562487292f53f5146cb07734d, packages/core/src/agent.ts 53–90, state.ts 191–269, plugin.ts 63–72,200–253, plugin/host.ts 149, packages/schema/src/agent.ts 39–52, packages/plugin/src/{promise,effect}/agent.ts. Файлы совпадают с ревизией перечней ec718a9f9ea590753fd6c88721eff165a9c8a7b7. Н по M0.53 runtime50/65, registry-17, replacement и failure-persistence, 6-012.agent.transform.scope/{binding-02.json,original-02/result.json}, A21–28 v1.1 для общих механизмов. Новый Original не нужен.
+
+В синхронном callback ctx.agent.transform методы update(id,fn) и remove(id) возвращают строго undefined. Снимать значения editor.get(id)/list() в момент операции. После callback сверять ctx.agent.get({agentID})/list() с {location,data}. Отсутствие внутри строго undefined, снаружи точная ошибка Agent not found: <id> и отсутствие в списке. Видимые primary z,m,a идут у редактора по вставке, после editor.default("m") публично первым m. Сравнивать неизменность всех посторонних записей в наблюдаемых снимках.
+
+Удалить выбранного, повторить и удалить неизвестного. Остальные и их порядок сохраняются, при доступном build он первый. Восстановление возвращает исходный выбор.
+
+Свежие снимки и порядок A,B сразу при добавлении B и отдельном reload, лишь A сразу после B.dispose() и следующего reload. Число вызовов настройки свободно.
+
+A33. A создаёт и выбирает, B удаляет.
