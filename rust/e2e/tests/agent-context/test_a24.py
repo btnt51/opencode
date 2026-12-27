@@ -38,8 +38,8 @@ class AgentContextA24(unittest.TestCase):
                     agent = result["persistent"]["data"]
                     self.assertEqual({key: agent[key] for key in persistent}, persistent)
                     self.assertIn(agent, result["list"]["data"])
-                    self.assertIs(result["errorMissing"], True)
-                    self.assertIs(result["interruptMissing"], True)
+                    self.assertEqual(result["errorLookup"], "Agent not found: a24-error")
+                    self.assertEqual(result["interruptLookup"], "Agent not found: a24-interrupt")
                     ids = [item["id"] for item in result["list"]["data"]]
                     self.assertNotIn(error["id"], ids)
                     self.assertNotIn(interrupt["id"], ids)
@@ -48,6 +48,12 @@ class AgentContextA24(unittest.TestCase):
                     self.assertTrue(calls)
                     for call in calls:
                         self.assertEqual(call, {"persistent": persistent, "temporary": temporary})
+
+                def assert_reload(calls):
+                    result = invoke("reload")
+                    self.assertGreater(result["after"], result["before"])
+                    assert_persistent(result["current"])
+                    self.assertEqual(result["current"]["calls"], calls)
 
                 initial = invoke("read")
                 assert_persistent(initial)
@@ -62,9 +68,7 @@ class AgentContextA24(unittest.TestCase):
                 error_calls = failed["after"]["calls"]
                 assert_reads(error_calls, error)
                 wait_for_single_marker(error_marker)
-                reloaded = invoke("reload")
-                assert_persistent(reloaded)
-                self.assertEqual(reloaded["calls"], error_calls)
+                assert_reload(error_calls)
                 assert_single_marker(self, error_marker)
                 self.assertFalse(interrupt_marker.exists())
 
@@ -81,11 +85,12 @@ class AgentContextA24(unittest.TestCase):
                     assert_single_marker(self, interrupt_marker)
 
                 assert_finalized_once()
-                for method in ("reload", "read"):
-                    current = invoke(method)
-                    assert_persistent(current)
-                    self.assertEqual(current["calls"], calls)
-                    assert_finalized_once()
+                assert_reload(calls)
+                assert_finalized_once()
+                current = invoke("read")
+                assert_persistent(current)
+                self.assertEqual(current["calls"], calls)
+                assert_finalized_once()
                 bridge.dispose(instance)
                 assert_finalized_once()
                 bridge.close()
