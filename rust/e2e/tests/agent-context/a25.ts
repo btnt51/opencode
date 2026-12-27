@@ -11,10 +11,13 @@ const definition = Rpc.define({
   events: {},
 })
 
-function snapshot(agents: readonly { id: string; mode?: string; description?: string }[]) {
-  return agents
-    .filter((agent) => agent.id === "a25-z-x" || agent.id === "a25-a-y")
-    .map((agent) => ({ id: agent.id, mode: agent.mode, description: agent.description }))
+function snapshot(agents: readonly { id: unknown; mode?: string; description?: string; hidden?: boolean }[]) {
+  return {
+    array: Array.isArray(agents),
+    entries: agents
+      .filter((agent) => agent.id === "a25-z-x" || agent.id === "a25-m-y" || agent.id === "a25-a-z")
+      .map((agent) => ({ id: agent.id, mode: agent.mode, description: agent.description, hidden: agent.hidden })),
+  }
 }
 
 export default Plugin.define({
@@ -26,29 +29,39 @@ export default Plugin.define({
       const array = Array.isArray(editor.list())
       editor.update("a25-z-x", (agent) => {
         agent.mode = "primary"
+        agent.hidden = false
         agent.description = "A25 original x"
       })
-      editor.update("a25-a-y", (agent) => {
+      editor.update("a25-m-y", (agent) => {
         agent.mode = "primary"
+        agent.hidden = false
         agent.description = "A25 default y"
       })
-      editor.default("a25-a-y")
-      calls.push({ name: "A", array, after: snapshot(editor.list()) })
+      editor.update("a25-a-z", (agent) => {
+        agent.mode = "primary"
+        agent.hidden = false
+        agent.description = "A25 lexical first z"
+      })
+      const inserted = snapshot(editor.list())
+      editor.default("a25-m-y")
+      calls.push({ name: "A", array, inserted, after: snapshot(editor.list()) })
     })
 
     const read = async () => ({
       calls: [...calls],
       list: await ctx.agent.list(),
-      y: await ctx.agent.get({ agentID: "a25-a-y" }),
+      y: await ctx.agent.get({ agentID: "a25-m-y" }),
+      z: await ctx.agent.get({ agentID: "a25-a-z" }),
       x: await ctx.agent.get({ agentID: "a25-z-x" }).then(
         (response) => ({ present: true, response }),
-        () => ({ present: false }),
+        (error: unknown) => ({ present: false, error: error instanceof Error ? error.message : String(error) }),
       ),
     })
 
     await ctx.rpc.register(definition, {
       read,
       registerB: async () => {
+        calls.length = 0
         const registration = await ctx.agent.transform((editor) => {
           const before = snapshot(editor.list())
           editor.update("a25-z-x", (agent) => {
@@ -62,6 +75,7 @@ export default Plugin.define({
         return read()
       },
       disposeB: async () => {
+        calls.length = 0
         await disposeB()
         return read()
       },
