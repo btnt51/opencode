@@ -36179,9 +36179,9 @@
       ],
       "limit": 14,
       "attempts_used": 7,
-      "active_attempt": 7,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Новая строка E6-A3. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A20 предыдущих циклов нет.",
       "attempts": [
         {
@@ -36282,13 +36282,133 @@
         },
         {
           "number": 7,
-          "status": "active",
+          "status": "accepted",
           "started_at": "2026-12-27T16:24:48.223922+00:00",
           "product_baseline": "53c54ddf253d06cd5ae87de0102ebaf01e9f47fb",
-          "scope": "M5.09.r.editor.agent.get.transform-order"
+          "scope": "M5.09.r.editor.agent.get.transform-order",
+          "ended_at": "2026-12-27T16:55:45.882225+00:00",
+          "product_revision": "0af587072bd6c029504ddd9af00d870e7dd170ad",
+          "outcome": "Подтверждены undefined до вставки и после удаления, A,B при reload и только A после снятия B.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.get.transform-order/attempt-07.json",
+              "sha256": "04d337b102e180e224f5ea38a9849f676ab6575397e4d321ea56b8d6a5da7b31"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.editor.agent.get.error": {
+      "budget_id": "M5.09.r.editor.agent.get.error",
+      "aliases": [
+        "6-011.editor.agent.get.error"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A3. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A20 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-27T16:55:49.974820+00:00",
+          "product_baseline": "0af587072bd6c029504ddd9af00d870e7dd170ad",
+          "scope": "M5.09.r.editor.agent.get.error",
+          "ended_at": "2026-12-27T16:57:39.123086+00:00",
+          "product_revision": "4dd4ac1ff05b24893bd68c39d165ee0f7dc292ae",
+          "outcome": "Ошибка после чтения частичного агента сняла вклад и RPC владельца. Здоровый плагин пережил оба reload, очистка однократна.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.get.error/attempt-01.json",
+              "sha256": "a8a67a1082ce16a48794287ab79d33793ded1048cec566d1f79c4e5d8f71b902"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.editor.agent.get.scope": {
+      "budget_id": "M5.10.r.editor.agent.get.scope",
+      "aliases": [
+        "6-012.editor.agent.get.scope"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A3. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A20 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-27T16:57:39.715228+00:00",
+          "product_baseline": "4dd4ac1ff05b24893bd68c39d165ee0f7dc292ae",
+          "scope": "M5.10.r.editor.agent.get.scope",
+          "ended_at": "2026-12-27T16:59:25.169465+00:00",
+          "product_revision": "1e24222a0073789025dc9d51b36a94a04f605178",
+          "outcome": "Временная запись исчезла при выходе из области и после reload не вернулась. Постоянная запись и RPC сохранились.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.get.scope/attempt-01.json",
+              "sha256": "113ef9d3bbc68ecd3333dfeef04e739b65b04f15209a1ea9ab4ffda8560de3b9"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.editor.agent.get.finalizer": {
+      "budget_id": "M5.10.r.editor.agent.get.finalizer",
+      "aliases": [
+        "6-012.editor.agent.get.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-A3. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A20 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-27T16:59:25.883695+00:00",
+          "product_baseline": "1e24222a0073789025dc9d51b36a94a04f605178",
+          "scope": "M5.10.r.editor.agent.get.finalizer",
+          "ended_at": "2026-12-27T17:01:04.651689+00:00",
+          "product_revision": "6ac18a075945874b48d8bcd99326698a9af2dfe1",
+          "outcome": "После ошибки и прерывания временные записи удалены, контрольные финализаторы выполнились по одному разу.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.get.finalizer/attempt-01.json",
+              "sha256": "848e9e760df18c14faca62fab4b653e1e75f16c0bebb165c4e29ea6cedf84f87"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.editor.agent.list.transform-order": {
+      "budget_id": "M5.09.r.editor.agent.list.transform-order",
+      "aliases": [
+        "6-011.editor.agent.list.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Новая строка E6-A3. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A20 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "active",
+          "started_at": "2026-12-27T17:01:09.239868+00:00",
+          "product_baseline": "6ac18a075945874b48d8bcd99326698a9af2dfe1",
+          "scope": "M5.09.r.editor.agent.list.transform-order"
         }
       ]
     }
   },
-  "updated_at": "2026-12-27T16:24:48.223922+00:00"
+  "updated_at": "2026-12-27T17:01:09.239868+00:00"
 }

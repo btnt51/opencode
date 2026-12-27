@@ -1,0 +1,284 @@
+{
+  "task": "M5.10.r.editor.agent.get.scope",
+  "story": "6-012.editor.agent.get.scope",
+  "mini_epic": "E6-A3",
+  "requirement": "A23",
+  "attempt": 1,
+  "number": 1,
+  "status": "accepted",
+  "started_at": "2026-12-27T16:57:39.715228+00:00",
+  "product_baseline": "4dd4ac1ff05b24893bd68c39d165ee0f7dc292ae",
+  "scope": "M5.10.r.editor.agent.get.scope",
+  "ended_at": "2026-12-27T16:59:25.169465+00:00",
+  "product_revision": "1e24222a0073789025dc9d51b36a94a04f605178",
+  "outcome": "Временная запись исчезла при выходе из области и после reload не вернулась. Постоянная запись и RPC сохранились.",
+  "platform": "linux-arm64",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-agent-context-a23-implementation-v1.0.md",
+      "sha256": "9ca742c9e8b4c72ca9a28b29b7accb3165cf3707579d8ffbee0c5c445bf2b892"
+    },
+    {
+      "path": "specs/rust-m5-agent-context-a23-tester-v1.0.md",
+      "sha256": "05b16936edabb357cf42797dd3001d1deff41e7dd979f22f2cf1df6e3790c2bc"
+    }
+  ],
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "dependency": "M5.10.r000",
+    "qualification": "specs/evidence/rust-m5/6-012/attempt-03.json",
+    "manifest": {
+      "path": "specs/evidence/rust-m5/6-012/manifest.json.gz",
+      "sha256": "00df33bef5d7b966dfb1bd17f8c0576aa92f8517f7ce2f9560da83b346c71248",
+      "bytes": 61207
+    },
+    "task_pointer": "/tasks/21",
+    "callable": {
+      "applicability": [
+        "replacement-failure-persistence",
+        "state-replay-and-observer-failure"
+      ],
+      "cases": [
+        {
+          "id": "editors#/rows/1/witnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "editors",
+            "pointer": "/rows/1/witnesses/0",
+            "sha256": "b9aae8ab654d8877c23ff7777f47f071fe4bc76f2fab1e4f314d75863ff031b1"
+          }
+        },
+        {
+          "id": "editors#/rows/1/witnesses/1",
+          "kind": "normal",
+          "ref": {
+            "input_id": "editors",
+            "pointer": "/rows/1/witnesses/1",
+            "sha256": "a1a90359098bda5baaadb0e7d0603b580d3be91823500b984d239cf4643030d8"
+          }
+        },
+        {
+          "id": "editors#/rows/1/witnesses/2",
+          "kind": "normal",
+          "ref": {
+            "input_id": "editors",
+            "pointer": "/rows/1/witnesses/2",
+            "sha256": "e72524148d1445766284c6d2bb4af7c731da849f50bc8fa0fab365b6648ee0c7"
+          }
+        },
+        {
+          "id": "effects#/rows/795/witnesses/0",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/795/witnesses/0",
+            "sha256": "054c7eca56c94e07a8d000453016827405c297fa77ca8c076e7e73f9a5a251f7"
+          }
+        },
+        {
+          "id": "effects#/rows/795/witnesses/1",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/795/witnesses/1",
+            "sha256": "1c98656187b4b7fab160ef6c4a44c4394d5bbf638412123092bb3624bbea3962"
+          }
+        },
+        {
+          "id": "effects#/rows/795/witnesses/2",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/795/witnesses/2",
+            "sha256": "286c03cfd2a7fc03295ef29b783408d4e7344f5a135ca5d747d6f45f45dafd4f"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/replacement-failure-persistence",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/replacement-failure-persistence",
+            "sha256": "bab0855ac7e8c7e60d4950b1fdd42a3854bc98fe146fe91504b2cf94716b2b25"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/state-replay-and-observer-failure",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/state-replay-and-observer-failure",
+            "sha256": "17f8c35c4a3af6bc1c44722db5e66c12d888ccbba6a76822652c560ecf0606bf"
+          }
+        },
+        {
+          "id": "errors#/returnedControls/0",
+          "kind": "control",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/returnedControls/0",
+            "sha256": "72c0652ea88dfe73af48e57c394d7321292ed34e9d51c1be933e9db90f50d4c8"
+          }
+        }
+      ],
+      "domain": "editor.agent",
+      "error_status": "editor-no-separate-declared-error-channel",
+      "id": "callback-editor:effect.agent.get",
+      "lifetime_case_ids": [
+        "SC.PLUGIN"
+      ],
+      "method": "get",
+      "ordering_status": "enclosing-transform-shared-replay-and-disposal-N",
+      "refs": [
+        {
+          "input_id": "editors",
+          "pointer": "/rows/1",
+          "sha256": "82617bc04c176faafbd3f359028f1ea5dad51f14fe57e61919350fee7c579d63"
+        },
+        {
+          "input_id": "effects",
+          "pointer": "/rows/795",
+          "sha256": "fb460c9ae8580c5ed7f9b9e57c577571b9d8234b008fe0a50284915b6728b1e5"
+        },
+        {
+          "input_id": "errors",
+          "pointer": "/rows/1005",
+          "sha256": "103628954ae515acceb445a721ddc01889b998812bfea127a0517550428993ed"
+        },
+        {
+          "input_id": "reconciliation",
+          "pointer": "/facets/1",
+          "sha256": "82b8f73b1ed6f349e1817b6ac8a4d702e1dca5c2b35f79a6be9c18ebba7635a0"
+        }
+      ],
+      "scope": {
+        "case_ids": [
+          "SC.EDITOR"
+        ],
+        "kind": "enclosing-transform",
+        "owner_ids": [
+          "context:effect.agent.transform"
+        ]
+      }
+    },
+    "source": "packages/core/src/{agent,state,plugin}.ts. Значения и порядок редактора по коду. Общая регистрация и очистка по M0.53, A13–20.",
+    "scope": {
+      "path": "specs/evidence/rust-m5/6-012.agent.transform.scope/original-02/result.json",
+      "sha256": "3844b4f6854e97351bf45503e26ad8b0fdd6a33a86566379045533158ae2cbbd"
+    }
+  },
+  "candidate": {
+    "branch": "epic-six",
+    "binary_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+    "bridge_tree": "841d233615fcb1189195c9b4498cd9bea4a46757",
+    "reviewed_diff_sha256": "b8d188bdd4b52acb537de65c43ae21be7caa80a7a3513517c6718c19fb214114",
+    "dependency_checkout": "a8233046c3630aacb21fc35dc6f68269ffa990d1"
+  },
+  "test_files": [
+    {
+      "path": "rust/e2e/tests/agent-context/a23.ts",
+      "sha256": "5e08b7c1fb4885fe12150b504ed2023716e6344c9bdc166a08264f135bc866d1"
+    },
+    {
+      "path": "rust/e2e/tests/agent-context/test_a23.py",
+      "sha256": "948261f1e86330392e8c0c0e7e6829751b0ce19961c603404f4ed0085d363bfe"
+    }
+  ],
+  "environment": "Bun 1.4.4, Effect 4.0.0-rc.112, CLI bridge. Для публичных тестов отдельные HOME, XDG, PID и сеть loopback. Общие проверки переиспользованы на неизменном продукте.",
+  "checks": {
+    "fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "check": {
+      "sha256": "56aef4a1b5c226ea1245d748acf13732b1d317835b2eea4b27f23fef29f87d5a"
+    },
+    "build": {
+      "sha256": "b92218080e31569c2f44b02bdc9ace265bbfaa9b9a1c00f95177120a7f0a3237"
+    },
+    "clippy": {
+      "sha256": "83a765d74f0692c1020782e752199c1ed946b62c878523cc38acf98fd1f23235"
+    },
+    "typecheck": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87"
+    },
+    "cargo-tests": {
+      "sha256": "ff1b4a1da5feeb02db88a6a18b93b19dd8f4407d16497fc57f81d61d83d722ab",
+      "passed": 273,
+      "ignored": 11,
+      "failed": 0
+    },
+    "plugin": {
+      "sha256": "f046f560ea31a026d9017c36120944e9a54e9eb221a4783ad71b853a15da8518",
+      "passed": 2,
+      "tests": [
+        "test_normal_server_close_releases_all_selected_activations",
+        "test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "clean": true
+    },
+    "client": {
+      "sha256": "d2b8907b8ed20a64b5de79bb869ff94012e581274b7584ff00f08888055f634f",
+      "passed": 5,
+      "tests": [
+        "test_default_off_primary_has_no_reference_guidance",
+        "test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_without_description_is_listed_without_guidance",
+        "test_reopen_preserves_public_session_state_receipt",
+        "test_temporary_server_failure_closes_owned_resources"
+      ],
+      "clean": true
+    },
+    "tui": {
+      "sha256": "25893928a3c1a3cb3711914d2dbf2193f47ef3df43161b3dcf9456a25f501200",
+      "passed": 4,
+      "tests": [
+        "test_auth_and_startup_contract",
+        "test_create_and_fixed_selection",
+        "test_prompt_stream_and_history",
+        "test_restart_reopen_and_continuation"
+      ],
+      "clean": true
+    },
+    "m1c": {
+      "sha256": "0018c084f14a2d3306e2c8dd25922fbc1b4bf4465b6de5b05d505d49054de9da",
+      "passed": 21,
+      "tests": [
+        "test_busy_handle_validation_precedence",
+        "test_declared_builtin_method_errors_are_catchable_by_public_type",
+        "test_dispose_and_reload_cleanup_finish_before_close",
+        "test_effect_construction_deadline_runs_cleanup_and_prevents_late_activation",
+        "test_effect_default_open_rpc_and_eof_drain_before_exit",
+        "test_failed_reload_invalidates_only_its_instance",
+        "test_instance_limit_and_explicit_handle_error_precedence",
+        "test_legacy_queue_overflow_counts_while_explicit_rpc_executes",
+        "test_legacy_queue_overflow_is_fatal_with_null_id",
+        "test_pipelined_promise_default_open_rpc_and_close_are_fifo",
+        "test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+        "test_reload_cleanup_finishes_before_eof_exit",
+        "test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_rpc_deadline_returns_timeout_without_late_reply",
+        "test_state_key_capacity_and_utf8_key_boundary",
+        "test_state_revisions_values_and_capacity_limits",
+        "test_uncooperative_cleanup_is_bounded_after_rpc_cancellation",
+        "test_uncooperative_rpc_is_cancelled_and_host_exits_within_cleanup_deadline",
+        "test_unknown_operation_precedes_field_validation"
+      ],
+      "clean": true
+    },
+    "a23": {
+      "sha256": "2430accc020c33162e43e01c5eabfcda3de8dfda0004e7cdd32119967a8293a9",
+      "passed": 1,
+      "tests": [
+        "test_editor_get_and_automatic_scoped_transform_cleanup"
+      ],
+      "clean": true
+    },
+    "bun run check": {
+      "passed": 35,
+      "sha256": "c784e9acb089b245e53a7d194d9eb6dfff12f66bac882c4bb58cc0a82097f3f7"
+    }
+  },
+  "review": "Независимое ревью без замечаний."
+}

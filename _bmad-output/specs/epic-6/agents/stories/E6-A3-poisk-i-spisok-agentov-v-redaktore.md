@@ -45,10 +45,10 @@ deferred: []
 
 Для каждой строки добавить проверку test_aNN.py и плагин aNN*.ts в указанном каталоге. Сохранить акт в specs/evidence/rust-m5/ по исходному псевдониму.
 
-- [ ] A21 · `M5.09.r.editor.agent.get.transform-order` · Сверить порядок и значения
-- [ ] A22 · `M5.09.r.editor.agent.get.error` · Проверить откат
-- [ ] A23 · `M5.10.r.editor.agent.get.scope` · Проверить выход
-- [ ] A24 · `M5.10.r.editor.agent.get.finalizer` · Проверить ошибку и прерывание
+- [x] A21 · `M5.09.r.editor.agent.get.transform-order` · Сверить порядок и значения
+- [x] A22 · `M5.09.r.editor.agent.get.error` · Проверить откат
+- [x] A23 · `M5.10.r.editor.agent.get.scope` · Проверить выход
+- [x] A24 · `M5.10.r.editor.agent.get.finalizer` · Проверить ошибку и прерывание
 - [ ] A25 · `M5.09.r.editor.agent.list.transform-order` · Сверить порядок и значения
 - [ ] A26 · `M5.09.r.editor.agent.list.error` · Проверить откат
 - [ ] A27 · `M5.10.r.editor.agent.list.scope` · Проверить выход
@@ -74,4 +74,11 @@ deferred: []
 
 Проверка типов копии под /tmp с символьной ссылкой packages выявила двойное разрешение типов. Для bun run typecheck использован временный подкаталог дерева зависимостей с теми же файлами моста, legacy-plugin и локальными зависимостями. Проверка прошла. Три отказа готовности сервера при фоновой компиляции не воспроизвелись при последовательном запуске. Таймауты сохранены.
 
-Проверки A21, 2 плагинов, 5 клиента, 4 TUI и 21 моста завершились успешно. Остаточных дочерних процессов в пространствах PID нет. Ревью A21 без замечаний. Продуктовый коммит 0af587072bd6c029504ddd9af00d870e7dd170ad ожидает общей проверки Rust.
+Проверки A21, 2 плагинов, 5 клиента, 4 TUI и 21 моста завершились успешно. Остаточных дочерних процессов в пространствах PID нет. Ревью A21 без замечаний. Продуктовый коммит 0af587072bd6c029504ddd9af00d870e7dd170ad прошёл общую проверку Rust. Пройдены fmt, check, clippy, release build и 273 теста Cargo. Ещё 11 помечены ignored и требуют отдельного запуска с окружением. bun run check выполнил 35 задач из кеша.
+
+### Акты E6-A3
+
+- [A21 · M5.09.r.editor.agent.get.transform-order](../../../../../specs/evidence/rust-m5/6-011.editor.agent.get.transform-order/attempt-07.json) · 7/14 · `0af587072bd6c029504ddd9af00d870e7dd170ad` · Подтверждены undefined до вставки и после удаления, A,B при reload и только A после снятия B.
+- [A22 · M5.09.r.editor.agent.get.error](../../../../../specs/evidence/rust-m5/6-011.editor.agent.get.error/attempt-01.json) · 1/14 · `4dd4ac1ff05b24893bd68c39d165ee0f7dc292ae` · Ошибка после чтения частичного агента сняла вклад и RPC владельца. Здоровый плагин пережил оба reload, очистка однократна.
+- [A23 · M5.10.r.editor.agent.get.scope](../../../../../specs/evidence/rust-m5/6-012.editor.agent.get.scope/attempt-01.json) · 1/14 · `1e24222a0073789025dc9d51b36a94a04f605178` · Временная запись исчезла при выходе из области и после reload не вернулась. Постоянная запись и RPC сохранились.
+- [A24 · M5.10.r.editor.agent.get.finalizer](../../../../../specs/evidence/rust-m5/6-012.editor.agent.get.finalizer/attempt-01.json) · 1/14 · `6ac18a075945874b48d8bcd99326698a9af2dfe1` · После ошибки и прерывания временные записи удалены, контрольные финализаторы выполнились по одному разу.
