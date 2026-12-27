@@ -1,0 +1,8 @@
+# E6-A6 A51 v1.0 · M5.10.r.editor.command.add.scope
+
+Effect постоянные X «first», Y «other». В отдельной нормальной области заменить X на «second». Проверить Map, после callback X,Y с second, после выхода X,Y с first. RPC работает.
+
+ctx.command.list() даёт {location,data:[{name,description?}]}. Сохранить исходные команды и directory. ctx.command.transform(syncCallback) даёт регистрацию. await registration.dispose() либо yield* registration.dispose. reload() даёт undefined. В callback editor.add({name,description,execute}), execute возвращает Promise<void> либо Effect.void и не должен выполняться. Для проверки Map принять результат add как unknown, проверить instanceof Map и наличие ключа в callback, передать логический результат. Финализатор владельца один раз при закрытии, кроме отключения виновника.
+
+Сначала план. Только выбранная строка. Запись только rust/target/seq-refactor-worktree/rust/e2e/tests/agent-context/test_a51.py и новые a51*.ts при необходимости. Публичные тестовые примеры A15/16/19/20, A38/40/41/43, command_failure, driver.settings, Bridge, finalizer_markers. Не читать production и зависимости. Координатор запускает из rust/e2e в изолированных профилях python3 -m unittest discover -s tests/agent-context -p 'test_a51.py' -v и проверку типов Bun.
+Настоящий opencode-rust bridge --bun ABS --host ABS, JSONL instance.open(directory,mode=promise|effect,plugins=[ABS]), rpc.call(instance,rpcID,method,input={},timeoutMs=10000), instance.dispose(instance), close, EOF и выход 0. Ограничить ожидания. Plugin,Rpc из @opencode/plugin либо @opencode/plugin/effect, Effect,Schema из effect, Command,Location из @opencode/schema/command и @opencode/schema/location. Для list использовать Location.response(Schema.Array(Command.Info)).

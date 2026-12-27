@@ -1,0 +1,9 @@
+# E6-A6 A47 v1.0 · M5.10.r.command.transform.scope
+
+Effect по A43/A15. Регистрация видна после callback, два dispose безопасны. Отдельная временная команда видна внутри Effect.scoped, исчезает при нормальном выходе без dispose. Постоянная команда и RPC живы.
+
+ctx.command.list() даёт {location,data:[{name,description?}]}. Сохранить исходные команды и directory. ctx.command.transform(syncCallback) даёт регистрацию. await registration.dispose() либо yield* registration.dispose. reload() даёт undefined. В callback editor.add({name,description,execute}), execute возвращает Promise<void> либо Effect.void и не должен выполняться. Для проверки Map принять результат add как unknown, проверить instanceof Map и наличие ключа в callback, передать логический результат. Финализатор владельца один раз при закрытии, кроме отключения виновника.
+
+Продукт rust/target/seq-refactor-worktree, epic-six. При подтверждённом расхождении разрешена коррекция rust/bridge-host/sdk.ts и необходимая адаптация rust/bridge-host/main.ts. Учитывать обёртку nativeStorage и результат add. При совпадении изменений не требуется. Не менять Core, SDK Original, тесты и документы. Зависимость M5.10.r000.
+К по 0cb1d0f04eade50562487292f53f5146cb07734d в packages/core/src/{command.ts:55–83,state.ts:190–270,plugin/host.ts:260–264,plugin.ts} и packages/plugin/src/{promise/adapter.ts:311–326,promise/command.ts,effect/command.ts}. add объявлен void, фактически передаёт результат Map.set. SC.TRANSFORM завершается выдачей регистрации, SC.EDITOR с callback без отдельного финализатора. SC.PLUGIN отвечает за очистку владельца.
+Н по specs/evidence/rust-m0r2-plugin-success/domain-v232/runtime36/result.json#/gates/0 для обоих режимов и specs/evidence/rust-m5/6-012.agent.transform.scope/original-02/result.json#/gates/0 для общей механики областей. Не приписывать им наблюдение возврата add и сбоя команды. Проверки CLI, изоляция M4, типы, Cargo и регрессии у координатора.
