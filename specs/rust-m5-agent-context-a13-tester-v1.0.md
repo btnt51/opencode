@@ -1,0 +1,7 @@
+# A13 v1.0 · M5.09.r.agent.transform.transform-order
+Сначала вернуть план. Только rust/target/seq-refactor-worktree/rust/e2e/tests/agent-context/test_a13.py и свой fixture A13 в этой папке. Разрешено читать существующие публичные тесты и переиспользовать driver.py в agent-context. Не читать реализацию и зависимости. Python unittest, запуск координатором из rust/e2e через python3 -m unittest discover -s tests/agent-context -p 'test_a13.py' -v. Предоставлены OPENCODE_RUST_BIN, OPENCODE_BUN, OPENCODE_BRIDGE_HOST, OPENCODE_TEST_PLUGIN_ROOT, OPENCODE_TEST_EFFECT_ROOT и изолированные профили.
+Через opencode-rust bridge --bun ABS_BUN --host ABS_HOST и instance.open mode promise вызвать rpc.call плагина Promise V2 (Plugin, Rpc из @opencode/plugin). Не менять плагин при запуске.
+A2-01. await ctx.agent.transform(sync callback) возвращает регистрацию. Для нового ID через editor.update зарегистрировать A,B,C. A задаёт description "A", B и C дописывают свои буквы. await ctx.agent.get({agentID}) и await ctx.agent.list() дают {location,data}, проверить текущее расположение и "ABC" в обоих.
+A2-02. Очистить журнал, await ctx.agent.reload(), проверить порядок ["A","B","C"] и "ABC". Не фиксировать количество вызовов при настройке.
+A2-03. await registrationB.dispose(), проверить "AC", повторить dispose без ошибки. Очистить журнал и перезагрузить, проверить ["A","C"] и "AC".
+A2-04. Завершить instance.dispose и close, дождаться EOF и успешного выхода. Ограничить ожидание и очищать при сбое.

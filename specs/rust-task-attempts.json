@@ -35226,7 +35226,952 @@
           ]
         }
       ]
+    },
+    "M5.09.r.agent.transform.transform-order": {
+      "budget_id": "M5.09.r.agent.transform.transform-order",
+      "aliases": [
+        "6-011.agent.transform.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.09.r.agent.transform.transform-order не найдено. Акт 6-011 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-24T08:11:34.124157+00:00",
+          "scope": "A13. Проверить порядок и результат Promise agent.transform, повторное применение и снятие.",
+          "product_baseline": "78efe3e59ba9fb31ee0c158c09a401c4633cf9da",
+          "check_result": "FAIL",
+          "reason": "checks_failed",
+          "ended_at": "2026-12-24T08:11:39.426271+00:00",
+          "outcome": "При подготовке изолированного запуска отсутствовал временный фрагмент e6a2-deps.sh. Продукт не запускался.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.agent.transform.transform-order/attempt-01.json",
+              "sha256": "f20ce1ce37e8df05d7c2d48ca8595a02077ae6cff1ece3a2cfc8fff70bedc10c"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-24T08:11:44.260174+00:00",
+          "scope": "A13. Подключить фрагмент монтирования зависимостей и проверить порядок Promise transform.",
+          "product_baseline": "78efe3e59ba9fb31ee0c158c09a401c4633cf9da",
+          "product_revision": "7d71e4282dba22a0c6fc9b9b0e7dc8ba7c24f9f1",
+          "ended_at": "2026-12-24T08:25:30.028582+00:00",
+          "outcome": "Promise дал ABC и вызовы A,B,C. После первого и повторного снятия B виден AC, reload вызывает A,C.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.agent.transform.transform-order/attempt-02.json",
+              "sha256": "7cfdadf73e012c842b32d6d33f4c739f295163af58d8b4bd68a41c5981ca6cfd"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.agent.transform.error": {
+      "budget_id": "M5.09.r.agent.transform.error",
+      "aliases": [
+        "6-011.agent.transform.error"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.09.r.agent.transform.error не найдено. Акт 6-011 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-24T08:25:37.973713+00:00",
+          "scope": "A14. Проверить ошибку Promise, откат и очистку.",
+          "product_baseline": "7d71e4282dba22a0c6fc9b9b0e7dc8ba7c24f9f1",
+          "product_revision": "6fadf9c5f237268e8d16c352a1e47cb7a50b3acd",
+          "ended_at": "2026-12-24T08:29:40.515132+00:00",
+          "outcome": "После сбоя Promise вернул публичное сообщение и ref без частного текста. Изменения отменены, здоровый плагин работает, очистка каждого владельца однократна.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.agent.transform.error/attempt-01.json",
+              "sha256": "5b9de2f760076379fd469a38bb5bdc09c66c48ae74cf512c3b130f4af92fc385"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.agent.transform.scope": {
+      "budget_id": "M5.10.r.agent.transform.scope",
+      "aliases": [
+        "6-012.agent.transform.scope"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.10.r.agent.transform.scope не найдено. Акт 6-012 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-24T08:29:45.431332+00:00",
+          "scope": "A15. Пробел Н в M0.53 — проверить автоматическое снятие и восстановление выбора при нормальном закрытии, ошибке и прерывании в Original, затем нормальную область регистрации в Rust.",
+          "product_baseline": "6fadf9c5f237268e8d16c352a1e47cb7a50b3acd",
+          "check_result": "FAIL",
+          "reason": "checks_failed",
+          "ended_at": "2026-12-24T08:32:32.491706+00:00",
+          "outcome": "Обычный выход прошёл. В тесте ошибки вызван отсутствующий Effect.either из другой версии API. Прерывание ещё не проверено. См. original-01/result.json.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.transform.scope/attempt-01.json",
+              "sha256": "746e7c6a3eb35202177f5df62b3501b2c2a785f5b3d09362aceaff736f75dce5"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-24T08:32:34.176788+00:00",
+          "scope": "Использовать Effect 4 для ошибки и прерывания в эталонной проверке. После подтверждения провести A15 на Rust.",
+          "product_baseline": "6fadf9c5f237268e8d16c352a1e47cb7a50b3acd",
+          "product_revision": "6a6ec092f7d1c193ec34af8a7e3e5904951dfe59",
+          "ended_at": "2026-12-24T08:36:03.144932+00:00",
+          "outcome": "Ручное снятие повторяемо. Временный агент исчез при закрытии области, постоянный остался. Оба теста Original прошли.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.transform.scope/attempt-02.json",
+              "sha256": "90e141edcad12b09f79ef82b993c2a2887e64c1eb2e64ad95c5c36d79e435eef"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.agent.transform.finalizer": {
+      "budget_id": "M5.10.r.agent.transform.finalizer",
+      "aliases": [
+        "6-012.agent.transform.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.10.r.agent.transform.finalizer не найдено. Акт 6-012 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-24T08:36:07.650715+00:00",
+          "scope": "A16. Сверить автоматическую очистку регистрации при ошибке и прерывании с наблюдением original-02.",
+          "product_baseline": "6a6ec092f7d1c193ec34af8a7e3e5904951dfe59",
+          "product_revision": "dc5f15ca4729ea7a25ad5db475aa9972af60120e",
+          "ended_at": "2026-12-24T08:38:32.024001+00:00",
+          "outcome": "После ошибки и прерывания временные записи удалены, reload их не вернул. Каждый финализатор сработал один раз.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.agent.transform.finalizer/attempt-01.json",
+              "sha256": "ac65c49c7a28e84beb8a0a3d2b134da2abd70d997246c1e294e74a3c29459bc8"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.editor.agent.default.transform-order": {
+      "budget_id": "M5.09.r.editor.agent.default.transform-order",
+      "aliases": [
+        "6-011.editor.agent.default.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.09.r.editor.agent.default.transform-order не найдено. Акт 6-011 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-24T08:38:35.769923+00:00",
+          "scope": "A17. Порядок нескольких назначений default, снятие и очистка выбора в Promise.",
+          "product_baseline": "dc5f15ca4729ea7a25ad5db475aa9972af60120e",
+          "check_result": "FAIL",
+          "reason": "checks_failed",
+          "ended_at": "2026-12-24T08:40:51.459843+00:00",
+          "outcome": "После выбора second операция reset через rpc.call вернула CALL_FAILED. Временный каталог удалён, процессов не осталось.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.default.transform-order/attempt-01.json",
+              "sha256": "4e6074295f8197626685cc9d15f8711d70e3b736f26ba6f0b7396e6038e9cb7a"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-24T08:41:00.611662+00:00",
+          "scope": "A17. Исправить публичный ответ reset и проверить все стадии выбора и снятия.",
+          "product_baseline": "dc5f15ca4729ea7a25ad5db475aa9972af60120e",
+          "product_revision": "77f5fb1adf90cbb6488f94600fafbfd64acaf36f",
+          "ended_at": "2026-12-24T08:42:42.200162+00:00",
+          "outcome": "Поздний выбор победил, снятие вернуло первый выбор, undefined вернул build. Все три агента остались в списке.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.default.transform-order/attempt-02.json",
+              "sha256": "f1dbfc66c388f5a3f54f037fbe30e9106ad117a707c1d05542c89c40086bdd57"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.editor.agent.default.error": {
+      "budget_id": "M5.09.r.editor.agent.default.error",
+      "aliases": [
+        "6-011.editor.agent.default.error"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.09.r.editor.agent.default.error не найдено. Акт 6-011 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-24T08:42:52.555403+00:00",
+          "scope": "A18. Проверить недоступные варианты выбора и ошибку обработчика default согласно v1.1.",
+          "product_baseline": "77f5fb1adf90cbb6488f94600fafbfd64acaf36f",
+          "check_result": "FAIL",
+          "reason": "checks_failed",
+          "ended_at": "2026-12-24T08:48:21.164484+00:00",
+          "outcome": "Откат после исключения прошёл. В варианте без доступных агентов после replay вернулись встроенные ID, а два заданных отсутствовали. Наборы входов не совпадают.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.default.error/attempt-01.json",
+              "sha256": "fa34ab61f3ff5bed8458cc1ab10bb0fee6ce1584e83ef5084aa3adb52718d24c"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-24T08:48:42.802305+00:00",
+          "scope": "A18. Сохранить фиксированный набор при replay, отличить очистку от недействительного выбора и проверить заранее известный порядок.",
+          "product_baseline": "77f5fb1adf90cbb6488f94600fafbfd64acaf36f",
+          "product_revision": "8e3f693fe30bd2edbc0654d76b0b787ea3059147",
+          "ended_at": "2026-12-24T08:52:48.839723+00:00",
+          "outcome": "Недоступные варианты привели к build или первому доступному агенту. Непригодный список сохранён. Исключение откатило выбор.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.default.error/attempt-02.json",
+              "sha256": "5133737f5c4a4d68c17705fbd486bdd37c5e853c964fc530a07ed1eafc2a00dc"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.editor.agent.default.scope": {
+      "budget_id": "M5.10.r.editor.agent.default.scope",
+      "aliases": [
+        "6-012.editor.agent.default.scope"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.10.r.editor.agent.default.scope не найдено. Акт 6-012 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-24T08:52:53.299078+00:00",
+          "scope": "A19. Временный выбор и восстановление первого агента после нормального выхода из области Effect.",
+          "product_baseline": "8e3f693fe30bd2edbc0654d76b0b787ea3059147",
+          "product_revision": "549b2e5ab7add64c2d45edfeb577e26bf6c3ddf7",
+          "ended_at": "2026-12-24T08:54:22.852822+00:00",
+          "outcome": "В области первым был second, после закрытия первым снова стал first. Обе записи и RPC сохранены.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.default.scope/attempt-01.json",
+              "sha256": "936786ffe237acec7e85a373bc24efcc4e042f3d2b068aca550c9dd018f882fc"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.editor.agent.default.finalizer": {
+      "budget_id": "M5.10.r.editor.agent.default.finalizer",
+      "aliases": [
+        "6-012.editor.agent.default.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, seq-refactor-worktree и continuation-worktree, Git по ID и псевдониму, акты M5, журнал и отчёт эпика 6.",
+        "prior_records": [],
+        "result": "Прежних циклов по M5.10.r.editor.agent.default.finalizer не найдено. Акт 6-012 относится только к перечню."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-24T08:54:32.303575+00:00",
+          "scope": "A20. Ошибка и прерывание временного выбора Effect. Итоговый запуск A01–A20.",
+          "product_baseline": "549b2e5ab7add64c2d45edfeb577e26bf6c3ddf7",
+          "check_result": "FAIL",
+          "reason": "checks_failed",
+          "ended_at": "2026-12-24T08:56:20.418624+00:00",
+          "outcome": "При верно выбранном first вторым был встроенный build. Позиция невыбранного агента необоснованно зафиксирована в тесте.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.default.finalizer/attempt-01.json",
+              "sha256": "3f9ddb0cb810f4b00ff0348d1b9b934b4c6cb59a0799590f1df4dba088a261b0"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-24T08:56:34.747854+00:00",
+          "scope": "A20. Проверить наличие и пригодность второго агента без фиксации позиции невыбранных записей. Запустить весь набор.",
+          "product_baseline": "549b2e5ab7add64c2d45edfeb577e26bf6c3ddf7",
+          "product_revision": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+          "ended_at": "2026-12-24T09:00:18.011730+00:00",
+          "outcome": "После ошибки и прерывания восстановился первый агент. Повторный reload и закрытие владельца не повторили финализаторы.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.agent.default.finalizer/attempt-02.json",
+              "sha256": "ab080f56f948d7f0e39acb8943c9fddf9d6d47393bdca9d06a9dd5e3eb5ce9d6"
+            }
+          ]
+        }
+      ]
+    },
+    "OCN-01": {
+      "budget_id": "OCN-01",
+      "aliases": [
+        "native-client-session"
+      ],
+      "limit": 14,
+      "attempts_used": 7,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, epic-six и rust-continuation, история Git, акты и планы CLI/TUI. Состояние M3.14 сверено с управляющим журналом.",
+        "prior_records": [],
+        "result": "Новая связка с неизменённым opencode-native preview.9. До постановки задачи проведена только диагностика 24 декабря. Реализаций OCN и попыток исправить её не найдено. Отдельно от M5.09–10 (хуки SDK) и инвентаризации M6."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T13:29:11.388801+00:00",
+          "scope": "Получить завершённый ответ в opencode-native через --server, включая прерывание, разрешение на read и повторное открытие истории. Сохранить регрессии и проверить реальным клиентом.",
+          "product_baseline": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+          "ended_at": "2026-12-26T13:35:30.894584+00:00",
+          "outcome": "Подготовительная сборка cargo rustc запущена для виртуального workspace без выбора пакета. До компиляции не дошла.",
+          "reason": "setup_failed"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T13:35:30.894584+00:00",
+          "scope": "Собрать пакет opencode-rust и проверить OCN-01 по согласованному контракту.",
+          "product_baseline": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+          "ended_at": "2026-12-26T13:37:49.698701+00:00",
+          "outcome": "В реальном preview.9 команда run по-прежнему возвращает exit 1 и 501 после Hello world. Требуется различить ошибку wait и второго запроса job.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T13:37:49.698701+00:00",
+          "scope": "Разделить ответы wait и job на проводе, устранить блокирующую ошибку и повторить приёмку OCN-01.",
+          "product_baseline": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+          "ended_at": "2026-12-26T13:47:46.451368+00:00",
+          "outcome": "run plain/JSON → 0, разрешение once в PTY и read успешны. В первом наборе Python тесты SSE пропустили событие, список задач без TUI вернул 401 при Basic. Нужна сверка тестовых клиентов.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T13:47:46.451368+00:00",
+          "scope": "Исправить обработку SSE в тесте, использовать документированный Bearer вне TUI и продолжить приёмку на неизменном сервере.",
+          "product_baseline": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+          "ended_at": "2026-12-26T13:52:28.529457+00:00",
+          "outcome": "Сценарии разрешений 3/3 и Job + disconnect прошли. Тест отказа модели не отправил сигнал о результате из HTTP-обработчика. Ревью выявило возможность ложного 204 при отказе хранилища и слабое подтверждение начала ожиданий.",
+          "reason": "review_changes"
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T13:52:28.529457+00:00",
+          "scope": "Передать отказ хранилища из awaitIdle и усилить проверки WAIT, выполнить повторное ревью затронутого кода и полную проверку.",
+          "product_baseline": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+          "ended_at": "2026-12-26T13:58:38.337156+00:00",
+          "outcome": "Повторное ревью WAIT без блокеров, проверка 204/503/204 и 5 WAIT прошли. Старая проверка 4-020 остановилась до ready в изолированном окружении без HOME. Уточнить окружение прежнего запуска и повторить.",
+          "reason": "setup_failed"
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T13:58:38.337156+00:00",
+          "scope": "Использовать принятый изолированный профиль прежних наборов с отдельным HOME и точным расположением SDK, закончить все проверки.",
+          "product_baseline": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+          "ended_at": "2026-12-26T13:59:52.503421+00:00",
+          "outcome": "4-020 с изолированным HOME достиг ready, затем POST /api/session не уложился в 5 секунд на фоне release-компиляции. Прежние тесты не изменены.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 7,
+          "status": "accepted",
+          "started_at": "2026-12-26T13:59:52.503421+00:00",
+          "scope": "Повторить регрессии после завершения компиляции по результатам разбора окружения, без изменения таймаутов и проверок.",
+          "product_baseline": "ca5290a98ef254681a94db5d8b6a902bfd639ea5",
+          "ended_at": "2026-12-26T14:17:15.609690+00:00",
+          "outcome": "Принят сценарий OCN-01 на Linux ARM64. Штатный opencode-native preview.9 завершает run и run --format json с кодом 0. В PTY проверены перезапуск, разовое разрешение и повторное открытие read, прерывание и следующий ввод. Прошли 11 новых, 18 Rust и 26 прежних проверок. Замечания ревью устранены. Границы отражены в акте и OCN-02–05.",
+          "product_revision": "090533cee33ca2a7fb099f4f22b8d0d56b8591be",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-native/OCN-01/attempt-07.json",
+              "sha256": "38f6449bbc985bcd07772265220bf0d180cafd6f4262016b7aa330454f8bba2e"
+            }
+          ]
+        }
+      ]
+    },
+    "OCN-02": {
+      "budget_id": "OCN-02",
+      "aliases": [
+        "native-client-capabilities"
+      ],
+      "limit": 14,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, epic-six и rust-continuation, история Git, акты и планы CLI/TUI. Состояние M3.14 сверено с управляющим журналом.",
+        "prior_records": [],
+        "result": "Проверены M0.29, M0.32, M3.14 и M5.04. Принятые перечни, провайдеры и завершение сессии OCN-01 не включали исправления сведений о моделях и запуск models через preview.9. OCN-01 зафиксировала расхождение. Предыдущих реализаций или попыток этого результата не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T14:44:16.026445+00:00",
+          "scope": "OCN-02. Сопоставить каталог с профилями none и read, проверить info и plugin, холодный models и неизменённых клиентов. Замерить время до и после.",
+          "product_baseline": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+          "ended_at": "2026-12-26T16:56:01.425580+00:00",
+          "outcome": "При возобновлении хост имел uptime 45 мин, временные сборки и процессы утрачены. Изменения, замеры до правок и успешный bun run check сохранились. Сборка release и typecheck моста были прерваны без результата, приёмки нет.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T16:56:01.425580+00:00",
+          "scope": "Восстановить клиент preview.9 по SHA-256 и отдельную сборку. Проверить сохранившиеся изменения последовательно с ограничением памяти, повторить публичные проверки, ревью и замеры.",
+          "product_baseline": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+          "ended_at": "2026-12-26T16:58:48.048785+00:00",
+          "outcome": "Подготовка проверки типов остановилась перед запуском: общий запускатель требовал SHA клиента до распаковки архива. Код не исполнялся. Независимая пересборка Rust продолжается.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T16:58:48.048785+00:00",
+          "scope": "Разделить окружение проверки типов и запуска клиента. Дождаться скачивания и проверить контрольные суммы, завершить тесты и ревью OCN-02.",
+          "product_baseline": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+          "ended_at": "2026-12-26T17:03:53.596636+00:00",
+          "outcome": "Независимое ревью не выявило дефектов сервера. Для OCN02-CATALOG надо усилить проверку выбора default и сохранения объявленных возможностей среди нескольких моделей. Сборка и проверка типов продолжаются без правки реализации.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T17:03:53.596636+00:00",
+          "scope": "Проверить явный выбор среди двух моделей и объявленные возможности провайдера при none. Повторить ревью изменённой проверки, выполнить обязательные проверки на release и сравнить время.",
+          "product_baseline": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+          "ended_at": "2026-12-26T17:06:34.034185+00:00",
+          "outcome": "Исправление теста OCN02-CATALOG прошло повторное ревью. Загрузка клиента после перезапуска уложилась только частично в 180 секунд, 94 432 164 из 158 545 071 байт. Приёмку этой попытки остановили на подготовке окружения.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T17:06:34.034185+00:00",
+          "scope": "Докачать и сверить закреплённый архив с увеличенным таймаутом. Использовать текущую сборку и результаты ревью без повторной правки. Пройти проверки фактическим клиентом и регрессии.",
+          "product_baseline": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+          "ended_at": "2026-12-26T17:08:28.469566+00:00",
+          "outcome": "Отдельная проверка типов не разрешила закреплённые пакеты @anthropic-ai/claude-agent-sdk, @ai-sdk/provider и @modelcontextprotocol/server в окружении моста. Сохранился журнал ocn02-a03/typecheck.log. Архив клиента скачан.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T17:08:28.469566+00:00",
+          "scope": "Восстановить разрешение установленных зависимостей моста, проверить его типы заново и квалифицировать неизменённые изменения на итоговом бинарнике.",
+          "product_baseline": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+          "ended_at": "2026-12-26T17:26:35.657343+00:00",
+          "outcome": "Сверка ответа text-only с исходной записью и точным контрактом model-catalog выявила лишний ключ type=chat. Пять новых тестов, 11 OCN-01, 18 Rust, CLI, PTY, проверка типов и открытие прежней БД прошли. Прежние config и catalog выполняются на этой сборке.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-26T17:26:35.657343+00:00",
+          "scope": "Сохранить прежнюю форму встроенной модели без поля type, оставить фильтрацию chat и read. Снова проверить затронутый ответ, независимое ревью и полную приёмку на финальной сборке.",
+          "product_baseline": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+          "ended_at": "2026-12-26T17:50:39.003236+00:00",
+          "outcome": "На итоговом 9eb1f4f6 прошли каталог, модели, новые тесты, OCN-01, PTY, старая БД, прежний TUI, read, bridge и RPC. Регрессия plugin-options остановилась в valid-no-cli-options на таймауте GET /api/plugin внутри общего 10-секундного окна. Процессы и временные файлы удалены.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 8,
+          "status": "accepted",
+          "started_at": "2026-12-26T17:50:39.003236+00:00",
+          "scope": "Повторить неизменённый plugin-options отдельно без иных прогонов и без увеличения таймаута. Сверить задержку публичного /api/plugin, завершить проверки загрузки и конфигурации, зафиксировать повторные измерения.",
+          "product_baseline": "c8d08e0a10da3219abc12953d0d72bf879d6decc",
+          "ended_at": "2026-12-26T18:02:06.604669+00:00",
+          "outcome": "Принято на Linux ARM64 на сборке 5ab50e52da. Официальный opencode-native preview.9 показывает реальный профиль и активные плагины. Холодный models без внешних плагинов в четырёх случаях завершился за 1,343–2,207 с. Проверены PTY, read, перезапуск, 68 публичных и 18 Rust тестов. Ревью завершено. Один таймаут plugin-options не повторился при том же лимите, причина неизвестна.",
+          "product_revision": "5ab50e52da412f1b70ad681c9e6a285086ce9589",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-native/OCN-02/attempt-08.json",
+              "sha256": "facc0a707a84f89351fa9cc7abe559bd48c0a8360d32fdd11d2fb8ef69e4d3fb"
+            }
+          ]
+        }
+      ]
+    },
+    "OCN-03": {
+      "budget_id": "OCN-03",
+      "aliases": [
+        "native-client-coding"
+      ],
+      "limit": 14,
+      "attempts_used": 10,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Счётчики rust-foundation, epic-six и rust-continuation, история Git, акты и планы CLI/TUI. Состояние M3.14 сверено с управляющим журналом.",
+        "prior_records": [],
+        "result": "Проверены история и три журнала. M0 фиксирует контракт отката, M4 завершён для прежнего профиля. OCN-01 и OCN-02 не реализовывали профиль coding через V2, откат и сквозной сценарий с preview.9. Предыдущих попыток этого результата нет."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T10:42:24.529703+00:00",
+          "scope": "OCN-03. Явный coding с неизменённым opencode-native. Поиск, чтение, правка, проверка, отказы, отмена, история, откат и возврат. Сохранить изоляцию и ограничения M4, квалифицировать выбранный профиль.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T10:59:59.894057+00:00",
+          "outcome": "cargo clippy --release, E0382 в tui_api.rs при формировании session.tool.called. Форматирование Rust, проверка типов моста и bun run check прошли.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T10:59:59.894057+00:00",
+          "scope": "Исправить владение input в событии инструмента и предупреждение clippy. Сборка и сквозные проверки OCN-03.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T11:03:16.687568+00:00",
+          "outcome": "Неизменённый CLI прошёл поиск, чтение, правку, проверку, откат, отмену, рестарт, commit и новый ввод. В SSE два started/ended/called для каждого shell, во втором отсутствует assistantMessageID. На четыре вызова шесть стартов.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T11:03:16.687568+00:00",
+          "scope": "Устранить дубль события shell в V2 и проверить корреляцию идентификаторов в CLI, PTY и независимых тестах. Проверить прерывание и регрессии.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T11:06:31.862574+00:00",
+          "outcome": "PTY с четырьмя подтверждениями once. Дубль устранён, четыре полных набора событий с ID. Приёмочный драйвер закрыл сервер после delta до settlement. Получено прерывание shutdown и 503 History unavailable после перезапуска прерванной сессии.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T11:06:31.862574+00:00",
+          "scope": "Дожидаться settlement перед штатным закрытием, проверить прерывание отдельно от завершённой истории и квалифицировать карточки инструментов. Повторить проверки контракта.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T11:09:38.520622+00:00",
+          "outcome": "PTY после settlement подтверждает 4 вызова и сгруппированные карточки в Verbosity. Двойной Esc вызывает staged и committed, новый ввод успешен. Ранний штатный shutdown через 630 мс после delta воспроизводит HTTP 503 при открытии и после нового ввода, хотя session.history уже сохранил тот же assistant с CODING_DONE и без ошибки.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T11:09:38.520622+00:00",
+          "scope": "Согласовать сохранённый результат с незавершённой проекцией именно при подтверждённом прерывании из-за остановки. Не подменять отсутствие результата успехом. Перепроверить рестарт и публичные сценарии.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T11:17:34.008167+00:00",
+          "outcome": "9 публичных сценариев и принудительный shutdown с повторным открытием прошли, Clippy без предупреждений. Десятый тест не распознал сообщение No tool named \"shell\" при поиске неэкранированной строки в json.dumps. Процесс команды не запущен. При очистке зафиксирован ResourceWarning для stdout.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T11:17:34.008167+00:00",
+          "scope": "Проверять запрет по разобранным данным V2 и продолжению модели. Закрыть каналы stdout тестовых процессов. Проверить оставшиеся варианты и провести независимую проверку изменений.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T11:22:05.419290+00:00",
+          "outcome": "Повторная проверка запрета и отклонения несовместимых опций прошла. GET неизвестной сессии отдаёт общий 404 без SessionNotFoundError. В потоке тестового чтения SSE при cleanup возник AttributeError.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T11:22:05.419290+00:00",
+          "scope": "Типизированный 404 для запросов к неизвестной сессии в профиле coding и безопасное завершение тестового SSE. Повторить все варианты отката и выполнить проверку полного diff.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T11:28:45.128845+00:00",
+          "outcome": "Ревью №1 выявило доступность скрытого MCP-вызова в coding при подключённом echo и недостаточное подтверждение отмены через SSE, историю и следующий ответ. Выделен вопрос о сохранении поведения JSONL. Типизация неизвестной сессии и проверка auto-commit прошли.",
+          "reason": "review_changes"
+        },
+        {
+          "number": 8,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T11:28:45.128845+00:00",
+          "scope": "Закрыть доступ модели к MCP поверх разрешённых четырёх инструментов, сохранить поведение JSONL, усилить наблюдение отмены и отказа. Повторить проверку изменённых требований и все обязательные проверки.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T11:36:31.456672+00:00",
+          "outcome": "Оба прерывания с проверкой ошибок, продолжение и автоподтверждение прошли. Положительный контроль локального stdio MCP дал только read. Отсутствие MCP в coding по этому запуску не доказано. Clippy завершился с одним предупреждением nonminimal_bool.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 9,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T11:36:31.456672+00:00",
+          "scope": "Подтвердить рабочий MCP-контроль на поддержанном локальном HTTP transport с отдельной сетью, сохранить запрет coding. Снять предупреждение, проверить замечания ревью и итоговые сценарии.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T11:55:03.116138+00:00",
+          "outcome": "Release 87e535af. 17 новых публичных, 52 Rust и 9 проверок M4 прошли. Прежняя проверка native-revert-files с правами 0644 при umask 077 показала 0600 после stage. Проверены CLI, PTY, отказ, двойной Esc и ранняя остановка. Ревью №2 закрыло три предыдущих замечания.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 10,
+          "status": "accepted",
+          "started_at": "2026-12-27T11:55:03.116138+00:00",
+          "scope": "Сохранить фактический режим восстановленного файла при несовпадении прав с umask процесса, проверить stage/clear/commit и все затронутые сценарии.",
+          "product_baseline": "f2780eba0307e41a2aed3ab111c2ab708065f80f",
+          "ended_at": "2026-12-27T12:20:55.050976+00:00",
+          "outcome": "OCN-03, Linux ARM64. Неизменённый preview.9 с явным профилем coding. Поиск, чтение, правка, проверка, отказы и прерывания, восстановление истории и файлов. Реальный клиент и изолированный OpenAI Chat. Пройдено 83 интеграционных и 52 Rust-теста, проверка моста, Clippy и три этапа ревью. Коммит b071c982e6.",
+          "product_revision": "b071c982e6754f6dc6e3d5d3c8ef2f316c6979a9",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-native/OCN-03/attempt-10.json",
+              "sha256": "424e3da76425737b2a741ff29ff7340cdc9de49a0dbe4a30f55dc3a83fb99e4c"
+            }
+          ]
+        }
+      ]
+    },
+    "M6.01.r000": {
+      "budget_id": "M6.01.r000",
+      "aliases": [
+        "7-001",
+        "OCN04-INVENTORY"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Проверены счётчики rust-foundation, epic-six, rust-continuation, все Git refs, каталог историй, действующие M0.38, M2, M3.18 и OCN-01–03. Отдельных попыток именно этого результата не найдено.",
+        "prior_records": [],
+        "result": "Акты M0.38.r01–04 и каталог 173 операций 2.3.2 подтверждены. В планировании 7-001 не выполнена, M2 содержит идентичности, но не полный набор отдельных ключей M6.01. Старый снимок 136 операций сохраняется как исторический источник."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-27T12:26:26.769093+00:00",
+          "scope": "7-001 для OCN-04. Развернуть инвентарь M6.01 по текущему OpenAPI 2.3.2 для каждого HTTP пути, метода и объявленного результата, defaults и схемы. Сопоставить 173 операции со свидетельствами и независимо сверить.",
+          "product_baseline": "1edd95cef5975fdcb32737fb45ec085754595895",
+          "ended_at": "2026-12-27T12:30:31.185071+00:00",
+          "outcome": "Инвентарь M6.01 принят по сверке с закреплённым OpenAPI, M0 и M2. 173 операции на 142 путях, 1114 уникальных ключей. Независимая сверка прошла. Закрыт только перечень.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-native/OCN-04/inventory-01.json",
+              "sha256": "b6f4dacd1b969475b90e5ed730e9c2d2e66f942ed002173d4216d51e30edbd1b"
+            }
+          ]
+        }
+      ]
+    },
+    "M6.01.r.experimental.job.list.GET.success-200": {
+      "budget_id": "M6.01.r.experimental.job.list.GET.success-200",
+      "aliases": [
+        "OCN04-JOBS"
+      ],
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Проверены счётчики rust-foundation, epic-six, rust-continuation, все Git refs, каталог историй, действующие M0.38, M2, M3.18 и OCN-01–03. Отдельных попыток именно этого результата не найдено.",
+        "prior_records": [],
+        "result": "4-020 M3.18.r01 принят за 6 попыток и сохраняется. В OCN-01 принят только descendants=true с sessionID без фильтров, запрос с status=running был явно исключён и наблюдался 501. Коммит исходного TS endpoint и сверка M0/M2 не выполняли расширение Rust. В 7-001 появился самостоятельный ключ для новой выдачи. Прежних попыток этого расширения не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T12:31:21.818654+00:00",
+          "scope": "OCN04-JOBS. В TUI on и coding поддержать выдачу текущих Job с пересечением фильтров и потомками произвольной глубины, подтвердить на живом владельце, неизменённом клиенте и при перезапуске. Сохранить 4-020 для Bearer.",
+          "product_baseline": "29d8b5a2b400eb42905325de2d4438c698ecfe38",
+          "ended_at": "2026-12-27T12:35:13.141898+00:00",
+          "outcome": "В исходном preview.9 подтверждены игнорирование parentID и HTTP 501 на status=running&descendants=true. Ошибка стенда — запрос закрытия отправлен остановленному локальному регистратору. Временная группа завершена.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T12:35:13.141898+00:00",
+          "scope": "Вернуть прямой URL при закрытии стенда и повторить исходный запуск. Проверить создание связей, фильтрацию и работающего владельца.",
+          "product_baseline": "29d8b5a2b400eb42905325de2d4438c698ecfe38",
+          "ended_at": "2026-12-27T12:44:58.073709+00:00",
+          "outcome": "Повторный PTY до изменений подтвердил 501 и корректную остановку, в отладочной сборке уже 200. При сверке сдаваемых тестов выяснилось, что проверка 501 для Bearer отправлена в TUI on, хотя для неё нужен отдельный запуск без --tui-compat. Не покрыта смесь состояний с фильтрами после restart. Проверки release и сборки владельца запущены, забрать результаты без повтора.",
+          "reason": "review_changes"
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T12:44:58.073709+00:00",
+          "scope": "Разделить запуск прежнего профиля и обоих TUI, дополнить публичные проверки активных и завершённых работ, проверить реальные CLI/PTY, 4-020 и OCN-01.",
+          "product_baseline": "29d8b5a2b400eb42905325de2d4438c698ecfe38",
+          "ended_at": "2026-12-27T12:47:31.774653+00:00",
+          "outcome": "Release прошёл. В тестовом владельце недоступен derive serde, rustfmt --edition 2021 требует иной порядок импорта. Первый из 5 тестов 4-020 ожидал 501, получил 200 при kind=shell&descendants=true. Выяснено, что это запуск TUI on с Basic. Bearer с отключённым TUI требует независимого прогона.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T12:47:31.774653+00:00",
+          "scope": "Сверка с аналитиком и уточнение двух брифов. Поправить сборку владельца, синхронизировать единственную устаревшую проверку 4-020 TUI без изменения старого акта, выполнить проверки двух TUI профилей и независимого Bearer.",
+          "product_baseline": "29d8b5a2b400eb42905325de2d4438c698ecfe38",
+          "ended_at": "2026-12-27T12:52:11.129636+00:00",
+          "outcome": "Новый владелец, rustfmt и bun run check прошли. Прежние 11 тестов сессий успешны. В PTY запрос Job вернул две работающие задачи потомков из четырёх фоновых. Обнаружен связанный пробел OJ03 по фактическому запросу клиента GET /api/session?parentID=ROOT. Прежняя заглушка очищает всю выдачу независимо от сохранённой связи. Аналитик уточнил оба брифа.",
+          "reason": "review_changes"
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-12-27T12:52:11.129636+00:00",
+          "scope": "Выполнить дополнение OJ03 v1.1. Отбирать непосредственных детей или только корни по parentID до применения limit, добавить матрицу после restart, повторить PTY и проверку release.",
+          "product_baseline": "29d8b5a2b400eb42905325de2d4438c698ecfe38",
+          "ended_at": "2026-12-27T13:05:02.294894+00:00",
+          "outcome": "В on и coding проверены живые задания, фильтры, два уровня потомков, только прямые дети Session, перезапуск, подтверждение и 501 без TUI. В preview.9 получены две активные задачи и показаны обе вложенные сессии. 2 новых + 16 прежних тестов, сборка, Clippy и независимое ревью прошли.",
+          "product_revision": "9de5beb193e5142232a20ca1089d6615885e3a09",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-native/OCN-04/jobs-attempt-05.json",
+              "sha256": "2fcf88a7d573ca52ea253cba262384fd8261165d6d6a682a93599a928c2f3005"
+            }
+          ]
+        }
+      ]
+    },
+    "M6.01.r.experimental.session.stats.GET.success-200": {
+      "budget_id": "M6.01.r.experimental.session.stats.GET.success-200",
+      "aliases": [
+        "OCN04-STATS"
+      ],
+      "limit": 14,
+      "attempts_used": 8,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Проверены счётчики rust-foundation, epic-six, rust-continuation, все Git refs, каталог историй, действующие M0.38, M2, M3.18 и OCN-01–03. Отдельных попыток именно этого результата не найдено.",
+        "prior_records": [],
+        "result": "M0.20 ранее квалифицировал reference CLI с fixture, без Rust. M2.03.r03, M3.07.r04 и M5.03.r.openai-chat.usage-cache приняты по сохранению и нормализации usage, не по HTTP stats. В OCN-01 зафиксирован 404. M6.01.r000 и выдача Job OCN04 приняты. Предыдущих попыток именно статистики Rust по этому ключу не найдено."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T13:05:27.228314+00:00",
+          "scope": "Реализовать статистику сессий OS01–07 в двух TUI профилях. Проверить локальный провайдер и preview.9 с --server, пустые и непустые периоды, инструменты, цены, устойчивость после restart и прежние сценарии.",
+          "product_baseline": "644d164065d8c58d231e218c3beb3aaf02309496",
+          "ended_at": "2026-12-27T13:19:11.634774+00:00",
+          "outcome": "Первая сборка и bridge tsgo прошли, Clippy выдал redundant-guard. Официальный клиент уже попадает в stats вместо 404. При проверке UTC и Europe/Moscow все запросы вернули 503 Calendar unavailable. Отдельно уточнён числовой epoch-ms формат публичных проверок.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T13:19:11.634774+00:00",
+          "scope": "Провести внутренние команды до адаптера через действующий диспетчер. Проверить ответы на валидные и невалидные зоны, пустые выборки и формат целых полей для CLI, затем цены и все публичные тесты.",
+          "product_baseline": "644d164065d8c58d231e218c3beb3aaf02309496",
+          "ended_at": "2026-12-27T13:24:17.541255+00:00",
+          "outcome": "Календарные запросы заработали, preview.9 успешно показал $0.50 за два шага и $1.50 за шесть. Повышение цен в 20 раз не изменило отчёт. Учёт compaction 28/5/3/10/2 и 0.0125 сохранён после reopen. При удержании потока GET stats задержался, после interrupt история ответила 503 и следующий запуск клиента завершился с кодом 1. Первые четыре публичные проверки прошли, остальные уже запущены.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T13:24:17.541255+00:00",
+          "scope": "Уточнить с аналитиком причину задержки в активном шаге. Сравнить историю до и после прерывания, отделить запрос статистики от ожидания модели, проверить остальные результаты и повторить затронутые сценарии.",
+          "product_baseline": "644d164065d8c58d231e218c3beb3aaf02309496",
+          "ended_at": "2026-12-27T13:30:50.734256+00:00",
+          "outcome": "С независимым календарём клиент увидел один активный шаг без расхода за 73 мс при удерживаемой модели вместо тайм-аута 22 с. После прерывания пустой span удалён, следующий prompt и история успешны. У новой проверки inflight статус OK, но параллельное закрытие SSE вызвало исключение потока urllib в stderr. Требуется исправление очистки и повторная проверка.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T13:30:50.734256+00:00",
+          "scope": "Завершать чтение SSE без закрытия из другого потока, проверить все тесты и замечания ревью, повторить релизную квалификацию.",
+          "product_baseline": "644d164065d8c58d231e218c3beb3aaf02309496",
+          "ended_at": "2026-12-27T13:32:47.776624+00:00",
+          "outcome": "Независимое ревью выявило потерю расхода после полного ответа с tool_calls и usage при последующем прерывании запроса разрешения. Дополнительный reopen реального профиля OCN-03 сохранил суммарные 28 токенов, но изменил публичное время tool assistant, в прежнем 1-мс периоде 0 шагов вместо 1. Требуется исправление. Запущенные release и Clippy дождаться, версия не претендует на приёмку.",
+          "reason": "review_changes"
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T13:32:47.776624+00:00",
+          "scope": "Сверить OS02–03 с предыдущими актами и приёмкой partial, обеспечить сохранение расхода полного ответа при прерывании инструмента и совместимость публичных времён старых профилей. Закончить очистку SSE, дополнить публичную проверку и повторить ревью.",
+          "product_baseline": "644d164065d8c58d231e218c3beb3aaf02309496",
+          "ended_at": "2026-12-27T13:38:59.250352+00:00",
+          "outcome": "Повторное ревью подтвердило исправления OS02–03 для usage и прежних дат. Нужна коррекция только тестовой подписки. При досрочном выходе до session.step.started reader слушает heartbeat и не закрывается через join(10). Оба варианта пути interrupt допустимы, для read ask сверить с публичным брифом.",
+          "reason": "review_changes"
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T13:38:59.250352+00:00",
+          "scope": "Исправить ограниченное по времени завершение SSE в тесте при ошибке, не ослабляя критерии. Дождаться запущенных сборок без изменения production, проверить оба interrupt, старый профиль, полный набор и повторное ревью правки.",
+          "product_baseline": "644d164065d8c58d231e218c3beb3aaf02309496",
+          "ended_at": "2026-12-27T13:52:25.387924+00:00",
+          "outcome": "Оба варианта interrupt и профиль OCN-03 с точными временами прошли, финальное ревью PASS, release/Clippy и 35/35 bun check прошли. На release preview.9 вернул 0 на всех командах stats. Суммы при повышении цен стабильны, но второй close вернул HTTP 400 SERVER_FAILED. В дополнительной исторической M2 проверке 7/11 отличилось только присутствие location у нового runtime. Остальные активные проверки Cargo забрать отдельно.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T13:52:25.387924+00:00",
+          "scope": "Без изменения production выяснить воспроизводимость закрытия после запуска цен. Сравнить legacy profile на снимке OCN-03 и release, учесть принятые изменения M3 без ослабления исторического теста. Проверить остальные сценарии, затем завершить приёмку.",
+          "product_baseline": "644d164065d8c58d231e218c3beb3aaf02309496",
+          "ended_at": "2026-12-27T14:02:46.175596+00:00",
+          "outcome": "Статистика 9/9, Job 2/2 и PTY прошли. Цены отдельно прошли с close 200 за 0,405 и 1,868 с. Сравнение M2 на OCN-03 подтвердило то же отличие только location, на обоих профилях история точно совпадает с обязательным location и нет usage. M2 остальные 10 PASS и M3 placement PASS. В M3.07.r04 при одновременных прогонах трёх групп не выдержан дедлайн восстановления HTTP 15 с, оставшееся время -5,007 с.",
+          "reason": "checks_failed"
+        },
+        {
+          "number": 8,
+          "status": "accepted",
+          "started_at": "2026-12-27T14:02:46.175596+00:00",
+          "scope": "Прогнать M3.07.r04 последовательно на свободном узле с неизменными 15 с. Дождаться уже запущенных OCN01–03/4-020 и завершить проверку сжатия, прежнего TUI и моста.",
+          "product_baseline": "644d164065d8c58d231e218c3beb3aaf02309496",
+          "ended_at": "2026-12-27T14:14:35.413544+00:00",
+          "outcome": "Проверены оба TUI, 8/8 запусков native stats, реальный расход и цены, compaction, upgrade OCN03 и оба момента interrupt. 71 Cargo и 85 текущих Python PASS, независимое ревью принято. Дополнительный исторический M2 10/11, несовпадение location воспроизведено до OCN-04, отдельно подтверждена полная совместимость истории с полем M3. Один сбой close не повторился, восстановление с дедлайном прошло отдельно.",
+          "product_revision": "e0527a22e066a2eae05257a89474ae685a22f930",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-native/OCN-04/stats-attempt-08.json",
+              "sha256": "edd8c377f51988f5e30296a5c97378fb823a980f3e0efaaa2ddc5f7428cdca68"
+            }
+          ]
+        }
+      ]
+    },
+    "OCN-05": {
+      "budget_id": "OCN-05",
+      "aliases": [
+        "OCN05-QUALIFICATION"
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_reconciliation": {
+        "searched": "Проверены счётчики rust-foundation, epic-six, rust-continuation, все Git refs, каталог историй, действующие M0.38, M2, M3.18 и OCN-01–03. Отдельных попыток именно этого результата не найдено.",
+        "prior_records": [],
+        "result": "В общем журнале и копиях epic-six и rust-continuation нет попыток OCN-05. Сверены git log --all, задания и прежние акты. Для OCN-01–04 выполнены поэтапные проверки с разными сборками, без итоговой квалификации. M6.12 и M6.14 для исходного CLI и прежнего TUI имеют другие критерии, остаются открыты. Проверяемый продукт — ранее принятый epic-six, предварительных изменений нет."
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T14:33:22.435378+00:00",
+          "scope": "Квалифицировать официальный preview.9 с явным --server на одной release-сборке Linux ARM64 по результатам OCN-01–04. Зафиксировать CLI/PTY, неизменённые плагины, прежний TUI, очистку и ограничения, вернуть очередь M5.",
+          "product_baseline": "77dc31aa7d0c4fc4229488d08f5ba24d0e0c20f3",
+          "ended_at": "2026-12-27T14:49:27.044370+00:00",
+          "outcome": "Сборка, Cargo, bun check, базовые проверки и запуски models прошли. Подготовка сводки для проверки остановилась на model/default = null в пустом каталоге. Процессы остальных групп продолжаются на том же SHA.",
+          "reason": "setup_failed"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T14:49:27.044370+00:00",
+          "scope": "Сохранить пустое значение default в записи models, собрать результаты действующих групп, закончить квалификацию, сверку и ревью.",
+          "product_baseline": "77dc31aa7d0c4fc4229488d08f5ba24d0e0c20f3",
+          "ended_at": "2026-12-27T14:49:48.827371+00:00",
+          "outcome": "Пустое значение default сохранено верно. При подготовке выдержек для отчёта нельзя разобрать как полный объект укороченную строку события edit. Продукт и существующие проверки не затронуты.",
+          "reason": "setup_failed"
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-27T14:49:48.827371+00:00",
+          "scope": "Сохранить вывод событий как выдержки и перенести только видимые поля. Объединить результаты того же бинарника и выполнить сверку, ревью и возврат к M5.",
+          "product_baseline": "77dc31aa7d0c4fc4229488d08f5ba24d0e0c20f3",
+          "ended_at": "2026-12-27T15:04:47.956907+00:00",
+          "outcome": "OCN-05 принят на ARM64 GNU для preview.9 с --server. Одна сборка, 85 успешных проверок Python, 71 Cargo и 5 координируемых из Python, bun check 35/35 из кеша. Очищены все 29 групп, 27 явно наблюдаемых close 200 и выходов 0. Сверены публичные результаты, ревью без замечаний. Исторический M2 10/11 и разовый close 400 сохранены. Следующая строка E6-A3 — M5.09.r.editor.agent.get.transform-order.",
+          "product_revision": "77dc31aa7d0c4fc4229488d08f5ba24d0e0c20f3",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-native/OCN-05/attempt-03.json",
+              "sha256": "6d749a5beb305497e1be7a6634e863a6eb6025ed8be91ad466d171289cb0a4ee"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T18:05:02.584167+00:00"
+  "updated_at": "2026-12-27T15:04:47.956907+00:00"
 }

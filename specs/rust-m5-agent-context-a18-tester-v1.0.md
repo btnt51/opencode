@@ -1,0 +1,9 @@
+# A18 · M5.09.r.editor.agent.default.error · tester v1.0
+
+План сначала. Только rust/target/seq-refactor-worktree/rust/e2e/tests/agent-context/test_a18.py и новые fixtures a18 в этом каталоге. Разрешено использовать публичные проверки, driver.py, markers и плагины этого каталога. Не читать реализацию и зависимости. Тесты запускает координатор из rust/e2e через python3 -m unittest discover -s tests/agent-context -p 'test_a18.py' -v. Предоставлены OPENCODE_RUST_BIN, OPENCODE_BUN, OPENCODE_BRIDGE_HOST, OPENCODE_TEST_PLUGIN_ROOT, OPENCODE_TEST_EFFECT_ROOT и изолированные профили.
+Проверять через настоящий плагин и CLI bridge, instance.open с mode promise или effect и абсолютными путями, rpc.call, instance.dispose, close, ограниченное ожидание, EOF, успешный выход и очистка. Использовать settings(). Plugin и Rpc из @opencode/plugin для Promise и @opencode/plugin/effect для Effect. Из effect доступны Effect, Schema, средства scope и fiber. Полные ответы через Location.response(Agent.Info) или Location.response(Schema.Array(Agent.Info)) из @opencode/schema/location и @opencode/schema/agent.
+
+Синхронный callback ctx.agent.transform возвращает void. В Promise await registration.dispose(), в Effect yield* registration.dispose. editor.update(id, fn) создаёт или меняет агента. editor.default(id | undefined) вызывается внутри callback. Публичные get/list возвращают {location,data}.
+
+A18-1. В Promise при default отсутствующего ID, hidden и subagent проверить успешный list с видимым primary build первым. Без пригодного build первым становится первый видимый primary/all. В полностью непригодном наборе list успешен и сохраняет записи.
+A18-2. Отдельный сбойный плагин меняет default и бросает уникальную ошибку. Здоровый наблюдает успешный reload, failed-status с текстом и agent.transform, откат выбора, отключение виновника, однократную очистку и сохранение здорового плагина.
