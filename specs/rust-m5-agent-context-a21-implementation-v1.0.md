@@ -1,0 +1,7 @@
+# A21 · M5.09.r.editor.agent.get.transform-order · implementation v1.0
+
+Продукт rust/target/seq-refactor-worktree на epic-six. Исправлять только подтверждённое расхождение в rust/bridge-host/{main,sdk}.ts либо необходимом транспорте rust/cli/src/. Если контракт выполняется, оставить продукт без изменений. Исключить тестовые API, изменение базового выпуска, тестов, актов, счётчика и других методов. Проверки проводит координатор. К по 0cb1d0f04eade50562487292f53f5146cb07734d packages/core/src/agent.ts 55–90, state.ts 183–265, plugin.ts 201–207. Порядок вставки редактора установлен по коду. Н по M0.53 runtime36, runtime65, A13–20, 6-012.agent.transform.scope/original-02/result.json и binding-02.json для общей области transform. Сверить replay, rollback, disposal, SC.EDITOR, SC.TRANSFORM и SC.PLUGIN по 6-011 /tasks/21
+
+В ctx.agent.transform callback синхронный, возвращает void. editor.update(id,fn), remove(id), default(id), get(id), list() синхронны. Передавать снимки значений из callback, отличать undefined от null. Контроль через ctx.agent.list() и get({agentID}), ответы {location,data}.
+
+A21. Promise A проверяет отсутствующий ID строго undefined, создаёт primary с описанием A и читает id, mode, description. B читает A и меняет на B. После очистки журнала reload даёт A,B. После await registrationB.dispose() возвращается A, при reload работает только A. После remove чтение даёт undefined.

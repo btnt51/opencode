@@ -1,0 +1,7 @@
+# A24 · M5.10.r.editor.agent.get.finalizer · tester v1.0
+
+Сначала вернуть план. Только новые test_a24.py и a24*.ts в rust/target/seq-refactor-worktree/rust/e2e/tests/agent-context/. Разрешены публичные примеры и помощники тестов этого каталога. Не читать реализацию и зависимости. Координатор запускает из продуктового rust/e2e python3 -m unittest discover -s tests/agent-context -p test_a24.py -v с driver.settings() и изолированным профилем. Настоящие плагины через Bridge, instance.open, rpc.call, instance.dispose, close, EOF, успешный выход и ограниченное ожидание. Plugin, Rpc из @opencode/plugin либо @opencode/plugin/effect, средства Effect из effect.
+
+В ctx.agent.transform callback синхронный, возвращает void. editor.update(id,fn), remove(id), default(id), get(id), list() синхронны. Передавать снимки значений из callback, отличать undefined от null. Контроль через ctx.agent.list() и get({agentID}), ответы {location,data}.
+
+A24. Effect. В обоих случаях доказать чтение постоянного и временного агента через get внутри transform. В отдельных областях после подтверждения временного вклада выполнить ошибку A24 scope failure с проверкой исходного текста и прерывание ожидающей fiber с ожиданием завершения. В обоих случаях временный вклад исчез, постоянный и RPC сохранены. По одному контрольному финализатору области, reload и закрытие плагина его не повторяют. Отдельного финализатора редактора нет.

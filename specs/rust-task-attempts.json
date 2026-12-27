@@ -36171,7 +36171,124 @@
           ]
         }
       ]
+    },
+    "M5.09.r.editor.agent.get.transform-order": {
+      "budget_id": "M5.09.r.editor.agent.get.transform-order",
+      "aliases": [
+        "6-011.editor.agent.get.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 7,
+      "active_attempt": 7,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Новая строка E6-A3. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до A20 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T16:03:16.232227+00:00",
+          "product_baseline": "53c54ddf253d06cd5ae87de0102ebaf01e9f47fb",
+          "scope": "M5.09.r.editor.agent.get.transform-order",
+          "ended_at": "2026-12-27T16:07:56.927409+00:00",
+          "reason": "setup_failed",
+          "outcome": "Первый запуск A21 остановился при загрузке rust/legacy-plugin/tool.ts из-за недоступного zod 4.1.8. Проверки редактора не начались.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.get.transform-order/attempt-01.json",
+              "sha256": "3635bed56a8e2ba86daca9ebd60a40a2d46e213e879f1a07dcea8a013bc53b1b"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T16:07:57.642942+00:00",
+          "product_baseline": "53c54ddf253d06cd5ae87de0102ebaf01e9f47fb",
+          "scope": "M5.09.r.editor.agent.get.transform-order",
+          "ended_at": "2026-12-27T16:10:47.203791+00:00",
+          "reason": "checks_failed",
+          "outcome": "Тест A21 прошёл, ревью без замечаний. Обе регрессии m3-plugin-instance вернули HTTP 400 на session.create для Effect при одновременной компиляции Rust. Причина не установлена.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.get.transform-order/attempt-02.json",
+              "sha256": "9831c100d780b32f14e630cea4f564d31da22fa2ecc48f2bbfbc34e353f61867"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T16:10:47.790481+00:00",
+          "product_baseline": "53c54ddf253d06cd5ae87de0102ebaf01e9f47fb",
+          "scope": "M5.09.r.editor.agent.get.transform-order",
+          "ended_at": "2026-12-27T16:13:01.441623+00:00",
+          "reason": "checks_failed",
+          "outcome": "Повторный запуск m3-plugin-instance с доступными локальными зависимостями Core и util снова дал два отказа Effect на session.create. Запрошен повторный анализ.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.get.transform-order/attempt-03.json",
+              "sha256": "ace8b8974bd38606a8f4befcf6875e98bdd97aa4c3cfa071474d5fbc65c4e04b"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T16:13:58.651362+00:00",
+          "product_baseline": "53c54ddf253d06cd5ae87de0102ebaf01e9f47fb",
+          "scope": "M5.09.r.editor.agent.get.transform-order",
+          "ended_at": "2026-12-27T16:16:25.324816+00:00",
+          "reason": "setup_failed",
+          "outcome": "После привязки копии моста к одному дереву packages обе проверки плагинов прошли. При импорте набора клиента из изолированного HOME не найден pyte.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.get.transform-order/attempt-04.json",
+              "sha256": "ab1778aed031ab98745dbd4572df87cafca8f95c30fecc52a3f68d57646e3ed4"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T16:16:26.084569+00:00",
+          "product_baseline": "53c54ddf253d06cd5ae87de0102ebaf01e9f47fb",
+          "scope": "M5.09.r.editor.agent.get.transform-order",
+          "ended_at": "2026-12-27T16:21:05.704925+00:00",
+          "reason": "checks_failed",
+          "outcome": "В m3-reference-guidance три отказа готовности сервера при одновременных сборках, проверки повторного открытия и очистки прошли. Исходные таймауты сохранены.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.get.transform-order/attempt-05.json",
+              "sha256": "dfb63b8e26f4da1a2b92408a5d4884d35c83417b7d99a4bd79acca9198736289"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-12-27T16:22:47.646732+00:00",
+          "product_baseline": "53c54ddf253d06cd5ae87de0102ebaf01e9f47fb",
+          "scope": "M5.09.r.editor.agent.get.transform-order",
+          "ended_at": "2026-12-27T16:24:47.399323+00:00",
+          "reason": "setup_failed",
+          "outcome": "Временная копия моста с ссылкой packages для Bun прошла проверки плагинов, но tsgo различил типы по физическому и логическому пути к packages. Clippy прошёл.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.agent.get.transform-order/attempt-06.json",
+              "sha256": "44756a8b6a8f70ccf8b1d6daa7348ae869c8cb2f554d43af9cb7ffc1f04d583f"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "status": "active",
+          "started_at": "2026-12-27T16:24:48.223922+00:00",
+          "product_baseline": "53c54ddf253d06cd5ae87de0102ebaf01e9f47fb",
+          "scope": "M5.09.r.editor.agent.get.transform-order"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-27T15:04:47.956907+00:00"
+  "updated_at": "2026-12-27T16:24:48.223922+00:00"
 }

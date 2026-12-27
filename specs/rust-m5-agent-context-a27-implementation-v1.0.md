@@ -1,0 +1,7 @@
+# A27 · M5.10.r.editor.agent.list.scope · implementation v1.0
+
+Продукт rust/target/seq-refactor-worktree на epic-six. Исправлять только подтверждённое расхождение в rust/bridge-host/{main,sdk}.ts либо необходимом транспорте rust/cli/src/. Если контракт выполняется, оставить продукт без изменений. Исключить тестовые API, изменение базового выпуска, тестов, актов, счётчика и других методов. Проверки проводит координатор. К по 0cb1d0f04eade50562487292f53f5146cb07734d packages/core/src/agent.ts 55–90, state.ts 183–265, plugin.ts 201–207. Порядок вставки редактора установлен по коду. Н по M0.53 runtime36, runtime65, A13–20, 6-012.agent.transform.scope/original-02/result.json и binding-02.json для общей области transform. Сверить replay, rollback, disposal, SC.EDITOR, SC.TRANSFORM и SC.PLUGIN по 6-012 /tasks/23
+
+В ctx.agent.transform callback синхронный, возвращает void. editor.update(id,fn), remove(id), default(id), get(id), list() синхронны. Передавать снимки значений из callback, отличать undefined от null. Контроль через ctx.agent.list() и get({agentID}), ответы {location,data}.
+
+A27. Effect. Проверить массив, порядок постоянного и временного агентов, id и описания внутри transform. В отдельной нормальной области Effect временный вклад виден после callback. Автоматическое закрытие без ручного dispose удаляет его, reload не возвращает. Постоянная запись и RPC работают, плагин очищается один раз только при закрытии.
