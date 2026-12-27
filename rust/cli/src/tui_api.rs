@@ -18,6 +18,7 @@ pub(super) struct Api {
     directory: String,
     model: String,
     tools: bool,
+    coding: bool,
     execution_history: bool,
     max_active_sessions: usize,
     project: Value,
@@ -78,7 +79,7 @@ impl Api {
                 .and_then(|p| p[1].to_str())
                 .ok_or(())
         };
-        let (model, tools) = super::super::agent::tui_profile(args).map_err(|_| ())?;
+        let profile = super::super::agent::tui_profile(args).map_err(|_| ())?;
         // The native agent holds its database in SQLite EXCLUSIVE locking mode.
         // Keep this derived public projection beside it so the HTTP process never
         // competes with, or weakens, the native execution owner's storage lock.
@@ -86,6 +87,9 @@ impl Api {
         let db = Connection::open(format!("{}.tui.sqlite", get("--db")?)).map_err(|_| ())?;
         db.busy_timeout(Duration::from_secs(5)).map_err(|_| ())?;
         db.execute_batch("CREATE TABLE IF NOT EXISTS tui_sessions(id TEXT PRIMARY KEY, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS tui_items(id TEXT PRIMARY KEY, session TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS tui_messages(id TEXT PRIMARY KEY, session TEXT NOT NULL, data TEXT NOT NULL);").map_err(|_| ())?;
+        if profile.coding {
+            db.execute_batch("CREATE TABLE IF NOT EXISTS tui_shutdown_spans(id TEXT PRIMARY KEY, session TEXT NOT NULL);").map_err(|_| ())?;
+        }
         db.execute_batch("CREATE TABLE IF NOT EXISTS tui_sequence(id INTEGER PRIMARY KEY CHECK(id=1), seq INTEGER NOT NULL); INSERT OR IGNORE INTO tui_sequence VALUES (1,0);").map_err(|_| ())?;
         let saved: u64 = db
             .query_row("SELECT seq FROM tui_sequence WHERE id=1", [], |row| {
@@ -111,8 +115,9 @@ impl Api {
         Ok(Self {
             db: Mutex::new(db),
             directory: get("--directory")?.into(),
-            model,
-            tools,
+            model: profile.model,
+            tools: profile.tools,
+            coding: profile.coding,
             execution_history: get("--step-accounting").ok() == Some("logical")
                 && get("--instructions").ok() == Some("v2"),
             max_active_sessions: get("--max-active-sessions")
@@ -151,7 +156,7 @@ impl Api {
             return self.catalog.agents().to_vec();
         }
         vec![
-            json!({"id":"rust","name":"rust","description":if self.tools { "Experimental native read backend" } else { "Experimental native text-only backend" },"mode":"primary","hidden":false,"model":self.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}),
+            json!({"id":"rust","name":"rust","description":if self.coding { "Experimental native coding backend" } else if self.tools { "Experimental native read backend" } else { "Experimental native text-only backend" },"mode":"primary","hidden":false,"model":self.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}),
         ]
     }
     fn selected(&self, sid: &str) -> (String, Value) {
@@ -163,7 +168,7 @@ impl Api {
         }
     }
     fn provider_info(&self) -> Value {
-        json!({"id":"rust","name":if self.tools { "Experimental native read" } else { "Experimental native text-only" },"activation":"enabled","package":"rust"})
+        json!({"id":"rust","name":if self.coding { "Experimental native coding" } else if self.tools { "Experimental native read" } else { "Experimental native text-only" },"activation":"enabled","package":"rust"})
     }
     fn native_profile(&self) -> bool {
         self.config.providers.is_empty()
@@ -174,7 +179,7 @@ impl Api {
             })
     }
     fn model_info(&self) -> Value {
-        json!({"id":self.model,"modelID":self.model,"providerID":"rust","name":format!("{} (experimental{})",self.model, if self.tools { " read" } else { " text-only" }),"capabilities":{"tools":self.tools,"input":["text"],"output":["text"]},"variants":[],"time":{"released":0},"cost":[],"status":"alpha","enabled":true,"limit":{"context":65536,"output":256}})
+        json!({"id":self.model,"modelID":self.model,"providerID":"rust","name":format!("{} (experimental{})",self.model, if self.coding { " coding" } else if self.tools { " read" } else { " text-only" }),"capabilities":{"tools":self.tools,"input":["text"],"output":["text"]},"variants":[],"time":{"released":0},"cost":[],"status":"alpha","enabled":true,"limit":{"context":65536,"output":256}})
     }
     fn event(&self, kind: &str, data: Value) {
         let sid = data["sessionID"].as_str().unwrap_or("server");
@@ -189,7 +194,12 @@ impl Api {
         ) {
             self.save_sequence(seq);
         }
-        let _=self.events.send(json!({"id":format!("evt_{}_{}",now(),seq),"created":now(),"type":kind,"data":data,"location":{"directory":self.directory},"durable":{"aggregateID":sid,"seq":seq,"version":1}}).to_string());
+        let version = if matches!(kind, "session.tool.success" | "session.tool.failed") {
+            2
+        } else {
+            1
+        };
+        let _=self.events.send(json!({"id":format!("evt_{}_{}",now(),seq),"created":now(),"type":kind,"data":data,"location":{"directory":self.directory},"durable":{"aggregateID":sid,"seq":seq,"version":version}}).to_string());
     }
     fn advance_sequence(&self, seq: u64) {
         self.sequence.fetch_max(seq + 1, Ordering::SeqCst);
@@ -206,7 +216,7 @@ impl Api {
             .lock()
             .unwrap()
             .execute(
-                "INSERT INTO tui_messages VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data WHERE tui_messages.session=excluded.session AND json_extract(tui_messages.data,'$.type')='assistant' AND json_extract(tui_messages.data,'$.finish') IS NULL AND json_extract(excluded.data,'$.type')='assistant' AND json_extract(excluded.data,'$.finish') IN ('stop','error')",
+                "INSERT INTO tui_messages VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data WHERE tui_messages.session=excluded.session AND json_extract(tui_messages.data,'$.type')='assistant' AND json_extract(tui_messages.data,'$.finish') IS NULL AND json_extract(excluded.data,'$.type')='assistant' AND json_extract(excluded.data,'$.finish') IN ('stop','error','tool-calls')",
                 params![
                     message["id"].as_str().unwrap_or(""),
                     sid,
@@ -269,7 +279,9 @@ impl Api {
         }
     }
     fn start_span(&self, sid: &str) {
-        let mid = self.id("msg");
+        self.start_span_id(sid, self.id("msg"));
+    }
+    fn start_span_id(&self, sid: &str, mid: String) {
         let started = now();
         self.active
             .lock()
@@ -321,6 +333,113 @@ impl Api {
                     json!({"id":format!("evt_{}_{}",now(),seq),"created":now(),"type":kind,"data":data,"location":{"directory":self.directory}}).to_string(),
                 );
             }
+            "session.revert.staged" | "session.revert.cleared" | "session.revert.committed" => {
+                if !self.project_revert(event) {
+                    self.event("session.execution.failed", json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                    return;
+                }
+                let mut fact = event.clone();
+                fact.as_object_mut().unwrap().remove("event");
+                fact.as_object_mut().unwrap().remove("sessionID");
+                if let Some(seq) = fact["durable"]["seq"].as_u64() {
+                    self.advance_sequence(seq);
+                    self.save_sequence(seq);
+                }
+                let _ = self.events.send(fact.to_string());
+            }
+            "tui.tool.started" => {
+                if !self.coding {
+                    return;
+                }
+                let mut active = self.active.lock().unwrap();
+                let Some(span) = active.get_mut(sid) else {
+                    return;
+                };
+                let input = event["arguments"]
+                    .as_str()
+                    .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
+                    .unwrap_or(json!({}));
+                let data = json!({"sessionID":sid,"assistantMessageID":event["assistantID"],"id":event["callID"]});
+                let mut started = data.clone();
+                started["name"] = event["name"].clone();
+                self.event("session.tool.input.started", started);
+                let mut ended = data.clone();
+                ended["text"] = event["arguments"].clone();
+                self.event("session.tool.input.ended", ended);
+                let mut called = data;
+                called["input"] = input.clone();
+                called["executed"] = json!(false);
+                self.event("session.tool.called", called);
+                if span.get("tools").is_none() {
+                    span["tools"] = json!([]);
+                }
+                span["tools"].as_array_mut().unwrap().push(json!({"type":"tool","id":event["callID"],"name":event["name"],"executed":false,"state":{"status":"running","input":input},"time":{"created":event["created"]}}));
+            }
+            "tool.completed" | "tool.aborted" => {
+                if !self.coding {
+                    return;
+                }
+                let mut active = self.active.lock().unwrap();
+                let Some(span) = active.get_mut(sid) else {
+                    return;
+                };
+                let Some(tool) = span["tools"]
+                    .as_array_mut()
+                    .and_then(|tools| tools.iter_mut().find(|tool| tool["id"] == event["callID"]))
+                else {
+                    return;
+                };
+                let content = event["content"].as_str().unwrap_or("");
+                let failed = event["event"] == "tool.aborted" || event["isError"] == true;
+                let error = if event["event"] == "tool.aborted" {
+                    serde_json::from_str::<Value>(content)
+                        .ok()
+                        .and_then(|value| value.get("error").cloned())
+                        .unwrap_or_else(|| event["error"].clone())
+                } else {
+                    serde_json::from_str::<Value>(content)
+                        .ok()
+                        .and_then(|value| value.get("error").cloned())
+                        .unwrap_or(json!({"type":"tool.execution","message":content}))
+                };
+                let mut data = json!({"sessionID":sid,"assistantMessageID":event["assistantID"],"id":event["callID"],"executed":false});
+                let input = tool["state"]["input"].clone();
+                tool["state"] = if failed {
+                    data["error"] = error.clone();
+                    json!({"status":"error","input":input,"error":error})
+                } else {
+                    data["content"] = json!([{"type":"text","text":content}]);
+                    json!({"status":"completed","input":input,"content":data["content"]})
+                };
+                if let Some(metadata) = event.get("metadata") {
+                    data["metadata"] = metadata.clone();
+                    tool["state"]["metadata"] = metadata.clone();
+                }
+                tool["time"] = event["time"].clone();
+                self.event(
+                    if failed {
+                        "session.tool.failed"
+                    } else {
+                        "session.tool.success"
+                    },
+                    data,
+                );
+                if event["last"] == true {
+                    let span = active.remove(sid).unwrap();
+                    let (agent, model) = self.selected(sid);
+                    let mut content = vec![];
+                    if span["text"].as_str().is_some_and(|text| !text.is_empty()) {
+                        content.push(json!({"type":"text","text":span["text"]}));
+                    }
+                    content.extend(span["tools"].as_array().cloned().unwrap_or_default());
+                    if !self.save_message(sid, json!({"id":span["id"],"type":"assistant","agent":agent,"model":model,"time":{"created":span["started"],"completed":now()},"content":content,"finish":if event["interrupted"] == true {"error"} else {"tool-calls"},"error":if event["interrupted"] == true {json!({"type":"aborted","message":"Step interrupted"})} else {Value::Null}})) {
+                        self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                        return;
+                    }
+                    self.event("session.text.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"ordinal":0,"text":span["text"]}));
+                    self.event("session.step.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"finish":if event["interrupted"] == true {"error"} else {"tool-calls"},"cost":0,"tokens":tokens()}));
+                }
+            }
             "goal.review.settled" => {
                 if self.execution_history && self.succeeded_idle(sid) {
                     self.event("session.execution.succeeded", json!({"sessionID":sid}));
@@ -347,7 +466,7 @@ impl Api {
                         }
                     }
                 }
-                if continuation {
+                if continuation && !self.coding {
                     self.start_span(sid);
                 }
             }
@@ -385,10 +504,12 @@ impl Api {
                     }
                 }
                 self.event("session.execution.started", json!({"sessionID":sid}));
-                self.start_span(sid);
+                if !self.coding {
+                    self.start_span(sid);
+                }
             }
             "recovery.started" => {
-                if !self.active.lock().unwrap().contains_key(sid) {
+                if !self.coding && !self.active.lock().unwrap().contains_key(sid) {
                     self.start_span(sid);
                 }
             }
@@ -406,6 +527,12 @@ impl Api {
                 }
             }
             "attempt.started" => {
+                if self.coding {
+                    if let Some(id) = event["assistantID"].as_str() {
+                        self.start_span_id(sid, id.to_owned());
+                    }
+                    return;
+                }
                 // A failed physical attempt can leave a public started span,
                 // but its replacement must not complete that span's identity.
                 let started = self
@@ -452,6 +579,18 @@ impl Api {
                         self.event("session.execution.succeeded", json!({"sessionID":sid}));
                     }
                 } else if event["event"] == "execution.interrupted" {
+                    if let (true, Some(span)) =
+                        (self.coding && event["reason"] == "shutdown", &span)
+                    {
+                        let saved = self.db.lock().unwrap().execute(
+                            "INSERT OR IGNORE INTO tui_shutdown_spans SELECT id,session FROM tui_messages WHERE id=? AND session=? AND json_extract(data,'$.type')='assistant' AND json_extract(data,'$.finish') IS NULL",
+                            params![span["id"].as_str().unwrap_or(""), sid],
+                        );
+                        if saved.is_err() {
+                            self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                            return;
+                        }
+                    }
                     if event["reason"] != "shutdown" {
                         if let Some(span) = span {
                             // Explicit user interruption discards only this live
@@ -505,6 +644,37 @@ impl Api {
             _ => {}
         }
     }
+    fn project_revert(&self, event: &Value) -> bool {
+        let Some(sid) = event["data"]["sessionID"].as_str() else {
+            return false;
+        };
+        let mut db = self.db.lock().unwrap();
+        let Ok(Some(mut session)) = raw_session(&db, sid) else {
+            return false;
+        };
+        let Ok(tx) = db.transaction() else {
+            return false;
+        };
+        if event["type"] == "session.revert.committed" {
+            if self.coding && tx.execute("DELETE FROM tui_shutdown_spans WHERE session=?1 AND id IN (SELECT id FROM tui_messages WHERE session=?1 AND rowid >= (SELECT rowid FROM tui_messages WHERE session=?1 AND id=?2))", params![sid,event["data"]["to"].as_str().unwrap_or("")]).is_err() { return false; }
+            if tx.execute("DELETE FROM tui_messages WHERE session=?1 AND rowid >= (SELECT rowid FROM tui_messages WHERE session=?1 AND id=?2)", params![sid,event["data"]["to"].as_str().unwrap_or("")]).is_err() { return false; }
+        }
+        if event["type"] == "session.revert.staged" {
+            session["revert"] = event["data"]["revert"].clone();
+        } else {
+            session.as_object_mut().unwrap().remove("revert");
+        }
+        if tx
+            .execute(
+                "UPDATE tui_sessions SET data=? WHERE id=?",
+                params![session.to_string(), sid],
+            )
+            .is_err()
+        {
+            return false;
+        }
+        tx.commit().is_ok()
+    }
     fn session(&self, sid: &str) -> Option<Value> {
         raw_session(&self.db.lock().unwrap(), sid)
             .ok()
@@ -547,6 +717,9 @@ pub(super) fn failure(status: u16, message: &str) -> Response<Body> {
     reply(status, json!({"message":message}))
 }
 async fn rpc_frame(state: &Arc<State>, mut value: Value) -> Result<Value, u16> {
+    if state.tui.is_some() && value["op"] == "session.history" {
+        value["_revert"] = json!(true);
+    }
     let private = state.sequence.fetch_add(1, Ordering::SeqCst);
     value["id"] = json!(private);
     let permit = state
@@ -596,7 +769,7 @@ async fn rpc(state: &Arc<State>, value: Value) -> Result<Value, u16> {
     }
     Err(match result["error"]["code"].as_str().unwrap_or("") {
         "NOT_FOUND" | "PERMISSION_NOT_FOUND" => 404,
-        "PERMISSION_DISABLED" => 501,
+        "PERMISSION_DISABLED" | "UNSUPPORTED_FILES" => 501,
         "CONFLICT" | "BUSY" => 409,
         "STORAGE_FAILED" | "DB_BUSY" => 503,
         _ => 400,
@@ -725,11 +898,10 @@ fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Resul
     if results.len() != calls.len()
         || interrupted
             && results.iter().any(|result| {
-                result["status"] != "aborted"
-                    || !(result["error"]
+                result["status"] == "aborted"
+                    && !(result["error"]
                         == json!({"type":"aborted","message":"Tool execution interrupted"})
-                        || result["name"] == "read"
-                            && (result["error"] == json!({"type":"aborted","code":"INTERRUPTED","message":"The tool call was interrupted"})
+                        || (result["error"] == json!({"type":"aborted","code":"INTERRUPTED","message":"The tool call was interrupted"})
                                 || result["error"] == json!({"type":"aborted","code":"PERMISSION_DECLINED","message":"The user declined this tool call"})))
             })
     {
@@ -764,12 +936,16 @@ fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Resul
             return Err(());
         }
         let output = result["content"].as_str().ok_or(())?;
-        let state = if result["isError"] == true {
+        let mut state = if result["isError"] == true {
             let error: Value = serde_json::from_str(output).map_err(|_| ())?;
-            if !error["error"].is_object() || error["content"] != json!([]) {
-                return Err(());
+            if name == "shell" && !error["error"].is_object() {
+                json!({"status":"error","input":input,"error":{"type":"tool.execution","message":output}})
+            } else {
+                if !error["error"].is_object() || error["content"] != json!([]) {
+                    return Err(());
+                }
+                json!({"status":"error","input":input,"error":error["error"]})
             }
-            json!({"status":"error","input":input,"error":error["error"]})
         } else if result["status"] == "aborted" {
             let error: Value = serde_json::from_str(output).map_err(|_| ())?;
             if error["error"]["type"] != "aborted"
@@ -785,6 +961,9 @@ fn tool_assistant(native: &Value, following: &[Value], session: &Value) -> Resul
             }
             json!({"status":"completed","input":input,"content":[{"type":"text","text":output}]})
         };
+        if let Some(metadata) = result.get("metadata") {
+            state["metadata"] = metadata.clone();
+        }
         content.push(json!({"type":"tool","id":id,"name":name,"executed":false,"state":state,"time":result["time"]}));
     }
     let created = results
@@ -816,15 +995,16 @@ fn reconcile_history<'a>(
     authoritative: &'a [Value],
     session: &Value,
     notices: &Value,
+    shutdowns: &[Value],
 ) -> Result<Vec<Value>, ()> {
     let messages = native["messages"].as_array().ok_or(())?;
-    let assistants = projected
-        .iter()
-        .filter(|message| {
-            message["type"] == "assistant"
-                && matches!(message["finish"].as_str(), Some("stop" | "error"))
-        })
-        .collect::<Vec<_>>();
+    let mut completed = projected.iter().filter(|message| {
+        message["type"] == "assistant"
+            && matches!(message["finish"].as_str(), Some("stop" | "error"))
+            && !message["content"]
+                .as_array()
+                .is_some_and(|content| content.iter().any(|block| block["type"] == "tool"))
+    });
     let native_assistants = messages
         .iter()
         .filter(|message| {
@@ -834,10 +1014,58 @@ fn reconcile_history<'a>(
                     .is_none_or(|calls| calls.is_empty())
         })
         .collect::<Vec<_>>();
-    if assistants.len() != native_assistants.len() {
+    let mut unfinished = std::collections::HashSet::new();
+    let assistants = native_assistants
+        .iter()
+        .map(|native| {
+            let saved = projected.iter().find(|saved| {
+                saved["id"] == native["id"]
+                    && saved["type"] == "assistant"
+                    && saved.get("finish").is_none()
+                    && shutdowns
+                        .iter()
+                        .any(|shutdown| shutdown["id"] == saved["id"])
+            });
+            if let Some(saved) = saved {
+                let id = native["id"]
+                    .as_str()
+                    .filter(|id| !id.is_empty())
+                    .ok_or(())?;
+                let content = saved["content"].as_array().ok_or(())?;
+                if native.get("finish").is_some()
+                    || native.get("error").is_some()
+                    || native["content"].as_str().is_none_or(str::is_empty)
+                    || native
+                        .get("tool_calls")
+                        .is_some_and(|calls| calls.as_array().is_none_or(|calls| !calls.is_empty()))
+                    || content.len() != 1
+                    || content[0]["type"] != "text"
+                    || content[0]["text"] != ""
+                    || saved.get("error").is_some()
+                    || saved.get("usage").is_some()
+                    || saved["time"].get("completed").is_some()
+                    || preserved_time(&saved["time"]["created"]).is_none()
+                    || preserved_time(&saved["time"]["firstToken"]).is_none()
+                    || projected.iter().filter(|value| value["id"] == id).count() != 1
+                    || !unfinished.insert(id)
+                {
+                    return Err(());
+                }
+                return Ok(saved);
+            }
+            completed.next().ok_or(())
+        })
+        .collect::<Result<Vec<_>, ()>>()?;
+    if completed.next().is_some() {
         return Err(());
     }
     for (native, projected) in native_assistants.iter().zip(&assistants) {
+        if native["id"]
+            .as_str()
+            .is_some_and(|id| unfinished.contains(id))
+        {
+            continue;
+        }
         let text = native["content"].as_str().ok_or(())?;
         let content = projected["content"].as_array().ok_or(())?;
         let rejected = native["finish"] == "error"
@@ -907,6 +1135,9 @@ fn reconcile_history<'a>(
             },
             Some("assistant") => {
                 let mut value = assistants[assistant].clone();
+                if message["id"].as_str().is_some_and(|id| unfinished.contains(id)) {
+                    value["content"][0]["text"] = message["content"].clone();
+                }
                 // Preserve the model that actually produced each historical span.
                 for key in ["model","agent"] {
                     if let Some(selected) = message.get(key) { value[key] = selected.clone(); }
@@ -1015,6 +1246,9 @@ fn reconcile_history<'a>(
         .filter(|(_, value)| value["type"] == "assistant" && value.get("finish").is_none())
     {
         let id = value["id"].as_str().filter(|id| !id.is_empty()).ok_or(())?;
+        if unfinished.contains(id) {
+            continue;
+        }
         let content = value["content"].as_array().ok_or(())?;
         if content.len() != 1
             || content[0]["type"] != "text"
@@ -1160,6 +1394,21 @@ async fn handle_request(state: Arc<State>, request: Request<Incoming>) -> Respon
         return permission_route(&state, &method, &path, &query, body).await;
     }
     route_api(&state, api, &method, &path, &query, body).await
+}
+fn session_not_found(sid: &str) -> Response<Body> {
+    reply(
+        404,
+        json!({"_tag":"SessionNotFoundError","sessionID":sid,"message":format!("Session not found: {sid}")}),
+    )
+}
+fn session_id(sid: &str) -> bool {
+    sid.strip_prefix("ses_").is_some_and(|id| {
+        !id.is_empty()
+            && sid.len() <= 64
+            && id
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-')
+    })
 }
 fn permission_path(path: &str) -> bool {
     path.starts_with("/api/permission/")
@@ -1352,6 +1601,12 @@ async fn permission_route(
             if let Err(status) =
                 rpc(state, json!({"op":"session.history","sessionID":parts[0]})).await
             {
+                if status == 404
+                    && state.tui.as_ref().is_some_and(|api| api.coding)
+                    && session_id(parts[0])
+                {
+                    return session_not_found(parts[0]);
+                }
                 return failure(status, "Unknown session");
             }
         }
@@ -1902,11 +2157,20 @@ async fn session_route(
         api.session(sid)
     };
     let Some(session) = session else {
-        if wait || method == "POST" && action == "interrupt" {
-            return reply(
-                404,
-                json!({"_tag":"SessionNotFoundError","sessionID":sid,"message":format!("Session not found: {sid}")}),
-            );
+        if wait
+            || method == "POST" && action == "interrupt"
+            || api.coding
+                && session_id(sid)
+                && path.starts_with("/api/session/")
+                && matches!(
+                    (method, action),
+                    ("GET", "message")
+                        | ("POST", "revert/stage")
+                        | ("DELETE", "revert")
+                        | ("POST", "revert/commit")
+                )
+        {
+            return session_not_found(sid);
         }
         return failure(404, "Unknown session");
     };
@@ -1969,6 +2233,57 @@ async fn session_route(
         }
     }
     match (method, action) {
+        ("POST", "revert/stage") | ("DELETE", "revert") | ("POST", "revert/commit") => {
+            let op = if method == "DELETE" {
+                "session.revert.clear"
+            } else if action == "revert/stage" {
+                "session.revert.stage"
+            } else {
+                "session.revert.commit"
+            };
+            if op == "session.revert.stage"
+                && (!body["messageID"].is_string()
+                    || body["messageID"].as_str().is_some_and(str::is_empty)
+                    || body.get("files").is_some_and(|value| !value.is_boolean()))
+            {
+                return failure(400, "Invalid revert request");
+            }
+            let mut request = json!({"op":op,"sessionID":sid});
+            if op == "session.revert.stage" {
+                request["messageID"] = body["messageID"].clone();
+                if let Some(files) = body.get("files") {
+                    request["files"] = files.clone();
+                }
+            }
+            if let Err(status) = rpc(state, request).await {
+                return match status {
+                    501 => reply(
+                        501,
+                        json!({"_tag":"UnsupportedFilesError","code":"UNSUPPORTED_FILES","message":"File restoration requires snapshots"}),
+                    ),
+                    404 => reply(
+                        404,
+                        json!({"_tag":"MessageNotFoundError","sessionID":sid,"messageID":body["messageID"],"message":"Message not found"}),
+                    ),
+                    409 => reply(
+                        409,
+                        json!({"_tag":"SessionBusyError","sessionID":sid,"message":"Session is busy"}),
+                    ),
+                    _ => failure(status, "Revert failed"),
+                };
+            }
+            let native = match rpc(state, json!({"op":"session.history","sessionID":sid})).await {
+                Ok(native) => native,
+                Err(status) => return failure(status, "Revert storage unavailable"),
+            };
+            if op == "session.revert.stage" {
+                return reply(200, json!({"data":native["revert"]}));
+            }
+            Response::builder()
+                .status(204)
+                .body(Full::new(Bytes::new()).boxed_unsync())
+                .unwrap()
+        }
         ("GET", "") => {
             let placement = match rpc(state, json!({"op":"session.history","sessionID":sid})).await
             {
@@ -1976,7 +2291,8 @@ async fn session_route(
                 Err(status) => return failure(status, "Session unavailable"),
             };
             let mut session = session;
-            for key in ["location", "projectID", "subpath"] {
+            session.as_object_mut().unwrap().remove("revert");
+            for key in ["location", "projectID", "subpath", "revert"] {
                 if let Some(value) = placement.get(key) {
                     session[key] = value.clone();
                 }
@@ -2048,10 +2364,15 @@ async fn session_route(
                         "SELECT id,data FROM tui_items WHERE session=? ORDER BY rowid",
                         sid,
                     )
-                    .map(|admissions| (messages, admissions))
+                    .and_then(|admissions| {
+                        let shutdowns = if api.coding {
+                            projection_rows(&db, "SELECT id,json_object('id',id) FROM tui_shutdown_spans WHERE session=?", sid)?
+                        } else { Vec::new() };
+                        Ok((messages, admissions, shutdowns))
+                    })
                 })
             };
-            let (messages, admissions) = match snapshot {
+            let (messages, admissions, shutdowns) = match snapshot {
                 Ok(snapshot) => snapshot,
                 Err(()) => return failure(503, "History unavailable"),
             };
@@ -2122,6 +2443,7 @@ async fn session_route(
                 &authoritative,
                 &session,
                 &notices,
+                &shutdowns,
             );
             let Ok(mut data) = data else {
                 return failure(503, "History unavailable");

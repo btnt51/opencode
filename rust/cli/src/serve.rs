@@ -97,16 +97,16 @@ pub fn main(args: &[OsString]) -> ExitCode {
     };
     let mut agent_args = Vec::new();
     let mut port = None;
-    let mut tui = false;
+    let mut tui = None;
     if args.len() % 2 != 0 {
         return invalid();
     }
     for pair in args.chunks_exact(2) {
         if pair[0] == "--tui-compat" {
-            if pair[1] != "on" || tui {
+            if (pair[1] != "on" && pair[1] != "coding") || tui.is_some() {
                 return invalid();
             }
-            tui = true;
+            tui = pair[1].to_str();
         } else if pair[0] == "--port" {
             let Some(value) = pair[1].to_str() else {
                 return invalid();
@@ -145,8 +145,8 @@ pub fn main(args: &[OsString]) -> ExitCode {
             .find(|pair| pair[0] == "--db")
             .unwrap()[1],
     );
-    let tui = if tui {
-        if !super::agent::validate_tui(&agent_args) {
+    let tui = if let Some(mode) = tui {
+        if !super::agent::validate_tui(&agent_args, mode == "coding") {
             return invalid();
         }
         Some(agent_args.clone())

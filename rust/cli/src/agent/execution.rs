@@ -1121,7 +1121,7 @@ impl Engine {
         self.coordinator.wake(s, scope).await;
         self.adapter.persist(s)
     }
-    fn instruction_command(&self, request: &Json, op: &str) -> Result<Json> {
+    fn instruction_command(&self, request: &Json, op: &str, adapter: bool) -> Result<Json> {
         let session = request
             .get("sessionID")
             .and_then(Json::text)
@@ -1131,7 +1131,19 @@ impl Engine {
         }
         let db = self.adapter.db.lock().unwrap();
         if op == "session.history" {
-            return public_history(&db, &session);
+            let mut value = public_history(&db, &session)?;
+            let revert = if adapter
+                && self.adapter.c.tui_compat
+                && request.get("_revert") == Some(&Json::Bool(true))
+            {
+                session_transitions::staged(&db, &session)?
+            } else {
+                None
+            };
+            if let Some(revert) = revert {
+                value.set("revert", Json::from_value(&revert));
+            }
+            return Ok(value);
         }
         history(&db, &session)?;
         if self.adapter.c.instructions.is_none() {
@@ -2351,9 +2363,17 @@ impl Engine {
                 items.push(json!({"itemID":item,"text":text,"delivery":"steer"}));
                 preflight_batch(&self.adapter.db.lock().unwrap(), s, &initial_batch(&items))?;
             }
-            let event = {
+            if admission && r.get("metadata").is_some_and(|value| !value.is_object()) {
+                return Err("INVALID_REQUEST");
+            }
+            let (event, reverted) = {
                 let mut db = self.adapter.db.lock().unwrap();
                 let transaction = db.transaction().map_err(|_| "STORAGE_FAILED")?;
+                let reverted = if admission && c.tui_compat && op == "session.enqueue" {
+                    session_transitions::commit_admission(&transaction, s)?
+                } else {
+                    None
+                };
                 if released {
                     session_storage::retire_cancelled(&transaction, item)?;
                 }
@@ -2404,8 +2424,11 @@ impl Engine {
                     event["id"].as_str().ok_or("STORAGE_FAILED")?,
                 )?;
                 transaction.commit().map_err(|_| "STORAGE_FAILED")?;
-                event
+                (event, reverted)
             };
+            if c.tui_compat {
+                session_transitions::publish_admission(reverted);
+            }
             if op == "session.steer" || op == "session.prompt" && r["resume"] != false {
                 if let Err(code) = self
                     .wake(
@@ -2846,7 +2869,11 @@ pub(super) async fn run_ready(
                 continue;
             }
             if let Some(op) = ni_command {
-                let result = engine.instruction_command(request, &op);
+                let result = engine.instruction_command(
+                    request,
+                    &op,
+                    transport && envelope.get("_tui") == Some(&Json::Bool(true)),
+                );
                 let id = if transport { correlation } else { public_id };
                 let failed = result == Err("STORAGE_FAILED");
                 reply_json(id, result);

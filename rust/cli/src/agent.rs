@@ -614,14 +614,31 @@ fn config(args: &[OsString]) -> Result<Config> {
 pub(super) fn validate(args: &[OsString]) -> bool {
     config(args).is_ok()
 }
-pub(super) fn validate_tui(args: &[OsString]) -> bool {
-    tui_profile(args).is_ok()
+pub(super) struct TuiProfile {
+    pub model: String,
+    pub tools: bool,
+    pub coding: bool,
 }
-pub(super) fn tui_profile(args: &[OsString]) -> Result<(String, bool)> {
+pub(super) fn validate_tui(args: &[OsString], coding: bool) -> bool {
+    tui_profile(args).is_ok_and(|profile| profile.coding == coding)
+}
+pub(super) fn tui_profile(args: &[OsString]) -> Result<TuiProfile> {
     let config = config(args)?;
+    let profile = config
+        .location(&config.directory)
+        .map(Arc::as_ref)
+        .unwrap_or(&config);
     let supported = |profile: &Config| {
         profile.tool_policy == "none"
             || profile.model_route.is_some() && profile.logical && profile.tool_policy == "read"
+            || profile.tool_policy == "coding"
+                && profile.logical
+                && profile.instructions.is_some()
+                && profile.model_route.as_deref() == Some("openai-chat")
+                && profile.permission.is_some()
+                && profile.formatter.is_none()
+                && profile.filesystem_policy.is_none()
+                && profile.shell_network_policy.is_none()
     };
     let valid = if config.locations.is_empty() {
         supported(&config)
@@ -631,15 +648,18 @@ pub(super) fn tui_profile(args: &[OsString]) -> Result<(String, bool)> {
             .values()
             .any(|profile| profile.model_route.is_some())
             && config.locations.values().all(|profile| supported(profile))
+            && config.locations.values().all(|location| {
+                (location.tool_policy == "coding") == (profile.tool_policy == "coding")
+            })
     };
     if !valid {
         return Err("INVALID_ARGUMENTS");
     }
-    let profile = config
-        .location(&config.directory)
-        .map(Arc::as_ref)
-        .unwrap_or(&config);
-    Ok((profile.model.clone(), profile.tool_policy == "read"))
+    Ok(TuiProfile {
+        model: profile.model.clone(),
+        tools: ["read", "coding"].contains(&profile.tool_policy.as_str()),
+        coding: profile.tool_policy == "coding",
+    })
 }
 tokio::task_local! { static PERIOD_ID: String; }
 fn coding_tools(shell_available: bool) -> Vec<Value> {

@@ -452,8 +452,7 @@ impl Native<'_> {
                 message.to_owned()
             };
             let mut aborted = json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}});
-            if self.authenticated_mcp && name == "echo_echo" || self.c.tui_compat && name == "read"
-            {
+            if self.authenticated_mcp && name == "echo_echo" || self.c.tui_compat {
                 let time = retry::now();
                 aborted["time"] = json!({"created":time,"completed":time});
             }
@@ -475,11 +474,31 @@ impl Native<'_> {
                     continue;
                 }
                 let mut pending = json!({"role":"tool","name":call["function"]["name"],"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}});
-                if self.c.tui_compat && pending["name"] == "read" {
+                if self.c.tui_compat {
                     let time = retry::now();
                     pending["time"] = json!({"created":time,"completed":time});
                 }
                 self.messages.push(pending);
+            }
+            if self.c.tui_compat {
+                for message in self
+                    .messages
+                    .iter_mut()
+                    .filter(|message| message["role"] == "tool")
+                {
+                    if message.get("time").is_none() {
+                        let time = retry::now();
+                        message["time"] = json!({"created":time,"completed":time});
+                    }
+                }
+                if let Some(assistant) = self
+                    .messages
+                    .iter_mut()
+                    .find(|message| message["id"] == input.assistant_id)
+                {
+                    assistant["finish"] = json!("error");
+                    assistant["error"] = json!({"type":"aborted","message":"Step interrupted"});
+                }
             }
             if !self.c.snapshots {
                 append(
@@ -487,12 +506,17 @@ impl Native<'_> {
                     &self.session,
                     self.messages.clone(),
                 )?;
+                if self.c.tui_compat {
+                    self.emit_interrupted_tools(input);
+                }
             }
-            let mut event = json!({"event":"tool.aborted","sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":name,"message":message});
-            if let Some(output) = output {
-                event["output"] = output.clone();
+            if !self.c.tui_compat {
+                let mut event = json!({"event":"tool.aborted","sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":name,"message":message});
+                if let Some(output) = output {
+                    event["output"] = output.clone();
+                }
+                emit(event);
             }
-            emit(event);
             if !self.c.snapshots {
                 self.messages.clear();
                 self.tool_completions.clear();
@@ -543,13 +567,27 @@ impl Native<'_> {
             self.model_error("tool.execution", message.clone())
         };
         let mut result = json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":code,"message":message},"isError":true});
-        if self.c.tui_compat && name == "read" {
+        if self.c.tui_compat {
             let time = retry::now();
             result["time"] = json!({"created":time,"completed":time});
         }
         self.messages.push(result);
         self.tool_completions.push(self.messages.len() - 1);
         Ok(true)
+    }
+    fn emit_interrupted_tools(&self, input: &AttemptInput) {
+        let results = self
+            .messages
+            .iter()
+            .filter(|message| message["role"] == "tool")
+            .collect::<Vec<_>>();
+        for (index, message) in results.iter().enumerate() {
+            let mut event = json!({"event":if message["status"] == "aborted" {"tool.aborted"} else {"tool.completed"},"sessionID":self.session,"assistantID":input.assistant_id,"callID":message["tool_call_id"],"name":message["name"],"content":message["content"],"isError":message["isError"],"error":message["error"],"time":message["time"],"last":index + 1 == results.len(),"interrupted":true});
+            if let Some(metadata) = message.get("metadata") {
+                event["metadata"] = metadata.clone();
+            }
+            emit(event);
+        }
     }
     async fn capture_snapshot(&self) -> Option<String> {
         if !self.c.snapshots {
@@ -579,7 +617,19 @@ impl Native<'_> {
         cancel: &CancelSignal,
     ) -> Result<bool> {
         let start = self.capture_snapshot().await;
+        let started = retry::now();
         let result = self.settle_inner(span, input, failed, cancel).await;
+        if self.c.tui_compat {
+            for message in self
+                .messages
+                .iter_mut()
+                .filter(|message| message["role"] == "tool")
+            {
+                if message.get("time").is_none() {
+                    message["time"] = json!({"created":started,"completed":retry::now()});
+                }
+            }
+        }
         let end = self.capture_snapshot().await;
         if let Some(assistant) = self.messages.first_mut() {
             if start.is_some() || end.is_some() {
@@ -602,6 +652,9 @@ impl Native<'_> {
                 &self.session,
                 self.messages.clone(),
             )?;
+            if self.c.tui_compat {
+                self.emit_interrupted_tools(input);
+            }
             self.messages.clear();
             self.tool_completions.clear();
         }
@@ -654,6 +707,14 @@ impl Native<'_> {
             }
         }
         self.messages.push(assistant);
+        let coding = self.c.tui_compat && self.c.tool_policy == "coding";
+        if self.c.tui_compat {
+            for call in &calls {
+                emit(
+                    json!({"event":"tui.tool.started","sessionID":self.session,"assistantID":input.assistant_id,"callID":call["id"],"name":call["function"]["name"],"arguments":call["function"]["arguments"],"created":retry::now()}),
+                );
+            }
+        }
         for call in &calls {
             let gate = super::permission::Gate {
                 config: self.c.clone(),
@@ -662,18 +723,21 @@ impl Native<'_> {
                 source: json!({"type":"tool","messageID":input.assistant_id,"id":call["id"]}),
                 cancel: cancel.clone(),
             };
-            let attached = self
-                .c
-                .attached_mcp
-                .lock()
-                .unwrap()
-                .get(&self.c.directory)
-                .and_then(|tools| {
-                    tools
-                        .iter()
-                        .find(|tool| tool["function"]["name"] == call["function"]["name"])
-                })
-                .cloned();
+            let attached = if coding {
+                None
+            } else {
+                self.c
+                    .attached_mcp
+                    .lock()
+                    .unwrap()
+                    .get(&self.c.directory)
+                    .and_then(|tools| {
+                        tools
+                            .iter()
+                            .find(|tool| tool["function"]["name"] == call["function"]["name"])
+                    })
+                    .cloned()
+            };
             if let Some(attached) = attached {
                 if call["id"].as_str().is_none_or(str::is_empty) {
                     return Err("PROVIDER_PROTOCOL");
@@ -756,6 +820,9 @@ impl Native<'_> {
                 continue;
             }
             let name = match self.c.tool_policy.as_str() {
+                _ if coding => call["function"]["name"]
+                    .as_str()
+                    .ok_or("PROVIDER_PROTOCOL")?,
                 _ if self.mcp.is_some() && call["function"]["name"] == "execute" => "execute",
                 _ if self.mcp.is_some() && call["function"]["name"] == "echo_echo" => "echo_echo",
                 "coding" => call["function"]["name"]
@@ -780,6 +847,7 @@ impl Native<'_> {
                 return Err("PROVIDER_PROTOCOL");
             }
             let available = match name {
+                _ if coding && !["read", "write", "edit", "shell"].contains(&name) => false,
                 "execute" => self.execute_available,
                 "echo_echo" => self.mcp_available && !self.execute_available,
                 "question" => self.question_available,
@@ -1069,7 +1137,13 @@ impl Native<'_> {
                     )?;
                     return Err("INTERRUPTED");
                 }
-                self.messages.push(json!({"role":"tool","content":output.to_string(),"tool_call_id":call["id"],"name":"shell"}));
+                let mut result = json!({"role":"tool","content":output.to_string(),"tool_call_id":call["id"],"name":"shell"});
+                if self.c.tui_compat {
+                    result["isError"] =
+                        json!(output["timedOut"] == true || output["cancelled"] == true);
+                    result["metadata"] = json!({"exit":output["exit"],"truncated":output["truncated"],"status":if output["cancelled"] == true {"cancelled"} else if output["timedOut"] == true {"timed_out"} else {"completed"}});
+                }
+                self.messages.push(result);
                 self.tool_completions.push(self.messages.len() - 1);
                 if cancel.is_cancelled() {
                     // Preserve the trusted shell's accepted cleanup/result encoding.
@@ -1226,7 +1300,9 @@ impl Driver for Native<'_> {
                 )?;
             }
             let final_allowance = self.epoch == self.c.max_steps;
-            self.mcp_available = !final_allowance
+            let coding = self.c.tui_compat && self.c.tool_policy == "coding";
+            self.mcp_available = !coding
+                && !final_allowance
                 && self.c.tool_policy != "none"
                 && self
                     .mcp
@@ -1312,7 +1388,7 @@ impl Driver for Native<'_> {
                 _ => vec![tool()],
             };
             let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":tools,"tool_choice":choice});
-            if !final_allowance && self.c.tool_policy != "none" {
+            if !final_allowance && self.c.tool_policy != "none" && !coding {
                 let attached = self
                     .c
                     .attached_mcp
@@ -1342,7 +1418,7 @@ impl Driver for Native<'_> {
                     }
                 }
             }
-            if self.mcp_available && !final_allowance && self.c.tool_policy != "none" {
+            if self.mcp_available && !final_allowance && self.c.tool_policy != "none" && !coding {
                 body["tools"].as_array_mut().ok_or("MCP_PROTOCOL")?.push(
                     if self.execute_available {
                         super::codemode::tool()
@@ -1807,9 +1883,13 @@ impl Driver for Native<'_> {
             saved?;
             self.progress.store(state.step, Ordering::SeqCst);
             match action {
-                Action::AttemptStarted { input } => emit(
-                    json!({"event":"attempt.started","sessionID":self.session,"itemID":self.item,"step":input.step,"attempt":input.attempt,"physicalAttempt":input.physical_attempt}),
-                ),
+                Action::AttemptStarted { input } => {
+                    let mut event = json!({"event":"attempt.started","sessionID":self.session,"itemID":self.item,"step":input.step,"attempt":input.attempt,"physicalAttempt":input.physical_attempt});
+                    if self.c.tui_compat {
+                        event["assistantID"] = json!(input.assistant_id);
+                    }
+                    emit(event);
+                }
                 Action::RecoveryScheduled {
                     failure,
                     attempt,
@@ -1849,6 +1929,17 @@ impl Driver for Native<'_> {
                     {
                         event["output"] = message["output"].clone();
                         event["isError"] = message["isError"].clone();
+                    }
+                    if self.c.tui_compat {
+                        event["assistantID"] = self
+                            .messages
+                            .iter()
+                            .find(|value| value["role"] == "assistant")
+                            .map(|value| value["id"].clone())
+                            .unwrap_or(Value::Null);
+                        event["time"] = message["time"].clone();
+                        event["isError"] = message["isError"].clone();
+                        event["last"] = json!(Some(index) == self.tool_completions.last());
                     }
                     if let Some(metadata) = message.get("metadata") {
                         event["metadata"] = metadata.clone();
@@ -1976,6 +2067,11 @@ pub(super) async fn execute(
     item: &Value,
     progress: (Arc<AtomicU64>, CancelSignal),
 ) -> Result<()> {
+    if c.tui_compat && c.tool_policy == "coding" {
+        let mut mcp = None;
+        return execute_connected(c, db, bridge, (client, &mut mcp, false), s, item, progress)
+            .await;
+    }
     if c.instructions.is_some() && !c.model_transport_ws {
         if let Some(connection) = c.mcp_auth.catalog(&progress.1).await? {
             let mut catalog = Some(connection);

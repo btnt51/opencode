@@ -1,4 +1,4 @@
-import { lstat, realpath } from "node:fs/promises"
+import { chmod, lstat, realpath } from "node:fs/promises"
 import { isAbsolute, join, relative, sep } from "node:path"
 import { Context, Effect, Exit, Layer, Scope } from "effect"
 import { OpenCode } from "@opencode/sdk/effect"
@@ -85,10 +85,33 @@ async function requireParents(worktree: string, paths: string[]) {
   }
 }
 
+async function regularMode(worktree: string, path: string) {
+  const info = await lstat(join(worktree, path)).catch((error: unknown) => {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") return undefined
+    throw error
+  })
+  return info?.isFile() ? info.mode & 0o777 : undefined
+}
+
+async function captureModes(worktree: string, paths: string[]) {
+  return new Map(await Promise.all(paths.map(async (path) => [path, await regularMode(worktree, path)] as const)))
+}
+
+async function restoreModes(worktree: string, paths: string[], modes: Map<string, number | undefined>) {
+  await requireParents(worktree, paths)
+  for (const path of paths) {
+    const mode = modes.get(path)
+    if (mode === undefined || await regularMode(worktree, path) === undefined) continue
+    await chmod(join(worktree, path), mode)
+  }
+}
+
 export async function restore(directory: string, database: string, temporary: string, signal: AbortSignal, files: FileTree[]) {
   const result = await scoped(directory, database, temporary, signal, async (snapshot, worktree) => {
     await requireParents(worktree, files.map((file) => file.path))
+    const modes = await captureModes(worktree, files.map((file) => file.path))
     await Effect.runPromise(snapshot.restore({ files: new Map(files.map((file) => [RelativePath.make(file.path), Snapshot.ID.make(file.tree)])) }), { signal })
+    await restoreModes(worktree, files.map((file) => file.path), modes)
     return true
   })
   if (!result) throw new Error("Snapshot storage unavailable")
@@ -107,11 +130,15 @@ export async function project(directory: string, database: string, temporary: st
     }
     const paths = [...new Set([...previous.map((file) => file.path), ...targets.keys()])]
     await requireParents(worktree, paths)
+    const modes = await captureModes(worktree, paths)
     const backup = await Effect.runPromise(snapshot.capture(), { signal })
     if (!backup) throw new Error("Snapshot capture unavailable")
-    const apply = async (files: FileTree[]) => {
-      await requireParents(worktree, files.map((file) => file.path))
+    const apply = async (files: FileTree[], original?: Map<string, number | undefined>) => {
+      const paths = files.map((file) => file.path)
+      await requireParents(worktree, paths)
+      const modes = original ?? await captureModes(worktree, paths)
       await Effect.runPromise(snapshot.restore({ files: new Map(files.map((file) => [RelativePath.make(file.path), Snapshot.ID.make(file.tree)])) }))
+      await restoreModes(worktree, paths, modes)
     }
     const rollback = paths.map((path) => ({ path, tree: backup }))
     try {
@@ -119,9 +146,22 @@ export async function project(directory: string, database: string, temporary: st
       const before = previous.length ? await Effect.runPromise(snapshot.capture(), { signal }) : backup
       if (!before) throw new Error("Snapshot capture unavailable")
       await apply([...targets].map(([path, tree]) => ({ path, tree })))
-      return { files: [...targets.keys()].map((path) => ({ path, tree: before })), rollback }
+      const after = await Effect.runPromise(snapshot.capture(), { signal })
+      if (!after) throw new Error("Snapshot capture unavailable")
+      const diff = await Effect.runPromise(snapshot.diff({ from: Snapshot.ID.make(before), to: Snapshot.ID.make(after), context: PATCH_CONTEXT_LINES }), { signal })
+      return {
+        files: [...targets.keys()].map((path) => ({ path, tree: before })),
+        rollback,
+        diff: diff.filter((file) => targets.has(file.file)).map((file) => ({
+          file: file.file,
+          patch: file.patch,
+          additions: file.additions,
+          deletions: file.deletions,
+          status: file.status,
+        })),
+      }
     } catch (error) {
-      await apply(rollback)
+      await apply(rollback, modes)
       throw error
     }
   })
