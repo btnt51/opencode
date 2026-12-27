@@ -59,7 +59,9 @@ def assert_command_failure(case, row, mode, *, repeat_before_failure=False, relo
             case.assertFalse(broken_marker.exists())
             case.assertFalse(healthy_marker.exists())
             if reload_before_failure:
+                calls = invoke("calls")
                 case.assertIs(invoke("reload"), True)
+                case.assertEqual(invoke("calls"), calls + 1)
                 case.assertEqual(invoke("ping", broken), "pong")
             if repeat_before_failure or reload_before_failure:
                 case.assertEqual(invoke("read"), initial)
@@ -103,6 +105,7 @@ def assert_command_failure(case, row, mode, *, repeat_before_failure=False, relo
                 for entry in recovered["data"]
             ]
             case.assertEqual(invoke("read"), recovered)
+            case.assertEqual(invoke("calls"), 1)
             case.assertCountEqual(invoke("plugins"), after_failure)
             with case.assertRaisesRegex(AssertionError, CALL_FAILED):
                 invoke("ping", broken)
