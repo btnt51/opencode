@@ -1,0 +1,144 @@
+{
+  "started": "2026-12-27T14:43:44.333540+00:00",
+  "finished": "2026-12-27T14:44:43.169320+00:00",
+  "exit": 0,
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "cleanup": {
+    "remaining": [],
+    "removed": true,
+    "tmpdir_nonempty_before_removal": false
+  },
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "id": "cli",
+  "log_sha256": "23828cf03a0781c53ec0689cdfb7c895ef502f54740cd0eaa2f2ff1e58aaff32",
+  "interface": "preview.9 + HTTP",
+  "close_http": [
+    200,
+    200
+  ],
+  "server_exit": [
+    0,
+    0
+  ],
+  "observations": {
+    "git": [
+      {
+        "at": "INITIAL",
+        "value": "old\n",
+        "unrelated": "UNRELATED\n",
+        "index": "0b1d1c31fdf26f06653173fcaf68a762bce54eb34937f63b28b4ec58d9a9f350",
+        "head": "d23f9833f56de9d0dbd91f5fe54007f7d89a9d17",
+        "mode": "0o600"
+      },
+      {
+        "at": "FILES",
+        "value": "new\n",
+        "unrelated": "UNRELATED\n",
+        "index": "0b1d1c31fdf26f06653173fcaf68a762bce54eb34937f63b28b4ec58d9a9f350",
+        "head": "d23f9833f56de9d0dbd91f5fe54007f7d89a9d17",
+        "mode": "0o600"
+      },
+      {
+        "at": "STAGED-FILES",
+        "value": "old\n",
+        "unrelated": "UNRELATED\n",
+        "index": "0b1d1c31fdf26f06653173fcaf68a762bce54eb34937f63b28b4ec58d9a9f350",
+        "head": "d23f9833f56de9d0dbd91f5fe54007f7d89a9d17",
+        "mode": "0o600"
+      },
+      {
+        "at": "CLEARED-FILES",
+        "value": "new\n",
+        "unrelated": "UNRELATED\n",
+        "index": "0b1d1c31fdf26f06653173fcaf68a762bce54eb34937f63b28b4ec58d9a9f350",
+        "head": "d23f9833f56de9d0dbd91f5fe54007f7d89a9d17",
+        "mode": "0o600"
+      },
+      {
+        "at": "FILES-DEFAULT",
+        "value": "old\n",
+        "unrelated": "UNRELATED\n",
+        "index": "0b1d1c31fdf26f06653173fcaf68a762bce54eb34937f63b28b4ec58d9a9f350",
+        "head": "d23f9833f56de9d0dbd91f5fe54007f7d89a9d17",
+        "mode": "0o600"
+      },
+      {
+        "at": "RESTART",
+        "value": "old\n",
+        "unrelated": "UNRELATED\n",
+        "index": "0b1d1c31fdf26f06653173fcaf68a762bce54eb34937f63b28b4ec58d9a9f350",
+        "head": "d23f9833f56de9d0dbd91f5fe54007f7d89a9d17",
+        "mode": "0o600"
+      },
+      {
+        "at": "COMMITTED-FILES",
+        "value": "old\n",
+        "unrelated": "UNRELATED\n",
+        "index": "0b1d1c31fdf26f06653173fcaf68a762bce54eb34937f63b28b4ec58d9a9f350",
+        "head": "d23f9833f56de9d0dbd91f5fe54007f7d89a9d17",
+        "mode": "0o600"
+      }
+    ],
+    "events": [
+      {
+        "event": "session.tool.success",
+        "id": "call_1_shell"
+      },
+      {
+        "event": "session.tool.success",
+        "id": "call_3_read"
+      },
+      {
+        "event": "session.tool.success",
+        "id": "call_4_edit"
+      },
+      {
+        "event": "session.tool.success",
+        "id": "call_5_shell"
+      },
+      {
+        "event": "session.revert.staged"
+      },
+      {
+        "event": "session.revert.cleared"
+      },
+      {
+        "event": "session.revert.staged"
+      },
+      {
+        "event": "session.revert.committed",
+        "to": "msg_2b7f56f09001kgmhLl21DkreOc"
+      }
+    ],
+    "model": [
+      "MODEL 1 users ['SEARCH'] ['read', 'write', 'edit', 'shell'] outputs []",
+      "MODEL 2 users ['SEARCH'] ['read', 'write', 'edit', 'shell'] outputs [('call_1_shell', '{\"stdout\":\"1:old\\\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}')]",
+      "MODEL 6 users ['SEARCH', 'CHANGE'] ['read', 'write', 'edit', 'shell'] outputs [('call_1_shell', '{\"stdout\":\"1:old\\\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}'), ('call_3_read', 'Read file value.txt, lines 1-1\\n1: old'), ('call_4_edit', 'Edited value.txt (1 replacement)'), ('call_5_shell', '{\"stdout\":\"CHECK_OK\\\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}')]",
+      "MODEL 7 users ['SEARCH', 'NEW_INPUT'] ['read', 'write', 'edit', 'shell'] outputs [('call_1_shell', '{\"stdout\":\"1:old\\\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}')]"
+    ],
+    "answers": [
+      "tool-calls [('tool', 'shell', 'call_1_shell', 'completed', '')]",
+      "stop [('text', None, None, None, 'SEARCH_DONE')]",
+      "tool-calls [('tool', 'read', 'call_3_read', 'completed', '')]",
+      "tool-calls [('tool', 'edit', 'call_4_edit', 'completed', '')]",
+      "tool-calls [('tool', 'shell', 'call_5_shell', 'completed', '')]",
+      "stop [('text', None, None, None, 'CODING_DONE')]",
+      "stop [('text', None, None, None, 'FOLLOWUP_DONE')]"
+    ],
+    "cli": [
+      "CLI default SEARCH 0 out SEARCH_DONE",
+      "CLI json CHANGE 0",
+      "CLI default NEW_INPUT 0 out FOLLOWUP_DONE"
+    ],
+    "http": [
+      "REVERT (200, {'data': {'messageID': 'msg_2b7f56f09001kgmhLl21DkreOc', 'files': [{'file': 'value.txt', 'patch': 'diff --git a/value.txt b/value.txt\\nindex 3e75765..3367afd 100644\\n--- a/value.txt\\n+++ b/value.txt\\n@@ -1 +1 @@\\n-new\\n+old\\n', 'additions': 1, 'deletions': 1, 'status': 'modified'}]}})",
+      "CLEAR (204, {})",
+      "RESTAGE (200, {'data': {'messageID': 'msg_2b7f56f09001kgmhLl21DkreOc', 'files': [{'file': 'value.txt', 'patch': 'diff --git a/value.txt b/value.txt\\nindex 3e75765..3367afd 100644\\n--- a/value.txt\\n+++ b/value.txt\\n@@ -1 +1 @@\\n-new\\n+old\\n', 'additions': 1, 'deletions': 1, 'status': 'modified'}]}})",
+      "COMMIT (204, {})"
+    ]
+  }
+}

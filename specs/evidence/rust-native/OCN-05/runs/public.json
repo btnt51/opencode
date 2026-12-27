@@ -1,0 +1,49 @@
+{
+  "started": "2026-12-27T14:47:10.608552+00:00",
+  "finished": "2026-12-27T14:54:18.819195+00:00",
+  "exit": 0,
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "cleanup": {
+    "remaining": [],
+    "removed": true,
+    "tmpdir_nonempty_before_removal": true
+  },
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "id": "public",
+  "log_sha256": "9aecd5dcadf6d5927330099917d7f50bbb805e2c5aea2e52d51d3a021e56f58d",
+  "interface": "HTTP, CLI serve",
+  "passed": 17,
+  "observations": {
+    "seconds": 427.595,
+    "result": "OK",
+    "passed_test_names": [
+      "test_shell_events_history_and_restart_keep_tool_state",
+      "test_files_revert_without_snapshots_is_unsupported_without_effect",
+      "test_files_stage_clear_and_commit",
+      "test_two_prompts_execute_search_then_read_edit_and_shell",
+      "test_coding_profile_rejects_mcp_calls_without_exposing_instructions",
+      "test_global_shell_deny_hides_tool_and_rejects_injected_call",
+      "test_incompatible_coding_options_fail_before_ready",
+      "test_on_read_profile_calls_local_echo_mcp_tool",
+      "test_interrupt_active_shell_leaves_no_delayed_effect_and_next_prompt_runs",
+      "test_interrupting_pending_permission_clears_request_and_rejects_late_reply",
+      "test_once_allows_pending_effect",
+      "test_reject_keeps_old_bytes_and_permission_reply_is_explicit",
+      "test_coding_profile_offers_read_write_edit_and_shell",
+      "test_bad_revert_and_auth_statuses",
+      "test_invalid_prompt_does_not_change_stage_and_valid_prompt_commits_boundary",
+      "test_stage_clear_commit_and_automatic_boundary",
+      "test_stage_while_session_busy_returns_conflict"
+    ],
+    "passed_assertions": {
+      "test_once_allows_pending_effect": "При ожидании разрешения value.txt содержит old. После once разрешённая операция выполняется.",
+      "test_stage_clear_commit_and_automatic_boundary": "POST revert/stage с files=false вернул 200 и пустой список файлов. Содержимое осталось new.",
+      "test_files_revert_without_snapshots_is_unsupported_without_effect": "Без снимков файловый откат вернул 501 UNSUPPORTED_FILES без правок. Откат только истории с files=false вернул 200.",
+      "test_incompatible_coding_options_fail_before_ready": "Сочетание on и coding отклонено до готовности."
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "release_build_exit": 0,
+  "job_owner_build_exit": 0,
+  "cargo": {
+    "profile": "offline locked release",
+    "exit": 0,
+    "suites": [
+      {
+        "name": "m3_background_job",
+        "passed": 2,
+        "failed": 0,
+        "ignored": 5
+      },
+      {
+        "name": "m3c_coordinator",
+        "passed": 16,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "name": "openai_chat_errors",
+        "passed": 10,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "name": "openai_chat_reasoning_continuation",
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "name": "openai_chat_text",
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "name": "openai_chat_tools",
+        "passed": 3,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "name": "openai_chat_usage_cache",
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "name": "route_compaction",
+        "passed": 19,
+        "failed": 0,
+        "ignored": 0
+      }
+    ],
+    "passed": 71,
+    "ignored": 5,
+    "notes": "Пять испытаний фоновых работ с отдельным владельцем запускаются набором jobs. Отдельно собран ocn04_jobs для jobs-api и jobs-pty."
+  },
+  "bun_run_check": {
+    "exit": 0,
+    "summary": [
+      "Tasks:    35 successful, 35 total",
+      "Cached:    35 cached, 35 total"
+    ]
+  },
+  "version_probe": {
+    "output": "opencode-native v0.1.0-preview.9",
+    "started": "2026-12-27T14:40:47.267056+00:00",
+    "finished": "2026-12-27T14:40:47.298518+00:00",
+    "exit": 0,
+    "interfaces": [
+      "lo"
+    ],
+    "default_routes": [],
+    "cleanup": {
+      "remaining": [],
+      "removed": true,
+      "tmpdir_nonempty_before_removal": false
+    }
+  },
+  "log_sha256": {
+    "release-a1": "ff4586920875394843a19859650123dfec823013251726f928ad8987c878e0fd",
+    "owner-a1": "9e6c81c519ca3141b31f14dc7707b538fe36630a996e635b8cc75de37b2a0e5e",
+    "cargo-testa1": "d82fe94e2037d60b7088d4830e83611d8a06a9f0cfde979ee4d2d7ec8314108b",
+    "checka1": "6bc12f1e91ce57e9017c26dc0079405a31fc10c4ffa7f52d0799f0ca691114c6",
+    "version-a1": "7eedd3e8f00bff975680b8fd3425e93fc3b2c223d824260d5c41503172ad138b"
+  },
+  "runs": {
+    "records": 29,
+    "suites": 13,
+    "python_passed": 85,
+    "successful_groups": 29,
+    "removed": 29,
+    "close_http_200": 27,
+    "close_http_total": 27,
+    "server_exit_0": 27,
+    "server_exit_total": 27
+  },
+  "coverage": "Указаны только явно записанные коды HTTP и выхода сервера. В upgrade первый close и первый выход относятся к подготовке базы на OCN-03. Поле exit в файлах запусков описывает процесс проверки. В PTY фиксировался код при завершении клиента драйвером."
+}

@@ -1,0 +1,58 @@
+{
+  "started": "2026-12-27T14:48:42.524662+00:00",
+  "finished": "2026-12-27T14:49:22.645795+00:00",
+  "exit": 0,
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "cleanup": {
+    "remaining": [],
+    "removed": true,
+    "tmpdir_nonempty_before_removal": false
+  },
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "id": "charge",
+  "log_sha256": "7ecb01e971a7f2874920eeecaff2308c490366aa494d11d05a977e8eec046a52",
+  "interface": "HTTP",
+  "close_http": [
+    200,
+    200
+  ],
+  "server_exit": [
+    0,
+    0
+  ],
+  "close_seconds": [
+    0.714,
+    3.939
+  ],
+  "observations": {
+    "report": "stats.json#/interrupt_after_provider_finished",
+    "events": [
+      "START 200",
+      "SEEN ['server.connected', 'session.created', 'session.inbox.enqueued', 'session.inbox.delivered', 'session.execution.started', 'session.step.started', 'session.text.started', 'session.tool.input.started', 'session.tool.input.ended', 'session.tool.called', 'permission.asked']",
+      "INTERRUPT (200, {'interrupted': True})",
+      "WAIT (204, {})",
+      "CALLS 1"
+    ],
+    "tool_events": [
+      {
+        "event": "permission.asked",
+        "id": "per_22_1798382942715_0",
+        "action": "shell",
+        "resources": "[\"grep -n '^old$' value.txt\"]"
+      },
+      {
+        "event": "session.tool.failed",
+        "message": "Tool execution interrupted",
+        "id": "call_1_shell"
+      },
+      {
+        "event": "session.execution.interrupted",
+        "reason": "user"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "started": "2026-12-27T14:50:33.023990+00:00",
+  "finished": "2026-12-27T14:53:28.128261+00:00",
+  "exit": 0,
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "cleanup": {
+    "remaining": [],
+    "removed": true,
+    "tmpdir_nonempty_before_removal": true
+  },
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "id": "stats-api",
+  "log_sha256": "77dd0897e3f39b7fcc47e1428729c84f12d581b9edcaaf6e156484f1df8972c7",
+  "interface": "HTTP",
+  "passed": 9,
+  "observations": {
+    "seconds": 174.234,
+    "result": "OK",
+    "passed_test_names": [
+      "test_os01_stats_shape_and_optional_queries",
+      "test_os02_os03_usage_tools_and_empty_sessions",
+      "test_os03_cost_zero_missing_usage_and_missing_cost",
+      "test_os04_real_timestamp_ranges_timezone_and_streak",
+      "test_os06_unknown_and_real_project_are_read_only",
+      "test_os07_invalid_query_and_authentication",
+      "test_os08_coding_compatibility_and_tool_policy",
+      "test_os09_coding_inflight_unfinished_step",
+      "test_os10_coding_read_ask_interrupt_after_eof"
+    ],
+    "passed_assertions": {
+      "test_os10_coding_read_ask_interrupt_after_eof": "После конца ответа провайдера прерывание read дало 200, ожидание 204, инструмент завершился с aborted. В окне [created, created+1) один шаг и 0,25 USD. Вход 6, выход 2, рассуждение 2, кеш 3 и 1. После перезапуска тот же отчёт."
+    }
+  }
+}

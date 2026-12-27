@@ -1,6 +1,6 @@
 # Порядок завершения Rust migration
 
-**Активная очередь на 27 декабря 2026 года.** Приняты [OCN-01](evidence/rust-native/OCN-01/attempt-07.json), [OCN-02](evidence/rust-native/OCN-02/attempt-08.json), [OCN-03](evidence/rust-native/OCN-03/attempt-10.json) и обе операции OCN-04, [фоновые задачи](evidence/rust-native/OCN-04/jobs-attempt-05.json) и [статистика](evidence/rust-native/OCN-04/stats-attempt-08.json). [Инвентарь M6.01.r000](evidence/rust-native/OCN-04/inventory.md) закрепляет ключи исходов. Остальной M6 открыт. Далее — [OCN-05, квалификация клиента](../_bmad-output/specs/opencode-native/SPEC.md), затем возврат к M5 с E6-A3. Промежуточные записи M0 ниже сохранены для истории.
+**Активная очередь на 27 декабря 2026 года.** Приняты [OCN-01](evidence/rust-native/OCN-01/attempt-07.json), [OCN-02](evidence/rust-native/OCN-02/attempt-08.json), [OCN-03](evidence/rust-native/OCN-03/attempt-10.json) и обе операции OCN-04, [фоновые задачи](evidence/rust-native/OCN-04/jobs-attempt-05.json) и [статистика](evidence/rust-native/OCN-04/stats-attempt-08.json). [Инвентарь M6.01.r000](evidence/rust-native/OCN-04/inventory.md) закрепляет ключи исходов. Остальной M6 открыт. [Квалификация OCN-05](../_bmad-output/specs/opencode-native/verification-ocn-05.md) принята для GNU/Linux ARM64 с явным --server. Возвращаемся к M5 с [E6-A3](../_bmad-output/specs/epic-6/agents/SPEC.md#e6-a3), первая строка `M5.09.r.editor.agent.get.transform-order`. Сохраняются 726 заданий M5. Промежуточные записи M0 ниже сохранены для истории.
 
 **Текущий checkpoint:** [M0.32.r01 source-config scope принят](rust-m0r2-config-profile-reconciliation-status.md):
 43 namespace profiles /76 provider paths /27 loading boundaries связаны с точными cases/clauses.
@@ -219,7 +219,7 @@ checkpoints/counts ниже сохранены как история; при и�
 | 2 | M2: автономный Rust-агент | После M0: принять M2.01–10 и M2.11, включая paired corpus и live smoke |
 | 3 | M3: Session/recovery parity | После M2: принять M3.01–20 и M3.21, включая Instructions/compaction/jobs/replay |
 | 4 | M4: инструменты/security | После M3: завершить оставшиеся M4.01–15 и M4.16, используя уже принятую работу |
-| 5 — текущий | M5 с проверкой opencode-native перед E6-A3, затем M6–M8 | Существующие зависимости, полнота плагинов/потребителей/данных/платформ и переключение сохраняются |
+| 5 — текущий | M5 с E6-A3 после проверки opencode-native, затем M6–M8 | Существующие зависимости, полнота плагинов/потребителей/данных/платформ и переключение сохраняются |
 
 Не переходить к следующему этапу, пока текущий не принят целиком. Внутри этапа
 выбирать ближайший незакрытый ID с выполненными зависимостями, доводить один

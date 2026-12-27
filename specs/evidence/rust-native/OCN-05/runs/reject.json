@@ -1,0 +1,93 @@
+{
+  "started": "2026-12-27T14:45:46.674366+00:00",
+  "finished": "2026-12-27T14:46:12.406517+00:00",
+  "exit": 0,
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "cleanup": {
+    "remaining": [],
+    "removed": true,
+    "tmpdir_nonempty_before_removal": false
+  },
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "id": "reject",
+  "log_sha256": "452d8d008ee418e1082f2dd6fb9072cf46c9d47a790ad3bb4179de9aa2ba609a",
+  "interface": "preview.9",
+  "close_http": [
+    200
+  ],
+  "server_exit": [
+    0
+  ],
+  "pty_harness_exit": [
+    0
+  ],
+  "observations": {
+    "git": [
+      {
+        "at": "INITIAL",
+        "value": "old\n",
+        "unrelated": "UNRELATED\n",
+        "index": "b469d23eafcd24bc493f8b1ebcf2e7413708feb1473bbd140a9a77dbd3797834",
+        "head": "199b5ee618202ccff738c0c22a0f8ea12c49bdf8",
+        "mode": "0o600"
+      },
+      {
+        "at": "AFTER-REJECT",
+        "value": "old\n",
+        "unrelated": "UNRELATED\n",
+        "index": "b469d23eafcd24bc493f8b1ebcf2e7413708feb1473bbd140a9a77dbd3797834",
+        "head": "199b5ee618202ccff738c0c22a0f8ea12c49bdf8",
+        "mode": "0o600"
+      },
+      {
+        "at": "FILES",
+        "value": "old\n",
+        "unrelated": "UNRELATED\n",
+        "index": "b469d23eafcd24bc493f8b1ebcf2e7413708feb1473bbd140a9a77dbd3797834",
+        "head": "199b5ee618202ccff738c0c22a0f8ea12c49bdf8",
+        "mode": "0o600"
+      }
+    ],
+    "events": [
+      {
+        "event": "permission.asked",
+        "action": "edit",
+        "id": "per_23_1798382762662_0",
+        "resources": "['value.txt']"
+      },
+      {
+        "event": "permission.replied",
+        "requestID": "per_23_1798382762662_0",
+        "reply": "reject"
+      },
+      {
+        "event": "session.tool.failed",
+        "message": "The user declined this tool call",
+        "id": "call_1_edit"
+      },
+      {
+        "event": "session.execution.interrupted",
+        "reason": "user"
+      }
+    ],
+    "model": [
+      "MODEL 1 users ['CHANGE'] ['read', 'write', 'edit', 'shell'] outputs []",
+      "MODEL 2 users ['CHANGE', 'CONTINUE'] ['read', 'write', 'edit', 'shell'] outputs [('call_1_edit', '{\"error\":{\"type\":\"aborted\",\"message\":\"The user declined this tool call\"},\"content\":[]}')]"
+    ],
+    "answers": [
+      "error [('tool', 'edit', 'call_1_edit', 'error', '')]",
+      "stop [('text', None, None, None, 'FOLLOWUP_DONE')]"
+    ],
+    "http": [
+      "WAIT (204, {})"
+    ],
+    "screen": [
+      "1 - old 1 + new",
+      "FOLLOWUP_DONE"
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "started": "2026-12-27T14:44:44.599448+00:00",
+  "finished": "2026-12-27T14:45:45.480288+00:00",
+  "exit": 0,
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "cleanup": {
+    "remaining": [],
+    "removed": true,
+    "tmpdir_nonempty_before_removal": false
+  },
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "id": "pty",
+  "log_sha256": "b0fb3a9ee795074b6792964ead64c8758ff5b5872ce810ee75bdd251372396e2",
+  "interface": "preview.9",
+  "close_http": [
+    200,
+    200
+  ],
+  "server_exit": [
+    0,
+    0
+  ],
+  "pty_harness_exit": [
+    0,
+    0
+  ],
+  "observations": {
+    "git": [
+      {
+        "at": "INITIAL",
+        "value": "old\n",
+        "unrelated": "UNRELATED\n",
+        "index": "d04e5a26b6c5422c4fd3308b68a2fd344b1d935d8a8edee038dac7d88629dde9",
+        "head": "8a8201d938a28caac95f5ca8547c3caaf0c5455b",
+        "mode": "0o600"
+      },
+      {
+        "at": "FILES",
+        "value": "new\n",
+        "unrelated": "UNRELATED\n",
+        "index": "d04e5a26b6c5422c4fd3308b68a2fd344b1d935d8a8edee038dac7d88629dde9",
+        "head": "8a8201d938a28caac95f5ca8547c3caaf0c5455b",
+        "mode": "0o600"
+      },
+      {
+        "at": "RESTART",
+        "value": "new\n",
+        "unrelated": "UNRELATED\n",
+        "index": "d04e5a26b6c5422c4fd3308b68a2fd344b1d935d8a8edee038dac7d88629dde9",
+        "head": "8a8201d938a28caac95f5ca8547c3caaf0c5455b",
+        "mode": "0o600"
+      }
+    ],
+    "events": [
+      {
+        "event": "permission.asked",
+        "id": "per_23_1798382705017_0",
+        "action": "shell",
+        "resources": "[\"grep -n '^old$' value.txt\"]"
+      },
+      {
+        "event": "permission.replied",
+        "requestID": "per_23_1798382705017_0",
+        "reply": "once"
+      },
+      {
+        "event": "session.tool.success",
+        "id": "call_1_shell"
+      },
+      {
+        "event": "permission.asked",
+        "id": "per_23_1798382713638_1",
+        "action": "read",
+        "resources": "['value.txt']"
+      },
+      {
+        "event": "permission.replied",
+        "requestID": "per_23_1798382713638_1",
+        "reply": "once"
+      },
+      {
+        "event": "session.tool.success",
+        "id": "call_3_read"
+      },
+      {
+        "event": "permission.asked",
+        "action": "edit",
+        "id": "per_23_1798382716952_2",
+        "resources": "['value.txt']"
+      },
+      {
+        "event": "permission.replied",
+        "requestID": "per_23_1798382716952_2",
+        "reply": "once"
+      },
+      {
+        "event": "session.tool.success",
+        "id": "call_4_edit"
+      },
+      {
+        "event": "permission.asked",
+        "id": "per_23_1798382720618_3",
+        "action": "shell",
+        "resources": "['test \"$(cat value.txt)\" = new', 'cat value.txt', 'printf \"CHECK_OK\\\\n\"']"
+      },
+      {
+        "event": "permission.replied",
+        "requestID": "per_23_1798382720618_3",
+        "reply": "once"
+      },
+      {
+        "event": "session.tool.success",
+        "id": "call_5_shell"
+      }
+    ],
+    "model": [
+      "MODEL 1 users ['SEARCH'] ['read', 'write', 'edit', 'shell'] outputs []",
+      "MODEL 2 users ['SEARCH'] ['read', 'write', 'edit', 'shell'] outputs [('call_1_shell', '{\"stdout\":\"1:old\\\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}')]",
+      "MODEL 6 users ['SEARCH', 'CHANGE'] ['read', 'write', 'edit', 'shell'] outputs [('call_1_shell', '{\"stdout\":\"1:old\\\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}'), ('call_3_read', 'Read file value.txt, lines 1-1\\n1: old'), ('call_4_edit', 'Edited value.txt (1 replacement)'), ('call_5_shell', '{\"stdout\":\"CHECK_OK\\\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,\"cancelled\":false,\"truncated\":false}')]"
+    ],
+    "answers": [
+      "tool-calls [('tool', 'shell', 'call_1_shell', 'completed', '')]",
+      "stop [('text', None, None, None, 'SEARCH_DONE')]",
+      "tool-calls [('tool', 'read', 'call_3_read', 'completed', '')]",
+      "tool-calls [('tool', 'edit', 'call_4_edit', 'completed', '')]",
+      "tool-calls [('tool', 'shell', 'call_5_shell', 'completed', '')]",
+      "stop [('text', None, None, None, 'CODING_DONE')]"
+    ],
+    "http": [
+      "WAIT-SEARCH (204, {})",
+      "WAIT-CHANGE (204, {})"
+    ],
+    "screen": [
+      "$ grep -n '^old$' value.txt",
+      "$ grep -n '^old$' value.txt",
+      "SEARCH_DONE",
+      "SEARCH_DONE",
+      "SEARCH_DONE",
+      "1 - old 1 + new",
+      "SEARCH_DONE",
+      "$ test \"$(cat value.txt)\" = new && printf \"CHECK_OK\\n\"",
+      "$ test \"$(cat value.txt)\" = new && printf \"CHECK_OK\\n\"",
+      "SEARCH_DONE",
+      "CODING_DONE",
+      "SEARCH_DONE",
+      "CODING_DONE",
+      "SEARCH_DONE",
+      "CODING_DONE",
+      "SEARCH_DONE",
+      "CODING_DONE",
+      "Verbosity: Low Session",
+      "Verbosity Settings · Session",
+      "SEARCH_DONE",
+      "+ 1 command, 1 edit, 1 read",
+      "CODING_DONE",
+      "SEARCH_DONE",
+      "Verbosity: Medium Session",
+      "+ 1 command, 1 edit, 1 read Verbosity Settings · Session",
+      "CODING_DONE",
+      "$ grep -n '^old$' value.txt",
+      "{\"stdout\":\"1:old\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,",
+      "SEARCH_DONE",
+      "→ Explored: 1 read",
+      "1 - old",
+      "1 + new",
+      "$ test \"$(cat value.txt)\" = new && printf \"CHECK_OK\\n\"",
+      "{\"stdout\":\"CHECK_OK\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,",
+      "CODING_DONE"
+    ],
+    "verbosity_high_after_restart": [
+      "$ grep -n '^old$' value.txt",
+      "{\"stdout\":\"1:old\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,",
+      "SEARCH_DONE",
+      "→ Explored: 1 read",
+      "1 - old",
+      "1 + new",
+      "$ test \"$(cat value.txt)\" = new && printf \"CHECK_OK\\n\"",
+      "{\"stdout\":\"CHECK_OK\\n\",\"stderr\":\"\",\"exit\":0,\"signal\":null,\"timedOut\":false,",
+      "CODING_DONE"
+    ],
+    "default_after_restart": [
+      "SEARCH_DONE",
+      "CODING_DONE"
+    ]
+  }
+}

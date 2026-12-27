@@ -1,0 +1,69 @@
+{
+  "task": "OCN-05",
+  "budget_id": "OCN-05",
+  "attempt": 3,
+  "status": "accepted",
+  "date": "2026-12-27",
+  "product_revision": "77dc31aa7d0c4fc4229488d08f5ba24d0e0c20f3",
+  "management_baseline": "0f25ede6fdb0082b08bb388ff08fef0e43df4f38",
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "manifest_sha256": "f3d97b8733a4269c4e9940a52c7c59a406fccfdddf98c97b573aaf69f58cbdfc",
+  "prerequisites": [
+    "OCN-01",
+    "OCN-02",
+    "OCN-03",
+    "M6.01.r000",
+    "M6.01.r.experimental.job.list.GET.success-200",
+    "M6.01.r.experimental.session.stats.GET.success-200"
+  ],
+  "platform": "GNU/Linux aarch64",
+  "client": "opencode-native 0.1.0-preview.9 --server",
+  "result": "На одной release-сборке проверены CLI и PTY, каталог моделей и расширений, повторное открытие, разрешения, правка и откат, фоновые работы и статистика. Повторены прежний TUI, Promise-клиент, мост и неизменённые плагины. Сервер, клиенты и наборы проверок не изменялись.",
+  "checks": {
+    "cargo_passed": 71,
+    "cargo_ignored": 5,
+    "cargo_ignored_note": "Пять испытаний фоновых работ с отдельным владельцем запускаются набором jobs. Отдельно собран ocn04_jobs для jobs-api и jobs-pty.",
+    "bun": {
+      "exit": 0,
+      "summary": [
+        "Tasks:    35 successful, 35 total",
+        "Cached:    35 cached, 35 total"
+      ]
+    },
+    "records": 29,
+    "suites": 13,
+    "python_passed": 85,
+    "successful_groups": 29,
+    "removed": 29,
+    "close_http_200": 27,
+    "close_http_total": 27,
+    "server_exit_0": 27,
+    "server_exit_total": 27
+  },
+  "reference": "Повторное использование принятых актов OCN-01–04 и исходного контракта. Новый запуск Original не понадобился. Клиент проверен непосредственно на Rust.",
+  "integrity": "Проверены сохранённые материалы. Копии с повреждённой записью и чужим сервером отклонены.",
+  "independent_public_check": "Независимая сверка по обезличенным публичным результатам подтвердила OQ-01–08. Пересчитаны 29 записей, 27 ответов close 200 и 27 выходов 0. Повторный запуск в этой роли не проводился.",
+  "review": "Ревью по обоим брифам не выявило дефектов. Сверены 34 контрольные суммы, одна пара SHA-256, 29 записей, 85 успешных проверок Python и 27 наблюдаемых пар close и выхода. Проверка проводилась по diff и материалам без повторного запуска продукта. Подлинность дистрибутива отдельно не удостоверялась.",
+  "limitations": [
+    "Локальные поставщики и явный адрес сервера. Не проверены другие платформы, облачные провайдеры, клиентские плагины и обнаружение службы.",
+    "Остаются полная совместимость CLI и HTTP и интерактивная работа /api/shell.",
+    "Исторический M2 10/11. Отдельно проверены location.directory, отсутствие добавленного usage и повторного обращения к модели при импорте.",
+    "Единичный сбой close 400 SERVER_FAILED из OCN-04 не воспроизведён. Причина неизвестна. Последовательные HTTP и WebSocket прошли при исходном ожидании 15 с. Нагрузочных гарантий нет."
+  ],
+  "evidence": [
+    "identity.json",
+    "checks.json",
+    "matrix.json",
+    "stats.json",
+    "runs/",
+    "manifest.json",
+    "verify.py"
+  ],
+  "procedure": "_bmad-output/specs/opencode-native/verification-ocn-05.md",
+  "decision": "Кандидат для добровольного запуска на проверенной платформе. Клиент по умолчанию прежний. Остаются 726 заданий M5, включая проверки хуков SDK, и оставшаяся часть M6.",
+  "next": {
+    "story": "E6-A3",
+    "task": "M5.09.r.editor.agent.get.transform-order"
+  }
+}

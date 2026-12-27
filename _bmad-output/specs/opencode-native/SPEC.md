@@ -1,18 +1,18 @@
 # Эпик OCN · Совместимость с официальным opencode-native
 
-**Решение от 26 декабря 2026 года.** Основной кандидат на роль терминального клиента — официальный [opencode-native preview.9](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9). Проверяем его на Linux ARM64 через явный `--server` до продолжения [эпика 6](../epic-6/README.md). Переход пользователя и смена клиента по умолчанию требуют отдельного решения.
+**Решение от 26 декабря 2026 года.** Основной кандидат на роль терминального клиента — официальный [opencode-native preview.9](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9). Итоговая проверка на Linux ARM64 через явный `--server` завершена 27 декабря 2026 года. Переход пользователя и смена клиента по умолчанию требуют отдельного решения.
 
 [Проверка и воспроизведение](verification.md) · [Диагностика до изменений](../../../specs/evidence/rust-native/OCN-01/before.json) · [Основание для OCN01-JOBS](../../../specs/evidence/rust-native/OCN-01/reference.json)
 
 ## Очередь и границы
 
-На Linux ARM64 приняты [OCN-01](../../../specs/evidence/rust-native/OCN-01/attempt-07.json), [OCN-02](../../../specs/evidence/rust-native/OCN-02/attempt-08.json), [OCN-03](../../../specs/evidence/rust-native/OCN-03/attempt-10.json) и [OCN-04](stories/OCN-04-fonovye-zadachi-i-statistika.md). Следующая история — **OCN-05**, итоговая проверка клиента.
+На Linux ARM64 приняты [OCN-01](../../../specs/evidence/rust-native/OCN-01/attempt-07.json), [OCN-02](../../../specs/evidence/rust-native/OCN-02/attempt-08.json), [OCN-03](../../../specs/evidence/rust-native/OCN-03/attempt-10.json) и [OCN-04](stories/OCN-04-fonovye-zadachi-i-statistika.md). Итоговая [квалификация OCN-05](verification-ocn-05.md) завершена. Продолжаем [эпик 6](../epic-6/README.md) с E6-A3.
 
 ```text
-$bmad-build-auto папка _bmad-output/specs/opencode-native story_id OCN-05
+$bmad-build-auto папка _bmad-output/specs/epic-6/agents story_id E6-A3
 ```
 
-После эпика возобновить E6-A3 с `M5.09.r.editor.agent.get.transform-order`. Сохраняются все 726 заданий M5, включая проверки хуков SDK, и исходные условия M6 для HTTP, CLI и существующего TUI. Диагностика нового клиента не закрывает их автоматически. При совпадении результата с открытой задачей продолжать её исходный бюджет.
+Первая строка E6-A3 — `M5.09.r.editor.agent.get.transform-order`. Сохраняются все 726 заданий M5, включая проверки хуков SDK, и исходные условия M6 для HTTP, CLI и существующего TUI. Диагностика нового клиента не закрывает их автоматически. При совпадении результата с открытой задачей продолжать её исходный бюджет.
 
 Продукт — `rust/target/seq-refactor-worktree`, ветка `epic-six`. База протокола — Original 2.3.2, ревизия `0cb1d0f04eade50562487292f53f5146cb07734d`. Клиент из архива GNU/Linux aarch64 рассчитан на комплектный сервер 2.6.7. Его сервер не запускать. Архив SHA-256 `af911f10ea5e97fcba0e6a3eea1730b824cffdfc82c368387e2ea67daa17356d`, исполняемый файл `5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441`.
 
@@ -40,10 +40,12 @@ $bmad-build-auto папка _bmad-output/specs/opencode-native story_id OCN-05
 
 **Принято 27 декабря 2026 года.** Официальный preview.9 в PTY показал две вложенные сессии. Запрос с `status=running&descendants=true` вернул обе работающие задачи потомков, исключив завершённую задачу родителя и чужую сессию. При переходе между профилями сохранены 401 для неверных данных авторизации и прежний 501 при запросе потомков без TUI через Bearer. Исторический акт 4-020 сохранён. Просмотр процессов и вывода через /api/shell — отдельная операция.
 
-Все восемь вызовов stats с явным --server завершились с кодом 0. Проверены реальные шаги локальной модели и инструментов, суммы за период, проект, перезапуск, переход со старой БД и прерывания. Код продукта — 9de5beb193 и e0527a22e0 в epic-six. Перед OCN-05 учесть [оговорки контрольного прогона](verification-ocn-04.md#диагностика-контрольного-прогона), в том числе разовый сбой остановки при параллельной работе и прежнее отличие поля location в M2.
+Все восемь вызовов stats с явным --server завершились с кодом 0. Проверены реальные шаги локальной модели и инструментов, суммы за период, проект, перезапуск, переход со старой БД и прерывания. Код продукта — 9de5beb193 и e0527a22e0 в epic-six. В OCN-05 сохранены [оговорки контрольного прогона](verification-ocn-04.md#диагностика-контрольного-прогона), в том числе разовый сбой остановки при параллельной работе и прежнее отличие поля location в M2.
 
 [Задание](stories/OCN-04-fonovye-zadachi-i-statistika.md) · [Проверка](verification-ocn-04.md) · [Инвентарь HTTP](../../../specs/evidence/rust-native/OCN-04/inventory.md) · [Фоновые задачи](../../../specs/evidence/rust-native/OCN-04/jobs-attempt-05.json) · [Статистика](../../../specs/evidence/rust-native/OCN-04/stats-attempt-08.json) · [Ответы клиента](../../../specs/evidence/rust-native/OCN-04/stats-observations.json)
 
 ## OCN-05 · Квалифицировать клиент
 
-После OCN-01–04 повторить сценарии на одной сборке, включая предыдущий TUI и неизменённые плагины. Зафиксировать версии, контрольные суммы, выход CLI, результаты PTY, ограничения и очистку. Вернуть управление M5. Отдельно перечислить непроверенные ОС, провайдеры, клиентские плагины и сервисное обнаружение.
+**Принято 27 декабря 2026 года.** Одна release-сборка прошла сценарии OCN-01–04, проверки прежнего TUI и неизменённых плагинов. На GNU/Linux ARM64 можно использовать preview.9 с явным адресом сервера. Для работы с файлами нужен явный профиль coding. Клиент по умолчанию не менялся. Исторический результат M2 остаётся 10/11. Причина единичного сбоя close 400 в OCN-04 неизвестна.
+
+[Задание](stories/OCN-05-kvalificirovat-klient.md) · [Результаты, границы и воспроизведение](verification-ocn-05.md) · [Акт проверки](../../../specs/evidence/rust-native/OCN-05/attempt-03.json)

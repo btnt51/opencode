@@ -1,0 +1,112 @@
+{
+  "started": "2026-12-27T14:41:15.752975+00:00",
+  "finished": "2026-12-27T14:41:47.385422+00:00",
+  "exit": 0,
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "cleanup": {
+    "remaining": [],
+    "removed": true,
+    "tmpdir_nonempty_before_removal": false
+  },
+  "server_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+  "client_sha256": "5eea4fc5a5172a15e5a4863ec2d9895ddbcb7d683563a209c991f19c50e35441",
+  "id": "text",
+  "log_sha256": "07177cb9ecacf4cbc9d9477be0aafb9b463d1e6f1bed5797921e7ab83f06d4b9",
+  "interface": "preview.9",
+  "close_http": [
+    200,
+    200
+  ],
+  "server_exit": [
+    0,
+    0
+  ],
+  "close_seconds": [
+    0.509,
+    0.726
+  ],
+  "pty_harness_exit": [
+    0,
+    0,
+    0
+  ],
+  "observations": {
+    "plain": [
+      "RUN default 0 STDOUT Rust TUI demo: PLAIN STDERR Warning: Server at http://127.0.0.1:<port> has version 0.1.0; this client is 0.1.0-preview.9. Continuing anyway."
+    ],
+    "json_run": "RUN json 0",
+    "json_events": [
+      {
+        "type": "step-start"
+      },
+      {
+        "type": "text",
+        "text": "Rust TUI demo: JSON"
+      },
+      {
+        "type": "step-finish",
+        "reason": "stop"
+      }
+    ],
+    "screen": [
+      "ONE 720Z",
+      "Rust TUI demo: ONE",
+      "ONE 720Z",
+      "Rust TUI demo: ONE",
+      "TWO",
+      "Rust TUI demo: TWO",
+      "ONE 720Z",
+      "Rust TUI demo: ONE",
+      "TWO",
+      "Rust TUI demo: TWO",
+      "ONE 720Z",
+      "Rust TUI demo: ONE",
+      "TWO",
+      "Rust TUI demo: TWO",
+      "ONE 720Z",
+      "Rust TUI demo: ONE",
+      "TWO",
+      "Rust TUI demo: TWO",
+      "THREE",
+      "Rust TUI demo: THREE",
+      "esc again to interrupt shift+tab agents ctrl+p commands ~/project",
+      "AFTER_ESC 748Z",
+      "Rust TUI demo: AFTER_ESC"
+    ],
+    "after_restart": [
+      "ONE 720Z",
+      "Rust TUI demo: ONE",
+      "TWO",
+      "Rust TUI demo: TWO"
+    ],
+    "timeline": [
+      "WAIT-ONE (204, None)",
+      "WAIT-TWO (204, None)",
+      "CALLS-BEFORE 2",
+      "CALLS-REOPEN 2",
+      "WAIT-THREE (204, None)",
+      "CALLS-FINAL 3",
+      "PROVIDER-HISTORY [('user', 'ONE'), ('assistant', 'Rust TUI demo: ONE'), ('user', 'TWO'), ('assistant', 'Rust TUI demo: TWO'), ('user', 'THREE')]",
+      "CALLS-ALL 5",
+      "PARTIAL True",
+      "WAIT-AFTER (204, None)"
+    ],
+    "interrupt_and_wait": [
+      [
+        "/api/session/{id}/interrupt?resume=true",
+        200
+      ],
+      [
+        "/api/experimental/session/{id}/wait",
+        204
+      ],
+      [
+        "/api/experimental/session/{id}/wait",
+        204
+      ]
+    ]
+  }
+}
