@@ -2549,3 +2549,13 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.provider.reload.error](../../specs/evidence/rust-m5/6-011.provider.reload.error/attempt-02.json) · Оба reload дали undefined, оба удалённых ID отсутствуют по get после каждого list. Проверен точный отказ RPC.
 - [M5.10.r.provider.reload.scope](../../specs/evidence/rust-m5/6-012.provider.reload.scope/attempt-02.json) · Полный каталог и location проверены до кодирования RPC. Первое снятие повторяет только B, остальные без вызовов.
 - [M5.10.r.provider.reload.finalizer](../../specs/evidence/rust-m5/6-012.provider.reload.finalizer/attempt-02.json) · Два сценария подтвердили журнал снятия, полные ответы, недоступность обоих ID и однократное закрытие владельцев.
+### E6-D2. Преобразование каталога и добавление провайдера
+
+- [M5.09.r.provider.transform.transform-order](../../specs/evidence/rust-m5/6-011.provider.transform.transform-order/attempt-03.json) · Имена ABC, AC, A и исходный каталог после снятия. Журнал и обе формы чтения проверены.
+- [M5.09.r.provider.transform.error](../../specs/evidence/rust-m5/6-011.provider.transform.error/attempt-02.json) · Общий срок от вызова сбоя соблюдён. В журнале только первый и второй входы до EOF.
+- [M5.10.r.provider.transform.scope](../../specs/evidence/rust-m5/6-012.provider.transform.scope/attempt-01.json) · Внутри области AB, после выхода A и один маркер. Два чтения не меняют журнал, reload вызывает только A.
+- [M5.10.r.provider.transform.finalizer](../../specs/evidence/rust-m5/6-012.provider.transform.finalizer/attempt-02.json) · После выхода перехвачен исходный объект Error и проверен точный текст. Оба сценария прошли.
+- [M5.09.r.editor.provider.add.transform-order](../../specs/evidence/rust-m5/6-011.editor.provider.add.transform-order/attempt-02.json) · Наблюдатель подтвердил полные модели и подключение до и после снятия B. Проверены снимки, замена body, порядок zz и aa.
+- [M5.09.r.editor.provider.add.error](../../specs/evidence/rust-m5/6-011.editor.provider.add.error/attempt-02.json) · Сбой после add, отключение и очистка уложились в пять секунд. Журнал обоих входов не изменился после восстановления и EOF.
+- [M5.10.r.editor.provider.add.scope](../../specs/evidence/rust-m5/6-012.editor.provider.add.scope/attempt-04.json) · Наблюдатель подтвердил возврат моделей и подключения A после автоматического снятия B. При снятии C и A восстановлен весь каталог.
+- [M5.10.r.editor.provider.add.finalizer](../../specs/evidence/rust-m5/6-012.editor.provider.add.finalizer/attempt-02.json) · Два процесса подтвердили восстановление моделей и подключения A после ошибки и прерывания. Проверены объект ошибки, снятие C и A и исходный каталог. Полный повтор прошёл.
