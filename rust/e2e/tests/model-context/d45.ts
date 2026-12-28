@@ -77,7 +77,9 @@ export default Plugin.define({
       ok(original)
       strictEqual(Bun.deepEquals(records(entries.slice(0, original.length)), original, true), true)
     }
-    const snapshot = { models, hidden }
+    const sharedKey = [...hidden, { ...model(y, "z"), name: "Y z" }]
+    const sharedRecord = record(other, sharedKey, env)
+    const snapshot = { models, hidden, sharedKey }
     let inputs = structuredClone(snapshot)
     function checkInputs() {
       deepStrictEqual(inputs, snapshot)
@@ -98,6 +100,21 @@ export default Plugin.define({
       calls.push("B")
       const before = check(editor, [visibleRecord, hiddenRecord], [])
       const target = Model.ID.make("z")
+      strictEqual(editor.models.remove(z, target), undefined)
+      checkOriginal(check(editor, [visibleRecord, hiddenRecord], before))
+      checkInputs()
+      strictEqual(editor.models.set(y, inputs.sharedKey), undefined)
+      check(editor, [visibleRecord, sharedRecord], before)
+      checkInputs()
+      strictEqual(editor.models.remove(x, target), undefined)
+      checkOriginal(check(editor, [changedRecord, sharedRecord], before))
+      checkInputs()
+      strictEqual(editor.models.set(x, inputs.models), undefined)
+      check(editor, [visibleRecord, sharedRecord], before)
+      checkInputs()
+      strictEqual(editor.models.set(y, inputs.hidden), undefined)
+      checkOriginal(check(editor, [visibleRecord, hiddenRecord], before))
+      checkInputs()
       const missing = Model.ID.make("unknown")
       for (const [provider, modelID] of [[x, target], [x, target], [x, missing], [z, target]] as const) {
         strictEqual(editor.models.remove(provider, modelID), undefined)
