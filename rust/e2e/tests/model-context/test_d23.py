@@ -29,6 +29,12 @@ class ModelContextD23(unittest.TestCase):
                     self.assertFalse(owner.exists())
                     return result
 
+                steps = invoke("steps")
+                self.assertTrue(steps)
+                for log in steps:
+                    self.assertEqual(log, [
+                        "missing", "add X", "models.set", "models.update", "models.remove", "update X", "add Y",
+                    ])
                 baseline = invoke("baseline")
                 self.assertEqual(set(baseline), {"location", "data"})
                 location = baseline["location"]
@@ -93,6 +99,7 @@ class ModelContextD23(unittest.TestCase):
                 self.assertEqual(cleanup["afterC"], [*after, "A"])
                 self.assertEqual(cleanup["afterA"], cleanup["afterC"])
                 self.assertEqual(cleanup["list"], baseline)
+                self.assertEqual(invoke("steps"), steps)
                 assert_single_marker(self, scope)
                 self.assertFalse(owner.exists())
 
