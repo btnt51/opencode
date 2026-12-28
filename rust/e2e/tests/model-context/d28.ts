@@ -48,17 +48,28 @@ const definition = Rpc.define({
 })
 
 function checkLists<T extends { provider: { id: string } }>(
-  entries: readonly T[],
-  again: readonly T[],
+  list: () => readonly T[],
   get: (id: string) => T | undefined,
 ) {
-  ok(Array.isArray(entries) && Array.isArray(again))
-  notStrictEqual(again, entries)
-  strictEqual(again.length, entries.length)
-  entries.forEach((entry, index) => {
-    strictEqual(again[index], entry)
-    strictEqual(get(entry.provider.id), entry)
-  })
+  const entries = list()
+  const second = list()
+  const third = list()
+  ok(Array.isArray(entries) && Array.isArray(second) && Array.isArray(third))
+  notStrictEqual(entries, second)
+  notStrictEqual(entries, third)
+  notStrictEqual(second, third)
+  strictEqual(entries.length, second.length)
+  strictEqual(entries.length, third.length)
+  strictEqual(second.length, third.length)
+  for (const [index, entry] of entries.entries()) {
+    strictEqual(entry, second[index])
+    strictEqual(entry, third[index])
+    strictEqual(second[index], third[index])
+    const current = get(entry.provider.id)
+    strictEqual(entry, current)
+    strictEqual(second[index], current)
+    strictEqual(third[index], current)
+  }
   return entries
 }
 
@@ -88,27 +99,44 @@ export default Plugin.define({
     })
     const visibleRecord = record(first, models)
     const hiddenRecord = record(other, hidden, env)
-    let original: unknown[] | undefined
-    function records(entries: readonly {
+    type Entry = {
       provider: Provider.Info
       models: ReadonlyMap<string, Model.Info>
       sourceConnection?: unknown
-    }[]) {
-      return entries.map((entry) => ({
-        provider: entry.provider, models: [...entry.models], sourceConnection: entry.sourceConnection,
-      }))
+    }
+    const records = (entries: readonly Entry[]) => entries.map((entry) => ({
+      provider: entry.provider, models: [...entry.models], sourceConnection: entry.sourceConnection,
+    }))
+    let original: ReturnType<typeof records> | undefined
+    function checkRecords(entries: readonly Entry[], expected: (typeof visibleRecord)[], references?: readonly Entry[]) {
+      ok(original)
+      strictEqual(entries.length, original.length + expected.length)
+      if (references) {
+        strictEqual(references.length, original.length)
+        references.forEach((entry, index) => strictEqual(entries[index], entry))
+      }
+      deepStrictEqual(records(entries.slice(original.length)), expected)
+    }
+    function checkOriginal(entries: readonly Entry[]) {
+      ok(original)
+      strictEqual(Bun.deepEquals(records(entries.slice(0, original.length)), original, true), true)
     }
     const a = yield* ctx.provider.transform((editor) => {
       calls.push("A")
-      const list = () => checkLists(editor.list(), editor.list(), (id) => editor.get(id))
-      const before = records(list())
-      original ??= structuredClone(before)
-      deepStrictEqual(before, original)
+      const list = () => checkLists(() => editor.list(), (id) => editor.get(id))
+      const before = [...list()]
+      original ??= structuredClone(records(before))
+      checkRecords(before, [])
       strictEqual(editor.get(x), undefined)
       strictEqual(editor.get(y), undefined)
       editor.add({ info: structuredClone(first), models: structuredClone(models) })
+      const added = list()
+      checkRecords(added, [visibleRecord], before)
+      strictEqual(editor.get(y), undefined)
       editor.add({ info: structuredClone(other), models: structuredClone(hidden), sourceConnection: { ...env } })
-      deepStrictEqual(records(list()), [...original, visibleRecord, hiddenRecord])
+      const entries = list()
+      checkRecords(entries, [visibleRecord, hiddenRecord], before)
+      checkOriginal(entries)
     })
     const outer = yield* Effect.scope
     let observer: typeof a | undefined
@@ -151,27 +179,29 @@ export default Plugin.define({
       yield* ctx.provider.transform((editor) => {
         calls.push("B")
         ok(original)
-        const list = () => checkLists(editor.list(), editor.list(), (id) => editor.get(id))
+        const list = () => checkLists(() => editor.list(), (id) => editor.get(id))
         const early = list()
         const references = [...early]
-        deepStrictEqual(records(early), [...original, visibleRecord, hiddenRecord])
+        checkRecords(early, [visibleRecord, hiddenRecord])
         editor.remove(x)
         const current = list()
         strictEqual(editor.get(x), undefined)
-        deepStrictEqual(records(current), [...original, hiddenRecord])
+        checkRecords(current, [hiddenRecord], references.slice(0, original.length))
+        checkOriginal(current)
         strictEqual(current.at(-1), references.at(-1))
         strictEqual(early.length, references.length)
         references.forEach((entry, index) => strictEqual(early[index], entry))
-        deepStrictEqual(records(early), [...original, visibleRecord, hiddenRecord])
+        checkRecords(early, [visibleRecord, hiddenRecord])
       })
 
       beforeC = [...calls]
       const c = yield* ctx.provider.transform((editor) => {
         calls.push("C")
         ok(original)
-        const entries = checkLists(editor.list(), editor.list(), (id) => editor.get(id))
+        const entries = checkLists(() => editor.list(), (id) => editor.get(id))
         const expected = removed ? [hiddenRecord] : [visibleRecord, hiddenRecord]
-        deepStrictEqual(records(entries), [...original, ...expected])
+        checkRecords(entries, expected)
+        checkOriginal(entries)
         if (removed) strictEqual(editor.get(x), undefined)
       }).pipe(Effect.provideService(Scope.Scope, outer))
       observer = c
