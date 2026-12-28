@@ -76,8 +76,13 @@ class AgentContextA62(unittest.TestCase):
                 self.assertFalse(healthy_marker.exists())
 
                 self.assertEqual(invoke("calls", broken), replayed)
+                recovered = {
+                    "location": initial["location"],
+                    "data": [entry for entry in initial["data"] if entry["id"] != BROKEN["id"]],
+                }
                 self.assertEqual(invoke("fail", broken), "armed")
                 self.assertIs(invoke("reload"), True)
+                self.assertEqual(invoke("read"), recovered)
 
                 deadline = time.monotonic() + 5
                 while True:
@@ -97,10 +102,6 @@ class AgentContextA62(unittest.TestCase):
 
                 wait_for_single_marker(broken_marker)
                 self.assertFalse(healthy_marker.exists())
-                recovered = {
-                    "location": initial["location"],
-                    "data": [entry for entry in initial["data"] if entry["id"] != BROKEN["id"]],
-                }
                 self.assertEqual(invoke("ping"), "pong")
                 self.assertEqual(invoke("read"), recovered)
                 self.assertEqual(invoke("read"), recovered)
