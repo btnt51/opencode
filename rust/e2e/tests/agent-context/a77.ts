@@ -65,6 +65,7 @@ export default Plugin.define({
         entry.content = "second"
         entry.description = "changed"
         entry.id = changed
+        strictEqual(entry.id, changed)
       })
       strictEqual(result, undefined)
       strictEqual(updates, 1)
@@ -77,6 +78,10 @@ export default Plugin.define({
       }), undefined)
       strictEqual(updates, 1)
       strictEqual(editor.get(missing), undefined)
+      strictEqual(before.length, baseline.data.length + 2)
+      deepStrictEqual(before, [...baseline.data, second, other])
+      strictEqual(before.at(-2), editor.get(first.id))
+      strictEqual(before.at(-1), editor.get(other.id))
       const entries = editor.list()
       deepStrictEqual(entries, [...baseline.data, second, other])
       const again = editor.list()
@@ -96,7 +101,6 @@ export default Plugin.define({
       read: () => ctx.skill.list(),
       calls: async () => [...calls],
       reload: async () => {
-        calls.length = 0
         const result = await ctx.skill.reload()
         return { isUndefined: result === undefined, calls: [...calls] }
       },
