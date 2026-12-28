@@ -1,3 +1,4 @@
+import { rejects, strictEqual } from "node:assert"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin"
 import { Provider } from "@opencode/schema/provider"
@@ -37,8 +38,17 @@ export default Plugin.define({
       ping: async () => calls,
       reload: async () => {
         const before = calls
-        await ctx.provider.reload()
-        return { before, after: calls, list: await ctx.provider.list(), afterList: calls }
+        const result = await ctx.provider.reload()
+        strictEqual(result, undefined)
+        const after = calls
+        const list = await ctx.provider.list()
+        const afterList = calls
+        for (const id of ["d10-broken", "d10-partial"]) {
+          await rejects(ctx.provider.get({ providerID: Provider.ID.make(id) }), {
+            message: `Provider not found: ${id}`,
+          })
+        }
+        return { before, after, list, afterList }
       },
       read: async () => ({
         before: calls,
