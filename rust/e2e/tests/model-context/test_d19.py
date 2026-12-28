@@ -45,7 +45,7 @@ class ModelContextD19(unittest.TestCase):
                 def check_read(result, active, calls):
                     self.assertEqual(result["before"], calls)
                     self.assertEqual(result["after"], calls)
-                    expected = {**x, "name": "X replaced"} if active == "AB" else x
+                    expected = {**x, "name": "X replaced"} if active == "AB" else {**x, "body": {"legacy": True}}
                     self.assertEqual(result["bound"], {"location": location, "data": expected})
                     self.assertEqual(result["unbound"], {"location": location, "data": y})
                     self.assertEqual(set(result["list"]), {"location", "data"})
@@ -71,20 +71,28 @@ class ModelContextD19(unittest.TestCase):
                 assert_single_marker(self, scope)
                 self.assertEqual(scoped["before"], calls)
                 registered = scoped["first"]["before"]
-                self.assertEqual(registered[:len(calls)], calls)
-                self.assertIn("B", registered[len(calls):])
+                before_c = scoped["beforeC"]
+                self.assertEqual(before_c[:len(calls)], calls)
+                self.assertIn("B", before_c[len(calls):])
+                self.assertEqual(registered[:len(before_c)], before_c)
+                self.assertIn("C", registered[len(before_c):])
                 check_read(scoped["first"], "AB", registered)
                 check_read(scoped["second"], "AB", registered)
-                inside = check_reload(scoped["reload"], registered, "AB")
+                inside = check_reload(scoped["reload"], registered, "ABC")
                 check_read(scoped["inside"], "AB", inside)
-                restored = [*inside, "A"]
+                restored = [*inside, "A", "C"]
                 self.assertEqual(scoped["after"], restored)
                 check_read(scoped["restored"], "A", restored)
                 for _ in range(2):
                     check_read(invoke("read"), "A", restored)
-                after = check_reload(invoke("reload"), restored, "A")
+                after = check_reload(invoke("reload"), restored, "AC")
                 for _ in range(2):
                     check_read(invoke("read"), "A", after)
+                cleanup = invoke("cleanup")
+                self.assertEqual(cleanup["before"], after)
+                self.assertEqual(cleanup["afterC"], [*after, "A"])
+                self.assertEqual(cleanup["afterA"], cleanup["afterC"])
+                self.assertEqual(cleanup["list"], baseline)
                 assert_single_marker(self, scope)
                 self.assertFalse(owner.exists())
 

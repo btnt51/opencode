@@ -5,7 +5,7 @@ import { Plugin, Rpc } from "@opencode/plugin/effect"
 import { Location } from "@opencode/schema/location"
 import { Model } from "@opencode/schema/model"
 import { Provider } from "@opencode/schema/provider"
-import { Effect, Schema } from "effect"
+import { Effect, Schema, Scope } from "effect"
 
 const id = "fixture.model-context.d19"
 const info = Schema.decodeUnknownSync(Provider.Info)
@@ -28,6 +28,7 @@ const definition = Rpc.define({
       input: Schema.Unknown,
       output: Schema.Struct({
         before: journal,
+        beforeC: journal,
         first: reading,
         second: reading,
         reload: replay,
@@ -37,6 +38,10 @@ const definition = Rpc.define({
       }),
     },
     reload: { input: Schema.Unknown, output: replay },
+    cleanup: {
+      input: Schema.Unknown,
+      output: Schema.Struct({ before: journal, afterC: journal, afterA: journal, list: catalog }),
+    },
   },
   events: {},
 })
@@ -71,19 +76,29 @@ export default Plugin.define({
     const env = { type: "env", name: "TEST_UNUSED" } as const
     const credential = { type: "credential", id: "cred_test", label: "test", method: "key" } as const
     const originalInfo = info({
-      id: x, name: "X", activation: "enabled", package: "", headers: { "x-fixture": "before" },
+      id: x, name: "X", body: { legacy: true }, activation: "enabled", package: "", headers: { "x-fixture": "before" },
     })
     const other = info({ id: y, name: "Y", activation: "enabled", package: "" })
-    const replacement = { ...originalInfo, name: "X replaced" }
+    const replacement = info({
+      id: x, name: "X replaced", activation: "enabled", package: "", headers: { "x-fixture": "before" },
+    })
     const model = (key: string, name: string) => ({ ...Model.Info.default(y, Model.ID.make(key)), name })
     const original = model("old", "original")
-    yield* ctx.provider.transform((editor) => {
+    const duplicate = model("zz", "first")
+    const middle = model("aa", "middle")
+    const last = model("zz", "last")
+    const originalModels = [[original.id, { ...original, providerID: x }]]
+    const replacementModels = [
+      [last.id, { ...last, providerID: x }],
+      [middle.id, { ...middle, providerID: x }],
+    ]
+    const a = yield* ctx.provider.transform((editor) => {
       calls.push("A")
       const before = checkLists(editor.list(), editor.list(), (id) => editor.get(id))
       const headers = { "x-fixture": "before" }
-      const input = { ...originalInfo, headers }
+      const input = { ...structuredClone(originalInfo), headers }
       const models = [structuredClone(original)]
-      strictEqual(editor.add({ info: input, models, sourceConnection: env }), undefined)
+      strictEqual(editor.add({ info: input, models, sourceConnection: { ...env } }), undefined)
       headers["x-fixture"] = "after"
       deepStrictEqual(models, [original])
       const early = checkLists(editor.list(), editor.list(), (id) => editor.get(id))
@@ -106,6 +121,8 @@ export default Plugin.define({
       strictEqual(entries.at(-2), added)
     })
 
+    const outer = yield* Effect.scope
+    let observer: typeof a | undefined
     const byID = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id)
     const read = (name: string) => Effect.gen(function* () {
       const before = [...calls]
@@ -129,6 +146,28 @@ export default Plugin.define({
       baseline: () => Effect.succeed(baseline),
       read: () => read("A"),
       reload,
+      cleanup: () => Effect.gen(function* () {
+        const before = [...calls]
+        ok(observer)
+        yield* observer.dispose
+        const afterC = [...calls]
+        yield* read("A")
+        yield* a.dispose
+        const afterA = [...calls]
+        const list = yield* ctx.provider.list()
+        deepStrictEqual(list, { location: ctx.location, data: baseline.data })
+        for (const providerID of [x, y]) {
+          yield* ctx.provider.get({ providerID }).pipe(Effect.match({
+            onFailure: (error) => {
+              ok(error instanceof Error)
+              strictEqual(error.message, `Provider not found: ${providerID}`)
+            },
+            onSuccess: () => { throw new Error("Disposed provider still available") },
+          }))
+        }
+        deepStrictEqual(calls, afterA)
+        return { before, afterC, afterA, list }
+      }).pipe(Effect.orDie),
       scope: () => Effect.gen(function* () {
         const before = [...calls]
         const snapshots = yield* Effect.scoped(Effect.gen(function* () {
@@ -142,14 +181,17 @@ export default Plugin.define({
             strictEqual(before.at(-2), old)
             strictEqual(before.at(-1), second)
             const snapshot = [...before]
+            const records = (entries: typeof before) => entries.map((entry) => ({
+              provider: entry.provider,
+              models: Array.from(entry.models.entries()),
+              sourceConnection: entry.sourceConnection,
+            }))
+            const early = structuredClone(records(before))
             const headers = { "x-fixture": "before" }
             const input = { ...replacement, headers }
-            const duplicate = model("duplicate", "first")
-            const middle = model("middle", "middle")
-            const last = model("duplicate", "last")
-            const models = [duplicate, middle, last]
-            const originals = structuredClone(models)
-            strictEqual(editor.add({ info: input, models, sourceConnection: credential }), undefined)
+            const models = structuredClone([duplicate, middle, last])
+            const originals = [duplicate, middle, last]
+            strictEqual(editor.add({ info: input, models, sourceConnection: { ...credential } }), undefined)
             headers["x-fixture"] = "after"
             deepStrictEqual(models, originals)
             const entries = checkLists(editor.list(), editor.list(), (id) => editor.get(id))
@@ -159,26 +201,48 @@ export default Plugin.define({
             notStrictEqual(current.provider, input)
             deepStrictEqual(current.provider, replacement)
             deepStrictEqual(current.sourceConnection, credential)
-            deepStrictEqual([...current.models], [
-              [duplicate.id, { ...last, providerID: x }],
-              [middle.id, { ...middle, providerID: x }],
-            ])
+            strictEqual("body" in current.provider, false)
+            deepStrictEqual([...current.models], replacementModels)
             strictEqual(current.models.get(duplicate.id)?.name, "last")
             deepStrictEqual(entries, [...snapshot.slice(0, -2), current, second])
             strictEqual(entries.at(-1), second)
             deepStrictEqual(before, snapshot)
+            deepStrictEqual(records(before), early)
+            deepStrictEqual(records(snapshot), early)
+            before.forEach((entry, index) => strictEqual(entry, snapshot[index]))
             strictEqual(before.at(-2), old)
             deepStrictEqual(old.provider, originalInfo)
             deepStrictEqual(old.sourceConnection, env)
             deepStrictEqual([...old.models], [[original.id, { ...original, providerID: x }]])
           })
+
+          const beforeC = [...calls]
+          let replaced = true
+          const c = yield* ctx.provider.transform((editor) => {
+            calls.push("C")
+            const entries = checkLists(editor.list(), editor.list(), (id) => editor.get(id))
+            const current = editor.get(x)
+            const second = editor.get(y)
+            ok(current && second)
+            strictEqual(entries.at(-2), current)
+            strictEqual(entries.at(-1), second)
+            deepStrictEqual(current.provider, replaced ? replacement : originalInfo)
+            strictEqual("body" in current.provider, !replaced)
+            deepStrictEqual([...current.models], replaced ? replacementModels : originalModels)
+            deepStrictEqual(current.sourceConnection, replaced ? credential : env)
+            deepStrictEqual(second.provider, other)
+            strictEqual(second.models.size, 0)
+            strictEqual(second.sourceConnection, undefined)
+          }).pipe(Effect.provideService(Scope.Scope, outer))
+          observer = c
           const first = yield* read("AB")
           const second = yield* read("AB")
           const replay = yield* reload()
           const inside = yield* read("AB")
           strictEqual(existsSync(marker), false)
           strictEqual(existsSync(scoped), false)
-          return { first, second, reload: replay, inside }
+          replaced = false
+          return { beforeC, first, second, reload: replay, inside }
         }))
         const after = [...calls]
         strictEqual(readFileSync(scoped, "utf8"), "finalized\n")
