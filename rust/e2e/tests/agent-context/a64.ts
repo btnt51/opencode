@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin/effect"
 import { Location } from "@opencode/schema/location"
@@ -6,6 +7,7 @@ import { Deferred, Effect, Fiber, Schema } from "effect"
 
 const skill = Schema.decodeUnknownSync(Skill.Info)
 const catalog = Location.response(Schema.Array(Skill.Info))
+const counts = Schema.Struct({ primary: Schema.Number, error: Schema.Number, interrupt: Schema.Number })
 const definition = Rpc.define({
   id: "fixture.agent-context.a64",
   methods: {
@@ -19,7 +21,7 @@ const definition = Rpc.define({
     interruptScope: { input: Schema.Unknown, output: catalog },
     reload: {
       input: Schema.Unknown,
-      output: Schema.Struct({ isUndefined: Schema.Boolean, temporaryCalls: Schema.Array(Schema.String) }),
+      output: Schema.Struct({ isUndefined: Schema.Boolean, before: counts, after: counts }),
     },
   },
   events: {},
@@ -33,7 +35,9 @@ export default Plugin.define({
     ))
     yield* marker("owner")
     const baseline = yield* ctx.skill.list()
+    const calls = { primary: 0, error: 0, interrupt: 0 }
     yield* ctx.skill.transform((editor) => {
+      calls.primary += 1
       editor.add(skill({
         id: "a64-primary",
         name: "Primary",
@@ -42,15 +46,18 @@ export default Plugin.define({
       }))
     })
 
-    const temporaryCalls: string[] = []
-    const temporary = (scope: string) => Effect.gen(function* () {
+    const temporary = (scope: "error" | "interrupt") => Effect.gen(function* () {
       yield* marker(scope)
       const name = `a64-${scope}-temporary`
       yield* ctx.skill.transform((editor) => {
-        temporaryCalls.push(name)
+        calls[scope] += 1
         editor.add(skill({ id: name, name: "Temporary", path: `/tmp/${name}/SKILL.md`, content: scope }))
       })
-      return yield* ctx.skill.list()
+      const inside = yield* ctx.skill.list()
+      if (existsSync(`${ctx.location.directory}/a64-${scope}-marker`)) {
+        return yield* Effect.die(new Error(`Premature finalization of ${scope} scope`))
+      }
+      return inside
     }).pipe(Effect.orDie)
 
     yield* ctx.rpc.register(definition, {
@@ -82,9 +89,9 @@ export default Plugin.define({
         return inside
       }),
       reload: () => Effect.gen(function* () {
-        temporaryCalls.length = 0
+        const before = { ...calls }
         const result = yield* ctx.skill.reload()
-        return { isUndefined: result === undefined, temporaryCalls: [...temporaryCalls] }
+        return { isUndefined: result === undefined, before, after: { ...calls } }
       }).pipe(Effect.orDie),
     })
   }).pipe(Effect.orDie),

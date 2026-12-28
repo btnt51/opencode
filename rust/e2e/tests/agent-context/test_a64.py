@@ -55,7 +55,8 @@ class AgentContextA64(unittest.TestCase):
                     self.assertEqual(invoke("read"), initial)
                     replay = invoke("reload")
                     self.assertIs(replay["isUndefined"], True)
-                    self.assertEqual(replay["temporaryCalls"], [])
+                    before = replay["before"]
+                    self.assertEqual(replay["after"], {**before, "primary": before["primary"] + 1})
                     self.assertEqual(invoke("read"), initial)
                     self.assertEqual(invoke("status"), "active")
                     assert_single_marker(self, marker)
@@ -69,6 +70,7 @@ class AgentContextA64(unittest.TestCase):
                 check_cleanup(interrupted)
                 assert_single_marker(self, failed)
 
+                self.assertFalse(owner.exists())
                 bridge.dispose(instance)
                 wait_for_single_marker(owner)
                 for marker in (failed, interrupted, owner):
