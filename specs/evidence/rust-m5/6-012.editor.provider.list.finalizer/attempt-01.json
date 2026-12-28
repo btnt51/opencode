@@ -1,0 +1,334 @@
+{
+  "task": "M5.10.r.editor.provider.list.finalizer",
+  "story": "6-012.editor.provider.list.finalizer",
+  "mini_epic": "E6-D3",
+  "requirement": "D28",
+  "attempt": 1,
+  "number": 1,
+  "status": "accepted",
+  "started_at": "2026-12-28T06:35:03.840147+00:00",
+  "product_baseline": "d4cbf3d6493604f7f1d33ffc16b87d88321a7b02",
+  "scope": "E6-D3. Проверить M5.10.r.editor.provider.list.finalizer",
+  "ended_at": "2026-12-28T06:42:33.471492+00:00",
+  "product_revision": "1415156864e01bdda0c0d699bb7cdfa1021d9fc9",
+  "outcome": "Отдельно подтверждены исходная ошибка и прерывание ожидающей fiber, ранние массивы, восстановленный список, порядок AC и однократное закрытие.",
+  "platform": "linux-arm64",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-model-context-d28-implementation-v1.0.md",
+      "sha256": "be23c7b80ed96aea4920431394dbf0a1c48678498a2f87ffbe5573f73be7933f"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d28-tester-v1.0.md",
+      "sha256": "7ad45e19f63fe3785af61aab24cc71aa1547c96df5f6306da5ada061dea00409"
+    }
+  ],
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "dependency": "M5.10.r000",
+    "qualification": "specs/evidence/rust-m5/6-012/attempt-03.json",
+    "manifest": {
+      "path": "specs/evidence/rust-m5/6-012/manifest.json.gz",
+      "sha256": "00df33bef5d7b966dfb1bd17f8c0576aa92f8517f7ce2f9560da83b346c71248",
+      "bytes": 61207
+    },
+    "task_pointer": "/tasks/82",
+    "callable": {
+      "applicability": [
+        "replacement-failure-persistence",
+        "state-replay-and-observer-failure"
+      ],
+      "cases": [
+        {
+          "id": "editors#/rows/5/witnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "editors",
+            "pointer": "/rows/5/witnesses/0",
+            "sha256": "1c4e844113d88a40813f37fc36d667f4c2a1ebe1da7f996834f3c5f6ea51d56f"
+          }
+        },
+        {
+          "id": "editors#/rows/5/witnesses/1",
+          "kind": "normal",
+          "ref": {
+            "input_id": "editors",
+            "pointer": "/rows/5/witnesses/1",
+            "sha256": "66faeb73676a298855b6baa24f37f184bca5121ac9438be426c6ba17ba20e402"
+          }
+        },
+        {
+          "id": "effects#/rows/799/witnesses/0",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/799/witnesses/0",
+            "sha256": "994fdb4e83a3c8979a786bec759fe2a0a5a47eff6cb540d926c4d62265a6db88"
+          }
+        },
+        {
+          "id": "effects#/rows/799/witnesses/1",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/799/witnesses/1",
+            "sha256": "6ccee030c70379785bc20df015f8b0984652b9a0769b63f789be7af86dcdb8f9"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/replacement-failure-persistence",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/replacement-failure-persistence",
+            "sha256": "bab0855ac7e8c7e60d4950b1fdd42a3854bc98fe146fe91504b2cf94716b2b25"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/state-replay-and-observer-failure",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/state-replay-and-observer-failure",
+            "sha256": "17f8c35c4a3af6bc1c44722db5e66c12d888ccbba6a76822652c560ecf0606bf"
+          }
+        },
+        {
+          "id": "errors#/returnedControls/0",
+          "kind": "control",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/returnedControls/0",
+            "sha256": "72c0652ea88dfe73af48e57c394d7321292ed34e9d51c1be933e9db90f50d4c8"
+          }
+        }
+      ],
+      "domain": "editor.provider",
+      "error_status": "editor-no-separate-declared-error-channel",
+      "id": "callback-editor:effect.provider.list",
+      "lifetime_case_ids": [
+        "SC.PLUGIN"
+      ],
+      "method": "list",
+      "ordering_status": "enclosing-transform-shared-replay-and-disposal-N",
+      "refs": [
+        {
+          "input_id": "editors",
+          "pointer": "/rows/5",
+          "sha256": "1070dc41b3c17162c4d049729b1437ba631382835385a9f7b25e0e3ce718004c"
+        },
+        {
+          "input_id": "effects",
+          "pointer": "/rows/799",
+          "sha256": "7a5532ee27175eedbc1c57d74db4e703493b4e35ee4d7b2b784c7fee463e5084"
+        },
+        {
+          "input_id": "errors",
+          "pointer": "/rows/1009",
+          "sha256": "1fdd6a58ad745c3171949ef954d8b238d357e8474ca2839fec12ea53322cc4fc"
+        },
+        {
+          "input_id": "reconciliation",
+          "pointer": "/facets/32",
+          "sha256": "00d3ead5646be4d1d845c9bb6928dee7d81fa7ebc9699eb465657d0c7a9f6e9e"
+        }
+      ],
+      "scope": {
+        "case_ids": [
+          "SC.EDITOR"
+        ],
+        "kind": "enclosing-transform",
+        "owner_ids": [
+          "context:effect.provider.transform"
+        ]
+      }
+    },
+    "source": "packages/core/src/{provider,state,plugin}.ts и plugin/host.ts. Значения и ошибки по коду. Общая регистрация и очистка по M0.53.",
+    "editor": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/editor-catalog-v232/runtime65/result.json",
+      "sha256": "b02cd4703a9df7664a82328df027174af2f47af2f8ae0ba3e98ebbaf9fbc993c"
+    },
+    "domain": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/domain-v232/runtime36/result.json",
+      "sha256": "14558bf621bb8c853a1808ac252f669b837746b6bcc391fc557239037553e5eb"
+    }
+  },
+  "candidate": {
+    "branch": "epic-six",
+    "binary_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+    "bridge_tree": "20cbd0cefde5d5c07cc06c15ba55784ab8a36e21",
+    "reviewed_diff_sha256": "e6b47eeaf8b7773d2b9778e2ffb035ee7032236f232e8b79409d722b3731df79",
+    "dependency_checkout": "a8233046c3630aacb21fc35dc6f68269ffa990d1"
+  },
+  "test_files": [
+    {
+      "path": "rust/e2e/tests/model-context/d28.ts",
+      "sha256": "c486d92ea28183debdb60094fee39218122381b7baf1fb94343259eadb14e6d8"
+    },
+    {
+      "path": "rust/e2e/tests/model-context/test_d28.py",
+      "sha256": "f3c5bb57bc8047c23e7aaae670647af1f1a3549fe9f06c73452c03bcdaa91d3e"
+    }
+  ],
+  "environment": "Bun 1.4.4, Effect 4.0.0-rc.112, CLI bridge. Для публичных тестов отдельные HOME, XDG, PID и сеть loopback. Общие проверки переиспользованы на неизменном продукте.",
+  "checks": {
+    "bun run check": {
+      "exit_code": 0,
+      "sha256": "2d74ceec3768514521d7b7208d459fdcaeebb34f72e4208e1ef9b86851466517"
+    },
+    "m1c": {
+      "sha256": "ce28a4050aab107a445f3f66d1bf124a74b2b032b498b8c0540772ab51438597",
+      "passed": 21,
+      "tests": [
+        "test_m1c_bridge.BridgeM1CTest.test_busy_handle_validation_precedence",
+        "test_m1c_bridge.BridgeM1CTest.test_declared_builtin_method_errors_are_catchable_by_public_type",
+        "test_m1c_bridge.BridgeM1CTest.test_dispose_and_reload_cleanup_finish_before_close",
+        "test_m1c_bridge.BridgeM1CTest.test_effect_construction_deadline_runs_cleanup_and_prevents_late_activation",
+        "test_m1c_bridge.BridgeM1CTest.test_effect_default_open_rpc_and_eof_drain_before_exit",
+        "test_m1c_bridge.BridgeM1CTest.test_failed_reload_invalidates_only_its_instance",
+        "test_m1c_bridge.BridgeM1CTest.test_instance_limit_and_explicit_handle_error_precedence",
+        "test_m1c_bridge.BridgeM1CTest.test_legacy_queue_overflow_counts_while_explicit_rpc_executes",
+        "test_m1c_bridge.BridgeM1CTest.test_legacy_queue_overflow_is_fatal_with_null_id",
+        "test_m1c_bridge.BridgeM1CTest.test_pipelined_promise_default_open_rpc_and_close_are_fifo",
+        "test_m1c_bridge.BridgeM1CTest.test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_cleanup_finishes_before_eof_exit",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_m1c_bridge.BridgeM1CTest.test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_m1c_bridge.BridgeM1CTest.test_rpc_deadline_returns_timeout_without_late_reply",
+        "test_m1c_bridge.BridgeM1CTest.test_state_key_capacity_and_utf8_key_boundary",
+        "test_m1c_bridge.BridgeM1CTest.test_state_revisions_values_and_capacity_limits",
+        "test_m1c_bridge.BridgeM1CTest.test_uncooperative_cleanup_is_bounded_after_rpc_cancellation",
+        "test_m1c_bridge.BridgeM1CTest.test_uncooperative_rpc_is_cancelled_and_host_exits_within_cleanup_deadline",
+        "test_m1c_bridge.BridgeM1CTest.test_unknown_operation_precedes_field_validation"
+      ],
+      "clean": true
+    },
+    "client": {
+      "sha256": "79bdb24810fc95f4479be95e82318bc504b3a05ad2f5218b1821cc592c1636eb",
+      "passed": 5,
+      "tests": [
+        "test_reference_guidance.M3ReferenceGuidance.test_default_off_primary_has_no_reference_guidance",
+        "test_reference_guidance.M3ReferenceGuidance.test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_guidance.M3ReferenceGuidance.test_reference_without_description_is_listed_without_guidance",
+        "test_reference_guidance.M3ReferenceGuidance.test_reopen_preserves_public_session_state_receipt",
+        "test_reference_guidance.M3ReferenceGuidance.test_temporary_server_failure_closes_owned_resources"
+      ],
+      "clean": true
+    },
+    "tui": {
+      "sha256": "0fa50209b0aca369943391a391f76228e3e0eb71cd81fdc053b13f74d27f2b47",
+      "passed": 4,
+      "tests": [
+        "test_tui_mvp.TuiMvpTests.test_auth_and_startup_contract",
+        "test_tui_mvp.TuiMvpTests.test_create_and_fixed_selection",
+        "test_tui_mvp.TuiMvpTests.test_prompt_stream_and_history",
+        "test_tui_mvp.TuiMvpTests.test_restart_reopen_and_continuation"
+      ],
+      "clean": true
+    },
+    "plugin": {
+      "sha256": "babff4354efe483bdb5ab5ec99c217e15b34aa74daf97ae59150008122885091",
+      "passed": 2,
+      "tests": [
+        "test_instance_cleanup.InstanceCleanupTests.test_normal_server_close_releases_all_selected_activations",
+        "test_instance_selection.InstanceSelectionTests.test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "clean": true
+    },
+    "fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d3-checks.json#fmt"
+    },
+    "check": {
+      "sha256": "2e50eba1ed57adc5f3d07f377702d6e438a23ebd1b3d424eb36c6677a9d323a9",
+      "command": "cargo check --locked --offline --all-targets",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d3-checks.json#check"
+    },
+    "build": {
+      "sha256": "802338ffbeb86143ebd68dfca793bdd6ab761da92285bcb9c5466df19a78e8dc",
+      "command": "cargo build --release --locked --offline",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d3-checks.json#build"
+    },
+    "clippy": {
+      "sha256": "e299a21b142d460a3074f887747f65bb248f29a8395ac9ab2c80f4bf5d8198d7",
+      "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d3-checks.json#clippy"
+    },
+    "typecheck": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "command": "bun run typecheck",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d3-checks.json#typecheck"
+    },
+    "cargo-tests": {
+      "sha256": "0ce3fa5d34f67b8621e91d9d90c75a0b23b2f5305b71422b33b6e644fd0e7561",
+      "passed": 273,
+      "ignored": 11,
+      "failed": 0,
+      "command": "cargo test --workspace --release --locked --offline",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d3-checks.json#cargo-tests"
+    },
+    "d28": {
+      "sha256": "5f0039e24fb01526e2a38b703b74a2f9f215a76db0ecc15738dcb292e71b49ee",
+      "passed": 2,
+      "tests": [
+        "test_d28.ModelContextD28.test_scoped_provider_list_restores_snapshot_after_failure",
+        "test_d28.ModelContextD28.test_scoped_provider_list_restores_snapshot_after_interruption"
+      ],
+      "clean": true
+    },
+    "all": {
+      "sha256": "46f778d380437165e3583bd1fe6d9563e5792e9854d324b1dd83e5a71409e3fc",
+      "passed": 33,
+      "tests": [
+        "test_d01.ModelContextD01.test_promise_get_includes_disabled_provider_but_list_excludes_it",
+        "test_d02.ModelContextD02.test_promise_missing_provider_error_preserves_list_and_get",
+        "test_d03.ModelContextD03.test_effect_get_includes_disabled_provider_but_list_excludes_it",
+        "test_d04.ModelContextD04.test_effect_missing_provider_preserves_reads_until_owner_disposal",
+        "test_d05.ModelContextD05.test_promise_list_filters_disabled_before_and_after_get",
+        "test_d06.ModelContextD06.test_promise_list_unchanged_immediately_after_missing_provider",
+        "test_d07.ModelContextD07.test_effect_list_filters_disabled_before_and_after_get",
+        "test_d08.ModelContextD08.test_effect_list_survives_transform_failure_and_finalizes_only_failed_owner",
+        "test_d09.ModelContextD09.test_promise_reload_replays_registered_transforms_in_order",
+        "test_d10.ModelContextD10.test_promise_reload_preserves_healthy_provider_after_transform_failure",
+        "test_d11.ModelContextD11.test_effect_reload_replays_registered_transforms_in_order",
+        "test_d12.ModelContextD12.test_effect_controlled_reload_replays_registered_transforms_in_order",
+        "test_d12.ModelContextD12.test_effect_reload_finalizes_only_failed_owner_until_disposal",
+        "test_d13.ModelContextD13.test_promise_provider_transforms_compose_in_registration_order",
+        "test_d14.ModelContextD14.test_promise_failure_rolls_back_both_registrations_and_isolates_owner",
+        "test_d15.ModelContextD15.test_scoped_provider_transform_restores_outer_registration_on_exit",
+        "test_d16.ModelContextD16.test_scoped_provider_restored_on_failure",
+        "test_d16.ModelContextD16.test_scoped_provider_restored_on_interruption",
+        "test_d17.ModelContextD17.test_promise_provider_add_replaces_record_in_place_and_replays_in_order",
+        "test_d18.ModelContextD18.test_promise_failure_after_add_with_models_rolls_back_both_registrations",
+        "test_d19.ModelContextD19.test_scoped_provider_add_restores_original_record_on_exit",
+        "test_d20.ModelContextD20.test_scoped_provider_add_restored_on_failure",
+        "test_d20.ModelContextD20.test_scoped_provider_add_restored_on_interruption",
+        "test_d21.ModelContextD21.test_promise_provider_get_tracks_mutations_and_replays_in_order",
+        "test_d22.ModelContextD22.test_promise_failure_after_editor_get_rolls_back_both_registrations",
+        "test_d23.ModelContextD23.test_scoped_provider_get_observes_restored_record_on_exit",
+        "test_d24.ModelContextD24.test_scoped_provider_get_restores_record_after_failure",
+        "test_d24.ModelContextD24.test_scoped_provider_get_restores_record_after_interruption",
+        "test_d25.ModelContextD25.test_promise_provider_list_preserves_early_snapshot_and_replays_in_order",
+        "test_d26.ModelContextD26.test_promise_failure_after_editor_list_rolls_back_both_registrations",
+        "test_d27.ModelContextD27.test_scoped_provider_list_preserves_early_snapshot_on_exit",
+        "test_d28.ModelContextD28.test_scoped_provider_list_restores_snapshot_after_failure",
+        "test_d28.ModelContextD28.test_scoped_provider_list_restores_snapshot_after_interruption"
+      ],
+      "clean": true
+    },
+    "fixture_types": {
+      "command": "bun check --no-script --no-pretty --threads=3",
+      "exit_code": 0,
+      "sha256": "37ca7e8c7b83a57f6c9266cfb2b59c470841d1c84216ce560ec96f6477557918"
+    }
+  },
+  "review": "Независимое ревью без замечаний."
+}
