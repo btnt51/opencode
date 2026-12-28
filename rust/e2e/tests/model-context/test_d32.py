@@ -57,8 +57,9 @@ class ModelContextD32(unittest.TestCase):
                     self.assertEqual(result["before"], calls)
                     self.assertEqual(result["after"], calls)
                     visible = x if active == "A" else updated
+                    hidden = y if active == "A" else {**y, "name": "Updated Y"}
                     self.assertEqual(result["x"], {"location": location, "data": visible})
-                    self.assertEqual(result["y"], {"location": location, "data": y})
+                    self.assertEqual(result["y"], {"location": location, "data": hidden})
                     self.assertEqual(set(result["list"]), {"location", "data"})
                     self.assertEqual(result["list"]["location"], location)
                     self.assertCountEqual(result["list"]["data"], [*baseline["data"], visible])
