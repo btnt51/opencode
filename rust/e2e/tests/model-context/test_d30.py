@@ -67,7 +67,7 @@ class ModelContextD30(unittest.TestCase):
                     "id": "d30-broken", "name": "X", "activation": "enabled", "package": "",
                     "headers": {"x-fixture": "before"},
                 }
-                partial = {"id": "d30-partial", "name": "Y", "activation": "enabled", "package": ""}
+                partial = {"id": "d30-partial", "name": "Updated Y", "activation": "enabled", "package": ""}
 
                 def check_read(result, minimum, maximum, include_prior):
                     self.assertLessEqual(minimum, result["before"])
@@ -156,6 +156,7 @@ class ModelContextD30(unittest.TestCase):
                 second = invoke("recover")
                 active["name"] = "D30 recovered"
                 self.assertEqual(second["before"], calls + 2)
+                self.assertEqual(second["checkedAt"], calls + 3)
                 check_read(second["read"], calls + 3, calls + 3, False)
                 self.assertEqual(invoke("status"), state)
                 check_disabled_rpc()

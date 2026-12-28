@@ -1,4 +1,4 @@
-import { deepStrictEqual, ok, strictEqual } from "node:assert"
+import { deepStrictEqual, ok, rejects, strictEqual } from "node:assert"
 import { appendFileSync, existsSync, writeFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { serialize } from "node:v8"
@@ -55,6 +55,8 @@ export default Plugin.define({
     const changedRecord = record(updated, models)
     const createdRecord = record(created, [])
     const hiddenRecord = record(other, hidden, env)
+    const renamed = info({ ...other, name: "Updated Y" })
+    const renamedRecord = record(renamed, hidden, env)
     type Entry = {
       provider: Provider.Info
       models: ReadonlyMap<string, Model.Info>
@@ -135,7 +137,19 @@ export default Plugin.define({
       strictEqual(inserts, 1)
       check(editor, [changedRecord, hiddenRecord, createdRecord], before)
       editor.remove(z)
-      const entries = check(editor, [changedRecord, hiddenRecord], before)
+      checkOriginal(check(editor, [changedRecord, hiddenRecord], before))
+      const bound = editor.get(y)
+      ok(bound)
+      let renames = 0
+      const resultY = editor.update(y, (value) => {
+        strictEqual(++renames, 1)
+        strictEqual(bound.provider, value)
+        deepStrictEqual(other, value)
+        value.name = "Updated Y"
+      })
+      strictEqual(resultY, undefined)
+      strictEqual(renames, 1)
+      const entries = check(editor, [changedRecord, renamedRecord], before)
       checkOriginal(entries)
       const retained = entries.at(-2)
       const observed = entries.at(-1)
@@ -154,6 +168,13 @@ export default Plugin.define({
       appendFileSync(`${prefix}-trace`, JSON.stringify({ ...trace, markers }) + "\n")
       throw new Error("D30 failure after editor.update")
     })
+    const list = await ctx.provider.list()
+    deepStrictEqual(list, { location, data: list.data })
+    ok(Array.isArray(list.data))
+    const byID = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id)
+    deepStrictEqual([...list.data].sort(byID), [...baseline.data, first].sort(byID))
+    deepStrictEqual(await ctx.provider.get({ providerID: x }), { location, data: first })
+    await rejects(ctx.provider.get({ providerID: y }), { message: `Provider not found: ${y}` })
     await ctx.rpc.register(definition, {
       baseline: async () => baseline,
       ping: async () => ({ ...calls }),

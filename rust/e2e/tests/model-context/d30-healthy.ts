@@ -37,6 +37,7 @@ export default Plugin.define({
     deepStrictEqual([...initial.data].sort(byID), [...originals, prior].sort(byID))
     let calls = 0
     let failed = false
+    let checkedAt = 0
     let name = "D30 healthy"
     const active = () => info({ id: "d30-healthy", name, activation: "enabled", package: "" })
     await ctx.provider.transform((editor) => {
@@ -49,6 +50,11 @@ export default Plugin.define({
       before.forEach((entry, index) => strictEqual(all[index], entry))
       strictEqual(all.at(-1), editor.get(current.id))
       const x = editor.get(prior.id)
+      if (name === "D30 recovered") {
+        strictEqual(x, undefined)
+        strictEqual(all.some((entry) => entry.provider.id === prior.id), false)
+        checkedAt = calls
+      }
       strictEqual(all.length, snapshot.length + (x ? 2 : 1))
       if (!failed) ok(x)
       if (x) {
@@ -103,7 +109,8 @@ export default Plugin.define({
       },
       recover: async () => {
         name = "D30 recovered"
-        return reload()
+        const result = await reload()
+        return { ...result, checkedAt }
       },
       read,
       status: async () => {
