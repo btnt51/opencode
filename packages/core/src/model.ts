@@ -283,7 +283,7 @@ const layer = Layer.effect(
         const value = yield* read()
         const requested = value.data.defaultModel
         const model = requested && value.byProvider.get(requested.providerID)?.get(requested.modelID)
-        return model?.enabled ? model : value.available[0]
+        return model?.enabled ? model : value.available.find(supportsText)
       }),
       small: Effect.fn("Model.small")(function* (providerID) {
         const value = yield* read()
@@ -320,6 +320,13 @@ function preferFree(models: Info[]) {
   if (!freeOnly) return models
   const picks = PREFERRED_FREE.flatMap((id) => models.find((model) => model.id === id) ?? [])
   return [...picks, ...models.filter((model) => !picks.includes(model))]
+}
+
+export function supportsText(model: Pick<Info, "capabilities">) {
+  return (
+    (model.capabilities.input.length === 0 || model.capabilities.input.some((item) => item.startsWith("text"))) &&
+    (model.capabilities.output.length === 0 || model.capabilities.output.some((item) => item.startsWith("text")))
+  )
 }
 
 export function compatibility(input: unknown): Compatibility | undefined {
