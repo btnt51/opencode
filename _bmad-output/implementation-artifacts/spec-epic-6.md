@@ -2525,3 +2525,13 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.editor.skill.list.error](../../specs/evidence/rust-m5/6-011.editor.skill.list.error/attempt-02.json) · До вставки список содержит исходный каталог и запись виновника. Частичная вставка не меняет прежний снимок, после сбоя откат подтверждён.
 - [M5.10.r.editor.skill.list.scope](../../specs/evidence/rust-m5/6-012.editor.skill.list.scope/attempt-02.json) · Снимки до вставок, после X и после Y проверены повторно. Старые массивы сохранили длину и значения.
 - [M5.10.r.editor.skill.list.finalizer](../../specs/evidence/rust-m5/6-012.editor.skill.list.finalizer/attempt-02.json) · Снимки до и после вставок сохранены. Родитель прочитал живой каталог, завершение дочерней задачи содержит только прерывание.
+### E6-A9. Изменение и удаление навыков
+
+- [M5.09.r.editor.skill.update.transform-order](../../specs/evidence/rust-m5/6-011.editor.skill.update.transform-order/attempt-03.json) · Внутри callback виден новый ID, после возврата исходный. После отсутствующего ID снимок сохранён. Первое снятие повторяет только A.
+- [M5.09.r.editor.skill.update.error](../../specs/evidence/rust-m5/6-011.editor.skill.update.error/attempt-01.json) · Изменённый объект проверен через get и list перед исключением внутри update. Восстановление и однократное завершение подтверждены.
+- [M5.10.r.editor.skill.update.scope](../../specs/evidence/rust-m5/6-012.editor.skill.update.scope/attempt-02.json) · Маркер до следующего RPC, счётчики не меняются при чтении, после reload только A +1.
+- [M5.10.r.editor.skill.update.finalizer](../../specs/evidence/rust-m5/6-012.editor.skill.update.finalizer/attempt-02.json) · До прерывания задача не завершена. После обоих выходов маркер уже присутствует, чтения не меняют счётчики.
+- [M5.09.r.editor.skill.remove.transform-order](../../specs/evidence/rust-m5/6-011.editor.skill.remove.transform-order/attempt-02.json) · Первое снятие B добавляет в журнал только A. Повторное снятие ничего не меняет.
+- [M5.09.r.editor.skill.remove.error](../../specs/evidence/rust-m5/6-011.editor.skill.remove.error/attempt-02.json) · После удаления X контрольная запись Z присутствовала в редакторе. Первое чтение после ошибки уже не содержит X и Z.
+- [M5.10.r.editor.skill.remove.scope](../../specs/evidence/rust-m5/6-012.editor.skill.remove.scope/attempt-02.json) · Сразу после выхода виден один маркер, чтения не меняют счётчики, reload увеличивает только A.
+- [M5.10.r.editor.skill.remove.finalizer](../../specs/evidence/rust-m5/6-012.editor.skill.remove.finalizer/attempt-02.json) · Родитель подтвердил незавершённость задачи перед прерыванием. Маркеры видны до следующего RPC, чтения не меняют счётчики.

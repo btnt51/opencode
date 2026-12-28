@@ -1,0 +1,365 @@
+{
+  "task": "M5.10.r.editor.skill.remove.finalizer",
+  "story": "6-012.editor.skill.remove.finalizer",
+  "mini_epic": "E6-A9",
+  "requirement": "A84",
+  "attempt": 1,
+  "number": 1,
+  "status": "accepted",
+  "started_at": "2026-12-28T03:16:32.915710+00:00",
+  "product_baseline": "bb3e5e98b0055079784e405ebd50effb1c744cdc",
+  "scope": "E6-A9. Проверить M5.10.r.editor.skill.remove.finalizer",
+  "ended_at": "2026-12-28T03:28:33.454188+00:00",
+  "product_revision": "7ce171fc63e8d03cf0972c3cc2b95bbe2ff9c354",
+  "outcome": "Родитель подтвердил удаление до прерывания. Восстановление после обоих исходов, повтор только A, маркеры однократны.",
+  "platform": "linux-arm64",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-agent-context-a84-implementation-v1.0.md",
+      "sha256": "f840905d004e2b7fe18306106127b9aac1ead5ac892740a4f068edddf960c015"
+    },
+    {
+      "path": "specs/rust-m5-agent-context-a84-tester-v1.0.md",
+      "sha256": "4ffb5625f29db4717ba9ff0efa1b7a69172caa4b909416d5dcbc5f7b70b26957"
+    }
+  ],
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "dependency": "M5.10.r000",
+    "qualification": "specs/evidence/rust-m5/6-012/attempt-03.json",
+    "manifest": {
+      "path": "specs/evidence/rust-m5/6-012/manifest.json.gz",
+      "sha256": "00df33bef5d7b966dfb1bd17f8c0576aa92f8517f7ce2f9560da83b346c71248",
+      "bytes": 61207
+    },
+    "task_pointer": "/tasks/108",
+    "callable": {
+      "applicability": [
+        "replacement-failure-persistence",
+        "state-replay-and-observer-failure"
+      ],
+      "cases": [
+        {
+          "id": "editors#/rows/42/witnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "editors",
+            "pointer": "/rows/42/witnesses/0",
+            "sha256": "72bffa6c6d9f11b62f707ba8e7bc35e86e93d4a78b78a6d042de0da761366830"
+          }
+        },
+        {
+          "id": "effects#/rows/836/witnesses/0",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/836/witnesses/0",
+            "sha256": "955d491030fa47b2facc51cff054777f2b76cec326262465bc2abbcc732aa921"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/replacement-failure-persistence",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/replacement-failure-persistence",
+            "sha256": "bab0855ac7e8c7e60d4950b1fdd42a3854bc98fe146fe91504b2cf94716b2b25"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/state-replay-and-observer-failure",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/state-replay-and-observer-failure",
+            "sha256": "17f8c35c4a3af6bc1c44722db5e66c12d888ccbba6a76822652c560ecf0606bf"
+          }
+        },
+        {
+          "id": "errors#/returnedControls/0",
+          "kind": "control",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/returnedControls/0",
+            "sha256": "72c0652ea88dfe73af48e57c394d7321292ed34e9d51c1be933e9db90f50d4c8"
+          }
+        }
+      ],
+      "domain": "editor.skill",
+      "error_status": "editor-no-separate-declared-error-channel",
+      "id": "callback-editor:effect.skill.remove",
+      "lifetime_case_ids": [
+        "SC.PLUGIN"
+      ],
+      "method": "remove",
+      "ordering_status": "enclosing-transform-shared-replay-and-disposal-N",
+      "refs": [
+        {
+          "input_id": "editors",
+          "pointer": "/rows/42",
+          "sha256": "9515279b7b9ea071700e9402ef33aad6f9ae37bb13750b2c89b2b7331102669c"
+        },
+        {
+          "input_id": "effects",
+          "pointer": "/rows/836",
+          "sha256": "e71aa392cbd26a7f90f1f31bd90b3a23de9109ea77a9456fbdeaeb0171d0a541"
+        },
+        {
+          "input_id": "errors",
+          "pointer": "/rows/1046",
+          "sha256": "cf28cfe6c52f05f95e3b508111b6f8ac9cb574855d9e9cc2fcabff6d77cf3906"
+        },
+        {
+          "input_id": "reconciliation",
+          "pointer": "/facets/45",
+          "sha256": "49e24660da5898f7d2a6e0519fd5c6d7b9dc34e98977faa4f4451c4c966f548e"
+        }
+      ],
+      "scope": {
+        "case_ids": [
+          "SC.EDITOR"
+        ],
+        "kind": "enclosing-transform",
+        "owner_ids": [
+          "context:effect.skill.transform"
+        ]
+      }
+    },
+    "source": "packages/core/src/{skill,state,plugin}.ts и plugin/host.ts. Значения и ошибки по коду. Общая регистрация и очистка по M0.53.",
+    "domain": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/domain-v232/runtime36/result.json",
+      "sha256": "14558bf621bb8c853a1808ac252f669b837746b6bcc391fc557239037553e5eb"
+    }
+  },
+  "candidate": {
+    "branch": "epic-six",
+    "binary_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+    "bridge_tree": "20cbd0cefde5d5c07cc06c15ba55784ab8a36e21",
+    "reviewed_diff_sha256": "561a67e44d2a7f4678445c19130d687fd34700ce4bbd5a6dc78e266f475c87e7",
+    "dependency_checkout": "a8233046c3630aacb21fc35dc6f68269ffa990d1"
+  },
+  "test_files": [
+    {
+      "path": "rust/e2e/tests/agent-context/a84.ts",
+      "sha256": "c6c7e47eaf5ec898e2b465a79820fd23019dcdc9bcc2c99d9575b3a727e84057"
+    },
+    {
+      "path": "rust/e2e/tests/agent-context/test_a84.py",
+      "sha256": "da46c5df781aecbeb174fb38cc887479c394b3b460155a99616cf9154b2cd771"
+    }
+  ],
+  "environment": "Bun 1.4.4, Effect 4.0.0-rc.112, CLI bridge. Для публичных тестов отдельные HOME, XDG, PID и сеть loopback. Общие проверки переиспользованы на неизменном продукте.",
+  "checks": {
+    "bun run check": {
+      "exit_code": 0,
+      "sha256": "cf4eeeace8bab26eba811a72c6ae319a654d8fbb4eced8fb8a81fc23760dc1fc"
+    },
+    "m1c": {
+      "sha256": "0e6bf5a5e90e0f60116de2a1ce0e316f90f19cf2b2439d361168630f983e1129",
+      "passed": 21,
+      "tests": [
+        "test_m1c_bridge.BridgeM1CTest.test_busy_handle_validation_precedence",
+        "test_m1c_bridge.BridgeM1CTest.test_declared_builtin_method_errors_are_catchable_by_public_type",
+        "test_m1c_bridge.BridgeM1CTest.test_dispose_and_reload_cleanup_finish_before_close",
+        "test_m1c_bridge.BridgeM1CTest.test_effect_construction_deadline_runs_cleanup_and_prevents_late_activation",
+        "test_m1c_bridge.BridgeM1CTest.test_effect_default_open_rpc_and_eof_drain_before_exit",
+        "test_m1c_bridge.BridgeM1CTest.test_failed_reload_invalidates_only_its_instance",
+        "test_m1c_bridge.BridgeM1CTest.test_instance_limit_and_explicit_handle_error_precedence",
+        "test_m1c_bridge.BridgeM1CTest.test_legacy_queue_overflow_counts_while_explicit_rpc_executes",
+        "test_m1c_bridge.BridgeM1CTest.test_legacy_queue_overflow_is_fatal_with_null_id",
+        "test_m1c_bridge.BridgeM1CTest.test_pipelined_promise_default_open_rpc_and_close_are_fifo",
+        "test_m1c_bridge.BridgeM1CTest.test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_cleanup_finishes_before_eof_exit",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_m1c_bridge.BridgeM1CTest.test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_m1c_bridge.BridgeM1CTest.test_rpc_deadline_returns_timeout_without_late_reply",
+        "test_m1c_bridge.BridgeM1CTest.test_state_key_capacity_and_utf8_key_boundary",
+        "test_m1c_bridge.BridgeM1CTest.test_state_revisions_values_and_capacity_limits",
+        "test_m1c_bridge.BridgeM1CTest.test_uncooperative_cleanup_is_bounded_after_rpc_cancellation",
+        "test_m1c_bridge.BridgeM1CTest.test_uncooperative_rpc_is_cancelled_and_host_exits_within_cleanup_deadline",
+        "test_m1c_bridge.BridgeM1CTest.test_unknown_operation_precedes_field_validation"
+      ],
+      "clean": true
+    },
+    "client": {
+      "sha256": "761fadecf133f86db3f2d95227b4fd757e96a4b0a05e30ef4dc6c3d24c8a28d7",
+      "passed": 5,
+      "tests": [
+        "test_reference_guidance.M3ReferenceGuidance.test_default_off_primary_has_no_reference_guidance",
+        "test_reference_guidance.M3ReferenceGuidance.test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_guidance.M3ReferenceGuidance.test_reference_without_description_is_listed_without_guidance",
+        "test_reference_guidance.M3ReferenceGuidance.test_reopen_preserves_public_session_state_receipt",
+        "test_reference_guidance.M3ReferenceGuidance.test_temporary_server_failure_closes_owned_resources"
+      ],
+      "clean": true
+    },
+    "tui": {
+      "sha256": "c9bfde3c5199667479c4fae76cd172d90782e364efce319bf0815d3e6d602f55",
+      "passed": 4,
+      "tests": [
+        "test_tui_mvp.TuiMvpTests.test_auth_and_startup_contract",
+        "test_tui_mvp.TuiMvpTests.test_create_and_fixed_selection",
+        "test_tui_mvp.TuiMvpTests.test_prompt_stream_and_history",
+        "test_tui_mvp.TuiMvpTests.test_restart_reopen_and_continuation"
+      ],
+      "clean": true
+    },
+    "plugin": {
+      "sha256": "6dae44babae439872af3c780a8937947a2b425fa99a1629d5989994de5f6d33d",
+      "passed": 2,
+      "tests": [
+        "test_instance_cleanup.InstanceCleanupTests.test_normal_server_close_releases_all_selected_activations",
+        "test_instance_selection.InstanceSelectionTests.test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "clean": true
+    },
+    "fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-a9-checks.json#fmt"
+    },
+    "check": {
+      "sha256": "0332919744f2c9f2c5294b7d5f1643d4ca043fece2fcba090d9a454c8bce4e73",
+      "command": "cargo check --locked --offline --all-targets",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-a9-checks.json#check"
+    },
+    "build": {
+      "sha256": "802338ffbeb86143ebd68dfca793bdd6ab761da92285bcb9c5466df19a78e8dc",
+      "command": "cargo build --release --locked --offline",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-a9-checks.json#build"
+    },
+    "clippy": {
+      "sha256": "91cd837c9e043a221e26cfd4f7ab4962866d42fad911bec53d5c2580472719f2",
+      "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-a9-checks.json#clippy"
+    },
+    "typecheck": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "command": "bun run typecheck",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-a9-checks.json#typecheck"
+    },
+    "cargo-tests": {
+      "sha256": "768e2181640b026abf5cee5462be465d0542c7a2986a657b3d26b2b2cf5f18aa",
+      "passed": 273,
+      "ignored": 11,
+      "failed": 0,
+      "command": "cargo test --workspace --release --locked --offline",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-a9-checks.json#cargo-tests"
+    },
+    "a84": {
+      "sha256": "434de43df1fdafc2998ae5182cbc12ba700611d8a60e125fbc8452c69b0ec118",
+      "passed": 1,
+      "tests": [
+        "test_a84.AgentContextA84.test_effect_skill_remove_on_scope_failure_and_interruption"
+      ],
+      "clean": true
+    },
+    "all": {
+      "sha256": "738669d33724cc7a98eca66de283dbd58b920c958f2553f9cf366b795162536e",
+      "passed": 87,
+      "tests": [
+        "test_a01.AgentContextA01.test_get_returns_transformed_agent_matching_current_list",
+        "test_a02.AgentContextA02.test_missing_agent_get_rejects_with_public_message_and_plugin_remains_usable",
+        "test_a03.AgentContextA03.test_effect_get_and_list_match_for_current_location",
+        "test_a04.AgentContextA04.test_effect_get_and_list_leave_plugin_open_until_owner_dispose",
+        "test_a05.AgentContextA05.test_promise_agent_transform_is_preserved_across_reads",
+        "test_a06.AgentContextA06.test_promise_agent_get_error_does_not_break_later_reads",
+        "test_a07.AgentContextA07.test_effect_list_without_call_scope_returns_changed_agent_and_location",
+        "test_a08.AgentContextA08.test_failed_agent_transform_closes_only_its_plugin",
+        "test_a09.AgentContextA09.test_promise_agent_transform_reload_and_disposal",
+        "test_a10.AgentContextA10.test_failed_agent_transform_closes_only_its_plugin",
+        "test_a11.AgentContextA11.test_effect_agent_transform_reload_and_disposal",
+        "test_a12.AgentContextA12.test_agent_transform_failure_matches_a08_public_scenario",
+        "test_a12.AgentContextA12.test_effect_reload_keeps_registration_until_explicit_dispose_and_owner_close",
+        "test_a13.AgentContextA13.test_transform_registration_order_reload_and_disposal",
+        "test_a14.AgentContextA14.test_failed_agent_transform_is_isolated_and_redacted",
+        "test_a15.AgentContextA15.test_effect_registration_dispose_and_scoped_transform",
+        "test_a16.AgentContextA16.test_scope_finalizers_remove_transforms_after_failure_and_interruption",
+        "test_a17.AgentContextA17.test_default_transform_order_and_undefined_reset",
+        "test_a18.AgentContextA18.test_default_fallbacks_and_ineligible_catalog",
+        "test_a18.AgentContextA18.test_failed_default_change_rolls_back_to_healthy_fallback",
+        "test_a19.AgentContextA19.test_scoped_default_restores_persistent_default",
+        "test_a20.AgentContextA20.test_scope_finalizers_survive_error_interruption_reload_and_owner_close",
+        "test_a21.AgentContextA21.test_editor_get_follows_transform_order_reload_disposal_and_removal",
+        "test_a22.AgentContextA22.test_editor_get_during_transform_failure_isolates_the_failed_plugin",
+        "test_a23.AgentContextA23.test_editor_get_and_automatic_scoped_transform_cleanup",
+        "test_a24.AgentContextA24.test_editor_get_scope_cleanup_on_error_and_interruption",
+        "test_a25.AgentContextA25.test_editor_list_order_is_preserved_across_default_update_and_reload",
+        "test_a26.AgentContextA26.test_editor_list_during_transform_failure_isolates_the_failed_plugin",
+        "test_a27.AgentContextA27.test_editor_list_insertion_order_and_automatic_scope_cleanup",
+        "test_a28.AgentContextA28.test_editor_list_order_and_scope_cleanup_on_error_and_interruption",
+        "test_a29.AgentContextA29.test_update_observes_creation_and_replays_in_registration_order",
+        "test_a30.AgentContextA30.test_synchronous_update_failure_rolls_back_old_and_partial_contributions",
+        "test_a31.AgentContextA31.test_scoped_updates_replay_and_restore_the_persistent_agent",
+        "test_a32.AgentContextA32.test_scoped_updates_restore_after_error_and_fiber_interruption",
+        "test_a33.AgentContextA33.test_removing_the_selected_agent_uses_build_until_the_transform_is_disposed",
+        "test_a34.AgentContextA34.test_selected_agent_is_restored_after_a_removing_transform_fails",
+        "test_a35.AgentContextA35.test_scoped_removal_restores_selection_and_order_after_normal_exit",
+        "test_a36.AgentContextA36.test_scoped_removal_restores_selection_after_error_and_interruption",
+        "test_a37.AgentContextA37.test_promise_command_transform_preserves_order_until_disposed",
+        "test_a38.AgentContextA38.test_promise_command_list_survives_transform_failure_and_repeated_reads",
+        "test_a39.AgentContextA39.test_effect_command_list_preserves_owner_scope_after_transform_disposal",
+        "test_a40.AgentContextA40.test_effect_command_reads_keep_both_owners_open_until_transform_failure",
+        "test_a41.AgentContextA41.test_promise_reload_replays_only_active_transforms_once_in_registration_order",
+        "test_a42.AgentContextA42.test_promise_reload_succeeds_before_during_and_after_transform_failure",
+        "test_a43.AgentContextA43.test_effect_reload_replays_only_active_transforms_and_preserves_owner_scope",
+        "test_a44.AgentContextA44.test_effect_reload_keeps_owners_active_until_failure_and_finalizes_each_once",
+        "test_a45.AgentContextA45.test_promise_transform_order_survives_repeated_disposal",
+        "test_a46.AgentContextA46.test_promise_transform_failure_after_successful_reload_disables_only_its_owner",
+        "test_a47.AgentContextA47.test_effect_transform_scope_and_repeat_dispose_leave_primary_registered",
+        "test_a48.AgentContextA48.test_effect_command_transforms_are_finalized_on_failure_and_interruption",
+        "test_a49.AgentContextA49.test_promise_command_add_replaces_in_place_and_returns_map",
+        "test_a50.AgentContextA50.test_promise_command_add_before_transform_failure_leaves_no_partial_commands",
+        "test_a51.AgentContextA51.test_scoped_replacement_over_bridge",
+        "test_a51.AgentContextA51.test_scoped_replacement_over_http",
+        "test_a52.AgentContextA52.test_scoped_command_replacement_is_undone_on_error_and_interruption",
+        "test_a53.AgentContextA53.test_promise_skill_transform_appends_and_reloads_until_disposed",
+        "test_a54.AgentContextA54.test_promise_skill_failure_isolates_broken_plugin",
+        "test_a55.AgentContextA55.test_effect_skill_transform_appends_and_reloads_until_disposed",
+        "test_a56.AgentContextA56.test_effect_skill_failure_isolates_broken_plugin",
+        "test_a57.AgentContextA57.test_promise_skill_reload_replays_active_transforms_in_registration_order",
+        "test_a58.AgentContextA58.test_promise_skill_reload_isolates_failure_after_success",
+        "test_a59.AgentContextA59.test_effect_skill_reload_replays_only_active_transforms_in_registration_order",
+        "test_a60.AgentContextA60.test_effect_skill_reload_finalizes_only_failed_owner_after_success",
+        "test_a61.AgentContextA61.test_promise_skill_transform_order_survives_repeated_disposal",
+        "test_a62.AgentContextA62.test_promise_second_skill_transform_failure_after_replay",
+        "test_a63.AgentContextA63.test_effect_skill_transform_scope_and_repeated_disposal",
+        "test_a64.AgentContextA64.test_effect_skill_transforms_are_finalized_on_failure_and_interruption",
+        "test_a65.AgentContextA65.test_promise_skill_add_copies_and_replaces_in_place",
+        "test_a66.AgentContextA66.test_promise_skill_transform_fails_after_confirmed_add",
+        "test_a67.AgentContextA67.test_effect_scoped_skill_add_restores_previous_copy",
+        "test_a68.AgentContextA68.test_effect_skill_replacement_is_restored_on_failure_and_interruption",
+        "test_a69.AgentContextA69.test_promise_skill_get_tracks_missing_first_and_replaced_objects",
+        "test_a70.AgentContextA70.test_promise_skill_get_missing_existing_and_partial_before_failure",
+        "test_a71.AgentContextA71.test_effect_skill_get_inside_scope_and_in_new_callback_after_exit",
+        "test_a72.AgentContextA72.test_effect_skill_get_after_scope_failure_and_interruption",
+        "test_a73.AgentContextA73.test_promise_skill_list_snapshots_survive_insertion_and_replacement",
+        "test_a74.AgentContextA74.test_promise_skill_list_and_get_confirm_partial_entry_before_failure",
+        "test_a75.AgentContextA75.test_effect_skill_list_snapshots_before_replacement_inside_scope_and_after_exit",
+        "test_a76.AgentContextA76.test_effect_skill_list_snapshots_on_scope_failure_and_interruption",
+        "test_a77.AgentContextA77.test_promise_skill_update_in_place_and_transform_order",
+        "test_a78.AgentContextA78.test_promise_skill_update_throws_after_confirmed_mutation",
+        "test_a79.AgentContextA79.test_effect_skill_update_restores_original_after_scope_exit",
+        "test_a80.AgentContextA80.test_effect_skill_update_on_scope_failure_and_interruption",
+        "test_a81.AgentContextA81.test_promise_skill_remove_preserves_snapshot_and_transform_order",
+        "test_a82.AgentContextA82.test_promise_skill_remove_confirmed_before_failure",
+        "test_a83.AgentContextA83.test_effect_skill_remove_restores_original_after_scope_exit",
+        "test_a84.AgentContextA84.test_effect_skill_remove_on_scope_failure_and_interruption"
+      ],
+      "clean": true
+    },
+    "fixture_types": {
+      "command": "bun check --no-script --no-pretty --threads=3",
+      "exit_code": 0,
+      "sha256": "5d0ae5e8efa7bb83fa2baa4490c8690e4d5033fd6c326cd21e57bd5e3ff7d825"
+    }
+  },
+  "review": "Независимое ревью без замечаний."
+}
