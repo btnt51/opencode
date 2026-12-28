@@ -11,6 +11,7 @@ const definition = Rpc.define({
   id: "fixture.agent-context.a54.broken",
   methods: {
     ping: { input: {}, output: {} },
+    calls: { input: {}, output: {} },
     fail: { input: {}, output: {} },
   },
   events: {},
@@ -20,11 +21,13 @@ export default Plugin.define({
   id: "fixture.agent-context.a54.broken",
   async setup(ctx) {
     let armed = false
+    let secondCalls = 0
     const trace = `${ctx.location.directory}/a54-failure-trace`
     await ctx.skill.transform((editor) => {
       editor.add(skill({ id: "dc-broken", name: "DC Broken", path: "/tmp/dc-broken/SKILL.md", content: "broken" }))
     })
     await ctx.skill.transform((editor) => {
+      secondCalls += 1
       if (!armed) return
       appendFileSync(trace, "entered\n")
       const partial = skill({ id: "dc-partial", name: "DC Partial", path: "/tmp/dc-partial/SKILL.md", content: "partial" })
@@ -35,6 +38,7 @@ export default Plugin.define({
     })
     await ctx.rpc.register(definition, {
       ping: async () => "pong",
+      calls: async () => secondCalls,
       fail: async () => {
         armed = true
         return "armed"
