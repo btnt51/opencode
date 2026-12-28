@@ -22,17 +22,28 @@ const definition = Rpc.define({
 })
 
 function checkLists<T extends { provider: { id: string } }>(
-  entries: readonly T[],
-  again: readonly T[],
+  list: () => readonly T[],
   get: (id: string) => T | undefined,
 ) {
-  ok(Array.isArray(entries) && Array.isArray(again))
-  notStrictEqual(again, entries)
-  strictEqual(again.length, entries.length)
-  entries.forEach((entry, index) => {
-    strictEqual(again[index], entry)
-    strictEqual(get(entry.provider.id), entry)
-  })
+  const entries = list()
+  const second = list()
+  const third = list()
+  ok(Array.isArray(entries) && Array.isArray(second) && Array.isArray(third))
+  notStrictEqual(entries, second)
+  notStrictEqual(entries, third)
+  notStrictEqual(second, third)
+  strictEqual(entries.length, second.length)
+  strictEqual(entries.length, third.length)
+  strictEqual(second.length, third.length)
+  for (const [index, entry] of entries.entries()) {
+    strictEqual(entry, second[index])
+    strictEqual(entry, third[index])
+    strictEqual(second[index], third[index])
+    const current = get(entry.provider.id)
+    strictEqual(entry, current)
+    strictEqual(second[index], current)
+    strictEqual(third[index], current)
+  }
   return entries
 }
 
@@ -72,20 +83,21 @@ export default Plugin.define({
     }
     const a = await ctx.provider.transform((editor) => {
       calls.push("A")
-      const list = () => checkLists(editor.list(), editor.list(), (id) => editor.get(id))
+      const list = () => checkLists(() => editor.list(), (id) => editor.get(id))
       const before = records(list())
       original ??= structuredClone(before)
       deepStrictEqual(before, original)
       strictEqual(editor.get(x), undefined)
       strictEqual(editor.get(y), undefined)
       editor.add({ info: structuredClone(first), models: structuredClone(models) })
+      deepStrictEqual(records(list()), [...original, visibleRecord])
       editor.add({ info: structuredClone(other), models: structuredClone(hidden), sourceConnection: { ...env } })
       deepStrictEqual(records(list()), [...original, visibleRecord, hiddenRecord])
     })
     const b = await ctx.provider.transform((editor) => {
       calls.push("B")
       ok(original)
-      const list = () => checkLists(editor.list(), editor.list(), (id) => editor.get(id))
+      const list = () => checkLists(() => editor.list(), (id) => editor.get(id))
       const early = list()
       const references = [...early]
       deepStrictEqual(records(early), [...original, visibleRecord, hiddenRecord])
@@ -102,7 +114,7 @@ export default Plugin.define({
     const c = await ctx.provider.transform((editor) => {
       calls.push("C")
       ok(original)
-      const entries = checkLists(editor.list(), editor.list(), (id) => editor.get(id))
+      const entries = checkLists(() => editor.list(), (id) => editor.get(id))
       const expected = active === "ABC" ? [hiddenRecord] : [visibleRecord, hiddenRecord]
       deepStrictEqual(records(entries), [...original, ...expected])
       if (active === "ABC") strictEqual(editor.get(x), undefined)
