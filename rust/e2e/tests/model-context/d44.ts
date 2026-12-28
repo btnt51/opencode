@@ -272,11 +272,16 @@ export default Plugin.define({
         const before = [...calls]
         const failure = new Error("D44 scope failure")
         let inside: string[] = []
-        const error = yield* Effect.flip(Effect.scoped(Effect.gen(function* () {
+        const exit = yield* Effect.exit(Effect.scoped(Effect.gen(function* () {
           inside = yield* temporary
           changed = false
           return yield* Effect.fail(failure)
         })))
+        ok(Exit.isFailure(exit))
+        strictEqual(exit.cause.reasons.length, 1)
+        const reason = exit.cause.reasons[0]
+        ok(reason && Cause.isFailReason(reason))
+        const error = reason.error
         strictEqual(error, failure)
         strictEqual(error.message, "D44 scope failure")
         return yield* restored(before, inside, error.message)
