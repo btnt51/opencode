@@ -1,3 +1,4 @@
+import { deepStrictEqual } from "node:assert"
 import { appendFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin"
@@ -26,7 +27,9 @@ export default Plugin.define({
     await ctx.skill.transform((editor) => {
       if (!armed) return
       appendFileSync(trace, "entered\n")
-      editor.add(skill({ id: "dc-partial", name: "DC Partial", path: "/tmp/dc-partial/SKILL.md", content: "partial" }))
+      const partial = skill({ id: "dc-partial", name: "DC Partial", path: "/tmp/dc-partial/SKILL.md", content: "partial" })
+      editor.add(partial)
+      deepStrictEqual(editor.get(partial.id), partial)
       appendFileSync(trace, "added\n")
       throw new Error("A54 private callback failure")
     })

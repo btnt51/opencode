@@ -54,15 +54,20 @@ class AgentContextA54(unittest.TestCase):
                 self.assertEqual(initial["location"]["directory"], str(workspace))
                 self.assertIsInstance(initial["data"], list)
                 ids = {HEALTHY["id"], BROKEN["id"], "dc-partial"}
-                self.assertCountEqual(
-                    [entry for entry in initial["data"] if entry["id"] in ids], [HEALTHY, BROKEN],
+                self.assertEqual(
+                    [entry for entry in initial["data"] if entry["id"] in ids], [BROKEN, HEALTHY],
                 )
                 self.assertFalse(broken_marker.exists())
                 self.assertFalse(healthy_marker.exists())
                 self.assertCountEqual(invoke("plugins"), [active, {"id": broken, "status": "active"}])
                 self.assertFalse(trace.exists())
+                recovered = {
+                    "location": initial["location"],
+                    "data": [entry for entry in initial["data"] if entry["id"] != BROKEN["id"]],
+                }
                 self.assertEqual(invoke("fail", broken), "armed")
                 self.assertIs(invoke("reload"), True)
+                self.assertEqual(invoke("read"), recovered)
 
                 deadline = time.monotonic() + 5
                 while True:
@@ -82,10 +87,6 @@ class AgentContextA54(unittest.TestCase):
                         time.sleep(min(0.02, max(0, deadline - time.monotonic())))
                 self.assertLessEqual(time.monotonic(), deadline, "a54 RPC removal took over 5 seconds")
 
-                recovered = {
-                    "location": initial["location"],
-                    "data": [entry for entry in initial["data"] if entry["id"] != BROKEN["id"]],
-                }
                 self.assertEqual(invoke("ping"), "pong")
                 self.assertEqual(invoke("read"), recovered)
                 self.assertEqual(invoke("read"), recovered)
@@ -97,6 +98,7 @@ class AgentContextA54(unittest.TestCase):
                 ]
                 self.assertEqual(invoke("read"), recovered)
                 self.assertCountEqual(invoke("plugins"), after_failure)
+                self.assertEqual(invoke("ping"), "pong")
                 with self.assertRaisesRegex(AssertionError, CALL_FAILED):
                     invoke("ping", broken)
                 assert_single_failure()

@@ -64,6 +64,7 @@ test("Promise skill transform failure removes all skills and RPCs of the failed 
         await ctx.skill.transform((editor) => {
           if (!armed) return
           editor.add(partial)
+          expect(editor.get(partial.id)).toEqual(partial)
           added += 1
           throw new Error("A54 private callback failure")
         })
@@ -87,7 +88,7 @@ test("Promise skill transform failure removes all skills and RPCs of the failed 
         }
       },
     })
-    yield* plugins.activate([{ ...good, revision: "1" }, { ...broken, revision: "1" }])
+    yield* plugins.activate([{ ...broken, revision: "1" }, { ...good, revision: "1" }])
     yield* plugins.awaitActivation
     expect(yield* rpc.call(goodID, "ping", {})).toBe("pong")
     expect(yield* rpc.call(brokenID, "ping", {})).toBe("pong")
@@ -95,22 +96,25 @@ test("Promise skill transform failure removes all skills and RPCs of the failed 
     const initial = catalog(yield* read())
     const ids = [first.id, prior.id, partial.id]
     const entries = initial.data.filter((entry) => ids.includes(entry.id))
-    expect(entries).toHaveLength(2)
-    expect(entries).toContainEqual(first)
-    expect(entries).toContainEqual(prior)
+    expect(entries).toEqual([prior, first])
     expect(added).toBe(0)
     expect(cleanup).toEqual({ good: 0, broken: 0 })
 
+    const data = initial.data.filter((entry) => entry.id !== prior.id)
     expect(yield* rpc.call(brokenID, "fail", {})).toBe("armed")
     expect(yield* rpc.call(goodID, "reload", {})).toBe(true)
+    expect(yield* read()).toEqual({ location: initial.location, data })
     yield* plugins.awaitActivation
     expect(added).toBe(1)
-    const states = yield* plugins.list()
-    expect(states.find((entry) => entry.id === brokenID)?.state).toMatchObject({
-      status: "failed",
-      error: "Plugin disabled after skill.transform failed. Check server logs for details.",
+    const checkStates = () => Effect.gen(function* () {
+      const states = yield* plugins.list()
+      expect(states.find((entry) => entry.id === brokenID)?.state).toMatchObject({
+        status: "failed",
+        error: "Plugin disabled after skill.transform failed. Check server logs for details.",
+      })
+      expect(states.find((entry) => entry.id === goodID)?.state.status).toBe("active")
     })
-    expect(states.find((entry) => entry.id === goodID)?.state.status).toBe("active")
+    yield* checkStates()
     yield* Effect.gen(function* () {
       while (cleanup.broken === 0) yield* Effect.sleep("20 millis")
       expect(cleanup).toEqual({ good: 0, broken: 1 })
@@ -128,7 +132,6 @@ test("Promise skill transform failure removes all skills and RPCs of the failed 
       }
     }).pipe(Effect.timeout("5 seconds"))
     expect(yield* rpc.call(goodID, "ping", {})).toBe("pong")
-    const data = initial.data.filter((entry) => entry.id !== prior.id)
     expect(yield* read()).toEqual({ location: initial.location, data })
     expect(yield* read()).toEqual({ location: initial.location, data })
     expect(yield* rpc.call(goodID, "refresh", {})).toBe("ready")
@@ -137,6 +140,9 @@ test("Promise skill transform failure removes all skills and RPCs of the failed 
       location: initial.location,
       data: data.map((entry) => entry.id === first.id ? { ...first, content: "second" } : entry),
     })
+    yield* checkStates()
+    expect(yield* rpc.call(goodID, "ping", {})).toBe("pong")
+    expect((yield* Effect.flip(rpc.call(brokenID, "ping", {}))).type).toBe("rpc.unavailable")
     expect(added).toBe(1)
     expect(cleanup).toEqual({ good: 0, broken: 1 })
     yield* plugins.close(Exit.void)
