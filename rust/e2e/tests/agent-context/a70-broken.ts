@@ -10,6 +10,7 @@ const skill = Schema.decodeUnknownSync(Skill.Info)
 const definition = Rpc.define({
   id: "fixture.agent-context.a70.broken",
   methods: {
+    baseline: { input: {}, output: {} },
     ping: { input: {}, output: {} },
     calls: { input: {}, output: {} },
     fail: { input: {}, output: {} },
@@ -20,6 +21,8 @@ const definition = Rpc.define({
 export default Plugin.define({
   id: "fixture.agent-context.a70.broken",
   async setup(ctx) {
+    const baseline = await ctx.skill.list()
+    strictEqual(baseline.data.some((entry) => entry.id === "dc-missing"), false)
     let armed = false
     let secondCalls = 0
     const trace = `${ctx.location.directory}/a70-failure-trace`
@@ -42,6 +45,7 @@ export default Plugin.define({
       throw new Error("A70 private callback failure")
     })
     await ctx.rpc.register(definition, {
+      baseline: async () => baseline,
       ping: async () => "pong",
       calls: async () => secondCalls,
       fail: async () => {
