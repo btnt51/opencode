@@ -4,7 +4,7 @@ import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin/effect"
 import { Location } from "@opencode/schema/location"
 import { Skill } from "@opencode/schema/skill"
-import { Deferred, Effect, Fiber, Schema } from "effect"
+import { Cause, Deferred, Effect, Exit, Fiber, Schema } from "effect"
 
 const skill = Schema.decodeUnknownSync(Skill.Info)
 const catalog = Location.response(Schema.Array(Skill.Info))
@@ -52,11 +52,13 @@ export default Plugin.define({
       strictEqual(editor.add(other), undefined)
       notStrictEqual(editor.get(other.id), other)
       const entries = editor.list()
+      const again = editor.list()
       deepStrictEqual(entries, [...baseline.data, first, other])
       strictEqual(entries.at(-2), current)
       strictEqual(entries.at(-1), editor.get(other.id))
-      const again = editor.list()
       notStrictEqual(again, entries)
+      strictEqual(again.length, entries.length)
+      deepStrictEqual(again, entries)
       entries.forEach((entry, index) => strictEqual(again[index], entry))
       calls.primary += 1
     })
@@ -74,7 +76,12 @@ export default Plugin.define({
         notStrictEqual(current, previous)
         deepStrictEqual(current, second)
         const entries = editor.list()
+        const again = editor.list()
         deepStrictEqual(entries, [...baseline.data, second, other])
+        notStrictEqual(again, entries)
+        strictEqual(again.length, entries.length)
+        deepStrictEqual(again, entries)
+        entries.forEach((entry, index) => strictEqual(again[index], entry))
         strictEqual(entries.at(-2), current)
         strictEqual(entries.at(-1), y)
         strictEqual(editor.get(other.id), y)
@@ -111,9 +118,14 @@ export default Plugin.define({
         })))
         const inside = yield* Deferred.await(ready)
         deepStrictEqual(inside.data, [...baseline.data, second, other])
+        const visible = yield* ctx.skill.list()
+        deepStrictEqual(visible, inside)
+        strictEqual(existsSync(`${ctx.location.directory}/a68-interrupt-marker`), false)
         yield* Fiber.interrupt(fiber)
+        const exit = yield* Fiber.await(fiber)
+        strictEqual(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause), true)
         return inside
-      }),
+      }).pipe(Effect.orDie),
       reload: () => Effect.gen(function* () {
         const before = { ...calls }
         const result = yield* ctx.skill.reload()
