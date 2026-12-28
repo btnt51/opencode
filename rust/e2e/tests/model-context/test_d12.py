@@ -11,7 +11,7 @@ from finalizer_markers import assert_single_marker, wait_for_single_marker
 ROOT, RUST_BIN, BUN, HOST = settings()
 BROKEN = "fixture.model-context.d12.broken"
 HEALTHY = "fixture.model-context.d12.healthy"
-CALL_FAILED = r"public bridge operation rpc\.call failed with code CALL_FAILED\b"
+CALL_FAILED = r"\Apublic bridge operation rpc\.call failed with code CALL_FAILED\Z"
 PLUGIN = Path(__file__).with_name("d12.ts").resolve()
 
 
@@ -56,8 +56,8 @@ class ModelContextD12(unittest.TestCase):
                 for dispose, expected in (("disposeA", ["B"]), ("disposeB", [])):
                     removed = invoke(dispose)
                     self.assertEqual(removed["before"], calls)
-                    self.assertEqual(removed["after"][:len(calls)], calls)
-                    calls = removed["after"]
+                    calls = [*calls, *expected]
+                    self.assertEqual(removed["after"], calls)
                     self.assertEqual(invoke("read"), {"before": calls, "list": baseline, "after": calls})
                     calls = check_reload(calls, expected)
                     self.assertEqual(invoke(dispose), {"before": calls, "after": calls})
@@ -92,6 +92,22 @@ class ModelContextD12(unittest.TestCase):
                     )
                     self.assertFalse(healthy.exists())
                     return result
+
+                def check_disabled_rpc(deadline=None):
+                    while True:
+                        timeout = 5000 if deadline is None else int((deadline - time.monotonic()) * 1000)
+                        self.assertGreater(timeout, 0, "deadline expired waiting for RPC removal")
+                        try:
+                            bridge.call(
+                                "rpc.call", instance=instance, rpcID=BROKEN, method="ping", input={},
+                                timeoutMs=timeout, timeout=timeout / 1000,
+                            )
+                        except AssertionError as error:
+                            self.assertRegex(str(error), CALL_FAILED)
+                            return
+                        if deadline is None:
+                            self.fail("disabled plugin RPC succeeded after second reload")
+                        time.sleep(min(0.02, max(0, deadline - time.monotonic())))
 
                 baseline = invoke("baseline", BROKEN)
                 self.assertEqual(set(baseline), {"location", "data"})
@@ -151,10 +167,7 @@ class ModelContextD12(unittest.TestCase):
                         break
                     time.sleep(min(0.02, max(0, deadline - time.monotonic())))
                 self.assertIn("provider.transform", state["error"])
-                with self.assertRaisesRegex(AssertionError, CALL_FAILED):
-                    while True:
-                        invoke("ping", BROKEN, deadline)
-                        time.sleep(min(0.02, max(0, deadline - time.monotonic())))
+                check_disabled_rpc(deadline)
                 wait_for_single_marker(broken, timeout=deadline - time.monotonic())
                 self.assertLessEqual(time.monotonic(), deadline)
                 check_failure()
@@ -170,8 +183,7 @@ class ModelContextD12(unittest.TestCase):
                 state = invoke("status")
                 self.assertEqual(state["status"], "failed")
                 self.assertIn("provider.transform", state["error"])
-                with self.assertRaisesRegex(AssertionError, CALL_FAILED):
-                    invoke("ping", BROKEN)
+                check_disabled_rpc()
                 check_reads(calls + 3, recovered)
                 check_failure()
                 self.assertFalse(healthy.exists())
