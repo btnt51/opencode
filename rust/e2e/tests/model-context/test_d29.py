@@ -51,13 +51,14 @@ class ModelContextD29(unittest.TestCase):
 
                 def check_reads(active):
                     visible = updated if active == "ABC" else x
+                    hidden = {**y, "name": "Updated Y"} if active == "ABC" else y
                     entries = [*baseline["data"], visible] if active else baseline["data"]
                     for _ in range(2):
                         read = invoke("read")
                         self.assertEqual(read["before"], calls)
                         self.assertEqual(read["after"], calls)
                         self.assertEqual(read["x"], {"location": location, "data": visible} if active else None)
-                        self.assertEqual(read["y"], {"location": location, "data": y} if active else None)
+                        self.assertEqual(read["y"], {"location": location, "data": hidden} if active else None)
                         self.assertEqual(set(read["list"]), {"location", "data"})
                         self.assertEqual(read["list"]["location"], location)
                         self.assertCountEqual(read["list"]["data"], entries)
