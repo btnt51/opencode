@@ -75,16 +75,22 @@ export default Plugin.define({
       provider: Provider.Info
       models: ReadonlyMap<string, Model.Info>
       sourceConnection?: unknown
-    }>(entries: readonly T[], get: (id: string) => T | undefined, expected?: Provider.Info,
-      expectedModels: Model.Info[] = [], hasY = true) {
-      const records = structuredClone(entries.map((entry) => ({
-        provider: entry.provider, models: [...entry.models], sourceConnection: entry.sourceConnection,
-      })))
-      original ??= records
-      const current = get(x)
+    }>(
+      get: (id: string) => T | undefined,
+      list: () => readonly T[],
+      expected?: Provider.Info,
+      expectedModels: Model.Info[] = [],
+      state: "missing" | "added" | "present" = "present",
+    ) {
+      const addedY = state === "added"
+      const hasY = state !== "missing"
+      const target = get(addedY ? y : x)
+      const current = addedY ? get(x) : target
       if (expected) {
         ok(current)
-        strictEqual(current, entries[original.length])
+        deepStrictEqual(current.provider, expected)
+        deepStrictEqual([...current.models], expectedModels.map((model) => [model.id, model]))
+        strictEqual(current.sourceConnection, undefined)
         for (const model of models) {
           deepStrictEqual(current.models.get(model.id), expectedModels.find((item) => item.id === model.id))
         }
@@ -92,7 +98,22 @@ export default Plugin.define({
         strictEqual(current, undefined)
         strictEqual(get(x), undefined)
       }
-      strictEqual(get(y), hasY ? entries.at(-1) : undefined)
+      const second = addedY ? target : get(y)
+      if (hasY) {
+        ok(second)
+        deepStrictEqual(second.provider, other)
+        deepStrictEqual([...second.models], [])
+        deepStrictEqual(second.sourceConnection, env)
+      } else {
+        strictEqual(second, undefined)
+      }
+      const entries = checkLists(list(), list(), get)
+      const records = entries.map((entry) => ({
+        provider: entry.provider, models: [...entry.models], sourceConnection: entry.sourceConnection,
+      }))
+      original ??= structuredClone(records)
+      if (expected) strictEqual(current, entries[original.length])
+      if (hasY) strictEqual(second, entries.at(-1))
       deepStrictEqual(records, [
         ...original,
         ...(expected ? [{
@@ -106,7 +127,7 @@ export default Plugin.define({
       calls.push("A")
       const get = (id: string) => editor.get(id)
       const inspect = (provider?: Provider.Info, expected?: Model.Info[], hasY = false) =>
-        check(checkLists(editor.list(), editor.list(), get), get, provider, expected, hasY)
+        check(get, () => editor.list(), provider, expected, hasY ? "added" : "missing")
       step("A.missing", () => {
         inspect()
         inspect()
@@ -144,9 +165,9 @@ export default Plugin.define({
       calls.push("B")
       const get = (id: string) => editor.get(id)
       step("B.remove", () => {
-        check(checkLists(editor.list(), editor.list(), get), get, updated, final)
+        check(get, () => editor.list(), updated, final)
         editor.remove(x)
-        check(checkLists(editor.list(), editor.list(), get), get)
+        check(get, () => editor.list())
       })
     })
     let active = "ABC"
@@ -154,7 +175,7 @@ export default Plugin.define({
       calls.push("C")
       const get = (id: string) => editor.get(id)
       step("C.observe", () => {
-        check(checkLists(editor.list(), editor.list(), get), get, active === "ABC" ? undefined : updated, final)
+        check(get, () => editor.list(), active === "ABC" ? undefined : updated, final)
       })
     })
     const byID = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id)
