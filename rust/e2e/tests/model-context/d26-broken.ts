@@ -1,5 +1,5 @@
 import { deepStrictEqual, notStrictEqual, ok, strictEqual } from "node:assert"
-import { appendFileSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, writeFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { serialize } from "node:v8"
 import { Plugin, Rpc } from "@opencode/plugin"
@@ -48,12 +48,27 @@ export default Plugin.define({
     const partial = info({ id: "d26-partial", name: "D26 partial", activation: "enabled", package: "" })
     const first = { ...Model.Info.default(prior.id, Model.ID.make("d26-first")), name: "first" }
     const second = { ...Model.Info.default(partial.id, Model.ID.make("d26-second")), name: "second" }
+    let original: unknown[] | undefined
+    const records = (items: readonly {
+      provider: Provider.Info
+      models: ReadonlyMap<string, Model.Info>
+      sourceConnection?: unknown
+    }[]) => items.map((entry) => ({
+      provider: entry.provider, models: [...entry.models], sourceConnection: entry.sourceConnection,
+    }))
     let armed = false
     const calls = { first: 0, second: 0 }
     await ctx.provider.transform((editor) => {
       if (armed) appendFileSync(`${prefix}-journal`, "first\n")
       calls.first += 1
+      if (!original) {
+        original = structuredClone(records(editor.list()))
+        writeFileSync(`${location.directory}/d26-editor`, serialize(original))
+      }
       strictEqual(editor.add({ info: { ...prior }, models: [structuredClone(first)] }), undefined)
+      const entries = editor.list()
+      deepStrictEqual(entries.at(-1)?.provider, prior)
+      deepStrictEqual(records(entries.slice(0, -1)), original)
     })
     await ctx.provider.transform((editor) => {
       if (armed) appendFileSync(`${prefix}-journal`, "second\n")
@@ -67,10 +82,9 @@ export default Plugin.define({
       strictEqual(previous.sourceConnection, undefined)
       strictEqual(editor.get(partial.id), undefined)
       if (!armed) return
-      const records = (items: typeof before) => items.map((entry) => ({
-        provider: entry.provider, models: [...entry.models], sourceConnection: entry.sourceConnection,
-      }))
-      const snapshot = structuredClone(records(before))
+      ok(original)
+      const snapshot = [...original, { provider: prior, models: [[first.id, first]], sourceConnection: undefined }]
+      deepStrictEqual(records(before), snapshot)
       editor.add({ info: { ...partial }, models: [structuredClone(second)] })
       const entries = list()
       const retained = entries.at(-2)
@@ -92,7 +106,12 @@ export default Plugin.define({
         partial: observed.provider,
         models: [...retained.models, ...observed.models].map(([key, model]) => [key, model.id, model.providerID]),
       }
-      appendFileSync(`${prefix}-trace`, JSON.stringify(trace) + "\n")
+      const markers = {
+        broken: existsSync(`${prefix}-marker`),
+        healthy: existsSync(`${location.directory}/d26-healthy-marker`),
+      }
+      deepStrictEqual(markers, { broken: false, healthy: false })
+      appendFileSync(`${prefix}-trace`, JSON.stringify({ ...trace, markers }) + "\n")
       throw new Error("D26 failure after editor.list")
     })
     await ctx.rpc.register(definition, {
