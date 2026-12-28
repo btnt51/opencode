@@ -40,29 +40,33 @@ class AgentContextA55(unittest.TestCase):
                     self.assertFalse(marker.exists())
                     return result
 
-                baseline = invoke("baseline")
+                def catalog(method="read"):
+                    result = invoke(method)
+                    self.assertIsInstance(result["data"], list)
+                    self.assertEqual([entry for entry in result["data"] if entry["id"] == CONTROL["id"]], [CONTROL])
+                    return result
+
+                baseline = catalog("baseline")
                 self.assertEqual(baseline["location"]["directory"], str(workspace))
-                self.assertIsInstance(baseline["data"], list)
                 self.assertEqual(baseline["data"][-1:], [CONTROL])
-                self.assertEqual(baseline["data"].count(CONTROL), 1)
                 self.assertNotIn(SKILL["id"], [entry["id"] for entry in baseline["data"]])
                 expected = {"location": baseline["location"], "data": [*baseline["data"], SKILL]}
                 initial = invoke("calls")["calls"]
-                self.assertEqual(invoke("read"), expected)
-                self.assertEqual(invoke("read"), expected)
+                self.assertEqual(catalog(), expected)
+                self.assertEqual(catalog(), expected)
                 self.assertEqual(invoke("calls")["calls"], initial)
 
                 replay = invoke("reload")
                 self.assertIs(replay["isUndefined"], True)
                 self.assertGreater(replay["calls"], initial)
-                self.assertEqual(invoke("read"), expected)
+                self.assertEqual(catalog(), expected)
                 self.assertEqual(invoke("calls")["calls"], replay["calls"])
 
                 disposed = invoke("disposeTransform")
                 restored = invoke("reload")
                 self.assertIs(restored["isUndefined"], True)
                 self.assertEqual(restored["calls"], disposed["calls"])
-                after = invoke("read")
+                after = catalog()
                 self.assertEqual(after["data"][-1:], [CONTROL])
                 self.assertEqual(after, baseline)
                 self.assertEqual(invoke("calls"), disposed)
