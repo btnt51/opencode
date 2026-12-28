@@ -106,11 +106,14 @@ export default Plugin.define({
       read: () => read("A"),
       failScope: () => Effect.gen(function* () {
         const before = [...calls]
+        const failure = new Error("D16 scope failure")
         let inside: string[] = []
         const error = yield* Effect.flip(Effect.scoped(Effect.gen(function* () {
           inside = yield* temporary
-          return yield* Effect.fail(new Error("D16 scope failure"))
+          return yield* Effect.fail(failure)
         })))
+        strictEqual(error, failure)
+        strictEqual(error.message, "D16 scope failure")
         return yield* restored(before, inside, error.message)
       }),
       interruptScope: () => Effect.gen(function* () {
