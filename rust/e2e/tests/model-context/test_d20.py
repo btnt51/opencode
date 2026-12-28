@@ -45,7 +45,7 @@ class ModelContextD20(unittest.TestCase):
                 y = {"id": "d20-aa-y", "name": "Y", "activation": "enabled", "package": ""}
                 x = {
                     "id": "d20-zz-x", "name": "X", "activation": "enabled", "package": "",
-                    "headers": {"x-fixture": "before"},
+                    "headers": {"x-fixture": "before"}, "body": {"legacy": True},
                 }
 
                 def check_read(result, calls):
@@ -69,9 +69,12 @@ class ModelContextD20(unittest.TestCase):
                 self.assertEqual(result["outcome"], outcome)
                 self.assertEqual(result["before"], calls)
                 inside = result["inside"]
-                self.assertEqual(inside[:len(calls)], calls)
-                self.assertIn("B", inside[len(calls):])
-                restored = [*inside, "A"]
+                before_c = result["beforeC"]
+                self.assertEqual(before_c[:len(calls)], calls)
+                self.assertIn("B", before_c[len(calls):])
+                self.assertEqual(inside[:len(before_c)], before_c)
+                self.assertIn("C", inside[len(before_c):])
+                restored = [*inside, "A", "C"]
                 self.assertEqual(result["after"], restored)
                 check_read(result["restored"], restored)
                 for _ in range(2):
@@ -80,10 +83,15 @@ class ModelContextD20(unittest.TestCase):
                 replay = invoke("reload")
                 self.assertIs(replay["isUndefined"], True)
                 self.assertEqual(replay["before"], restored)
-                after = [*restored, "A"]
+                after = [*restored, "A", "C"]
                 self.assertEqual(replay["after"], after)
                 for _ in range(2):
                     check_read(invoke("read"), after)
+                cleanup = invoke("cleanup")
+                self.assertEqual(cleanup["before"], after)
+                self.assertEqual(cleanup["afterC"], [*after, "A"])
+                self.assertEqual(cleanup["afterA"], cleanup["afterC"])
+                self.assertEqual(cleanup["list"], baseline)
                 assert_single_marker(self, scope)
                 self.assertFalse(owner.exists())
 
