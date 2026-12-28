@@ -34,6 +34,7 @@ const scope = {
 const definition = Rpc.define({
   id,
   methods: {
+    steps: { input: Schema.Unknown, output: Schema.Array(journal) },
     baseline: { input: Schema.Unknown, output: catalog },
     read: { input: Schema.Unknown, output: reading },
     failScope: scope,
@@ -89,21 +90,19 @@ export default Plugin.define({
       provider: Provider.Info
       models: ReadonlyMap<string, Model.Info>
       sourceConnection?: unknown
-    }>(entries: readonly T[], get: (id: string) => T | undefined, expected?: Provider.Info,
-      expectedModels: Model.Info[] = [], hasY = true, boundary = true) {
-      if (boundary || !original) {
-        const records = entries.slice(0, original?.length ?? entries.length).map((entry) => ({
-          provider: entry.provider, models: [...entry.models], sourceConnection: entry.sourceConnection,
-        }))
-        if (original) deepStrictEqual(records, original)
-        original ??= structuredClone(records)
-      }
-      ok(original)
-      strictEqual(entries.length, original.length + Number(!!expected) + Number(hasY))
-      const current = get(x)
+    }>(
+      get: (id: string) => T | undefined,
+      list: () => readonly T[],
+      expected?: Provider.Info,
+      expectedModels: Model.Info[] = [],
+      state: "missing" | "added" | "present" = "present",
+    ) {
+      const addedY = state === "added"
+      const hasY = state !== "missing"
+      const target = get(addedY ? y : x)
+      const current = addedY ? get(x) : target
       if (expected) {
         ok(current)
-        strictEqual(current, entries[original.length])
         deepStrictEqual(current.provider, expected)
         deepStrictEqual([...current.models], expectedModels.map((model) => [model.id, model]))
         strictEqual(current.sourceConnection, undefined)
@@ -114,40 +113,30 @@ export default Plugin.define({
         strictEqual(current, undefined)
         strictEqual(get(x), undefined)
       }
-      const second = get(y)
-      if (!hasY) return strictEqual(second, undefined)
-      ok(second)
-      strictEqual(second, entries.at(-1))
-      deepStrictEqual(second.provider, other)
-      deepStrictEqual([...second.models], [])
-      deepStrictEqual(second.sourceConnection, env)
+      const second = addedY ? target : get(y)
+      if (hasY) {
+        ok(second)
+        deepStrictEqual(second.provider, other)
+        deepStrictEqual([...second.models], [])
+        deepStrictEqual(second.sourceConnection, env)
+      } else {
+        strictEqual(second, undefined)
+      }
+      const entries = checkLists(list(), list(), get)
+      const records = entries.map((entry) => ({
+        provider: entry.provider, models: [...entry.models], sourceConnection: entry.sourceConnection,
+      }))
+      original ??= structuredClone(records)
+      if (expected) strictEqual(current, entries[original.length])
+      if (hasY) strictEqual(second, entries.at(-1))
+      strictEqual(Bun.deepEquals(records, [
+        ...original,
+        ...(expected ? [{
+          provider: expected, models: expectedModels.map((model) => [model.id, model]), sourceConnection: undefined,
+        }] : []),
+        ...(hasY ? [{ provider: other, models: [], sourceConnection: env }] : []),
+      ], true), true)
     }
-    const a = yield* ctx.provider.transform((editor) => {
-      calls.push("A")
-      const get = (id: string) => editor.get(id)
-      const inspect = (provider?: Provider.Info, expected?: Model.Info[], hasY = false) =>
-        check(checkLists(editor.list(), editor.list(), get), get, provider, expected, hasY, !provider || hasY)
-      inspect()
-      strictEqual(editor.list().length, original?.length)
-      editor.add({ info: structuredClone(first), models: [structuredClone(one)] })
-      inspect(first, [one])
-      editor.models.set(x, structuredClone(models))
-      inspect(first, models)
-      editor.models.update(x, one.id, (model) => {
-        model.name = "updated"
-      })
-      inspect(first, [changed, two, three])
-      editor.models.remove(x, two.id)
-      inspect(first, final)
-      editor.update(x, (provider) => {
-        provider.name = "updated"
-      })
-      inspect(updated, final)
-      editor.add({ info: { ...other }, models: [], sourceConnection: { ...env } })
-      inspect(updated, final, true)
-    })
-    const outer = yield* Effect.scope
-    let observer: typeof a | undefined
     const byID = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id)
     const read = (name: "A" | "AB") => Effect.gen(function* () {
       const before = [...calls]
@@ -178,6 +167,70 @@ export default Plugin.define({
       const result = yield* ctx.provider.reload()
       return { before, isUndefined: result === undefined, after: [...calls] }
     }).pipe(Effect.orDie)
+    const baselineRead = () => Effect.gen(function* () {
+      const list = yield* ctx.provider.list()
+      deepStrictEqual(list, { location: ctx.location, data: baseline.data })
+      for (const providerID of [x, y]) {
+        yield* ctx.provider.get({ providerID }).pipe(Effect.match({
+          onFailure: (error) => {
+            ok(error instanceof Error)
+            strictEqual(error.message, `Provider not found: ${providerID}`)
+          },
+          onSuccess: () => { throw new Error("Disposed provider still available") },
+        }))
+      }
+      return list
+    }).pipe(Effect.orDie)
+    const steps: string[][] = []
+    const completed = yield* Effect.scoped(Effect.gen(function* () {
+      yield* ctx.provider.transform((editor) => {
+        const log: string[] = []
+        steps.push(log)
+        const get = (id: string) => editor.get(id)
+        const inspect = (provider?: Provider.Info, expected?: Model.Info[], hasY = false) =>
+          check(get, () => editor.list(), provider, expected, hasY ? "added" : "missing")
+        inspect()
+        strictEqual(editor.list().length, original?.length)
+        log.push("missing")
+        editor.add({ info: structuredClone(first), models: [structuredClone(one)] })
+        inspect(first, [one])
+        log.push("add X")
+        editor.models.set(x, structuredClone(models))
+        inspect(first, models)
+        log.push("models.set")
+        editor.models.update(x, one.id, (model) => {
+          model.name = "updated"
+        })
+        inspect(first, [changed, two, three])
+        log.push("models.update")
+        editor.models.remove(x, two.id)
+        inspect(first, final)
+        log.push("models.remove")
+        editor.update(x, (provider) => {
+          provider.name = "updated"
+        })
+        inspect(updated, final)
+        log.push("update X")
+        editor.add({ info: { ...other }, models: [], sourceConnection: { ...env } })
+        inspect(updated, final, true)
+        log.push("add Y")
+      })
+      yield* read("A")
+      ok(steps.length)
+      return structuredClone(steps)
+    }))
+    yield* baselineRead()
+    deepStrictEqual(steps, completed)
+    const a = yield* ctx.provider.transform((editor) => {
+      calls.push("A")
+      const get = (id: string) => editor.get(id)
+      editor.add({ info: structuredClone(updated), models: structuredClone(final) })
+      check(get, () => editor.list(), updated, final, "missing")
+      editor.add({ info: { ...other }, models: [], sourceConnection: { ...env } })
+      check(get, () => editor.list(), updated, final, "added")
+    })
+    const outer = yield* Effect.scope
+    let observer: typeof a | undefined
     yield* read("A")
     let beforeC: string[] = []
     let removed = true
@@ -187,16 +240,16 @@ export default Plugin.define({
       yield* ctx.provider.transform((editor) => {
         calls.push("B")
         const get = (id: string) => editor.get(id)
-        check(checkLists(editor.list(), editor.list(), get), get, updated, final)
+        check(get, () => editor.list(), updated, final)
         editor.remove(x)
-        check(checkLists(editor.list(), editor.list(), get), get)
+        check(get, () => editor.list())
       })
 
       beforeC = [...calls]
       const c = yield* ctx.provider.transform((editor) => {
         calls.push("C")
         const get = (id: string) => editor.get(id)
-        check(checkLists(editor.list(), editor.list(), get), get, removed ? undefined : updated, final)
+        check(get, () => editor.list(), removed ? undefined : updated, final)
       }).pipe(Effect.provideService(Scope.Scope, outer))
       observer = c
       const visible = yield* read("AB")
@@ -219,6 +272,10 @@ export default Plugin.define({
       return { before, beforeC, inside, reload: replayResult, after, outcome, restored: yield* read("A") }
     })
     yield* ctx.rpc.register(definition, {
+      steps: () => Effect.sync(() => {
+        deepStrictEqual(steps, completed)
+        return steps
+      }),
       baseline: () => Effect.succeed(baseline),
       read: () => read("A"),
       reload,
@@ -231,17 +288,7 @@ export default Plugin.define({
         deepStrictEqual(calls, afterC)
         yield* a.dispose
         const afterA = [...calls]
-        const list = yield* ctx.provider.list()
-        deepStrictEqual(list, { location: ctx.location, data: baseline.data })
-        for (const providerID of [x, y]) {
-          yield* ctx.provider.get({ providerID }).pipe(Effect.match({
-            onFailure: (error) => {
-              ok(error instanceof Error)
-              strictEqual(error.message, `Provider not found: ${providerID}`)
-            },
-            onSuccess: () => { throw new Error("Disposed provider still available") },
-          }))
-        }
+        const list = yield* baselineRead()
         deepStrictEqual(calls, afterA)
         return { before, afterC, afterA, list }
       }).pipe(Effect.orDie),
