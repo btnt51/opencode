@@ -2511,3 +2511,17 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.skill.transform.error](../../specs/evidence/rust-m5/6-011.skill.transform.error/attempt-03.json) · editor.get подтвердил вставку до исключения. Первое чтение после reload уже без обоих вкладов.
 - [M5.10.r.skill.transform.scope](../../specs/evidence/rust-m5/6-012.skill.transform.scope/attempt-02.json) · Второе снятие B не меняет ни журнал, ни список. Временный навык удаляется при закрытии области.
 - [M5.10.r.skill.transform.finalizer](../../specs/evidence/rust-m5/6-012.skill.transform.finalizer/attempt-02.json) · При видимом навыке нет маркера. После ошибки и прерывания reload вызывает постоянный обработчик один раз и не вызывает временные.
+### E6-A8. Добавление и чтение навыков в редакторе
+
+- [M5.09.r.editor.skill.add.transform-order](../../specs/evidence/rust-m5/6-011.editor.skill.add.transform-order/attempt-02.json) · Оба обработчика проверили равенство длины, значений и ссылок в последовательных чтениях.
+- [M5.09.r.editor.skill.add.error](../../specs/evidence/rust-m5/6-011.editor.skill.add.error/attempt-02.json) · Проверен полный исходный каталог и общий срок 5 секунд для чтения, статуса, снятия RPC и завершения.
+- [M5.10.r.editor.skill.add.scope](../../specs/evidence/rust-m5/6-012.editor.skill.add.scope/attempt-02.json) · Постоянный и временный обработчики сравнили длину, значения и ссылки двух массивов.
+- [M5.10.r.editor.skill.add.finalizer](../../specs/evidence/rust-m5/6-012.editor.skill.add.finalizer/attempt-02.json) · Родитель увидел временную версию до прерывания. Завершение содержит только прерывание, без сбоя финализатора.
+- [M5.09.r.editor.skill.get.transform-order](../../specs/evidence/rust-m5/6-011.editor.skill.get.transform-order/attempt-03.json) · Самостоятельные плагин и тест A69 проверили get отсутствующего ID, first, second, ссылки и восстановление без зависимости от A65.
+- [M5.09.r.editor.skill.get.error](../../specs/evidence/rust-m5/6-011.editor.skill.get.error/attempt-02.json) · До регистраций отсутствуют тестовые ID. После ошибки каталог соответствует исходному с сохранением здорового навыка.
+- [M5.10.r.editor.skill.get.scope](../../specs/evidence/rust-m5/6-012.editor.skill.get.scope/attempt-02.json) · Все три обработчика подтвердили равенство длины, значений и ссылок в последовательных чтениях.
+- [M5.10.r.editor.skill.get.finalizer](../../specs/evidence/rust-m5/6-012.editor.skill.get.finalizer/attempt-02.json) · Родитель подтвердил замену перед прерыванием. Причина завершения только прерывание. Все повторные массивы полностью совпали.
+- [M5.09.r.editor.skill.list.transform-order](../../specs/evidence/rust-m5/6-011.editor.skill.list.transform-order/attempt-01.json) · Старые массивы сохранили длину и значения, новые вернули текущие объекты в порядке вставки.
+- [M5.09.r.editor.skill.list.error](../../specs/evidence/rust-m5/6-011.editor.skill.list.error/attempt-02.json) · До вставки список содержит исходный каталог и запись виновника. Частичная вставка не меняет прежний снимок, после сбоя откат подтверждён.
+- [M5.10.r.editor.skill.list.scope](../../specs/evidence/rust-m5/6-012.editor.skill.list.scope/attempt-02.json) · Снимки до вставок, после X и после Y проверены повторно. Старые массивы сохранили длину и значения.
+- [M5.10.r.editor.skill.list.finalizer](../../specs/evidence/rust-m5/6-012.editor.skill.list.finalizer/attempt-02.json) · Снимки до и после вставок сохранены. Родитель прочитал живой каталог, завершение дочерней задачи содержит только прерывание.
