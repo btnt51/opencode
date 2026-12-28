@@ -51,8 +51,8 @@ class ModelContextD11(unittest.TestCase):
                 for dispose, expected in (("disposeA", ["B"]), ("disposeB", [])):
                     removed = invoke(dispose)
                     self.assertEqual(removed["before"], calls)
-                    self.assertEqual(removed["after"][:len(calls)], calls)
-                    calls = removed["after"]
+                    calls = [*calls, *expected]
+                    self.assertEqual(removed["after"], calls)
                     self.assertEqual(invoke("read"), {"before": calls, "list": baseline, "after": calls})
                     calls = check_reload(calls, expected)
                     self.assertEqual(invoke(dispose), {"before": calls, "after": calls})

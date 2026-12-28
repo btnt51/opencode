@@ -1,3 +1,4 @@
+import { deepStrictEqual, ok } from "node:assert"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin/effect"
 import { Location } from "@opencode/schema/location"
@@ -26,7 +27,10 @@ export default Plugin.define({
   effect: (ctx) => Effect.gen(function* () {
     const marker = `${ctx.location.directory}/d11-marker`
     yield* Effect.addFinalizer(() => Effect.promise(() => appendFile(marker, "finalized\n")))
-    const baseline = structuredClone(yield* ctx.provider.list())
+    const initial = yield* ctx.provider.list()
+    deepStrictEqual(initial, { location: ctx.location, data: initial.data })
+    ok(Array.isArray(initial.data))
+    const baseline = structuredClone(initial)
     const calls: string[] = []
     const a = yield* ctx.provider.transform(() => {
       calls.push("A")
@@ -37,7 +41,10 @@ export default Plugin.define({
     yield* ctx.rpc.register(definition, {
       baseline: () => Effect.succeed(baseline),
       read: () => Effect.gen(function* () {
-        return { before: [...calls], list: yield* ctx.provider.list(), after: [...calls] }
+        const before = [...calls]
+        const list = yield* ctx.provider.list()
+        deepStrictEqual(list, { location: ctx.location, data: baseline.data })
+        return { before, list, after: [...calls] }
       }).pipe(Effect.orDie),
       reload: () => Effect.gen(function* () {
         const before = [...calls]
