@@ -1,0 +1,283 @@
+{
+  "task": "M5.10.r.editor.provider.models.update.scope",
+  "story": "6-012.editor.provider.models.update.scope",
+  "mini_epic": "E6-D5",
+  "requirement": "D43",
+  "attempt": 1,
+  "number": 1,
+  "status": "accepted",
+  "started_at": "2026-12-28T11:11:48.202051+00:00",
+  "product_baseline": "ebf64d515470611175ba80d11436f7936aeb0b21",
+  "scope": "E6-D5. Проверить M5.10.r.editor.provider.models.update.scope",
+  "ended_at": "2026-12-28T11:12:50.434378+00:00",
+  "product_revision": "9c979014d0a5dbfa4be3bbd3b3f7dba9689c69e8",
+  "outcome": "Изменение, сохранение ID, нормализация пакета и создание модели, снятие регистрации при успешном закрытии области.",
+  "platform": "linux-arm64",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-model-context-d43-implementation-v1.0.md",
+      "sha256": "0a2ab260f11e5a7dd129762e9c6c389fc92cfff9e40fde9ac83dfd38272f6fbf"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d43-implementation-v1.1.md",
+      "sha256": "fb3671ce7b28e68c0b62cd63be4bebdb3a95d80e6a04dce201fb20b284d2a8b1"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d43-tester-v1.0.md",
+      "sha256": "881dc041adfa634d6f584120e4abaefaaddf24c34f2262ea7aaa141bf1997d6c"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d43-tester-v1.1.md",
+      "sha256": "d15c354f7cba03cebecd93428b67b21b79c818ccb09b7295de982bd961fe3725"
+    }
+  ],
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "dependency": "M5.10.r000",
+    "qualification": "specs/evidence/rust-m5/6-012/attempt-03.json",
+    "manifest": {
+      "path": "specs/evidence/rust-m5/6-012/manifest.json.gz",
+      "sha256": "00df33bef5d7b966dfb1bd17f8c0576aa92f8517f7ce2f9560da83b346c71248",
+      "bytes": 61207
+    },
+    "task_pointer": "/tasks/89",
+    "callable": {
+      "applicability": [
+        "replacement-failure-persistence",
+        "state-replay-and-observer-failure"
+      ],
+      "cases": [
+        {
+          "id": "editors#/rows/11/witnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "editors",
+            "pointer": "/rows/11/witnesses/0",
+            "sha256": "08223f3c6261c178f0c48b6d87dbad679527238412f665a5478c565c2387f000"
+          }
+        },
+        {
+          "id": "effects#/rows/805/witnesses/0",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/805/witnesses/0",
+            "sha256": "9bc1918fb50c6093ca2d78eec3e45aa8a762d40fa8d7fc2cd386e99cfbabc6b4"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/replacement-failure-persistence",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/replacement-failure-persistence",
+            "sha256": "bab0855ac7e8c7e60d4950b1fdd42a3854bc98fe146fe91504b2cf94716b2b25"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/state-replay-and-observer-failure",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/state-replay-and-observer-failure",
+            "sha256": "17f8c35c4a3af6bc1c44722db5e66c12d888ccbba6a76822652c560ecf0606bf"
+          }
+        },
+        {
+          "id": "errors#/returnedControls/0",
+          "kind": "control",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/returnedControls/0",
+            "sha256": "72c0652ea88dfe73af48e57c394d7321292ed34e9d51c1be933e9db90f50d4c8"
+          }
+        }
+      ],
+      "domain": "editor.provider",
+      "error_status": "editor-no-separate-declared-error-channel",
+      "id": "callback-editor:effect.provider.models.update",
+      "lifetime_case_ids": [
+        "SC.PLUGIN"
+      ],
+      "method": "models.update",
+      "ordering_status": "enclosing-transform-shared-replay-and-disposal-N",
+      "refs": [
+        {
+          "input_id": "editors",
+          "pointer": "/rows/11",
+          "sha256": "33e554205685faf5ad04fca2fe15e1e8d8dca4203336caf546db8064267cce2d"
+        },
+        {
+          "input_id": "effects",
+          "pointer": "/rows/805",
+          "sha256": "b2152573c190f995af4a51e93ca9ce8ac1cbe0368e642ec762f462ea79fe9f92"
+        },
+        {
+          "input_id": "errors",
+          "pointer": "/rows/1015",
+          "sha256": "ea6aef9ea42c5cd1e9d94908aa94ffc6cad54e25512446297b3f9b579050fb7e"
+        },
+        {
+          "input_id": "reconciliation",
+          "pointer": "/facets/35",
+          "sha256": "04ad618e584aa6d506a124ebef7572ea0f481de60153dec0286621c7a855de76"
+        }
+      ],
+      "scope": {
+        "case_ids": [
+          "SC.EDITOR"
+        ],
+        "kind": "enclosing-transform",
+        "owner_ids": [
+          "context:effect.provider.transform"
+        ]
+      }
+    },
+    "source": "packages/core/src/{provider,state,plugin}.ts и plugin/host.ts. Значения и ошибки по коду. Общая регистрация и очистка по M0.53.",
+    "editor": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/editor-catalog-v232/runtime65/result.json",
+      "sha256": "b02cd4703a9df7664a82328df027174af2f47af2f8ae0ba3e98ebbaf9fbc993c"
+    },
+    "domain": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/domain-v232/runtime36/result.json",
+      "sha256": "14558bf621bb8c853a1808ac252f669b837746b6bcc391fc557239037553e5eb"
+    }
+  },
+  "candidate": {
+    "branch": "epic-six",
+    "binary_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+    "bridge_tree": "20cbd0cefde5d5c07cc06c15ba55784ab8a36e21",
+    "reviewed_diff_sha256": "06ac674469b1da87cf46b5b3f45e20a74c3c7995e0d77d11f76f2bab1a888dc0",
+    "dependency_checkout": "a8233046c3630aacb21fc35dc6f68269ffa990d1"
+  },
+  "test_files": [
+    {
+      "path": "rust/e2e/tests/model-context/d43.ts",
+      "sha256": "8e72db2a7f1746cc01519416175b5b368ebe7d157103913b994567d2d9516ddc"
+    },
+    {
+      "path": "rust/e2e/tests/model-context/test_d43.py",
+      "sha256": "831ce56976c39110fbbbbe3840dfad7eecd5e4c4c0a2d8e1ecd04f4714213804"
+    }
+  ],
+  "environment": "Bun 1.4.4, Effect 4.0.0-rc.112, CLI bridge. Для публичных тестов отдельные HOME, XDG, PID и сеть loopback. Общие проверки переиспользованы на неизменном продукте.",
+  "checks": {
+    "bun run check": {
+      "exit_code": 0,
+      "sha256": "2995424eccd03d454a6ecc6e942a6923f189f59439d3525eed081fb9bcfe9824"
+    },
+    "m1c": {
+      "sha256": "fb683b42c2feb42a55168278304c0feee4eb18a7f99f2c2f1c8c63dfdeee2432",
+      "passed": 21,
+      "tests": [
+        "test_m1c_bridge.BridgeM1CTest.test_busy_handle_validation_precedence",
+        "test_m1c_bridge.BridgeM1CTest.test_declared_builtin_method_errors_are_catchable_by_public_type",
+        "test_m1c_bridge.BridgeM1CTest.test_dispose_and_reload_cleanup_finish_before_close",
+        "test_m1c_bridge.BridgeM1CTest.test_effect_construction_deadline_runs_cleanup_and_prevents_late_activation",
+        "test_m1c_bridge.BridgeM1CTest.test_effect_default_open_rpc_and_eof_drain_before_exit",
+        "test_m1c_bridge.BridgeM1CTest.test_failed_reload_invalidates_only_its_instance",
+        "test_m1c_bridge.BridgeM1CTest.test_instance_limit_and_explicit_handle_error_precedence",
+        "test_m1c_bridge.BridgeM1CTest.test_legacy_queue_overflow_counts_while_explicit_rpc_executes",
+        "test_m1c_bridge.BridgeM1CTest.test_legacy_queue_overflow_is_fatal_with_null_id",
+        "test_m1c_bridge.BridgeM1CTest.test_pipelined_promise_default_open_rpc_and_close_are_fifo",
+        "test_m1c_bridge.BridgeM1CTest.test_promise_and_effect_reentry_is_instance_scoped_and_reload_retains_state",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_cancels_inflight_rpc_before_control_ack_without_late_reply",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_cleanup_finishes_before_eof_exit",
+        "test_m1c_bridge.BridgeM1CTest.test_reload_waits_for_promise_cleanup_and_effect_finalizers",
+        "test_m1c_bridge.BridgeM1CTest.test_reserved_builtin_rpc_id_cannot_be_registered_by_a_plugin",
+        "test_m1c_bridge.BridgeM1CTest.test_rpc_deadline_returns_timeout_without_late_reply",
+        "test_m1c_bridge.BridgeM1CTest.test_state_key_capacity_and_utf8_key_boundary",
+        "test_m1c_bridge.BridgeM1CTest.test_state_revisions_values_and_capacity_limits",
+        "test_m1c_bridge.BridgeM1CTest.test_uncooperative_cleanup_is_bounded_after_rpc_cancellation",
+        "test_m1c_bridge.BridgeM1CTest.test_uncooperative_rpc_is_cancelled_and_host_exits_within_cleanup_deadline",
+        "test_m1c_bridge.BridgeM1CTest.test_unknown_operation_precedes_field_validation"
+      ],
+      "clean": true
+    },
+    "client": {
+      "sha256": "d60ab627057ec062359c6954a2b3508fdfc6662b75022364ae81b966d0f8d98d",
+      "passed": 5,
+      "tests": [
+        "test_reference_guidance.M3ReferenceGuidance.test_default_off_primary_has_no_reference_guidance",
+        "test_reference_guidance.M3ReferenceGuidance.test_reference_list_and_primary_request_use_complete_guidance",
+        "test_reference_guidance.M3ReferenceGuidance.test_reference_without_description_is_listed_without_guidance",
+        "test_reference_guidance.M3ReferenceGuidance.test_reopen_preserves_public_session_state_receipt",
+        "test_reference_guidance.M3ReferenceGuidance.test_temporary_server_failure_closes_owned_resources"
+      ],
+      "clean": true
+    },
+    "tui": {
+      "sha256": "8f3566f4e7baa1bc257440f2a5db37f01baeeed639bba5a83b8316a40e67b458",
+      "passed": 4,
+      "tests": [
+        "test_tui_mvp.TuiMvpTests.test_auth_and_startup_contract",
+        "test_tui_mvp.TuiMvpTests.test_create_and_fixed_selection",
+        "test_tui_mvp.TuiMvpTests.test_prompt_stream_and_history",
+        "test_tui_mvp.TuiMvpTests.test_restart_reopen_and_continuation"
+      ],
+      "clean": true
+    },
+    "plugin": {
+      "sha256": "0648d144a4b09271db500ec140471bd4cd62960b000ebbf847ae989372ec1549",
+      "passed": 2,
+      "tests": [
+        "test_instance_cleanup.InstanceCleanupTests.test_normal_server_close_releases_all_selected_activations",
+        "test_instance_selection.InstanceSelectionTests.test_normal_sessions_select_and_reuse_location_scoped_plugin_instances"
+      ],
+      "clean": true
+    },
+    "fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d5-checks.json#fmt"
+    },
+    "check": {
+      "sha256": "b4ded9b57004ea89353acec86b5d035fb4d45354b55339548bd1ea75df4b3868",
+      "command": "cargo check --locked --offline --all-targets",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d5-checks.json#check"
+    },
+    "build": {
+      "sha256": "8b59f75af6e03d3ad7922d9feceffee9654548ed299e7bd602544c8832b314b9",
+      "command": "cargo build --release --locked --offline",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d5-checks.json#build"
+    },
+    "clippy": {
+      "sha256": "73a65a88f17a6051c2673ec9eecfc56f51ac5685531a39b438d704d6f3b1a9f9",
+      "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d5-checks.json#clippy"
+    },
+    "typecheck": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "command": "bun run typecheck",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d5-checks.json#typecheck"
+    },
+    "cargo-tests": {
+      "sha256": "aa0fea74afdc6ec0a0a6bed6cb1e17260c191687704613b443b5994e1b78a627",
+      "passed": 273,
+      "ignored": 11,
+      "failed": 0,
+      "command": "cargo test --workspace --release --locked --offline",
+      "exit_code": 0,
+      "log": "specs/evidence/rust-m5/e6-d5-checks.json#cargo-tests"
+    },
+    "d43": {
+      "sha256": "b1d5a3fd53e562cb24c2335596c23813a2d8ab48e5f703a35c56429f33bac191",
+      "passed": 1,
+      "tests": [
+        "test_d43.ModelContextD43.test_scoped_models_update_restores_original_on_exit"
+      ],
+      "clean": true
+    },
+    "fixture_types": {
+      "command": "bun check --no-script --no-pretty --threads=3",
+      "exit_code": 0,
+      "sha256": "5c220eae0763ea98e92dff906aa7541a4239627a4f8c4e23ceebff742a528be0"
+    }
+  },
+  "review": "Независимое ревью R1–R3 пройдено, замечаний нет."
+}
