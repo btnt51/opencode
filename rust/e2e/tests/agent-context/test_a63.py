@@ -50,19 +50,27 @@ class AgentContextA63(unittest.TestCase):
                 self.assertEqual(invoke("calls"), before)
                 self.assertEqual(invoke("scoped"), catalog(["A", "B", "temporary"]))
 
-                stages = (("calls", ["A", "B"]), ("disposeB", ["A"]), ("disposeB", ["A"]), ("disposeA", []))
-                for step, (method, active) in enumerate(stages):
-                    with self.subTest(step=step, method=method):
-                        before = invoke(method)
-                        self.assertEqual(invoke("read"), catalog(active))
-                        self.assertEqual(invoke("calls"), before)
-                        replay = invoke("reload")
-                        self.assertIs(replay["isUndefined"], True)
-                        self.assertEqual(replay["calls"], active)
-                        self.assertEqual(invoke("read"), catalog(active))
-                        self.assertEqual(invoke("read"), catalog(active))
-                        self.assertEqual(invoke("calls"), active)
-                        self.assertEqual(invoke("status"), "active")
+                def check_reload(before, active):
+                    self.assertEqual(invoke("read"), catalog(active))
+                    self.assertEqual(invoke("calls"), before)
+                    replay = invoke("reload")
+                    self.assertIs(replay["isUndefined"], True)
+                    self.assertEqual(replay["calls"], active)
+                    self.assertEqual(invoke("read"), catalog(active))
+                    self.assertEqual(invoke("read"), catalog(active))
+                    self.assertEqual(invoke("calls"), active)
+                    self.assertEqual(invoke("status"), "active")
+
+                check_reload(invoke("calls"), ["A", "B"])
+                check_reload(invoke("disposeB"), ["A"])
+
+                previous_list = invoke("read")
+                previous_calls = invoke("calls")
+                after = invoke("disposeB")
+                self.assertEqual(after, previous_calls)
+                self.assertEqual(invoke("read"), previous_list)
+                check_reload(after, ["A"])
+                check_reload(invoke("disposeA"), [])
 
                 bridge.dispose(instance)
                 wait_for_single_marker(marker)
