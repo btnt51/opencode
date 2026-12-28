@@ -1,6 +1,7 @@
-import { deepStrictEqual } from "node:assert"
-import { appendFileSync } from "node:fs"
+import { deepStrictEqual, ok } from "node:assert"
+import { appendFileSync, writeFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
+import { deserialize, serialize } from "node:v8"
 import { Plugin, Rpc } from "@opencode/plugin/effect"
 import { Location } from "@opencode/schema/location"
 import { Provider } from "@opencode/schema/provider"
@@ -23,7 +24,13 @@ export default Plugin.define({
   effect: (ctx) => Effect.gen(function* () {
     const prefix = `${ctx.location.directory}/d08-broken`
     yield* Effect.addFinalizer(() => Effect.promise(() => appendFile(`${prefix}-marker`, "finalized\n")))
-    const baseline = structuredClone(yield* ctx.provider.list())
+    const initial = yield* ctx.provider.list()
+    deepStrictEqual(initial, { location: ctx.location, data: initial.data })
+    ok(Array.isArray(initial.data))
+    const baseline = structuredClone(initial)
+    const snapshot = serialize(baseline.data)
+    deepStrictEqual(deserialize(snapshot), initial.data)
+    writeFileSync(`${ctx.location.directory}/d08-baseline`, snapshot)
     const prior = info({ id: "d08-broken", name: "D08 broken", activation: "enabled", package: "" })
     const partial = info({ id: "d08-partial", name: "D08 partial", activation: "enabled", package: "" })
     let armed = false
@@ -32,7 +39,7 @@ export default Plugin.define({
       calls += 1
       editor.add({ info: prior, models: [] })
       if (!armed) return
-      editor.add({ info: partial, models: [] })
+      editor.add({ info: { ...partial }, models: [] })
       const observed = editor.get(partial.id)?.provider
       deepStrictEqual(observed, partial)
       appendFileSync(`${prefix}-trace`, JSON.stringify(observed) + "\n")
