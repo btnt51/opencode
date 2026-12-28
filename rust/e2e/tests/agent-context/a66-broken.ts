@@ -10,6 +10,7 @@ const skill = Schema.decodeUnknownSync(Skill.Info)
 const definition = Rpc.define({
   id: "fixture.agent-context.a66.broken",
   methods: {
+    baseline: { input: {}, output: {} },
     ping: { input: {}, output: {} },
     calls: { input: {}, output: {} },
     fail: { input: {}, output: {} },
@@ -20,6 +21,7 @@ const definition = Rpc.define({
 export default Plugin.define({
   id: "fixture.agent-context.a66.broken",
   async setup(ctx) {
+    const baseline = await ctx.skill.list()
     let armed = false
     let secondCalls = 0
     const trace = `${ctx.location.directory}/a66-failure-trace`
@@ -37,6 +39,7 @@ export default Plugin.define({
       throw new Error("A66 private callback failure")
     })
     await ctx.rpc.register(definition, {
+      baseline: async () => baseline,
       ping: async () => "pong",
       calls: async () => secondCalls,
       fail: async () => {

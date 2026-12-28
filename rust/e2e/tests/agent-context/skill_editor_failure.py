@@ -12,7 +12,7 @@ BROKEN = {"id": "dc-broken", "name": "DC Broken", "path": "/tmp/dc-broken/SKILL.
 CALL_FAILED = r"public bridge operation rpc\.call failed with code CALL_FAILED\b"
 
 
-def check_skill_editor_failure(self, case, mode, confirmed):
+def check_skill_editor_failure(self, case, mode, confirmed, *, baseline_rpc=False):
     broken = f"fixture.agent-context.{case}.broken"
     healthy = f"fixture.agent-context.{case}.healthy"
     active = {"id": healthy, "status": "active"}
@@ -52,6 +52,18 @@ def check_skill_editor_failure(self, case, mode, confirmed):
             self.assertEqual(initial["location"]["directory"], str(workspace))
             self.assertIsInstance(initial["data"], list)
             ids = {HEALTHY["id"], BROKEN["id"], "dc-partial"}
+            if baseline_rpc:
+                baseline = invoke("baseline", broken)
+                self.assertEqual(baseline["location"]["directory"], str(workspace))
+                self.assertIsInstance(baseline["data"], list)
+                self.assertTrue(ids.isdisjoint(entry["id"] for entry in baseline["data"]))
+                self.assertEqual(initial, {**baseline, "data": [*baseline["data"], BROKEN, HEALTHY]})
+                recovered = {**baseline, "data": [*baseline["data"], HEALTHY]}
+            else:
+                recovered = {
+                    "location": initial["location"],
+                    "data": [entry for entry in initial["data"] if entry["id"] != BROKEN["id"]],
+                }
             self.assertEqual(
                 [entry for entry in initial["data"] if entry["id"] in ids], [BROKEN, HEALTHY],
             )
@@ -74,18 +86,14 @@ def check_skill_editor_failure(self, case, mode, confirmed):
             self.assertFalse(broken_marker.exists())
             self.assertFalse(healthy_marker.exists())
 
-            recovered = {
-                "location": initial["location"],
-                "data": [entry for entry in initial["data"] if entry["id"] != BROKEN["id"]],
-            }
             self.assertEqual(invoke("fail", broken), "armed")
             self.assertFalse(broken_marker.exists())
             self.assertFalse(healthy_marker.exists())
             self.assertFalse(trace.exists())
             self.assertIs(invoke("reload"), True)
-            self.assertEqual(invoke("read"), recovered)
-
             deadline = time.monotonic() + 5
+            self.assertEqual(invoke("read", deadline=deadline), recovered)
+
             while True:
                 status = invoke("plugins", deadline=deadline)
                 self.assertLessEqual(time.monotonic(), deadline, f"{case} failed state took over 5 seconds")
@@ -94,14 +102,14 @@ def check_skill_editor_failure(self, case, mode, confirmed):
                 time.sleep(min(0.02, max(0, deadline - time.monotonic())))
             self.assertCountEqual(status, after_failure)
             assert_single_failure()
-            deadline = time.monotonic() + 5
             with self.assertRaisesRegex(AssertionError, CALL_FAILED):
                 while True:
                     self.assertEqual(invoke("ping", broken, deadline=deadline), "pong")
                     time.sleep(min(0.02, max(0, deadline - time.monotonic())))
             self.assertLessEqual(time.monotonic(), deadline, f"{case} RPC removal took over 5 seconds")
 
-            wait_for_single_marker(broken_marker)
+            wait_for_single_marker(broken_marker, timeout=deadline - time.monotonic())
+            self.assertLessEqual(time.monotonic(), deadline, f"{case} finalization took over 5 seconds")
             self.assertFalse(healthy_marker.exists())
             self.assertEqual(invoke("ping"), "pong")
             self.assertEqual(invoke("read"), recovered)
