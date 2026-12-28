@@ -45,14 +45,17 @@ class AgentContextA81(unittest.TestCase):
                         self.assertEqual(invoke("calls"), calls)
 
                 def check_reload(calls, *added):
+                    before = invoke("calls")
                     result = invoke("reload")
                     self.assertIs(result["isUndefined"], True)
-                    self.assertEqual(result["calls"], calls)
-                    check_reads(calls, *added)
+                    self.assertEqual(result["calls"], before + calls)
+                    check_reads(before + calls, *added)
 
                 check_reads(invoke("calls"), y)
                 check_reload(["A", "B"], y)
+                before = invoke("calls")
                 after = invoke("disposeB")
+                self.assertEqual(after, before + ["A"])
                 check_reads(after, first, y)
                 self.assertEqual(invoke("disposeB"), after)
                 check_reads(after, first, y)

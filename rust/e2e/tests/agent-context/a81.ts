@@ -80,7 +80,6 @@ export default Plugin.define({
       read: () => ctx.skill.list(),
       calls: async () => [...calls],
       reload: async () => {
-        calls.length = 0
         const result = await ctx.skill.reload()
         return { isUndefined: result === undefined, calls: [...calls] }
       },
