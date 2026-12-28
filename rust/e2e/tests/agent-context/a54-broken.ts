@@ -1,0 +1,44 @@
+import { appendFileSync } from "node:fs"
+import { appendFile } from "node:fs/promises"
+import { Plugin, Rpc } from "@opencode/plugin"
+import { Skill } from "@opencode/schema/skill"
+import { Schema } from "effect"
+
+const skill = Schema.decodeUnknownSync(Skill.Info)
+
+const definition = Rpc.define({
+  id: "fixture.agent-context.a54.broken",
+  methods: {
+    ping: { input: {}, output: {} },
+    fail: { input: {}, output: {} },
+  },
+  events: {},
+})
+
+export default Plugin.define({
+  id: "fixture.agent-context.a54.broken",
+  async setup(ctx) {
+    let armed = false
+    const trace = `${ctx.location.directory}/a54-failure-trace`
+    await ctx.skill.transform((editor) => {
+      editor.add(skill({ id: "dc-broken", name: "DC Broken", path: "/tmp/dc-broken/SKILL.md", content: "broken" }))
+    })
+    await ctx.skill.transform((editor) => {
+      if (!armed) return
+      appendFileSync(trace, "entered\n")
+      editor.add(skill({ id: "dc-partial", name: "DC Partial", path: "/tmp/dc-partial/SKILL.md", content: "partial" }))
+      appendFileSync(trace, "added\n")
+      throw new Error("A54 private callback failure")
+    })
+    await ctx.rpc.register(definition, {
+      ping: async () => "pong",
+      fail: async () => {
+        armed = true
+        return "armed"
+      },
+    })
+    return async () => {
+      await appendFile(`${ctx.location.directory}/a54-broken-marker`, "finalized\n")
+    }
+  },
+})
