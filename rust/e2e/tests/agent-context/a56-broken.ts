@@ -1,0 +1,44 @@
+import { appendFileSync } from "node:fs"
+import { appendFile } from "node:fs/promises"
+import { Plugin, Rpc } from "@opencode/plugin/effect"
+import { Skill } from "@opencode/schema/skill"
+import { Effect, Schema } from "effect"
+
+const skill = Schema.decodeUnknownSync(Skill.Info)
+
+const definition = Rpc.define({
+  id: "fixture.agent-context.a56.broken",
+  methods: {
+    ping: { input: Schema.Unknown, output: Schema.String },
+    fail: { input: Schema.Unknown, output: Schema.String },
+  },
+  events: {},
+})
+
+export default Plugin.define({
+  id: "fixture.agent-context.a56.broken",
+  effect: (ctx) => Effect.gen(function* () {
+    let armed = false
+    const trace = `${ctx.location.directory}/a56-failure-trace`
+    yield* Effect.addFinalizer(() => Effect.promise(() =>
+      appendFile(`${ctx.location.directory}/a56-broken-marker`, "finalized\n")
+    ))
+    yield* ctx.skill.transform((editor) => {
+      editor.add(skill({ id: "dc-broken", name: "DC Broken", path: "/tmp/dc-broken/SKILL.md", content: "broken" }))
+    })
+    yield* ctx.skill.transform((editor) => {
+      if (!armed) return
+      appendFileSync(trace, "entered\n")
+      editor.add(skill({ id: "dc-partial", name: "DC Partial", path: "/tmp/dc-partial/SKILL.md", content: "partial" }))
+      appendFileSync(trace, "added\n")
+      throw new Error("A56 private callback failure")
+    })
+    yield* ctx.rpc.register(definition, {
+      ping: () => Effect.succeed("pong"),
+      fail: () => Effect.sync(() => {
+        armed = true
+        return "armed"
+      }),
+    })
+  }).pipe(Effect.orDie),
+})
