@@ -44,7 +44,7 @@ class ModelContextD17(unittest.TestCase):
                 }
 
                 def check_reads(active):
-                    expected = {**x, "name": "X replaced"} if active == "AB" else x
+                    expected = {**x, "name": "X replaced"} if active == "ABC" else {**x, "body": {"legacy": True}}
                     entries = [*baseline["data"], y] if active else baseline["data"]
                     for _ in range(2):
                         read = invoke("read")
@@ -64,9 +64,9 @@ class ModelContextD17(unittest.TestCase):
                     self.assertEqual(replay["after"], calls)
                     check_reads(active)
 
-                check_reads("AB")
-                check_reload("AB")
-                for method, active in (("disposeB", "A"), ("disposeA", "")):
+                check_reads("ABC")
+                check_reload("ABC")
+                for method, active in (("disposeB", "AC"), ("disposeC", "A"), ("disposeA", "")):
                     removed = invoke(method)
                     self.assertEqual(removed["before"], calls)
                     calls.extend(active)
