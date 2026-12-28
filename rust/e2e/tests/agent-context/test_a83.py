@@ -40,18 +40,21 @@ class AgentContextA83(unittest.TestCase):
 
                 original = {"location": baseline["location"], "data": [*baseline["data"], first, y]}
                 removed = {"location": baseline["location"], "data": [*baseline["data"], y]}
-                self.assertEqual(invoke("read"), original)
+                self.assertEqual(invoke("read")["result"], original)
                 self.assertFalse(scope.exists())
-                self.assertEqual(invoke("scoped"), removed)
-                self.assertEqual(invoke("read"), original)
+                exited = invoke("scoped")
                 assert_single_marker(self, scope)
+                self.assertEqual(exited["result"], removed)
+                for _ in range(2):
+                    self.assertEqual(invoke("read"), {"result": original, "calls": exited["calls"]})
                 replay = invoke("reload")
                 self.assertIs(replay["isUndefined"], True)
                 before = replay["before"]
+                self.assertEqual(before, exited["calls"])
                 self.assertGreaterEqual(before["primary"], 1)
                 self.assertGreaterEqual(before["temporary"], 1)
                 self.assertEqual(replay["after"], {**before, "primary": before["primary"] + 1})
-                self.assertEqual(invoke("read"), original)
+                self.assertEqual(invoke("read"), {"result": original, "calls": replay["after"]})
                 assert_single_marker(self, scope)
 
                 bridge.dispose(instance)
