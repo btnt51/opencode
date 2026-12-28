@@ -2535,3 +2535,17 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.editor.skill.remove.error](../../specs/evidence/rust-m5/6-011.editor.skill.remove.error/attempt-02.json) · После удаления X контрольная запись Z присутствовала в редакторе. Первое чтение после ошибки уже не содержит X и Z.
 - [M5.10.r.editor.skill.remove.scope](../../specs/evidence/rust-m5/6-012.editor.skill.remove.scope/attempt-02.json) · Сразу после выхода виден один маркер, чтения не меняют счётчики, reload увеличивает только A.
 - [M5.10.r.editor.skill.remove.finalizer](../../specs/evidence/rust-m5/6-012.editor.skill.remove.finalizer/attempt-02.json) · Родитель подтвердил незавершённость задачи перед прерыванием. Маркеры видны до следующего RPC, чтения не меняют счётчики.
+### E6-D1. Просмотр и перезагрузка провайдеров
+
+- [M5.09.r.provider.get.transform-order](../../specs/evidence/rust-m5/6-011.provider.get.transform-order/attempt-02.json) · get вернул обе полные записи. list исключил отключённую. Каждое чтение сохранило прежний счётчик.
+- [M5.09.r.provider.get.error](../../specs/evidence/rust-m5/6-011.provider.get.error/attempt-01.json) · Два отказа с точным сообщением, сразу после каждого полный list и обе записи get. Счётчик не меняется.
+- [M5.10.r.provider.get.scope](../../specs/evidence/rust-m5/6-012.provider.get.scope/attempt-02.json) · Полные ответы get и list проверены до кодирования RPC, включая project и все исходные поля.
+- [M5.10.r.provider.get.finalizer](../../specs/evidence/rust-m5/6-012.provider.get.finalizer/attempt-02.json) · Ошибка является Error с точным сообщением, полные get и list проверены до кодирования.
+- [M5.09.r.provider.list.transform-order](../../specs/evidence/rust-m5/6-011.provider.list.transform-order/attempt-01.json) · Два list и повтор после get сохранили исходные записи и единственную активную запись без отключённой.
+- [M5.09.r.provider.list.error](../../specs/evidence/rust-m5/6-011.provider.list.error/attempt-01.json) · До и после ошибки get полный список неизменен. Оба get доступны, счётчик стабилен.
+- [M5.10.r.provider.list.scope](../../specs/evidence/rust-m5/6-012.provider.list.scope/attempt-02.json) · До кодирования RPC проверены все исходные записи и полное location с project.
+- [M5.10.r.provider.list.finalizer](../../specs/evidence/rust-m5/6-012.provider.list.finalizer/attempt-06.json) · Единый снимок до регистрации, оба ID недоступны после каждого reload, результат undefined, точный CALL_FAILED.
+- [M5.09.r.provider.reload.transform-order](../../specs/evidence/rust-m5/6-011.provider.reload.transform-order/attempt-02.json) · Первое снятие A добавляет ровно B. Остальные снятия не меняют журнал.
+- [M5.09.r.provider.reload.error](../../specs/evidence/rust-m5/6-011.provider.reload.error/attempt-02.json) · Оба reload дали undefined, оба удалённых ID отсутствуют по get после каждого list. Проверен точный отказ RPC.
+- [M5.10.r.provider.reload.scope](../../specs/evidence/rust-m5/6-012.provider.reload.scope/attempt-02.json) · Полный каталог и location проверены до кодирования RPC. Первое снятие повторяет только B, остальные без вызовов.
+- [M5.10.r.provider.reload.finalizer](../../specs/evidence/rust-m5/6-012.provider.reload.finalizer/attempt-02.json) · Два сценария подтвердили журнал снятия, полные ответы, недоступность обоих ID и однократное закрытие владельцев.

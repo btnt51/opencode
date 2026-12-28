@@ -39490,7 +39490,575 @@
           ]
         }
       ]
+    },
+    "M5.09.r.provider.get.transform-order": {
+      "budget_id": "M5.09.r.provider.get.transform-order",
+      "aliases": [
+        "6-011.provider.get.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-28T04:04:42.903622+00:00",
+          "product_baseline": "d6694354431905fd85c74b8d3962a29eec655ec9",
+          "scope": "E6-D1. Проверить M5.09.r.provider.get.transform-order",
+          "ended_at": "2026-12-28T04:10:34.068860+00:00",
+          "reason": "runtime",
+          "outcome": "Ожидался один setup-вызов вместо проверки изменения счётчика при чтении. Получено 2. SHA256 32f6859f86dc2bf2cf5099eec1a4eeacdd3535c96b12016bf524de7e564a59c5",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.provider.get.transform-order/attempt-01.json",
+              "sha256": "e1c6156bc55dff28ea17530f6ff82b5892a5b68910b41cfa3197e210da28245a"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:10:34.522767+00:00",
+          "product_baseline": "d6694354431905fd85c74b8d3962a29eec655ec9",
+          "scope": "E6-D1. Проверить M5.09.r.provider.get.transform-order",
+          "ended_at": "2026-12-28T04:18:55.813414+00:00",
+          "product_revision": "266a6d0397c89f976d8afdffb0df73868d25a042",
+          "outcome": "get вернул обе полные записи. list исключил отключённую. Каждое чтение сохранило прежний счётчик.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.provider.get.transform-order/attempt-02.json",
+              "sha256": "706d3e5a858bc214a24b884e2668b8a7c583f74c607d878598db243216bbf5fa"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.provider.get.error": {
+      "budget_id": "M5.09.r.provider.get.error",
+      "aliases": [
+        "6-011.provider.get.error"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:18:56.649217+00:00",
+          "product_baseline": "266a6d0397c89f976d8afdffb0df73868d25a042",
+          "scope": "E6-D1. Проверить M5.09.r.provider.get.error",
+          "ended_at": "2026-12-28T04:20:14.041324+00:00",
+          "product_revision": "040fd6424fe7fcaf01dc9e68575feef18ecc251b",
+          "outcome": "Два отказа с точным сообщением, сразу после каждого полный list и обе записи get. Счётчик не меняется.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.provider.get.error/attempt-01.json",
+              "sha256": "0888f06cc52db356f51b7a0193115587a9b50d84a5c301d3e0ff76a9f6ea4b18"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.provider.get.scope": {
+      "budget_id": "M5.10.r.provider.get.scope",
+      "aliases": [
+        "6-012.provider.get.scope"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:20:14.773704+00:00",
+          "product_baseline": "040fd6424fe7fcaf01dc9e68575feef18ecc251b",
+          "scope": "E6-D1. Проверить M5.10.r.provider.get.scope",
+          "ended_at": "2026-12-28T04:21:24.805717+00:00",
+          "product_revision": "348c54f6b6987b91869376d32d94c98f47034435",
+          "outcome": "Оба get доступны. Два чтения не меняют счётчик. Финализатор владельца один раз при закрытии.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.get.scope/attempt-01.json",
+              "sha256": "e68e0928ace27b79c6c12ad84cddbb9d3a3ca231067fa5ffa10bda2563fc1652"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:41:16.281833+00:00",
+          "product_baseline": "363ddd96e3dcabcc425d2073d559b0d66213f0dd",
+          "scope": "Ревью E6-D1. Проверить M5.10.r.provider.get.scope",
+          "ended_at": "2026-12-28T04:42:29.458955+00:00",
+          "product_revision": "38a4a1102c1859acc64faf197d271529afa72b88",
+          "outcome": "Полные ответы get и list проверены до кодирования RPC, включая project и все исходные поля.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.get.scope/attempt-02.json",
+              "sha256": "5d1c726939d231d5ee0fea9a6396806d6c9b3f199a9c74e4da066d1de169ca97"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.provider.get.finalizer": {
+      "budget_id": "M5.10.r.provider.get.finalizer",
+      "aliases": [
+        "6-012.provider.get.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:21:26.022537+00:00",
+          "product_baseline": "348c54f6b6987b91869376d32d94c98f47034435",
+          "scope": "E6-D1. Проверить M5.10.r.provider.get.finalizer",
+          "ended_at": "2026-12-28T04:22:51.919936+00:00",
+          "product_revision": "209eb451d01d16b436628ad7acc9df109f201e97",
+          "outcome": "После ошибки сохранились оба get и полный список, владелец закрыт один раз при dispose.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.get.finalizer/attempt-01.json",
+              "sha256": "ad0314fd98640275dfa6483360d408486468c1ed57a89afffb1b0360fe991152"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:42:30.503484+00:00",
+          "product_baseline": "38a4a1102c1859acc64faf197d271529afa72b88",
+          "scope": "Ревью E6-D1. Проверить M5.10.r.provider.get.finalizer",
+          "ended_at": "2026-12-28T04:43:37.665209+00:00",
+          "product_revision": "8ce2ed2fa77bb8854004650a8248237dedd6c92f",
+          "outcome": "Ошибка является Error с точным сообщением, полные get и list проверены до кодирования.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.get.finalizer/attempt-02.json",
+              "sha256": "888c4a9b590227ceb692dc732c680725b3c9b84147f93d2a91c84309c7904320"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.provider.list.transform-order": {
+      "budget_id": "M5.09.r.provider.list.transform-order",
+      "aliases": [
+        "6-011.provider.list.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:22:52.777430+00:00",
+          "product_baseline": "209eb451d01d16b436628ad7acc9df109f201e97",
+          "scope": "E6-D1. Проверить M5.09.r.provider.list.transform-order",
+          "ended_at": "2026-12-28T04:24:07.774043+00:00",
+          "product_revision": "a7fc1ce4db26cafba3e0be6a7bd9127662f11eba",
+          "outcome": "Два list и повтор после get сохранили исходные записи и единственную активную запись без отключённой.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.provider.list.transform-order/attempt-01.json",
+              "sha256": "812bdd196512363cd66a116ed01eb2b25b1f9b89d40e11b523b9415187fecba7"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.provider.list.error": {
+      "budget_id": "M5.09.r.provider.list.error",
+      "aliases": [
+        "6-011.provider.list.error"
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:24:08.572405+00:00",
+          "product_baseline": "a7fc1ce4db26cafba3e0be6a7bd9127662f11eba",
+          "scope": "E6-D1. Проверить M5.09.r.provider.list.error",
+          "ended_at": "2026-12-28T04:25:17.548406+00:00",
+          "product_revision": "248aae4181c5b61b583de5cec43dc7772ac8f9ae",
+          "outcome": "До и после ошибки get полный список неизменен. Оба get доступны, счётчик стабилен.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.provider.list.error/attempt-01.json",
+              "sha256": "021ea1e4c58f555922bf0f7b12f5a3fb642bfb8ef67b51f9930d87047b78fa7f"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.provider.list.scope": {
+      "budget_id": "M5.10.r.provider.list.scope",
+      "aliases": [
+        "6-012.provider.list.scope"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:25:18.289745+00:00",
+          "product_baseline": "248aae4181c5b61b583de5cec43dc7772ac8f9ae",
+          "scope": "E6-D1. Проверить M5.10.r.provider.list.scope",
+          "ended_at": "2026-12-28T04:26:21.393221+00:00",
+          "product_revision": "e9a0e810f6a03dfe018ace70ce0e8f788cb59dde",
+          "outcome": "Список в Effect сохранил доступные записи до и после get. Один маркер владельца после dispose.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.list.scope/attempt-01.json",
+              "sha256": "7499056a6803a18e86fff89d758b09b34c8e92b56b863a4ab6d22f7f4cf11286"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:43:38.452607+00:00",
+          "product_baseline": "8ce2ed2fa77bb8854004650a8248237dedd6c92f",
+          "scope": "Ревью E6-D1. Проверить M5.10.r.provider.list.scope",
+          "ended_at": "2026-12-28T04:44:37.589606+00:00",
+          "product_revision": "a6091e1fc31b61c86b52624acd5e8c5537dcf2ef",
+          "outcome": "До кодирования RPC проверены все исходные записи и полное location с project.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.list.scope/attempt-02.json",
+              "sha256": "838da8865b395770d0934e515df39411a92da70eacddf9d67d9dcbbe931cea37"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.provider.list.finalizer": {
+      "budget_id": "M5.10.r.provider.list.finalizer",
+      "aliases": [
+        "6-012.provider.list.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 6,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-28T04:26:22.346217+00:00",
+          "product_baseline": "e9a0e810f6a03dfe018ace70ce0e8f788cb59dde",
+          "scope": "E6-D1. Проверить M5.10.r.provider.list.finalizer",
+          "ended_at": "2026-12-28T04:28:23.159279+00:00",
+          "reason": "runtime",
+          "outcome": "При сверке счётчика ожидалось 3, получено 4. SHA256 3a5d5db154edfde73f04f7a8fc58d7196adb25b02d3408937c1252a1b78a6a7d",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.list.finalizer/attempt-01.json",
+              "sha256": "a4ed6fb0ae94eab0f478606b2a66fb6c1303523a29b36f8e6476917e704a9684"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:28:23.532003+00:00",
+          "product_baseline": "e9a0e810f6a03dfe018ace70ce0e8f788cb59dde",
+          "scope": "E6-D1. Проверить M5.10.r.provider.list.finalizer",
+          "ended_at": "2026-12-28T04:30:17.648579+00:00",
+          "product_revision": "0b17f265dcc319ea654ec4142ca110ee624f366c",
+          "outcome": "После отключения счётчик N+2, затем N+3 после успешного reload. Список восстановлен сразу, маркеры однократны. Дельты эталона по коду.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.list.finalizer/attempt-02.json",
+              "sha256": "a858fc572a152f5b389264dcd1bba7e2b653a78e4acc3143802c295f6a3aa30a"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-12-28T04:44:49.701678+00:00",
+          "product_baseline": "a6091e1fc31b61c86b52624acd5e8c5537dcf2ef",
+          "scope": "Ревью E6-D1. Проверить M5.10.r.provider.list.finalizer",
+          "ended_at": "2026-12-28T04:46:04.013983+00:00",
+          "reason": "runtime",
+          "outcome": "Уточнённая проверка полного ответа получила CALL_FAILED. SHA256 e5b82d8364092e2de776bb0e634a9336f64e6d838ba50d39394d7416badcf7b8",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.list.finalizer/attempt-03.json",
+              "sha256": "e8fa3499a6fc6f9afe5cd443a9125e735e2ffb7138f5880c1d08903edec1ecbf"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-12-28T04:46:04.438717+00:00",
+          "product_baseline": "a6091e1fc31b61c86b52624acd5e8c5537dcf2ef",
+          "scope": "Ревью E6-D1. Проверить M5.10.r.provider.list.finalizer",
+          "ended_at": "2026-12-28T04:46:52.130391+00:00",
+          "reason": "runtime",
+          "outcome": "Уточнённая проверка с типизированным baseline получила CALL_FAILED. SHA256 7f6bb44c960ab774d2f5cc370f2f15ab0f0b25edf1e8b525806592ef2f521a33",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.list.finalizer/attempt-04.json",
+              "sha256": "66ff84d40c4635bf38f0755207df2d5f7d9c88ab3604204a3dff177111b87f07"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-12-28T04:46:52.555086+00:00",
+          "product_baseline": "a6091e1fc31b61c86b52624acd5e8c5537dcf2ef",
+          "scope": "Ревью E6-D1. Проверить M5.10.r.provider.list.finalizer",
+          "ended_at": "2026-12-28T04:48:39.357098+00:00",
+          "reason": "review",
+          "outcome": "Ревью D08-R2b. Исходный полный снимок у здорового плагина получен уже после первой регистрации, потеря дополнительного поля может пройти незамеченной.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.list.finalizer/attempt-05.json",
+              "sha256": "9e2ab492892fbc5d22b9161966550700b03ab6c8518ba90afe10a3395a7a347a"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:48:39.774180+00:00",
+          "product_baseline": "a6091e1fc31b61c86b52624acd5e8c5537dcf2ef",
+          "scope": "Ревью E6-D1. Проверить M5.10.r.provider.list.finalizer",
+          "ended_at": "2026-12-28T04:49:44.057609+00:00",
+          "product_revision": "e6ac782facb0407408cc6a56b5ad39a71ccbf2e1",
+          "outcome": "Единый снимок до регистрации, оба ID недоступны после каждого reload, результат undefined, точный CALL_FAILED.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.list.finalizer/attempt-06.json",
+              "sha256": "3003186ef6521f5bd548ade88fcc3c52779b1a6a2f86e9e98768bd28c77e025f"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.provider.reload.transform-order": {
+      "budget_id": "M5.09.r.provider.reload.transform-order",
+      "aliases": [
+        "6-011.provider.reload.transform-order"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:30:18.866370+00:00",
+          "product_baseline": "0b17f265dcc319ea654ec4142ca110ee624f366c",
+          "scope": "E6-D1. Проверить M5.09.r.provider.reload.transform-order",
+          "ended_at": "2026-12-28T04:31:51.439035+00:00",
+          "product_revision": "a7577ad8cd1c062cd3fdd5a0dc96ae86181cff6c",
+          "outcome": "После снятия первого остаётся B, после обоих ни одного. Журналы снятия отделены от reload, каталог неизменен.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.provider.reload.transform-order/attempt-01.json",
+              "sha256": "5064f4cd5f8a9d7a50109a05b30db175bc23b4b7946506f599e1bae8732cd44b"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:49:44.905917+00:00",
+          "product_baseline": "e6ac782facb0407408cc6a56b5ad39a71ccbf2e1",
+          "scope": "Ревью E6-D1. Проверить M5.09.r.provider.reload.transform-order",
+          "ended_at": "2026-12-28T04:50:45.155187+00:00",
+          "product_revision": "029a9a45866b49c27fc8aa850a43dcad05508543",
+          "outcome": "Первое снятие A добавляет ровно B. Остальные снятия не меняют журнал.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.provider.reload.transform-order/attempt-02.json",
+              "sha256": "0d33fce7da29c98b166ad86dac20bf3c4313b151a090a84409d304e133f468ba"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.09.r.provider.reload.error": {
+      "budget_id": "M5.09.r.provider.reload.error",
+      "aliases": [
+        "6-011.provider.reload.error"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:31:52.330103+00:00",
+          "product_baseline": "a7577ad8cd1c062cd3fdd5a0dc96ae86181cff6c",
+          "scope": "E6-D1. Проверить M5.09.r.provider.reload.error",
+          "ended_at": "2026-12-28T04:33:16.254321+00:00",
+          "product_revision": "7972d6f32baf6422638e0961d877aee3b6acbf4d",
+          "outcome": "Частичный вклад исключён сразу. После отключения здоровый обработчик N+2, затем N+3, оба владельца закрыты однократно.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.provider.reload.error/attempt-01.json",
+              "sha256": "2865d7583e0ada685cdf3e290fe8d577991e22e6b8bd961978fd99d822585e35"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:50:45.990639+00:00",
+          "product_baseline": "029a9a45866b49c27fc8aa850a43dcad05508543",
+          "scope": "Ревью E6-D1. Проверить M5.09.r.provider.reload.error",
+          "ended_at": "2026-12-28T04:51:53.175122+00:00",
+          "product_revision": "98554340c343146d6c764c29b13e553bb56509d5",
+          "outcome": "Оба reload дали undefined, оба удалённых ID отсутствуют по get после каждого list. Проверен точный отказ RPC.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.provider.reload.error/attempt-02.json",
+              "sha256": "afd38f11d2860b00b5c20ae50ca837298049e81f6a5d401903e8089e3dff8946"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.provider.reload.scope": {
+      "budget_id": "M5.10.r.provider.reload.scope",
+      "aliases": [
+        "6-012.provider.reload.scope"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:33:19.230903+00:00",
+          "product_baseline": "7972d6f32baf6422638e0961d877aee3b6acbf4d",
+          "scope": "E6-D1. Проверить M5.10.r.provider.reload.scope",
+          "ended_at": "2026-12-28T04:34:31.332296+00:00",
+          "product_revision": "6458575d7b1d74770084696dd7d74415779e331d",
+          "outcome": "Порядок A,B затем B, затем пусто. Повторное снятие без эффектов. Маркер владельца только при закрытии.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.reload.scope/attempt-01.json",
+              "sha256": "0b5a125ec6ee0a820f1bf7d23266f46d51ecdb8c0c5ddc1dcb5d15e9c74aec68"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:51:54.020765+00:00",
+          "product_baseline": "98554340c343146d6c764c29b13e553bb56509d5",
+          "scope": "Ревью E6-D1. Проверить M5.10.r.provider.reload.scope",
+          "ended_at": "2026-12-28T04:52:53.941857+00:00",
+          "product_revision": "f616a098463c9a8f8127c0f9ed406636fccbd4c7",
+          "outcome": "Полный каталог и location проверены до кодирования RPC. Первое снятие повторяет только B, остальные без вызовов.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.reload.scope/attempt-02.json",
+              "sha256": "7bf6de8856d4fc973c707ffb205770cdf092ef79767c582414ed06a062a2a7d1"
+            }
+          ]
+        }
+      ]
+    },
+    "M5.10.r.provider.reload.finalizer": {
+      "budget_id": "M5.10.r.provider.reload.finalizer",
+      "aliases": [
+        "6-012.provider.reload.finalizer"
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Новая строка E6-D1. В журнале planned, в истории счётчика, актах M5 и продуктовых тестах до E6-A9 предыдущих циклов нет.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:34:32.116499+00:00",
+          "product_baseline": "6458575d7b1d74770084696dd7d74415779e331d",
+          "scope": "E6-D1. Проверить M5.10.r.provider.reload.finalizer",
+          "ended_at": "2026-12-28T04:37:41.467396+00:00",
+          "product_revision": "363ddd96e3dcabcc425d2073d559b0d66213f0dd",
+          "outcome": "Два независимых теста. Порядок A,B затем B, затем пусто. При сбое немедленный откат, N+2 и N+3, владельцы закрыты по одному разу.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.reload.finalizer/attempt-01.json",
+              "sha256": "845a0cc57e40c71dbb314667c85d789986cbf05474f22cb5c27d55417da26e13"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-28T04:52:55.515450+00:00",
+          "product_baseline": "f616a098463c9a8f8127c0f9ed406636fccbd4c7",
+          "scope": "Ревью E6-D1. Проверить M5.10.r.provider.reload.finalizer",
+          "ended_at": "2026-12-28T05:06:37.938208+00:00",
+          "product_revision": "d1809dccd0c8516344e4b5a8995b5ef09bcab637",
+          "outcome": "Два сценария подтвердили журнал снятия, полные ответы, недоступность обоих ID и однократное закрытие владельцев.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.provider.reload.finalizer/attempt-02.json",
+              "sha256": "dd9211c4239daf8896f083914c4f9808866f60432a5f8f5730d248b03ebec644"
+            }
+          ]
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-28T04:01:59.720451+00:00"
+  "updated_at": "2026-12-28T05:06:37.938208+00:00"
 }

@@ -1,0 +1,10 @@
+# E6-D1 D09 v1.2 · M5.09.r.provider.reload.transform-order
+
+D09-R1. Только promise. Управляемый повтор двух обработчиков и поочерёдное снятие.
+D09-R2. reload() даёт undefined. Вести журнал двух неизменяющих callback. При явном reload оба повторяются ровно по разу в порядке регистрации, после снятия первого только второй, после снятия обоих никто. Отделять журнал каждого reload от вызовов при снятии, повторное снятие не меняет журнал. Полный список неизменен. Promise await registration.dispose(), Effect yield* registration.dispose. Число вызовов setup не фиксировать.
+D09-R3. У методов нет собственной области или финализатора. Маркер владельца отсутствует до instance.dispose, затем ровно один. Для сбоя преобразования виновник закрывается при отключении. Проверить EOF и выход 0.
+
+Сначала план. Писать только rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d09*.ts и test_d09.py. Доступны принятые публичные тесты, driver и finalizer_markers из tests/agent-context, Plugin,Rpc из @opencode/plugin либо @opencode/plugin/effect, Effect,Schema из effect, Provider,Location из соответствующих @opencode/schema/provider, @opencode/schema/location. Provider.ID.make(id), Schema.decodeUnknownSync(Provider.Info). Не читать продукт и зависимости. CLI opencode-rust bridge --bun ABS_BUN --host ABS_HOST, JSONL через Bridge.call("instance.open",mode=…,directory=…,plugins=[ABS]), Bridge.call("rpc.call",instance=…,rpcID=…,method=…,input={},timeoutMs=5000), dispose, close, EOF и exit 0. Изоляция M4, без сети и секретов. Только координатор запускает из продуктового rust/e2e с OPENCODE_RUST_BIN, OPENCODE_BUN, OPENCODE_BRIDGE_HOST и PYTHONPATH=tests/agent-context python3 -m unittest discover -s tests/model-context -p 'test_d09.py' -v и проверку типов Bun.
+
+D09-R2b. Отдельно проверить журнал каждого dispose. Первое снятие A добавляет ровно ["B"], первое снятие B и повторные снятия ничего не добавляют. Сохранить отдельные проверки явных reload.
+Сначала план. Прежние границы сохраняются.
