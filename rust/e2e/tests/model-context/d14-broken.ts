@@ -33,10 +33,12 @@ export default Plugin.define({
     let armed = false
     const calls = { first: 0, second: 0 }
     await ctx.provider.transform((editor) => {
+      if (armed) appendFileSync(`${prefix}-journal`, "first\n")
       calls.first += 1
       editor.add({ info: { ...prior }, models: [] })
     })
     await ctx.provider.transform((editor) => {
+      if (armed) appendFileSync(`${prefix}-journal`, "second\n")
       calls.second += 1
       deepStrictEqual(editor.get(prior.id)?.provider, prior)
       if (!armed) return

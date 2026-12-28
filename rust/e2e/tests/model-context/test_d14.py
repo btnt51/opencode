@@ -22,6 +22,7 @@ class ModelContextD14(unittest.TestCase):
             broken = workspace / "d14-broken-marker"
             healthy = workspace / "d14-healthy-marker"
             trace = workspace / "d14-broken-trace"
+            journal = workspace / "d14-broken-journal"
             with Bridge(RUST_BIN, BUN, HOST, ROOT) as bridge:
                 instance = bridge.call(
                     "instance.open", timeout=70, directory=str(workspace), mode="promise", plugins=plugins,
@@ -88,6 +89,7 @@ class ModelContextD14(unittest.TestCase):
                     self.assertEqual(status["healthy"], "active")
                     self.assertEqual(status["broken"]["status"], "active")
                     self.assertFalse(trace.exists())
+                    self.assertFalse(journal.exists())
                     self.assertFalse(broken.exists())
 
                 check_active()
@@ -107,8 +109,8 @@ class ModelContextD14(unittest.TestCase):
                 self.assertIs(invoke("arm", BROKEN), True)
                 check_active()
 
-                first = invoke("fail")
                 deadline = time.monotonic() + 5
+                first = invoke("fail", deadline=deadline)
                 self.assertEqual(first["before"], calls)
                 check_read(first["read"], calls + 1, calls + 2, False)
                 while True:
@@ -127,6 +129,7 @@ class ModelContextD14(unittest.TestCase):
                 self.assertLessEqual(time.monotonic(), deadline)
 
                 def check_failure():
+                    self.assertEqual(journal.read_text().splitlines(), ["first", "second"])
                     expected = {key: n + 2 for key, n in original.items()}
                     expected["partial"] = partial
                     self.assertEqual([json.loads(line) for line in trace.read_text().splitlines()], [expected])
