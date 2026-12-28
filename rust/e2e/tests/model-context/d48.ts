@@ -106,7 +106,9 @@ export default Plugin.define({
       ok(original)
       strictEqual(Bun.deepEquals(records(entries.slice(0, original.length)), original, true), true)
     }
-    const inputSnapshot = { models, hidden }
+    const sharedKey = [...hidden, { ...model(y, "z"), name: "Y z" }]
+    const sharedRecord = record(other, sharedKey, env)
+    const inputSnapshot = { models, hidden, sharedKey }
     let inputs = structuredClone(inputSnapshot)
     function checkInputs() {
       deepStrictEqual(inputs, inputSnapshot)
@@ -161,6 +163,21 @@ export default Plugin.define({
         calls.push("B")
         const before = check(editor, [visibleRecord, hiddenRecord], [])
         const target = Model.ID.make("z")
+        strictEqual(editor.models.remove(z, target), undefined)
+        checkOriginal(check(editor, [visibleRecord, hiddenRecord], before))
+        checkInputs()
+        strictEqual(editor.models.set(y, inputs.sharedKey), undefined)
+        check(editor, [visibleRecord, sharedRecord], before)
+        checkInputs()
+        strictEqual(editor.models.remove(x, target), undefined)
+        checkOriginal(check(editor, [changedRecord, sharedRecord], before))
+        checkInputs()
+        strictEqual(editor.models.set(x, inputs.models), undefined)
+        check(editor, [visibleRecord, sharedRecord], before)
+        checkInputs()
+        strictEqual(editor.models.set(y, inputs.hidden), undefined)
+        checkOriginal(check(editor, [visibleRecord, hiddenRecord], before))
+        checkInputs()
         const missing = Model.ID.make("unknown")
         for (const [provider, modelID] of [[x, target], [x, target], [x, missing], [z, target]] as const) {
           strictEqual(editor.models.remove(provider, modelID), undefined)
@@ -232,11 +249,16 @@ export default Plugin.define({
         const before = [...calls]
         const failure = new Error("D48 scope failure")
         let inside: string[] = []
-        const error = yield* Effect.flip(Effect.scoped(Effect.gen(function* () {
+        const exit = yield* Effect.exit(Effect.scoped(Effect.gen(function* () {
           inside = yield* temporary
           changed = false
           return yield* Effect.fail(failure)
         })))
+        ok(Exit.isFailure(exit))
+        strictEqual(exit.cause.reasons.length, 1)
+        const reason = exit.cause.reasons[0]
+        ok(reason && Cause.isFailReason(reason))
+        const error = reason.error
         strictEqual(error, failure)
         strictEqual(error.message, "D48 scope failure")
         return yield* restored(before, inside, error.message)
