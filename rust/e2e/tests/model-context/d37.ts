@@ -82,7 +82,7 @@ export default Plugin.define({
       ok(original)
       strictEqual(Bun.deepEquals(records(entries.slice(0, original.length)), original, true), true)
     }
-    const snapshot = { models, hidden, replacement, clear: [] }
+    const snapshot = { models, hidden, ordered: [model(x, "c"), model(x, "b")], replacement, clear: [] }
     let inputs = structuredClone(snapshot)
     function checkInputs() {
       deepStrictEqual(inputs, snapshot)
@@ -102,6 +102,9 @@ export default Plugin.define({
     const b = await ctx.provider.transform((editor) => {
       calls.push("B")
       const before = check(editor, [visibleRecord, hiddenRecord], [])
+      strictEqual(editor.models.set(x, inputs.ordered), undefined)
+      check(editor, [record(first, snapshot.ordered), hiddenRecord], before)
+      checkInputs()
       const shared = inputs.replacement
       strictEqual(editor.models.set(x, shared), undefined)
       check(editor, [changedRecord, hiddenRecord], before)
