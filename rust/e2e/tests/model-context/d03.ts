@@ -1,3 +1,4 @@
+import { deepStrictEqual, ok } from "node:assert"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin/effect"
 import { Location } from "@opencode/schema/location"
@@ -32,33 +33,35 @@ export default Plugin.define({
   effect: (ctx) => Effect.gen(function* () {
     const marker = `${ctx.location.directory}/d03-marker`
     yield* Effect.addFinalizer(() => Effect.promise(() => appendFile(marker, "finalized\n")))
-    const baseline = structuredClone(yield* ctx.provider.list())
-    const enabled = Provider.ID.make("d03-enabled")
-    const disabled = Provider.ID.make("d03-disabled")
+    const initial = yield* ctx.provider.list()
+    deepStrictEqual(initial, { location: ctx.location, data: initial.data })
+    ok(Array.isArray(initial.data))
+    const baseline = structuredClone(initial)
+    const active = { id: Provider.ID.make("d03-enabled"), name: "D03 enabled", activation: "enabled", package: "" }
+    const inactive = { id: Provider.ID.make("d03-disabled"), name: "D03 disabled", activation: "disabled", package: "" }
+    const byID = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id)
+    const expected = [...baseline.data, active].sort(byID)
     let calls = 0
     yield* ctx.provider.transform((editor) => {
       calls += 1
-      editor.add({
-        info: info({ id: enabled, name: "D03 enabled", activation: "enabled", package: "" }),
-        models: [],
-      })
-      editor.add({
-        info: info({ id: disabled, name: "D03 disabled", activation: "disabled", package: "" }),
-        models: [],
-      })
+      editor.add({ info: info({ ...active }), models: [] })
+      editor.add({ info: info({ ...inactive }), models: [] })
     })
     yield* ctx.rpc.register(definition, {
       baseline: () => Effect.succeed(baseline),
       read: () => Effect.gen(function* () {
-        return {
-          before: calls,
-          enabled: yield* ctx.provider.get({ providerID: enabled }),
-          afterEnabled: calls,
-          disabled: yield* ctx.provider.get({ providerID: disabled }),
-          afterDisabled: calls,
-          list: yield* ctx.provider.list(),
-          afterList: calls,
-        }
+        const before = calls
+        const enabled = yield* ctx.provider.get({ providerID: active.id })
+        deepStrictEqual(enabled, { location: ctx.location, data: active })
+        const afterEnabled = calls
+        const disabled = yield* ctx.provider.get({ providerID: inactive.id })
+        deepStrictEqual(disabled, { location: ctx.location, data: inactive })
+        const afterDisabled = calls
+        const list = yield* ctx.provider.list()
+        deepStrictEqual(list, { location: ctx.location, data: list.data })
+        ok(Array.isArray(list.data))
+        deepStrictEqual([...list.data].sort(byID), expected)
+        return { before, enabled, afterEnabled, disabled, afterDisabled, list, afterList: calls }
       }).pipe(Effect.orDie),
     })
   }).pipe(Effect.orDie),
