@@ -38,23 +38,31 @@ class AgentContextA61(unittest.TestCase):
                 ids = {skill["id"] for skill in SKILLS.values()}
                 self.assertTrue(ids.isdisjoint(entry["id"] for entry in baseline["data"]))
 
-                stages = (("calls", ["A", "B"]), ("disposeB", ["A"]), ("disposeB", ["A"]), ("disposeA", []))
-                for step, (method, active) in enumerate(stages):
-                    with self.subTest(step=step, method=method):
-                        before = invoke(method)
-                        expected = {
-                            "location": baseline["location"],
-                            "data": baseline["data"] + [SKILLS[key] for key in active],
-                        }
-                        self.assertEqual(invoke("read"), expected)
-                        self.assertEqual(invoke("calls"), before)
-                        replay = invoke("reload")
-                        self.assertIs(replay["isUndefined"], True)
-                        self.assertEqual(replay["calls"], active)
-                        self.assertEqual(invoke("read"), expected)
-                        self.assertEqual(invoke("read"), expected)
-                        self.assertEqual(invoke("calls"), active)
-                        self.assertEqual(invoke("status"), "active")
+                def check_reload(before, active):
+                    expected = {
+                        "location": baseline["location"],
+                        "data": baseline["data"] + [SKILLS[key] for key in active],
+                    }
+                    self.assertEqual(invoke("read"), expected)
+                    self.assertEqual(invoke("calls"), before)
+                    replay = invoke("reload")
+                    self.assertIs(replay["isUndefined"], True)
+                    self.assertEqual(replay["calls"], active)
+                    self.assertEqual(invoke("read"), expected)
+                    self.assertEqual(invoke("read"), expected)
+                    self.assertEqual(invoke("calls"), active)
+                    self.assertEqual(invoke("status"), "active")
+
+                check_reload(invoke("calls"), ["A", "B"])
+                check_reload(invoke("disposeB"), ["A"])
+
+                previous_list = invoke("read")
+                previous_calls = invoke("calls")
+                after = invoke("disposeB")
+                self.assertEqual(after, previous_calls)
+                self.assertEqual(invoke("read"), previous_list)
+                check_reload(after, ["A"])
+                check_reload(invoke("disposeA"), [])
 
                 bridge.dispose(instance)
                 wait_for_single_marker(marker)
