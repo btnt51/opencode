@@ -111,7 +111,7 @@ export default Plugin.define({
       ok(original)
       strictEqual(Bun.deepEquals(records(entries.slice(0, original.length)), original, true), true)
     }
-    const inputSnapshot = { models, hidden, replacement, clear: [] }
+    const inputSnapshot = { models, hidden, ordered: [model(x, "c"), model(x, "b")], replacement, clear: [] }
     let inputs = structuredClone(inputSnapshot)
     function checkInputs() {
       deepStrictEqual(inputs, inputSnapshot)
@@ -165,6 +165,9 @@ export default Plugin.define({
       yield* ctx.provider.transform((editor) => {
         calls.push("B")
         const before = check(editor, [visibleRecord, hiddenRecord], [])
+        strictEqual(editor.models.set(x, inputs.ordered), undefined)
+        check(editor, [record(first, inputSnapshot.ordered), hiddenRecord], before)
+        checkInputs()
         const shared = inputs.replacement
         strictEqual(editor.models.set(x, shared), undefined)
         check(editor, [changedRecord, hiddenRecord], before)
@@ -243,11 +246,16 @@ export default Plugin.define({
         const before = [...calls]
         const failure = new Error("D40 scope failure")
         let inside: string[] = []
-        const error = yield* Effect.flip(Effect.scoped(Effect.gen(function* () {
+        const exit = yield* Effect.exit(Effect.scoped(Effect.gen(function* () {
           inside = yield* temporary
           changed = false
           return yield* Effect.fail(failure)
         })))
+        ok(Exit.isFailure(exit))
+        strictEqual(exit.cause.reasons.length, 1)
+        const reason = exit.cause.reasons[0]
+        ok(reason && Cause.isFailReason(reason))
+        const error = reason.error
         strictEqual(error, failure)
         strictEqual(error.message, "D40 scope failure")
         return yield* restored(before, inside, error.message)
