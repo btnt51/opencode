@@ -83,6 +83,8 @@ export default Plugin.define({
     const changedRecord = record(updated, models)
     const createdRecord = record(created, [])
     const hiddenRecord = record(other, hidden, env)
+    const renamed = info({ ...other, name: "Updated Y" })
+    const renamedRecord = record(renamed, hidden, env)
     type Entry = {
       provider: Provider.Info
       models: ReadonlyMap<string, Model.Info>
@@ -146,7 +148,7 @@ export default Plugin.define({
         location: ctx.location, data: expected,
       })
       const bound = yield* ctx.provider.get({ providerID: y })
-      deepStrictEqual(bound, { location: ctx.location, data: other })
+      deepStrictEqual(bound, { location: ctx.location, data: name === "AB" ? renamed : other })
       yield* ctx.provider.get({ providerID: z }).pipe(Effect.match({
         onFailure: (error) => {
           ok(error instanceof Error)
@@ -226,13 +228,26 @@ export default Plugin.define({
             check(editor, [changedRecord, hiddenRecord, createdRecord], before)
             editor.remove(z)
             checkOriginal(check(editor, [changedRecord, hiddenRecord], before))
+            const bound = editor.get(y)
+            ok(bound)
+            let renames = 0
+            const resultY = editor.update(y, (value) => {
+              strictEqual(++renames, 1)
+              strictEqual(bound.provider, value)
+              deepStrictEqual(other, value)
+              value.name = "Updated Y"
+            })
+            strictEqual(resultY, undefined)
+            strictEqual(renames, 1)
+            checkOriginal(check(editor, [changedRecord, renamedRecord], before))
           })
 
           const beforeC = [...calls]
           let changed = true
           const c = yield* ctx.provider.transform((editor) => {
             calls.push("C")
-            checkOriginal(check(editor, [changed ? changedRecord : visibleRecord, hiddenRecord], []))
+            const expected = changed ? [changedRecord, renamedRecord] : [visibleRecord, hiddenRecord]
+            checkOriginal(check(editor, expected, []))
           }).pipe(Effect.provideService(Scope.Scope, outer))
           observer = c
           const firstRead = yield* read("AB")
