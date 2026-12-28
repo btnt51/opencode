@@ -2497,3 +2497,17 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.editor.command.add.error](../../specs/evidence/rust-m5/6-011.editor.command.add.error/attempt-01.json) · Виден единственный след entered и added. После исключения частичная команда и предыдущие вклады виновника отсутствуют, здоровый RPC работает.
 - [M5.10.r.editor.command.add.scope](../../specs/evidence/rust-m5/6-012.editor.command.add.scope/attempt-04.json) · В bridge и serve проверены одна Map, обе записи и разовое закрытие внутренней области. Ожидание ограничено ответом rpc.unavailable при старте.
 - [M5.10.r.editor.command.add.finalizer](../../specs/evidence/rust-m5/6-012.editor.command.add.finalizer/attempt-02.json) · Сверены location, весь каталог и обе записи Map при замене. Проверены ошибка, прерывание и восстановление.
+### E6-A7. Чтение и преобразование навыков
+
+- [M5.09.r.skill.list.transform-order](../../specs/evidence/rust-m5/6-011.skill.list.transform-order/attempt-06.json) · Во всех состояниях контрольный ID встречается ровно один раз с точным значением.
+- [M5.09.r.skill.list.error](../../specs/evidence/rust-m5/6-011.skill.list.error/attempt-03.json) · Original и CLI с виновником первым подтвердили вставку, немедленный откат и сохранение статусов и RPC после повторного reload.
+- [M5.10.r.skill.list.scope](../../specs/evidence/rust-m5/6-012.skill.list.scope/attempt-02.json) · Уникальность контрольного ID и точный состав подтверждены во всех состояниях.
+- [M5.10.r.skill.list.finalizer](../../specs/evidence/rust-m5/6-012.skill.list.finalizer/attempt-02.json) · Original и Rust с виновником первым подтвердили вставку, немедленный откат и сохранение статусов и RPC.
+- [M5.09.r.skill.reload.transform-order](../../specs/evidence/rust-m5/6-011.skill.reload.transform-order/attempt-01.json) · Повтор A,B затем A, затем без вызовов. Чтения не меняют журнал, снятие восстанавливает список.
+- [M5.09.r.skill.reload.error](../../specs/evidence/rust-m5/6-011.skill.reload.error/attempt-02.json) · Первый reload вызвал второй обработчик ровно один раз. Раннее чтение без вкладов виновника. A54 проверена повторно.
+- [M5.10.r.skill.reload.scope](../../specs/evidence/rust-m5/6-012.skill.reload.scope/attempt-01.json) · Повтор A,B затем A, затем без вызовов. Владелец активен до закрытия, один маркер.
+- [M5.10.r.skill.reload.finalizer](../../specs/evidence/rust-m5/6-012.skill.reload.finalizer/attempt-02.json) · Первый reload вызвал второй обработчик ровно один раз. Вклады виновника отсутствовали при первом чтении после сбоя. A56 проверена повторно.
+- [M5.09.r.skill.transform.transform-order](../../specs/evidence/rust-m5/6-011.skill.transform.transform-order/attempt-02.json) · Второе снятие B не меняет ни журнал, ни список. Следующий reload вызывает только A.
+- [M5.09.r.skill.transform.error](../../specs/evidence/rust-m5/6-011.skill.transform.error/attempt-03.json) · editor.get подтвердил вставку до исключения. Первое чтение после reload уже без обоих вкладов.
+- [M5.10.r.skill.transform.scope](../../specs/evidence/rust-m5/6-012.skill.transform.scope/attempt-02.json) · Второе снятие B не меняет ни журнал, ни список. Временный навык удаляется при закрытии области.
+- [M5.10.r.skill.transform.finalizer](../../specs/evidence/rust-m5/6-012.skill.transform.finalizer/attempt-02.json) · При видимом навыке нет маркера. После ошибки и прерывания reload вызывает постоянный обработчик один раз и не вызывает временные.

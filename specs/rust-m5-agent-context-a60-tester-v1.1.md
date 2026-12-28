@@ -1,0 +1,13 @@
+# E6-A7 A60 v1.1 · M5.10.r.skill.reload.finalizer
+
+A60-R1–R2. Только effect. Сначала успешный reload не закрывает владельцев. До сбоя два успешных чтения, маркеров нет. Затем сценарий A54-R1–R3. После failed ждать снятия RPC до 5 секунд, допуская промежуточный успешный ping.
+Операции yield* ctx.skill.list(), yield* ctx.skill.transform(syncCallback), yield* ctx.skill.reload(), yield* registration.dispose. Полный ответ {location,data}, reload возвращает undefined. A60-R3. Владелец здорового RPC активен до закрытия, один маркер после, EOF и выход 0.
+ Два плагина с разными навыками и RPC. До сбоя проверить обе записи и RPC. Вторая регистрация виновника по сигналу добавляет частичный навык и бросает исключение. Проверить факт вставки.
+A60-R2. Здоровый вызывает yield* ctx.skill.reload(), получает undefined. У виновника state.status="failed", state.error="Plugin disabled after skill.transform failed. Check server logs for details.". После отключения RPC виновника недоступен, Original возвращает type="rpc.unavailable", Rust CLI — CALL_FAILED. Здоровый RPC доступен. Два чтения без обоих вкладов виновника, остальные записи сохранены. Повторный reload меняет content здоровой записи на "second" без дубликата.
+A60-R3. До закрытия счётчики cleanup виновника и здорового равны 1 и 0, после закрытия 1 и 1.
+
+Сначала план. Только публичные тестовые примеры A38–48, A53, A54, driver.settings, Bridge, finalizer_markers. Не читать продукт и зависимости. Skill из @opencode/schema/skill, Location из @opencode/schema/location, Schema из effect. Для полной записи Schema.decodeUnknownSync(Skill.Info), для списка Location.response(Schema.Array(Skill.Info)). Plugin,Rpc из @opencode/plugin/effect, Effect из effect. Plugin.define({id,effect: (ctx) => Effect.gen(...)}), yield* Effect.addFinalizer(...), yield* ctx.rpc.register(...).
+Запись только rust/target/seq-refactor-worktree/rust/e2e/tests/agent-context/test_a60.py и новые a60*.ts рядом. Можно использовать ранее принятые публичные фикстуры. CLI opencode-rust bridge --bun ABS --host ABS, JSONL instance.open(directory,mode="effect",plugins=[ABS]), rpc.call(instance,rpcID,method,input={},timeoutMs=10000), instance.dispose(instance), close. Координатор запускает из rust/e2e python3 -m unittest discover -s tests/agent-context -p test_a60.py -v и проверку типов Bun.
+
+Уточнение A60. Снять счётчик активного обработчика непосредственно перед первым успешным reload и после него. Приращение ровно 1. Чтения счётчик не меняют. Сохранить проверки сбоя по обновлённому A54 или A56, включая раннее чтение сразу после возврата reload.
+Сначала план. Разрешены прежние тестовые файлы строки и используемые ею публичные фикстуры навыков.
