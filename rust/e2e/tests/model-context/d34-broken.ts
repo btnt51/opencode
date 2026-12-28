@@ -1,4 +1,4 @@
-import { deepStrictEqual, ok, strictEqual } from "node:assert"
+import { deepStrictEqual, ok, rejects, strictEqual } from "node:assert"
 import { appendFileSync, existsSync, writeFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { serialize } from "node:v8"
@@ -132,6 +132,13 @@ export default Plugin.define({
       appendFileSync(`${prefix}-trace`, JSON.stringify({ ...trace, markers }) + "\n")
       throw new Error("D34 failure after editor.remove")
     })
+    const list = await ctx.provider.list()
+    deepStrictEqual(list, { location, data: list.data })
+    ok(Array.isArray(list.data))
+    const byID = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id)
+    deepStrictEqual([...list.data].sort(byID), [...baseline.data, first].sort(byID))
+    deepStrictEqual(await ctx.provider.get({ providerID: x }), { location, data: first })
+    await rejects(ctx.provider.get({ providerID: y }), { message: `Provider not found: ${y}` })
     await ctx.rpc.register(definition, {
       baseline: async () => baseline,
       ping: async () => ({ ...calls }),

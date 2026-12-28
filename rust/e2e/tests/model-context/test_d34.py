@@ -158,6 +158,7 @@ class ModelContextD34(unittest.TestCase):
                 second = invoke("recover")
                 active["name"] = "D34 recovered"
                 self.assertEqual(second["before"], calls + 2)
+                self.assertEqual(second["checkedAt"], calls + 3)
                 check_read(second["read"], calls + 3, calls + 3, False)
                 self.assertEqual(invoke("status"), state)
                 check_disabled_rpc()
