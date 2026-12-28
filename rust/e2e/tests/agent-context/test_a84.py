@@ -41,30 +41,34 @@ class AgentContextA84(unittest.TestCase):
 
                 original = {"location": baseline["location"], "data": [*baseline["data"], first, y]}
                 removed = {"location": baseline["location"], "data": [*baseline["data"], y]}
-                self.assertEqual(invoke("read"), original)
+                self.assertEqual(invoke("read")["result"], original)
                 self.assertFalse(failed.exists())
                 self.assertFalse(interrupted.exists())
 
-                def check_cleanup(marker, scope):
-                    self.assertEqual(invoke("read"), original)
-                    assert_single_marker(self, marker)
+                def check_cleanup(marker, scope, calls):
+                    for _ in range(2):
+                        self.assertEqual(invoke("read"), {"result": original, "calls": calls})
                     replay = invoke("reload")
                     self.assertIs(replay["isUndefined"], True)
                     before = replay["before"]
+                    self.assertEqual(before, calls)
                     self.assertGreaterEqual(before["primary"], 1)
                     self.assertGreaterEqual(before[scope], 1)
                     self.assertEqual(replay["after"], {**before, "primary": before["primary"] + 1})
-                    self.assertEqual(invoke("read"), original)
+                    self.assertEqual(invoke("read"), {"result": original, "calls": replay["after"]})
                     self.assertEqual(invoke("status"), "active")
                     assert_single_marker(self, marker)
 
                 error = invoke("failScope")
+                assert_single_marker(self, failed)
                 self.assertEqual(error["inside"], removed)
                 self.assertEqual(error["message"], "A84 scope failure")
-                check_cleanup(failed, "error")
+                check_cleanup(failed, "error", error["calls"])
                 self.assertFalse(interrupted.exists())
-                self.assertEqual(invoke("interruptScope"), removed)
-                check_cleanup(interrupted, "interrupt")
+                stopped = invoke("interruptScope")
+                assert_single_marker(self, interrupted)
+                self.assertEqual(stopped["inside"], removed)
+                check_cleanup(interrupted, "interrupt", stopped["calls"])
                 assert_single_marker(self, failed)
 
                 self.assertFalse(owner.exists())
