@@ -31,6 +31,7 @@ export default Plugin.define({
     deepStrictEqual(initial, { location, data: initial.data })
     ok(Array.isArray(initial.data))
     const originals: typeof initial.data = deserialize(readFileSync(`${location.directory}/d22-baseline`))
+    const snapshot: unknown[] = deserialize(readFileSync(`${location.directory}/d22-editor`))
     const byID = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id)
     deepStrictEqual([...initial.data].sort(byID), [...originals, prior].sort(byID))
     let calls = 0
@@ -39,7 +40,12 @@ export default Plugin.define({
     const active = () => info({ id: "d22-healthy", name, activation: "enabled", package: "" })
     await ctx.provider.transform((editor) => {
       calls += 1
-      editor.add({ info: active(), models: [] })
+      const current = active()
+      editor.add({ info: current, models: [] })
+      const entries = editor.list().filter((entry) => entry.provider.id !== current.id && entry.provider.id !== prior.id)
+      deepStrictEqual(entries.map((entry) => ({
+        provider: entry.provider, models: [...entry.models], sourceConnection: entry.sourceConnection,
+      })), snapshot)
     })
 
     const read = async () => {

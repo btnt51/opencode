@@ -43,13 +43,14 @@ class ModelContextD22(unittest.TestCase):
                         timeout = 5000 if deadline is None else int((deadline - time.monotonic()) * 1000)
                         self.assertGreater(timeout, 0, "deadline expired waiting for RPC removal")
                         try:
-                            bridge.call(
+                            ping = bridge.call(
                                 "rpc.call", instance=instance, rpcID=BROKEN, method="ping", input={},
                                 timeoutMs=timeout, timeout=timeout / 1000,
                             )
                         except AssertionError as error:
                             self.assertRegex(str(error), CALL_FAILED)
                             return
+                        self.assertEqual(ping, {key: n + 2 for key, n in original.items()})
                         if deadline is None:
                             self.fail("disabled plugin RPC succeeded after second reload")
                         time.sleep(min(0.02, max(0, deadline - time.monotonic())))
@@ -131,12 +132,14 @@ class ModelContextD22(unittest.TestCase):
                 def check_failure():
                     self.assertEqual(journal.read_text().splitlines(), ["first", "second"])
                     expected = {key: n + 2 for key, n in original.items()}
+                    expected["markers"] = {"broken": False, "healthy": False}
                     expected["prior"] = prior
                     expected["partial"] = partial
                     expected["models"] = [
                         ["d22-first", "d22-first", "d22-broken"],
                         ["d22-second", "d22-second", "d22-partial"],
                     ]
+                    self.assertTrue(trace.is_file(), "missing successful checks before the deliberate failure")
                     self.assertEqual([json.loads(line) for line in trace.read_text().splitlines()], [expected])
                     assert_single_marker(self, broken)
 
