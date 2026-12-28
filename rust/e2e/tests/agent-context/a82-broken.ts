@@ -23,25 +23,31 @@ export default Plugin.define({
   async setup(ctx) {
     const baseline = await ctx.skill.list()
     const broken = skill({ id: "dc-broken", name: "DC Broken", path: "/tmp/dc-broken/SKILL.md", content: "broken" })
+    const z = skill({ id: "dc-z", name: "Z", path: "/tmp/dc-z/SKILL.md", content: "control" })
     let armed = false
     let secondCalls = 0
     const trace = `${ctx.location.directory}/a82-failure-trace`
     await ctx.skill.transform((editor) => {
       editor.add(broken)
+      editor.add(z)
     })
     await ctx.skill.transform((editor) => {
       secondCalls += 1
       if (!armed) return
       appendFileSync(trace, "entered\n")
       const before = editor.list()
-      deepStrictEqual(before, [...baseline.data, broken])
-      strictEqual(before.at(-1), editor.get(broken.id))
+      deepStrictEqual(before, [...baseline.data, broken, z])
+      strictEqual(before.at(-2), editor.get(broken.id))
+      const control = editor.get(z.id)
+      strictEqual(before.at(-1), control)
       strictEqual(editor.remove(broken.id), undefined)
       strictEqual(editor.get(broken.id), undefined)
       const after = editor.list()
       notStrictEqual(after, before)
-      deepStrictEqual(after, baseline.data)
-      deepStrictEqual(before, [...baseline.data, broken])
+      strictEqual(editor.get(z.id), control)
+      strictEqual(after.at(-1), control)
+      deepStrictEqual(after, [...baseline.data, z])
+      deepStrictEqual(before, [...baseline.data, broken, z])
       appendFileSync(trace, "remove-confirmed\n")
       throw new Error("A82 private callback failure")
     })

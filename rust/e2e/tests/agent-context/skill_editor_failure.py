@@ -12,7 +12,7 @@ BROKEN = {"id": "dc-broken", "name": "DC Broken", "path": "/tmp/dc-broken/SKILL.
 CALL_FAILED = r"public bridge operation rpc\.call failed with code CALL_FAILED\b"
 
 
-def check_skill_editor_failure(self, case, mode, confirmed, *, baseline_rpc=False):
+def check_skill_editor_failure(self, case, mode, confirmed, *, baseline_rpc=False, control=None):
     broken = f"fixture.agent-context.{case}.broken"
     healthy = f"fixture.agent-context.{case}.healthy"
     active = {"id": healthy, "status": "active"}
@@ -51,21 +51,23 @@ def check_skill_editor_failure(self, case, mode, confirmed, *, baseline_rpc=Fals
             initial = invoke("read")
             self.assertEqual(initial["location"]["directory"], str(workspace))
             self.assertIsInstance(initial["data"], list)
-            ids = {HEALTHY["id"], BROKEN["id"], "dc-partial"}
+            contributions = [BROKEN] if control is None else [BROKEN, control]
+            contributed_ids = {entry["id"] for entry in contributions}
+            ids = {HEALTHY["id"], *contributed_ids, "dc-partial"}
             if baseline_rpc:
                 baseline = invoke("baseline", broken)
                 self.assertEqual(baseline["location"]["directory"], str(workspace))
                 self.assertIsInstance(baseline["data"], list)
                 self.assertTrue(ids.isdisjoint(entry["id"] for entry in baseline["data"]))
-                self.assertEqual(initial, {**baseline, "data": [*baseline["data"], BROKEN, HEALTHY]})
+                self.assertEqual(initial, {**baseline, "data": [*baseline["data"], *contributions, HEALTHY]})
                 recovered = {**baseline, "data": [*baseline["data"], HEALTHY]}
             else:
                 recovered = {
                     "location": initial["location"],
-                    "data": [entry for entry in initial["data"] if entry["id"] != BROKEN["id"]],
+                    "data": [entry for entry in initial["data"] if entry["id"] not in contributed_ids],
                 }
             self.assertEqual(
-                [entry for entry in initial["data"] if entry["id"] in ids], [BROKEN, HEALTHY],
+                [entry for entry in initial["data"] if entry["id"] in ids], [*contributions, HEALTHY],
             )
             self.assertFalse(broken_marker.exists())
             self.assertFalse(healthy_marker.exists())
