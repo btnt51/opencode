@@ -10,6 +10,15 @@ const id = "fixture.agent-context.a75"
 const skill = Schema.decodeUnknownSync(Skill.Info)
 const catalog = Location.response(Schema.Array(Skill.Info))
 const counts = Schema.Struct({ primary: Schema.Number, temporary: Schema.Number, probe: Schema.Number })
+
+function checkLists<T>(entries: readonly T[], again: readonly T[]) {
+  notStrictEqual(again, entries)
+  strictEqual(again.length, entries.length)
+  deepStrictEqual(again, entries)
+  entries.forEach((entry, index) => strictEqual(again[index], entry))
+  return entries
+}
+
 const definition = Rpc.define({
   id,
   methods: {
@@ -40,21 +49,29 @@ export default Plugin.define({
     const second = skill({ ...x, content: "second" })
 
     yield* ctx.skill.transform((editor) => {
+      const initial = checkLists(editor.list(), editor.list())
+      deepStrictEqual(initial, baseline.data)
       strictEqual(editor.get(first.id), undefined)
       strictEqual(editor.get(other.id), undefined)
       strictEqual(editor.add(first), undefined)
       const current = editor.get(first.id)
       notStrictEqual(current, first)
       deepStrictEqual(current, first)
+      const withX = checkLists(editor.list(), editor.list())
+      notStrictEqual(withX, initial)
+      deepStrictEqual(initial, baseline.data)
+      deepStrictEqual(withX, [...baseline.data, first])
+      strictEqual(withX.at(-1), current)
       strictEqual(editor.add(other), undefined)
       notStrictEqual(editor.get(other.id), other)
-      const entries = editor.list()
+      const entries = checkLists(editor.list(), editor.list())
+      notStrictEqual(entries, initial)
+      notStrictEqual(entries, withX)
+      deepStrictEqual(initial, baseline.data)
+      deepStrictEqual(withX, [...baseline.data, first])
       deepStrictEqual(entries, [...baseline.data, first, other])
       strictEqual(entries.at(-2), current)
       strictEqual(entries.at(-1), editor.get(other.id))
-      const again = editor.list()
-      notStrictEqual(again, entries)
-      entries.forEach((entry, index) => strictEqual(again[index], entry))
       calls.primary += 1
     })
 
@@ -64,7 +81,7 @@ export default Plugin.define({
       scoped: () => Effect.scoped(Effect.gen(function* () {
         yield* marker(temporary)
         yield* ctx.skill.transform((editor) => {
-          const before = editor.list()
+          const before = checkLists(editor.list(), editor.list())
           deepStrictEqual(before, [...baseline.data, first, other])
           const previous = editor.get(first.id)
           const y = editor.get(other.id)
@@ -75,16 +92,12 @@ export default Plugin.define({
           notStrictEqual(current, second)
           notStrictEqual(current, previous)
           deepStrictEqual(current, second)
-          const entries = editor.list()
+          const entries = checkLists(editor.list(), editor.list())
           notStrictEqual(entries, before)
           deepStrictEqual(before, [...baseline.data, first, other])
           strictEqual(before.at(-2), previous)
           strictEqual(before.at(-1), y)
           deepStrictEqual(entries, [...baseline.data, second, other])
-          const again = editor.list()
-          notStrictEqual(again, entries)
-          deepStrictEqual(again, entries)
-          entries.forEach((entry, index) => strictEqual(again[index], entry))
           strictEqual(entries.at(-2), current)
           strictEqual(entries.at(-1), y)
           strictEqual(editor.get(other.id), y)
@@ -105,12 +118,8 @@ export default Plugin.define({
           deepStrictEqual(restored, first)
           deepStrictEqual(y, other)
           strictEqual(editor.get(skill({ ...first, id: "missing" }).id), undefined)
-          const entries = editor.list()
+          const entries = checkLists(editor.list(), editor.list())
           deepStrictEqual(entries, [...baseline.data, first, other])
-          const again = editor.list()
-          notStrictEqual(again, entries)
-          deepStrictEqual(again, entries)
-          entries.forEach((entry, index) => strictEqual(again[index], entry))
           strictEqual(entries.at(-2), restored)
           strictEqual(entries.at(-1), y)
           calls.probe += 1
