@@ -45,6 +45,13 @@ export interface Ref extends Schema.Schema.Type<typeof Ref> {}
 export const Family = Schema.String.pipe(Schema.brand("Model.Family"))
 export type Family = typeof Family.Type
 
+/** What a model produces, from models.dev. Open-ended: new types keep being added. Only chat models are offered for sessions; an unset type means chat. */
+export type Type = "chat" | "decision" | "image" | "video" | (string & {})
+export const Type: Schema.Codec<Type> = Schema.Union([
+  Schema.Literals(["chat", "decision", "image", "video"]),
+  Schema.String,
+]).annotate({ identifier: "Model.Type" })
+
 export type ReasoningField = "reasoning" | "reasoning_content" | "reasoning_text" | (string & {})
 export const ReasoningField: Schema.Codec<ReasoningField> = Schema.Union([
   Schema.Literals(["reasoning", "reasoning_content", "reasoning_text"]),
@@ -121,6 +128,7 @@ export const Info = Schema.Struct({
   modelID: ID,
   providerID: Provider.ID,
   canonical: Provider.ID.pipe(optional),
+  type: Type.pipe(optional),
   family: Family.pipe(optional),
   name: Schema.String,
   compatibility: Compatibility.pipe(optional),

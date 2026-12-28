@@ -20,14 +20,22 @@ export const Completed = Schema.Union([
 ]).annotate({ identifier: "Config.Notification.Completed" })
 export type Completed = typeof Completed.Type
 
-const ProxyUrl = Schema.String.check(
-  Schema.makeFilter((value) => {
-    if (!URL.canParse(value)) return "expected a valid proxy URL"
-    const url = new URL(value)
-    if ((url.protocol === "http:" || url.protocol === "https:") && url.hostname) return undefined
-    return "expected an http:// or https:// proxy URL with a hostname"
-  }),
-)
+// The generated client embeds this predicate, so it must only depend on globals.
+const checkProxyUrl = (value: string) => {
+  if (!URL.canParse(value)) return "expected a valid proxy URL"
+  const url = new URL(value)
+  if ((url.protocol === "http:" || url.protocol === "https:") && url.hostname) return undefined
+  return "expected an http:// or https:// proxy URL with a hostname"
+}
+
+const isNotificationProxyUrl = Schema.makeFilter(checkProxyUrl, {
+  representation: { id: "opencode/config/notification/proxyUrl", payload: null },
+  toCode: () => ({ runtime: `Schema.makeFilter<string>(${checkProxyUrl.toString()})` }),
+  // Generate valid examples while leaving URL parsing to the WHATWG implementation.
+  arbitrary: { constraint: { patterns: [/^https?:\/\/[a-z]{1,12}\.example$/.source] } },
+})
+
+const ProxyUrl = Schema.String.check(isNotificationProxyUrl)
 
 export const Proxy = Schema.Union([
   Schema.Struct({ mode: Schema.Literal("direct") }),
