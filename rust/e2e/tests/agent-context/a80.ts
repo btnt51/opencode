@@ -22,13 +22,13 @@ const definition = Rpc.define({
   id: "fixture.agent-context.a80",
   methods: {
     baseline: { input: Schema.Unknown, output: catalog },
-    read: { input: Schema.Unknown, output: catalog },
+    read: { input: Schema.Unknown, output: Schema.Struct({ result: catalog, calls: counts }) },
     status: { input: Schema.Unknown, output: Schema.String },
     failScope: {
       input: Schema.Unknown,
-      output: Schema.Struct({ inside: catalog, message: Schema.String }),
+      output: Schema.Struct({ inside: catalog, message: Schema.String, calls: counts }),
     },
-    interruptScope: { input: Schema.Unknown, output: catalog },
+    interruptScope: { input: Schema.Unknown, output: Schema.Struct({ inside: catalog, calls: counts }) },
     reload: {
       input: Schema.Unknown,
       output: Schema.Struct({ isUndefined: Schema.Boolean, before: counts, after: counts }),
@@ -83,6 +83,7 @@ export default Plugin.define({
           entry.content = "second"
           entry.description = "changed"
           entry.id = changed
+          strictEqual(entry.id, changed)
         })
         strictEqual(result, undefined)
         strictEqual(updates, 1)
@@ -95,6 +96,10 @@ export default Plugin.define({
         }), undefined)
         strictEqual(updates, 1)
         strictEqual(editor.get(missing), undefined)
+        strictEqual(before.length, baseline.data.length + 2)
+        deepStrictEqual(before, [...baseline.data, second, other])
+        strictEqual(before.at(-2), editor.get(first.id))
+        strictEqual(before.at(-1), editor.get(other.id))
         const entries = checkLists(editor.list(), editor.list())
         deepStrictEqual(entries, [...baseline.data, second, other])
         entries.forEach((entry) => strictEqual(editor.get(entry.id), entry))
@@ -112,7 +117,7 @@ export default Plugin.define({
 
     yield* ctx.rpc.register(definition, {
       baseline: () => Effect.succeed(baseline),
-      read: () => ctx.skill.list().pipe(Effect.orDie),
+      read: () => ctx.skill.list().pipe(Effect.map((result) => ({ result, calls: { ...calls } })), Effect.orDie),
       status: () => Effect.gen(function* () {
         const result = yield* ctx.plugin.list()
         return result.data.find((plugin) => plugin.id === "fixture.agent-context.a80")?.state.status ?? "missing"
@@ -123,7 +128,7 @@ export default Plugin.define({
           inside = yield* temporary("error")
           return yield* Effect.fail(new Error("A80 scope failure"))
         })))
-        return { inside, message: error.message }
+        return { inside, message: error.message, calls: { ...calls } }
       }),
       interruptScope: () => Effect.gen(function* () {
         const ready = yield* Deferred.make<typeof baseline>()
@@ -136,10 +141,11 @@ export default Plugin.define({
         const visible = yield* ctx.skill.list()
         deepStrictEqual(visible, inside)
         strictEqual(existsSync(`${ctx.location.directory}/a80-interrupt-marker`), false)
+        strictEqual(fiber.pollUnsafe(), undefined)
         yield* Fiber.interrupt(fiber)
         const exit = yield* Fiber.await(fiber)
         strictEqual(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause), true)
-        return inside
+        return { inside, calls: { ...calls } }
       }).pipe(Effect.orDie),
       reload: () => Effect.gen(function* () {
         const before = { ...calls }
