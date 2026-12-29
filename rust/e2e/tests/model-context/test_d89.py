@@ -31,6 +31,7 @@ class ModelContextD89(unittest.TestCase):
 
                 self.assertEqual(invoke("matrix"), {"directory": str(workspace)})
                 self.assertEqual(invoke("reload"), "ABC")
+                self.assertEqual(invoke("reload"), "ABC")
                 self.assertEqual(invoke("disposeB"), "AC")
                 self.assertEqual(invoke("repeatB"), "")
                 self.assertEqual(invoke("reload"), "AC")
