@@ -2638,3 +2638,14 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.editor.model.provider.list.error](../../specs/evidence/rust-m5/6-011.editor.model.provider.list.error/attempt-02.json) · Проверены оба исходных списка, отсутствие входов в ping и промежуточный каталог.
 - [M5.10.r.editor.model.provider.list.scope](../../specs/evidence/rust-m5/6-012.editor.model.provider.list.scope/attempt-02.json) · Проверена неизменность обеих ранее полученных выборок до и после снятия регистрации.
 - [M5.10.r.editor.model.provider.list.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.provider.list.finalizer/attempt-02.json) · Проверены оба ранее полученных массива после каждой правки при отказе и прерывании.
+
+### E6-D9. Выбор модели по умолчанию в редакторе
+
+- [M5.09.r.editor.model.default.get.transform-order](../../specs/evidence/rust-m5/6-011.editor.model.default.get.transform-order/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы.
+- [M5.09.r.editor.model.default.get.error](../../specs/evidence/rust-m5/6-011.editor.model.default.get.error/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы. Журнал неизменен с первого отказа ping.
+- [M5.10.r.editor.model.default.get.scope](../../specs/evidence/rust-m5/6-012.editor.model.default.get.scope/attempt-04.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы.
+- [M5.10.r.editor.model.default.get.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.default.get.finalizer/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы.
+- [M5.09.r.editor.model.default.set.transform-order](../../specs/evidence/rust-m5/6-011.editor.model.default.set.transform-order/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы.
+- [M5.09.r.editor.model.default.set.error](../../specs/evidence/rust-m5/6-011.editor.model.default.set.error/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы. Журнал неизменен с первого отказа ping.
+- [M5.10.r.editor.model.default.set.scope](../../specs/evidence/rust-m5/6-012.editor.model.default.set.scope/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы.
+- [M5.10.r.editor.model.default.set.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.default.set.finalizer/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы.
