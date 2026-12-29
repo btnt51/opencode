@@ -2649,3 +2649,14 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.editor.model.default.set.error](../../specs/evidence/rust-m5/6-011.editor.model.default.set.error/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы. Журнал неизменен с первого отказа ping.
 - [M5.10.r.editor.model.default.set.scope](../../specs/evidence/rust-m5/6-012.editor.model.default.set.scope/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы.
 - [M5.10.r.editor.model.default.set.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.default.set.finalizer/attempt-02.json) · Проверены полный каталог с отключённой моделью, пара в следующем преобразовании и исходные ответы.
+
+### E6-D10. Изменение и удаление модели
+
+- [M5.09.r.editor.model.update.transform-order](../../specs/evidence/rust-m5/6-011.editor.model.update.transform-order/attempt-03.json) · Проверены исходные массивы и позиция X/t перед X/u при повторном обновлении, ссылки W/z и отсутствующие адреса. Два reload дали ABC без новых регистраций.
+- [M5.09.r.editor.model.update.error](../../specs/evidence/rust-m5/6-011.editor.model.update.error/attempt-02.json) · Проверены исходные массивы и позиция X/t перед X/u при повторном обновлении, ссылки W/z и отсутствующие адреса. Проверены общий журнал входов и ping.
+- [M5.10.r.editor.model.update.scope](../../specs/evidence/rust-m5/6-012.editor.model.update.scope/attempt-02.json) · Проверены исходные массивы и позиция X/t перед X/u при повторном обновлении, ссылки W/z и отсутствующие адреса.
+- [M5.10.r.editor.model.update.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.update.finalizer/attempt-02.json) · Проверены исходные массивы и позиция X/t перед X/u при повторном обновлении, ссылки W/z и отсутствующие адреса.
+- [M5.09.r.editor.model.remove.transform-order](../../specs/evidence/rust-m5/6-011.editor.model.remove.transform-order/attempt-03.json) · Проверены исходные массивы и свежие массивы списков и ссылки выживших моделей. Два reload дали ABC без новых регистраций.
+- [M5.09.r.editor.model.remove.error](../../specs/evidence/rust-m5/6-011.editor.model.remove.error/attempt-02.json) · Проверены исходные массивы и свежие массивы списков и ссылки выживших моделей. Проверены общий журнал входов и ping.
+- [M5.10.r.editor.model.remove.scope](../../specs/evidence/rust-m5/6-012.editor.model.remove.scope/attempt-02.json) · Проверены исходные массивы и свежие массивы списков и ссылки выживших моделей.
+- [M5.10.r.editor.model.remove.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.remove.finalizer/attempt-02.json) · Проверены исходные массивы и свежие массивы списков и ссылки выживших моделей.
