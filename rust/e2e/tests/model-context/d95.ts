@@ -1,4 +1,4 @@
-import { deepStrictEqual, ok, strictEqual } from "node:assert"
+import { deepStrictEqual, notStrictEqual, ok, strictEqual } from "node:assert"
 import { existsSync, readFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin/effect"
@@ -28,6 +28,8 @@ export default Plugin.define({
     const outer = yield* Effect.scope
     const initial = yield* ctx.model.list()
     const images = yield* ctx.model.list({ types: ["image"] })
+    ok(Array.isArray(initial.data))
+    ok(Array.isArray(images.data))
     ok(Object.hasOwn(initial, "data"))
     ok(Object.hasOwn(images, "data"))
     deepStrictEqual(initial, { location, data: initial.data })
@@ -72,10 +74,14 @@ export default Plugin.define({
     type Editor = Parameters<Parameters<typeof ctx.model.transform>[0]>[0]
     const original = [...models, wz]
     function catalog(editor: Editor, expected: Model.Info[]) {
-      deepStrictEqual(editor.list(), expected)
-      deepStrictEqual(editor.list(x), expected.filter((item) => item.providerID === x))
-      deepStrictEqual(editor.list(w), [wz])
-      deepStrictEqual(editor.list(y), [])
+      for (const id of [undefined, x, w, y]) {
+        const first = id === undefined ? editor.list() : editor.list(id)
+        const second = id === undefined ? editor.list() : editor.list(id)
+        notStrictEqual(first, second)
+        deepStrictEqual(first, id === undefined ? expected : expected.filter((item) => item.providerID === id))
+        deepStrictEqual(second, first)
+        first.forEach((item, index) => strictEqual(second[index], item))
+      }
       for (const model of expected) deepStrictEqual(editor.get(model.providerID, model.id), model)
       deepStrictEqual(editor.provider.list(), expectedProviders)
       for (const entry of expectedProviders) {
@@ -103,7 +109,7 @@ export default Plugin.define({
         catalog(editor, after)
         deepStrictEqual(all, before)
         deepStrictEqual(fromX, before.filter((item) => item.providerID === x))
-        deepStrictEqual(fromW, [wz])
+        deepStrictEqual(fromW, before.filter((item) => item.providerID === w))
         saved.forEach((item, index) => strictEqual(all[index], item))
         savedX.forEach((item, index) => strictEqual(fromX[index], item))
         savedW.forEach((item, index) => strictEqual(fromW[index], item))
@@ -186,6 +192,23 @@ export default Plugin.define({
         yield* writer.dispose
         yield* read(original)
       }
+      const clear = yield* ctx.model.transform((editor) => {
+        remove(editor, x, z.id, original, first)
+        remove(editor, x, i.id, first, second)
+        remove(editor, x, d.id, second, [wz])
+        remove(editor, w, wz.id, [wz], [])
+        remove(editor, w, wz.id, [], [])
+      }).pipe(Effect.provideService(Scope.Scope, outer))
+      let emptyObserved = false
+      const observer = yield* ctx.model.transform((editor) => {
+        catalog(editor, [])
+        emptyObserved = true
+      }).pipe(Effect.provideService(Scope.Scope, outer))
+      yield* read([])
+      ok(emptyObserved)
+      yield* observer.dispose
+      yield* clear.dispose
+      yield* read(original)
       return yield* ctx.model.transform((editor) => {
         calls.push("A")
         remove(editor, x, z.id, original, first)
@@ -240,8 +263,14 @@ export default Plugin.define({
         yield* a.dispose
         yield* check("", original)
         yield* providers.dispose
-        deepStrictEqual(yield* ctx.model.list(), { location, data: originalChat })
-        deepStrictEqual(yield* ctx.model.list({ types: ["image"] }), { location, data: originalImages })
+        const restored = yield* ctx.model.list()
+        const restoredImages = yield* ctx.model.list({ types: ["image"] })
+        for (const result of [restored, restoredImages]) {
+          ok(Object.hasOwn(result, "data"))
+          ok(Array.isArray(result.data))
+        }
+        deepStrictEqual(restored, { location, data: originalChat })
+        deepStrictEqual(restoredImages, { location, data: originalImages })
         strictEqual(inputs.length, providerCalls)
         for (const input of inputs) deepStrictEqual(input, source)
         deepStrictEqual(calls, [])
