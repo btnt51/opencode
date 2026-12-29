@@ -60,16 +60,23 @@ export default Plugin.define({
       calls.push("C")
       strictEqual(editor.get(x, z.id)?.name, current)
     })
+    let providerCalls: number | undefined
     async function read() {
       deepStrictEqual(await ctx.model.list(), {
         location, data: [{ ...z, name: current, package: "fixture-d61", headers }],
       })
+      providerCalls ??= records.length
+      strictEqual(records.length, providerCalls)
+      const beforeImage = calls.length
       deepStrictEqual(await ctx.model.list({ types: ["image"] }), {
         location, data: [{ ...i, package: "fixture-d61", headers }],
       })
+      strictEqual(records.length, providerCalls)
+      strictEqual(calls.length, beforeImage)
       for (const record of records) deepStrictEqual(record, source)
     }
     async function check(order: string) {
+      strictEqual(records.length, providerCalls)
       strictEqual(calls.join(""), order)
       await read()
       await read()
@@ -82,6 +89,7 @@ export default Plugin.define({
           await read()
           calls.length = 0
         }
+        strictEqual(records.length, providerCalls)
         strictEqual(await ctx.model.reload(), undefined)
         return check(current === "B" ? "ABC" : "AC")
       },
