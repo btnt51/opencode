@@ -1,4 +1,4 @@
-import { deepStrictEqual, ok, strictEqual } from "node:assert"
+import { deepStrictEqual, notStrictEqual, ok, strictEqual } from "node:assert"
 import { existsSync, readFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin/effect"
@@ -37,29 +37,40 @@ export default Plugin.define({
     const info = Schema.decodeUnknownSync(Provider.Info)({
       id: x, name: "X", activation: "enabled", package: "fixture-d68", headers,
     })
-    const z = { ...Model.Info.default(x, Model.ID.make("z")), name: "z", type: "chat" }
+    const z = { ...Model.Info.default(x, Model.ID.make("z")), name: "z", type: "chat", time: { released: 20 } }
     const i = { ...Model.Info.default(x, Model.ID.make("i")), name: "i", type: "image" }
     const d = { ...Model.Info.default(x, Model.ID.make("d")), name: "d", type: "chat", enabled: false }
     const y = Provider.ID.make("fixture-d68-unavailable")
     const hidden = Schema.decodeUnknownSync(Provider.Info)({
       id: y, name: "Y", activation: "auto", package: "", integrationID: "fixture-d68-unavailable",
     })
-    const source = { info, models: [z, i, d] }
+    const w = Provider.ID.make("fixture-d68-w")
+    const other = Schema.decodeUnknownSync(Provider.Info)({ ...info, id: w, name: "W" })
+    const wz = { ...Model.Info.default(w, z.id), name: "W-z", type: "chat", time: { released: 10 } }
+    const models = [z, i, d]
+    const source = [
+      { info, models },
+      { info: other, models: [wz] },
+      { info: hidden, models: [Model.Info.default(y, z.id)] },
+    ]
     const inputs: (typeof source)[] = []
     const providers = yield* ctx.provider.transform((editor) => {
       calls.push("provider")
       editor.list().forEach((record) => editor.remove(record.provider.id))
       const record = structuredClone(source)
       inputs.push(record)
-      editor.add(record)
-      editor.add({ info: structuredClone(hidden), models: [Model.Info.default(y, z.id)] })
+      record.forEach((entry) => editor.add(entry))
       ok(editor.get(y)?.models.has(z.id))
     })
     const a = yield* ctx.model.transform((editor) => {
       calls.push("A")
       const item = editor.get(x, z.id)
       ok(item)
-      for (const expected of source.models) {
+      const peer = editor.get(w, z.id)
+      deepStrictEqual(peer, wz)
+      notStrictEqual(peer, item)
+      strictEqual(editor.list(w)[0], peer)
+      for (const expected of models) {
         const found = editor.get(x, expected.id)
         deepStrictEqual(found, expected)
         strictEqual(editor.get(x, expected.id), found)
@@ -72,14 +83,17 @@ export default Plugin.define({
       }
       strictEqual(editor.get(x, "missing"), undefined)
       strictEqual(editor.get(x, "missing"), undefined)
-      strictEqual(editor.list().length, source.models.length)
+      strictEqual(editor.list().length, models.length + 1)
       item.name = "A"
+      strictEqual(editor.get(x, z.id), item)
+      strictEqual(editor.get(w, z.id), peer)
+      deepStrictEqual(peer, wz)
       deepStrictEqual(editor.get(x, z.id), { ...z, name: "A" })
     })
     const inherited = { package: "fixture-d68", headers, compatibility: undefined, settings: undefined, body: undefined }
     const read = (name: string) => Effect.gen(function* () {
       const chat = yield* ctx.model.list()
-      deepStrictEqual(chat, { location, data: [{ ...z, name, ...inherited }] })
+      deepStrictEqual(chat, { location, data: [{ ...z, name, ...inherited }, { ...wz, ...inherited }] })
       const image = yield* ctx.model.list({ types: ["image"] })
       deepStrictEqual(image, { location, data: name === "B" ? [] : [{ ...i, ...inherited }] })
       for (const input of inputs) deepStrictEqual(input, source)
@@ -114,12 +128,14 @@ export default Plugin.define({
           deepStrictEqual(editor.get(x, z.id), { ...z, name: "B" })
           editor.remove(x, i.id)
           strictEqual(editor.get(x, i.id), undefined)
+          deepStrictEqual(editor.get(w, z.id), wz)
         })
         const c = yield* ctx.model.transform((editor) => {
           calls.push("C")
           deepStrictEqual(editor.get(x, z.id), { ...z, name: current })
           deepStrictEqual(editor.get(x, i.id), current === "B" ? undefined : i)
           deepStrictEqual(editor.get(x, d.id), d)
+          deepStrictEqual(editor.get(w, z.id), wz)
         }).pipe(Effect.provideService(Scope.Scope, outer))
         yield* read("B")
         ok(calls.includes("provider"))
