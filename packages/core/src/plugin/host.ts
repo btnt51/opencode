@@ -271,13 +271,7 @@ export const make = Effect.fn("PluginHost.make")(function* (
     generate: {
       text: (input) =>
         generate.text(input).pipe(
-          Effect.mapError((error) =>
-            input.model &&
-            error._tag === "Generate.ModelSelectionError" &&
-            error.cause?._tag === "SessionRunnerModel.ModelInitializationError"
-              ? new Generate.InvalidRequestError({ message: error.message, field: "model" })
-              : error,
-          ),
+          Effect.catchTag("Generate.ModelSelectionError", (error) => Generate.pluginSelectionError(models, error)),
           Effect.map((text) => ({ text })),
         ),
     },

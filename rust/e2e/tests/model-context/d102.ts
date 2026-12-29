@@ -1,0 +1,110 @@
+import { deepStrictEqual, ok } from "node:assert"
+import { readFileSync, writeFileSync } from "node:fs"
+import { appendFile } from "node:fs/promises"
+import { Plugin, Rpc } from "@opencode/plugin"
+import { Model } from "@opencode/schema/model"
+import { Provider } from "@opencode/schema/provider"
+import { Schema } from "effect"
+
+const id = "fixture.model-context.d102"
+const definition = Rpc.define({
+  id,
+  methods: {
+    missing: { input: {}, output: {} },
+    image: { input: {}, output: {} },
+  },
+  events: {},
+})
+const url = new URL("./d102-provider.ts", import.meta.url).href
+const providerID = Provider.ID.make("p")
+const model = { providerID, id: Model.ID.make("c") }
+const models = [
+  { ...Model.Info.default(providerID, model.id), name: "Chat", type: "chat", time: { released: 10 } },
+  { ...Model.Info.default(providerID, Model.ID.make("i")), name: "Image", type: "image", time: { released: 20 } },
+]
+
+export default Plugin.define({
+  id,
+  async setup(ctx) {
+    const directory = ctx.location.directory
+    const journal = `${directory}/d102-journal`
+    function stage(name: string) {
+      writeFileSync(`${directory}/d102-stage`, name)
+    }
+    stage("catalog")
+    const info = Schema.decodeUnknownSync(Provider.Info)({
+      id: providerID, name: "P", activation: "enabled", package: `aisdk:${url}`,
+      headers: { "x-journal": journal },
+    })
+    await ctx.provider.transform((editor) => {
+      editor.list().forEach((entry) => editor.remove(entry.provider.id))
+      editor.add({ info: structuredClone(info), models: structuredClone(models) })
+    })
+    const extra = await ctx.model.transform((editor) => {
+      editor.update(providerID, model.id, (item) => { item.name = "Renamed" })
+    })
+    writeFileSync(journal, "")
+    const expected: { modelId: string, prompt: string }[] = []
+    function checkJournal() {
+      const lines = readFileSync(journal, "utf8").trimEnd()
+      const records = lines ? lines.split("\n").map((line) => JSON.parse(line)) : []
+      deepStrictEqual(records, expected)
+    }
+    async function check(id: "m" | "i", prompt: string, text: string) {
+      stage(`${id} catalog`)
+      const chat = await ctx.model.list()
+      const image = await ctx.model.list({ types: ["image"] })
+      deepStrictEqual(chat.data.map((item) => [item.providerID, item.id, item.name]), [
+        ["p", "c", id === "m" ? "Renamed" : "Chat"],
+      ])
+      deepStrictEqual(image.data.map((item) => [item.providerID, item.id, item.type]), [["p", "i", "image"]])
+      stage(`${id} before rejection`)
+      checkJournal()
+      const error: unknown = await ctx.generate.text({
+        prompt: "hello", model: { providerID, id: Model.ID.make(id) },
+      }).then(() => undefined, (reason: unknown) => reason)
+      stage(`${id} rejection`)
+      ok(error && typeof error === "object")
+      const fields = {
+        _tag: "_tag" in error ? error._tag : undefined,
+        providerID: "providerID" in error ? error.providerID : undefined,
+        modelID: "modelID" in error ? error.modelID : undefined,
+        message: "message" in error ? error.message : undefined,
+        ...(id === "i" ? { capability: "capability" in error ? error.capability : undefined } : {}),
+      }
+      const summary = Object.entries(fields).map(([key, value]) =>
+        `${key}=${typeof value === "string" ? value.split("\n")[0]?.slice(0, 100) : typeof value}`,
+      ).join(" ")
+      stage(`${id} rejection ${summary}`)
+      deepStrictEqual(fields, id === "m" ? {
+        _tag: "Generate.ModelNotFoundError", providerID: "p", modelID: "m", message: "Model not found: p/m",
+      } : {
+        _tag: "Generate.UnsupportedModelError", providerID: "p", modelID: "i", capability: "chat",
+        message: "p/i is a image model, not a chat model",
+      })
+      stage(`${id} rejected journal`)
+      checkJournal()
+      stage(`${id} recovery`)
+      const result = await ctx.generate.text({ prompt, model })
+      expected.push({ modelId: "c", prompt })
+      stage(`${id} recovery journal`)
+      checkJournal()
+      stage(`${id} recovery result`)
+      deepStrictEqual(result, { text })
+      return result
+    }
+    stage("register rpc")
+    await ctx.rpc.register(definition, {
+      missing: () => check("m", "hello", "world"),
+      image: async () => {
+        stage("dispose twice")
+        await extra.dispose()
+        await extra.dispose()
+        return check("i", "after-image", "c|after-image")
+      },
+    })
+    return async () => {
+      await appendFile(`${directory}/d102-marker`, "finalized\n")
+    }
+  },
+})

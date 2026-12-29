@@ -16,6 +16,12 @@ export class ModelSelectionError extends Schema.TaggedError<ModelSelectionError>
   message: Schema.String,
 }) {
   declare readonly cause?: ModelResolver.ModelInitializationError
+  declare readonly unresolved?: Model.Ref
+
+  static missing(ref: Model.Ref) {
+    const error = new ModelSelectionError({ message: `Model unavailable: ${ref.providerID}/${ref.id}` })
+    return Object.defineProperty(error, "unresolved", { value: ref })
+  }
 
   static fromResolution(cause: ModelResolver.Error) {
     // Keep the resolver failure available to plugins without changing the serialized service error.
@@ -30,6 +36,44 @@ export class InvalidRequestError extends Schema.TaggedError<InvalidRequestError>
   message: Schema.String,
   field: Schema.optional(Schema.String),
 }) {}
+
+export class ModelNotFoundError extends Schema.TaggedError<ModelNotFoundError>()("Generate.ModelNotFoundError", {
+  providerID: Schema.String,
+  modelID: Schema.String,
+  message: Schema.String,
+}) {}
+
+export class UnsupportedModelError extends Schema.TaggedError<UnsupportedModelError>()(
+  "Generate.UnsupportedModelError",
+  {
+    providerID: Schema.String,
+    modelID: Schema.String,
+    capability: Schema.String,
+    message: Schema.String,
+  },
+) {}
+
+export const pluginSelectionError = Effect.fnUntraced(function* (models: Model.Interface, error: ModelSelectionError) {
+  if (error.cause?._tag === "SessionRunnerModel.ModelInitializationError")
+    return yield* new InvalidRequestError({ message: error.message, field: "model" })
+  const ref = error.unresolved
+  if (!ref) return yield* error
+  const other = (yield* models.available(["chat", "image", "video", "decision"])).find(
+    (model) => model.providerID === ref.providerID && model.id === ref.id,
+  )
+  if (other)
+    return yield* new UnsupportedModelError({
+      providerID: ref.providerID,
+      modelID: ref.id,
+      capability: "chat",
+      message: `${ref.providerID}/${ref.id} is a ${other.type ?? "chat"} model, not a chat model`,
+    })
+  return yield* new ModelNotFoundError({
+    providerID: ref.providerID,
+    modelID: ref.id,
+    message: `Model not found: ${ref.providerID}/${ref.id}`,
+  })
+})
 
 export class UnavailableError extends Schema.TaggedError<UnavailableError>()("Generate.UnavailableError", {
   message: Schema.String,
@@ -69,11 +113,10 @@ export const layer = Layer.effect(
           },
         ),
       )
+      if (!resolved && input.model) return yield* ModelSelectionError.missing(input.model)
       if (!resolved)
         return yield* new ModelSelectionError({
-          message: input.model
-            ? `Model unavailable: ${input.model.providerID}/${input.model.id}`
-            : "No model specified and no supported model is available",
+          message: "No model specified and no supported model is available",
         })
       const response = yield* llm.generate(LLM.request({ model: resolved.model, prompt: input.prompt })).pipe(
         Effect.mapError(
