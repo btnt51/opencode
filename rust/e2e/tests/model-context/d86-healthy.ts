@@ -80,10 +80,11 @@ export default Plugin.define({
       cleanInputs.push(isDeepStrictEqual(editor.list(), [...models, wz]) && selected === undefined)
       strictEqual(selected, undefined)
       strictEqual(editor.default.get(), undefined)
-      strictEqual(editor.default.set(x, z.id), undefined)
-      deepStrictEqual(editor.default.get(), { providerID: x, modelID: z.id })
-      strictEqual(editor.default.set(x, z.id), undefined)
-      deepStrictEqual(editor.default.get(), { providerID: x, modelID: z.id })
+      for (let attempt = 0; attempt < 2; attempt++) {
+        strictEqual(editor.default.set(x, z.id), undefined)
+        deepStrictEqual(editor.default.get(), { providerID: x, modelID: z.id })
+        deepStrictEqual(editor.list(), [...models, wz])
+      }
     })
     let chosen = wz
     let providerCalls: number | undefined

@@ -23,37 +23,43 @@ export default Plugin.define({
     let calls = 0
     const x = Provider.ID.make("fixture-d86")
     const w = Provider.ID.make("fixture-d86-w")
-    const z = Model.ID.make("z")
-    const i = Model.ID.make("i")
-    const first = { providerID: x, modelID: z }
-    const second = { providerID: w, modelID: z }
+    const z = { ...Model.Info.default(x, Model.ID.make("z")), name: "z", type: "chat", time: { released: 20 } }
+    const i = { ...Model.Info.default(x, Model.ID.make("i")), name: "i", type: "image" }
+    const d = { ...Model.Info.default(x, Model.ID.make("d")), name: "d", type: "chat", enabled: false }
+    const wz = { ...Model.Info.default(w, z.id), name: "W-z", type: "chat", time: { released: 10 } }
+    const f = { ...Model.Info.default(x, Model.ID.make("f")), name: "f", type: "chat", time: { released: 30 } }
+    const models = [z, i, d, f]
+    const first = { providerID: x, modelID: z.id }
+    const second = { providerID: w, modelID: wz.id }
+    function setTwice(editor: Parameters<Parameters<typeof ctx.model.transform>[0]>[0], pair: typeof first) {
+      deepStrictEqual(editor.list(), [...models, wz])
+      for (let attempt = 0; attempt < 2; attempt++) {
+        strictEqual(editor.default.set(pair.providerID, pair.modelID), undefined)
+        deepStrictEqual(editor.default.get(), pair)
+        deepStrictEqual(editor.list(), [...models, wz])
+      }
+    }
     await ctx.model.transform((editor) => {
       if (armed) appendFileSync(`${prefix}-starts`, "A\n")
-      if (!editor.get(x, z)) return
+      if (!editor.get(x, z.id)) return
       strictEqual(editor.default.get(), undefined)
       strictEqual(editor.default.get(), undefined)
-      strictEqual(editor.default.set(x, z), undefined)
-      deepStrictEqual(editor.default.get(), first)
-      strictEqual(editor.default.set(x, z), undefined)
-      deepStrictEqual(editor.default.get(), first)
+      setTwice(editor, first)
     })
     await ctx.model.transform((editor) => {
       if (armed) appendFileSync(`${prefix}-starts`, "B\n")
-      if (!editor.get(x, z)) return
+      if (!editor.get(x, z.id)) return
       const prior = editor.default.get()
       deepStrictEqual(prior, first)
-      strictEqual(editor.default.set(w, z), undefined)
+      setTwice(editor, second)
       const replaced = editor.default.get()
       deepStrictEqual(replaced, second)
-      strictEqual(editor.default.set(w, z), undefined)
-      deepStrictEqual(editor.default.get(), second)
       deepStrictEqual(prior, first)
       calls += 1
       if (!armed) return
-      strictEqual(editor.default.set(x, i), undefined)
+      setTwice(editor, { providerID: x, modelID: i.id })
       const observed = editor.default.get()
-      deepStrictEqual(observed, { providerID: x, modelID: i })
-      deepStrictEqual(editor.default.get(), { providerID: x, modelID: i })
+      deepStrictEqual(observed, { providerID: x, modelID: i.id })
       deepStrictEqual(replaced, second)
       deepStrictEqual(prior, first)
       appendFileSync(`${prefix}-trace`, JSON.stringify(observed) + "\n")

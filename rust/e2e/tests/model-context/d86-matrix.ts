@@ -69,6 +69,15 @@ export default Plugin.define({
       deepStrictEqual(await ctx.model.default(), { location, data: chosen ? expected(chosen) : null })
       for (const record of records) deepStrictEqual(record, source)
     }
+    const first = { providerID: x, modelID: z.id }
+    function setTwice(editor: Parameters<Parameters<typeof ctx.model.transform>[0]>[0], pair: typeof first) {
+      deepStrictEqual(editor.list(), [...models, wz])
+      for (let attempt = 0; attempt < 2; attempt++) {
+        strictEqual(editor.default.set(pair.providerID, pair.modelID), undefined)
+        deepStrictEqual(editor.default.get(), pair)
+        deepStrictEqual(editor.list(), [...models, wz])
+      }
+    }
     await ctx.rpc.register(definition, {
       matrix: async () => {
         await read(null)
@@ -77,10 +86,8 @@ export default Plugin.define({
         await read(f)
         const replacement = await ctx.model.transform((editor) => {
           strictEqual(editor.default.get(), undefined)
-          strictEqual(editor.default.set(x, f.id), undefined)
-          deepStrictEqual(editor.default.get(), { providerID: x, modelID: f.id })
-          strictEqual(editor.default.set(x, z.id), undefined)
-          deepStrictEqual(editor.default.get(), { providerID: x, modelID: z.id })
+          setTwice(editor, { providerID: x, modelID: f.id })
+          setTwice(editor, first)
         })
         await read(z)
         await replacement.dispose()
@@ -92,14 +99,19 @@ export default Plugin.define({
           const invalid = await ctx.model.transform((editor) => {
             strictEqual(editor.default.get(), undefined)
             strictEqual(editor.default.get(), undefined)
-            strictEqual(editor.default.set(providerID, modelID), undefined)
-            deepStrictEqual(editor.default.get(), { providerID, modelID })
-            strictEqual(editor.default.set(providerID, modelID), undefined)
-            deepStrictEqual(editor.default.get(), { providerID, modelID })
+            setTwice(editor, { providerID, modelID })
             applied = true
+          })
+          let observed = false
+          const observer = await ctx.model.transform((editor) => {
+            deepStrictEqual(editor.list(), [...models, wz])
+            deepStrictEqual(editor.default.get(), { providerID, modelID })
+            observed = true
           })
           await read(f)
           ok(applied)
+          ok(observed)
+          await observer.dispose()
           await invalid.dispose()
           await read(f)
         }
@@ -107,6 +119,7 @@ export default Plugin.define({
         deepStrictEqual(await ctx.model.list(), baseline)
         deepStrictEqual(await ctx.model.list({ types: ["image"] }), images)
         deepStrictEqual(await ctx.model.default(), originalDefault)
+        for (const record of records) deepStrictEqual(record, source)
         return location
       },
     })

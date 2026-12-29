@@ -67,6 +67,7 @@ class ModelContextD86(unittest.TestCase):
                     while True:
                         timeout = 5000 if deadline is None else int((deadline - time.monotonic()) * 1000)
                         self.assertGreater(timeout, 0, "deadline expired waiting for RPC removal")
+                        before = pings.read_bytes()
                         try:
                             bridge.call(
                                 "rpc.call", instance=instance, rpcID=BROKEN, method="ping", input={},
@@ -74,7 +75,8 @@ class ModelContextD86(unittest.TestCase):
                             )
                         except AssertionError as error:
                             self.assertRegex(str(error), CALL_FAILED)
-                            return
+                            self.assertEqual(pings.read_bytes(), before)
+                            return before
                         if deadline is None:
                             self.fail("disabled plugin RPC succeeded")
                         time.sleep(min(0.02, max(0, deadline - time.monotonic())))
@@ -109,12 +111,19 @@ class ModelContextD86(unittest.TestCase):
                 self.assertEqual(initial["afterImage"], calls)
                 self.assertEqual(initial["afterDefault"], calls)
                 check_catalog(initial, "W-z")
-                original = invoke("ping", BROKEN)
+
+                def ping_broken():
+                    before = pings.read_bytes() if pings.exists() else b""
+                    result = invoke("ping", BROKEN)
+                    self.assertEqual(pings.read_bytes(), before + b"ping\n")
+                    return result
+
+                original = ping_broken()
                 self.assertEqual(invoke("ping"), calls)
                 self.assertGreater(original, 0)
                 self.assertGreater(calls, 0)
                 check_reads(calls, "W-z")
-                self.assertEqual(invoke("ping", BROKEN), original)
+                self.assertEqual(ping_broken(), original)
                 self.assertEqual(pings.read_text().splitlines(), ["ping", "ping"])
                 self.assertIs(invoke("arm", BROKEN), True)
                 self.assertFalse(starts.exists())
@@ -143,15 +152,14 @@ class ModelContextD86(unittest.TestCase):
                 self.assertNotIn("D86 model transform failure", state["error"])
                 self.assertRegex(state["ref"], r"\Aerr_[0-9a-f]{8}\Z")
                 self.assertEqual(state["healthy"], "active")
-                check_disabled_rpc(deadline)
+                frozen = check_disabled_rpc(deadline)
                 wait_for_single_marker(broken, timeout=deadline - time.monotonic())
                 self.assertLessEqual(time.monotonic(), deadline)
-                frozen = pings.read_bytes()
                 check_failure()
                 self.assertEqual(invoke("ping"), calls + 2)
                 check_reads(calls + 2, "z")
                 self.assertEqual(invoke("status"), state)
-                check_disabled_rpc()
+                self.assertEqual(check_disabled_rpc(), frozen)
                 self.assertEqual(pings.read_bytes(), frozen)
 
                 second = invoke("reload")
@@ -160,7 +168,7 @@ class ModelContextD86(unittest.TestCase):
                 for key in ("after", "beforeList", "afterList", "afterImage", "afterDefault"):
                     self.assertEqual(second[key], calls + 3, second)
                 check_catalog(second, "z")
-                check_disabled_rpc()
+                self.assertEqual(check_disabled_rpc(), frozen)
                 self.assertEqual(pings.read_bytes(), frozen)
                 self.assertEqual(invoke("status"), state)
                 check_reads(calls + 3, "z")
