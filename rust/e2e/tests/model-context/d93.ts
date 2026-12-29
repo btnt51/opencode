@@ -1,4 +1,4 @@
-import { deepStrictEqual, ok, strictEqual } from "node:assert"
+import { deepStrictEqual, notStrictEqual, ok, strictEqual } from "node:assert"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin"
 import { Model } from "@opencode/schema/model"
@@ -70,10 +70,14 @@ export default Plugin.define({
     type Editor = Parameters<Parameters<typeof ctx.model.transform>[0]>[0]
     const original = [...models, wz]
     function catalog(editor: Editor, expected: Model.Info[]) {
-      deepStrictEqual(editor.list(), expected)
-      deepStrictEqual(editor.list(x), expected.filter((item) => item.providerID === x))
-      deepStrictEqual(editor.list(w), [wz])
-      deepStrictEqual(editor.list(y), [])
+      for (const id of [undefined, x, w, y]) {
+        const first = id === undefined ? editor.list() : editor.list(id)
+        const second = id === undefined ? editor.list() : editor.list(id)
+        notStrictEqual(first, second)
+        deepStrictEqual(first, id === undefined ? expected : expected.filter((item) => item.providerID === id))
+        deepStrictEqual(second, first)
+        first.forEach((item, index) => strictEqual(second[index], item))
+      }
       for (const model of expected) deepStrictEqual(editor.get(model.providerID, model.id), model)
       deepStrictEqual(editor.provider.list(), expectedProviders)
       for (const entry of expectedProviders) {
@@ -101,7 +105,7 @@ export default Plugin.define({
         catalog(editor, after)
         deepStrictEqual(all, before)
         deepStrictEqual(fromX, before.filter((item) => item.providerID === x))
-        deepStrictEqual(fromW, [wz])
+        deepStrictEqual(fromW, before.filter((item) => item.providerID === w))
         saved.forEach((item, index) => strictEqual(all[index], item))
         savedX.forEach((item, index) => strictEqual(fromX[index], item))
         savedW.forEach((item, index) => strictEqual(fromW[index], item))
@@ -213,10 +217,27 @@ export default Plugin.define({
           await writer.dispose()
           await read(original)
         }
+        const clear = await ctx.model.transform((editor) => {
+          remove(editor, x, z.id, original, first)
+          remove(editor, x, i.id, first, second)
+          remove(editor, x, d.id, second, [wz])
+          remove(editor, w, wz.id, [wz], [])
+          remove(editor, w, wz.id, [], [])
+        })
+        let emptyObserved = false
+        const observer = await ctx.model.transform((editor) => {
+          catalog(editor, [])
+          emptyObserved = true
+        })
+        await read([])
+        ok(emptyObserved)
+        await observer.dispose()
+        await clear.dispose()
+        await read(original)
         return location
       },
       reload: async () => {
-        if (current === second) {
+        if (providerCalls === undefined) {
           transforms = await register()
           await read(second)
           providerCalls = records.length
@@ -246,8 +267,15 @@ export default Plugin.define({
       },
       restore: async () => {
         await provider.dispose()
-        deepStrictEqual(await ctx.model.list(), baseline)
-        deepStrictEqual(await ctx.model.list({ types: ["image"] }), images)
+        const restored = await ctx.model.list()
+        const restoredImages = await ctx.model.list({ types: ["image"] })
+        for (const result of [restored, restoredImages]) {
+          ok(Object.hasOwn(result, "data"))
+          ok(Array.isArray(result.data))
+          deepStrictEqual(result, { location, data: result.data })
+        }
+        deepStrictEqual(restored, baseline)
+        deepStrictEqual(restoredImages, images)
         strictEqual(records.length, providerCalls)
         for (const record of records) deepStrictEqual(record, source)
         strictEqual(calls.length, 0)
