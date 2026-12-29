@@ -20,6 +20,7 @@ export default Plugin.define({
     let armed = false
     let calls = 0
     await ctx.model.transform((editor) => {
+      if (armed) appendFileSync(`${prefix}-starts`, "A\n")
       if (!editor.get("fixture-d62", "z")) return
       editor.update("fixture-d62", "z", (item) => {
         strictEqual(item.name, "z")
@@ -27,6 +28,7 @@ export default Plugin.define({
       })
     })
     await ctx.model.transform((editor) => {
+      if (armed) appendFileSync(`${prefix}-starts`, "B\n")
       if (!editor.get("fixture-d62", "z")) return
       calls += 1
       editor.update("fixture-d62", "z", (item) => {
