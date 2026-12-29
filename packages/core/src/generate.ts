@@ -1,7 +1,7 @@
 export * as Generate from "./generate.js"
 
 import { LLM, LLMClient, AIError, Image, ImageClient, Media } from "@opencode/ai"
-import { Context, Effect, Layer, Schema } from "effect"
+import { Clock, Context, Duration, Effect, Layer, Pull, Schedule, Schema } from "effect"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { RequestExecutor } from "@opencode/ai/route"
 import type { ImageRequest, ImageResult } from "@opencode/schema/generate"
@@ -89,10 +89,35 @@ export class UnavailableError extends Schema.TaggedError<UnavailableError>()("Ge
   service: Schema.optional(Schema.String),
 }) {}
 
+export const ProviderFailure = Schema.Literals([
+  "authentication",
+  "rate_limit",
+  "content_filter",
+  "invalid_request",
+  "overloaded",
+  "provider",
+])
+
+/** The provider rejected or failed the request after it was sent. */
+export class ProviderRequestError extends Schema.TaggedError<ProviderRequestError>()("Generate.ProviderRequestError", {
+  providerID: Schema.String,
+  reason: ProviderFailure,
+  message: Schema.String,
+  status: Schema.optional(Schema.Int),
+  retryAfterMs: Schema.optional(Schema.Int),
+}) {}
+
+export type ImageError =
+  | ModelNotFoundError
+  | UnsupportedModelError
+  | InvalidRequestError
+  | ProviderRequestError
+  | UnavailableError
+
 export type Error = ModelSelectionError | UnavailableError
 
 export interface Interface {
-  readonly image?: (input: ImageRequest) => Effect.Effect<ImageResult, unknown>
+  readonly image?: (input: ImageRequest) => Effect.Effect<ImageResult, ImageError>
   readonly text: (input: TextInput) => Effect.Effect<string, Error>
 }
 
@@ -166,20 +191,11 @@ const withImages = Layer.effect(
     const executor = yield* RequestExecutor.Service
     const image = Effect.fn("Generate.image")(function* (input: ImageRequest) {
       const model = yield* resolveImage(input.model).pipe(
-        Effect.mapError((error) => {
-          if (error._tag === "Integration.Authorization") return error
-          if (error._tag === "SessionRunnerModel.UnsupportedPackageError")
-            return new UnsupportedModelError({
-              providerID: input.model.providerID,
-              modelID: input.model.id,
-              capability: "image",
-              message: `${input.model.providerID}/${input.model.id} has no image API opencode can call (package ${error.package})`,
-            })
-          return new InvalidRequestError({
-            message: error.message,
-            field: error._tag === "SessionRunnerModel.VariantUnavailableError" ? "model.variant" : "model",
-          })
-        }),
+        Effect.mapError((error) => resolutionError(input.model, "image", error)),
+        Effect.catchTag(
+          "Integration.Authorization",
+          () => new UnavailableError({ message: "Generation credentials are unavailable" }),
+        ),
       )
       if (!model) return yield* missing(models, input.model, "image")
       const response = yield* Image.generate({
@@ -189,13 +205,18 @@ const withImages = Layer.effect(
         n: input.n,
         aspectRatio: input.aspect,
         providerOptions: imageOptions(model.provider, input.resolution),
-      }).pipe(Effect.provideService(ImageClient.Service, images))
+      }).pipe(
+        Effect.provideService(ImageClient.Service, images),
+        retryOneShot,
+        Effect.mapError((error) => providerError(input.model, error)),
+      )
       const outputs = yield* Effect.forEach(response.images, (asset) =>
         asset.materialize().pipe(
           Effect.flatMap((image) =>
             image.base64().pipe(Effect.map((data) => ({ type: "image" as const, data, mime: image.mediaType }))),
           ),
           Effect.provideService(RequestExecutor.Service, executor),
+          Effect.mapError((error) => providerError(input.model, error)),
         ),
       )
       const usage = response.usage?.type === "tokens" ? response.usage : undefined
@@ -216,6 +237,109 @@ function imageOptions(provider: string, resolution: string | undefined) {
   if (provider !== "xai") return { resolution }
   const tier = /^(\d+(?:\.\d+)?)k$/i.exec(resolution)
   return { resolution: Number(tier?.[1] ?? 1) < 1.5 ? "1k" : "2k" }
+}
+
+// A generation can be billed per attempt. Only retry failures known to precede execution.
+const NOT_SENT_CODES = new Set(["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN"])
+
+const notRun = (error: AIError) => {
+  const override = error.reason.http?.headers["x-should-retry"]
+  if (override === "true") return true
+  if (override === "false") return false
+  const reason = error.reason
+  if (reason._tag === "RateLimit") return true
+  if (reason._tag === "ProviderInternal") return reason.http?.status === 503 || reason.http?.status === 529
+  if (reason._tag === "Transport")
+    return reason.delivery === "not-sent" || (reason.code !== undefined && NOT_SENT_CODES.has(reason.code))
+  return false
+}
+
+const UNREACHABLE_CODES = new Set(["ENOTFOUND", "EAI_AGAIN", "ENETUNREACH", "EHOSTUNREACH", "ENETDOWN"])
+
+const oneShotSchedule: Schedule.Schedule<unknown, AIError> = Schedule.min([
+  Schedule.exponential("2 seconds"),
+  Schedule.spaced("10 seconds"),
+]).pipe(
+  Schedule.jittered,
+  Schedule.setInputType<AIError>(),
+  Schedule.modifyDelay(({ input, duration }) => {
+    const reason = input.reason
+    const minimum =
+      reason._tag === "RateLimit" || reason._tag === "ProviderInternal"
+        ? Math.min(reason.retryAfterMs ?? 0, Duration.toMillis("15 minutes"))
+        : 0
+    return Effect.succeed(Duration.millis(Math.ceil(Math.max(minimum, Duration.toMillis(duration)))))
+  }),
+)
+
+const unreachableSchedule: Schedule.Schedule<unknown, AIError> = Schedule.max([
+  Schedule.min([Schedule.exponential("2 seconds"), Schedule.spaced("30 seconds")]),
+  Schedule.during("1 hour"),
+]).pipe(
+  Schedule.jittered,
+  Schedule.setInputType<AIError>(),
+  Schedule.modifyDelay(({ duration }) =>
+    Effect.succeed(Duration.millis(Math.min(Math.ceil(Duration.toMillis(duration)), 30_000))),
+  ),
+)
+
+const retryOneShot = <A, R>(effect: Effect.Effect<A, AIError, R>) =>
+  Effect.gen(function* () {
+    // Keep independent backoffs for network outages and provider failures, with one shared retry limit.
+    const general = yield* Schedule.toStep(oneShotSchedule)
+    const unreachable = yield* Schedule.toStep(unreachableSchedule)
+    for (let retries = 0; ; retries++) {
+      const result = yield* Effect.result(effect)
+      if (result._tag === "Success") return result.success
+      if (retries >= 3 || !notRun(result.failure)) return yield* result.failure
+      const reason = result.failure.reason
+      const offline = reason._tag === "Transport" && reason.code !== undefined && UNREACHABLE_CODES.has(reason.code)
+      const now = yield* Clock.currentTimeMillis
+      const next = yield* (offline ? unreachable : general)(now, result.failure).pipe(
+        Pull.catchDone(() => Effect.succeed(undefined)),
+      )
+      if (!next) return yield* result.failure
+      yield* Effect.sleep(next[1])
+    }
+  })
+
+function resolutionError(ref: Model.Ref, type: string, error: ModelResolver.Error) {
+  if (error._tag === "Integration.Authorization") return error
+  if (error._tag === "SessionRunnerModel.VariantUnavailableError")
+    return new InvalidRequestError({ message: error.message, field: "model.variant" })
+  if (error._tag === "SessionRunnerModel.UnsupportedPackageError")
+    return new UnsupportedModelError({
+      providerID: ref.providerID,
+      modelID: ref.id,
+      capability: type,
+      message: `${ref.providerID}/${ref.id} has no ${type} API opencode can call (package ${error.package})`,
+    })
+  return new InvalidRequestError({ message: error.message, field: "model" })
+}
+
+function providerError(ref: Model.Ref, error: AIError) {
+  const reason = error.reason
+  if (reason._tag === "InvalidRequest" && reason.http === undefined)
+    return new InvalidRequestError({ message: reason.message })
+  if (reason._tag === "UnsupportedOperation") return new InvalidRequestError({ message: reason.message })
+  const status = "http" in reason ? reason.http?.status : undefined
+  const retryAfterMs = "retryAfterMs" in reason ? reason.retryAfterMs : undefined
+  return new ProviderRequestError({
+    providerID: ref.providerID,
+    reason: failureReason(reason._tag, status),
+    message: reason.message,
+    ...(status === undefined ? {} : { status }),
+    ...(retryAfterMs === undefined ? {} : { retryAfterMs }),
+  })
+}
+
+function failureReason(tag: AIError["reason"]["_tag"], status: number | undefined): typeof ProviderFailure.Type {
+  if (tag === "Authentication") return "authentication"
+  if (tag === "RateLimit" || tag === "QuotaExceeded") return "rate_limit"
+  if (tag === "ContentPolicy") return "content_filter"
+  if (tag === "InvalidRequest") return "invalid_request"
+  if (tag === "ProviderInternal" && (status === 503 || status === 529)) return "overloaded"
+  return "provider"
 }
 
 export const node = makeLocationNode({
