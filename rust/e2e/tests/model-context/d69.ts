@@ -89,8 +89,21 @@ export default Plugin.define({
       item.name = "B"
       editor.remove(x, i.id)
       deepStrictEqual(before, [{ ...z, name: "B" }, i, d, apple])
-      deepStrictEqual(editor.list(), [{ ...z, name: "B" }, d, apple])
-      deepStrictEqual(editor.list(x), [{ ...z, name: "B" }, d])
+      const after = editor.list()
+      const fromX = editor.list(x)
+      const fromW = editor.list(w)
+      deepStrictEqual(after, [{ ...z, name: "B" }, d, apple])
+      deepStrictEqual(fromX, [{ ...z, name: "B" }, d])
+      deepStrictEqual(fromW, [apple])
+      strictEqual(after[0], before[0])
+      strictEqual(after[1], before[2])
+      strictEqual(after[2], before[3])
+      strictEqual(fromX[0], before[0])
+      strictEqual(fromX[1], before[2])
+      strictEqual(fromW[0], before[3])
+      strictEqual(editor.get(x, z.id), before[0])
+      strictEqual(editor.get(x, d.id), before[2])
+      strictEqual(editor.get(w, apple.id), before[3])
     })
     let current = "B"
     const c = await ctx.model.transform((editor) => {
@@ -99,6 +112,7 @@ export default Plugin.define({
       deepStrictEqual(editor.list(x), expected)
       deepStrictEqual(editor.list(), [...expected, apple])
     })
+    let providerCalls: number | undefined
     async function read() {
       deepStrictEqual(await ctx.model.list(), {
         location, data: [
@@ -106,12 +120,18 @@ export default Plugin.define({
           { ...apple, package: "fixture-d69", headers },
         ],
       })
+      providerCalls ??= records.length
+      strictEqual(records.length, providerCalls)
+      const beforeImage = calls.length
       deepStrictEqual(await ctx.model.list({ types: ["image"] }), {
         location, data: current === "B" ? [] : [{ ...i, package: "fixture-d69", headers }],
       })
+      strictEqual(records.length, providerCalls)
+      strictEqual(calls.length, beforeImage)
       for (const record of records) deepStrictEqual(record, source)
     }
     async function check(order: string) {
+      strictEqual(records.length, providerCalls)
       strictEqual(calls.join(""), order)
       await read()
       await read()
@@ -124,6 +144,7 @@ export default Plugin.define({
           await read()
           calls.length = 0
         }
+        strictEqual(records.length, providerCalls)
         strictEqual(await ctx.model.reload(), undefined)
         return check(current === "B" ? "ABC" : "AC")
       },
