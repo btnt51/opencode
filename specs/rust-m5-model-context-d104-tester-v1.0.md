@@ -1,0 +1,8 @@
+# E6-D11 D104 v1.0 · M5.10.r.generate.text.finalizer
+
+D104-R1. Неизменённый плагин в публичном Rust bridge. Plugin, Rpc из @opencode/plugin либо @opencode/plugin/effect, effect, публичные схемы Model и Provider. Настроить локальную chat-модель через ctx.provider.transform. Пакет aisdk:file://…/d104-provider.ts, локальный экспорт create… возвращает SDK с languageModel типа LanguageModelV3. ctx.generate.text({prompt:"hello",model:{providerID:"p",id:"m"}}) при тексте модели "world" возвращает ровно {text:"world"}. model можно опустить. Использовать различимые запросы, проверить ответы внутри плагина до RPC.
+Проверить фактическую передачу prompt и выбора модели локальному провайдеру.
+D104-R2. Effect. Ошибка и прерывание области по отдельности, проверить причину, затем успешный запрос.
+D104-R3. Только Effect yield* registration.dispose. Проверить однократное закрытие области. Проверить идемпотентность и сохранность других регистраций. Владелец жив до instance.dispose. Сразу после возврата и после close ровно один маркер, EOF, exit 0. Генерация не возвращает регистрацию. M4, синтетические данные без секретов, без внешней сети.
+
+Сначала план. Только rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d104*.ts и test_d104.py. Разрешены ранее принятые публичные тесты model-context, driver, finalizer_markers. Не читать продукт и зависимости. CLI opencode-rust bridge --bun ABS_BUN --host ABS_HOST, JSONL instance.open(directory,mode=effect,plugins), rpc.call(instance,rpcID,method,input,timeoutMs=5000), instance.dispose, close. Только координатор запускает из продуктового rust/e2e PYTHONPATH=tests/agent-context python3 -m unittest discover -s tests/model-context -p 'test_d104.py' -v и проверяет типы.

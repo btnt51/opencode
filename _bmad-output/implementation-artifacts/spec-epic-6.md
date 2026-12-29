@@ -2660,3 +2660,14 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.editor.model.remove.error](../../specs/evidence/rust-m5/6-011.editor.model.remove.error/attempt-02.json) · Проверены исходные массивы и свежие массивы списков и ссылки выживших моделей. Проверены общий журнал входов и ping.
 - [M5.10.r.editor.model.remove.scope](../../specs/evidence/rust-m5/6-012.editor.model.remove.scope/attempt-02.json) · Проверены исходные массивы и свежие массивы списков и ссылки выживших моделей.
 - [M5.10.r.editor.model.remove.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.remove.finalizer/attempt-02.json) · Проверены исходные массивы и свежие массивы списков и ссылки выживших моделей.
+
+### E6-D11. Обработчик AI SDK и генерация текста
+
+- [M5.09.r.aisdk.hook.transform-order](../../specs/evidence/rust-m5/6-011.aisdk.hook.transform-order/attempt-01.json) · Подтверждены фильтр, параметры, передача sdk и language, асинхронный порядок ABC → AC и снятие всех регистраций.
+- [M5.09.r.aisdk.hook.error](../../specs/evidence/rust-m5/6-011.aisdk.hook.error/attempt-03.json) · Нет вызовов модели при отказе B и language при сбое sdk. После снятия B ровно один запрос.
+- [M5.10.r.aisdk.hook.scope](../../specs/evidence/rust-m5/6-012.aisdk.hook.scope/attempt-02.json) · Проверены оба события, ABC → AC при закрытии области B, явное снятие, маркеры и EOF.
+- [M5.10.r.aisdk.hook.finalizer](../../specs/evidence/rust-m5/6-012.aisdk.hook.finalizer/attempt-01.json) · Два процесса подтвердили причину завершения, снятие B и AC при живом владельце, однократное закрытие.
+- [M5.09.r.generate.text.transform-order](../../specs/evidence/rust-m5/6-011.generate.text.transform-order/attempt-02.json) · При неизменном id m SDK получил mapped, затем исходный m после снятия преобразования.
+- [M5.09.r.generate.text.error](../../specs/evidence/rust-m5/6-011.generate.text.error/attempt-02.json) · Проверены q/m при отсутствующей p/m, несовместимые image, video и decision, отсутствие вызовов при отказах и успех после каждого.
+- [M5.10.r.generate.text.scope](../../specs/evidence/rust-m5/6-012.generate.text.scope/attempt-02.json) · Подтверждена смена modelID в SDK и восстановление до явного снятия регистрации.
+- [M5.10.r.generate.text.finalizer](../../specs/evidence/rust-m5/6-012.generate.text.finalizer/attempt-02.json) · После ошибки и прерывания SDK снова получает m до явного снятия. Повторно прошли все 10 сценариев и check.

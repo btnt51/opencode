@@ -1,0 +1,185 @@
+{
+  "task": "M5.10.r.generate.text.scope",
+  "story": "6-012.generate.text.scope",
+  "mini_epic": "E6-D11",
+  "requirement": "D103",
+  "attempt": 2,
+  "number": 2,
+  "status": "accepted",
+  "started_at": "2026-12-29T12:40:44.836811+00:00",
+  "product_baseline": "1c8c4f784f4e2473498b206425f27aaa7e32d6fc",
+  "scope": "Ревью E6-D11. Проверить M5.10.r.generate.text.scope",
+  "ended_at": "2026-12-29T12:41:46.807184+00:00",
+  "outcome": "Подтверждена смена modelID в SDK и восстановление до явного снятия регистрации.",
+  "product_revision": "547be0f4c4cf6f68c457d58362c98843f99f3e62",
+  "platform": "linux-arm64",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-model-context-d103-implementation-v1.0.md",
+      "sha256": "a0cc0f405bb62bc2f41fbffee5507a4237f96b0f0dd933f38e5b884d9e18ca8f"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d103-implementation-v1.1.md",
+      "sha256": "97518d7869d01cffd3a1038d2935a447adff9adae9e63101bc9f737f782bec2a"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d103-tester-v1.0.md",
+      "sha256": "68abd739772fe438e5b628432bfa2d45e50a276da3b5d5d8364982bd02cc639c"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d103-tester-v1.1.md",
+      "sha256": "9c88c1d4f3a86ce9e717d0c792e0ee975c15d675fb75bd08161dcaae8c6f3270"
+    }
+  ],
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "dependency": "M5.10.r000",
+    "manifest": {
+      "path": "specs/evidence/rust-m5/6-012/manifest.json.gz",
+      "sha256": "00df33bef5d7b966dfb1bd17f8c0576aa92f8517f7ce2f9560da83b346c71248",
+      "bytes": 61207
+    },
+    "task_pointer": "/tasks/153",
+    "callable": {
+      "applicability": [
+        "typed-service-boundary"
+      ],
+      "cases": [
+        {
+          "id": "effects#/rows/16/witnesses/0",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/16/witnesses/0",
+            "sha256": "93e9a85c0df1b6d844ade8863495fdef68db746437d58da34ec6386961eaabe8"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/typed-service-boundary",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/typed-service-boundary",
+            "sha256": "209cefc88c2753409e3f3aff196c7d6304d76cbb96e0e4e85bf5a389a270e71b"
+          }
+        },
+        {
+          "id": "errors#/rows/16/normalOutcomeWitnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/rows/16/normalOutcomeWitnesses/0",
+            "sha256": "786aa1170c2204a7934d1cc6b211e2690042d78e13fdb1b30aebe43205e95c55"
+          }
+        },
+        {
+          "id": "success#/rows/16/witnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "success",
+            "pointer": "/rows/16/witnesses/0",
+            "sha256": "786aa1170c2204a7934d1cc6b211e2690042d78e13fdb1b30aebe43205e95c55"
+          }
+        }
+      ],
+      "domain": "generate",
+      "error_status": "resolved-service-receiver-source-K-optional-observation-boundary",
+      "id": "context:effect.generate.text",
+      "lifetime_case_ids": [
+        "SC.PLUGIN"
+      ],
+      "method": "text",
+      "ordering_status": "no-additional-order-contract",
+      "refs": [
+        {
+          "input_id": "effects",
+          "pointer": "/rows/16",
+          "sha256": "b649046291ac3dc4b59dcf58ce802e0da4877c8ad8a1b170fdfefa29d5d41ea7"
+        },
+        {
+          "input_id": "errors",
+          "pointer": "/rows/16",
+          "sha256": "432128e15b965008ebe6b1e7bfaf53ad0c87ed757abaf0ae393b785f7e840ab3"
+        },
+        {
+          "input_id": "inventory",
+          "pointer": "/contexts/16",
+          "sha256": "2f10f6523401141ad327141510d329f532557745a1f197f462a1f551006d8134"
+        },
+        {
+          "input_id": "reconciliation",
+          "pointer": "/facets/155",
+          "sha256": "6cdb6f98d7a8fe21c8f97f374189608f8bf121ec89ba0fd2a1cb59e318746771"
+        },
+        {
+          "input_id": "success",
+          "pointer": "/rows/16",
+          "sha256": "b4e26af923dd616d4fce70dda13253b2b4a3b6ba188af6b07c0966f47fcfedce"
+        }
+      ],
+      "scope": {
+        "case_ids": [],
+        "kind": "none",
+        "owner_ids": []
+      }
+    },
+    "source": "packages/core/src/{aisdk,generate,model-resolver,plugin/host}.ts и packages/plugin/src/promise/adapter.ts. Контракт по исходникам, общая очистка по M0.53.",
+    "inputs": [
+      {
+        "id": "effects",
+        "path": "specs/evidence/rust-m0r4-plugin-effects/current-public-v232/map.json.gz",
+        "sha256": "e45c50d445dcfe532783aa536831ab4cd584854387f631e288d046476fedae3a"
+      },
+      {
+        "id": "errors",
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/map.json.gz",
+        "sha256": "d8fba4094be43ae8b8a6e7be753e50c025a808dbfc98284dcd268a86f65a2d1d"
+      },
+      {
+        "id": "success",
+        "path": "specs/evidence/rust-m0r2-plugin-success/current-public-v232/success-map.json.gz",
+        "sha256": "e86f5360a36cd0794f834896103604efe784704a1c7539429b2267fb29d5cf8b"
+      }
+    ]
+  },
+  "candidate": {
+    "branch": "epic-six",
+    "binary_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+    "bridge_tree": "557f1a32b7ffcdb723ccfd77677338361a488fd1",
+    "reviewed_diff_sha256": "9910b80d50ff95cb858e5a5183101f503761e8df220be4db1da98973a06b0a09",
+    "packages": "04a546a4432b8cafe106e344205e424ddcc9bfb4",
+    "reference_client": "19a479688f15624b930b551aad349a1c97757735"
+  },
+  "test_files": [
+    {
+      "path": "rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d103.ts",
+      "sha256": "b17707ceab236eb5f2134b6e47afd450b4a90e4c8f1c7891cca655982341083b"
+    },
+    {
+      "path": "rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/test_d103.py",
+      "sha256": "c04ce595c07816b4554de24e19b23a00449f28b7f9a2f01f2136f491b0192a2e"
+    }
+  ],
+  "environment": "Bun 1.4.4, Effect 4.0.0-rc.112, CLI bridge. Отдельные HOME, XDG, PID и сеть loopback. Неизменные CLI и мост сверены с D49. При изменении пакетов отдельный отчёт регрессий по дереву packages.",
+  "retained": {
+    "path": "specs/evidence/rust-m5/6-011.model.list.transform-order/attempt-13.json",
+    "sha256": "f536e47056579c76b9d0615e18d940db528b599ad7ecf6aeeb5a0cf680c0af18"
+  },
+  "checks": {
+    "types103-2": {
+      "exit_code": 0,
+      "sha256": "5afb1d12127a3550e237167aae09b4e4fba8858412ea75bac14ad2c0e155e8b1"
+    },
+    "d103-2": {
+      "exit_code": 0,
+      "sha256": "7cda21f25c89f6d12c50a2db59fb1db24ec35fc95ff729349f0d7dc3da5f8852",
+      "passed": 1,
+      "clean": true
+    },
+    "reg-04a546a4432b8cafe106e344205e424ddcc9bfb4.json": {
+      "exit_code": 0,
+      "sha256": "2f532b742e55e4b95ed2fd5b495f18b9b8ace043cb3d8dd596a89e75e16d5458"
+    }
+  },
+  "review": "Повторное ревью дельты пройдено."
+}

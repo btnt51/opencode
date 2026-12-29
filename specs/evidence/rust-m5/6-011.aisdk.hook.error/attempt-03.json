@@ -1,0 +1,213 @@
+{
+  "task": "M5.09.r.aisdk.hook.error",
+  "story": "6-011.aisdk.hook.error",
+  "mini_epic": "E6-D11",
+  "requirement": "D98",
+  "attempt": 3,
+  "number": 3,
+  "status": "accepted",
+  "started_at": "2026-12-29T12:37:02.834632+00:00",
+  "product_baseline": "598eea4d31a3c4473845114c8a43f8933dadddf8",
+  "scope": "Ревью E6-D11. Проверить M5.09.r.aisdk.hook.error",
+  "ended_at": "2026-12-29T12:38:23.553038+00:00",
+  "outcome": "Нет вызовов модели при отказе B и language при сбое sdk. После снятия B ровно один запрос.",
+  "product_revision": "a6854c892b5ac7a4c92027363c83f01133fbf556",
+  "platform": "linux-arm64",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-model-context-d98-implementation-v1.0.md",
+      "sha256": "9c231618f2158c4f87d364eb8396817b1505549a54ef0318d38370bdc5a0f36d"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d98-implementation-v1.1.md",
+      "sha256": "691f4495615964d3546a27547fb9d13b99a4b20a0bec929dcb7c88612be40501"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d98-implementation-v1.2.md",
+      "sha256": "a23331b8c220bed3471b72e03d7485c7e7a991c58fa156f833d5cb3abcd686a0"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d98-tester-v1.0.md",
+      "sha256": "78d59673a3ffc45519b9d2ee5ae8ae408b5d2fcb838dc2f4f2ca0e686f8fa0aa"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d98-tester-v1.1.md",
+      "sha256": "6ec528cc39f3536d58ce16439b7012854ca5852614d8cb6c6ad708ad765c9021"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d98-tester-v1.2.md",
+      "sha256": "c9c40e110145c697ce64741c7c93a995433fe55b5202250c948e7ead47b91c7f"
+    }
+  ],
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "dependency": "M5.09.r000",
+    "manifest": {
+      "path": "specs/evidence/rust-m5/6-011/manifest.json.gz",
+      "sha256": "9d53b304a137d1384a0369b3585655b5c052c6714320d84e37ccaa7d8cefc2fb",
+      "bytes": 58959
+    },
+    "task_pointer": "/tasks/8",
+    "callable": {
+      "applicability": [
+        "hook-failure-order-and-disposal",
+        "typed-service-boundary"
+      ],
+      "cases": [
+        {
+          "id": "effects#/rows/393/witnesses/0",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/393/witnesses/0",
+            "sha256": "55d721c965c5bc8768bbf6df51609096d63d0b8c7ac93566abdc615dd5b313e7"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/hook-failure-order-and-disposal",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/hook-failure-order-and-disposal",
+            "sha256": "4126f29a88323fcd5a49fd05d0f1e230a8c6a8bcd5a85746023641d0c786c3e0"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/typed-service-boundary",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/typed-service-boundary",
+            "sha256": "209cefc88c2753409e3f3aff196c7d6304d76cbb96e0e4e85bf5a389a270e71b"
+          }
+        },
+        {
+          "id": "errors#/returnedControls/0",
+          "kind": "control",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/returnedControls/0",
+            "sha256": "72c0652ea88dfe73af48e57c394d7321292ed34e9d51c1be933e9db90f50d4c8"
+          }
+        },
+        {
+          "id": "errors#/rows/393/normalOutcomeWitnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/rows/393/normalOutcomeWitnesses/0",
+            "sha256": "cfc1b76f03d268f0784f198e6f6fdbfa19831db1fc57ccd2513dbe90e8e6d877"
+          }
+        },
+        {
+          "id": "errors#/scenarios/2",
+          "kind": "scenario",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/scenarios/2",
+            "sha256": "865dd95c12636fb6bbd7f4f11bea444f55f71a46f313a6e30346043daaf52216"
+          }
+        },
+        {
+          "id": "success#/rows/393/witnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "success",
+            "pointer": "/rows/393/witnesses/0",
+            "sha256": "cfc1b76f03d268f0784f198e6f6fdbfa19831db1fc57ccd2513dbe90e8e6d877"
+          }
+        }
+      ],
+      "domain": "aisdk",
+      "error_status": "resolved-service-receiver-source-K-optional-observation-boundary",
+      "id": "context:promise.aisdk.hook",
+      "method": "hook",
+      "ordering_status": "sequential-trigger-K-plus-parallel-and-disposal-N",
+      "refs": [
+        {
+          "input_id": "effects",
+          "pointer": "/rows/393",
+          "sha256": "314d028735626d9f648a5c36cb585b6229c0c2c79647a438c99b28d5b2abe46f"
+        },
+        {
+          "input_id": "errors",
+          "pointer": "/rows/393",
+          "sha256": "254b7f6e9c6318848f0b6a0f54f62c426d8e781b20e241ff931fc64044a32307"
+        },
+        {
+          "input_id": "inventory",
+          "pointer": "/contexts/393",
+          "sha256": "d6801217a55870d18411cd21e523d992464428e9ab62e0db63a16cb2a33d493e"
+        },
+        {
+          "input_id": "reconciliation",
+          "pointer": "/facets/532",
+          "sha256": "77f9f5f2c72d88b9ef79d7727d84611d5c1ab824f607a57b5134d11bb3cfaf9f"
+        },
+        {
+          "input_id": "success",
+          "pointer": "/rows/393",
+          "sha256": "8ff81d86e0294fa4ae9aece518b5bd94611ed9c7b62a9842683a41c114d8e6bf"
+        }
+      ]
+    },
+    "source": "packages/core/src/{aisdk,generate,model-resolver,plugin/host}.ts и packages/plugin/src/promise/adapter.ts. Контракт по исходникам, общая очистка по M0.53.",
+    "inputs": [
+      {
+        "id": "effects",
+        "path": "specs/evidence/rust-m0r4-plugin-effects/current-public-v232/map.json.gz",
+        "sha256": "e45c50d445dcfe532783aa536831ab4cd584854387f631e288d046476fedae3a"
+      },
+      {
+        "id": "errors",
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/map.json.gz",
+        "sha256": "d8fba4094be43ae8b8a6e7be753e50c025a808dbfc98284dcd268a86f65a2d1d"
+      },
+      {
+        "id": "success",
+        "path": "specs/evidence/rust-m0r2-plugin-success/current-public-v232/success-map.json.gz",
+        "sha256": "e86f5360a36cd0794f834896103604efe784704a1c7539429b2267fb29d5cf8b"
+      }
+    ]
+  },
+  "candidate": {
+    "branch": "epic-six",
+    "binary_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+    "bridge_tree": "557f1a32b7ffcdb723ccfd77677338361a488fd1",
+    "reviewed_diff_sha256": "cdbb7e9b1a3859a8af6bf4d8e8b22169045c3ce2127ee7cf86b66c7eb72017df",
+    "packages": "04a546a4432b8cafe106e344205e424ddcc9bfb4",
+    "reference_client": "19a479688f15624b930b551aad349a1c97757735"
+  },
+  "test_files": [
+    {
+      "path": "rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d98-provider.ts",
+      "sha256": "ccfd96ddec881f6b2220fd8a3a2059dc02c964904928374f2686b73e98cd1990"
+    },
+    {
+      "path": "rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d98.ts",
+      "sha256": "5e773d31e2be6b07b5535d658acb465a000df83dd5f6e8f3c5a6d10e5e94cbf9"
+    }
+  ],
+  "environment": "Bun 1.4.4, Effect 4.0.0-rc.112, CLI bridge. Отдельные HOME, XDG, PID и сеть loopback. Неизменные CLI и мост сверены с D49. При изменении пакетов отдельный отчёт регрессий по дереву packages.",
+  "retained": {
+    "path": "specs/evidence/rust-m5/6-011.model.list.transform-order/attempt-13.json",
+    "sha256": "f536e47056579c76b9d0615e18d940db528b599ad7ecf6aeeb5a0cf680c0af18"
+  },
+  "checks": {
+    "types98-3": {
+      "exit_code": 0,
+      "sha256": "842c8ce9454b5e1c501dbadd9557204b3385b8a7df741fb676f3b1ea60141439"
+    },
+    "d98-3": {
+      "exit_code": 0,
+      "sha256": "9fd50bcbebaab0eb32b1c318e75fd6132cee4d85de449eb2991bc7b8b1c9a0b9",
+      "passed": 1,
+      "clean": true
+    },
+    "reg-04a546a4432b8cafe106e344205e424ddcc9bfb4.json": {
+      "exit_code": 0,
+      "sha256": "2f532b742e55e4b95ed2fd5b495f18b9b8ace043cb3d8dd596a89e75e16d5458"
+    }
+  },
+  "review": "Повторное ревью дельты пройдено."
+}
