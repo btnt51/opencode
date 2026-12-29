@@ -21,6 +21,7 @@ class ModelContextD70(unittest.TestCase):
             broken = workspace / "d70-broken-marker"
             healthy = workspace / "d70-healthy-marker"
             trace = workspace / "d70-broken-trace"
+            starts = workspace / "d70-broken-starts"
             with Bridge(RUST_BIN, BUN, HOST, ROOT) as bridge:
                 instance = bridge.call(
                     "instance.open", timeout=70, directory=str(workspace), mode="promise", plugins=plugins,
@@ -52,10 +53,11 @@ class ModelContextD70(unittest.TestCase):
                             self.assertRegex(str(error), CALL_FAILED)
                             return
                         if deadline is None:
-                            self.fail("disabled plugin RPC succeeded after second reload")
+                            self.fail("disabled plugin RPC succeeded")
                         time.sleep(min(0.02, max(0, deadline - time.monotonic())))
 
                 def check_catalog(result, name):
+                    self.assertEqual(result["cleanInputs"], [True] * (result["afterImage"] - calls))
                     self.assertIs(result["sourceMatches"], True, result)
                     self.assertIs(result["baselineMatches"], True, result)
                     self.assertEqual(result["chat"], [name, "a"], result)
@@ -72,16 +74,22 @@ class ModelContextD70(unittest.TestCase):
                     self.assertEqual(invoke("ping"), count)
 
                 def check_failure():
+                    self.assertEqual(starts.read_text().splitlines(), ["A", "B"])
                     self.assertEqual(trace.read_text().splitlines(), ["z-partial"])
                     assert_single_marker(self, broken)
 
+                initial = invoke("read")
+                calls = initial["afterList"]
+                self.assertEqual(initial["afterImage"], calls)
+                check_catalog(initial, "B-healthy")
                 original = invoke("ping", BROKEN)
-                calls = invoke("ping")
+                self.assertEqual(invoke("ping"), calls)
                 self.assertGreater(original, 0)
                 self.assertGreater(calls, 0)
                 check_reads(calls, "B-healthy")
                 self.assertEqual(invoke("ping", BROKEN), original)
                 self.assertIs(invoke("arm", BROKEN), True)
+                self.assertFalse(starts.exists())
                 self.assertFalse(trace.exists())
                 self.assertFalse(broken.exists())
                 self.assertFalse(healthy.exists())
@@ -102,13 +110,18 @@ class ModelContextD70(unittest.TestCase):
                         break
                     self.assertLess(time.monotonic(), deadline, state)
                     time.sleep(min(0.02, max(0, deadline - time.monotonic())))
-                self.assertIs(state["modelTransform"], True, state)
+                self.assertEqual(state["error"], "Plugin disabled after model.transform failed. Check server logs for details.")
+                self.assertNotIn("D70 model transform failure", state["error"])
+                self.assertRegex(state["ref"], r"\Aerr_[0-9a-f]{8}\Z")
+                self.assertEqual(state["healthy"], "active")
                 check_disabled_rpc(deadline)
                 wait_for_single_marker(broken, timeout=deadline - time.monotonic())
                 self.assertLessEqual(time.monotonic(), deadline)
                 check_failure()
                 self.assertEqual(invoke("ping"), calls + 2)
                 check_reads(calls + 2, "z-healthy")
+                self.assertEqual(invoke("status"), state)
+                check_disabled_rpc()
 
                 second = invoke("reload")
                 self.assertIs(second["isUndefined"], True, second)
@@ -117,8 +130,9 @@ class ModelContextD70(unittest.TestCase):
                     self.assertEqual(second[key], calls + 3, second)
                 check_catalog(second, "z-healthy")
                 check_disabled_rpc()
-                self.assertEqual(invoke("status"), {"status": "failed", "modelTransform": True})
+                self.assertEqual(invoke("status"), state)
                 check_reads(calls + 3, "z-healthy")
+                self.assertEqual(invoke("restore"), {"directory": str(workspace)})
                 check_failure()
                 self.assertFalse(healthy.exists())
 
@@ -128,4 +142,5 @@ class ModelContextD70(unittest.TestCase):
                 bridge.close()
                 assert_single_marker(self, broken)
                 assert_single_marker(self, healthy)
+                self.assertEqual(starts.read_text().splitlines(), ["A", "B"])
                 self.assertEqual(trace.read_text().splitlines(), ["z-partial"])

@@ -29,6 +29,7 @@ export default Plugin.define({
     const y = Provider.ID.make("fixture-d70-unavailable")
     const apple = { ...Model.Info.default(w, Model.ID.make("a")), name: "a", type: "chat", time: { released: 10 } }
     await ctx.model.transform((editor) => {
+      if (armed) appendFileSync(`${prefix}-starts`, "A\n")
       if (!editor.get(x, z.id)) return
       const all = editor.list()
       const again = editor.list()
@@ -55,6 +56,7 @@ export default Plugin.define({
       deepStrictEqual(editor.list(), [{ ...z, name: "A" }, i, d, apple])
     })
     await ctx.model.transform((editor) => {
+      if (armed) appendFileSync(`${prefix}-starts`, "B\n")
       if (!editor.get(x, z.id)) return
       const before = editor.list()
       deepStrictEqual(before, [{ ...z, name: "A" }, i, d, apple])
@@ -68,8 +70,20 @@ export default Plugin.define({
       editor.remove(x, i.id)
       deepStrictEqual(before, [{ ...z, name: "z-partial" }, i, d, apple])
       const after = editor.list()
+      const fromX = editor.list(x)
+      const fromW = editor.list(w)
       deepStrictEqual(after, [{ ...z, name: "z-partial" }, d, apple])
-      deepStrictEqual(editor.list(x), [{ ...z, name: "z-partial" }, d])
+      deepStrictEqual(fromX, [{ ...z, name: "z-partial" }, d])
+      deepStrictEqual(fromW, [apple])
+      strictEqual(after[0], before[0])
+      strictEqual(after[1], before[2])
+      strictEqual(after[2], before[3])
+      strictEqual(fromX[0], before[0])
+      strictEqual(fromX[1], before[2])
+      strictEqual(fromW[0], before[3])
+      strictEqual(editor.get(x, z.id), before[0])
+      strictEqual(editor.get(x, d.id), before[2])
+      strictEqual(editor.get(w, apple.id), before[3])
       const observed = after[0]?.name
       strictEqual(observed, "z-partial")
       appendFileSync(`${prefix}-trace`, observed + "\n")
