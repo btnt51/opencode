@@ -1,0 +1,175 @@
+{
+  "task": "M5.09.r.editor.model.get.transform-order",
+  "story": "6-011.editor.model.get.transform-order",
+  "mini_epic": "E6-D7",
+  "requirement": "D65",
+  "attempt": 1,
+  "number": 1,
+  "status": "accepted",
+  "started_at": "2026-12-29T09:53:12.595026+00:00",
+  "product_baseline": "f7b5c72cfd443b9d310f1db1904a6040e3c5fcad",
+  "scope": "E6-D7. Проверить M5.09.r.editor.model.get.transform-order",
+  "ended_at": "2026-12-29T09:54:45.356040+00:00",
+  "outcome": "Проверены get, повторные промахи, общие объекты с list, удаление и возврат i.",
+  "product_revision": "812f6b6712d6ce5df64e3c6bc99811646c24c257",
+  "platform": "linux-arm64",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-model-context-d65-implementation-v1.1.md",
+      "sha256": "2141aa044b0209ddb35a4ead239976e36d67038e1803fad30f09d4352b9aae7a"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d65-tester-v1.1.md",
+      "sha256": "831b2b36d0a673787119699934b3c07d4c0239f78c099e68b5af4c9a53e054aa"
+    }
+  ],
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "dependency": "M5.09.r000",
+    "manifest": {
+      "path": "specs/evidence/rust-m5/6-011/manifest.json.gz",
+      "sha256": "9d53b304a137d1384a0369b3585655b5c052c6714320d84e37ccaa7d8cefc2fb",
+      "bytes": 58959
+    },
+    "task_pointer": "/tasks/67",
+    "callable": {
+      "applicability": [
+        "replacement-failure-persistence",
+        "state-replay-and-observer-failure"
+      ],
+      "cases": [
+        {
+          "id": "editors#/rows/74/witnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "editors",
+            "pointer": "/rows/74/witnesses/0",
+            "sha256": "0cb07e28e7c17ab693f9634e486e8b25d76c46d399f332430de2dfcd51c6d164"
+          }
+        },
+        {
+          "id": "editors#/rows/74/witnesses/1",
+          "kind": "normal",
+          "ref": {
+            "input_id": "editors",
+            "pointer": "/rows/74/witnesses/1",
+            "sha256": "7d77d3eadddb116b9972e4f8a867afc41d337889319e9106f619639c6ccb9d4c"
+          }
+        },
+        {
+          "id": "effects#/rows/868/witnesses/0",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/868/witnesses/0",
+            "sha256": "0fa4f5aa26d2ec6129c0c1774398262830cb45f204e2b190036c9398e4333bdf"
+          }
+        },
+        {
+          "id": "effects#/rows/868/witnesses/1",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/868/witnesses/1",
+            "sha256": "27c81b2d155aa24d7697425779cbc616cc9dfb13db31c94326447b4baeb49c2b"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/replacement-failure-persistence",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/replacement-failure-persistence",
+            "sha256": "bab0855ac7e8c7e60d4950b1fdd42a3854bc98fe146fe91504b2cf94716b2b25"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/state-replay-and-observer-failure",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/state-replay-and-observer-failure",
+            "sha256": "17f8c35c4a3af6bc1c44722db5e66c12d888ccbba6a76822652c560ecf0606bf"
+          }
+        },
+        {
+          "id": "errors#/returnedControls/0",
+          "kind": "control",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/returnedControls/0",
+            "sha256": "72c0652ea88dfe73af48e57c394d7321292ed34e9d51c1be933e9db90f50d4c8"
+          }
+        }
+      ],
+      "domain": "editor.model",
+      "error_status": "editor-no-separate-declared-error-channel",
+      "id": "callback-editor:promise.model.get",
+      "method": "get",
+      "ordering_status": "enclosing-transform-shared-replay-and-disposal-N",
+      "refs": [
+        {
+          "input_id": "editors",
+          "pointer": "/rows/74",
+          "sha256": "3fb35ec135deb6b0cc12fa78118b51b4e4e934961248c0625171bd568c681c82"
+        },
+        {
+          "input_id": "effects",
+          "pointer": "/rows/868",
+          "sha256": "fe557509d227ee50d3d169fabb8babc4b2d89b11da26c77dab03e9a521522e0d"
+        },
+        {
+          "input_id": "errors",
+          "pointer": "/rows/1078",
+          "sha256": "ffe2b77b5ed0aecf12cd99c5361a8bea2450f057e57d026dec738609346f05c2"
+        },
+        {
+          "input_id": "reconciliation",
+          "pointer": "/facets/84",
+          "sha256": "9d9497d1529f51215556a0df711e4155f57e86c0e5b26c01e8803924ed0e2867"
+        }
+      ]
+    },
+    "source": "packages/core/src/{model,state,plugin}.ts и plugin/host.ts. Контракт по исходникам, общая очистка по M0.53.",
+    "domain": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/domain-v232/runtime36/result.json",
+      "sha256": "14558bf621bb8c853a1808ac252f669b837746b6bcc391fc557239037553e5eb"
+    }
+  },
+  "candidate": {
+    "branch": "epic-six",
+    "binary_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+    "bridge_tree": "557f1a32b7ffcdb723ccfd77677338361a488fd1",
+    "reviewed_diff_sha256": "a7d1fe05e2e007a4b8bea60b350f26d4a5464ce41b10e244614350ed44eb15ee",
+    "packages": "067b70b78ad8927e8dd14a0ec1a48a346b3f79ed",
+    "reference_client": "19a479688f15624b930b551aad349a1c97757735"
+  },
+  "test_files": [
+    {
+      "path": "rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d65.ts",
+      "sha256": "a47177858805d69fc63acbe593e0a7efa7402ef051634c449fad9e8646e2d9d3"
+    },
+    {
+      "path": "rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/test_d65.py",
+      "sha256": "443d9b6f2874787dcac59aaceb4617b2453042b4cc2fea4f164786e48dd61229"
+    }
+  ],
+  "environment": "Bun 1.4.4, Effect 4.0.0-rc.112, CLI bridge. Отдельные HOME, XDG, PID и сеть loopback. Неизменные CLI, пакеты и мост используют проверенные регрессии D49.",
+  "retained": {
+    "path": "specs/evidence/rust-m5/6-011.model.list.transform-order/attempt-13.json",
+    "sha256": "f536e47056579c76b9d0615e18d940db528b599ad7ecf6aeeb5a0cf680c0af18"
+  },
+  "checks": {
+    "types65-1": {
+      "exit_code": 0,
+      "sha256": "50968712dbea30f228498cdfde534e6fa2bfb170e482a254e2da725dd17bbfad"
+    },
+    "d65-1": {
+      "exit_code": 0,
+      "sha256": "d250c4a3d4fd5e341017ce34a30b2f12582f623375858f35099f1eef7b8d965c",
+      "passed": 1,
+      "clean": true
+    }
+  },
+  "review": "Ревью R1–R3 без замечаний."
+}

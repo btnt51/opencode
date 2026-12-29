@@ -42494,7 +42494,559 @@
           ]
         }
       ]
+    },
+    "M5.09.r.model.transform.transform-order": {
+      "budget_id": "M5.09.r.model.transform.transform-order",
+      "aliases": [
+        "6-011.model.transform.transform-order"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-29T09:41:34.340188+00:00",
+          "product_baseline": "bfe8200bfb458f62720ed6c75ee4a191fa093162",
+          "scope": "E6-D7. Проверить M5.09.r.model.transform.transform-order",
+          "ended_at": "2026-12-29T09:46:29.229627+00:00",
+          "outcome": "Проверка типов прошла, первый RPC reload вернул CALL_FAILED.",
+          "reason": "rpc",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.model.transform.transform-order/attempt-01.json",
+              "sha256": "087ba1faff3fa764a9be63a3c4c83d0dc51b9ad85ac7d86efaecf1635cd78c1e"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-12-29T09:46:34.011728+00:00",
+          "product_baseline": "bfe8200bfb458f62720ed6c75ee4a191fa093162",
+          "scope": "E6-D7. Проверить M5.09.r.model.transform.transform-order",
+          "ended_at": "2026-12-29T09:47:29.252971+00:00",
+          "outcome": "CLI прошёл, ревью требует подтверждения маркера непосредственно после instance.dispose.",
+          "reason": "review",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.model.transform.transform-order/attempt-02.json",
+              "sha256": "3bb919b7a4828c37f8f70c79a46191c6c4fa0980ed98596d7e5f2f85b144a1ae"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:48:10.597143+00:00",
+          "product_baseline": "bfe8200bfb458f62720ed6c75ee4a191fa093162",
+          "scope": "E6-D7. Проверить M5.09.r.model.transform.transform-order",
+          "ended_at": "2026-12-29T09:49:15.293383+00:00",
+          "outcome": "Порядок ABC, снятие B и восстановление подтверждены. Маркер проверяется сразу при возврате dispose.",
+          "product_revision": "0d7bac0118085f75e6165fc673758d8b0387fe18",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.model.transform.transform-order/attempt-03.json",
+              "sha256": "19cce0870d33cb937d97192356c88a29a2c50127f072158ae9a8ea3e73cfa8ee"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:08:44.668588+00:00",
+          "product_baseline": "7c4bb509eece2f93cd6a3c15e6e5b68f7a82bfa7",
+          "scope": "Ревью E6-D7. Проверить M5.09.r.model.transform.transform-order",
+          "ended_at": "2026-12-29T10:09:57.218739+00:00",
+          "outcome": "Подтверждена неизменность счётчика провайдера при reload и чтениях.",
+          "product_revision": "bc945ca8914a0b082bad7f77f6c0177f31e9761c",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.model.transform.transform-order/attempt-04.json",
+              "sha256": "79ed9ffae3ec858ea9ebac00a5627b84c98e5100716b731a984c2c363994346d"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.model.transform.error": {
+      "budget_id": "M5.09.r.model.transform.error",
+      "aliases": [
+        "6-011.model.transform.error"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:49:16.044910+00:00",
+          "product_baseline": "0d7bac0118085f75e6165fc673758d8b0387fe18",
+          "scope": "E6-D7. Проверить M5.09.r.model.transform.error",
+          "ended_at": "2026-12-29T09:50:40.141274+00:00",
+          "outcome": "Исключение отменило оба обработчика владельца. Подтверждены сохранение здорового плагина и однократная очистка.",
+          "product_revision": "5f2ac4bead349446095ef3095f00b50cc5178807",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.model.transform.error/attempt-01.json",
+              "sha256": "2f5ae9b6497a4b8780c3b67e547b592a3c045238eef60a68943ed15c8ad19565"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:09:58.045784+00:00",
+          "product_baseline": "bc945ca8914a0b082bad7f77f6c0177f31e9761c",
+          "scope": "Ревью E6-D7. Проверить M5.09.r.model.transform.error",
+          "ended_at": "2026-12-29T10:11:24.060391+00:00",
+          "outcome": "Проверены все входы здорового обработчика, прекращение вызовов A/B, стабильность ref и восстановление.",
+          "product_revision": "1a7da0e5c7b5b471b640cb259291de2282edf009",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.model.transform.error/attempt-02.json",
+              "sha256": "78fb2ee8587d53c320d49fc7bfb32080c492bba5d84b1ce3764ec4cdcce8ce7b"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.model.transform.scope": {
+      "budget_id": "M5.10.r.model.transform.scope",
+      "aliases": [
+        "6-012.model.transform.scope"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:50:41.120757+00:00",
+          "product_baseline": "5f2ac4bead349446095ef3095f00b50cc5178807",
+          "scope": "E6-D7. Проверить M5.10.r.model.transform.scope",
+          "ended_at": "2026-12-29T09:51:52.547405+00:00",
+          "outcome": "Успешный выход из области B восстановил A и порядок AC. Маркеры и исходный каталог проверены.",
+          "product_revision": "9477a0380118c7f60a1d12fce3e5c0256fe01ecf",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.model.transform.scope/attempt-01.json",
+              "sha256": "e1aa7775b871148837224808d8ab44ea390a8c6e50e1d3e9a95f235f12ec97aa"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.model.transform.finalizer": {
+      "budget_id": "M5.10.r.model.transform.finalizer",
+      "aliases": [
+        "6-012.model.transform.finalizer"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:51:53.285783+00:00",
+          "product_baseline": "9477a0380118c7f60a1d12fce3e5c0256fe01ecf",
+          "scope": "E6-D7. Проверить M5.10.r.model.transform.finalizer",
+          "ended_at": "2026-12-29T09:53:11.629533+00:00",
+          "outcome": "Два процесса подтвердили исходную причину ошибки, прерывание, снятие B и однократное закрытие.",
+          "product_revision": "f7b5c72cfd443b9d310f1db1904a6040e3c5fcad",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.model.transform.finalizer/attempt-01.json",
+              "sha256": "9d5fa61ae3a10be5d68734e2708addb3bbbe1287e9d9debbb2ed902299c07c85"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.editor.model.get.transform-order": {
+      "budget_id": "M5.09.r.editor.model.get.transform-order",
+      "aliases": [
+        "6-011.editor.model.get.transform-order"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:53:12.595026+00:00",
+          "product_baseline": "f7b5c72cfd443b9d310f1db1904a6040e3c5fcad",
+          "scope": "E6-D7. Проверить M5.09.r.editor.model.get.transform-order",
+          "ended_at": "2026-12-29T09:54:45.356040+00:00",
+          "outcome": "Проверены get, повторные промахи, общие объекты с list, удаление и возврат i.",
+          "product_revision": "812f6b6712d6ce5df64e3c6bc99811646c24c257",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.model.get.transform-order/attempt-01.json",
+              "sha256": "f28aaa1aaf5f26d769a88bd8f30f518fb490ae1c1dcc0b0d756f08029b919841"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:11:24.807818+00:00",
+          "product_baseline": "1a7da0e5c7b5b471b640cb259291de2282edf009",
+          "scope": "Ревью E6-D7. Проверить M5.09.r.editor.model.get.transform-order",
+          "ended_at": "2026-12-29T10:12:35.871759+00:00",
+          "outcome": "Различены X/z и W/z, проверены все входные записи и число вызовов провайдера.",
+          "product_revision": "982073f5ce1a20e3bd31dc718fa5aed2d6da8166",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.model.get.transform-order/attempt-02.json",
+              "sha256": "afbd0a6d2908a14b4b0fbe80a26627853125097e66d36d93959346cc9504b5d1"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.editor.model.get.error": {
+      "budget_id": "M5.09.r.editor.model.get.error",
+      "aliases": [
+        "6-011.editor.model.get.error"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:54:46.719074+00:00",
+          "product_baseline": "812f6b6712d6ce5df64e3c6bc99811646c24c257",
+          "scope": "E6-D7. Проверить M5.09.r.editor.model.get.error",
+          "ended_at": "2026-12-29T09:55:52.633340+00:00",
+          "outcome": "После исключения отменены изменение z через get и удаление i, здоровый RPC сохранился.",
+          "product_revision": "af78ddbc608ea4f709f589c5b1b9ac35f3913174",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.model.get.error/attempt-01.json",
+              "sha256": "2aa0200cdebe7141a401fe44bea584a2a955f13eb5bc50691d4f1d03ac3e406e"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:12:36.662985+00:00",
+          "product_baseline": "982073f5ce1a20e3bd31dc718fa5aed2d6da8166",
+          "scope": "Ревью E6-D7. Проверить M5.09.r.editor.model.get.error",
+          "ended_at": "2026-12-29T10:13:46.973927+00:00",
+          "outcome": "Проверены X/z и W/z, все промежуточные входы при откате, ref и отключение виновника.",
+          "product_revision": "ee767281dca66f54afa628168974bf0a9ec854ef",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.model.get.error/attempt-02.json",
+              "sha256": "184d3c0eca210cc24e247e34efc0c3243ea34536a5723bc12a63f3499e2c8c35"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.editor.model.get.scope": {
+      "budget_id": "M5.10.r.editor.model.get.scope",
+      "aliases": [
+        "6-012.editor.model.get.scope"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:55:57.128914+00:00",
+          "product_baseline": "af78ddbc608ea4f709f589c5b1b9ac35f3913174",
+          "scope": "E6-D7. Проверить M5.10.r.editor.model.get.scope",
+          "ended_at": "2026-12-29T09:57:01.335318+00:00",
+          "outcome": "Подтверждены идентичность get и list и возврат i после автоматического снятия B.",
+          "product_revision": "a21218f59d190482d1d09a4ec4cacde6e4cc389f",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.model.get.scope/attempt-01.json",
+              "sha256": "928c37cc3a5467881168dc7416efa12c12f41637293248cb3a43c6c558037d39"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:13:48.789651+00:00",
+          "product_baseline": "ee767281dca66f54afa628168974bf0a9ec854ef",
+          "scope": "Ревью E6-D7. Проверить M5.10.r.editor.model.get.scope",
+          "ended_at": "2026-12-29T10:14:51.185526+00:00",
+          "outcome": "Доказано разделение X/z и W/z при выходе из области и неизменность всех входов.",
+          "product_revision": "e64e648a5fcf7b43467830241f0c0d646f17fa22",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.model.get.scope/attempt-02.json",
+              "sha256": "acfff3bd33342a378f6d742bf10c062b251af17da88d14c07fb83f8995cfd1fa"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.editor.model.get.finalizer": {
+      "budget_id": "M5.10.r.editor.model.get.finalizer",
+      "aliases": [
+        "6-012.editor.model.get.finalizer"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:57:02.035480+00:00",
+          "product_baseline": "a21218f59d190482d1d09a4ec4cacde6e4cc389f",
+          "scope": "E6-D7. Проверить M5.10.r.editor.model.get.finalizer",
+          "ended_at": "2026-12-29T09:58:14.574767+00:00",
+          "outcome": "После ошибки и прерывания get возвращает исходную i и изменение A. Причины сохранены.",
+          "product_revision": "c25d4ebc24c21c7e54d4b61f720bea9f97cb7420",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.model.get.finalizer/attempt-01.json",
+              "sha256": "d7e9107fe4668147c32c8b9fdfdba73bb2ad5556c400ce91acbbd6a7c2f895f4"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:14:52.362283+00:00",
+          "product_baseline": "e64e648a5fcf7b43467830241f0c0d646f17fa22",
+          "scope": "Ревью E6-D7. Проверить M5.10.r.editor.model.get.finalizer",
+          "ended_at": "2026-12-29T10:16:01.255224+00:00",
+          "outcome": "Проверена независимость одноимённых моделей у разных провайдеров при ошибке и прерывании.",
+          "product_revision": "b961a75eb940ac6004ef5bf60ddec6f0eadb1602",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.model.get.finalizer/attempt-02.json",
+              "sha256": "abd8e2ba46024e0d394d5bc6538f124f436840df00c81d7c2516abc495249234"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.editor.model.list.transform-order": {
+      "budget_id": "M5.09.r.editor.model.list.transform-order",
+      "aliases": [
+        "6-011.editor.model.list.transform-order"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:58:15.596940+00:00",
+          "product_baseline": "c25d4ebc24c21c7e54d4b61f720bea9f97cb7420",
+          "scope": "E6-D7. Проверить M5.09.r.editor.model.list.transform-order",
+          "ended_at": "2026-12-29T09:59:39.566112+00:00",
+          "outcome": "Проверены порядок по провайдерам, фильтры, свежие массивы, общие записи и восстановление i.",
+          "product_revision": "91d49623c3f390b969820b86845f71f32bffd884",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.model.list.transform-order/attempt-01.json",
+              "sha256": "d116cb4a5344dbe8017eca2bbb2f69e3ca14063f44001d33acb54dcff61bb73e"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:16:01.957191+00:00",
+          "product_baseline": "b961a75eb940ac6004ef5bf60ddec6f0eadb1602",
+          "scope": "Ревью E6-D7. Проверить M5.09.r.editor.model.list.transform-order",
+          "ended_at": "2026-12-29T10:17:10.481742+00:00",
+          "outcome": "Идентичность оставшихся объектов подтверждена после удаления, повторных вызовов провайдера нет.",
+          "product_revision": "20af1f3e9775a7c750fdfa9b6e90600470166c39",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.model.list.transform-order/attempt-02.json",
+              "sha256": "5b79201d02e38196af424638b3710881e033a3aa770ea6331c5a2da2b2298545"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.editor.model.list.error": {
+      "budget_id": "M5.09.r.editor.model.list.error",
+      "aliases": [
+        "6-011.editor.model.list.error"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T09:59:40.272093+00:00",
+          "product_baseline": "91d49623c3f390b969820b86845f71f32bffd884",
+          "scope": "E6-D7. Проверить M5.09.r.editor.model.list.error",
+          "ended_at": "2026-12-29T10:00:50.491120+00:00",
+          "outcome": "При исключении отменены частичные изменения, возвращён состав списка и сохранён здоровый обработчик.",
+          "product_revision": "44e734d3273951e441ae8a2ba0a3ded1ebdafb87",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.model.list.error/attempt-01.json",
+              "sha256": "188ae174baaa5e07eddec356ec9721e4cf90c98f8bf3d9ae51028bf5a09fabd5"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:17:11.253040+00:00",
+          "product_baseline": "20af1f3e9775a7c750fdfa9b6e90600470166c39",
+          "scope": "Ревью E6-D7. Проверить M5.09.r.editor.model.list.error",
+          "ended_at": "2026-12-29T10:18:12.709494+00:00",
+          "outcome": "Проверены оставшиеся объекты, входы после сбоя, порядок A/B и неизменный ref.",
+          "product_revision": "9aa7280edf6e6908e062f46f50c240d03726c19e",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.editor.model.list.error/attempt-02.json",
+              "sha256": "7203300b714d31780e489a7701d37e98c1c55b1d96d1cb9469c5120f70c88ab3"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.editor.model.list.scope": {
+      "budget_id": "M5.10.r.editor.model.list.scope",
+      "aliases": [
+        "6-012.editor.model.list.scope"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:00:51.888837+00:00",
+          "product_baseline": "44e734d3273951e441ae8a2ba0a3ded1ebdafb87",
+          "scope": "E6-D7. Проверить M5.10.r.editor.model.list.scope",
+          "ended_at": "2026-12-29T10:01:53.915866+00:00",
+          "outcome": "Закрытие области B восстановило i, проверены полные значения и ранний массив.",
+          "product_revision": "378c59d606ddaabd5ee9810beb56e55b1c442d4e",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.model.list.scope/attempt-01.json",
+              "sha256": "40a9a365b9d54dfdbec4bb896c3db8dd98380264891dfcc80702ce8da67155ff"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:18:13.428726+00:00",
+          "product_baseline": "9aa7280edf6e6908e062f46f50c240d03726c19e",
+          "scope": "Ревью E6-D7. Проверить M5.10.r.editor.model.list.scope",
+          "ended_at": "2026-12-29T10:19:07.410016+00:00",
+          "outcome": "После удаления i оставшиеся z,d,a идентичны исходным записям в общем и отфильтрованных списках.",
+          "product_revision": "dcc17c6ced8ea0ede0c7d5349453f3ed868a526a",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.model.list.scope/attempt-02.json",
+              "sha256": "818f1af35972fe9f15766580c3b4ee23500e61062a9bdca7091b7764db7a34a8"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.editor.model.list.finalizer": {
+      "budget_id": "M5.10.r.editor.model.list.finalizer",
+      "aliases": [
+        "6-012.editor.model.list.finalizer"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:01:55.688598+00:00",
+          "product_baseline": "378c59d606ddaabd5ee9810beb56e55b1c442d4e",
+          "scope": "E6-D7. Проверить M5.10.r.editor.model.list.finalizer",
+          "ended_at": "2026-12-29T10:05:10.481770+00:00",
+          "outcome": "Два завершения области подтверждают восстановление полного списка и однократное закрытие.",
+          "product_revision": "7c4bb509eece2f93cd6a3c15e6e5b68f7a82bfa7",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.model.list.finalizer/attempt-01.json",
+              "sha256": "b6281911ba09edd8beeba4be2fd479bc409ba515557a80313a92736324facf73"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T10:19:08.131543+00:00",
+          "product_baseline": "dcc17c6ced8ea0ede0c7d5349453f3ed868a526a",
+          "scope": "Ревью E6-D7. Проверить M5.10.r.editor.model.list.finalizer",
+          "ended_at": "2026-12-29T10:22:19.086195+00:00",
+          "outcome": "В обоих процессах проверены ссылки на оставшиеся записи после удаления и однократное закрытие.",
+          "product_revision": "86e70c44e14a32bd5527e24dc2797501124ad939",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.editor.model.list.finalizer/attempt-02.json",
+              "sha256": "1d0805374067e06e321c0ec7c20b40d6b019f44c94939c8e7b68cb476d86642d"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D7. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
     }
   },
-  "updated_at": "2026-12-29T09:39:54.490500+00:00"
+  "updated_at": "2026-12-29T10:22:19.086195+00:00"
 }

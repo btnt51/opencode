@@ -1,0 +1,14 @@
+# E6-D7 D62 v1.1 · M5.09.r.model.transform.error
+
+ctx.model.transform(callback) принимает синхронный callback. Методы редактора синхронны и используются только внутри callback. Сохранить исходный каталог. После стабилизации проверять полные ctx.model.list() и ctx.model.list({types:["image"]}) до RPC. Promise возвращает Promise<Registration>, снятие await registration.dispose(). Ответы {location:{directory:ctx.location.directory},data} без undefined.
+
+D62-R1. Изолированный доступный X с chat z и image i. A через editor.update(X,z,...) меняет имя z на A. B видит A и задаёт B, C наблюдает через editor.get. Исходные данные провайдера и i неизменны.
+
+D62-R2. Применить D54 с двумя регистрациями виновника и здоровым плагином. Первая вносит A, вторая проверяет A и добавляет B. По arm вторая подтверждает целевым методом частичное изменение и бросает исключение. Для get/list проверить штатные отсутствия и чтения до броска, удалить i перед исключением и проверить откат. Вместо C и ручного снятия B проверить восстановление после отключения. Здоровый reload возвращает undefined. Немедленные чтения исключают оба вклада виновника и частичный результат, сохраняют здоровый. При N здоровых вызовах до сбоя N+1 ≤ после reload ≤ после чтения ≤ N+2. За 5 с дождаться failed с model.transform, отказа ping CALL_FAILED и очистки. Теперь N+2, два стабильных чтения, повтор reload N+3, отключение сохраняется.
+
+D62-R3. До сбоя оба владельца активны. Одно наблюдение частичного изменения, одна очистка виновника до завершения ожидания. Здоровый RPC работает до instance.dispose. По одному маркеру каждого владельца к EOF, exit 0. Нет отдельного отказа или финализатора чтения.
+
+Зависимость M5.09.r000. Manifest 6-011 /tasks/198. Применимы state-replay-and-observer-failure, replacement-failure-persistence. К по 0cb1d0f04eade50562487292f53f5146cb07734d в packages/plugin/src/{promise,effect}/{model,registration}.ts, promise/adapter.ts:285–300,380–383, packages/core/src/{plugin/host.ts:237–258,model.ts:102–175,188–226,265–286,provider.ts:473–494,state.ts:191–270,plugin.ts:64–95,201–249}. Н — rust-m0r2-plugin-success/editor-catalog-v232/runtime65/result.json и domain-v232/runtime36/result.json, общие механизмы rust-m5/6-012.agent.transform.scope/original-02/result.json, M0r3 replacement-instructions-v232 и failure-persistence-v232. Runtime65 непосредственно покрывает чтение, изменение и снятие в двух SDK на более раннем baseline ec718a9f. Новые комбинации считать контрактом по исходникам.
+В epic-six при подтверждённом расхождении разрешены только затронутые packages/core/src/{model,state,plugin,plugin/host}.ts, packages/plugin/src/promise/adapter.ts, rust/bridge-host/{main,sdk}.ts. Сохранить Original, клиент, внешние плагины и тесты. Проверки у координатора.
+
+D62-R3. Очистка владельца завершается до успешного ответа instance.dispose. Основание M1C-02, rust/bridge-host/main.ts:521–528. Изменения продукта допустимы только при подтверждённом расхождении.

@@ -2612,3 +2612,18 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 Повторная проверка E6-D6 остановлена на [D49, попытка 11](../../specs/evidence/rust-m5/6-011.model.list.transform-order/attempt-11.json). Ранее принятый акт 8 относится к версии до итогового ревью. Приёмка мини-эпика не завершена. В epic-six проверка oxlint блокирует три обращения Reflect.get в мосте и два Reflect.apply в D50 и D58.
 
 Повторная приёмка [D49, попытка 13](../../specs/evidence/rust-m5/6-011.model.list.transform-order/attempt-13.json) завершена. Все 12 строк E6-D6 приняты на epic-six до bfe8200bfb458f62720ed6c75ee4a191fa093162. Пять нарушений Reflect устранены без изменения правил.
+
+### E6-D7. Преобразование и чтение моделей
+
+- [M5.09.r.model.transform.transform-order](../../specs/evidence/rust-m5/6-011.model.transform.transform-order/attempt-04.json) · Подтверждена неизменность счётчика провайдера при reload и чтениях.
+- [M5.09.r.model.transform.error](../../specs/evidence/rust-m5/6-011.model.transform.error/attempt-02.json) · Проверены все входы здорового обработчика, прекращение вызовов A/B, стабильность ref и восстановление.
+- [M5.10.r.model.transform.scope](../../specs/evidence/rust-m5/6-012.model.transform.scope/attempt-01.json) · Успешный выход из области B восстановил A и порядок AC. Маркеры и исходный каталог проверены.
+- [M5.10.r.model.transform.finalizer](../../specs/evidence/rust-m5/6-012.model.transform.finalizer/attempt-01.json) · Два процесса подтвердили исходную причину ошибки, прерывание, снятие B и однократное закрытие.
+- [M5.09.r.editor.model.get.transform-order](../../specs/evidence/rust-m5/6-011.editor.model.get.transform-order/attempt-02.json) · Различены X/z и W/z, проверены все входные записи и число вызовов провайдера.
+- [M5.09.r.editor.model.get.error](../../specs/evidence/rust-m5/6-011.editor.model.get.error/attempt-02.json) · Проверены X/z и W/z, все промежуточные входы при откате, ref и отключение виновника.
+- [M5.10.r.editor.model.get.scope](../../specs/evidence/rust-m5/6-012.editor.model.get.scope/attempt-02.json) · Доказано разделение X/z и W/z при выходе из области и неизменность всех входов.
+- [M5.10.r.editor.model.get.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.get.finalizer/attempt-02.json) · Проверена независимость одноимённых моделей у разных провайдеров при ошибке и прерывании.
+- [M5.09.r.editor.model.list.transform-order](../../specs/evidence/rust-m5/6-011.editor.model.list.transform-order/attempt-02.json) · Идентичность оставшихся объектов подтверждена после удаления, повторных вызовов провайдера нет.
+- [M5.09.r.editor.model.list.error](../../specs/evidence/rust-m5/6-011.editor.model.list.error/attempt-02.json) · Проверены оставшиеся объекты, входы после сбоя, порядок A/B и неизменный ref.
+- [M5.10.r.editor.model.list.scope](../../specs/evidence/rust-m5/6-012.editor.model.list.scope/attempt-02.json) · После удаления i оставшиеся z,d,a идентичны исходным записям в общем и отфильтрованных списках.
+- [M5.10.r.editor.model.list.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.list.finalizer/attempt-02.json) · В обоих процессах проверены ссылки на оставшиеся записи после удаления и однократное закрытие.

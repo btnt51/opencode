@@ -1,0 +1,14 @@
+# E6-D7 D62 v1.1 · M5.09.r.model.transform.error
+
+ctx.model.transform(callback) принимает синхронный callback. Методы редактора синхронны и используются только внутри callback. Сохранить исходный каталог. После стабилизации проверять полные ctx.model.list() и ctx.model.list({types:["image"]}) до RPC. Promise возвращает Promise<Registration>, снятие await registration.dispose(). Ответы {location:{directory:ctx.location.directory},data} без undefined.
+
+D62-R1. Изолированный доступный X с chat z и image i. A через editor.update(X,z,...) меняет имя z на A. B видит A и задаёт B, C наблюдает через editor.get. Исходные данные провайдера и i неизменны.
+
+D62-R2. Применить D54 с двумя регистрациями виновника и здоровым плагином. Первая вносит A, вторая проверяет A и добавляет B. По arm вторая подтверждает целевым методом частичное изменение и бросает исключение. Для get/list проверить штатные отсутствия и чтения до броска, удалить i перед исключением и проверить откат. Вместо C и ручного снятия B проверить восстановление после отключения. Здоровый reload возвращает undefined. Немедленные чтения исключают оба вклада виновника и частичный результат, сохраняют здоровый. При N здоровых вызовах до сбоя N+1 ≤ после reload ≤ после чтения ≤ N+2. За 5 с дождаться failed с model.transform, отказа ping CALL_FAILED и очистки. Теперь N+2, два стабильных чтения, повтор reload N+3, отключение сохраняется.
+
+D62-R3. До сбоя оба владельца активны. Одно наблюдение частичного изменения, одна очистка виновника до завершения ожидания. Здоровый RPC работает до instance.dispose. По одному маркеру каждого владельца к EOF, exit 0. Нет отдельного отказа или финализатора чтения.
+
+Сначала план. Только rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d62*.ts и test_d62.py. Разрешены принятые публичные тесты model-context, driver и finalizer_markers из tests/agent-context. Plugin,Rpc из @opencode/plugin либо /effect, Provider,Model из @opencode/schema/provider и /model, Schema,Effect,Scope,Fiber,Deferred,Cause,Exit из effect. Не читать продукт и зависимости.
+CLI opencode-rust bridge --bun ABS_BUN --host ABS_HOST, JSONL instance.open с mode promise, rpc.call 5000 мс, instance.dispose, close. M4 без сети и секретов. Только координатор запускает из продуктового rust/e2e PYTHONPATH=tests/agent-context python3 -m unittest discover -s tests/model-context -p 'test_d62.py' -v и проверяет типы.
+
+D62-R3. До bridge.dispose(instance) маркер активного владельца отсутствует. Сразу после возврата проверить assert_single_marker(self, marker) без ожидания, повторов или промежуточного RPC. После bridge.close() повторить проверку, подтвердить EOF и exit 0. Для Effect маркер области проверять непосредственно после завершения области. Для D62/D66/D70 допускается ограниченное ожидание отключения виновника до instance.dispose, затем оба маркера проверяются сразу после возврата и после закрытия.
