@@ -1,0 +1,48 @@
+from pathlib import Path
+import tempfile
+import unittest
+
+from driver import Bridge, settings
+from finalizer_markers import assert_single_marker
+
+
+ROOT, RUST_BIN, BUN, HOST = settings()
+PLUGIN = Path(__file__).with_name("d79.ts").resolve()
+
+
+class ModelContextD79(unittest.TestCase):
+    def test_effect_model_provider_list_scope_removes_only_b(self):
+        with tempfile.TemporaryDirectory(prefix="model-context-d79-") as temp:
+            workspace = Path(temp).resolve()
+            owner = workspace / "d79-marker"
+            scope = workspace / "d79-scope-marker"
+            with Bridge(RUST_BIN, BUN, HOST, ROOT) as bridge:
+                instance = bridge.call(
+                    "instance.open", timeout=70, directory=str(workspace), mode="effect", plugins=[str(PLUGIN)],
+                )["instance"]
+                self.assertFalse(owner.exists())
+                self.assertFalse(scope.exists())
+                records = bridge.call(
+                    "rpc.call", instance=instance, rpcID="fixture.model-context.d79",
+                    method="scope", input={}, timeoutMs=5000,
+                )
+                assert_single_marker(self, scope)
+                self.assertFalse(owner.exists())
+                expected = [
+                    ("baseline", "", "B"),
+                    ("reload", "ABC", "B"),
+                    ("exit B scope", "AC", "A"),
+                    ("reload AC", "AC", "A"),
+                    ("dispose C", "A", "A"),
+                    ("dispose A", "", "z"),
+                ]
+                self.assertEqual(len(records), len(expected))
+                for record, (step, journal, name) in zip(records, expected):
+                    self.assertEqual(record, {"journal": journal, "name": name}, step)
+
+                bridge.dispose(instance)
+                assert_single_marker(self, owner)
+                assert_single_marker(self, scope)
+                bridge.close()
+                assert_single_marker(self, owner)
+                assert_single_marker(self, scope)
