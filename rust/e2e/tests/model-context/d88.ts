@@ -27,6 +27,8 @@ export default Plugin.define({
     const outer = yield* Effect.scope
     const initial = yield* ctx.model.list()
     const images = yield* ctx.model.list({ types: ["image"] })
+    ok(Object.hasOwn(initial, "data"))
+    ok(Object.hasOwn(images, "data"))
     deepStrictEqual(initial, { location, data: initial.data })
     deepStrictEqual(images, { location, data: images.data })
     const original = structuredClone(initial.data)
@@ -70,6 +72,14 @@ export default Plugin.define({
     })
     const first = { providerID: x, modelID: z.id }
     const second = { providerID: w, modelID: wz.id }
+    function setTwice(editor: Parameters<Parameters<typeof ctx.model.transform>[0]>[0], pair: typeof first) {
+      deepStrictEqual(editor.list(), [...models, wz])
+      for (let attempt = 0; attempt < 2; attempt++) {
+        strictEqual(editor.default.set(pair.providerID, pair.modelID), undefined)
+        deepStrictEqual(editor.default.get(), pair)
+        deepStrictEqual(editor.list(), [...models, wz])
+      }
+    }
     const expected = (item: Model.Info) => ({
       ...item, package: "fixture-d88", headers, compatibility: undefined, settings: undefined, body: undefined,
     })
@@ -93,10 +103,8 @@ export default Plugin.define({
       yield* read(f)
       const replacement = yield* ctx.model.transform((editor) => {
         strictEqual(editor.default.get(), undefined)
-        strictEqual(editor.default.set(x, f.id), undefined)
-        deepStrictEqual(editor.default.get(), { providerID: x, modelID: f.id })
-        strictEqual(editor.default.set(x, z.id), undefined)
-        deepStrictEqual(editor.default.get(), first)
+        setTwice(editor, { providerID: x, modelID: f.id })
+        setTwice(editor, first)
       }).pipe(Effect.provideService(Scope.Scope, outer))
       yield* read(z)
       yield* replacement.dispose
@@ -108,14 +116,19 @@ export default Plugin.define({
         const invalid = yield* ctx.model.transform((editor) => {
           strictEqual(editor.default.get(), undefined)
           strictEqual(editor.default.get(), undefined)
-          strictEqual(editor.default.set(providerID, modelID), undefined)
-          deepStrictEqual(editor.default.get(), { providerID, modelID })
-          strictEqual(editor.default.set(providerID, modelID), undefined)
-          deepStrictEqual(editor.default.get(), { providerID, modelID })
+          setTwice(editor, { providerID, modelID })
           applied = true
+        }).pipe(Effect.provideService(Scope.Scope, outer))
+        let observed = false
+        const observer = yield* ctx.model.transform((editor) => {
+          deepStrictEqual(editor.list(), [...models, wz])
+          deepStrictEqual(editor.default.get(), { providerID, modelID })
+          observed = true
         }).pipe(Effect.provideService(Scope.Scope, outer))
         yield* read(f)
         ok(applied)
+        ok(observed)
+        yield* observer.dispose
         yield* invalid.dispose
         yield* read(f)
       }
@@ -123,10 +136,7 @@ export default Plugin.define({
         calls.push("A")
         strictEqual(editor.default.get(), undefined)
         strictEqual(editor.default.get(), undefined)
-        strictEqual(editor.default.set(x, z.id), undefined)
-        deepStrictEqual(editor.default.get(), first)
-        strictEqual(editor.default.set(x, z.id), undefined)
-        deepStrictEqual(editor.default.get(), first)
+        setTwice(editor, first)
       }).pipe(Effect.provideService(Scope.Scope, outer))
     })
     const scope = (interrupt: boolean) => Effect.gen(function* () {
@@ -152,10 +162,7 @@ export default Plugin.define({
           calls.push("B")
           const prior = editor.default.get()
           deepStrictEqual(prior, first)
-          strictEqual(editor.default.set(w, wz.id), undefined)
-          deepStrictEqual(editor.default.get(), second)
-          strictEqual(editor.default.set(w, wz.id), undefined)
-          deepStrictEqual(editor.default.get(), second)
+          setTwice(editor, second)
           deepStrictEqual(prior, first)
         })
         const c = yield* ctx.model.transform((editor) => {
