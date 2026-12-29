@@ -735,7 +735,8 @@ export async function createSDK(
       modelPrepare: (input, signal) => track(Effect.runPromise(sdk.bridge.modelPrepare(input, { location }), { signal })),
       modelHttp: (input, signal) => track(Effect.runPromise(sdk.bridge.modelHttp(input, { location }), { signal })),
       modelExecute: (input, signal) => track((async () => {
-        const capture: { body?: string; message?: string } | undefined = Reflect.get(input, "captureError") === true ? {} : undefined
+        const capture: { body?: string; message?: string } | undefined =
+          "captureError" in input && input.captureError === true ? {} : undefined
         if (capture) failureBodies.set(input.event.sessionID, capture)
         try {
           const result = await Effect.runPromise(sdk.bridge.modelExecute(input, { location }), { signal })

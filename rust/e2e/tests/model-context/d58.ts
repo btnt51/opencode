@@ -64,7 +64,7 @@ export default Plugin.define({
     async function invalid(input: { location: unknown }, path: string[]) {
       let rejection: unknown
       try {
-        await rejects(Reflect.apply(ctx.model.default, ctx.model, [input]), (error: unknown) => {
+        await rejects(ctx.model.default(input as Parameters<typeof ctx.model.default>[0]), (error: unknown) => {
           rejection = error
           ok(Schema.isSchemaError(error))
           strictEqual(error._tag, "SchemaError")

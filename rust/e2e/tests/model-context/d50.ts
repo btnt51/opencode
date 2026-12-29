@@ -65,7 +65,7 @@ export default Plugin.define({
     async function invalid(types: unknown, path: (string | number)[]) {
       let rejection: unknown
       try {
-        await rejects(Reflect.apply(ctx.model.list, ctx.model, [{ types }]), (error: unknown) => {
+        await rejects(ctx.model.list({ types } as Parameters<typeof ctx.model.list>[0]), (error: unknown) => {
           rejection = error
           ok(Schema.isSchemaError(error))
           strictEqual(error._tag, "SchemaError")

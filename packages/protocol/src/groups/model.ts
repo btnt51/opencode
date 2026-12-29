@@ -25,7 +25,7 @@ export const ModelGroup = HttpApiGroup.make("server.model")
           identifier: "model.list",
           summary: "List models",
           description:
-            "Retrieve the current snapshot of available models of the requested types, chat by default, ordered by release date within each type. The snapshot may precede initial plugin settlement.",
+            "List available models grouped by type in the order each type first appears in the request. An omitted or empty list defaults to chat. Each group is sorted by release date, newest first. When all available chat models come from opencode and none of their pricing tiers has a positive input price, selected free models appear first in the chat group. The snapshot may precede initial plugin settlement.",
         }),
       ),
   )

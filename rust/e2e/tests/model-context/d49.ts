@@ -1,5 +1,6 @@
 import { deepStrictEqual, ok, strictEqual } from "node:assert"
 import { appendFile } from "node:fs/promises"
+import { isDeepStrictEqual } from "node:util"
 import { Plugin, Rpc } from "@opencode/plugin"
 import { Model } from "@opencode/schema/model"
 import { Provider } from "@opencode/schema/provider"
@@ -13,6 +14,7 @@ const definition = Rpc.define({
     groups: { input: {}, output: {} },
     free: { input: {}, output: {} },
     mixed: { input: {}, output: {} },
+    costs: { input: {}, output: {} },
     reload: { input: {}, output: {} },
     disposeB: { input: {}, output: {} },
     repeatB: { input: {}, output: {} },
@@ -28,6 +30,8 @@ const headers = { "x-fixture": "provider", "x-shared": "provider" }
 const visible = info({ id: x, name: "X", activation: "enabled", package: "fixture-x", headers })
 const hidden = info({ id: y, name: "Y", activation: "auto", package: "", integrationID: "fixture-d49-unavailable" })
 const free = info({ id: opencode, name: "Free", activation: "enabled", package: "", headers })
+const settings = { apiKey: "fixture-d49" }
+const pricedProvider = info({ ...free, settings })
 
 function model(provider: typeof x, name: string, released: number, type?: string): Model.Info {
   return {
@@ -55,12 +59,36 @@ const priority = [
   model(opencode, "muse-spark-1.3-contributor-free", 4),
 ]
 const newer = model(opencode, "newer", 70)
+const pickle = model(opencode, "big-pickle", 1)
+const cost = Schema.decodeUnknownSync(Model.Cost)
+const cache = { read: 0, write: 0 }
+const outputOnly = { ...newer, cost: [cost({ input: 0, output: 1, cache })] }
+const inputOnly = { ...newer, cost: [cost({ input: 1, output: 0, cache })] }
+const tiered = {
+  ...newer,
+  cost: [
+    cost({ input: 0, output: 0, cache }),
+    cost({ input: 1, output: 0, cache, tier: { type: "context", size: 1000 } }),
+  ],
+}
 const older = model(opencode, "older", 50)
 const outside = model(x, "outside", 60)
 const fromX = (item: Model.Info) => ({ ...item, package: "fixture-x", headers: { ...headers, ...item.headers } })
 const fromFree = (item: Model.Info) => ({ ...item, package: "", headers })
 const chat = [a, b, z].map(fromX)
 const image = [j, i].map(fromX)
+
+function costSummary<T extends { readonly id: string; readonly cost: readonly unknown[] }>(items: readonly T[]) {
+  return items.map((item) => ({ id: item.id, cost: item.cost }))
+}
+
+function differentFields(actual: object, expected: object) {
+  const left = new Map(Object.entries(actual))
+  const right = new Map(Object.entries(expected))
+  return [...new Set([...left.keys(), ...right.keys()])].filter((key) =>
+    left.has(key) !== right.has(key) || !isDeepStrictEqual(left.get(key), right.get(key)),
+  )
+}
 
 export default Plugin.define({
   id,
@@ -70,8 +98,13 @@ export default Plugin.define({
     deepStrictEqual(baseline, { location, data: baseline.data })
     ok(Array.isArray(baseline.data))
     let catalog = "groups"
+    let priced = outputOnly
     const providers = await ctx.provider.transform((editor) => {
       editor.list().forEach((record) => editor.remove(record.provider.id))
+      if (catalog === "costs") {
+        editor.add({ info: structuredClone(pricedProvider), models: structuredClone([priced, pickle]) })
+        return
+      }
       editor.add({ info: structuredClone(hidden), models: [model(y, "hidden", 100)] })
       ok(editor.get(y)?.models.has("hidden"))
       if (catalog === "groups") {
@@ -136,6 +169,43 @@ export default Plugin.define({
         catalog = "mixed"
         await ctx.provider.reload()
         return list([fromFree(newer), fromX(outside), fromFree(older), ...priority.slice().reverse().map(fromFree)])
+      },
+      costs: async () => {
+        catalog = "costs"
+        const rows = []
+        for (const [candidate, expected] of [
+          [outputOnly, [pickle, outputOnly]],
+          [inputOnly, [inputOnly, pickle]],
+          [tiered, [tiered, pickle]],
+        ] as const) {
+          priced = candidate
+          const data = expected.map((item) => ({ ...fromFree(item), settings }))
+          let stage = "provider.reload"
+          try {
+            await ctx.provider.reload()
+            stage = "model.list"
+            const result = await ctx.model.list()
+            stage = "compare"
+            const target = { location, data }
+            if (!isDeepStrictEqual(result, target)) {
+              rows.push({
+                stage,
+                expected: costSummary(data),
+                actual: costSummary(result.data),
+                fields: differentFields(result, target),
+                models: data.map((item) => {
+                  const actual = result.data.find((entry) => entry.id === item.id)
+                  return { id: item.id, fields: actual ? differentFields(actual, item) : ["missing"] }
+                }),
+              })
+              continue
+            }
+            rows.push(result.data.map((item) => item.id))
+          } catch {
+            rows.push({ stage, expected: costSummary(data) })
+          }
+        }
+        return rows
       },
       reload: async () => {
         catalog = "groups"

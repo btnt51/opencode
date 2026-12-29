@@ -37,6 +37,16 @@ class ModelContextD49(unittest.TestCase):
                 ]
                 self.assertEqual(invoke("free"), priority + ["newer", "older"])
                 self.assertEqual(invoke("mixed"), ["newer", "outside", "older", *reversed(priority)])
+                costs = invoke("costs")
+                cases = ("output only", "input only", "second tier")
+                failures = [f"{case}: {row}" for case, row in zip(cases, costs) if isinstance(row, dict)]
+                if failures:
+                    self.fail("\n".join(failures))
+                self.assertEqual(costs, [
+                    ["big-pickle", "newer"],
+                    ["newer", "big-pickle"],
+                    ["newer", "big-pickle"],
+                ])
                 self.assertEqual(invoke("reload"), "ABC")
                 self.assertEqual(invoke("disposeB"), "AC")
                 self.assertEqual(invoke("repeatB"), "")
