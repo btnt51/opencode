@@ -23,9 +23,18 @@ export default Plugin.define({
   id,
   async setup(ctx) {
     const location = { directory: ctx.location.directory }
-    const baseline = structuredClone(await ctx.model.list())
-    const images = structuredClone(await ctx.model.list({ types: ["image"] }))
-    const originalDefault = structuredClone(await ctx.model.default())
+    const initial = await ctx.model.list()
+    const initialImages = await ctx.model.list({ types: ["image"] })
+    const initialDefault = await ctx.model.default()
+    for (const result of [initial, initialImages, initialDefault]) {
+      ok(Object.hasOwn(result, "data"))
+      deepStrictEqual(result, { location, data: result.data })
+    }
+    ok(Array.isArray(initial.data))
+    ok(Array.isArray(initialImages.data))
+    const baseline = structuredClone(initial)
+    const images = structuredClone(initialImages)
+    const originalDefault = structuredClone(initialDefault)
     const x = Provider.ID.make("fixture-d82")
     const headers = { "x-fixture": "d82" }
     const info = Schema.decodeUnknownSync(Provider.Info)({
