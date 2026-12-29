@@ -94,11 +94,13 @@ export default Plugin.define({
         notStrictEqual(entries, after)
         notStrictEqual(again, after)
         deepStrictEqual(entries, expectedProviders)
+        deepStrictEqual(again, expectedProviders)
         deepStrictEqual(after, expectedProviders)
         saved.forEach((prior, index) => {
           const entry = after[index]
           ok(entry)
           strictEqual(entries[index], prior.record)
+          strictEqual(again[index], prior.record)
           strictEqual(entry, prior.record)
           strictEqual(editor.provider.get(prior.provider.id), entry)
           strictEqual(entry.provider, prior.provider)
@@ -179,10 +181,22 @@ export default Plugin.define({
       restore: async () => {
         strictEqual(records.length, providerCalls)
         deepStrictEqual(cleanInputs, [true, true, true])
+        const count = calls
         await registration.dispose()
+        name = "z"
+        const restored = await read()
+        strictEqual(restored.chatMatches, true)
+        strictEqual(restored.imageMatches, true)
+        strictEqual(restored.sourceMatches, true)
+        strictEqual(calls, count)
+        deepStrictEqual(cleanInputs, [true, true, true])
         await providers.dispose()
         deepStrictEqual(await ctx.model.list(), baseline)
         deepStrictEqual(await ctx.model.list({ types: ["image"] }), images)
+        strictEqual(calls, count)
+        strictEqual(records.length, providerCalls)
+        deepStrictEqual(cleanInputs, [true, true, true])
+        for (const record of records) deepStrictEqual(record, source)
         return location
       },
     })

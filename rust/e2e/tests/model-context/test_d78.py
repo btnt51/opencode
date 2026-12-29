@@ -21,6 +21,7 @@ class ModelContextD78(unittest.TestCase):
             broken = workspace / "d78-broken-marker"
             healthy = workspace / "d78-healthy-marker"
             trace = workspace / "d78-broken-trace"
+            pings = workspace / "d78-broken-pings"
             starts = workspace / "d78-broken-starts"
             with Bridge(RUST_BIN, BUN, HOST, ROOT) as bridge:
                 instance = bridge.call(
@@ -74,6 +75,7 @@ class ModelContextD78(unittest.TestCase):
                     self.assertEqual(invoke("ping"), count)
 
                 def check_failure():
+                    self.assertEqual(pings.read_bytes(), frozen)
                     self.assertEqual(starts.read_text().splitlines(), ["A", "B"])
                     self.assertEqual(trace.read_text().splitlines(), ["z-partial"])
                     assert_single_marker(self, broken)
@@ -88,6 +90,7 @@ class ModelContextD78(unittest.TestCase):
                 self.assertGreater(calls, 0)
                 check_reads(calls, "B-healthy")
                 self.assertEqual(invoke("ping", BROKEN), original)
+                self.assertEqual(pings.read_text().splitlines(), ["ping", "ping"])
                 self.assertIs(invoke("arm", BROKEN), True)
                 self.assertFalse(starts.exists())
                 self.assertFalse(trace.exists())
@@ -117,11 +120,13 @@ class ModelContextD78(unittest.TestCase):
                 check_disabled_rpc(deadline)
                 wait_for_single_marker(broken, timeout=deadline - time.monotonic())
                 self.assertLessEqual(time.monotonic(), deadline)
+                frozen = pings.read_bytes()
                 check_failure()
                 self.assertEqual(invoke("ping"), calls + 2)
                 check_reads(calls + 2, "z-healthy")
                 self.assertEqual(invoke("status"), state)
                 check_disabled_rpc()
+                self.assertEqual(pings.read_bytes(), frozen)
 
                 second = invoke("reload")
                 self.assertIs(second["isUndefined"], True, second)
@@ -130,6 +135,7 @@ class ModelContextD78(unittest.TestCase):
                     self.assertEqual(second[key], calls + 3, second)
                 check_catalog(second, "z-healthy")
                 check_disabled_rpc()
+                self.assertEqual(pings.read_bytes(), frozen)
                 self.assertEqual(invoke("status"), state)
                 check_reads(calls + 3, "z-healthy")
                 self.assertEqual(invoke("restore"), {"directory": str(workspace)})
@@ -139,8 +145,10 @@ class ModelContextD78(unittest.TestCase):
                 bridge.dispose(instance)
                 assert_single_marker(self, broken)
                 assert_single_marker(self, healthy)
+                self.assertEqual(pings.read_bytes(), frozen)
                 bridge.close()
                 assert_single_marker(self, broken)
                 assert_single_marker(self, healthy)
                 self.assertEqual(starts.read_text().splitlines(), ["A", "B"])
                 self.assertEqual(trace.read_text().splitlines(), ["z-partial"])
+                self.assertEqual(pings.read_bytes(), frozen)

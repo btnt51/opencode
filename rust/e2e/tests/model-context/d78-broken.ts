@@ -82,11 +82,13 @@ export default Plugin.define({
         notStrictEqual(entries, after)
         notStrictEqual(again, after)
         deepStrictEqual(entries, expectedProviders)
+        deepStrictEqual(again, expectedProviders)
         deepStrictEqual(after, expectedProviders)
         saved.forEach((prior, index) => {
           const entry = after[index]
           ok(entry)
           strictEqual(entries[index], prior.record)
+          strictEqual(again[index], prior.record)
           strictEqual(entry, prior.record)
           strictEqual(editor.provider.get(prior.provider.id), entry)
           strictEqual(entry.provider, prior.provider)
@@ -140,6 +142,7 @@ export default Plugin.define({
       calls += 1
       if (!armed) return
       item.name = "z-partial"
+      verifyProviders()
       editor.remove(x, i.id)
       deepStrictEqual(before, [{ ...z, name: "z-partial" }, i, d, wz])
       const after = editor.list()
@@ -164,7 +167,10 @@ export default Plugin.define({
       throw new Error("D78 model transform failure")
     })
     await ctx.rpc.register(definition, {
-      ping: async () => calls,
+      ping: async () => {
+        appendFileSync(`${prefix}-pings`, "ping\n")
+        return calls
+      },
       arm: async () => {
         armed = true
         return armed
