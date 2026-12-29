@@ -21,7 +21,12 @@ class ModelContextD102(unittest.TestCase):
                     "instance.open", timeout=70, directory=str(workspace), mode="promise", plugins=[str(PLUGIN)],
                 )["instance"]
                 self.assertFalse(marker.exists())
-                for method, expected in [("missing", "world"), ("image", "c|after-image")]:
+                for method, expected in [
+                    ("missing", "world"),
+                    ("image", "c|after-image"),
+                    ("video", "c|after-video"),
+                    ("decision", "c|after-decision"),
+                ]:
                     try:
                         result = bridge.call(
                             "rpc.call", instance=instance, rpcID="fixture.model-context.d102",
