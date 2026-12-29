@@ -27,6 +27,8 @@ export default Plugin.define({
     const outer = yield* Effect.scope
     const initial = yield* ctx.model.list()
     const images = yield* ctx.model.list({ types: ["image"] })
+    ok(Object.hasOwn(initial, "data"))
+    ok(Object.hasOwn(images, "data"))
     deepStrictEqual(initial, { location, data: initial.data })
     deepStrictEqual(images, { location, data: images.data })
     const original = structuredClone(initial.data)
@@ -96,15 +98,25 @@ export default Plugin.define({
       ] as const) {
         let applied = false
         const invalid = yield* ctx.model.transform((editor) => {
+          deepStrictEqual(editor.list(), [...models, wz])
           strictEqual(editor.default.get(), undefined)
           strictEqual(editor.default.get(), undefined)
           strictEqual(editor.default.set(providerID, modelID), undefined)
+          deepStrictEqual(editor.list(), [...models, wz])
           deepStrictEqual(editor.default.get(), { providerID, modelID })
           deepStrictEqual(editor.default.get(), { providerID, modelID })
           applied = true
         }).pipe(Effect.provideService(Scope.Scope, outer))
+        let observed = false
+        const observer = yield* ctx.model.transform((editor) => {
+          deepStrictEqual(editor.list(), [...models, wz])
+          deepStrictEqual(editor.default.get(), { providerID, modelID })
+          observed = true
+        }).pipe(Effect.provideService(Scope.Scope, outer))
         yield* read(f)
         ok(applied)
+        ok(observed)
+        yield* observer.dispose
         yield* invalid.dispose
         yield* read(f)
       }
