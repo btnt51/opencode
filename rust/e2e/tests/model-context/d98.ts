@@ -1,11 +1,11 @@
 import { deepStrictEqual, ok, strictEqual } from "node:assert"
-import { writeFileSync } from "node:fs"
+import { readFileSync, writeFileSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { Plugin, Rpc } from "@opencode/plugin"
 import { Model } from "@opencode/schema/model"
 import { Provider } from "@opencode/schema/provider"
 import { Schema } from "effect"
-import { language } from "./d98-provider"
+import { trackedLanguage } from "./d98-provider"
 
 const id = "fixture.model-context.d98"
 const definition = Rpc.define({
@@ -30,6 +30,14 @@ export default Plugin.define({
     function stage(name: string) {
       writeFileSync(`${directory}/d98-stage`, name)
     }
+    const journal = `${directory}/d98-journal`
+    writeFileSync(journal, "")
+    const expected: { modelId: string, prompt: string }[] = []
+    function checkJournal() {
+      const lines = readFileSync(journal, "utf8").trimEnd()
+      const records = lines ? lines.split("\n").map((line) => JSON.parse(line)) : []
+      deepStrictEqual(records, expected)
+    }
     let request = "first"
     stage("catalog")
     await ctx.provider.transform((editor) => {
@@ -37,7 +45,7 @@ export default Plugin.define({
       editor.add({
         info: info({
           id: providerID, name: "P", activation: "enabled", package: `aisdk:${url}`,
-          settings: { apiKey: "fixture-d98" }, headers: { "x-fixture": request },
+          settings: { apiKey: "fixture-d98" }, headers: { "x-fixture": request, "x-journal": journal },
         }),
         models: [structuredClone(chat)],
       })
@@ -73,7 +81,7 @@ export default Plugin.define({
             input.sdk = {
               ...previous,
               languageModel(modelId: string) {
-                return language(modelId, previous.languageModel(modelId).provider + label)
+                return trackedLanguage(modelId, previous.languageModel(modelId).provider + label, journal)
               },
             }
           }, filter)
@@ -81,9 +89,13 @@ export default Plugin.define({
         return ctx.aisdk.hook("language", async (input) => {
           await visit(input.model, input.options)
           const prior = input.language ?? input.sdk.languageModel(model.id)
-          input.language = language(model.id, prior.provider + label)
+          input.language = trackedLanguage(model.id, prior.provider + label, journal)
         }, filter)
       }
+      const observed: string[] = []
+      const observer = event === "sdk" ? await ctx.aisdk.hook("language", () => {
+        observed.push(request)
+      }) : undefined
       const a = await register("A", { providerID })
       const other = await register("X", { providerID: Provider.ID.make("other") })
       const b = await register("B")
@@ -115,6 +127,9 @@ export default Plugin.define({
       stage("failure order")
       const failed = calls.splice(0).join("")
       strictEqual(failed, "AB")
+      stage("no generation on rejection")
+      deepStrictEqual(observed, [])
+      checkJournal()
       stage("dispose B twice")
       await b.dispose()
       await b.dispose()
@@ -126,12 +141,17 @@ export default Plugin.define({
       stage("recovery order")
       const recovered = calls.splice(0).join("")
       strictEqual(recovered, "AC")
+      stage("recovery journal")
+      deepStrictEqual(observed, event === "sdk" ? [request] : [])
+      expected.push({ modelId: "m", prompt: request })
+      checkJournal()
       stage("recovery result")
       deepStrictEqual(result, { text: `${request}|pAC` })
       stage("dispose remaining")
       await a.dispose()
       await c.dispose()
       await other.dispose()
+      await observer?.dispose()
       return `${failed}-${recovered}`
     }
     stage("register rpc")
@@ -145,6 +165,8 @@ export default Plugin.define({
         const result = await ctx.generate.text({ prompt: request, model })
         deepStrictEqual(result, { text: "world" })
         deepStrictEqual(calls, [])
+        expected.push({ modelId: "m", prompt: "hello" })
+        checkJournal()
         return result.text
       },
     })
