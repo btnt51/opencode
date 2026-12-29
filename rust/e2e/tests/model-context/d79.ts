@@ -103,11 +103,13 @@ export default Plugin.define({
         notStrictEqual(entries, after)
         notStrictEqual(again, after)
         deepStrictEqual(entries, expectedProviders)
+        deepStrictEqual(again, expectedProviders)
         deepStrictEqual(after, expectedProviders)
         saved.forEach((prior, index) => {
           const entry = after[index]
           ok(entry)
           strictEqual(entries[index], prior.record)
+          strictEqual(again[index], prior.record)
           strictEqual(entry, prior.record)
           strictEqual(editor.provider.get(prior.provider.id), entry)
           strictEqual(entry.provider, prior.provider)
@@ -183,6 +185,7 @@ export default Plugin.define({
             const item = before[0]
             ok(item)
             item.name = "B"
+            verifyProviders()
             editor.remove(x, i.id)
             deepStrictEqual(before, [{ ...z, name: "B" }, i, d, wz])
             const after = editor.list()
