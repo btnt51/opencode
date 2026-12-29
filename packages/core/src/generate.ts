@@ -14,6 +14,21 @@ export interface TextInput {
 
 export class ModelSelectionError extends Schema.TaggedError<ModelSelectionError>()("Generate.ModelSelectionError", {
   message: Schema.String,
+}) {
+  declare readonly cause?: ModelResolver.ModelInitializationError
+
+  static fromResolution(cause: ModelResolver.Error) {
+    // Keep the resolver failure available to plugins without changing the serialized service error.
+    const error = new ModelSelectionError({ message: cause.message })
+    if (cause._tag === "SessionRunnerModel.ModelInitializationError")
+      Object.defineProperty(error, "cause", { value: cause })
+    return error
+  }
+}
+
+export class InvalidRequestError extends Schema.TaggedError<InvalidRequestError>()("Generate.InvalidRequestError", {
+  message: Schema.String,
+  field: Schema.optional(Schema.String),
 }) {}
 
 export class UnavailableError extends Schema.TaggedError<UnavailableError>()("Generate.UnavailableError", {
@@ -48,7 +63,7 @@ export const layer = Layer.effect(
           ],
           (error) => {
             const mapped: Error = input.model
-              ? new ModelSelectionError({ message: error.message })
+              ? ModelSelectionError.fromResolution(error)
               : new UnavailableError({ message: error.message, service: error.providerID })
             return Effect.fail(mapped)
           },
