@@ -42,7 +42,10 @@ export default Plugin.define({
       editor.add({ info: structuredClone(info), models: structuredClone(models) })
     })
     const extra = await ctx.model.transform((editor) => {
-      editor.update(providerID, model.id, (item) => { item.name = "Renamed" })
+      editor.update(providerID, model.id, (item) => {
+        item.name = "Renamed"
+        item.modelID = Model.ID.make("mapped")
+      })
     })
     const expected: { modelId: string, prompt: string }[] = []
     async function generate(prompt: string, modelId: string, text: string) {
@@ -62,7 +65,8 @@ export default Plugin.define({
         stage("transformed catalog")
         const list = await ctx.model.list()
         deepStrictEqual(list.data.map((item) => item.name), ["Default", "Renamed"])
-        return generate("hello", "m", "world")
+        deepStrictEqual(list.data.map((item) => item.id), ["default", "m"])
+        return generate("first", "mapped", "mapped|first")
       },
       implicit: async () => {
         stage("dispose twice")
@@ -72,7 +76,7 @@ export default Plugin.define({
         deepStrictEqual(list.data.map((item) => item.name), ["Default", "Explicit"])
         return generate("choose", "default", "default|choose")
       },
-      again: () => generate("repeat", "m", "m|repeat"),
+      again: () => generate("hello", "m", "world"),
     })
     return async () => {
       await appendFile(`${directory}/d101-marker`, "finalized\n")
