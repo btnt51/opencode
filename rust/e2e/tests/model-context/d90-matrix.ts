@@ -64,8 +64,24 @@ export default Plugin.define({
     type Editor = Parameters<Parameters<typeof ctx.model.transform>[0]>[0]
     const original = [...models, wz]
     function catalog(editor: Editor, expected: Model.Info[]) {
-      deepStrictEqual(editor.list(), expected)
-      for (const model of expected) deepStrictEqual(editor.get(model.providerID, model.id), model)
+      const all = editor.list()
+      const fromX = editor.list(x)
+      const fromW = editor.list(w)
+      deepStrictEqual(all, expected)
+      deepStrictEqual(fromX, expected.filter((item) => item.providerID === x))
+      deepStrictEqual(fromW, [wz])
+      const filtered = [...fromX, ...fromW]
+      expected.forEach((model, index) => {
+        const found = editor.get(model.providerID, model.id)
+        deepStrictEqual(found, model)
+        strictEqual(found, all[index])
+        strictEqual(found, filtered[index])
+      })
+      for (const id of [x, w]) strictEqual(editor.get(id, "redirect"), undefined)
+      for (const id of [y, "unknown"]) {
+        strictEqual(editor.get(id, z.id), undefined)
+        deepStrictEqual(editor.list(id), [])
+      }
       deepStrictEqual(editor.provider.list(), expectedProviders)
       for (const entry of expectedProviders) {
         const record = editor.provider.get(entry.provider.id)
@@ -74,6 +90,7 @@ export default Plugin.define({
         deepStrictEqual([...record.models], [...entry.models])
       }
       for (const record of records) deepStrictEqual(record, source)
+      return [...all]
     }
     async function read(chat: Model.Info[]) {
       deepStrictEqual(await ctx.model.list(), {
@@ -85,7 +102,7 @@ export default Plugin.define({
       for (const record of records) deepStrictEqual(record, source)
     }
     function edit(editor: Editor, prior: Model.Info, next: Model.Info, replace = false) {
-      catalog(editor, [prior, i, d, wz])
+      const before = catalog(editor, [prior, i, d, wz])
       const existing = editor.get(x, z.id)
       ok(existing)
       let count = 0
@@ -105,7 +122,8 @@ export default Plugin.define({
       }), undefined)
       strictEqual(count, 1)
       strictEqual(editor.get(x, z.id), existing)
-      catalog(editor, [next, i, d, wz])
+      const after = catalog(editor, [next, i, d, wz])
+      before.forEach((item, index) => strictEqual(after[index], item))
     }
     await ctx.rpc.register(definition, {
       matrix: async () => {
@@ -114,14 +132,17 @@ export default Plugin.define({
         const t = Model.Info.default(x, Model.ID.make("t"))
         const created = { ...t, name: "created", type: "chat", time: { ...t.time, released: 30 } }
         const repeated = { ...created, name: "repeated" }
+        const u = Model.Info.default(x, Model.ID.make("u"))
+        const added = { ...u, name: "added", type: "chat", time: { ...u.time, released: 40 } }
         for (const scenario of ["existing", "create", "repeat", y, "unknown"]) {
           const extra = scenario === "create" ? created : scenario === "repeat" ? repeated : undefined
           const head = scenario === "existing" ? changed : z
-          const expected = extra ? [...models, extra, wz] : [head, i, d, wz]
-          const chat = extra ? [extra, z, wz] : [head, wz]
+          const extras = scenario === "repeat" ? [repeated, added] : extra ? [extra] : []
+          const expected = [head, i, d, ...extras, wz]
+          const chat = [...extras.slice().reverse(), head, wz]
           let applied = false
           const writer = await ctx.model.transform((editor) => {
-            catalog(editor, original)
+            const initialRefs = catalog(editor, original)
             if (scenario === "existing") {
               edit(editor, z, changed, true)
             } else if (extra) {
@@ -135,14 +156,31 @@ export default Plugin.define({
                 item.time = { ...item.time, released: 30 }
               }), undefined)
               strictEqual(count, 1)
-              catalog(editor, [...models, created, wz])
+              const withT = catalog(editor, [...models, created, wz])
+              strictEqual(withT[4], initialRefs[3])
               if (scenario === "repeat") {
+                strictEqual(editor.get(x, u.id), undefined)
+                let additions = 0
+                strictEqual(editor.update(x, u.id, (item) => {
+                  additions++
+                  deepStrictEqual({ model: item }, { model: u })
+                  item.name = added.name
+                  item.type = "chat"
+                  item.time = { ...item.time, released: 40 }
+                }), undefined)
+                strictEqual(additions, 1)
+                const before = catalog(editor, [...models, created, added, wz])
+                strictEqual(before[3], withT[3])
+                strictEqual(before[5], withT[4])
                 strictEqual(editor.update(x, t.id, (item) => {
                   count++
+                  strictEqual(item, before[3])
                   deepStrictEqual(item, created)
                   item.name = repeated.name
                 }), undefined)
                 strictEqual(count, 2)
+                const after = catalog(editor, expected)
+                before.forEach((item, index) => strictEqual(after[index], item))
               }
             } else {
               let count = 0
@@ -151,7 +189,8 @@ export default Plugin.define({
               strictEqual(editor.get(scenario, z.id), undefined)
               deepStrictEqual(editor.list(scenario), [])
             }
-            catalog(editor, expected)
+            const result = catalog(editor, expected)
+            strictEqual(result.at(-1), initialRefs[3])
             applied = true
           })
           let observed = false
@@ -167,8 +206,15 @@ export default Plugin.define({
           await read([z, wz])
         }
         await provider.dispose()
-        deepStrictEqual(await ctx.model.list(), baseline)
-        deepStrictEqual(await ctx.model.list({ types: ["image"] }), images)
+        const restored = await ctx.model.list()
+        const restoredImages = await ctx.model.list({ types: ["image"] })
+        for (const result of [restored, restoredImages]) {
+          ok(Object.hasOwn(result, "data"))
+          ok(Array.isArray(result.data))
+          deepStrictEqual(result, { location, data: result.data })
+        }
+        deepStrictEqual(restored, baseline)
+        deepStrictEqual(restoredImages, images)
         for (const record of records) deepStrictEqual(record, source)
         return location
       },

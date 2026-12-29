@@ -43,7 +43,7 @@ class ModelContextD90(unittest.TestCase):
             healthy = workspace / "d90-healthy-marker"
             trace = workspace / "d90-broken-trace"
             pings = workspace / "d90-broken-pings"
-            starts = workspace / "d90-broken-starts"
+            order = workspace / "d90-order"
             with Bridge(RUST_BIN, BUN, HOST, ROOT) as bridge:
                 instance = bridge.call(
                     "instance.open", timeout=70, directory=str(workspace), mode="promise", plugins=plugins,
@@ -76,6 +76,7 @@ class ModelContextD90(unittest.TestCase):
                             self.assertRegex(str(error), CALL_FAILED)
                             self.assertEqual(pings.read_bytes(), before)
                             return before
+                        self.assertEqual(pings.read_bytes(), before + b"ping\n")
                         if deadline is None:
                             self.fail("disabled plugin RPC succeeded")
                         time.sleep(min(0.02, max(0, deadline - time.monotonic())))
@@ -97,9 +98,12 @@ class ModelContextD90(unittest.TestCase):
                             self.assertEqual(result[key], count, result)
                     self.assertEqual(invoke("ping"), count)
 
-                def check_failure():
+                def check_order(count):
+                    self.assertEqual(order.read_text().splitlines(), ["A", "B", *[f"H{calls + n}" for n in range(1, count + 1)]])
+
+                def check_failure(count):
                     self.assertEqual(pings.read_bytes(), frozen)
-                    self.assertEqual(starts.read_text().splitlines(), ["A", "B"])
+                    check_order(count)
                     self.assertEqual(trace.read_text().splitlines(), ["z-partial"])
                     assert_single_marker(self, broken)
 
@@ -122,7 +126,7 @@ class ModelContextD90(unittest.TestCase):
                 self.assertEqual(ping_broken(), original)
                 self.assertEqual(pings.read_text().splitlines(), ["ping", "ping"])
                 self.assertIs(invoke("arm", BROKEN), True)
-                self.assertFalse(starts.exists())
+                self.assertEqual(order.read_bytes(), b"")
                 self.assertFalse(trace.exists())
                 self.assertFalse(broken.exists())
                 self.assertFalse(healthy.exists())
@@ -150,25 +154,27 @@ class ModelContextD90(unittest.TestCase):
                 frozen = check_disabled_rpc(deadline)
                 wait_for_single_marker(broken, timeout=deadline - time.monotonic())
                 self.assertLessEqual(time.monotonic(), deadline)
-                check_failure()
+                check_failure(2)
                 self.assertEqual(invoke("ping"), calls + 2)
                 check_reads(calls + 2, "z")
                 self.assertEqual(invoke("status"), state)
                 self.assertEqual(check_disabled_rpc(), frozen)
                 self.assertEqual(pings.read_bytes(), frozen)
 
+                check_order(2)
                 second = invoke("reload")
                 self.assertIs(second["isUndefined"], True, second)
                 self.assertEqual(second["before"], calls + 2, second)
                 for key in ("after", "beforeList", "afterList", "afterImage"):
                     self.assertEqual(second[key], calls + 3, second)
                 check_catalog(second, "z")
+                check_order(3)
                 self.assertEqual(check_disabled_rpc(), frozen)
                 self.assertEqual(pings.read_bytes(), frozen)
                 self.assertEqual(invoke("status"), state)
                 check_reads(calls + 3, "z")
                 self.assertEqual(invoke("restore"), {"directory": str(workspace)})
-                check_failure()
+                check_failure(3)
                 self.assertFalse(healthy.exists())
 
                 bridge.dispose(instance)
@@ -178,6 +184,6 @@ class ModelContextD90(unittest.TestCase):
                 bridge.close()
                 assert_single_marker(self, broken)
                 assert_single_marker(self, healthy)
-                self.assertEqual(starts.read_text().splitlines(), ["A", "B"])
+                check_order(3)
                 self.assertEqual(trace.read_text().splitlines(), ["z-partial"])
                 self.assertEqual(pings.read_bytes(), frozen)

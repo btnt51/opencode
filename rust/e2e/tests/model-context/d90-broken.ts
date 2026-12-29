@@ -20,6 +20,7 @@ export default Plugin.define({
   id,
   async setup(ctx) {
     const prefix = `${ctx.location.directory}/d90-broken`
+    const order = `${ctx.location.directory}/d90-order`
     let armed = false
     let calls = 0
     const x = Provider.ID.make("zz-x")
@@ -50,8 +51,24 @@ export default Plugin.define({
     }))
     type Editor = Parameters<Parameters<typeof ctx.model.transform>[0]>[0]
     function catalog(editor: Editor, expected: Model.Info[]) {
-      deepStrictEqual(editor.list(), expected)
-      for (const model of expected) deepStrictEqual(editor.get(model.providerID, model.id), model)
+      const all = editor.list()
+      const fromX = editor.list(x)
+      const fromW = editor.list(w)
+      deepStrictEqual(all, expected)
+      deepStrictEqual(fromX, expected.filter((item) => item.providerID === x))
+      deepStrictEqual(fromW, expected.filter((item) => item.providerID === w))
+      const filtered = [...fromX, ...fromW]
+      expected.forEach((model, index) => {
+        const found = editor.get(model.providerID, model.id)
+        deepStrictEqual(found, model)
+        strictEqual(found, all[index])
+        strictEqual(found, filtered[index])
+      })
+      for (const id of [x, w]) strictEqual(editor.get(id, "redirect"), undefined)
+      for (const id of [y, "unknown"]) {
+        strictEqual(editor.get(id, z.id), undefined)
+        deepStrictEqual(editor.list(id), [])
+      }
       deepStrictEqual(editor.provider.list(), expectedProviders)
       for (const entry of expectedProviders) {
         const record = editor.provider.get(entry.provider.id)
@@ -59,9 +76,10 @@ export default Plugin.define({
         deepStrictEqual(record, entry)
         deepStrictEqual([...record.models], [...entry.models])
       }
+      return [...all]
     }
     function edit(editor: Editor, prior: Model.Info, next: Model.Info) {
-      catalog(editor, [prior, i, d, wz])
+      const before = catalog(editor, [prior, i, d, wz])
       const existing = editor.get(x, z.id)
       ok(existing)
       let count = 0
@@ -74,17 +92,18 @@ export default Plugin.define({
       }), undefined)
       strictEqual(count, 1)
       strictEqual(editor.get(x, z.id), existing)
-      catalog(editor, [next, i, d, wz])
+      const after = catalog(editor, [next, i, d, wz])
+      strictEqual(before[3], after[3])
     }
     const first = { ...z, name: "A" }
     const second = { ...z, name: "B" }
     await ctx.model.transform((editor) => {
-      if (armed) appendFileSync(`${prefix}-starts`, "A\n")
+      if (armed) appendFileSync(order, "A\n")
       if (!editor.get(x, z.id)) return
       edit(editor, z, first)
     })
     await ctx.model.transform((editor) => {
-      if (armed) appendFileSync(`${prefix}-starts`, "B\n")
+      if (armed) appendFileSync(order, "B\n")
       if (!editor.get(x, z.id)) return
       edit(editor, first, second)
       calls += 1
@@ -104,6 +123,7 @@ export default Plugin.define({
         return calls
       },
       arm: async () => {
+        appendFileSync(order, "")
         armed = true
         return armed
       },

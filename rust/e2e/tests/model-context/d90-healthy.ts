@@ -1,4 +1,5 @@
 import { deepStrictEqual, ok, strictEqual } from "node:assert"
+import { appendFileSync, existsSync } from "node:fs"
 import { appendFile } from "node:fs/promises"
 import { isDeepStrictEqual } from "node:util"
 import { Plugin, Rpc } from "@opencode/plugin"
@@ -69,8 +70,24 @@ export default Plugin.define({
     type Editor = Parameters<Parameters<typeof ctx.model.transform>[0]>[0]
     const original = [...models, wz]
     function catalog(editor: Editor, expected: Model.Info[]) {
-      deepStrictEqual(editor.list(), expected)
-      for (const model of expected) deepStrictEqual(editor.get(model.providerID, model.id), model)
+      const all = editor.list()
+      const fromX = editor.list(x)
+      const fromW = editor.list(w)
+      deepStrictEqual(all, expected)
+      deepStrictEqual(fromX, expected.filter((item) => item.providerID === x))
+      deepStrictEqual(fromW, expected.filter((item) => item.providerID === w))
+      const filtered = [...fromX, ...fromW]
+      expected.forEach((model, index) => {
+        const found = editor.get(model.providerID, model.id)
+        deepStrictEqual(found, model)
+        strictEqual(found, all[index])
+        strictEqual(found, filtered[index])
+      })
+      for (const id of [x, w]) strictEqual(editor.get(id, "redirect"), undefined)
+      for (const id of [y, "unknown"]) {
+        strictEqual(editor.get(id, z.id), undefined)
+        deepStrictEqual(editor.list(id), [])
+      }
       deepStrictEqual(editor.provider.list(), expectedProviders)
       for (const entry of expectedProviders) {
         const record = editor.provider.get(entry.provider.id)
@@ -79,18 +96,21 @@ export default Plugin.define({
         deepStrictEqual([...record.models], [...entry.models])
       }
       for (const record of records) deepStrictEqual(record, source)
+      return [...all]
     }
     const expected = (model: Model.Info) => ({ ...model, package: "fixture-d90", headers })
     const changed = { ...z, name: "B" }
     const healthy = { ...wz, name: "W-healthy" }
+    const order = `${location.directory}/d90-order`
     let calls = 0
     const cleanInputs: boolean[] = []
     let recovering = false
     const registration = await ctx.model.transform((editor) => {
       calls += 1
+      if (existsSync(order)) appendFileSync(order, `H${calls}\n`)
       const head = recovering ? z : changed
       if (recovering) cleanInputs.push(isDeepStrictEqual(editor.list(), original))
-      catalog(editor, [head, i, d, wz])
+      const before = catalog(editor, [head, i, d, wz])
       let count = 0
       strictEqual(editor.update(w, wz.id, (item) => {
         count++
@@ -99,7 +119,8 @@ export default Plugin.define({
         item.name = healthy.name
       }), undefined)
       strictEqual(count, 1)
-      catalog(editor, [head, i, d, healthy])
+      const after = catalog(editor, [head, i, d, healthy])
+      strictEqual(before[3], after[3])
     })
     let active = true
     let providerCalls: number | undefined
@@ -158,8 +179,15 @@ export default Plugin.define({
         strictEqual(calls, count)
         deepStrictEqual(cleanInputs, [true, true, true])
         await providers.dispose()
-        deepStrictEqual(await ctx.model.list(), baseline)
-        deepStrictEqual(await ctx.model.list({ types: ["image"] }), images)
+        const chat = await ctx.model.list()
+        const image = await ctx.model.list({ types: ["image"] })
+        for (const result of [chat, image]) {
+          ok(Object.hasOwn(result, "data"))
+          ok(Array.isArray(result.data))
+          deepStrictEqual(result, { location, data: result.data })
+        }
+        deepStrictEqual(chat, baseline)
+        deepStrictEqual(image, images)
         strictEqual(calls, count)
         strictEqual(records.length, providerCalls)
         deepStrictEqual(cleanInputs, [true, true, true])
