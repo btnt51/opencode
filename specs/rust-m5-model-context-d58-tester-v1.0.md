@@ -1,0 +1,9 @@
+# E6-D6 D58 v1.0 · M5.09.r.model.default.error
+
+D58-R1. Promise ctx.model.default(input?) отклоняет {location:{directory:42}} и {location:null} исходным SchemaError. Проверить _tag === "SchemaError", непустую диагностику и пути ["location","directory"], ["location"] соответственно. Не заменять отказ пустым результатом или ошибкой RPC.
+D58-R2. Изолированный провайдер содержит две chat. Синхронный ctx.model.transform явно выбирает более старую. В первом RPC после успешной настройки зафиксировать счётчики преобразований. До ошибок и немедленно после каждой проверить полный {location:{directory:ctx.location.directory},data:выбраннаяМодель} и неизменность счётчиков. При отсутствии подходящей модели успешный ответ содержит data:null. Повторить невалидный запрос и успешное пустое чтение в этом состоянии.
+D58-R3. Снятие регистраций восстанавливает исходный каталог и выбор. Маркер владельца отсутствует до instance.dispose, затем ровно один. EOF и exit 0.
+
+Доступны D50 и D57, mode promise. Невалидный JSON через Reflect.apply, assert.rejects, Schema.isSchemaError и SchemaIssue.makeFormatterStandardSchemaV1()(error.issue).issues.
+
+Сначала план. Только rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d58*.ts и test_d58.py. Доступны публичные принятые тесты model-context, driver и finalizer_markers из tests/agent-context. Plugin,Rpc из @opencode/plugin либо /effect, Provider,Model из @opencode/schema/provider и /model, Schema,SchemaIssue,Effect,Fiber,Deferred,Cause,Exit из effect. Не читать продукт и зависимости. CLI opencode-rust bridge --bun ABS_BUN --host ABS_HOST, JSONL instance.open, rpc.call 5000 мс, instance.dispose, close. M4 без сети и секретов. Только координатор запускает из продуктового rust/e2e PYTHONPATH=tests/agent-context python3 -m unittest discover -s tests/model-context -p 'test_d58.py' -v и проверяет типы.

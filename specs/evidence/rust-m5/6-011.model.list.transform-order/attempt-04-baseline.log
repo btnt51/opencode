@@ -1,0 +1,20 @@
+$ bun run script/build.ts
+1327 |   operation: string,
+1328 | ) {
+1329 |   if (schema === undefined) return undefined
+1330 |   if (isStreamSchema(schema)) return { schema, effectPortable: true } as const
+1331 |   if (!metadataPortable(schema.ast, new Set())) {
+1332 |     throw new GenerationError({ reason: `Unportable schema: ${operation}.${source}` })
+                 ^
+error: Unportable schema: config.config.get.success
+   _tag: "GenerationError",
+ reason: "Unportable schema: config.config.get.success",
+
+      at normalizeTransport (/home/btnt51/ai/opencode/rust/target/continuation-worktree/packages/httpapi-codegen/src/index.ts:1332:11)
+      at onEndpoint (/home/btnt51/ai/opencode/rust/target/continuation-worktree/packages/httpapi-codegen/src/index.ts:134:23)
+      at reflect (/home/btnt51/ai/opencode/rust/target/continuation-worktree/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/httpapi/HttpApi.js:123:15)
+      at compile (/home/btnt51/ai/opencode/rust/target/continuation-worktree/packages/httpapi-codegen/src/index.ts:111:11)
+      at /tmp/d6-baseline.LK8Lhf4G/script/build.ts:41:25
+
+Bun v1.4.4 (Linux arm64)
+error: script "generate" exited with code 1

@@ -1,0 +1,19 @@
+$ bun run script/build.ts
+1054 |       (artifact) =>
+1055 |         artifact._tag !== "Import" || artifact.importDeclaration !== 'import type * as Brand from "effect/Brand"',
+1056 |     ) ||
+1057 |     Object.keys(document.references.recursives).length > 0
+1058 |   ) {
+1059 |     throw new GenerationError({ reason: "Referenced Promise types are not implemented" })
+                 ^
+error: Referenced Promise types are not implemented
+   _tag: "GenerationError",
+ reason: "Referenced Promise types are not implemented",
+
+      at structuralTypes (/home/btnt51/ai/opencode/rust/target/seq-refactor-worktree/packages/httpapi-codegen/src/index.ts:1059:11)
+      at renderPromiseTypes (/home/btnt51/ai/opencode/rust/target/seq-refactor-worktree/packages/httpapi-codegen/src/index.ts:897:20)
+      at emitPromise (/home/btnt51/ai/opencode/rust/target/seq-refactor-worktree/packages/httpapi-codegen/src/index.ts:352:36)
+      at /home/btnt51/ai/opencode/rust/target/seq-refactor-worktree/packages/client/script/build.ts:90:9
+
+Bun v1.4.4 (Linux arm64)
+error: script "generate" exited with code 1

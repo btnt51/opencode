@@ -1,0 +1,8 @@
+# E6-D6 D60 v1.0 · M5.10.r.model.default.finalizer
+
+D60-R1–R2. Сохранить матрицу D59, включая полный ответ Effect с собственным data:undefined, наследование compatibility, независимость текстовых возможностей и приоритет бесплатных моделей.
+D60-R3. В двух отдельных процессах после ABC и двух успешных чтений выбора B завершить область через Effect.fail(expectedError) либо прервать ожидающую fiber. В первом случае проверить Exit.isFailure, ровно одну причину Fail и идентичность ошибки. Во втором после Deferred проверить незавершённость fiber, выбор B и отсутствие маркера, затем прервать и дождаться Exit.isFailure с Cause.hasInterruptsOnly. Оба выхода автоматически снимают B, дают AC и выбор A, один маркер области. Сохранить проверки повторного снятия B, восстановления и закрытия владельца D59. Отдельного финализатора default нет.
+
+Доступны публичные D59, D52 и соответствующие tester briefs. Сохранить импорты Effect, публичный CLI mode effect.
+
+Сначала план. Только rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d60*.ts и test_d60.py. Доступны публичные принятые тесты model-context, driver и finalizer_markers из tests/agent-context. Plugin,Rpc из @opencode/plugin либо /effect, Provider,Model из @opencode/schema/provider и /model, Schema,SchemaIssue,Effect,Fiber,Deferred,Cause,Exit из effect. Не читать продукт и зависимости. CLI opencode-rust bridge --bun ABS_BUN --host ABS_HOST, JSONL instance.open, rpc.call 5000 мс, instance.dispose, close. M4 без сети и секретов. Только координатор запускает из продуктового rust/e2e PYTHONPATH=tests/agent-context python3 -m unittest discover -s tests/model-context -p 'test_d60.py' -v и проверяет типы.

@@ -1,0 +1,9 @@
+# E6-D6 D55 v1.0 · M5.10.r.model.reload.scope
+
+D55-R1. Повторить сценарий D53 для Effect. yield* ctx.model.reload() возвращает undefined. Активный провайдер содержит chat z и image i. A получает исходное z и ставит A1/A2, B добавляет суффикс, C наблюдает итог. До reload смена настройки A1→A2 не меняет чтения, после видна сразу. Повторный reload не накапливает суффикс. Сравнить полные ответы обеих групп по правилам Effect D51, включая ctx.location и собственные ключи со значением undefined.
+D55-R2. B в Effect.scoped, A и C снаружи. После стабилизации каждый reload внутри даёт ABC, без повторного вызова provider.transform. Два чтения не вызывают callbacks. Успешный выход автоматически снимает B и даёт AC и имя A2. Повторное yield* B.dispose ничего не меняет. Далее reload AC, снятие C и reload по A, снятие A и reload без вызовов с именем z. Журналы разделять. Снятие провайдера восстанавливает исходный каталог.
+D55-R3. Нет собственного финализатора reload. Маркер области отсутствует внутри, ровно один сразу после выхода. Маркер владельца только при instance.dispose, один раз до EOF, exit 0.
+
+Доступны D51 и D53, Scope из effect. mode effect.
+
+Сначала план. Только rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d55*.ts и test_d55.py. Доступны публичные принятые тесты model-context, driver и finalizer_markers из tests/agent-context. Plugin,Rpc из @opencode/plugin либо /effect, Provider,Model из @opencode/schema/provider и /model, Schema,SchemaIssue,Effect,Fiber,Deferred,Cause,Exit из effect. Не читать продукт и зависимости. CLI opencode-rust bridge --bun ABS_BUN --host ABS_HOST, JSONL instance.open, rpc.call 5000 мс, instance.dispose, close. M4 без сети и секретов. Только координатор запускает из продуктового rust/e2e PYTHONPATH=tests/agent-context python3 -m unittest discover -s tests/model-context -p 'test_d55.py' -v и проверяет типы.

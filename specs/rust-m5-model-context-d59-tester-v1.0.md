@@ -1,0 +1,9 @@
+# E6-D6 D59 v1.0 · M5.10.r.model.default.scope
+
+D59-R1. Повторить матрицу D57-R1 для yield* ctx.model.default(). До RPC сравнивать полный {location:ctx.location,data}. При отсутствии подходящей модели и пустом каталоге собственный ключ data присутствует со значением undefined. Для модели сохраняются собственные ключи compatibility, settings, headers, body, package, включая значения undefined. Проверить наследование и переопределение compatibility по D51.
+D59-R2. Сохранить все проверки D57-R2, включая независимость входа и выхода, четыре смешанных случая v1.1, пустые массивы с обеих сторон и приоритет бесплатных opencode.
+D59-R3. A задаёт старую chat, B внутри Effect.scoped проверяет и заменяет выбор, C вне области наблюдает. Reload даёт undefined и ABC. Два стабильных чтения. Успешный выход автоматически снимает B, даёт AC, восстанавливает выбор A и ровно один маркер области. Повторное снятие B безопасно. Снятие C даёт A, снятие A возвращает запасной выбор. Восстановить исходный каталог и выбор. Отдельного финализатора default нет. Маркер владельца только при instance.dispose, один раз до EOF, exit 0.
+
+Доступны публичные D57, D51, D55 и соответствующие tester briefs. Сохранить импорты Effect, публичный CLI mode effect.
+
+Сначала план. Только rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d59*.ts и test_d59.py. Доступны публичные принятые тесты model-context, driver и finalizer_markers из tests/agent-context. Plugin,Rpc из @opencode/plugin либо /effect, Provider,Model из @opencode/schema/provider и /model, Schema,SchemaIssue,Effect,Fiber,Deferred,Cause,Exit из effect. Не читать продукт и зависимости. CLI opencode-rust bridge --bun ABS_BUN --host ABS_HOST, JSONL instance.open, rpc.call 5000 мс, instance.dispose, close. M4 без сети и секретов. Только координатор запускает из продуктового rust/e2e PYTHONPATH=tests/agent-context python3 -m unittest discover -s tests/model-context -p 'test_d59.py' -v и проверяет типы.

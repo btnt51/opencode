@@ -1,0 +1,9 @@
+# E6-D6 D53 v1.0 · M5.09.r.model.reload.transform-order
+
+D53-R1. Promise await ctx.model.reload() возвращает undefined. Изолированный активный провайдер содержит chat z и image i. Синхронный ctx.model.transform A получает исходное имя z и меняет на выбранное A1/A2, B видит результат A и добавляет суффикс, C наблюдает итог через editor.get. До reload смена A1→A2 в настройке обработчика не меняет чтения. После reload новое имя видно сразу. Повторный reload с тем же значением начинает с z, суффикс не накапливается. Проверять полные {location:{directory:ctx.location.directory},data} для chat и image.
+D53-R2. После стабилизации настройки каждый явный reload вызывает ровно ABC в порядке регистрации, без повторного вызова provider.transform. Два чтения не повторяют callbacks. Первое await B.dispose() даёт AC и имя A2, повторное не вызывает обработчиков. Следующий reload даёт AC. Снятие C даёт A, reload даёт A. Снятие A и следующий reload дают пустой журнал и z. Разделять журналы снятия и reload. Снятие провайдера восстанавливает исходный каталог.
+D53-R3. Нет раннего закрытия или отдельного финализатора reload. Маркер владельца ровно один при instance.dispose, EOF, exit 0.
+
+Доступны D49, D50 и D09. mode promise.
+
+Сначала план. Только rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d53*.ts и test_d53.py. Доступны публичные принятые тесты model-context, driver и finalizer_markers из tests/agent-context. Plugin,Rpc из @opencode/plugin либо /effect, Provider,Model из @opencode/schema/provider и /model, Schema,SchemaIssue,Effect,Fiber,Deferred,Cause,Exit из effect. Не читать продукт и зависимости. CLI opencode-rust bridge --bun ABS_BUN --host ABS_HOST, JSONL instance.open, rpc.call 5000 мс, instance.dispose, close. M4 без сети и секретов. Только координатор запускает из продуктового rust/e2e PYTHONPATH=tests/agent-context python3 -m unittest discover -s tests/model-context -p 'test_d53.py' -v и проверяет типы.

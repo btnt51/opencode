@@ -1,0 +1,232 @@
+{
+  "task": "M5.10.r.model.list.scope",
+  "story": "6-012.model.list.scope",
+  "mini_epic": "E6-D6",
+  "requirement": "D51",
+  "attempt": 1,
+  "number": 1,
+  "status": "accepted",
+  "started_at": "2026-12-28T17:32:14.131952+00:00",
+  "product_baseline": "eb3246e7270a68b3ef2dc986265666ef8153ce8d",
+  "scope": "E6-D6. Проверить M5.10.r.model.list.scope",
+  "ended_at": "2026-12-28T17:46:18.169836+00:00",
+  "product_revision": "10052062e360b90e5431a8f55b20463133486432",
+  "outcome": "Проверены полный ответ Effect model.list, наследование compatibility, приоритет false, порядок ABC, завершение AC и восстановление.",
+  "platform": "linux-arm64",
+  "briefs": [
+    {
+      "path": "specs/rust-m5-model-context-d51-implementation-v1.0.md",
+      "sha256": "a6caafd6b197c4c4684918f3a1e2241e3f1b08623ce27f81376e36c3403dcd81"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d51-implementation-v1.1.md",
+      "sha256": "96f33fa20ee926ab067d14abbc2698212e378d717aadf9f41d331142634009b4"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d51-tester-v1.0.md",
+      "sha256": "dd92b952f167b72460f3d291558879bd2f8e2b685f0f1bdf4a8b2d15b61c2d3a"
+    },
+    {
+      "path": "specs/rust-m5-model-context-d51-tester-v1.1.md",
+      "sha256": "ee5e9905d5fde0071911e365ae99a25c56feed138ef48d1ef9a48287341fea49"
+    }
+  ],
+  "reference": {
+    "revision": "0cb1d0f04eade50562487292f53f5146cb07734d",
+    "dependency": "M5.10.r000",
+    "qualification": "specs/evidence/rust-m5/6-012/attempt-03.json",
+    "manifest": {
+      "path": "specs/evidence/rust-m5/6-012/manifest.json.gz",
+      "sha256": "00df33bef5d7b966dfb1bd17f8c0576aa92f8517f7ce2f9560da83b346c71248",
+      "bytes": 61207
+    },
+    "task_pointer": "/tasks/195",
+    "callable": {
+      "applicability": [
+        "typed-service-boundary"
+      ],
+      "cases": [
+        {
+          "id": "effects#/rows/37/witnesses/0",
+          "kind": "effect",
+          "ref": {
+            "input_id": "effects",
+            "pointer": "/rows/37/witnesses/0",
+            "sha256": "3f68f06d6e8c9f149dd59cd7e0917ea34344b5f4d17fb4e3b4c102d34844328f"
+          }
+        },
+        {
+          "id": "errors#/mechanisms/typed-service-boundary",
+          "kind": "mechanism",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/mechanisms/typed-service-boundary",
+            "sha256": "209cefc88c2753409e3f3aff196c7d6304d76cbb96e0e4e85bf5a389a270e71b"
+          }
+        },
+        {
+          "id": "errors#/rows/37/normalOutcomeWitnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "errors",
+            "pointer": "/rows/37/normalOutcomeWitnesses/0",
+            "sha256": "5db6d1269aeeb80a451f2cdad3958a221e206ee4e16d9701f417667233218291"
+          }
+        },
+        {
+          "id": "success#/rows/37/witnesses/0",
+          "kind": "normal",
+          "ref": {
+            "input_id": "success",
+            "pointer": "/rows/37/witnesses/0",
+            "sha256": "5db6d1269aeeb80a451f2cdad3958a221e206ee4e16d9701f417667233218291"
+          }
+        }
+      ],
+      "domain": "model",
+      "error_status": "resolved-service-receiver-source-K-optional-observation-boundary",
+      "id": "context:effect.model.list",
+      "lifetime_case_ids": [
+        "SC.PLUGIN"
+      ],
+      "method": "list",
+      "ordering_status": "no-additional-order-contract",
+      "refs": [
+        {
+          "input_id": "effects",
+          "pointer": "/rows/37",
+          "sha256": "38c0db59174e7c0a2be479c9b18e24956177360fd852ff3dad57ee1658be062a"
+        },
+        {
+          "input_id": "errors",
+          "pointer": "/rows/37",
+          "sha256": "518ce12f1e1e2424faa3c05179b41a2d60cd38ff1dc8ab0740a866c24aca34e3"
+        },
+        {
+          "input_id": "inventory",
+          "pointer": "/contexts/37",
+          "sha256": "1f1d823ff297ee335e246249ddc011a82bf918cf966bd946cf284f274eb30a7c"
+        },
+        {
+          "input_id": "reconciliation",
+          "pointer": "/facets/176",
+          "sha256": "a10cd027f756394f0d4b4d252adaf1361b3092fe7ad2d0d9e957bf9dffde400a"
+        },
+        {
+          "input_id": "success",
+          "pointer": "/rows/37",
+          "sha256": "e31bd5c11a711c6431b1a9ef910d7a518f0595f5a3a0ad1f44354b69f80b4930"
+        }
+      ],
+      "scope": {
+        "case_ids": [],
+        "kind": "none",
+        "owner_ids": []
+      }
+    },
+    "source": "packages/core/src/{model,provider,plugin/host}.ts и packages/plugin/src/promise/adapter.ts. Правила из кода, общие эффекты M0.53.",
+    "domain": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/domain-v232/runtime36/result.json",
+      "sha256": "14558bf621bb8c853a1808ac252f669b837746b6bcc391fc557239037553e5eb"
+    }
+  },
+  "candidate": {
+    "branch": "epic-six",
+    "binary_sha256": "2e904858a9cfa4247a19b582a787431468f958a24602a96a32cc2e0b99fa868b",
+    "bridge_tree": "20cbd0cefde5d5c07cc06c15ba55784ab8a36e21",
+    "reviewed_diff_sha256": "5cea679891b7deffa81cc5badcf3df3b6f4454c25bb345a9c850bd6e19f9402e",
+    "packages": "1849e6671469325b986026a44b42ee34dcd7bffe",
+    "reference_client": "19a479688f15624b930b551aad349a1c97757735"
+  },
+  "test_files": [
+    {
+      "path": "rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/d51.ts",
+      "sha256": "65308661076c8cc46fbab7e83455ef998533077b9f8324c2c790c5e935a0e9aa"
+    },
+    {
+      "path": "rust/target/seq-refactor-worktree/rust/e2e/tests/model-context/test_d51.py",
+      "sha256": "1cb7083793337b70e78840a61100efccc06b9750d9a51c28a299f071818cf573"
+    }
+  ],
+  "environment": "Bun 1.4.4, Effect 4.0.0-rc.112, CLI bridge. Для публичных тестов отдельные HOME, XDG, PID и сеть loopback. Общие проверки переиспользуются при неизменном продукте.",
+  "checks": {
+    "final/m1c": {
+      "sha256": "231e11301a88d53533c3a6c9106386c82457796b499624343b470ba7386ab2f8",
+      "exit_code": 0,
+      "passed": 21,
+      "clean": true
+    },
+    "final/plugin": {
+      "sha256": "29a2e8b199104aaa6ad106333ae870881a4e4a29485d07eaff6b380c7bb58a07",
+      "exit_code": 0,
+      "passed": 2,
+      "clean": true
+    },
+    "final/client": {
+      "sha256": "3b9861c2c2a54bf3a80a47b6df176abd7497cc83937a486aaf5cac053328cfad",
+      "exit_code": 0,
+      "passed": 5,
+      "clean": true
+    },
+    "final/tui": {
+      "sha256": "1431514ea21df4c1b48bf9cd5b180d8b298a506d354259c9bd23db8577a49920",
+      "exit_code": 0,
+      "passed": 4,
+      "clean": true
+    },
+    "fmt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0
+    },
+    "check": {
+      "sha256": "13f42bccc340439071189cf478ac5a8bd487d909beee3fbfe647646d35ea0b28",
+      "exit_code": 0
+    },
+    "build": {
+      "sha256": "392727f8a0678666c0d278b24d4746e83850a4c869ecb3234feb5c1d944d25ce",
+      "exit_code": 0
+    },
+    "clippy": {
+      "sha256": "c3a93d73c710fa6604dad199b08602d93249df994d0575e90ec01fde43e9216b",
+      "exit_code": 0
+    },
+    "cargo-tests": {
+      "sha256": "e04e665a5b25d17c64c8bca67d47376757b645228412c4ee04fa5d18fb44635d",
+      "exit_code": 0,
+      "passed": 273,
+      "ignored": 11,
+      "failed": 0
+    },
+    "check-root": {
+      "sha256": "ae93103a0a582012a3a1262a2efa16a236dcafdbcea2e38d3ce4ea7270014bd9",
+      "exit_code": 0
+    },
+    "types7": {
+      "sha256": "e7c9ef9f1ed9666ce674ea0d6499bc4e384dd32309adfb55abd8eea56a13195e",
+      "exit_code": 0
+    },
+    "bridge8": {
+      "sha256": "9c98a617b52fd98cf727f8fdba58a0e4be1d897bac2f4e870af6d348af374cd6",
+      "exit_code": 0
+    },
+    "d51-1": {
+      "sha256": "65a6a01241b1f0c42643cd38068685276e25964e864ad12c9ef5ffacbfaf52ae",
+      "exit_code": 0,
+      "passed": 1,
+      "clean": true
+    },
+    "D51_regression": {
+      "sha256": "75852ac92af831d9dd29a394ed63bd8b8dc3f133663becc3b94098737d45c661",
+      "exit_code": 0
+    },
+    "D51_generate_and_types": {
+      "sha256": "08921bcf6b91f7ae9c44842f35ed9207ff744cdd16677ecef665ecf94cb5c0c0",
+      "exit_code": 0
+    },
+    "fixture_types": {
+      "sha256": "a9ac4a571e62fa2247eb76e85d83de40595b3fd784d3946429aff46bf3f5f07a",
+      "exit_code": 0
+    }
+  },
+  "review": "Ревью R1–R3 без замечаний."
+}

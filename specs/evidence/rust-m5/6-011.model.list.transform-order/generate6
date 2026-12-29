@@ -1,0 +1,30 @@
+$ bun run script/build.ts
+$ bun run script/build.ts
+ packages/client/src/effect/api/api.ts           |   5 +-
+ packages/client/src/effect/generated/client.ts  |   4 +-
+ packages/client/src/promise/generated/client.ts |   2 +-
+ packages/client/src/promise/generated/types.ts  | 280 +++++++++++++++---------
+ 4 files changed, 179 insertions(+), 112 deletions(-)
+bun test v1.4.4 (38afee6c8)
+
+tests/notification-proxy.test.ts:
+(pass) preserves the direct notification proxy mode [39.33ms]
+(pass) preserves the environment notification proxy mode [0.22ms]
+(pass) preserves the notification proxy URL http://localhost:3128 verbatim [1.79ms]
+(pass) preserves the notification proxy URL HTTPS://User:p@[::1]:8443/path?q=1 verbatim [0.24ms]
+(pass) preserves the notification proxy URL http:example.org verbatim [0.17ms]
+(pass) rejects malformed notification proxy URL "" [5.53ms]
+(pass) rejects malformed notification proxy URL "/relative" [0.74ms]
+(pass) rejects malformed notification proxy URL "http://" [0.48ms]
+(pass) rejects malformed notification proxy URL "http://host:65536" [0.90ms]
+(pass) rejects malformed notification proxy URL "http://[::1" [1.51ms]
+(pass) rejects unsupported notification proxy URL ftp://host [2.00ms]
+(pass) rejects unsupported notification proxy URL file:///tmp/x [0.67ms]
+(pass) rejects unsupported notification proxy URL mailto:a@example.org [0.55ms]
+(pass) requires a string URL when decoding a notification proxy in URL mode [1.57ms]
+
+ 14 pass
+ 0 fail
+ 28 expect() calls
+Ran 14 tests across 1 file. [895.00ms]
+✓ No type errors in 123 files [1.56s]

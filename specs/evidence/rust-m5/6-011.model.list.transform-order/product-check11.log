@@ -1,0 +1,52 @@
+$ bun run lint && bun run typecheck
+$ oxlint
+
+  x eslint(no-restricted-globals): Unexpected use of 'Reflect'. Use typed property access or direct invocation. Suppress this rule only for genuine reflection.
+     ,-[rust/bridge-host/sdk.ts:738:74]
+ 737 |       modelExecute: (input, signal) => track((async () => {
+ 738 |         const capture: { body?: string; message?: string } | undefined = Reflect.get(input, "captureError") === true ? {} : undefined
+     :                                                                          ^^^^^^^
+ 739 |         if (capture) failureBodies.set(input.event.sessionID, capture)
+     `----
+  help: Use a local variable or function parameter instead of the restricted global.
+
+  x eslint(no-restricted-globals): Unexpected use of 'Reflect'. Use typed property access or direct invocation. Suppress this rule only for genuine reflection.
+   ,-[rust/bridge-host/provider-error.ts:6:17]
+ 5 |   if (body === null || typeof body !== "object" || Array.isArray(body) || Object.keys(body).some((key) => key !== "error")) return
+ 6 |   const error = Reflect.get(body, "error") as unknown
+   :                 ^^^^^^^
+ 7 |   if (error === null || typeof error !== "object" || Array.isArray(error) || Object.keys(error).some((key) => !["message", "type", "code"].includes(key))) return
+   `----
+  help: Use a local variable or function parameter instead of the restricted global.
+
+  x eslint(no-restricted-globals): Unexpected use of 'Reflect'. Use typed property access or direct invocation. Suppress this rule only for genuine reflection.
+   ,-[rust/bridge-host/provider-error.ts:8:19]
+ 7 |   if (error === null || typeof error !== "object" || Array.isArray(error) || Object.keys(error).some((key) => !["message", "type", "code"].includes(key))) return
+ 8 |   const message = Reflect.get(error, "message") as unknown
+   :                   ^^^^^^^
+ 9 |   if (typeof message !== "string") return
+   `----
+  help: Use a local variable or function parameter instead of the restricted global.
+
+  x eslint(no-restricted-globals): Unexpected use of 'Reflect'. Use typed property access or direct invocation. Suppress this rule only for genuine reflection.
+    ,-[rust/e2e/tests/model-context/d50.ts:68:23]
+ 67 |       try {
+ 68 |         await rejects(Reflect.apply(ctx.model.list, ctx.model, [{ types }]), (error: unknown) => {
+    :                       ^^^^^^^
+ 69 |           rejection = error
+    `----
+  help: Use a local variable or function parameter instead of the restricted global.
+
+  x eslint(no-restricted-globals): Unexpected use of 'Reflect'. Use typed property access or direct invocation. Suppress this rule only for genuine reflection.
+    ,-[rust/e2e/tests/model-context/d58.ts:67:23]
+ 66 |       try {
+ 67 |         await rejects(Reflect.apply(ctx.model.default, ctx.model, [input]), (error: unknown) => {
+    :                       ^^^^^^^
+ 68 |           rejection = error
+    `----
+  help: Use a local variable or function parameter instead of the restricted global.
+
+Found 0 warnings and 5 errors.
+Finished in 3.6s on 4747 files with 1 rules using 4 threads.
+error: script "lint" exited with code 1
+error: script "check" exited with code 1

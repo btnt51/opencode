@@ -2593,3 +2593,22 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.editor.provider.models.remove.error](../../specs/evidence/rust-m5/6-011.editor.provider.models.remove.error/attempt-02.json) · Проверены совпадающие ключи у разных провайдеров и отсутствующий Z.
 - [M5.10.r.editor.provider.models.remove.scope](../../specs/evidence/rust-m5/6-012.editor.provider.models.remove.scope/attempt-02.json) · Проверены совпадающие ключи у разных провайдеров и отсутствующий Z.
 - [M5.10.r.editor.provider.models.remove.finalizer](../../specs/evidence/rust-m5/6-012.editor.provider.models.remove.finalizer/attempt-02.json) · Проверены совпадающие ключи у разных провайдеров и отсутствующий Z. Проверена полная причина ошибки Effect.
+
+### E6-D6. Список, перезагрузка и выбор модели
+
+- [M5.09.r.model.list.transform-order](../../specs/evidence/rust-m5/6-011.model.list.transform-order/attempt-08.json) · Проверены полный ответ Promise model.list, фильтры, приоритет бесплатных моделей, порядок ABC, снятие B и очистка. Исправлена генерация клиента для ProxyUrl без ослабления проверки URL.
+- [M5.09.r.model.list.error](../../specs/evidence/rust-m5/6-011.model.list.error/attempt-03.json) · Проверены SchemaError для неверного элемента и null, пути, повторные чтения, отсутствие повторной обработки и очистка.
+- [M5.10.r.model.list.scope](../../specs/evidence/rust-m5/6-012.model.list.scope/attempt-01.json) · Проверены полный ответ Effect model.list, наследование compatibility, приоритет false, порядок ABC, завершение AC и восстановление.
+- [M5.10.r.model.list.finalizer](../../specs/evidence/rust-m5/6-012.model.list.finalizer/attempt-01.json) · Подтверждены завершение области с исходной ошибкой, прерывание, AC и однократная очистка.
+- [M5.09.r.model.reload.transform-order](../../specs/evidence/rust-m5/6-011.model.reload.transform-order/attempt-01.json) · Проверены обновление A1→A2 после reload, повтор от исходной модели, порядок ABC, AC, A и восстановление.
+- [M5.09.r.model.reload.error](../../specs/evidence/rust-m5/6-011.model.reload.error/attempt-01.json) · Сбойный плагин отключён после частичного изменения, здоровые результаты и RPC сохранены при двух reload.
+- [M5.10.r.model.reload.scope](../../specs/evidence/rust-m5/6-012.model.reload.scope/attempt-01.json) · Подтверждены смена настройки, два reload ABC, автоматическое снятие B, AC, повторный dispose и восстановление.
+- [M5.10.r.model.reload.finalizer](../../specs/evidence/rust-m5/6-012.model.reload.finalizer/attempt-01.json) · Проверены прерывание, ошибка области и отключение сбойного обработчика с сохранением здорового.
+- [M5.09.r.model.default.transform-order](../../specs/evidence/rust-m5/6-011.model.default.transform-order/attempt-02.json) · Подтверждены явный выбор, запасной выбор по текстовым возможностям, пустой ответ, приоритеты, порядок и очистка.
+- [M5.09.r.model.default.error](../../specs/evidence/rust-m5/6-011.model.default.error/attempt-01.json) · Оба некорректных location отклонены с точными путями до и после опустошения каталога. Выбор восстановлен.
+- [M5.10.r.model.default.scope](../../specs/evidence/rust-m5/6-012.model.default.scope/attempt-01.json) · Проверены 13 случаев, data undefined, наследование, ABC и восстановление AC при завершении области.
+- [M5.10.r.model.default.finalizer](../../specs/evidence/rust-m5/6-012.model.default.finalizer/attempt-01.json) · Проверены оба завершения области и восстановление выбора. Все 74 теста model-context пройдены.
+
+Повторная проверка E6-D6 остановлена на [D49, попытка 11](../../specs/evidence/rust-m5/6-011.model.list.transform-order/attempt-11.json). Ранее принятый акт 8 относится к версии до итогового ревью. Приёмка мини-эпика не завершена. В epic-six проверка oxlint блокирует три обращения Reflect.get в мосте и два Reflect.apply в D50 и D58.
+
+Повторная приёмка [D49, попытка 13](../../specs/evidence/rust-m5/6-011.model.list.transform-order/attempt-13.json) завершена. Все 12 строк E6-D6 приняты на epic-six до bfe8200bfb458f62720ed6c75ee4a191fa093162. Пять нарушений Reflect устранены без изменения правил.
