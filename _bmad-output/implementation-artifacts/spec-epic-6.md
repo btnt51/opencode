@@ -2627,3 +2627,14 @@ PT02 v1.1. Повторное ревью пройдено. Семь записе
 - [M5.09.r.editor.model.list.error](../../specs/evidence/rust-m5/6-011.editor.model.list.error/attempt-02.json) · Проверены оставшиеся объекты, входы после сбоя, порядок A/B и неизменный ref.
 - [M5.10.r.editor.model.list.scope](../../specs/evidence/rust-m5/6-012.editor.model.list.scope/attempt-02.json) · После удаления i оставшиеся z,d,a идентичны исходным записям в общем и отфильтрованных списках.
 - [M5.10.r.editor.model.list.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.list.finalizer/attempt-02.json) · В обоих процессах проверены ссылки на оставшиеся записи после удаления и однократное закрытие.
+
+### E6-D8. Провайдеры модели в редакторе
+
+- [M5.09.r.editor.model.provider.get.transform-order](../../specs/evidence/rust-m5/6-011.editor.model.provider.get.transform-order/attempt-02.json) · Подтверждён прямой get до list, сохранены ссылки на вложенные поля.
+- [M5.09.r.editor.model.provider.get.error](../../specs/evidence/rust-m5/6-011.editor.model.provider.get.error/attempt-02.json) · Проверены прямой get, журнал ping до EOF и каталог между снятиями регистраций.
+- [M5.10.r.editor.model.provider.get.scope](../../specs/evidence/rust-m5/6-012.editor.model.provider.get.scope/attempt-02.json) · В Effect проверены прямой get до list, исходное содержимое и ссылки после каждой правки.
+- [M5.10.r.editor.model.provider.get.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.provider.get.finalizer/attempt-02.json) · В обоих сценариях get проверен до list и после правок вместе с вложенными ссылками.
+- [M5.09.r.editor.model.provider.list.transform-order](../../specs/evidence/rust-m5/6-011.editor.model.provider.list.transform-order/attempt-02.json) · После каждой правки проверены оба ранее полученных массива и свежий список.
+- [M5.09.r.editor.model.provider.list.error](../../specs/evidence/rust-m5/6-011.editor.model.provider.list.error/attempt-02.json) · Проверены оба исходных списка, отсутствие входов в ping и промежуточный каталог.
+- [M5.10.r.editor.model.provider.list.scope](../../specs/evidence/rust-m5/6-012.editor.model.provider.list.scope/attempt-02.json) · Проверена неизменность обеих ранее полученных выборок до и после снятия регистрации.
+- [M5.10.r.editor.model.provider.list.finalizer](../../specs/evidence/rust-m5/6-012.editor.model.provider.list.finalizer/attempt-02.json) · Проверены оба ранее полученных массива после каждой правки при отказе и прерывании.
