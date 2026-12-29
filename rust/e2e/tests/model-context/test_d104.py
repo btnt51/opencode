@@ -37,7 +37,7 @@ class ModelContextD104(unittest.TestCase):
                 except AssertionError:
                     step = stage.read_text() if stage.exists() else "setup"
                     raise AssertionError(f"D104 {method} failed at {step}") from None
-                self.assertEqual(records, ["world", "default|choose", "m|repeat"])
+                self.assertEqual(records, ["mapped|first", "world", "default|choose", "m|repeat"])
                 assert_single_marker(self, scope)
                 self.assertFalse(owner.exists())
                 bridge.dispose(instance)

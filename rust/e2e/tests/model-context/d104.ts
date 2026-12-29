@@ -63,11 +63,15 @@ export default Plugin.define({
         yield* Effect.addFinalizer(() => Effect.promise(() => appendFile(scoped, "finalized\n")))
         stage("scoped catalog")
         const registration = yield* ctx.model.transform((editor) => {
-          editor.update(providerID, model.id, (item) => { item.name = "Renamed" })
+          editor.update(providerID, model.id, (item) => {
+            item.name = "Renamed"
+            item.modelID = Model.ID.make("mapped")
+          })
         })
         const list = yield* ctx.model.list()
         deepStrictEqual(list.data.map((item) => item.name), ["Default", "Renamed"])
-        yield* generate("hello", "m", "world")
+        deepStrictEqual(list.data.map((item) => item.id), ["default", "m"])
+        yield* generate("first", "mapped", "mapped|first")
         strictEqual(existsSync(scoped), false)
         dispose = registration.dispose
       }).pipe(Effect.orDie)
@@ -105,6 +109,7 @@ export default Plugin.define({
       strictEqual(existsSync(marker), false)
       const restored = yield* ctx.model.list()
       deepStrictEqual(restored.data.map((item) => item.name), ["Default", "Explicit"])
+      yield* generate("hello", "m", "world")
       yield* generate("choose", "default", "default|choose")
       stage("dispose twice")
       yield* dispose
