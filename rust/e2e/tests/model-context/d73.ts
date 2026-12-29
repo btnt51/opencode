@@ -60,31 +60,49 @@ export default Plugin.define({
       sourceConnection: entry.sourceConnection,
     }))
     function checkProviders(editor: Parameters<Parameters<typeof ctx.model.transform>[0]>[0]) {
-      const entries = editor.provider.list()
-      deepStrictEqual(entries, expectedProviders)
-      strictEqual(editor.provider.get("unknown"), undefined)
-      strictEqual(editor.provider.get("unknown"), undefined)
-      for (const [index, expected] of expectedProviders.entries()) {
-        const record = editor.provider.get(expected.provider.id)
+      const saved = [x, y, w].map((id) => {
+        const expected = expectedProviders.find((entry) => entry.provider.id === id)
+        ok(expected)
+        const record = editor.provider.get(id)
         ok(record)
-        strictEqual(record, entries[index])
-        strictEqual(editor.provider.get(expected.provider.id), record)
         deepStrictEqual(record, expected)
         deepStrictEqual([...record.models], [...expected.models])
+        strictEqual(editor.provider.get(id), record)
+        return {
+          id, expected, record, provider: record.provider, models: record.models,
+          connection: record.sourceConnection, pairs: [...record.models],
+        }
+      })
+      strictEqual(editor.provider.get("unknown"), undefined)
+      strictEqual(editor.provider.get("unknown"), undefined)
+      strictEqual(new Set(saved.map((entry) => entry.models.get(z.id))).size, 3)
+      function verify() {
+        const entries = editor.provider.list()
+        deepStrictEqual(entries, expectedProviders)
+        for (const prior of saved) {
+          const record = editor.provider.get(prior.id)
+          ok(record)
+          strictEqual(record, prior.record)
+          strictEqual(entries.find((entry) => entry.provider.id === prior.id), record)
+          strictEqual(record.provider, prior.provider)
+          strictEqual(record.models, prior.models)
+          strictEqual(record.sourceConnection, prior.connection)
+          deepStrictEqual(record, prior.expected)
+          deepStrictEqual([...record.models], [...prior.expected.models])
+          for (const [key, model] of prior.pairs) strictEqual(record.models.get(key), model)
+        }
+        strictEqual(editor.get(y, z.id), undefined)
+        deepStrictEqual(editor.list(y), [])
+        deepStrictEqual(editor.list(), [...editor.list(x), ...editor.list(w)])
+        for (const record of records) deepStrictEqual(record, source)
       }
-      const namesakes = entries.map((entry) => entry.models.get(z.id))
-      strictEqual(new Set(namesakes).size, 3)
-      deepStrictEqual(editor.provider.list(), expectedProviders)
-      strictEqual(editor.get(y, z.id), undefined)
-      deepStrictEqual(editor.list(y), [])
-      deepStrictEqual(editor.list(), [...editor.list(x), ...editor.list(w)])
-      for (const record of records) deepStrictEqual(record, source)
-      return entries
+      verify()
+      return verify
     }
     const calls: string[] = []
     const a = await ctx.model.transform((editor) => {
       calls.push("A")
-      const before = checkProviders(editor)
+      const verifyProviders = checkProviders(editor)
       const item = editor.get(x, z.id)
       ok(item)
       const peer = editor.get(w, z.id)
@@ -110,22 +128,21 @@ export default Plugin.define({
       strictEqual(editor.get(w, z.id), peer)
       deepStrictEqual(peer, wz)
       deepStrictEqual(editor.get(x, z.id), { ...z, name: "A" })
-      const after = checkProviders(editor)
-      before.forEach((entry, index) => strictEqual(after[index], entry))
+      verifyProviders()
     })
     const b = await ctx.model.transform((editor) => {
       calls.push("B")
-      const before = checkProviders(editor)
+      const verifyProviders = checkProviders(editor)
       const item = editor.get(x, z.id)
       ok(item)
       deepStrictEqual(item, { ...z, name: "A" })
       item.name = "B"
       deepStrictEqual(editor.get(x, z.id), { ...z, name: "B" })
+      verifyProviders()
       editor.remove(x, i.id)
       strictEqual(editor.get(x, i.id), undefined)
       deepStrictEqual(editor.get(w, z.id), wz)
-      const after = checkProviders(editor)
-      before.forEach((entry, index) => strictEqual(after[index], entry))
+      verifyProviders()
     })
     let current = "B"
     const c = await ctx.model.transform((editor) => {
