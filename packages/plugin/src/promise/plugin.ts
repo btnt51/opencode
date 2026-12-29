@@ -32,6 +32,7 @@ export interface Context {
   readonly command: CommandDomain
   readonly event: EventDomain
   readonly experimental: {
+    readonly generate: Pick<GenerateApi, "text">
     readonly terminal: Pick<OpenCodeClient["experimental"]["persistentPty"], "read">
   }
   readonly integration: IntegrationDomain

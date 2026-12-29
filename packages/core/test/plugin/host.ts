@@ -66,6 +66,9 @@ export function host(overrides: Overrides = {}): Plugin.Context {
       subscribe: () => Stream.empty,
     },
     experimental: overrides.experimental ?? {
+      generate: {
+        text: () => Effect.die("unused experimental.generate.text"),
+      },
       terminal: {
         read: () => Effect.die("unused experimental.terminal.read"),
       },

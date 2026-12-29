@@ -111,6 +111,12 @@ export const make = Effect.fn("PluginHost.make")(function* (
     }).pipe(Effect.provide(locations.get(ref)), Effect.orDie),
   )
 
+  const generateText: Plugin.Context["generate"]["text"] = (input) =>
+    generate.text(input).pipe(
+      Effect.catchTag("Generate.ModelSelectionError", (error) => Generate.pluginSelectionError(models, error)),
+      Effect.map((text) => ({ text })),
+    )
+
   // Keep the instance graph's inferred types independent of Session handles.
   const context: Plugin.Context = {
     app,
@@ -264,17 +270,12 @@ export const make = Effect.fn("PluginHost.make")(function* (
           ),
     },
     experimental: {
+      generate: { text: generateText },
       terminal: {
         read: (input) => persistentPty.read(input.sessionID, input.lines),
       },
     },
-    generate: {
-      text: (input) =>
-        generate.text(input).pipe(
-          Effect.catchTag("Generate.ModelSelectionError", (error) => Generate.pluginSelectionError(models, error)),
-          Effect.map((text) => ({ text })),
-        ),
-    },
+    generate: { text: generateText },
     integration: {
       list: () => response(integration.list()),
       get: Effect.fn(function* (input) {
