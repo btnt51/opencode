@@ -270,7 +270,13 @@ export const make = Effect.fn("PluginHost.make")(function* (
           ),
     },
     experimental: {
-      generate: { text: generateText },
+      generate: {
+        text: generateText,
+        image: (input) =>
+          generate.image
+            ? generate.image(input)
+            : Effect.fail(new Generate.UnavailableError({ message: "Image generation is unavailable" })),
+      },
       terminal: {
         read: (input) => persistentPty.read(input.sessionID, input.lines),
       },

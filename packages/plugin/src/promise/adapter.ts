@@ -1,3 +1,4 @@
+import { ImageRequest } from "@opencode/schema/generate"
 import { Tool } from "@opencode/schema/tool"
 import type { Rpc } from "@opencode/schema/rpc"
 import type { RpcCallOptions, RpcEventPayload } from "@opencode/client/promise/api"
@@ -334,6 +335,10 @@ export function fromPromise(plugin: Plugin) {
           experimental: {
             generate: {
               text: adaptApiMethod(GenerateEndpoints["generate.text"], host.experimental.generate.text),
+              image: (input) =>
+                run(
+                  Schema.decodeUnknownEffect(ImageRequest)(input).pipe(Effect.flatMap(host.experimental.generate.image)),
+                ),
             },
             terminal: {
               read: adaptApiMethod(ExperimentalEndpoints["persistentPty.read"], host.experimental.terminal.read),

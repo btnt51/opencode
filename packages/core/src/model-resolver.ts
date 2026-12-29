@@ -1,7 +1,7 @@
 export * as ModelResolver from "./model-resolver.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { LanguageModel, ProviderConfigurationError } from "@opencode/ai"
+import { ImageModelSchema, LanguageModel, ProviderConfigurationError } from "@opencode/ai"
 import { Auth } from "@opencode/ai/route"
 import { Context, Effect, Layer, Schema, Struct } from "effect"
 import { AISDK } from "./aisdk.js"
@@ -200,7 +200,6 @@ const resolveCatalogModel = Effect.fn("ModelResolver.resolveCatalogModel")(funct
 ) {
   const resolved = prepareRuntimeModel(model, credential)
   const configuration = credential?.type === "key" ? credential.configuration : undefined
-  const configured = { ...resolved.settings, ...credential?.metadata, ...configuration }
   if (Provider.isAISDK(resolved.package)) {
     const loadAISDK = dependencies?.loadAISDK
     if (!loadAISDK) return yield* unsupported(resolved)
@@ -216,19 +215,7 @@ const resolveCatalogModel = Effect.fn("ModelResolver.resolveCatalogModel")(funct
       Effect.mapError((error) => initialization(resolved, "init", error.cause)),
     )
   }
-  const specifier = Provider.packageName(resolved.package)
-  if (!specifier) return yield* unsupported(resolved)
-  const mapped = yield* prepareProviderSettings(resolved, Provider.nativeSettings(configured))
-  const module = yield* (dependencies?.loadPackage ?? Provider.loadPackage)(specifier).pipe(
-    Effect.mapError((error) => initialization(resolved, "load", error.cause)),
-  )
-  const settings = {
-    ...(credential ? Struct.omit(mapped, ["accessToken", "apiKey", "authToken"]) : mapped),
-    ...(resolved.canonical === undefined ? {} : { provider: resolved.canonical }),
-    ...nativeCredentialSettings(specifier, credential),
-    headers: resolved.headers,
-    body: resolved.body,
-  }
+  const { module, settings } = yield* loadNative(resolved, credential, dependencies)
   return yield* Effect.try({
     try: () => {
       const runtime = module.model(resolved.modelID ?? resolved.id, settings)
@@ -248,6 +235,79 @@ const resolveCatalogModel = Effect.fn("ModelResolver.resolveCatalogModel")(funct
             detail: cause.message,
           })
         : initialization(resolved, "construct", cause),
+  })
+})
+
+const loadNative = Effect.fnUntraced(function* (
+  resolved: RuntimeInfo,
+  credential?: Credential.Value,
+  dependencies?: Dependencies,
+) {
+  const configuration = credential?.type === "key" ? credential.configuration : undefined
+  const configured = { ...resolved.settings, ...credential?.metadata, ...configuration }
+  const specifier = Provider.packageName(resolved.package)
+  if (!specifier) return yield* unsupported(resolved)
+  const mapped = yield* prepareProviderSettings(resolved, Provider.nativeSettings(configured))
+  const module = yield* (dependencies?.loadPackage ?? Provider.loadPackage)(specifier).pipe(
+    Effect.mapError((error) => initialization(resolved, "load", error.cause)),
+  )
+  const settings = {
+    ...(credential ? Struct.omit(mapped, ["accessToken", "apiKey", "authToken"]) : mapped),
+    ...(resolved.canonical === undefined ? {} : { provider: resolved.canonical }),
+    ...nativeCredentialSettings(specifier, credential),
+    headers: resolved.headers,
+    body: resolved.body,
+  }
+  return { module, settings }
+})
+
+const prepare = Effect.fnUntraced(function* (
+  providers: Provider.Interface,
+  integrations: Integration.Interface,
+  selected: Info,
+  variant?: VariantID,
+) {
+  const provider = yield* providers.get(selected.providerID)
+  const connection = yield* integrations.connection.active(
+    provider?.integrationID ?? Integration.ID.make(selected.providerID),
+  )
+  const credential = connection ? yield* integrations.connection.resolve(connection) : undefined
+  const selectedVariant = yield* withVariant(selected, variant)
+  const runtimeInfo: RuntimeInfo = {
+    ...selectedVariant,
+    settings: Provider.mergeOverlay(provider?.settings, Provider.modelSettings(selectedVariant.settings)),
+  }
+  return { provider, credential, runtimeInfo }
+})
+
+export const makeImageResolver = Effect.gen(function* () {
+  const models = yield* Model.Service
+  const providers = yield* Provider.Service
+  const integrations = yield* Integration.Service
+  const npm = yield* Npm.Service
+  return Effect.fn("ModelResolver.resolveImage")(function* (ref: Ref) {
+    const selected = (yield* models.available(["image"])).find(
+      (model) => model.providerID === ref.providerID && model.id === ref.id,
+    )
+    if (!selected) return undefined
+    const { provider, credential, runtimeInfo } = yield* prepare(providers, integrations, selected, ref.variant)
+    const resolved = prepareRuntimeModel(runtimeInfo, credential)
+    const specifier = Provider.packageName(resolved.package)
+    if (Provider.isAISDK(resolved.package)) return yield* unsupported(resolved)
+    const { module, settings } = yield* loadNative(resolved, credential, {
+      loadPackage: (specifier) => Provider.loadPackage(specifier, npm),
+    })
+    const keyless =
+      provider?.activation === "enabled" &&
+      !credential &&
+      !hasConfiguredAuth(resolved) &&
+      specifier === "@opencode/ai/providers/xai/images"
+    const runtime: unknown = yield* Effect.try({
+      try: () => module.model(resolved.modelID ?? resolved.id, keyless ? { ...settings, apiKey: false } : settings),
+      catch: (cause) => initialization(resolved, "construct", cause),
+    })
+    if (!Schema.is(ImageModelSchema)(runtime)) return yield* unsupported(resolved)
+    return runtime
   })
 })
 
@@ -357,16 +417,7 @@ export const layer = Layer.effect(
     const npm = yield* Npm.Service
     const aisdk = yield* AISDK.Service
     const load = Effect.fn("ModelResolver.resolveModel")(function* (selected: Info, variant?: VariantID) {
-      const provider = yield* providers.get(selected.providerID)
-      const connection = yield* integrations.connection.active(
-        provider?.integrationID ?? Integration.ID.make(selected.providerID),
-      )
-      const credential = connection ? yield* integrations.connection.resolve(connection) : undefined
-      const selectedVariant = yield* withVariant(selected, variant)
-      const runtimeInfo: RuntimeInfo = {
-        ...selectedVariant,
-        settings: Provider.mergeOverlay(provider?.settings, Provider.modelSettings(selectedVariant.settings)),
-      }
+      const { provider, credential, runtimeInfo } = yield* prepare(providers, integrations, selected, variant)
       const model = yield* fromCatalogModel(runtimeInfo, credential, {
         loadPackage: (specifier) => Provider.loadPackage(specifier, npm),
         loadAISDK: (model) => aisdk.model(model),

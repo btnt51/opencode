@@ -1,4 +1,5 @@
 import type { ExperimentalApi, GenerateApi, PluginApi } from "@opencode/client/effect/api"
+import type { ImageRequest, ImageResult } from "@opencode/schema/generate"
 import type { Location } from "@opencode/schema/location"
 import type { Effect, Scope } from "effect"
 import type { PluginOptions } from "../options.js"
@@ -32,7 +33,9 @@ export interface Context {
   readonly command: CommandDomain
   readonly event: EventDomain
   readonly experimental: {
-    readonly generate: Pick<GenerateApi<unknown>, "text">
+    readonly generate: Pick<GenerateApi<unknown>, "text"> & {
+      readonly image: (input: ImageRequest) => Effect.Effect<ImageResult, unknown>
+    }
     readonly terminal: Pick<ExperimentalApi<unknown>["persistentPty"], "read">
   }
   readonly integration: IntegrationDomain

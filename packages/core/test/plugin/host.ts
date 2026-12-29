@@ -68,6 +68,7 @@ export function host(overrides: Overrides = {}): Plugin.Context {
     experimental: overrides.experimental ?? {
       generate: {
         text: () => Effect.die("unused experimental.generate.text"),
+        image: () => Effect.die("unused experimental.generate.image"),
       },
       terminal: {
         read: () => Effect.die("unused experimental.terminal.read"),

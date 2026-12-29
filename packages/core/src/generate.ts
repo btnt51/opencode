@@ -1,9 +1,14 @@
 export * as Generate from "./generate.js"
 
-import { LLM, LLMClient, AIError } from "@opencode/ai"
+import { LLM, LLMClient, AIError, Image, ImageClient, Media } from "@opencode/ai"
 import { Context, Effect, Layer, Schema } from "effect"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { llmClient } from "./effect/app-node-platform.js"
+import { RequestExecutor } from "@opencode/ai/route"
+import type { ImageRequest, ImageResult } from "@opencode/schema/generate"
+import { Npm } from "@opencode/util/npm"
+import { Provider } from "./provider.js"
+import { Integration } from "./integration.js"
+import { llmClient, requestExecutor } from "./effect/app-node-platform.js"
 import { ModelResolver } from "./model-resolver.js"
 import { Model } from "./model.js"
 
@@ -58,6 +63,10 @@ export const pluginSelectionError = Effect.fnUntraced(function* (models: Model.I
     return yield* new InvalidRequestError({ message: error.message, field: "model" })
   const ref = error.unresolved
   if (!ref) return yield* error
+  return yield* missing(models, ref, "chat")
+})
+
+const missing = Effect.fnUntraced(function* (models: Model.Interface, ref: Model.Ref, capability: "chat" | "image") {
   const other = (yield* models.available(["chat", "image", "video", "decision"])).find(
     (model) => model.providerID === ref.providerID && model.id === ref.id,
   )
@@ -65,8 +74,8 @@ export const pluginSelectionError = Effect.fnUntraced(function* (models: Model.I
     return yield* new UnsupportedModelError({
       providerID: ref.providerID,
       modelID: ref.id,
-      capability: "chat",
-      message: `${ref.providerID}/${ref.id} is a ${other.type ?? "chat"} model, not a chat model`,
+      capability,
+      message: `${ref.providerID}/${ref.id} is a ${other.type ?? "chat"} model, not a ${capability} model`,
     })
   return yield* new ModelNotFoundError({
     providerID: ref.providerID,
@@ -83,6 +92,7 @@ export class UnavailableError extends Schema.TaggedError<UnavailableError>()("Ge
 export type Error = ModelSelectionError | UnavailableError
 
 export interface Interface {
+  readonly image?: (input: ImageRequest) => Effect.Effect<ImageResult, unknown>
   readonly text: (input: TextInput) => Effect.Effect<string, Error>
 }
 
@@ -145,8 +155,71 @@ export const layer = Layer.effect(
   }),
 )
 
+// Keep the text-only layer available to consumers without a media transport.
+const withImages = Layer.effect(
+  Service,
+  Effect.gen(function* () {
+    const text = yield* Service
+    const models = yield* Model.Service
+    const resolveImage = yield* ModelResolver.makeImageResolver
+    const images = yield* ImageClient.Service
+    const executor = yield* RequestExecutor.Service
+    const image = Effect.fn("Generate.image")(function* (input: ImageRequest) {
+      const model = yield* resolveImage(input.model).pipe(
+        Effect.mapError((error) => {
+          if (error._tag === "Integration.Authorization") return error
+          if (error._tag === "SessionRunnerModel.UnsupportedPackageError")
+            return new UnsupportedModelError({
+              providerID: input.model.providerID,
+              modelID: input.model.id,
+              capability: "image",
+              message: `${input.model.providerID}/${input.model.id} has no image API opencode can call (package ${error.package})`,
+            })
+          return new InvalidRequestError({
+            message: error.message,
+            field: error._tag === "SessionRunnerModel.VariantUnavailableError" ? "model.variant" : "model",
+          })
+        }),
+      )
+      if (!model) return yield* missing(models, input.model, "image")
+      const response = yield* Image.generate({
+        model,
+        prompt: input.prompt,
+        images: input.images?.map((file) => Media.base64(file.data, file.mime)),
+        n: input.n,
+        aspectRatio: input.aspect,
+        providerOptions: imageOptions(model.provider, input.resolution),
+      }).pipe(Effect.provideService(ImageClient.Service, images))
+      const outputs = yield* Effect.forEach(response.images, (asset) =>
+        asset.materialize().pipe(
+          Effect.flatMap((image) =>
+            image.base64().pipe(Effect.map((data) => ({ type: "image" as const, data, mime: image.mediaType }))),
+          ),
+          Effect.provideService(RequestExecutor.Service, executor),
+        ),
+      )
+      const usage = response.usage?.type === "tokens" ? response.usage : undefined
+      return {
+        images: outputs,
+        ...(usage?.input === undefined && usage?.output === undefined
+          ? {}
+          : { tokens: { input: usage.input, output: usage.output } }),
+        ...(response.providerMetadata ? { native: response.providerMetadata } : {}),
+      } satisfies ImageResult
+    })
+    return Service.of({ text: text.text, image })
+  }),
+).pipe(Layer.provide(layer), Layer.provide(ImageClient.layer))
+
+function imageOptions(provider: string, resolution: string | undefined) {
+  if (resolution === undefined) return undefined
+  if (provider !== "xai") return { resolution }
+  const tier = /^(\d+(?:\.\d+)?)k$/i.exec(resolution)
+  return { resolution: Number(tier?.[1] ?? 1) < 1.5 ? "1k" : "2k" }
+}
+
 export const node = makeLocationNode({
   service: Service,
-  layer,
-  deps: [ModelResolver.node, llmClient],
+  layer: withImages,
+  deps: [ModelResolver.node, Model.node, Provider.node, Integration.node, Npm.node, llmClient, requestExecutor],
 })
