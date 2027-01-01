@@ -22,6 +22,9 @@ const definition = Rpc.define({
     denied: { input: {}, output: {} },
     retry: { input: {}, output: {} },
     noRetry: { input: {}, output: {} },
+    persistent: { input: {}, output: {} },
+    seconds: { input: {}, output: {} },
+    milliseconds: { input: {}, output: {} },
     recover: { input: {}, output: {} },
   },
   events: {},
@@ -96,6 +99,7 @@ export default Plugin.define({
         capability: "capability" in error ? error.capability : undefined,
         reason: "reason" in error ? error.reason : undefined,
         status: "status" in error ? error.status : undefined,
+        retryAfterMs: "retryAfterMs" in error ? error.retryAfterMs : undefined,
         message: "message" in error ? error.message : undefined,
       }
       const summary = Object.entries(fields).map(([key, value]) => {
@@ -105,7 +109,7 @@ export default Plugin.define({
         }
         return `${key}=${typeof value}`
       })
-      stage(`${name} rejection ${summary.join(" ")} retryAfterMs=${"retryAfterMs" in error}`)
+      stage(`${name} rejection ${summary.join(" ")}`)
       if (expected) {
         deepStrictEqual(Object.fromEntries(Object.entries(fields).filter(([key]) => key in expected)), expected)
         if (name === "denied" || name === "noRetry") ok(!("retryAfterMs" in error))
@@ -130,6 +134,13 @@ export default Plugin.define({
         _tag: "Generate.UnsupportedModelError", providerID: "p", modelID: type, capability: "image",
         message: `p/${type} is a ${type} model, not a image model`,
       })
+    }
+    async function overloaded(prompt: string, message: string, retryAfterMs?: number) {
+      await reject(prompt, { model, prompt }, {
+        _tag: "Generate.ProviderRequestError", providerID: "p", reason: "overloaded", status: 503,
+        message, ...(retryAfterMs === undefined ? {} : { retryAfterMs }),
+      })
+      return { rejected: true }
     }
     stage("register rpc")
     await ctx.rpc.register(definition, {
@@ -160,13 +171,10 @@ export default Plugin.define({
         message: "fixture denied",
       }),
       retry: () => generate("retry"),
-      noRetry: async () => {
-        await reject("noRetry", { model, prompt: "noRetry" }, {
-          _tag: "Generate.ProviderRequestError", providerID: "p", reason: "overloaded", status: 503,
-          message: "fixture busy",
-        })
-        return { rejected: true }
-      },
+      noRetry: () => overloaded("noRetry", "fixture busy"),
+      persistent: () => overloaded("persistent", "fixture busy 4"),
+      seconds: () => overloaded("seconds", "fixture busy", 2000),
+      milliseconds: () => overloaded("milliseconds", "fixture busy", 13),
       recover: () => generate("after-noRetry"),
     })
     return async () => {
