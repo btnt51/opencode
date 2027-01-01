@@ -7,7 +7,16 @@ import type { ProviderPackage } from "../../provider-package.js"
 export type Settings = ProviderPackage.Settings & { readonly apiKey?: string | false }
 
 export const model = (id: string, settings: Settings = {}) => {
-  const { apiKey, baseURL, headers, body, provider: _, ...providerOptions } = settings
+  const {
+    apiKey,
+    accessToken: _accessToken,
+    authToken: _authToken,
+    baseURL,
+    headers,
+    body,
+    provider: _,
+    ...providerOptions
+  } = settings
   const route = SystemOne.route.with({
     provider: "openrouter",
     endpoint: { baseURL: baseURL ?? "https://openrouter.ai/api/v1" },

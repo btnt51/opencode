@@ -139,19 +139,25 @@ const placeMedia = Effect.fnUntraced(function* (request: DecisionRequest, mediaI
   if (unplaced !== undefined) return yield* unsupported(unplaced, "images")
   const inline = yield* Effect.forEach(media, (asset) => ProviderShared.requireInlineMedia(NAME, asset))
   // Every occurrence of a reference string in the body is replaced with its image, so it must not be ordinary text.
-  const reference = (index: number) => `<image-${index + 1}>`
-  const items = parts.reduce<{ readonly next: number; readonly values: ReadonlyArray<unknown> }>(
-    (acc, part) =>
-      part.type === "media"
-        ? { next: acc.next + 1, values: [...acc.values, reference(acc.next)] }
-        : { next: acc.next, values: [...acc.values, plain(part)] },
-    { next: 0, values: [] },
-  ).values
+  const text = JSON.stringify([
+    request.model.id,
+    parts.map(plain),
+    request.questions,
+    request.providerOptions,
+    request.http?.body,
+  ])
+  const occupied = new Set(text.match(/<image-\d+>/g))
+  let next = 1
+  const references = inline.map(() => {
+    while (occupied.has(`<image-${next}>`)) next++
+    return `<image-${next++}>`
+  })
+  let source = 0
   return {
-    state: items,
+    state: parts.map((part) => (part.type === "media" ? references[source++] : plain(part))),
     assets: Object.fromEntries(
       inline.map((item, index) => [
-        reference(index),
+        references[index],
         { type: "image", format: item.mime.slice("image/".length), data_base64: item.base64 },
       ]),
     ),
@@ -176,7 +182,13 @@ const stateItem = (part: DecisionPart): Effect.Effect<unknown, AIError> => {
       if (asset.kind === "video") return { type: "video_url", video_url: { url: inline.dataUrl } }
       if (asset.kind === "audio") {
         const format = inline.mime.slice("audio/".length).toLowerCase()
-        return { type: "input_audio", input_audio: { data: inline.base64, format: audioFormats[format] ?? format } }
+        return {
+          type: "input_audio",
+          input_audio: {
+            data: inline.base64,
+            format: Object.hasOwn(audioFormats, format) ? audioFormats[format] : format,
+          },
+        }
       }
       return {
         type: "file",
