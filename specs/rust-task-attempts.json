@@ -44566,7 +44566,559 @@
       "state": "accepted",
       "accepted": true,
       "history_basis": "E6-D11. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.experimental.generate.text.transform-order": {
+      "budget_id": "M5.09.r.experimental.generate.text.transform-order",
+      "aliases": [
+        "6-011.experimental.generate.text.transform-order"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-29T12:44:51.081714+00:00",
+          "product_baseline": "e085fd120306c9ad237f0447cbe1d98013ff3334",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.text.transform-order",
+          "ended_at": "2026-12-29T12:48:04.619349+00:00",
+          "outcome": "Подготовка D105 остановлена до реализации. Обязательный Plugin.Context.experimental.generate требует обновить типизированную фикстуру packages/core/test/plugin/host.ts:68, включённую в packages/core/tsconfig.tests.json. Путь test/ вне разрешённых AGENTS.md tests/ и e2e/. Необходимо явное разрешение тестировщику на эту фикстуру.",
+          "reason": "setup",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.text.transform-order/attempt-01.json",
+              "sha256": "8e1888f5d177c77aaa9eca874d439f73b27eddecc92a7e14eaccdcbb4f572f1a"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T15:08:31.029860+00:00",
+          "product_baseline": "e085fd120306c9ad237f0447cbe1d98013ff3334",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.text.transform-order",
+          "ended_at": "2026-12-29T15:22:40.956068+00:00",
+          "outcome": "Добавлен experimental.generate.text с сохранением generate.text и terminal.read. Проверены mapped, default, восстановление, Core 43, HTTP 1, плагины 2, клиент 5, check 35/35 без кеша.",
+          "product_revision": "4678650bc9827cd14bc72da327bedb139cc43bda",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.text.transform-order/attempt-02.json",
+              "sha256": "bb795653735ec3f17e869f4b562dc47865bcc2f9058238bf09efa6fe86de3bc3"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.experimental.generate.text.error": {
+      "budget_id": "M5.09.r.experimental.generate.text.error",
+      "aliases": [
+        "6-011.experimental.generate.text.error"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T15:22:41.807286+00:00",
+          "product_baseline": "4678650bc9827cd14bc72da327bedb139cc43bda",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.text.error",
+          "ended_at": "2026-12-29T15:23:52.641179+00:00",
+          "outcome": "Проверены точные ошибки четырёх ссылок, отсутствие вызовов модели при отказе и успех после каждого.",
+          "product_revision": "10776c6469870532bed42707114e886c202a2b58",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.text.error/attempt-01.json",
+              "sha256": "ad7db08e8e002eb1f07582fa3fdadce509a7e6126de1d5a208e1791467e9a435"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2027-01-01T13:11:21.514636+00:00",
+          "product_baseline": "0654b8664fbeeedc10d522f9ce05a033a96d4644",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.text.error",
+          "ended_at": "2027-01-01T13:13:32.203575+00:00",
+          "outcome": "Публичный POST содержит store:false. Проверить по закреплённому Original до коррекции.",
+          "reason": "rpc",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.text.error/attempt-02.json",
+              "sha256": "e44f0303ad28237522e8bd29ce26bf006b9ed94d9d6e11125c48765baa8e097d"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2027-01-01T13:15:02.365968+00:00",
+          "product_baseline": "0654b8664fbeeedc10d522f9ce05a033a96d4644",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.text.error",
+          "ended_at": "2027-01-01T13:23:38.627361+00:00",
+          "outcome": "Пять сценариев подтвердили variant, 401, 503 и store для четырёх профилей, один идентификатор при повторе. 101 регрессия и check 35/35.",
+          "product_revision": "0a2aa3705862ff697cfe3734801ebd5dc3bb2a55",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.text.error/attempt-03.json",
+              "sha256": "b38616b9eb6bc4c4c75a1fc9549aea6e499f9e0dd7944c026dd77da5fd9cda04"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.experimental.generate.text.scope": {
+      "budget_id": "M5.10.r.experimental.generate.text.scope",
+      "aliases": [
+        "6-012.experimental.generate.text.scope"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T15:23:54.031784+00:00",
+          "product_baseline": "10776c6469870532bed42707114e886c202a2b58",
+          "scope": "E6-D12. Проверить M5.10.r.experimental.generate.text.scope",
+          "ended_at": "2026-12-29T15:25:04.886413+00:00",
+          "outcome": "Подтверждены смена modelID и возврат к m при закрытии области, стандартная модель и маркеры.",
+          "product_revision": "8f18818566b8790de1ba3d88ac1c7f7f498911a1",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.experimental.generate.text.scope/attempt-01.json",
+              "sha256": "b8f7ce3b1743b4932d4bb2b9bbbec95d4d58a451e551e39fad1ec20d95448df8"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.experimental.generate.text.finalizer": {
+      "budget_id": "M5.10.r.experimental.generate.text.finalizer",
+      "aliases": [
+        "6-012.experimental.generate.text.finalizer"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T15:25:06.600974+00:00",
+          "product_baseline": "8f18818566b8790de1ba3d88ac1c7f7f498911a1",
+          "scope": "E6-D12. Проверить M5.10.r.experimental.generate.text.finalizer",
+          "ended_at": "2026-12-29T15:26:19.916252+00:00",
+          "outcome": "В отдельных процессах проверены ошибка и прерывание, восстановление и однократное закрытие.",
+          "product_revision": "8863e0b6816ace8fffd5e5d7ed260f6725c903c6",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.experimental.generate.text.finalizer/attempt-01.json",
+              "sha256": "bb569eb3c9f0f6af4e7cb79d586574aeb8360b5693985392fe08e762baeb1f4a"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.experimental.generate.image.transform-order": {
+      "budget_id": "M5.09.r.experimental.generate.image.transform-order",
+      "aliases": [
+        "6-011.experimental.generate.image.transform-order"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-29T15:26:22.206146+00:00",
+          "product_baseline": "8863e0b6816ace8fffd5e5d7ed260f6725c903c6",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.image.transform-order",
+          "ended_at": "2026-12-29T15:35:11.440721+00:00",
+          "outcome": "Ревью R1–R2. Нормализация размера для нового метода затронула передачу произвольных native providerOptions.resolution старого xAI API. Проверка типов прервана.",
+          "reason": "review",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.image.transform-order/attempt-01.json",
+              "sha256": "e06395b16105b03abcc43e7b10b0bf2f1883ba6d1f02a697600200fdb0fc42ed"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T15:35:12.154131+00:00",
+          "product_baseline": "8863e0b6816ace8fffd5e5d7ed260f6725c903c6",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.image.transform-order",
+          "ended_at": "2026-12-29T15:48:46.315805+00:00",
+          "outcome": "Сверены два запроса xAI через loopback, порядок PNG и метаданные. Нативный протокол сохранён. AI 26, Core 43, HTTP 1, check 35/35, плагины 2, клиент 5.",
+          "product_revision": "3df5640c6bf3b82e9514b318f8cf3577fc968e8b",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.image.transform-order/attempt-02.json",
+              "sha256": "724503aee2dd5cbafa45d3b12c7d4ec92c76fdb01a4f3f1bce6386d9ace7f4e9"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2027-01-01T13:23:43.923014+00:00",
+          "product_baseline": "0a2aa3705862ff697cfe3734801ebd5dc3bb2a55",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.image.transform-order",
+          "ended_at": "2027-01-01T13:37:01.855009+00:00",
+          "outcome": "Подтверждена фильтрация двух токенов, сохранение seed и авторизации, 0:1 и нестандартное разрешение. 101 регрессия и check 35/35.",
+          "product_revision": "83cbf48da07f2cd37a83ab9bbab79ed9dff18086",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.image.transform-order/attempt-03.json",
+              "sha256": "32975b58cf9d3ce5fb13aca6c1ce411f6005ea8a5dfa28dd29c85c4357106e0a"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.experimental.generate.image.error": {
+      "budget_id": "M5.09.r.experimental.generate.image.error",
+      "aliases": [
+        "6-011.experimental.generate.image.error"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-29T15:48:47.352511+00:00",
+          "product_baseline": "3df5640c6bf3b82e9514b318f8cf3577fc968e8b",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.image.error",
+          "ended_at": "2026-12-29T15:53:01.784281+00:00",
+          "outcome": "По ревью R2 разделить задержки для недоступности сети и остальных повторяемых отказов, сохранив общий предел. Первая проверка типов прервана.",
+          "reason": "review",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.image.error/attempt-01.json",
+              "sha256": "6c4231603b60053e49a70acb02725240368e3ea7d905dd232017ef1785fc832b"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-12-29T15:53:02.578043+00:00",
+          "product_baseline": "3df5640c6bf3b82e9514b318f8cf3577fc968e8b",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.image.error",
+          "ended_at": "2026-12-29T16:00:13.520056+00:00",
+          "outcome": "Проверены 10 отказов с восстановлением, повтор 503 и запрет повтора, 77 регрессий, check 35/35. Смешанные сбои и Retry-After сверены по коду.",
+          "product_revision": "6188aae6347808f94f3711fab47cedd44dd097c7",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.image.error/attempt-02.json",
+              "sha256": "b268881f300b7b828f98f6b62c22218dd5d50bd7be565e47f7353eb4e8cf0c7a"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2027-01-01T13:37:02.782955+00:00",
+          "product_baseline": "83cbf48da07f2cd37a83ab9bbab79ed9dff18086",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.image.error",
+          "ended_at": "2027-01-01T16:17:46.353009+00:00",
+          "reason": "interrupted",
+          "outcome": "CLI и ревью прошли, при выполнении общей проверки перезапущена среда. Итог регрессий не подтверждён.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.image.error/attempt-03.json",
+              "sha256": "9c4544d300b544acf8f1d4c4f4ea256e43915132e55429858089be2c4ccb14a9"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2027-01-01T16:17:46.353009+00:00",
+          "product_baseline": "83cbf48da07f2cd37a83ab9bbab79ed9dff18086",
+          "scope": "D110. Повторить проверку сохранённого diff после прерывания.",
+          "ended_at": "2027-01-01T16:49:44.839528+00:00",
+          "outcome": "Сверены 4 POST при постоянной 503, минимум Retry-After и округление миллисекунд. Проверки после перезапуска прошли, 101 регрессия и check 35/35.",
+          "product_revision": "38ed64a37514ac6dfcff757b015a71adc15d8720",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.image.error/attempt-04.json",
+              "sha256": "491b977050c163f24b7a6ea33480bef16d013682d7a1866f173ee89196a0b26a"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.experimental.generate.image.scope": {
+      "budget_id": "M5.10.r.experimental.generate.image.scope",
+      "aliases": [
+        "6-012.experimental.generate.image.scope"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T16:00:14.300645+00:00",
+          "product_baseline": "6188aae6347808f94f3711fab47cedd44dd097c7",
+          "scope": "E6-D12. Проверить M5.10.r.experimental.generate.image.scope",
+          "ended_at": "2026-12-29T16:01:48.492145+00:00",
+          "outcome": "Подтверждены одиночное поле image, GET и определение MIME PNG, восстановление m и закрытие области.",
+          "product_revision": "f1ff91ea72f9967ddad2bb36f48a789c92f1a2d6",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.experimental.generate.image.scope/attempt-01.json",
+              "sha256": "7ae1c34e918892112e58b8f37fe0542036f8c3191a8d117b2ca14e2a03444ad9"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.experimental.generate.image.finalizer": {
+      "budget_id": "M5.10.r.experimental.generate.image.finalizer",
+      "aliases": [
+        "6-012.experimental.generate.image.finalizer"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-12-29T16:01:49.197026+00:00",
+          "product_baseline": "f1ff91ea72f9967ddad2bb36f48a789c92f1a2d6",
+          "scope": "E6-D12. Проверить M5.10.r.experimental.generate.image.finalizer",
+          "ended_at": "2026-12-29T16:03:16.962052+00:00",
+          "outcome": "Оба процесса подтвердили причину закрытия, возврат к m, повторный успех и однократное завершение.",
+          "product_revision": "a40444fdf0e43b1943eafce8aeea465621ee511f",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.experimental.generate.image.finalizer/attempt-01.json",
+              "sha256": "804e28cf028ee6b2a0125c4bd93ae9d060925d60bf5f299d7c1fc6cfc099a853"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.experimental.generate.decisions.transform-order": {
+      "budget_id": "M5.09.r.experimental.generate.decisions.transform-order",
+      "aliases": [
+        "6-011.experimental.generate.decisions.transform-order"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-12-29T16:03:17.641401+00:00",
+          "product_baseline": "a40444fdf0e43b1943eafce8aeea465621ee511f",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.decisions.transform-order",
+          "ended_at": "2027-01-01T12:24:37.242603+00:00",
+          "reason": "interrupted",
+          "outcome": "CLI, типы фикстуры, ревью, AI 50, Core 43 и HTTP 1 прошли. Прервано во время проверки типов. Временные журналы отсутствуют, итог не подтверждён.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.decisions.transform-order/attempt-01.json",
+              "sha256": "dab115f530bc29641f64a9ea7f3ee885f820f0b83c2c624d0b511e42ebb48d91"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2027-01-01T12:24:37.242603+00:00",
+          "product_baseline": "a40444fdf0e43b1943eafce8aeea465621ee511f",
+          "scope": "D113. Повторить проверку сохранённого diff после прерывания.",
+          "ended_at": "2027-01-01T12:57:23.944664+00:00",
+          "outcome": "После прерывания повторно проверены авторизация, порядок, значения, стоимость, токены и отказ по вопросу. 101 регрессия и check 35/35 без кеша.",
+          "product_revision": "656b662edb79dcbd95afd4347043e873adab64c8",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.decisions.transform-order/attempt-02.json",
+              "sha256": "43c9174dc3c1976f9bcf4c371d3a2a4e7a2c77f00ffa9ffa3e452440e205e5a7"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2027-01-01T16:49:46.033249+00:00",
+          "product_baseline": "38ed64a37514ac6dfcff757b015a71adc15d8720",
+          "scope": "E6-D12. Итоговое ревью M5.09.r.experimental.generate.decisions.transform-order",
+          "ended_at": "2027-01-01T17:03:03.865850+00:00",
+          "outcome": "Проверены коллизии ссылок, оба режима передачи медиа, форматы аудио, отсутствие токенов в JSON, метаданные и вероятности. 101 регрессия и check 35/35.",
+          "product_revision": "c07991a54c82d3f34a90f0be178de4e07689d08c",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.decisions.transform-order/attempt-03.json",
+              "sha256": "e3d342df9e21eb3254f97464558eccf59290172347efd3f351726b3ec7fd6638"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Строка planned, проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.09.r.experimental.generate.decisions.error": {
+      "budget_id": "M5.09.r.experimental.generate.decisions.error",
+      "aliases": [
+        "6-011.experimental.generate.decisions.error"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2027-01-01T12:57:24.712782+00:00",
+          "product_baseline": "656b662edb79dcbd95afd4347043e873adab64c8",
+          "scope": "E6-D12. Проверить M5.09.r.experimental.generate.decisions.error",
+          "ended_at": "2027-01-01T12:59:35.403700+00:00",
+          "outcome": "Проверены 12 отказов с восстановлением, обе ветки 503, порядок обращений к серверу и финализация.",
+          "product_revision": "68073c7f1d7dd9c46c61aa14ed5a8ef893c9396b",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.decisions.error/attempt-01.json",
+              "sha256": "6e1df094fca2a926c49d9fbeeb4b68d40202df88ed954c3b7f356ab5dadfaf5f"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2027-01-01T17:03:04.934856+00:00",
+          "product_baseline": "c07991a54c82d3f34a90f0be178de4e07689d08c",
+          "scope": "E6-D12. Итоговое ревью M5.09.r.experimental.generate.decisions.error",
+          "ended_at": "2027-01-01T17:46:49.400237+00:00",
+          "outcome": "При перезапуске среды оборвался bun run check на проверке типов server. Итоговый результат отсутствует.",
+          "reason": "interrupted",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.decisions.error/attempt-02.json",
+              "sha256": "1ba9545cb3cdefb0f0e51f4347e8d1ca198401b3bdd5c4661a3c2110a32d2179"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2027-01-01T17:46:49.796579+00:00",
+          "product_baseline": "c07991a54c82d3f34a90f0be178de4e07689d08c",
+          "scope": "E6-D12. Итоговое ревью M5.09.r.experimental.generate.decisions.error",
+          "ended_at": "2027-01-01T18:03:08.874716+00:00",
+          "outcome": "Проверены семь дополнительных отказов и восстановление после каждого. Все регрессии и итоговые сценарии двух мини-эпиков прошли.",
+          "product_revision": "7987f14ba70240a22988986e3b37820a85109a19",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-011.experimental.generate.decisions.error/attempt-03.json",
+              "sha256": "953975e081010d4c4f1e92c6e0d8caf87fb974f2766dab7794210a116bb7a4fc"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.experimental.generate.decisions.scope": {
+      "budget_id": "M5.10.r.experimental.generate.decisions.scope",
+      "aliases": [
+        "6-012.experimental.generate.decisions.scope"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2027-01-01T12:59:36.111786+00:00",
+          "product_baseline": "68073c7f1d7dd9c46c61aa14ed5a8ef893c9396b",
+          "scope": "E6-D12. Проверить M5.10.r.experimental.generate.decisions.scope",
+          "ended_at": "2027-01-01T13:01:11.975278+00:00",
+          "outcome": "Проверены три запроса и ответа, возврат к m при завершении области и повторное снятие регистрации.",
+          "product_revision": "6937da2988aba1a6f0bf574260050b3ba891b817",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.experimental.generate.decisions.scope/attempt-01.json",
+              "sha256": "7a29b3c0db0ee2c8ca1b77985e8510f6565b9428168579fc8bb1acf35e985d41"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
+    },
+    "M5.10.r.experimental.generate.decisions.finalizer": {
+      "budget_id": "M5.10.r.experimental.generate.decisions.finalizer",
+      "aliases": [
+        "6-012.experimental.generate.decisions.finalizer"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2027-01-01T13:01:12.622136+00:00",
+          "product_baseline": "6937da2988aba1a6f0bf574260050b3ba891b817",
+          "scope": "E6-D12. Проверить M5.10.r.experimental.generate.decisions.finalizer",
+          "ended_at": "2027-01-01T13:06:09.967611+00:00",
+          "outcome": "Оба исхода подтверждены. Повторно прошли 15 сценариев E6-D12 и 10 E6-D11, типы фикстур и check 35/35.",
+          "product_revision": "0654b8664fbeeedc10d522f9ce05a033a96d4644",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m5/6-012.experimental.generate.decisions.finalizer/attempt-01.json",
+              "sha256": "e266b71eb57213196e05c622296f73dde3b8d93b69dd9722bb73f7df5394fc2f"
+            }
+          ]
+        }
+      ],
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "E6-D12. Проверены точный ID, псевдоним, журнал, предыдущие акты и продуктовые тесты."
     }
   },
-  "updated_at": "2026-12-29T12:44:23.873924+00:00"
+  "updated_at": "2027-01-01T18:03:08.874716+00:00"
 }

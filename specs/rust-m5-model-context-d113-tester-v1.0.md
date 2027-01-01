@@ -1,0 +1,15 @@
+# E6-D12 D113 v1.0 · M5.09.r.experimental.generate.decisions.transform-order
+
+Рабочее дерево rust/target/seq-refactor-worktree.
+
+D113-R1. Обязательный Promise/Effect ctx.experimental.generate.decisions({model:{providerID:"p",id:"m"},input,questions}). В input последовательно {type:"text",text:"check"}, {type:"json",value:{id:7}}, {type:"file",data:A,mime:"image/png",name:"a.png"} с валидной PNG base64. Каждый вопрос содержит name,type,instructions. Порядок: pick choice с choices [{value:true,description:"yes"},{value:"other"}], rank score с levels [{label:"low"},{label:"high",description:"urgent"}], ok predicate с criteria {true:"allowed",false:"denied"}, skip predicate без criteria.
+R2. Сервер 127.0.0.1. Через ctx.provider.transform зарегистрировать enabled p, package @opencode/ai/providers/openrouter/decisions, settings {baseURL:"http://127.0.0.1:PORT/v1",apiKey:"fixture"}, Model.Info.default с type decision. Изменить имя и modelID на mapped через ctx.model.transform. Проверить ctx.model.list({types:["decision"]}), POST /v1/systemone, Authorization Bearer fixture, model mapped, state ["check",{id:7},{type:"image_url",image_url:{url:"data:image/png;base64,A"}}]. Questions — объект по имени, без name, instructions сохранены, типы choice/score/noul/noul. Criteria соответственно {"true":"yes","other":null}, ["low","high: urgent"], исходные predicate criteria, отсутствие.
+Ответ {model:"served",id:"r",provider:"local",usage:{input_tokens:12,output_tokens:3,cost:0.25},answers}. В answers обратный порядок ключей:
+skip {type:"refusal",message:"declined"} → error reason refusal, message сохранён.
+ok {type:"noul",noul:0.7} → predicate probability 0.7.
+rank {type:"score",score:0.75,probabilities:{"1":0.75,"0":0.25},confidence:0.8}.
+pick {type:"choice",choice:"true",probabilities:{other:0.2,true:0.8},confidence:0.9}.
+Ожидать массив answers в порядке вопросов с name, исходными confidence, probabilities массивами {value,probability} по порядку вариантов, у score числовой value и label. Choice true boolean. cost:0.25,tokens:{input:12,output:3},native:{openrouter:{model:"served",responseId:"r",provider:"local",usage}}.
+R3. Дважды dispose, повторить с другим текстом, model m и отличимым ответом. Проверить каталог, журнал, RPC, единственный маркер владельца после dispose и close, EOF и exit 0. M4, без внешнего трафика.
+
+Сначала план, без запусков. Только rust/e2e/tests/model-context/d113*.ts, test_d113.py. Разрешены публичные тесты, driver, finalizer_markers. Продукт и зависимости не читать. CLI и driver как D109, координатор запускает из rust/e2e PYTHONPATH=tests/agent-context python3 -m unittest discover -s tests/model-context -p 'test_d113.py' -v и проверяет типы. Promise, публичные импорты D109. Дополнительно разрешена пользователем тестовая Effect-фикстура packages/core/test/plugin/host.ts. Перед правкой прочитать .opencode/skills/unit-tests/SKILL.md управляющего дерева. Добавить обязательный decisions с обычным отказом незапрошенной операции, сохранить переопределения.
