@@ -1,7 +1,14 @@
 export * as ModelResolver from "./model-resolver.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { ImageModelSchema, LanguageModel, ProviderConfigurationError } from "@opencode/ai"
+import {
+  DecisionModel,
+  DecisionModelCompatibility,
+  DecisionModelSchema,
+  ImageModelSchema,
+  LanguageModel,
+  ProviderConfigurationError,
+} from "@opencode/ai"
 import { Auth } from "@opencode/ai/route"
 import { Context, Effect, Layer, Schema, Struct } from "effect"
 import { AISDK } from "./aisdk.js"
@@ -280,36 +287,48 @@ const prepare = Effect.fnUntraced(function* (
   return { provider, credential, runtimeInfo }
 })
 
-export const makeImageResolver = Effect.gen(function* () {
-  const models = yield* Model.Service
-  const providers = yield* Provider.Service
-  const integrations = yield* Integration.Service
-  const npm = yield* Npm.Service
-  return Effect.fn("ModelResolver.resolveImage")(function* (ref: Ref) {
-    const selected = (yield* models.available(["image"])).find(
-      (model) => model.providerID === ref.providerID && model.id === ref.id,
-    )
-    if (!selected) return undefined
-    const { provider, credential, runtimeInfo } = yield* prepare(providers, integrations, selected, ref.variant)
-    const resolved = prepareRuntimeModel(runtimeInfo, credential)
-    const specifier = Provider.packageName(resolved.package)
-    if (Provider.isAISDK(resolved.package)) return yield* unsupported(resolved)
-    const { module, settings } = yield* loadNative(resolved, credential, {
-      loadPackage: (specifier) => Provider.loadPackage(specifier, npm),
+const makeMediaResolver = <Runtime>(type: "image" | "decision", is: (value: unknown) => value is Runtime) =>
+  Effect.gen(function* () {
+    const models = yield* Model.Service
+    const providers = yield* Provider.Service
+    const integrations = yield* Integration.Service
+    const npm = yield* Npm.Service
+    return Effect.fn("ModelResolver.resolveMedia")(function* (ref: Ref) {
+      const selected = (yield* models.available([type])).find(
+        (model) => model.providerID === ref.providerID && model.id === ref.id,
+      )
+      if (!selected) return undefined
+      const { provider, credential, runtimeInfo } = yield* prepare(providers, integrations, selected, ref.variant)
+      const resolved = prepareRuntimeModel(runtimeInfo, credential)
+      const specifier = Provider.packageName(resolved.package)
+      if (Provider.isAISDK(resolved.package)) return yield* unsupported(resolved)
+      const { module, settings } = yield* loadNative(resolved, credential, {
+        loadPackage: (specifier) => Provider.loadPackage(specifier, npm),
+      })
+      const keyless =
+        provider?.activation === "enabled" &&
+        !credential &&
+        !hasConfiguredAuth(resolved) &&
+        (specifier === "@opencode/ai/providers/xai/images" || specifier === "@opencode/ai/providers/openrouter/decisions")
+      const runtime: unknown = yield* Effect.try({
+        try: () => module.model(resolved.modelID ?? resolved.id, keyless ? { ...settings, apiKey: false } : settings),
+        catch: (cause) => initialization(resolved, "construct", cause),
+      })
+      const mediaInput = resolved.compatibility?.mediaInput
+      const adapted =
+        runtime instanceof DecisionModel && mediaInput !== undefined
+          ? new DecisionModel({
+              ...runtime,
+              compatibility: DecisionModelCompatibility.make({ ...runtime.compatibility, mediaInput }),
+            })
+          : runtime
+      if (!is(adapted)) return yield* unsupported(resolved)
+      return adapted
     })
-    const keyless =
-      provider?.activation === "enabled" &&
-      !credential &&
-      !hasConfiguredAuth(resolved) &&
-      specifier === "@opencode/ai/providers/xai/images"
-    const runtime: unknown = yield* Effect.try({
-      try: () => module.model(resolved.modelID ?? resolved.id, keyless ? { ...settings, apiKey: false } : settings),
-      catch: (cause) => initialization(resolved, "construct", cause),
-    })
-    if (!Schema.is(ImageModelSchema)(runtime)) return yield* unsupported(resolved)
-    return runtime
   })
-})
+
+export const makeImageResolver = makeMediaResolver("image", Schema.is(ImageModelSchema))
+export const makeDecisionResolver = makeMediaResolver("decision", Schema.is(DecisionModelSchema))
 
 function prepareRuntimeModel(model: RuntimeInfo, credential: Credential.Value | undefined) {
   if (model.settings?.apiKey !== "" && (credential?.type !== "key" || credential.metadata === undefined)) return model

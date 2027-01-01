@@ -1,10 +1,11 @@
 export * as Generate from "./generate.js"
 
-import { LLM, LLMClient, AIError, Image, ImageClient, Media } from "@opencode/ai"
+import { LLM, LLMClient, AIError, Decision, DecisionClient, Image, ImageClient, Media } from "@opencode/ai"
 import { Clock, Context, Duration, Effect, Layer, Pull, Schedule, Schema } from "effect"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { RequestExecutor } from "@opencode/ai/route"
-import type { ImageRequest, ImageResult } from "@opencode/schema/generate"
+import { Money } from "@opencode/schema/money"
+import type { DecisionRequest, DecisionResult, ImageRequest, ImageResult } from "@opencode/schema/generate"
 import { Npm } from "@opencode/util/npm"
 import { Provider } from "./provider.js"
 import { Integration } from "./integration.js"
@@ -66,7 +67,7 @@ export const pluginSelectionError = Effect.fnUntraced(function* (models: Model.I
   return yield* missing(models, ref, "chat")
 })
 
-const missing = Effect.fnUntraced(function* (models: Model.Interface, ref: Model.Ref, capability: "chat" | "image") {
+const missing = Effect.fnUntraced(function* (models: Model.Interface, ref: Model.Ref, capability: "chat" | "image" | "decision") {
   const other = (yield* models.available(["chat", "image", "video", "decision"])).find(
     (model) => model.providerID === ref.providerID && model.id === ref.id,
   )
@@ -107,16 +108,19 @@ export class ProviderRequestError extends Schema.TaggedError<ProviderRequestErro
   retryAfterMs: Schema.optional(Schema.Int),
 }) {}
 
-export type ImageError =
+export type MediaError =
   | ModelNotFoundError
   | UnsupportedModelError
   | InvalidRequestError
   | ProviderRequestError
   | UnavailableError
 
+export type ImageError = MediaError
+
 export type Error = ModelSelectionError | UnavailableError
 
 export interface Interface {
+  readonly decisions?: (input: DecisionRequest) => Effect.Effect<DecisionResult, MediaError>
   readonly image?: (input: ImageRequest) => Effect.Effect<ImageResult, ImageError>
   readonly text: (input: TextInput) => Effect.Effect<string, Error>
 }
@@ -181,12 +185,14 @@ export const layer = Layer.effect(
 )
 
 // Keep the text-only layer available to consumers without a media transport.
-const withImages = Layer.effect(
+const withMedia = Layer.effect(
   Service,
   Effect.gen(function* () {
     const text = yield* Service
     const models = yield* Model.Service
     const resolveImage = yield* ModelResolver.makeImageResolver
+    const resolveDecision = yield* ModelResolver.makeDecisionResolver
+    const decisionClient = yield* DecisionClient.Service
     const images = yield* ImageClient.Service
     const executor = yield* RequestExecutor.Service
     const image = Effect.fn("Generate.image")(function* (input: ImageRequest) {
@@ -228,9 +234,43 @@ const withImages = Layer.effect(
         ...(response.providerMetadata ? { native: response.providerMetadata } : {}),
       } satisfies ImageResult
     })
-    return Service.of({ text: text.text, image })
+
+    const decisions = Effect.fn("Generate.decisions")(function* (input: DecisionRequest) {
+      const model = yield* resolveDecision(input.model).pipe(
+        Effect.mapError((error) => resolutionError(input.model, "decision", error)),
+        Effect.catchTag(
+          "Integration.Authorization",
+          () => new UnavailableError({ message: "Generation credentials are unavailable" }),
+        ),
+      )
+      if (!model) return yield* missing(models, input.model, "decision")
+      const response = yield* Decision.generate({
+        model,
+        input: input.input.map((part) =>
+          part.type === "file"
+            ? { type: "media" as const, media: Media.base64(part.data, part.mime), filename: part.name }
+            : part,
+        ),
+        questions: input.questions,
+      }).pipe(
+        Effect.provideService(DecisionClient.Service, decisionClient),
+        retryOneShot,
+        Effect.mapError((error) => providerError(input.model, error)),
+      )
+      const usage = response.usage
+      return {
+        answers: response.answers,
+        ...(usage?.cost === undefined ? {} : { cost: Money.USD.make(usage.cost) }),
+        ...(usage?.inputTokens === undefined && usage?.outputTokens === undefined
+          ? {}
+          : { tokens: { input: usage.inputTokens, output: usage.outputTokens } }),
+        ...(response.providerMetadata ? { native: response.providerMetadata } : {}),
+      } satisfies DecisionResult
+    })
+
+    return Service.of({ text: text.text, image, decisions })
   }),
-).pipe(Layer.provide(layer), Layer.provide(ImageClient.layer))
+).pipe(Layer.provide(layer), Layer.provide([ImageClient.layer, DecisionClient.layer]))
 
 function imageOptions(provider: string, resolution: string | undefined) {
   if (resolution === undefined) return undefined
@@ -344,6 +384,6 @@ function failureReason(tag: AIError["reason"]["_tag"], status: number | undefine
 
 export const node = makeLocationNode({
   service: Service,
-  layer: withImages,
+  layer: withMedia,
   deps: [ModelResolver.node, Model.node, Provider.node, Integration.node, Npm.node, llmClient, requestExecutor],
 })

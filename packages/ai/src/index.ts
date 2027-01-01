@@ -1,3 +1,5 @@
+export { DecisionClient } from "./decision-client.js"
+export { Decision, DecisionModel, DecisionModelCompatibility, DecisionModelSchema } from "./decision.js"
 export { LLMClient } from "./route/client.js"
 export { ImageClient } from "./image-client.js"
 export { Auth } from "./route/auth.js"

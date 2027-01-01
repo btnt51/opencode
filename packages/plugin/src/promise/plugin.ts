@@ -1,6 +1,6 @@
 import type { OpenCodeClient } from "@opencode/client"
 import type { GenerateApi, PluginApi } from "@opencode/client/promise/api"
-import type { ImageRequest, ImageResult } from "@opencode/schema/generate"
+import type { DecisionRequest, DecisionResult, ImageRequest, ImageResult } from "@opencode/schema/generate"
 import type { Location } from "@opencode/schema/location"
 import type { PluginOptions } from "../options.js"
 import type { App } from "../app.js"
@@ -35,6 +35,7 @@ export interface Context {
   readonly experimental: {
     readonly generate: Pick<GenerateApi, "text"> & {
       readonly image: (input: typeof ImageRequest.Encoded) => Promise<ImageResult>
+      readonly decisions: (input: typeof DecisionRequest.Encoded) => Promise<DecisionResult>
     }
     readonly terminal: Pick<OpenCodeClient["experimental"]["persistentPty"], "read">
   }

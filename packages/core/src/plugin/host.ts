@@ -276,6 +276,10 @@ export const make = Effect.fn("PluginHost.make")(function* (
           generate.image
             ? generate.image(input)
             : Effect.fail(new Generate.UnavailableError({ message: "Image generation is unavailable" })),
+        decisions: (input) =>
+          generate.decisions
+            ? generate.decisions(input)
+            : Effect.fail(new Generate.UnavailableError({ message: "Decision generation is unavailable" })),
       },
       terminal: {
         read: (input) => persistentPty.read(input.sessionID, input.lines),
