@@ -63,6 +63,9 @@ class ModelContextD114(unittest.TestCase):
                 "native": {"openrouter": {"model": "served", "responseId": "r", "provider": "local", "usage": usage}},
             }
 
+        invalid_keys = {"badKey": "bad", "emptyKey": "", "fractionalKey": "0.5"}
+        invalid_answers = ["foreignChoice", "incomplete", "wrongType", "outOfRange", *invalid_keys]
+
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, *args):
                 pass
@@ -92,6 +95,16 @@ class ModelContextD114(unittest.TestCase):
                     response = {"error": {"message": "fixture busy"}}
                 elif text == "mismatch":
                     response = {"model": "served", "answers": {}}
+                elif text == "foreignChoice":
+                    response["answers"]["pick"]["choice"] = "unknown"
+                elif text == "incomplete":
+                    del response["answers"]["pick"]["probabilities"]["other"]
+                elif text == "wrongType":
+                    response["answers"]["pick"] = {"type": "noul", "noul": 0.7}
+                elif text == "outOfRange":
+                    response["answers"]["rank"]["score"] = 2
+                elif text in invalid_keys:
+                    response["answers"]["rank"]["probabilities"] = {"1": 0.75, invalid_keys[text]: 0.25}
                 body = json.dumps(response).encode()
                 self.send_response(status)
                 if text == "noRetry":
@@ -135,9 +148,9 @@ class ModelContextD114(unittest.TestCase):
 
                     for case in [
                         "questions", "choices", "levels", "duplicate", "missing", "chat", "image",
-                        "video", "variant", "denied", "noRetry", "mismatch",
+                        "video", "variant", "denied", "noRetry", "mismatch", *invalid_answers,
                     ]:
-                        if case in ("denied", "noRetry", "mismatch"):
+                        if case in ("denied", "noRetry", "mismatch", *invalid_answers):
                             expect_post("m", case)
                         call(case, {"rejected": case})
                         expect_post("mapped" if case == "questions" else "m", "recover")

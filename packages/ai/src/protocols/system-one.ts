@@ -218,6 +218,16 @@ export const toResponse = (
   const names = request.questions.map((question) => question.name)
   if (Object.keys(data.answers).length !== names.length || !names.every((name) => Object.hasOwn(data.answers, name)))
     return Effect.fail(invalid("System One answers do not match the requested questions"))
+  // Validate before Number(key) can turn an empty string or "00" into level zero.
+  for (const answer of Object.values(data.answers)) {
+    if (answer.type !== "score") continue
+    const valid = Object.keys(answer.probabilities).every((key) => {
+      const index = Number(key)
+      return Number.isSafeInteger(index) && index >= 0 && String(index) === key
+    })
+    if (!valid)
+      return Effect.fail(MediaProtocol.frameError(ID, "Decision answers do not match the requested questions"))
+  }
   return Effect.succeed(
     new DecisionResponse({
       answers: request.questions.map((question) => toAnswer(question, data.answers[question.name])),

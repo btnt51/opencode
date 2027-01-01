@@ -22,6 +22,13 @@ const definition = Rpc.define({
     denied: { input: {}, output: {} },
     noRetry: { input: {}, output: {} },
     mismatch: { input: {}, output: {} },
+    foreignChoice: { input: {}, output: {} },
+    incomplete: { input: {}, output: {} },
+    wrongType: { input: {}, output: {} },
+    outOfRange: { input: {}, output: {} },
+    badKey: { input: {}, output: {} },
+    emptyKey: { input: {}, output: {} },
+    fractionalKey: { input: {}, output: {} },
     retry: { input: {}, output: {} },
     recover: { input: {}, output: {} },
   },
@@ -112,6 +119,10 @@ export default Plugin.define({
       if (expected) {
         deepStrictEqual(Object.fromEntries(Object.entries(fields).filter(([key]) => key in expected)), expected)
         if (name === "denied" || name === "noRetry") ok(!("retryAfterMs" in error))
+        if (expected.reason === "provider" && name !== "mismatch") {
+          ok(!("status" in error))
+          ok(!("retryAfterMs" in error))
+        }
         if (name === "duplicate") {
           ok(typeof fields.message === "string" && fields.message.includes("Decision question names must be unique"))
         }
@@ -159,6 +170,12 @@ export default Plugin.define({
       deepStrictEqual(result, expected)
       return result
     }
+    function invalidAnswer(name: string) {
+      return reject(name, request(name), {
+        _tag: "Generate.ProviderRequestError", providerID: "p", reason: "provider",
+        message: "Decision answers do not match the requested questions",
+      })
+    }
     stage("register rpc")
     await ctx.rpc.register(definition, {
       questions: async () => {
@@ -197,6 +214,13 @@ export default Plugin.define({
         _tag: "Generate.ProviderRequestError", providerID: "p", reason: "provider",
         message: "System One answers do not match the requested questions",
       }),
+      foreignChoice: () => invalidAnswer("foreignChoice"),
+      incomplete: () => invalidAnswer("incomplete"),
+      wrongType: () => invalidAnswer("wrongType"),
+      outOfRange: () => invalidAnswer("outOfRange"),
+      badKey: () => invalidAnswer("badKey"),
+      emptyKey: () => invalidAnswer("emptyKey"),
+      fractionalKey: () => invalidAnswer("fractionalKey"),
       retry: () => decide("retry"),
       recover: () => decide("recover"),
     })
