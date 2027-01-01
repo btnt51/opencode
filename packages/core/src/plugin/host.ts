@@ -111,11 +111,14 @@ export const make = Effect.fn("PluginHost.make")(function* (
     }).pipe(Effect.provide(locations.get(ref)), Effect.orDie),
   )
 
-  const generateText: Plugin.Context["generate"]["text"] = (input) =>
-    generate.text(input).pipe(
-      Effect.catchTag("Generate.ModelSelectionError", (error) => Generate.pluginSelectionError(models, error)),
-      Effect.map((text) => ({ text })),
-    )
+  const generateText: Plugin.Context["generate"]["text"] = Effect.fnUntraced(function* (input: Generate.TextInput) {
+    const result = generate.pluginText
+      ? generate.pluginText(input)
+      : generate.text(input).pipe(
+          Effect.catchTag("Generate.ModelSelectionError", (error) => Generate.pluginSelectionError(models, error)),
+        )
+    return { text: yield* result }
+  })
 
   // Keep the instance graph's inferred types independent of Session handles.
   const context: Plugin.Context = {

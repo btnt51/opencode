@@ -1,10 +1,11 @@
 export * as Generate from "./generate.js"
 
-import { LLM, LLMClient, AIError, Decision, DecisionClient, Image, ImageClient, Media } from "@opencode/ai"
+import { LLM, LLMClient, AIError, Decision, DecisionClient, Image, ImageClient, LanguageModel, Media } from "@opencode/ai"
 import { Clock, Context, Duration, Effect, Layer, Pull, Schedule, Schema } from "effect"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { RequestExecutor } from "@opencode/ai/route"
 import { Money } from "@opencode/schema/money"
+import { SessionID } from "@opencode/schema/session-id"
 import type { DecisionRequest, DecisionResult, ImageRequest, ImageResult } from "@opencode/schema/generate"
 import { Npm } from "@opencode/util/npm"
 import { Provider } from "./provider.js"
@@ -120,6 +121,7 @@ export type ImageError = MediaError
 export type Error = ModelSelectionError | UnavailableError
 
 export interface Interface {
+  readonly pluginText?: (input: TextInput) => Effect.Effect<string, MediaError>
   readonly decisions?: (input: DecisionRequest) => Effect.Effect<DecisionResult, MediaError>
   readonly image?: (input: ImageRequest) => Effect.Effect<ImageResult, ImageError>
   readonly text: (input: TextInput) => Effect.Effect<string, Error>
@@ -190,6 +192,35 @@ const withMedia = Layer.effect(
   Effect.gen(function* () {
     const text = yield* Service
     const models = yield* Model.Service
+    const resolver = yield* ModelResolver.Service
+    const llm = yield* LLMClient.Service
+    const pluginText = Effect.fn("Generate.pluginText")(function* (input: TextInput) {
+      const resolved = yield* resolver.resolve(input.model).pipe(
+        Effect.mapError((error) => {
+          if (error._tag === "Integration.Authorization") return error
+          return input.model
+            ? resolutionError(input.model, "chat", error)
+            : new UnavailableError({ message: error.message, service: error.providerID })
+        }),
+        Effect.catchTag(
+          "Integration.Authorization",
+          () => new UnavailableError({ message: "Generation credentials are unavailable" }),
+        ),
+      )
+      if (!resolved && input.model) return yield* missing(models, input.model, "chat")
+      if (!resolved)
+        return yield* new UnavailableError({ message: "No model specified and no supported model is available" })
+      const request = LLM.request({
+        model: pluginTextModel(resolved.model),
+        prompt: input.prompt,
+        http: { headers: { "x-opencode-session": SessionID.create() } },
+      })
+      const response = yield* llm.generate(request).pipe(
+        retryOneShot,
+        Effect.mapError((error) => providerError(resolved.ref, error)),
+      )
+      return response.text
+    })
     const resolveImage = yield* ModelResolver.makeImageResolver
     const resolveDecision = yield* ModelResolver.makeDecisionResolver
     const decisionClient = yield* DecisionClient.Service
@@ -268,9 +299,24 @@ const withMedia = Layer.effect(
       } satisfies DecisionResult
     })
 
-    return Service.of({ text: text.text, image, decisions })
+    return Service.of({ text: text.text, pluginText, image, decisions })
   }),
 ).pipe(Layer.provide(layer), Layer.provide([ImageClient.layer, DecisionClient.layer]))
+
+function pluginTextModel(model: LanguageModel) {
+  // OpenAI-compatible routes share the chat protocol, but strict hosts reject the store field.
+  if (model.route.protocol !== "openai-chat" || model.compatibility?.supportsStore !== undefined) return model
+  const provider = model.provider.toLowerCase()
+  const url = (model.route.endpoint.baseURL ?? "").toLowerCase()
+  const supportsStore =
+    provider === "openai" ||
+    provider === "azure" ||
+    url.includes("api.openai.com") ||
+    url.includes(".openai.azure.com") ||
+    url.includes(".cognitiveservices.azure.com") ||
+    url.includes(".services.ai.azure.com")
+  return LanguageModel.update(model, { compatibility: { ...model.compatibility, supportsStore } })
+}
 
 function imageOptions(provider: string, resolution: string | undefined) {
   if (resolution === undefined) return undefined
