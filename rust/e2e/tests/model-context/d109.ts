@@ -12,6 +12,7 @@ const definition = Rpc.define({
   methods: {
     edit: { input: {}, output: {} },
     generate: { input: {}, output: {} },
+    dimensions: { input: {}, output: {} },
   },
   events: {},
 })
@@ -37,7 +38,7 @@ export default Plugin.define({
       name: "P",
       activation: "enabled",
       package: "@opencode/ai/providers/xai/images",
-      settings: { baseURL, apiKey: "fixture" },
+      settings: { baseURL, apiKey: "fixture", accessToken: "fixture-access", authToken: "fixture-auth", seed: 42 },
     })
     await ctx.provider.transform((editor) => {
       editor.list().forEach((entry) => editor.remove(entry.provider.id))
@@ -84,6 +85,15 @@ export default Plugin.define({
         const result = await ctx.experimental.generate.image({ model, prompt: "sky" })
         stage("generation result")
         deepStrictEqual(result, { images: [{ type: "image", data: blue, mime }] })
+        return result
+      },
+      dimensions: async () => {
+        stage("dimensions request")
+        const result = await ctx.experimental.generate.image({
+          model, prompt: "sunset", aspect: "0:1", resolution: "custom",
+        })
+        stage("dimensions result")
+        deepStrictEqual(result, { images: [{ type: "image", data: red, mime }] })
         return result
       },
     })

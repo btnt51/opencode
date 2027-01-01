@@ -36,10 +36,14 @@ class ModelContextD109(unittest.TestCase):
         requests = [
             ("/v1/images/edits", {
                 "model": "mapped", "prompt": "blend", "n": 2, "aspect_ratio": "16:9",
-                "resolution": "2k", "response_format": "b64_json",
+                "resolution": "2k", "response_format": "b64_json", "seed": 42,
                 "images": [{"type": "image_url", "url": f"data:image/png;base64,{value}"} for value in (blue, red)],
             }),
-            ("/v1/images/generations", {"model": "m", "prompt": "sky", "response_format": "b64_json"}),
+            ("/v1/images/generations", {"model": "m", "prompt": "sky", "response_format": "b64_json", "seed": 42}),
+            ("/v1/images/generations", {
+                "model": "m", "prompt": "sunset", "response_format": "b64_json", "seed": 42,
+                "aspect_ratio": "0:1", "resolution": "1k",
+            }),
         ]
 
         class Handler(BaseHTTPRequestHandler):
@@ -47,8 +51,19 @@ class ModelContextD109(unittest.TestCase):
                 pass
 
             def do_POST(self):
-                journal.append((self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"])))))
-                response = {"data": data, "usage": usage} if self.path == "/v1/images/edits" else {"data": data[1:]}
+                request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                payload = json.dumps(request).lower()
+                forbidden = ("apikey", "accesstoken", "authtoken", "authorization", "fixture", "fixture-access", "fixture-auth")
+                if self.headers.get_all("Authorization") != ["Bearer fixture"]:
+                    journal.append((self.path, "invalid authorization"))
+                elif any(value in payload for value in forbidden):
+                    journal.append((self.path, "credentials in JSON"))
+                else:
+                    journal.append((self.path, request))
+                if self.path == "/v1/images/edits":
+                    response = {"data": data, "usage": usage}
+                else:
+                    response = {"data": data[:1] if request.get("prompt") == "sunset" else data[1:]}
                 body = json.dumps(response).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
@@ -72,6 +87,7 @@ class ModelContextD109(unittest.TestCase):
                     for index, (method, expected) in enumerate([
                         ("edit", {"images": images, "native": {"xai": {"usage": usage}}}),
                         ("generate", {"images": images[1:]}),
+                        ("dimensions", {"images": images[:1]}),
                     ], start=1):
                         try:
                             result = bridge.call(

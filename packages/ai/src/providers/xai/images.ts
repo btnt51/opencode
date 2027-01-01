@@ -7,7 +7,17 @@ import type { ProviderPackage } from "../../provider-package.js"
 export type Settings = ProviderPackage.Settings & XAIImageOptions & { readonly apiKey?: string | false }
 
 export const model = (id: string, settings: Settings = {}) => {
-  const { apiKey, baseURL, headers, body, provider: _, responseFormat, ...options } = settings
+  const {
+    apiKey,
+    accessToken: _accessToken,
+    authToken: _authToken,
+    baseURL,
+    headers,
+    body,
+    provider: _,
+    responseFormat,
+    ...options
+  } = settings
   return XAIImages.model({
     id,
     auth: apiKey === false ? Auth.none : AuthOptions.bearer({ apiKey }, "XAI_API_KEY"),
